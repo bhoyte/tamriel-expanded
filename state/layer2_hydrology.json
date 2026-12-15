@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
-  "layer": "Layer 2 \u00b7 Hydrology, Artesian Watershed, Potable Supply, Stormwater & Sanitation",
-  "updated": "2026-12-14",
+  "version": "2.0",
+  "layer": "Layer 2 \u00b7 Hydrology, Artesian Supply, Sub-Surface Sewers & Municipal Waste Management",
+  "updated": "2026-12-15",
   "built_on_layer_1_scale": {
     "strict_uniform_xyz_m_per_su": 1.2,
     "buildings_on_layer": 0
@@ -37,13 +37,519 @@
     "unbroken_summit_to_stables_drop_m": 153.8,
     "unbroken_static_pressure_bar": 15.08,
     "medieval_larch_pipe_burst_limit_bar": 3.5,
-    "solution": "4 vented atmospheric Castella Aquae (C1 @ 158 m, C2 @ 126 m, C3 @ 100 m, C4 @ 44 m) reset static pressure to 0 bar every 25-55 m drop, keeping all 13 standpipe mains safely at 0.8-3.1 bar."
+    "solution": "4 vented atmospheric Castella Aquae (C1 @ 158 m, C2 @ 126 m, C3 @ 100 m, C4 @ 38 m) reset static pressure to 0 bar every 25-62 m drop, keeping all 13 standpipe mains safely at 0.78-3.21 bar."
   },
-  "night_soil_nutrient_balance": {
-    "daily_collectable_tons": 12.0,
-    "annual_compost_tons": 4380,
-    "fertilizable_farmland_ha": 220,
-    "collection_method": "Stone-lined rear yard cesspits emptied pre-dawn to SE downwind composting beds; zero dumping into potable catchments."
+  "subsurface_sewer_system": {
+    "design_philosophy": "Steep bedrock stepped-drop vaulted stone culverts (1.5-3.1% self-cleansing grade, 1.1-1.35 m/s) with twice-daily 14 L/s cascade flushing sluices and Honningbrew-safe contour interceptor.",
+    "riften_contrast": {
+      "title": "Why Whiterun Has No 'Ratway' (Whiterun vs. Riften Underground)",
+      "whiterun": "Steep 12\u201325% fractured bedrock bluff \u2192 smooth tunnels would hit 6\u201310 m/s supercritical velocity and rip masonry apart. Requires compact 1.2\u00d71.6 m vaulted stone culverts at 1.5\u20133% grade, 4 stepped bedrock Drop-Manholes (21\u201346 m drops), twice-daily 14 L/s cascade flushing sluices, iron security grates, and dry-earth pre-dawn gong-farmers.",
+      "riften": "Flat marshy Lake Honrich water table (<0.5% grade) \u2192 slow, wide, navigable vaulted canal-sewers that silt up, hold stagnant water, and become a sprawling subterranean criminal underworld (The Ratway). Future episode direct contrast!"
+    },
+    "trunks": [
+      {
+        "id": "SEW-N",
+        "name": "Wind District Vaulted Collector",
+        "cross_section": "1.0 m \u00d7 1.4 m pointed-arch stone vault",
+        "grade_pct": "2.4% (with DM-01 21 m baffled cascade shaft)",
+        "velocity_ms": 1.15,
+        "invert_start_m": 111.5,
+        "invert_end_m": 82.0,
+        "pts": [
+          [
+            345,
+            385
+          ],
+          [
+            415,
+            355
+          ],
+          [
+            465,
+            240
+          ],
+          [
+            485,
+            140
+          ]
+        ],
+        "role": "Captures Healing Sanctuary bathhouse effluent & Wind District household wash drains strictly underground, dropping through bedrock Drop-Manhole DM-01 into the Central Market Cloaca\u2014zero contact with the clean Gildergreen basin."
+      },
+      {
+        "id": "SEW-C",
+        "name": "Central Market & Shambles Flushing Cloaca",
+        "cross_section": "1.4 m \u00d7 1.8 m ovoid dressed-stone barrel vault w/ cunette invert",
+        "grade_pct": "2.8% + DM-02 4-Stage 46 m Bluff Cascade Shaft",
+        "velocity_ms": 1.35,
+        "invert_start_m": 82.0,
+        "invert_end_m": 20.0,
+        "pts": [
+          [
+            485,
+            140
+          ],
+          [
+            498,
+            65
+          ],
+          [
+            512,
+            -20
+          ],
+          [
+            545,
+            -110
+          ],
+          [
+            575,
+            -170
+          ]
+        ],
+        "role": "Primary urban sewer trunk beneath the market plaza & provisions apron. Automatically flushed twice daily (05:30 & 21:00) by opening Bronze Sluice FL-01 (14 L/s scour wave), plunging down 4-stage bedrock Drop-Shaft DM-02 at the south cliff."
+      },
+      {
+        "id": "SEW-W",
+        "name": "West Gate-Ward & Smiths' Runoff Trunk",
+        "cross_section": "1.1 m \u00d7 1.5 m stone culvert w/ Slag & Grit Chamber",
+        "grade_pct": "2.5% + DM-03 34 m SW Bluff Drop-Shaft",
+        "velocity_ms": 1.2,
+        "invert_start_m": 66.5,
+        "invert_end_m": 20.0,
+        "pts": [
+          [
+            255,
+            130
+          ],
+          [
+            265,
+            55
+          ],
+          [
+            295,
+            -25
+          ],
+          [
+            370,
+            -115
+          ],
+          [
+            475,
+            -155
+          ],
+          [
+            575,
+            -170
+          ]
+        ],
+        "role": "Drains horse-yard wash, forge quench overflow, and SW burgage storm gutters through a baffled iron-slag & grit settling chamber before dropping to join the Contour Interceptor."
+      },
+      {
+        "id": "SEW-E",
+        "name": "East Terrace & Inn Service Culvert",
+        "cross_section": "1.0 m \u00d7 1.4 m vaulted stone drain",
+        "grade_pct": "3.1% + DM-04 30 m East Escarpment Drop-Shaft",
+        "velocity_ms": 1.25,
+        "invert_start_m": 92.5,
+        "invert_end_m": 17.5,
+        "pts": [
+          [
+            585,
+            155
+          ],
+          [
+            605,
+            65
+          ],
+          [
+            635,
+            -35
+          ],
+          [
+            675,
+            -155
+          ],
+          [
+            725,
+            -215
+          ]
+        ],
+        "role": "Carries tavern kitchen wash, cooperage rinse, and eastern storm runoff down DM-04 directly into the Contour Interceptor at MH-02."
+      },
+      {
+        "id": "SEW-INT",
+        "name": "Honningbrew-Protection Contour Interceptor Vault",
+        "cross_section": "1.6 m \u00d7 2.0 m dressed-stone trunk (2.5\u201310 m buried overburden)",
+        "grade_pct": "1.47% continuous self-cleansing gravity grade (625 m)",
+        "velocity_ms": 1.15,
+        "invert_start_m": 20.0,
+        "invert_end_m": 10.8,
+        "pts": [
+          [
+            575,
+            -170
+          ],
+          [
+            645,
+            -195
+          ],
+          [
+            725,
+            -215
+          ],
+          [
+            815,
+            -210
+          ],
+          [
+            905,
+            -195
+          ],
+          [
+            990,
+            -165
+          ],
+          [
+            1055,
+            -110
+          ]
+        ],
+        "role": "Whiterun's civil-engineering crown jewel: intercepts all 4 bluff trunks along a 1.47% rock-cut contour vault NORTH of Whiterun Creek, preventing a single drop of greywater from touching Whiterun Creek or Honningbrew Meadery, daylights at +10.8 m into Downstream Reed Lagoons."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "FL-01",
+        "kind": "flush_sluice",
+        "name": "Market Bronze Flushing Sluice (05:30 & 21:00)",
+        "xy": [
+          485,
+          140
+        ],
+        "ground_m": 87.8,
+        "invert_m": 82.0,
+        "detail": "Diverts a 14 L/s 15-minute surge wave from the Central Cascade directly down SEW-C twice daily to scour butcher blood, grit, and grease cleanly to the reed lagoons."
+      },
+      {
+        "id": "FL-02",
+        "kind": "flush_sluice",
+        "name": "West Canal Flushing Gate & Slag Trap",
+        "xy": [
+          255,
+          130
+        ],
+        "ground_m": 69.6,
+        "invert_m": 66.5,
+        "detail": "Flushes Smiths' Row & Gate-Ward gutters daily; baffled stone grit-pit traps heavy iron slag & horse-shoe scale before it can choke downstream vaults."
+      },
+      {
+        "id": "DM-01",
+        "kind": "drop_manhole",
+        "name": "Drop-Manhole DM-01 (Wind\u2192Plains \u00b7 21 m Baffle)",
+        "xy": [
+          465,
+          240
+        ],
+        "ground_m": 85.1,
+        "invert_m": 82.6,
+        "detail": "Two-stage rock-cut baffle drop-shaft kills supercritical velocity between the Wind plateau and Plains sewer trunk."
+      },
+      {
+        "id": "DM-02",
+        "kind": "drop_manhole",
+        "name": "Drop-Manhole DM-02 (South Cliff \u00b7 46 m 4-Stage Shaft)",
+        "xy": [
+          545,
+          -110
+        ],
+        "ground_m": 27.1,
+        "invert_m": 22.0,
+        "detail": "Four stacked stone cascade chambers (11.5 m per drop) dissipate massive cliff-face kinetic energy so rushing storm surges cannot rip mortar out of the lower interceptor."
+      },
+      {
+        "id": "DM-03",
+        "kind": "drop_manhole",
+        "name": "Drop-Manhole DM-03 (SW Escarpment \u00b7 34 m Drop)",
+        "xy": [
+          370,
+          -115
+        ],
+        "ground_m": 40.3,
+        "invert_m": 24.5,
+        "detail": "Stepped stone cascade shaft transitioning SEW-W down the SW bluff skirt with an iron security portcullis grate."
+      },
+      {
+        "id": "DM-04",
+        "kind": "drop_manhole",
+        "name": "Drop-Manhole DM-04 (East Terrace \u00b7 30 m Drop)",
+        "xy": [
+          635,
+          -35
+        ],
+        "ground_m": 48.9,
+        "invert_m": 29.0,
+        "detail": "Steps east tavern & kitchen drains cleanly down the eastern cliff shoulder to meet SEW-INT."
+      },
+      {
+        "id": "MH-01",
+        "kind": "manhole",
+        "name": "Interceptor Tunnel Portal MH-01 (9.5 m Overburden)",
+        "xy": [
+          645,
+          -195
+        ],
+        "ground_m": 28.1,
+        "invert_m": 18.6,
+        "detail": "Rock-cut tunnel vault punching 140 m straight beneath the SE windmill ridge shoulder to hold a continuous 1.47% gravity slope."
+      },
+      {
+        "id": "MH-03",
+        "kind": "manhole",
+        "name": "Interceptor Desilting & Storm-Weir Shaft MH-03",
+        "xy": [
+          815,
+          -210
+        ],
+        "ground_m": 22.8,
+        "invert_m": 15.5,
+        "detail": "Ventilated stone inspection tower with sand-bucket winch & emergency 10-year spring snowmelt overflow weir."
+      },
+      {
+        "id": "OUT-01",
+        "kind": "outfall",
+        "name": "Barred Outfall & Reed Bio-Filtration Intake",
+        "xy": [
+          1055,
+          -110
+        ],
+        "ground_m": 21.1,
+        "invert_m": 10.8,
+        "detail": "Heavy iron-barred security arch daylights at +10.8 m into stepped settling & reed bio-filtration lagoons strictly downstream of Honningbrew & the Y-Confluence."
+      }
+    ]
+  },
+  "municipal_waste_metabolism": {
+    "total_daily_tons": 41.0,
+    "total_annual_tons": 14380,
+    "streams": [
+      {
+        "id": "W1",
+        "name": "Human Night-Soil (Cesspits & Ward Latrines)",
+        "daily_tons": 12.0,
+        "annual_tons": 4380,
+        "color": "#d9773b",
+        "collection": "~450 lined rear-yard cesspits (1 per 3-4 plots, \u226515 m from wells) + 4 public ward latrines.",
+        "removal": "Guild of Gong-Farmers (18 sealed wooden honey-carts, strictly 02:00\u201305:30 AM curfew).",
+        "recovery": "9\u201312 month aerobic curing in 3.8 ha NE Compost Windrows \u2192 fertilizes ~220 ha of Pelagia/Battle-Born/Chillfurrow grain & cabbages."
+      },
+      {
+        "id": "W2",
+        "name": "Livestock & Draft-Animal Manure (1,800 Head)",
+        "daily_tons": 18.5,
+        "annual_tons": 6750,
+        "color": "#a88d42",
+        "collection": "Daily street & stable sweeping into 4 walled Midden Transfer Pens (Stables, Gate, South Apron, East Gate).",
+        "removal": "Back-haul barter: incoming grain/hay wagons never leave empty\u2014they haul manure back to rural fields!",
+        "recovery": "Enriches ~340 ha of Whiterun Hold arable cropland; keeps urban cobbles passable in spring mud."
+      },
+      {
+        "id": "W3",
+        "name": "Winter Wood Ash & Hearth Soot (Potash Gold)",
+        "daily_tons": 4.2,
+        "annual_tons": 950,
+        "color": "#9ca8b0",
+        "collection": "Weekly Ash-Raker cart sweeps into 3 roofed Dry Ash-Houses (must stay dry to keep lye potency).",
+        "removal": "Municipal concession sold to guilds\u2014zero dumping.",
+        "recovery": "Converted to potash lye for soap-boilers, glassmakers, fullers (cloth bleaching), tanners (hide de-hairing), plus icy cobble traction."
+      },
+      {
+        "id": "W4",
+        "name": "Slaughter Offal, Bones & Fullers' Urine Vats",
+        "daily_tons": 2.8,
+        "annual_tons": 1020,
+        "color": "#cf5967",
+        "collection": "Heavy slaughter banned inside walls (sited at Downstream SE Shambles); alley Clay Urine Vats near Market & Inn.",
+        "removal": "Dawn collection by Fullers, Tallow-Chandlers & Glue-Boilers.",
+        "recovery": "Aged ammonia degreases Nordic wool & fixes dyes; tallow makes candles/soap; bones/horns go to glue & comb-makers."
+      },
+      {
+        "id": "W5",
+        "name": "Forge Slag, Clinker, Pottery & Demolition Rubble",
+        "daily_tons": 3.5,
+        "annual_tons": 1280,
+        "color": "#7b8294",
+        "collection": "Smiths' Row iron slag pits & city masonry/pottery sweepings (river dumping strictly fined).",
+        "removal": "Watch-enforced daylight gravel drays to SW & SE road depots.",
+        "recovery": "Crushed iron slag makes superior frost-resistant metalling for muddy SW Stables roads & White River flood levees."
+      }
+    ],
+    "facilities": [
+      {
+        "id": "LAT-1",
+        "kind": "latrine",
+        "name": "Plains Market Public Latrine & Fullers' Urine Vats",
+        "xy": [
+          455,
+          118
+        ],
+        "detail": "Stone-flagged public privy block + recessed clay ammonia vats emptied at dawn by Wool Fullers & Dyers (historical Vespasian/medieval practice)."
+      },
+      {
+        "id": "LAT-2",
+        "kind": "latrine",
+        "name": "Gate-Ward & Smiths' Public Privy",
+        "xy": [
+          255,
+          165
+        ],
+        "detail": "Serves arriving carters, guards & smiths; vaulted chamber flushes into SEW-W."
+      },
+      {
+        "id": "LAT-3",
+        "kind": "latrine",
+        "name": "Stables Caravanserai Latrine & Cess-Vault",
+        "xy": [
+          82,
+          -45
+        ],
+        "detail": "Prevents transient caravan crowds from contaminating the western approach & creek."
+      },
+      {
+        "id": "MID-1",
+        "kind": "midden",
+        "name": "Stables Midden Transfer Pen (Manure Back-Haul)",
+        "xy": [
+          135,
+          -85
+        ],
+        "detail": "Walled timber-and-stone dung yard where empty returning grain ox-wagons shovel up free manure fertilizer for the ride home."
+      },
+      {
+        "id": "MID-2",
+        "kind": "midden",
+        "name": "South Cart Gate Midden & Night-Soil Staging",
+        "xy": [
+          450,
+          -105
+        ],
+        "detail": "Pre-dawn staging pad outside South Cart Gate where gong-farmer honey-carts form up for the 02:00\u201305:30 AM haul to NE compost windrows."
+      },
+      {
+        "id": "ASH-1",
+        "kind": "ash_house",
+        "name": "Plains Dry Ash-House (Potash & Lye Store)",
+        "xy": [
+          365,
+          55
+        ],
+        "detail": "Roofed stone vault storing dry pine hearth-ash for soapmakers, glassblowers, tanners & winter cobble ice-grit."
+      },
+      {
+        "id": "ASH-2",
+        "kind": "ash_house",
+        "name": "Wind Terrace Dry Ash-House",
+        "xy": [
+          365,
+          345
+        ],
+        "detail": "Collects dry wood-ash from Wind District hearths & Temple stoves."
+      },
+      {
+        "id": "SLAG-1",
+        "kind": "slag_pit",
+        "name": "SW Slag Road-Metalling Depot",
+        "xy": [
+          -25,
+          -145
+        ],
+        "detail": "Crushed iron slag & clinker from Smiths' Row turns mud-season SW approach ruts into a rock-hard frost-proof road base."
+      },
+      {
+        "id": "SHAM-1",
+        "kind": "shambles",
+        "name": "Downstream SE Shambles, Tannery & Glue-Works",
+        "xy": [
+          1015,
+          -35
+        ],
+        "detail": "Strictly downwind (WNW\u2192ESE) and downstream of Honningbrew & Y-Confluence: livestock slaughter, lime/ash hide tanning, tallow rendering & wool fulling."
+      }
+    ],
+    "gong_farmer_routes": [
+      {
+        "id": "GONG-1",
+        "name": "Plains \u2192 South Cart Gate \u2192 NE Compost Windrows (02:00\u201305:30)",
+        "pts": [
+          [
+            330,
+            85
+          ],
+          [
+            460,
+            45
+          ],
+          [
+            465,
+            -65
+          ],
+          [
+            450,
+            -105
+          ],
+          [
+            560,
+            -145
+          ],
+          [
+            735,
+            -155
+          ],
+          [
+            885,
+            -125
+          ]
+        ]
+      },
+      {
+        "id": "GONG-2",
+        "name": "Stables & Lower Town Honey-Cart Route",
+        "pts": [
+          [
+            82,
+            -45
+          ],
+          [
+            135,
+            -85
+          ],
+          [
+            275,
+            -125
+          ],
+          [
+            450,
+            -105
+          ]
+        ]
+      },
+      {
+        "id": "GONG-3",
+        "name": "First Seed Cured Compost Return to Farms",
+        "pts": [
+          [
+            930,
+            -100
+          ],
+          [
+            880,
+            65
+          ],
+          [
+            945,
+            240
+          ]
+        ]
+      }
+    ]
   },
   "castella": [
     {
@@ -58,7 +564,7 @@
       "volume_m3": 15000,
       "inflow_lps": 32.0,
       "temp_c": 12.0,
-      "role": "Twin open settling basins above vaulted rock-cut siege cisterns (30-day reserve for 10,000 + livestock). Feeds Summit kitchens & drops 30 m to C2 via baffled rock drop-shaft."
+      "role": "Twin open settling basins above vaulted rock-cut siege cisterns (30-day reserve for 10,000 + livestock). Feeds Summit kitchens & drops 32 m to C2 via baffled rock drop-shaft."
     },
     {
       "id": "C2",
@@ -72,7 +578,7 @@
       "volume_m3": 1800,
       "inflow_lps": 28.0,
       "temp_c": 11.5,
-      "role": "Breaks 32 m vertical head back to 0 bar (atmospheric weir). Feeds sealed Wind District potable mains (West, East, Healing Sanctuary) at safe 0.9\u20132.2 bar and overflows to the Gildergreen Geothermal Basin."
+      "role": "Breaks 32 m vertical head back to 0 bar (atmospheric weir). Feeds sealed Wind District potable mains (1.02\u20131.91 bar) and overflows to the Gildergreen Geothermal Basin."
     },
     {
       "id": "C3",
@@ -86,7 +592,7 @@
       "volume_m3": 1400,
       "inflow_lps": 12.0,
       "temp_c": 10.5,
-      "role": "Resets 26 m drop from C2 back to 0 bar on the upper Plains terrace lip. Guarantees 0.9\u20133.0 bar gravity pressure across all Plains standpipes, Market Wellhead & fire cisterns."
+      "role": "Resets 26 m drop from C2 back to 0 bar on the upper Plains terrace lip. Guarantees 0.96\u20133.20 bar gravity pressure across all Plains standpipes, Market Wellhead & fire cisterns."
     },
     {
       "id": "C4",
@@ -100,7 +606,7 @@
       "volume_m3": 900,
       "inflow_lps": 5.0,
       "temp_c": 9.5,
-      "role": "Stepped baffled drop from C3 breaks 62 m head back to 0 bar at the SW bluff foot, feeding the Stables Caravanserai & Extramural Lower Town standpipes at safe 1.0\u20133.2 bar."
+      "role": "Stepped baffled drop from C3 breaks 62 m head back to 0 bar at the SW bluff foot, feeding the Stables Caravanserai & Extramural Lower Town standpipes at safe 1.0\u20133.21 bar."
     }
   ],
   "standpipes": [
@@ -854,79 +1360,7 @@
           -260
         ]
       ],
-      "role": "Contour headrace canal taps the White River at +38 m above the SE rapids, dropping 22 m across 4 stepped overshot gristmills & fulling mills (~49 kW continuous) grinding 7\u201310 tons/day of flour."
-    }
-  ],
-  "sanitation_culverts": [
-    {
-      "id": "SAN-W",
-      "name": "SW Interceptor Culvert (North of Creek)",
-      "pts": [
-        [
-          330,
-          95
-        ],
-        [
-          340,
-          15
-        ],
-        [
-          385,
-          -85
-        ],
-        [
-          560,
-          -135
-        ],
-        [
-          760,
-          -140
-        ],
-        [
-          925,
-          -105
-        ]
-      ]
-    },
-    {
-      "id": "SAN-C",
-      "name": "Central Shambles & Market Flush Interceptor",
-      "pts": [
-        [
-          485,
-          130
-        ],
-        [
-          505,
-          25
-        ],
-        [
-          560,
-          -135
-        ]
-      ]
-    },
-    {
-      "id": "SAN-E",
-      "name": "East Terrace Greywater Culvert",
-      "pts": [
-        [
-          575,
-          135
-        ],
-        [
-          600,
-          35
-        ],
-        [
-          655,
-          -85
-        ],
-        [
-          760,
-          -140
-        ]
-      ]
+      "role": "Contour headrace canal taps the White River at +38 m above the SE rapids, dropping 22 m across 4 stepped overshot gristmills & fulling mills (~49.1 kW continuous) grinding 7\u201310 tons/day of flour."
     }
   ],
   "catchment_subbasins": [
@@ -942,7 +1376,7 @@
       "id": "south_apron",
       "label": "South / SW Alluvial Catchment",
       "color": "#b88a48",
-      "note": "Drains south across SW/S terraces into lower valley meadows & storm retention ponds.",
+      "note": "Drains south into Whiterun Forked Creek & lower valley meadows.",
       "area_ha": 133.4,
       "pct": 43.5
     },
@@ -950,7 +1384,7 @@
       "id": "white_river",
       "label": "SE / White River Gorge Catchment",
       "color": "#56967a",
-      "note": "Drains E/SE into White River canyon; receives downstream SE compost/settling runoff.",
+      "note": "Drains E/SE into White River canyon; receives downstream bio-filtered effluent.",
       "area_ha": 74.2,
       "pct": 24.2
     },
@@ -1042,7 +1476,7 @@
           240
         ]
       ],
-      "rule": "Clean piped standpipes, healing baths, Gildergreen warm-water basin (+4\u00b0C winter halo); greywater routed underground."
+      "rule": "Clean piped standpipes, healing baths, Gildergreen warm-water basin (+4\u00b0C winter halo); greywater routed underground via SEW-N."
     },
     {
       "id": "Q3",
@@ -1082,11 +1516,11 @@
           240
         ]
       ],
-      "rule": "Forge waterwheels (1.4 kW), quenching troughs, animal watering, clean surface forks feeding Whiterun Creek above Honningbrew."
+      "rule": "Forge waterwheels (1.4 kW), quenching troughs, clean surface forks feeding Whiterun Creek above Honningbrew; greywater intercepted underground."
     },
     {
       "id": "Q4",
-      "name": "Class IV \u00b7 Downstream Outfall, Composting & Tannery Zone (NE of Confluence)",
+      "name": "Class IV \u00b7 Downstream Lagoons, Composting & Shambles (NE of Confluence)",
       "color": "#c9663e",
       "pts": [
         [
@@ -1106,41 +1540,225 @@
           0
         ]
       ],
-      "rule": "Strictly downstream of Honningbrew & the Y-Confluence AND downwind (WNW->ESE): greywater interceptor, reed settling ponds, SE night-soil compost (~4,380 t/yr) & downstream tanneries."
+      "rule": "Strictly downstream of Honningbrew & Y-Confluence AND downwind (WNW->ESE): SEW-INT outfall, reed bio-filtration lagoons, 3.8 ha compost windrows & downstream shambles/tannery."
     }
   ],
   "seasonal_hydrology": {
     "summer": {
-      "title": "Summer Low-Flow Baseflow",
+      "title": "Summer Low-Flow & Twice-Daily Scour",
       "artesian_lps": 28.0,
       "river_m3s": 4.2,
       "water_temp_c": 12.0,
       "air_temp_c": 18.0,
-      "summary": "Artesian baseflow holds steady at 28 L/s (5\u00d7 above 5.6 L/s consumptive demand). Evaporation peaks; downstream sluices keep SE settling ponds & tannery outfalls flushed to prevent summer odor."
+      "summary": "Artesian baseflow holds steady at 28 L/s (5\u00d7 demand). Bronze flushing sluices FL-01/02 fire twice daily (05:30 & 21:00) so dry-weather sewage never stagnates or smells in warm summer air."
     },
     "autumn": {
-      "title": "Autumn Pre-Freeze & Peak Milling",
+      "title": "Autumn Pre-Freeze, Desilting & Peak Milling",
       "artesian_lps": 32.0,
       "river_m3s": 6.5,
       "water_temp_c": 11.5,
       "air_temp_c": 4.0,
-      "summary": "Vaulted siege cisterns (C1\u2013C4, 19,100 m\u00b3 combined) topped to 100%. White River Mill-Leat runs 24/7 at ~49 kW grinding autumn harvest flour; storm grates cleared of leaves before first hard freeze."
+      "summary": "Vaulted siege cisterns (19,100 m\u00b3) topped to 100%; sewer maintenance crews desilt MH-01..03 and Smiths' Slag Trap before frost; Mill-Leat runs 24/7 at 49.1 kW."
     },
     "winter": {
-      "title": "Winter -15\u00b0C Geothermal Anti-Freeze",
+      "title": "Winter -15\u00b0C Geothermal Anti-Freeze & Peak Ash",
       "artesian_lps": 30.0,
       "river_m3s": 2.8,
       "water_temp_c": 11.0,
       "air_temp_c": -15.0,
-      "summary": "White River freezes 40\u201360 cm thick (winter ice-harvest cut fills Layer 1 north-shadow icehouses). Lightly geothermal 11\u201312\u00b0C artesian water keeps all 13 standpipes, forge flumes & the Gildergreen (+4\u00b0C root halo) completely ice-free!"
+      "summary": "White River freezes 40\u201360 cm thick (ice harvest cut). 11\u201312\u00b0C geothermal water keeps standpipes, Gildergreen (+4\u00b0C halo) & underground sewer vaults unfrozen; Dry Ash-Houses hit peak 4.2 t/day winter potash collection."
     },
     "spring": {
-      "title": "Spring Snowmelt Surge (3\u00d7\u20135\u00d7 Peak Runoff)",
+      "title": "Spring Snowmelt Surge & First Seed Compost Return",
       "artesian_lps": 38.0,
       "river_m3s": 16.5,
       "water_temp_c": 10.5,
       "air_temp_c": 6.0,
-      "summary": "Rapid mountain & bluff snowmelt drives peak flow across all 4 natural drainage catchments. Storm diversion weirs, silt traps & White River floodplain setbacks absorb surge while night-soil compost carts fertilize spring fields."
+      "summary": "3\u00d7\u20135\u00d7 snowmelt triggers MH-03 storm overflow weir & fills reed settling lagoons; cured NE night-soil compost & midden manure haul out to fertilize ~560 ha of valley spring crops."
+    }
+  },
+  "vanilla_vs_expanded_comparisons": [
+    {
+      "group": "Waterways & Cascades",
+      "feature": "White River Main Stem (Width)",
+      "vanilla": "7.8\u201312.1 m (med ~10 m)",
+      "expanded": "43\u201367 m (med ~58 m)",
+      "factor": "5.54\u00d7 linear",
+      "anchor": "Two-lane driveway \u2192 6-lane highway / Seine at Notre-Dame",
+      "camera_note": "Turns a jumpable trout stream into a true timber-rafting & barge river."
+    },
+    {
+      "group": "Waterways & Cascades",
+      "feature": "White River Valley Reach & SE Rapids",
+      "vanilla": "198 m run \u00b7 6.3 m rapids drop",
+      "expanded": "1,097 m run \u00b7 35.0 m rapids drop",
+      "factor": "5.54\u00d7 linear",
+      "anchor": "2 football fields \u2192 over 1 km of valley + 10-story rapids",
+      "camera_note": "35 m drop unlocks 49.1 kW (~66 hp) of continuous gristmill hydropower."
+    },
+    {
+      "group": "Waterways & Cascades",
+      "feature": "Forked Whiterun Creek (West + East Forks)",
+      "vanilla": "3.0\u20134.8 m wide \u00b7 228 m long",
+      "expanded": "17\u201326 m wide \u00b7 1,266 m long",
+      "factor": "5.54\u00d7 linear",
+      "anchor": "Backyard drainage ditch \u2192 twin-arch stone-bridge valley river",
+      "camera_note": "Exact DEM riverbed match up to the Y-Confluence north of Honningbrew."
+    },
+    {
+      "group": "Waterways & Cascades",
+      "feature": "Twin Southern Bluff Waterfalls",
+      "vanilla": "~5\u20138 m rocky cascade",
+      "expanded": "30\u201346 m foaming cliff falls",
+      "factor": "5.54\u00d7 vertical",
+      "anchor": "2-story roof \u2192 10\u201315 story sheer basalt plunge",
+      "camera_note": "Explains why bluff greywater must drop through baffled bedrock shafts."
+    },
+    {
+      "group": "Waterways & Cascades",
+      "feature": "City Canals & Western Ravine Stream",
+      "vanilla": "1.5\u20133.9 m ankle-deep channels",
+      "expanded": "6\u201310 m civic canals \u00b7 17\u201322 m ravine",
+      "factor": "5.54\u00d7 linear",
+      "anchor": "Garden trench \u2192 dressed-stone geothermal canal & forge leat",
+      "camera_note": "14 L/s warm artesian cascade keeps the Gildergreen frost-free at -15\u00b0C."
+    },
+    {
+      "group": "Terrain & City Footprint",
+      "feature": "Walled Bluff Core Area",
+      "vanilla": "1.52 ha (3.75 acres)",
+      "expanded": "46.9 ha (116 acres)",
+      "factor": "30.72\u00d7 area",
+      "anchor": "2 soccer pitches \u2192 65 soccer pitches (medieval Tallinn = 42 ha)",
+      "camera_note": "Preserves exact 1:1:1 vanilla silhouette so fans recognize it in 2 seconds."
+    },
+    {
+      "group": "Terrain & City Footprint",
+      "feature": "Gate \u2192 Dragonsreach Summit Climb",
+      "vanilla": "152 m run \u00b7 +22.8 m rise",
+      "expanded": "844 m run \u00b7 +126.1 m rise",
+      "factor": "5.54\u00d7 (1:6.69)",
+      "anchor": "7-story apartment \u2192 Edinburgh Castle Rock (+120 m) / 40-story climb",
+      "camera_note": "Same 1:6.69 slope ratio, but wagons now need switchbacks & hoists."
+    },
+    {
+      "group": "Terrain & City Footprint",
+      "feature": "Full Valley Study Window",
+      "vanilla": "9.98 ha (325 \u00d7 307 m)",
+      "expanded": "306.7 ha (1,800 \u00d7 1,704 m)",
+      "factor": "30.72\u00d7 area",
+      "anchor": "Small city park \u2192 nearly half of Central Park",
+      "camera_note": "Exposes 127 ha of flat 0\u201310\u00b0 lower ground for stables, mills & farms."
+    },
+    {
+      "group": "Hydraulics, Sewers & Waste",
+      "feature": "Summit \u2192 Stables Pipe Static Pressure",
+      "vanilla": "27.8 m drop \u2192 2.72 bar (safe)",
+      "expanded": "153.8 m drop \u2192 15.08 bar (BURST!)",
+      "factor": "5.54\u00d7 pressure",
+      "anchor": "Garden hose \u2192 stronger than a fire-engine pump (219 psi)",
+      "camera_note": "Explodes medieval bored-larch pipes (3.5 bar max) unless 4 Castella break head."
+    },
+    {
+      "group": "Hydraulics, Sewers & Waste",
+      "feature": "Daily Water Supply & Vault Storage",
+      "vanilla": "~75 NPCs (~2,250 L/d \u00b7 1 well)",
+      "expanded": "10,000 people \u00b7 2.76M L/d \u00b7 19,100 m\u00b3",
+      "factor": "133\u00d7 pop",
+      "anchor": "1.1 Olympic pools/day supply \u00b7 7.6 Olympic pools siege vault (39.6 d)",
+      "camera_note": "5.74\u00d7 safety margin above 482,000 L/day total human + livestock demand."
+    },
+    {
+      "group": "Hydraulics, Sewers & Waste",
+      "feature": "Sub-Surface Vaulted Sewers & Drop-Shafts",
+      "vanilla": "0 sewers \u00b7 0 drop-manholes",
+      "expanded": "5 stone trunks \u00b7 4 drop-shafts (21\u201346 m)",
+      "factor": "New Civil Layer",
+      "anchor": "DM-02 drops deeper than a 15-story building inside solid bedrock",
+      "camera_note": "Steep 12\u201325% cliffs explain why Whiterun has NO navigable Ratway (unlike Riften)."
+    },
+    {
+      "group": "Hydraulics, Sewers & Waste",
+      "feature": "Municipal Solid Waste Metabolism",
+      "vanilla": "0 privies \u00b7 0 waste removal",
+      "expanded": "41.0 t/day (14,380 t/yr) \u00b7 5 streams",
+      "factor": "Zero-Waste Loop",
+      "anchor": "~82 two-horse wagon loads EVERY DAY (18 pre-dawn gong-farmer carts)",
+      "camera_note": "100% recycled into farm fertilizer, potash lye, fullers' ammonia & slag roads."
+    }
+  ],
+  "script_assistant_cues": {
+    "scale": {
+      "title": "Vanilla vs. Expanded \u00b7 Breaking Game Compression",
+      "shorts_hook": "In Skyrim, the White River is barely wider than a two-lane driveway. Scale Whiterun up for 10,000 real people\u2014and everything changes.",
+      "shorts_script": "In vanilla Skyrim, Whiterun fits inside just two soccer fields. You can jog from the front gate to Dragonsreach in ninety seconds, and the White River is ten meters wide\u2014you could skip a rock across it. Watch what happens when we keep the exact same hillside proportions, just scaled up 5.5 times for ten thousand real residents. Suddenly Dragonsreach towers 126 meters above the gate\u2014higher than Edinburgh Castle Rock. The White River widens to 58 meters, big enough to float logging rafts down from Riverwood. And the water dropping off that cliff hits fifteen bar of pressure\u2014strong enough to explode medieval wooden pipes.",
+      "doc_beat": "Video games compress geography so players don't spend twenty minutes walking to the market. At true door-height scale, vanilla Whiterun's walled bluff covers just 1.52 hectares\u2014barely two football pitches\u2014and the White River beside Honningbrew is a ten-meter creek. When we enlarge the exact Skyrim topography uniformly by 5.54\u00d7 on every axis, the silhouette stays instantly recognizable, yet the engineering reality transforms overnight: the bluff rises 126 meters, the White River opens into a 58-meter timber corridor, and a town of 10,000 people needs 19,100 cubic meters of hidden reservoirs just to survive a siege.",
+      "graphic_callout": "SPLIT-SCREEN SCALE BAR: White River 10 m \u2192 58 m (5.54\u00d7) | Bluff Area 1.52 ha \u2192 46.9 ha (30.7\u00d7) | Pipe Head 2.7 bar \u2192 15.1 bar BURST",
+      "comment_shield": "Why 5.54\u00d7 and not 10\u00d7? At 5.54\u00d7, Whiterun's 46.9-hectare bluff lands squarely beside real medieval northern capitals like Tallinn (42 ha) and Edinburgh Castle Rock (+120 m)\u2014large enough for 10,000 people without turning the street climb into a sheer mountain.",
+      "discussion_prompt": "Which scale shock surprised you most\u2014the 58-meter White River or the 40-story climb to Dragonsreach? Drop your guess for Riften's true size below."
+    },
+    "master": {
+      "title": "The Invisible Engine \u00b7 Four Segregated Water Circuits",
+      "shorts_hook": "Everyone notices Dragonsreach's waterfalls\u2014almost nobody asks where 2.7 million liters of water come from on top of a dry tundra hill.",
+      "shorts_script": "Whiterun sits on a rock outcrop in the middle of a cold northern plain, yet water pours endlessly out of Dragonsreach's summit. How? A pressurized geothermal artesian fault rising straight up through fractured granite at 32 liters every second\u2014more than an Olympic swimming pool every single day. Instead of mixing drinking water with forge runoff, Whiterun's engineers split that spring into four separate circuits: sealed drinking mains, a warm civic cascade for the Gildergreen, an industrial forge canal, and a 49-kilowatt mill-leat tapping the White River rapids.",
+      "doc_beat": "Every great medieval city is first and foremost a hydraulic machine. Before placing a single tavern or city wall, our Layer 2 watershed solves Whiterun's greatest lore riddle: why water flows down from the very top of an isolated hill. Tapping a pressurized 12\u00b0C artesian fault at +166 meters yields 2.76 million liters a day\u2014nearly six times what 10,000 residents and 1,800 animals drink. That surplus feeds the iconic waterfalls while 19,100 cubic meters of rock-cut cisterns beneath the bluff guarantee nearly forty days of siege autonomy.",
+      "graphic_callout": "FLOW COUNTER: 32.0 L/s Artesian Supply (5.74\u00d7 Margin) | 19,100 m\u00b3 Siege Cisterns (39.6 Days) | 50.4 kW Hydropower",
+      "comment_shield": "Yes\u2014we mapped the exact forked Whiterun Creek from Skyrim's heightmap! Both the West and East bluff waterfalls reunite south of the walls and meet the White River at the exact Y-confluence north of Honningbrew.",
+      "discussion_prompt": "Could an army actually starve Whiterun out of water during a siege\u2014or do those 39.6-day subterranean cisterns make the hill unbreakable?"
+    },
+    "quality": {
+      "title": "Water Purity Law \u00b7 Protecting Honningbrew Meadery",
+      "shorts_hook": "Put Whiterun's tanneries or sewers in the wrong spot, and you poison Skyrim's most famous meadery.",
+      "shorts_script": "In medieval cities, water law was life-or-death law. Whiterun's bluff enforces a strict four-tier purity cascade from top to bottom. Class One at the summit is sealed drinking water only\u2014wash a horse near an intake and you lose a hand. Class Two is the warm civic cascade around the Gildergreen. Class Three powers Warmaiden's smithies on the western cliff. And Class Four\u2014slaughterhouses, tanneries, and sewer outfalls\u2014is legally exiled downstream of the Y-confluence so not one drop of urban runoff ever touches Honningbrew Meadery's brewing water.",
+      "doc_beat": "Medieval municipal charters obsessed over upstream versus downstream zoning\u2014and Whiterun's geography makes those ordinances visible from the sky. By tracing the real DEM gradient from Dragonsreach to the White River, we enforce four legally segregated purity tiers. Crucially, because Honningbrew Meadery draws clean spring and upper-river water south of the Y-confluence, all heavy slaughtering, tanning, compost beds, and sewer settling lagoons are pushed strictly north and downstream of the confluence.",
+      "graphic_callout": "4-CLASS WATER LAW: I Potable (Sealed) \u2192 II Civic/Thermal \u2192 III Forges \u2192 IV Downstream Reed Lagoons (Below Honningbrew)",
+      "comment_shield": "Fan overlay check: pause right here and compare our forked creek against the vanilla world map. Honningbrew sits south of the Y-confluence, which is why our sewer interceptor deliberately bypasses the creek altogether.",
+      "discussion_prompt": "Wait\u2014if Maven Black-Briar wanted to sabotage Honningbrew in real life, wouldn't bribing one sewer gatekeeper upstream be way faster than sending skeevers?"
+    },
+    "pressure": {
+      "title": "The 15-Bar Pipe Bomb \u00b7 Why Four Castella Save the City",
+      "shorts_hook": "Scale Whiterun to realistic height and a single drinking-water pipe from Dragonsreach to the stables turns into a medieval bomb.",
+      "shorts_script": "Here's a physics trap nobody talks about in fantasy worldbuilding. From Dragonsreach's summit spring down to Whiterun Stables is a 154-meter vertical drop. Run one unbroken pipe down that hill and gravity builds 15.1 bar\u2014over 219 PSI\u2014stronger than a modern fire engine pump. Medieval bored-larch and clay pipes burst around 3.5 bar. So Whiterun steals a Roman superpower: four vented stone pressure-break towers called Castella Aquae. At every terrace, water drops into open air, resetting pressure back to zero so every single neighborhood fountain stays safely between 0.8 and 3.2 bar.",
+      "doc_beat": "When you enlarge a fantasy hill by 5.5 times, gravity stops being decorative and becomes destructive. An unbroken water main spanning the 153.8-meter drop from summit to stables would generate 15.08 bar of static head\u2014shattering timber or terracotta conduits within seconds. Following classical Roman urban hydraulics, four atmospheric Castella Aquae step the hydraulic grade line down in four controlled stages, guaranteeing that every one of our 13 neighborhood standpipes operates strictly downhill in the 0.78\u20133.21 bar safe window.",
+      "graphic_callout": "SAW-TOOTH HGL GRAPH: Unbroken Pipe = 15.1 bar (BURST!) vs. 4 Castella Aquae = 0.78\u20133.21 bar Safe Zone",
+      "comment_shield": "Notice how every single standpipe sits inside a 120-meter walking and bucket-brigade fire radius\u2014nobody hauls heavy water buckets uphill more than a city block.",
+      "discussion_prompt": "Should we give these four Roman-style Castella Aquae dramatic Nordic stone water-towers on Layer 3, or hide them seamlessly inside the terrace walls?"
+    },
+    "catchments": {
+      "title": "Spring Snowmelt \u00b7 Reading the Hill's Natural Watersheds",
+      "shorts_hook": "Every April in Skyrim, months of winter snow melt at once\u2014and Whiterun's own hill turns into four giant storm funnels.",
+      "shorts_script": "We ran real watershed math straight over Skyrim's terrain heightmap to see where every raindrop actually goes. Turns out Whiterun doesn't drain evenly\u2014it splits into four distinct storm basins. That explains why the vanilla twin waterfalls sit right where they do on the south cliff, and why a muddy spring thaw would flood the lower market if engineers didn't intercept storm runoff at the terrace rims and route it into stone culverts before it turns the stables road into a swamp.",
+      "doc_beat": "Before designing a single street gutter, civil engineers map natural drainage divides. Running flow-direction analysis directly on Whiterun's DEM reveals four distinct catchment sub-basins\u2014proving that the game's famous twin southern falls and western drawbridge ravine sit on genuine natural runoff saddles. During the spring thaw, when the White River surges to 14 cubic meters per second, these four basins dictate where retaining walls need weep-holes and where storm catch-basins must intercept meltwater.",
+      "graphic_callout": "4 DEM STORM BASINS: Exact Flow-Accumulation Sub-Basins Computed Directly from Skyrim's Heightmap",
+      "comment_shield": "Zero artistic guessing here\u2014those four colored polygons were computed algorithmically from pixel-level slope vectors on the seamless exterior DEM.",
+      "discussion_prompt": "Would you want to see a Spring Mud Season episode showing how 10,000 residents survive Whiterun's April snowmelt?"
+    },
+    "thermal": {
+      "title": "Defeating -15\u00b0C \u00b7 The Gildergreen Geothermal Secret",
+      "shorts_hook": "How does a giant pink cherry-blossom tree bloom in the middle of freezing -15\u00b0C Skyrim winters? Look under its roots.",
+      "shorts_script": "Why doesn't the Gildergreen freeze solid in the dead of a Nordic winter\u2014and why don't Whiterun's pipes burst into ice blocks? Look at the geology: Whiterun's summit spring isn't rainwater, it's a 12-degree Celsius lightly geothermal artesian fault. Fourteen liters of warm mineral water circle the Gildergreen's stone basin every second, creating a frost-free +4\u00b0C root halo even when the White River freezes 60 centimeters thick\u2014turning the frozen river into a winter ice-harvest quarry for the city's beer and food cellars.",
+      "doc_beat": "Lore tells us the Gildergreen is sacred to Kynareth; engineering shows how the city keeps it alive in a sub-arctic climate. Because the pressurized fault spring emerges year-round at 12\u00b0C, burying our larch drinking mains 1.1 meters deep keeps all 13 standpipes flowing without freezing. Meanwhile, routing 14 liters per second of warm overflow around the Wind District plaza creates a +4\u00b0C thermal microclimate around the Gildergreen\u2014even as crews cut 40-to-60-centimeter blocks of clear river ice from the frozen White River below to pack Whiterun's summer cold-storage vaults.",
+      "graphic_callout": "WINTER THERMAL SPLIT: Air -15\u00b0C | White River Ice Harvest (40\u201360 cm) | Gildergreen Warm Halo (+4\u00b0C) | Pipes +10\u00b0C Unfrozen",
+      "comment_shield": "This bridges lore and science without replacing magic\u2014Kynareth's sacred tree thrives on the exact thermal spring that founded the city in the First Era.",
+      "discussion_prompt": "Ice harvesting on the frozen White River in winter\u2014should we build giant timber ice-houses by the River Gate on Layer 4?"
+    },
+    "sewers": {
+      "title": "Why Whiterun Has No 'Ratway' \u00b7 Setting Up Riften",
+      "shorts_hook": "Ever wonder why Riften has a massive underground sewer city\u2014the Ratway\u2014while Whiterun has almost nothing underneath it? Gravity is the answer.",
+      "shorts_script": "In Skyrim, Riften hides an entire criminal underworld inside wide, navigable tunnels called the Ratway. Whiterun doesn't\u2014and real civil engineering proves why! Whiterun sits on a steep granite bluff with cliffs plunging 42 percent. Build a smooth walk-in sewer down that hill and storm water hits ten meters per second\u2014shredding stone masonry like a sandblaster. So Whiterun's engineers built tight, non-navigable vaulted stone culverts at a gentle two-percent grade, linked by four vertical baffled drop-manholes up to 46 meters deep\u2014deeper than a 15-story building\u2014with iron security grates blocking every outfall. Save the spooky navigable sewers for flat, marshy Riften.",
+      "doc_beat": "Every fan asks what lies beneath Whiterun\u2014and the topography gives us a brilliant contrast that foreshadows Riften. Because Whiterun's southern bluff drops 48 meters in just 115 meters, straight tunnels would trigger destructive supercritical flow. Instead, engineers cut five compact vaulted stone culverts held to 1.5\u20133.1% self-cleansing grades, plunging vertically through four stepped granite drop-manholes and scoured twice daily at 05:30 and 21:00 by 14-liter-per-second bronze flushing sluices. At the cliff toe, a 625-meter contour interceptor tunnels ten meters under the southeastern ridge to discharge into reed bio-filtration lagoons strictly downstream of Honningbrew. No navigable tunnels, no stagnant backwater\u2014and no Ratway.",
+      "graphic_callout": "WHITERUN vs. RIFTEN: Steep 12\u201325% Bluff \u2192 Compact Drop-Shaft Culverts (No Ratway) | Flat <0.5% Lake Marsh \u2192 Wide Silted Ratway Canals",
+      "comment_shield": "Look at the bottom street cutaway: pressurized drinking pipes sit strictly ABOVE the vaulted stone sewer inside puddled clay\u2014the exact rule that stopped medieval cities from poisoning their own water.",
+      "discussion_prompt": "When we eventually engineer Riften's Ratway on flat Lake Honrich, how disgusting do you think those stagnant canal-sewers are going to get?"
+    },
+    "waste": {
+      "title": "41 Tons a Day \u00b7 Whiterun's Pre-Dawn Zero-Waste Economy",
+      "shorts_hook": "Ten thousand residents and 1,800 horses produce 41 TONS of waste every single day. Where does it go when nobody has plastic garbage trucks?",
+      "shorts_script": "If you think medieval cities just dumped everything in the street, Whiterun's math will blow your mind. Ten thousand people plus 1,800 horses generate 41 tons of solid waste every single day\u2014over eighty full wagon-loads. Nothing goes to waste because every stream is worth coin. Between 2:00 and 5:30 AM, eighteen gong-farmer honey-carts empty 450 stone-lined cesspits and haul twelve tons of night-soil to downwind compost windrows feeding 220 hectares of farms. Empty grain wagons back-haul 18.5 tons of stable manure. Dry ash-houses turn hearth soot into potash soap, alley urine vats supply wool fullers, and Warmaiden's iron slag paves the muddy stables road!",
+      "doc_beat": "Modern cities pay to throw waste away; a pre-industrial city of 10,000 runs a circular economy where waste is raw material. Across five segregated streams totaling 14,380 tons per year, Whiterun keeps human solids completely out of the storm sewers. Under strict pre-dawn curfew, licensed gong-farmers haul night-soil out to 3.8 hectares of aerobic compost windrows downstream of Honningbrew; returning farm carts clear four walled livestock middens; fireproof ash-houses supply potash lye for soap and glass; heavy slaughter is banished to the downstream SE shambles; and crushed forge slag stabilizes the winter freight road.",
+      "graphic_callout": "5-STREAM CIRCULAR METABOLISM: 12 t Night-Soil + 18.5 t Manure + 4.2 t Potash Ash + 2.8 t Offal/Urine + 3.5 t Slag = 41.0 TONS/DAY",
+      "comment_shield": "Zero medieval mythologizing here\u2014pre-dawn gong-farmers, back-hauling farm wagons, dry potash ash-houses, and fullers' urine vats are all straight out of documented European medieval city charters.",
+      "discussion_prompt": "Would you take the night-shift gong-farmer job in Whiterun? Historically they were paid triple a normal laborer's wage\u2014still worth it?"
     }
   }
 }

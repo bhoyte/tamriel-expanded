@@ -2,9 +2,10 @@
   "version": 1,
   "study": "whiterun-approach",
   "masterplan_2d": {
-    "version": "1.0-layer2-hydrology",
-    "date": "2026-12-14",
-    "status": "layer_1_locked_layer_2_hydrology_ready_for_review",
+    "version": "2.1-layer2-scale-lab-script-studio",
+    "date": "2026-12-15",
+    "status": "layers_1_and_2_locked_building_layer_3_fortifications_and_terraces",
+    "layer_2_script_assistant": "wiki/layer2_script_assistant.md",
     "layer_1_spec": "state/layer1_base.json",
     "layer_1_viewer": "pipeline/urban/Whiterun-Layer1-Base.html",
     "layer_1_notes": "wiki/layer1_base.md",

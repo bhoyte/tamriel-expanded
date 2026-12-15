@@ -11,7 +11,7 @@ We are building Whiterun **one engineered 2D layer at a time** at strict `1:1:1`
 | Layer | Status | Spec & Notes | Generator |
 | :--- | :--- | :--- | :--- |
 | **Layer 1 · Bare Expanded Land Base** | Locked | [layer1_base.json](state/layer1_base.json) · [layer1_base.md](wiki/layer1_base.md) | [build_layer1_base.py](tools/build_layer1_base.py) |
-| **Layer 2 · Hydrology, Pressure & Sanitation** | Ready for Review | [layer2_hydrology.json](state/layer2_hydrology.json) · [layer2_hydrology.md](wiki/layer2_hydrology.md) | [build_layer2_hydrology.py](tools/build_layer2_hydrology.py) |
+| **Layer 2 v2.1 · Water, Sewers, Waste & Script Studio** | Locked | [layer2_hydrology.json](state/layer2_hydrology.json) · [layer2_hydrology.md](wiki/layer2_hydrology.md) · [Script Assistant](wiki/layer2_script_assistant.md) | [build_layer2_hydrology.py](tools/build_layer2_hydrology.py) |
 | **Shared DEM Waterway Extractor** | Locked | Exact forked Whiterun Creek + Y-confluence + `50–68 m` White River | [whiterun_hydro_mask.py](tools/whiterun_hydro_mask.py) |
 | **Layers 3–8** | Queued | Defense & Terraces → Conveyance & Hoists → Metabolism → Burgage Housing (10k math) → Amenities → Hinterland | — |
 
@@ -22,7 +22,7 @@ Interactive HTML dashboards and rendered PNG review plates live locally under `p
 * **Local interactive atlases:**
   * `pipeline/urban/Whiterun-Layer1-Base.html`
   * `pipeline/urban/Whiterun-Layer2-Hydrology.html`
-* **Private on-the-go Drive mirror (owner-only):** https://drive.google.com/drive/folders/1t6K7LgbxDKC3E5fUCzgX4qQTG9CgfhM5 (contains the 10 high-res PNG review plates for mobile swiping + both self-contained offline HTML dashboards).
+* **Private on-the-go Drive mirror (owner-only):** https://drive.google.com/drive/folders/1t6K7LgbxDKC3E5fUCzgX4qQTG9CgfhM5 (contains the 15 high-res PNG review plates for mobile swiping + both self-contained offline HTML dashboards).
 
 ### Rebuild Locally
 
