@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonsreach · Timber and stone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#143934;font:16px/1.52 system-ui,sans-serif;--stroke:#b8b19c}
+header,main,footer{width:min(93%,1480px);margin:auto}
+header,footer,nav,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--stroke)}
+footer{border-top:1px solid var(--stroke);font-size:14px;border-bottom:0}a{color:inherit;text-underline-offset:4px}
+small{color:#965024;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.135em}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:4%;align-items:start;padding:22px 0 27px}
+h1,h2{font:normal clamp(36px,4vw,60px)/1.06 Georgia,serif;margin:7px 0 18px}
+h2{font-size:24px;margin:21px 0 10px}
+p{max-width:51ch;margin:10px 0 16px}
+nav{gap:7px}
+button{font:600 14px system-ui;background:none;color:inherit;border:1px solid var(--stroke);padding:10px 13px;border-radius:3px;cursor:pointer}
+button:hover{background:#eae1d0}button[aria-pressed=true],#play{background:#143934;color:white;border-color:#143934}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b26d29;outline-offset:2px}
+figure{margin:0;display:grid;justify-items:center;position:sticky;top:12px;gap:12px}
+#scene,video{aspect-ratio:9/16;width:min(100%,max(260px,calc(56.25vh - 109px)));position:relative;overflow:hidden;background:#303932}
+#scene.wide{width:100%;aspect-ratio:16/9}
+#scene{cursor:ew-resize;touch-action:pan-y;--pos:0%;user-select:none}
+#scene img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#line{position:absolute;left:var(--pos);top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 5px #0007}
+#line:after{content:'↔';display:grid;place-items:center;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);background:#fff;color:#143934;width:28px;height:28px;border-radius:50%}
+.controls{flex-wrap:nowrap;width:min(100%,610px);font-size:13px}
+.controls input{min-width:0;flex:1;accent-color:#16463e;cursor:ew-resize}
+.controls button{font-size:13px;padding:6px 10px}
+[hidden]{display:none!important}
+#caption{font-size:15px;min-height:3em}
+#note{border-top:1px solid var(--stroke);padding:14px 0 0;font-size:14px}
+#full{font-size:14px}
+@media(max-width:850px){main{display:block}figure{position:static}#scene,video{width:min(100%,33vh)}aside{margin-top:20px}header{font-size:14px}button{padding:9px}}
+</style>
+<header><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; · &nbsp; Cloud District</small>
+<nav><a href="../../Whiterun-Set.html">Set desk</a> · <a href="Dragonsreach.html">Earlier study</a> · <a href="../Whiterun-Weather02.blend">Blender scene</a></nav></header>
+<main>
+<figure>
+<div id="scene"><img id="new" alt="Weathered Dragonsreach"><img id="old" alt="Earlier architectural pass"><span id="line" hidden></span></div>
+<div class="controls"><button id="before">Earlier</button><input id="split" type="range" min="0" max="100" value="0" aria-label="Earlier frame coverage"><button id="after">Weathered</button></div>
+<video id="clip" hidden muted playsinline controls preload="metadata" src="Dragonsreach-Weather-3s.mp4"></video>
+<a id="full" target="_blank">Full resolution ↗</a>
+</figure>
+<aside>
+<small>Materials &nbsp; / &nbsp; 02</small>
+<h1>Dragonsreach</h1>
+<p>Drag across the frame to compare the two builds. The cameras match. Look for the grain turning along the bridge arches and the change in stonework near the water.</p>
+<nav><button id="play">▶ Play the 3-second cut</button><button id="half">Split view</button></nav>
+<h2>Vertical frames</h2><nav id="tall"></nav>
+<h2>Across the hill</h2><nav id="land"></nav>
+<p id="caption" aria-live="polite"></p>
+<div id="note"><small>From the set</small><p>The roofline stays close to the survey. The last pass used simplified finishes. This one adds textured timber, tarnished fittings, broken bedrock, loose stone and planting. The sky and direction of the light also changed.</p>
+<a href="Dragonsreach-Weather-3s.mp4">Open the silent cut</a> · <a href="../../../../wiki/dragonsreach_weather.md">Production notes</a></div>
+</aside>
+</main>
+<footer>Private design review · 1080 × 1920 vertical and 1920 × 1080 landscape<a href="https://polyhaven.com/license">Poly Haven · CC0 surface maps and lighting</a></footer>
+<script>
+const $=s=>document.querySelector(s),scene=$('#scene'),split=$('#split'),clip=$('#clip');
+const shots=[
+ ['PORTRAIT','Head-on','The pale edge of the roof catches the sun while rain darkens the recessed bays.'],
+ ['QUARTER','Hillside','Follow the ledges from the rough ground up into the dressed foundation stones.'],
+ ['RIBS','Bridge','Check the hook at the ridge, the interlace, the stair lamps and the chipped coping.'],
+ ['ASCENT','Ascent','Watch the contrast between the ground, high stair and entry portal.'],
+ ['CITY','City','See how the new finish reads above the pink canopy. The lower city remains at wide-shot detail.'],
+ ['FRONT','Elevation','Check the width of the wings and the shadow behind the timber crown.'],
+ ['CROWN','Crown','The gate, tree court and hall share a single skyline.'],
+ ['SE','Southeast','Inspect the long return of the stone keep above the hillside.']
+];
+let current=0;
+function wipe(x){
+ split.value=x;scene.style.setProperty('--pos',split.value+'%');
+ $('#line').hidden=split.value==0||split.value==100;
+ split.setAttribute('aria-valuetext',split.value+'% earlier frame');
+ $('#full').href=split.value==100?$('#old').src:$('#new').src;
+ $('#full').textContent=split.value==100?'Earlier frame ↗':'Weathered frame ↗';
+}
+function choose(i){
+ current=i;const [key,name,note]=shots[i];
+ clip.pause();clip.hidden=true;scene.hidden=false;$('.controls').hidden=false;
+ scene.classList.toggle('wide',i>=5);
+ $('#new').src='Weather02-'+key+'.png';$('#old').src='Reach02-'+key+'.png';
+ $('#new').alt=name+' · weathering pass';$('#old').alt=name+' · early architecture';
+ $('#caption').textContent=note;
+ for(const b of document.querySelectorAll('[data-key]'))b.setAttribute('aria-pressed',b.dataset.key===key);
+ wipe(split.value);
+ history.replaceState(null,'','#'+key)
+}
+for(const [i,[key,name]] of shots.entries()){
+ const b=document.createElement('button');b.textContent=name;b.dataset.key=key;
+ b.onclick=()=>{choose(i);if(innerWidth<=850)scene.scrollIntoView({block:'start'})};
+ $(i<5?'#tall':'#land').append(b);
+}
+split.oninput=()=>wipe(split.value);
+$('#before').onclick=()=>wipe(100);$('#after').onclick=()=>wipe(0);
+$('#half').onclick=()=>{choose(current);wipe(50);if(innerWidth<=850)scene.scrollIntoView()};
+function drag(e){let r=scene.getBoundingClientRect();wipe(Math.round((e.clientX-r.x)/r.width*100))}
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag(e)};
+scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))drag(e)};
+$('#play').onclick=()=>{
+ scene.hidden=true;$('.controls').hidden=true;clip.hidden=false;clip.currentTime=0;clip.play();
+ $('#full').href=clip.src;$('#full').textContent='Open the cut ↗';
+ $('#caption').textContent='Three still frames at 30 fps. The hall, bridge and city appear in that order.';
+ if(innerWidth<=850)clip.scrollIntoView()
+};
+choose(Math.max(0,shots.findIndex(s=>s[0]===location.hash.slice(1))));
+</script>
+</html>

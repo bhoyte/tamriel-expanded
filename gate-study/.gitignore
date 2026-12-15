@@ -1,0 +1,7 @@
+out/
+__pycache__/
+.env
+.env.*
+*.blend1
+*.pyc
+.local-keys/

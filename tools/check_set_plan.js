@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const config=require('../production/whiterun.json');
+const index=require('../pipeline/set/coverage.json');
+const desk=require('./set_plan.js');
+const api=desk(config,index);
+for(const k of Object.keys(config.episodes)){
+ const p=api.preset(k),s=api.scope(p);
+ assert.equal(Object.keys(s.rows).length,121);
+ assert.equal(api.brief(p),api.brief(JSON.parse(JSON.stringify(p))));
+ for(const r of Object.values(s.rows))assert.ok(r.need>=0&&r.need<=3);
+}
+const one=api.preset('single'),s=api.scope(one);
+assert.deepEqual(s.close,['D08']);
+assert.equal(Object.values(s.rows).filter(r=>r.need).length,9);
+assert.equal(api.scope(api.preset('freight')).rows.H08.need,2);
+assert.equal(api.scope(api.preset('skyline')).close.length,0);
+const many=api.preset('freight');
+assert.equal(api.scope(many).close.length,3);
+many.pins.D08=1;
+assert.equal(api.scope(many).rows.D08.need,3);
+many.pins.K01=3;
+assert.equal(api.scope(many).rows.K02.need,2);
+assert.equal(api.scope(many).rows.A02.need,1);
+assert.throws(()=>api.scope({...many,pins:{Z22:3}}));
+assert.throws(()=>api.scope({...one,revision:'old'}));
+assert.throws(()=>api.scope({...one,cameras:['SW','GATE']}));
+const approved=structuredClone(config);
+approved.production.D08={level:3,views:['SW']};
+assert.deepEqual(desk(approved,index).scope(one).rows.D08.recheck,['GATE']);
+approved.production.D08.views.push('GATE');
+assert.ok(!desk(approved,index).scope(one).work.some(r=>r.id==='D08'));
+console.log('Verified preset plans, single frame, saved plan validation, eight-neighbor edge, review and promotion rules.');

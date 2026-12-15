@@ -1,0 +1,1146 @@
+{
+  "version": "1.0",
+  "layer": "Layer 2 \u00b7 Hydrology, Artesian Watershed, Potable Supply, Stormwater & Sanitation",
+  "updated": "2026-12-14",
+  "built_on_layer_1_scale": {
+    "strict_uniform_xyz_m_per_su": 1.2,
+    "buildings_on_layer": 0
+  },
+  "source_aquifer": {
+    "type": "Pressurized, lightly geothermal artesian fault spring",
+    "springhead_xy_su": [
+      620,
+      580
+    ],
+    "springhead_z_m": 166.0,
+    "nominal_flow_lps": 32.0,
+    "seasonal_range_lps": [
+      28.0,
+      38.0
+    ],
+    "water_temp_c": 12.0,
+    "total_vaulted_storage_m3": 19100,
+    "siege_autonomy_days": 39.6,
+    "gildergreen_thermal_effect": "Continuous 14 L/s lightly warm (~10\u00b0C) mineral spring circulation around the Gildergreen basin maintains a +4\u00b0C frost-free root microclimate even in -15\u00b0C Skyrim winters."
+  },
+  "water_mass_balance_daily": {
+    "supply_nominal_l_per_day": 2764800,
+    "demand_human_potable_l": 300000,
+    "demand_livestock_1800_head_l": 72000,
+    "demand_crafts_baths_brewing_l": 110000,
+    "total_consumptive_l_per_day": 482000,
+    "consumptive_lps": 5.58,
+    "cascade_flushing_hydropower_lps": 26.42,
+    "safety_margin_ratio": 5.74
+  },
+  "pressure_engineering_proof": {
+    "unbroken_summit_to_stables_drop_m": 153.8,
+    "unbroken_static_pressure_bar": 15.08,
+    "medieval_larch_pipe_burst_limit_bar": 3.5,
+    "solution": "4 vented atmospheric Castella Aquae (C1 @ 158 m, C2 @ 126 m, C3 @ 100 m, C4 @ 44 m) reset static pressure to 0 bar every 25-55 m drop, keeping all 13 standpipe mains safely at 0.8-3.1 bar."
+  },
+  "night_soil_nutrient_balance": {
+    "daily_collectable_tons": 12.0,
+    "annual_compost_tons": 4380,
+    "fertilizable_farmland_ha": 220,
+    "collection_method": "Stone-lined rear yard cesspits emptied pre-dawn to SE downwind composting beds; zero dumping into potable catchments."
+  },
+  "castella": [
+    {
+      "id": "C1",
+      "name": "C1 \u00b7 Summit Artesian Head-Tank & Siege Vault",
+      "xy": [
+        590,
+        545
+      ],
+      "ground_z_m": 154.0,
+      "head_z_m": 158.0,
+      "volume_m3": 15000,
+      "inflow_lps": 32.0,
+      "temp_c": 12.0,
+      "role": "Twin open settling basins above vaulted rock-cut siege cisterns (30-day reserve for 10,000 + livestock). Feeds Summit kitchens & drops 30 m to C2 via baffled rock drop-shaft."
+    },
+    {
+      "id": "C2",
+      "name": "C2 \u00b7 Upper Wind Relay & Healing Castellum",
+      "xy": [
+        505,
+        460
+      ],
+      "ground_z_m": 122.9,
+      "head_z_m": 126.0,
+      "volume_m3": 1800,
+      "inflow_lps": 28.0,
+      "temp_c": 11.5,
+      "role": "Breaks 32 m vertical head back to 0 bar (atmospheric weir). Feeds sealed Wind District potable mains (West, East, Healing Sanctuary) at safe 0.9\u20132.2 bar and overflows to the Gildergreen Geothermal Basin."
+    },
+    {
+      "id": "C3",
+      "name": "C3 \u00b7 Plains Distribution Head-Tank",
+      "xy": [
+        485,
+        258
+      ],
+      "ground_z_m": 101.5,
+      "head_z_m": 100.0,
+      "volume_m3": 1400,
+      "inflow_lps": 12.0,
+      "temp_c": 10.5,
+      "role": "Resets 26 m drop from C2 back to 0 bar on the upper Plains terrace lip. Guarantees 0.9\u20133.0 bar gravity pressure across all Plains standpipes, Market Wellhead & fire cisterns."
+    },
+    {
+      "id": "C4",
+      "name": "C4 \u00b7 Lower Apron & Valley Relay Cistern",
+      "xy": [
+        172,
+        -12
+      ],
+      "ground_z_m": 22.1,
+      "head_z_m": 38.0,
+      "volume_m3": 900,
+      "inflow_lps": 5.0,
+      "temp_c": 9.5,
+      "role": "Stepped baffled drop from C3 breaks 62 m head back to 0 bar at the SW bluff foot, feeding the Stables Caravanserai & Extramural Lower Town standpipes at safe 1.0\u20133.2 bar."
+    }
+  ],
+  "standpipes": [
+    {
+      "id": "SP-01",
+      "name": "Summit Court & Kitchen Fountain",
+      "parent": "C1",
+      "xy": [
+        655,
+        625
+      ],
+      "ground_z_m": 150.0,
+      "head_z_m": 158.0,
+      "static_drop_m": 8.0,
+      "pressure_bar": 0.78,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-02",
+      "name": "Healing Sanctuary Cistern",
+      "parent": "C2",
+      "xy": [
+        425,
+        385
+      ],
+      "ground_z_m": 106.5,
+      "head_z_m": 126.0,
+      "static_drop_m": 19.5,
+      "pressure_bar": 1.91,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-03",
+      "name": "Wind West Terrace Fountain",
+      "parent": "C2",
+      "xy": [
+        310,
+        365
+      ],
+      "ground_z_m": 111.6,
+      "head_z_m": 126.0,
+      "static_drop_m": 14.4,
+      "pressure_bar": 1.41,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-04",
+      "name": "Wind East Ridge Fountain",
+      "parent": "C2",
+      "xy": [
+        615,
+        310
+      ],
+      "ground_z_m": 115.6,
+      "head_z_m": 126.0,
+      "static_drop_m": 10.4,
+      "pressure_bar": 1.02,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-05",
+      "name": "Wind Central Plaza Tap",
+      "parent": "C2",
+      "xy": [
+        415,
+        295
+      ],
+      "ground_z_m": 114.3,
+      "head_z_m": 126.0,
+      "static_drop_m": 11.7,
+      "pressure_bar": 1.15,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-06",
+      "name": "Plains Market Wellhead",
+      "parent": "C3",
+      "xy": [
+        477,
+        144
+      ],
+      "ground_z_m": 89.1,
+      "head_z_m": 100.0,
+      "static_drop_m": 10.9,
+      "pressure_bar": 1.07,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-07",
+      "name": "Plains SE Terrace Standpipe",
+      "parent": "C3",
+      "xy": [
+        545,
+        85
+      ],
+      "ground_z_m": 90.2,
+      "head_z_m": 100.0,
+      "static_drop_m": 9.8,
+      "pressure_bar": 0.96,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-08",
+      "name": "Plains Central Spine Standpipe",
+      "parent": "C3",
+      "xy": [
+        385,
+        115
+      ],
+      "ground_z_m": 82.0,
+      "head_z_m": 100.0,
+      "static_drop_m": 18.0,
+      "pressure_bar": 1.77,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "SP-09",
+      "name": "Plains Gate-Ward Standpipe",
+      "parent": "C3",
+      "xy": [
+        285,
+        138
+      ],
+      "ground_z_m": 67.4,
+      "head_z_m": 100.0,
+      "static_drop_m": 32.6,
+      "pressure_bar": 3.2,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-10",
+      "name": "Plains SW Quarter Standpipe",
+      "parent": "C3",
+      "xy": [
+        340,
+        40
+      ],
+      "ground_z_m": 74.5,
+      "head_z_m": 100.0,
+      "static_drop_m": 25.5,
+      "pressure_bar": 2.5,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-11",
+      "name": "SW Apron & Stables Standpipe",
+      "parent": "C4",
+      "xy": [
+        105,
+        -20
+      ],
+      "ground_z_m": 12.2,
+      "head_z_m": 38.0,
+      "static_drop_m": 25.8,
+      "pressure_bar": 2.53,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-12",
+      "name": "South Lower Town Fountain",
+      "parent": "C4",
+      "xy": [
+        380,
+        -210
+      ],
+      "ground_z_m": 5.3,
+      "head_z_m": 38.0,
+      "static_drop_m": 32.7,
+      "pressure_bar": 3.21,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-13",
+      "name": "SE Lower Town Fountain",
+      "parent": "C4",
+      "xy": [
+        635,
+        -180
+      ],
+      "ground_z_m": 27.9,
+      "head_z_m": 38.0,
+      "static_drop_m": 10.1,
+      "pressure_bar": 0.99,
+      "walk_radius_m": 120,
+      "pipe_material": "Socketed glazed clay / bored larch"
+    }
+  ],
+  "potable_runs": [
+    {
+      "id": "P-C1-C2",
+      "from": "C1",
+      "to": "C2",
+      "kind": "drop_shaft",
+      "pts": [
+        [
+          590,
+          545
+        ],
+        [
+          545,
+          500
+        ],
+        [
+          505,
+          460
+        ]
+      ],
+      "drop_m": 32.0,
+      "max_bar": 0.0,
+      "spec": "Baffled rock-cut stone drop-shaft (vented cascade resets pressure to 0 bar)"
+    },
+    {
+      "id": "P-C2-C3",
+      "from": "C2",
+      "to": "C3",
+      "kind": "drop_shaft",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          492,
+          360
+        ],
+        [
+          485,
+          258
+        ]
+      ],
+      "drop_m": 26.0,
+      "max_bar": 0.0,
+      "spec": "Vaulted masonry conduit & baffled weir into C3"
+    },
+    {
+      "id": "P-C3-C4",
+      "from": "C3",
+      "to": "C4",
+      "kind": "drop_shaft",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          340,
+          175
+        ],
+        [
+          235,
+          95
+        ],
+        [
+          172,
+          -12
+        ]
+      ],
+      "drop_m": 62.0,
+      "max_bar": 2.4,
+      "spec": "Two-stage baffled stone drop & hooped-larch trunk into C4"
+    },
+    {
+      "id": "P-C1-SP-01",
+      "from": "C1",
+      "to": "SP-01",
+      "kind": "potable_main",
+      "pts": [
+        [
+          590,
+          545
+        ],
+        [
+          655,
+          625
+        ]
+      ],
+      "drop_m": 8.0,
+      "max_bar": 0.78,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C2-SP-02",
+      "from": "C2",
+      "to": "SP-02",
+      "kind": "potable_main",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          425,
+          385
+        ]
+      ],
+      "drop_m": 19.5,
+      "max_bar": 1.91,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C2-SP-03",
+      "from": "C2",
+      "to": "SP-03",
+      "kind": "potable_main",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          310,
+          365
+        ]
+      ],
+      "drop_m": 14.4,
+      "max_bar": 1.41,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C2-SP-04",
+      "from": "C2",
+      "to": "SP-04",
+      "kind": "potable_main",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          615,
+          310
+        ]
+      ],
+      "drop_m": 10.4,
+      "max_bar": 1.02,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C2-SP-05",
+      "from": "C2",
+      "to": "SP-05",
+      "kind": "potable_main",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          415,
+          295
+        ]
+      ],
+      "drop_m": 11.7,
+      "max_bar": 1.15,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C3-SP-06",
+      "from": "C3",
+      "to": "SP-06",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          477,
+          144
+        ]
+      ],
+      "drop_m": 10.9,
+      "max_bar": 1.07,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C3-SP-07",
+      "from": "C3",
+      "to": "SP-07",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          545,
+          85
+        ]
+      ],
+      "drop_m": 9.8,
+      "max_bar": 0.96,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C3-SP-08",
+      "from": "C3",
+      "to": "SP-08",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          385,
+          115
+        ]
+      ],
+      "drop_m": 18.0,
+      "max_bar": 1.77,
+      "spec": "Socketed glazed clay / bored larch"
+    },
+    {
+      "id": "P-C3-SP-09",
+      "from": "C3",
+      "to": "SP-09",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          285,
+          138
+        ]
+      ],
+      "drop_m": 32.6,
+      "max_bar": 3.2,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-10",
+      "from": "C3",
+      "to": "SP-10",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          340,
+          40
+        ]
+      ],
+      "drop_m": 25.5,
+      "max_bar": 2.5,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C4-SP-11",
+      "from": "C4",
+      "to": "SP-11",
+      "kind": "potable_main",
+      "pts": [
+        [
+          172,
+          -12
+        ],
+        [
+          105,
+          -20
+        ]
+      ],
+      "drop_m": 25.8,
+      "max_bar": 2.53,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C4-SP-12",
+      "from": "C4",
+      "to": "SP-12",
+      "kind": "potable_main",
+      "pts": [
+        [
+          172,
+          -12
+        ],
+        [
+          380,
+          -210
+        ]
+      ],
+      "drop_m": 32.7,
+      "max_bar": 3.21,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C4-SP-13",
+      "from": "C4",
+      "to": "SP-13",
+      "kind": "potable_main",
+      "pts": [
+        [
+          172,
+          -12
+        ],
+        [
+          635,
+          -180
+        ]
+      ],
+      "drop_m": 10.1,
+      "max_bar": 0.99,
+      "spec": "Socketed glazed clay / bored larch"
+    }
+  ],
+  "open_cascades": [
+    {
+      "id": "CASC-CENTRAL",
+      "name": "Central Civic Stepped Cascade \u2192 East Fork of Whiterun Creek",
+      "flow_lps": 14.0,
+      "purity_class": "Class II Civic -> Forked Creek Tributary",
+      "pts": [
+        [
+          620,
+          580
+        ],
+        [
+          590,
+          545
+        ],
+        [
+          535,
+          495
+        ],
+        [
+          505,
+          460
+        ],
+        [
+          485,
+          400
+        ],
+        [
+          484,
+          327
+        ],
+        [
+          484,
+          225
+        ],
+        [
+          484,
+          150
+        ],
+        [
+          492,
+          65
+        ],
+        [
+          497,
+          -59
+        ],
+        [
+          500,
+          -162
+        ],
+        [
+          500,
+          -210
+        ]
+      ],
+      "note": "Stepped energy-dissipation stone flumes drop 55 m from C1 to the Gildergreen Basin (+102.6 m, +4\u00b0C winter halo), then exit the East-South Water-Gate (497,-59) down a 48 m waterfall to unite with the West Fork at (500,-210)."
+    },
+    {
+      "id": "CASC-WEST",
+      "name": "Western Forge Canal \u2192 West Fork & United Whiterun Creek",
+      "flow_lps": 10.0,
+      "purity_class": "Class III Industrial / Hydropower -> Y-Confluence",
+      "pts": [
+        [
+          505,
+          460
+        ],
+        [
+          360,
+          442
+        ],
+        [
+          255,
+          435
+        ],
+        [
+          245,
+          355
+        ],
+        [
+          220,
+          265
+        ],
+        [
+          220,
+          215
+        ],
+        [
+          225,
+          105
+        ],
+        [
+          234,
+          28
+        ],
+        [
+          238,
+          -145
+        ],
+        [
+          370,
+          -200
+        ],
+        [
+          500,
+          -210
+        ],
+        [
+          600,
+          -285
+        ],
+        [
+          725,
+          -296
+        ],
+        [
+          895,
+          -266
+        ],
+        [
+          1055,
+          -265
+        ]
+      ],
+      "note": "Sluiced off west Wind terrace (10 L/s); drives two forge overshot wheels (~1.4 kW), exits SW Water-Gate (234,28) down the West Fork waterfall, joins East Fork at (500,-210), and flows past Honningbrew Bridge into the White River Y-confluence (1055,-265)."
+    },
+    {
+      "id": "CASC-MOAT",
+      "name": "Western Ravine Spillway & Defensive Gorge Stream",
+      "flow_lps": 4.0,
+      "purity_class": "Class III Overflow / Defensive Moat",
+      "pts": [
+        [
+          220,
+          215
+        ],
+        [
+          160,
+          238
+        ],
+        [
+          115,
+          257
+        ],
+        [
+          30,
+          238
+        ],
+        [
+          -25,
+          222
+        ],
+        [
+          -95,
+          198
+        ],
+        [
+          -155,
+          125
+        ],
+        [
+          -195,
+          25
+        ]
+      ],
+      "note": "Diverted west through the steep rock gorge (+69 m down to +8 m ravine floor), feeding the roaring transverse ravine stream beneath the western crossing."
+    }
+  ],
+  "hydropower": [
+    {
+      "id": "HYD-FORGE-1",
+      "name": "Upper Forge Overshot Wheel",
+      "xy": [
+        220,
+        215
+      ],
+      "z_m": 69.4,
+      "flow_m3s": 0.01,
+      "head_m": 11.0,
+      "eff": 0.65,
+      "power_kw": 0.7,
+      "role": "Drives bellows & grindstone shafts on the western bluff drop."
+    },
+    {
+      "id": "HYD-FORGE-2",
+      "name": "Lower Smiths' Trip-Hammer Wheel",
+      "xy": [
+        225,
+        105
+      ],
+      "z_m": 56.2,
+      "flow_m3s": 0.01,
+      "head_m": 11.0,
+      "eff": 0.65,
+      "power_kw": 0.7,
+      "role": "Drives heavy forge trip-hammer & quenching trough supply right inside the lower west ward."
+    },
+    {
+      "id": "HYD-MILL-LEAT",
+      "name": "White River Mill-Leat & 4-Wheel Gristmill Cascade",
+      "xy": [
+        1082,
+        -335
+      ],
+      "z_m": 11.3,
+      "flow_m3s": 0.35,
+      "head_m": 22.0,
+      "eff": 0.65,
+      "power_kw": 49.1,
+      "leat_pts": [
+        [
+          1058,
+          -505
+        ],
+        [
+          1030,
+          -430
+        ],
+        [
+          1045,
+          -350
+        ],
+        [
+          1082,
+          -335
+        ],
+        [
+          1105,
+          -260
+        ]
+      ],
+      "role": "Contour headrace canal taps the White River at +38 m above the SE rapids, dropping 22 m across 4 stepped overshot gristmills & fulling mills (~49 kW continuous) grinding 7\u201310 tons/day of flour."
+    }
+  ],
+  "sanitation_culverts": [
+    {
+      "id": "SAN-W",
+      "name": "SW Interceptor Culvert (North of Creek)",
+      "pts": [
+        [
+          330,
+          95
+        ],
+        [
+          340,
+          15
+        ],
+        [
+          385,
+          -85
+        ],
+        [
+          560,
+          -135
+        ],
+        [
+          760,
+          -140
+        ],
+        [
+          925,
+          -105
+        ]
+      ]
+    },
+    {
+      "id": "SAN-C",
+      "name": "Central Shambles & Market Flush Interceptor",
+      "pts": [
+        [
+          485,
+          130
+        ],
+        [
+          505,
+          25
+        ],
+        [
+          560,
+          -135
+        ]
+      ]
+    },
+    {
+      "id": "SAN-E",
+      "name": "East Terrace Greywater Culvert",
+      "pts": [
+        [
+          575,
+          135
+        ],
+        [
+          600,
+          35
+        ],
+        [
+          655,
+          -85
+        ],
+        [
+          760,
+          -140
+        ]
+      ]
+    }
+  ],
+  "catchment_subbasins": [
+    {
+      "id": "west_gorge",
+      "label": "NW / Western Gorge Catchment",
+      "color": "#4c84a8",
+      "note": "Drains via Western Ravine & tundra creek; carries forge tailrace & drawbridge moat surge.",
+      "area_ha": 65.9,
+      "pct": 21.5
+    },
+    {
+      "id": "south_apron",
+      "label": "South / SW Alluvial Catchment",
+      "color": "#b88a48",
+      "note": "Drains south across SW/S terraces into lower valley meadows & storm retention ponds.",
+      "area_ha": 133.4,
+      "pct": 43.5
+    },
+    {
+      "id": "white_river",
+      "label": "SE / White River Gorge Catchment",
+      "color": "#56967a",
+      "note": "Drains E/SE into White River canyon; receives downstream SE compost/settling runoff.",
+      "area_ha": 74.2,
+      "pct": 24.2
+    },
+    {
+      "id": "north_cliff",
+      "label": "North Escarpment Catchment",
+      "color": "#786c96",
+      "note": "Sheer north bluff snowmelt dropping away from the city into northern tundra.",
+      "area_ha": 33.3,
+      "pct": 10.8
+    }
+  ],
+  "quality_zones": [
+    {
+      "id": "Q1",
+      "name": "Class I \u00b7 Protected Potable Catchment (Summit & Upper Cisterns)",
+      "color": "#00d4ff",
+      "pts": [
+        [
+          535,
+          555
+        ],
+        [
+          575,
+          650
+        ],
+        [
+          655,
+          750
+        ],
+        [
+          765,
+          765
+        ],
+        [
+          810,
+          665
+        ],
+        [
+          735,
+          540
+        ],
+        [
+          600,
+          490
+        ],
+        [
+          470,
+          435
+        ],
+        [
+          475,
+          505
+        ]
+      ],
+      "rule": "Zero livestock, zero cesspits, zero noxious crafts within 60 m of C1/C2 vaults or fault fissures."
+    },
+    {
+      "id": "Q2",
+      "name": "Class II \u00b7 Civic & Geothermal Domestic Tier (Wind & Healing)",
+      "color": "#45b8a8",
+      "pts": [
+        [
+          280,
+          265
+        ],
+        [
+          275,
+          465
+        ],
+        [
+          470,
+          485
+        ],
+        [
+          690,
+          480
+        ],
+        [
+          740,
+          275
+        ],
+        [
+          575,
+          225
+        ],
+        [
+          385,
+          240
+        ]
+      ],
+      "rule": "Clean piped standpipes, healing baths, Gildergreen warm-water basin (+4\u00b0C winter halo); greywater routed underground."
+    },
+    {
+      "id": "Q3",
+      "name": "Class III \u00b7 Working Utility, Forge Power & Forked Creek Corridor",
+      "color": "#e0a943",
+      "pts": [
+        [
+          185,
+          140
+        ],
+        [
+          195,
+          275
+        ],
+        [
+          275,
+          275
+        ],
+        [
+          275,
+          45
+        ],
+        [
+          465,
+          -45
+        ],
+        [
+          595,
+          55
+        ],
+        [
+          605,
+          210
+        ],
+        [
+          280,
+          240
+        ]
+      ],
+      "rule": "Forge waterwheels (1.4 kW), quenching troughs, animal watering, clean surface forks feeding Whiterun Creek above Honningbrew."
+    },
+    {
+      "id": "Q4",
+      "name": "Class IV \u00b7 Downstream Outfall, Composting & Tannery Zone (NE of Confluence)",
+      "color": "#c9663e",
+      "pts": [
+        [
+          820,
+          -195
+        ],
+        [
+          1125,
+          -180
+        ],
+        [
+          1165,
+          15
+        ],
+        [
+          855,
+          0
+        ]
+      ],
+      "rule": "Strictly downstream of Honningbrew & the Y-Confluence AND downwind (WNW->ESE): greywater interceptor, reed settling ponds, SE night-soil compost (~4,380 t/yr) & downstream tanneries."
+    }
+  ],
+  "seasonal_hydrology": {
+    "summer": {
+      "title": "Summer Low-Flow Baseflow",
+      "artesian_lps": 28.0,
+      "river_m3s": 4.2,
+      "water_temp_c": 12.0,
+      "air_temp_c": 18.0,
+      "summary": "Artesian baseflow holds steady at 28 L/s (5\u00d7 above 5.6 L/s consumptive demand). Evaporation peaks; downstream sluices keep SE settling ponds & tannery outfalls flushed to prevent summer odor."
+    },
+    "autumn": {
+      "title": "Autumn Pre-Freeze & Peak Milling",
+      "artesian_lps": 32.0,
+      "river_m3s": 6.5,
+      "water_temp_c": 11.5,
+      "air_temp_c": 4.0,
+      "summary": "Vaulted siege cisterns (C1\u2013C4, 19,100 m\u00b3 combined) topped to 100%. White River Mill-Leat runs 24/7 at ~49 kW grinding autumn harvest flour; storm grates cleared of leaves before first hard freeze."
+    },
+    "winter": {
+      "title": "Winter -15\u00b0C Geothermal Anti-Freeze",
+      "artesian_lps": 30.0,
+      "river_m3s": 2.8,
+      "water_temp_c": 11.0,
+      "air_temp_c": -15.0,
+      "summary": "White River freezes 40\u201360 cm thick (winter ice-harvest cut fills Layer 1 north-shadow icehouses). Lightly geothermal 11\u201312\u00b0C artesian water keeps all 13 standpipes, forge flumes & the Gildergreen (+4\u00b0C root halo) completely ice-free!"
+    },
+    "spring": {
+      "title": "Spring Snowmelt Surge (3\u00d7\u20135\u00d7 Peak Runoff)",
+      "artesian_lps": 38.0,
+      "river_m3s": 16.5,
+      "water_temp_c": 10.5,
+      "air_temp_c": 6.0,
+      "summary": "Rapid mountain & bluff snowmelt drives peak flow across all 4 natural drainage catchments. Storm diversion weirs, silt traps & White River floodplain setbacks absorb surge while night-soil compost carts fertilize spring fields."
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Whiterun • The market terrace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#273c36;background:#f5f1e7;font:15px/1.45 'Segoe UI',sans-serif}main{max-width:1420px;margin:auto;padding:27px 4%}header,nav,.cols,.line{display:flex;align-items:center;gap:15px;justify-content:space-between}
+header{border-bottom:1px solid #bfbaa3;padding-bottom:19px}a{color:#23564e}h1,h2,h3,p{margin:0}h1{font:normal 42px Georgia}h2{font:normal 26px Georgia}
+small,h3{font:bold 11px 'Segoe UI';text-transform:uppercase;color:#914d30;letter-spacing:1.6px}nav{justify-content:start;gap:4px;flex-wrap:wrap}button{color:#273c36;background:#faf8f3;border:1px solid #c1bdad;padding:8px 13px;border-radius:3px;cursor:pointer;font:600 13px 'Segoe UI'}button[aria-pressed=true]{background:#25493f;color:white}button:hover{border-color:#603915}
+.cols{align-items:start;gap:26px;margin:22px 0}.cols>*{flex:1;min-width:0}.cols .big{flex:1.38}
+figure{margin:10px 0}img,canvas,svg{display:block;width:100%}img{background:#e2dccd}figcaption,.note{font-size:13px;color:#536456;margin-top:9px}
+section{border-top:1px solid #bfbaa3;padding:20px 0}strong{font-weight:650}.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#e9e4d4;margin-top:14px;padding:14px;gap:12px}.metrics b{font:normal 28px Georgia;display:block}.metrics span{font-size:12px}p{margin:8px 0}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #d3cdb9}th{font-weight:600;background:#ebe6d9}td:first-child,th:first-child{text-align:left}tr.alert{color:#863623}summary{cursor:pointer;margin:14px 0;font-weight:600}.table{overflow:auto}canvas{background:#eae3ce}#section{margin-top:10px;background:#fffaf0}.line{flex-wrap:wrap}footer{margin:20px 0;color:#566057}
+@media(max-width:860px){.cols,header{display:block}.cols>div{margin:20px 0}h1{font-size:33px}.metrics{gap:6px}main{padding:18px}button{padding:7px}header nav{margin-top:15px}}
+</style></head>
+<body><main>
+<header><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; · &nbsp; 02</small><h1>The market terrace</h1></div>
+<nav><a href="Whiterun-Survey.html">Mesh survey</a> &nbsp; <a href="Whiterun-Atlas.html">City atlas</a> &nbsp; <a href="Market-pair.blend">Editable model</a></nav></header>
+<div class="cols"><div class="big">
+<div class="line"><h2>Two shops on the rise</h2><nav><button id="front">Freight road</button><button id="rear">Rear court</button></nav></div>
+<figure><img id="photo" src="Market-pair.png" alt="Architectural model of two proposed Whiterun merchant houses"><figcaption id="caption"></figcaption></figure>
+</div>
+<div>
+<div class="line"><h2>What changed</h2><nav><button id="old">Atlas</button><button id="new">Revision</button></nav></div>
+<p id="story"></p>
+<canvas id="map" width="780" height="696" aria-label="Surveyed market heights with the selected proposal drawn over them"></canvas>
+<p class="note">North up. Shaded ground shows the highest road or base surface. Charcoal marks sampled buildings, including overhangs. Small dots show navigation coverage. Blank areas have no sampled platform.</p>
+</div></div>
+<section><div class="line"><h2>Road, shop and rear entrance</h2><nav><button id="west">West shop</button><button id="east">East shop</button></nav></div>
+<div class="cols"><div class="big"><svg id="section" viewBox="0 0 670 505" role="img" aria-label="Northward section through the selected shop, showing terrain, platform, navigation and proposed levels"></svg>
+<p class="note">Equal horizontal and vertical scales. Heights are in design metres. Dashed lines show proposed retaining faces and the original atlas floor. The section follows a fixed easting through each proposed shop. The roof band marks the ridge height.</p></div>
+<div><h3 id="which"></h3>
+<div id="numbers" class="metrics"></div>
+<p id="detail"></p>
+<p>The front walk reaches the shop at 82.9 m. A second entrance serves the first residential floor from the 86.2 m rear court. The next home sits above it. Internal stairs, foundations and a continuous route to the court still need design work.</p>
+<h3>Where the goods go</h3>
+<p>Carts stay on the lower road. The eastern stair climbs 48 risers to the walk, then 20 more to the court. Carrying heavy stock this far would be costly. A level delivery route from uphill remains unverified.</p>
+<p>The rear channel is intended to intercept runoff. The outlet and street connection remain open.</p></div></div></section>
+<section><h2>The price of keeping the hillside</h2>
+<div class="cols"><div><h3>Recover the street</h3><p>The proposed 6 m by 51 m freight strip crosses three earlier plots. All 1,339 samples have a navigation surface and a road or platform below or above it within 0.70 m. Flattening the crossfall to an 8.2% slope along the road changes some levels by up to 1.57 m. Cart turns and traction remain untested.</p></div>
+<div><h3>Recount the homes</h3><p>The old north row allowed 12 households. The new pair allows four, one on each upper floor. Reserving the three affected south plots puts another 11 on hold. That leaves 19 fewer proposed homes across these six plots. The city atlas keeps its earlier baseline until the surrounding lanes are resolved.</p></div></div>
+<details><summary>Inspect all 26 earlier trade-road sites</summary><p>Each row compares one atlas floor with the surface beneath its footprint. A positive difference puts that floor below the sampled platform. Coverage and plan overlaps use a half-metre grid. The overlap test includes eaves and does not prove a wall collision.</p><div class="table">
+<table><thead><tr><th>Atlas index</th><th>Front E</th><th>Front N</th><th>Floor</th><th>Platform coverage</th><th>Median difference</th><th>Building overlap</th></tr></thead><tbody id="list"></tbody></table></div></details>
+<footer>13 December 2026 &nbsp; · &nbsp; Local base-game survey &nbsp; · &nbsp; Study model with illustrative materials &nbsp; · &nbsp; No game assets in the model</footer></section>
+</main>
+<script>
+const D=@data@;
+const $=id=>document.getElementById(id);
+function pair(a,b,fn){
+ for(const k of [a,b])$(k).onclick=()=>{for(const j of [a,b])$(j).setAttribute('aria-pressed',j==k);fn(k==a)}
+}
+pair('front','rear',front=>{
+ $('photo').src=front?'Market-pair.png':'Market-court.png';
+ $('caption').textContent=front?'Illustrative block model. A raised shop walk runs above the through road. The ledge behind the parapet is reserved for pedestrians.':'The rear doors meet a shared service court one storey above the shops. The model ends at the court edge.'
+});
+let old=false,west=true;
+function map(){
+ const c=$('map').getContext('2d');
+ c.fillStyle='#ddd6be';c.fillRect(0,0,780,696);
+ for(let j=0;j<D.profile.length;j++)for(let i=0;i<D.profile[j].length;i++){
+ const [z,n,h]=D.profile[j][i],t=Math.max(0,Math.min(1,((z||70)-70)/19));
+ if(z!=null||h!=null){
+ c.fillStyle=h!=null?'#384840':'rgb('+[131+t*96,145+t*55,117+t*39].join(',')+')';c.fillRect(i*6,j*6,6,6)}
+ if(n!=null&&j%2==0&&i%2==0){c.fillStyle='#fffbe085';c.fillRect(i*6,j*6,2,2)}
+ }
+ const X=x=>(x-389)*12+3,Y=y=>(164-y)*12+3;
+ function poly(p,fill,stroke='#45352a'){
+  c.beginPath();p.forEach(([x,y])=>c.lineTo(X(x),Y(y)));c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=2;c.strokeStyle=stroke;c.stroke()
+ }
+ function label(x,y,s,color='#2d3831'){c.font='600 19px Segoe UI';c.textAlign='center';c.strokeStyle='#fff6e4';c.lineWidth=5;c.strokeText(s,X(x),Y(y));c.fillStyle=color;c.fillText(s,X(x),Y(y))}
+ c.save();c.lineWidth=2;c.strokeStyle='#fff9e7';c.beginPath();c.moveTo(X(392),Y(108));c.lineTo(X(402),Y(108));c.stroke();c.restore();label(397,109,'10 m');
+ if(old){
+   for(const r of D.old.filter(b=>[9,10,11,12,13,14,15,461].includes(b.index)))poly(r.poly,'#ae583bb0');
+   for(let [i,x] of [[9,408],[10,417],[11,426]])label(x,144,'+'+D.old.find(r=>r.index==i).diff.toFixed(1));
+   label(418,154,'Platform above floor · m')
+ }else{
+   for(let p of [D.lane,D.rear,D.walk])poly(p,'#f9e5b5');
+   poly([[415,138],[425.5,138],[425.5,139],[415,139]],'#f9e5b5');poly([[423.5,138],[428.5,138],[428.5,148],[423.5,148]],'#f9e5b5');
+   for(let r of D.row)poly(r.poly,'#985636');
+   poly(D.stair,'#f9e5b5');
+   for(let i=0;i<48;i++){let y=129.5+i*.29+Math.floor(i/16)*1.5;c.fillStyle='#65533a';c.fillRect(X(428.5),Y(y),36,1.5)}
+   c.fillStyle='#f8e0a8';c.fillRect(X(428.5),Y(155.5),36,112);
+   for(let i=0;i<20;i++){c.fillStyle='#65533a';c.fillRect(X(428.5),Y(147.92+i*.29),36,1.6)}
+   const a=X(D.row[west?0:1].x);
+   c.setLineDash([8,5]);c.strokeStyle='#fffdf1';c.lineWidth=3;c.beginPath();c.moveTo(a,Y(118));c.lineTo(a,Y(161));c.stroke();c.setLineDash([]);
+   label(409,144,'West');label(419,144,'East');label(415,152.4,'Service court');label(416,125.5,'Lower freight road   →   Market');label(438,138,'Steps')
+ }
+ label(397,160,'N ↑')
+}
+pair('old','new',a=>{
+ old=a;$('story').textContent=a?'Three north plots would bury their shop floors beneath the Grey-Mane terrace. The labels give the median discrepancy for each footprint.':'Two shops occupy the higher bench. The eastern plot gives way to steps. A separate lane below keeps carts out of the shop walk.';map()
+});
+function cut(){
+ const b=D.row[west?0:1],X=t=>58+(t-118)*14,Y=z=>450-(z-66)*14;
+ let s='';
+ const path=(p,c,w,d='')=>s+='<path d="M'+p.map(([t,z])=>X(t)+' '+Y(z)).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+ const rect=(x,y,u,v,fill)=>s+='<rect x="'+X(x)+'" y="'+Y(v)+'" width="'+14*(u-x)+'" height="'+14*(v-y)+'" fill="'+fill+'"/>';
+ const text=(x,y,a,c='#364738')=>s+='<text x="'+X(x)+'" y="'+Y(y)+'" font-family="Segoe UI" font-size="13" text-anchor="middle" fill="'+c+'">'+a+'</text>';
+ for(let z=70;z<=95;z+=5){path([[118,z],[160,z]],'#dedacb',1);text(116,z-.3,z)}
+ for(let [t,l] of b.cut)rect(t,66,t+.58,l,'#dcd1b6')
+ const a=b.front,bk=b.back;
+ rect(a,82.9,bk,86.2,'#bd7447');rect(a,86.2,bk,92.1,'#476658');rect(a-.7,92.1,bk+.7,97.35,'#65503e');
+ for(let z of [86.2,89.15])path([[a,z],[bk,z]],'#ffeed7',2)
+ text(a+5.75,94.4,'Loft','#fff4e2');text(a+5.75,90.3,'Home 2','#fff4e2');text(a+5.75,87.3,'Home 1','#fff4e2');text(a+5.75,84,'','#fff4e2')
+ const street=72.25+(b.x-395)*.082;
+ path([[123,street],[129,street]],'#373e32',5);
+ path([[132,street],[132,82.9],[a,82.9],[a,73]],'#924725',2,'5 4');
+ path([[bk,74],[bk,86.2],[155.5,86.2]],'#924725',2,'5 4');
+ path([[a,D.old[west?9:10].floor],[bk,D.old[west?9:10].floor]],'#ad3526',2,'6 4')
+ for(const [i,color] of [[1,'#865d38'],[2,'#183a35'],[3,'#16838a']]){
+   let p=[];for(const r of b.cut){if(r[i]!=null)p.push([r[0],r[i]]);else{if(p.length)path(p,color,2.2,i==3?'3 4':'');p=[]}}if(p.length)path(p,color,2.2,i==3?'3 4':'')
+ }
+ text(a+5.75,81.5,'Shop and store');text(125,street+1.5,'Freight');text(127,84.2,'Shop walk');text(155,88.4,'Rear lane');text(a+5.75,75.2,'Atlas floor','#993525');
+ text(124,63.8,'Terrain','#865d38');text(138,63.8,'Mesh surface','#183a35');text(152,63.8,'Navigation','#16838a');
+ $('section').innerHTML=s;
+ $('which').textContent=(west?'West':'East')+' house · section E '+b.x;
+ $('numbers').innerHTML=[['82.9 m','Shop threshold'],['86.2 m','Rear threshold'],[b.net+' m²','Net per home']].map(([v,l])=>'<div><b>'+v+'</b><span>'+l+'</span></div>').join('');
+ const at=y=>b.cut.find(r=>r[0]==y)[2];
+ $('detail').textContent='The sampled platform is at '+at(a).toFixed(2)+' m at the front and '+at(bk).toFixed(2)+' m at the rear. The profile shows where a level floor cuts into the slope.'
+}
+pair('west','east',value=>{west=value;map();cut()});
+$('list').innerHTML=D.old.map(r=>'<tr class="'+(r.overlap?'alert':'')+'">'+[r.index,...r.front,r.floor,r.cover+'%',r.diff??'—',r.overlap+'%'].map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+$('front').click();$('new').click();$('west').click()
+</script></body></html>

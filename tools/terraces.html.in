@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun • The inhabited hill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233a32;background:#f7f3e9;font:14px/1.42 'Segoe UI',sans-serif}
+body{display:grid;grid-template-columns:350px 1fr;height:100dvh}aside{overflow:auto;padding:28px 24px;box-shadow:3px 0 10px #30291433;z-index:2}
+small,h2,.over{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.55px}
+.over{color:#8c4a29;display:flex;justify-content:space-between}h1{font:normal 47px/1 Georgia;margin:13px 0 8px;letter-spacing:-1.6px}
+h2{margin:0 0 10px}p{margin:7px 0 12px}section{border-top:1px solid #d6d0bc;margin-top:18px;padding-top:15px}
+button,select{cursor:pointer;color:inherit;font:600 13px 'Segoe UI';border:1px solid #b8b59f;background:#fffdf6;border-radius:4px;padding:7px 9px}
+button:hover,select:hover{border-color:#894721;color:#873b15}
+button[aria-pressed=true]{background:#25473d;color:white;border-color:#25473d}
+.flex{display:flex;gap:5px}.flex>*{flex:1}label{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:7px 0}
+input{accent-color:#275246}.check{justify-content:start;cursor:pointer;font-size:13px}input[type=checkbox]{width:16px;height:16px;margin:0}
+.muted,footer{color:#5e695c;font-size:12.5px}.numbers{display:flex;justify-content:space-between;align-items:baseline}
+.numbers b{font:25px Georgia}.bar{height:6px;background:#ded9c7;margin:4px 0}.bar i{display:block;background:#42705c;height:100%}
+#capacity p{margin:3px 0 9px;font-size:12px}#capacity{font-variant-numeric:tabular-nums}
+#inspect{padding:12px;background:#eae5d5;font-size:13px;border-left:3px solid #956039}#inspect b{display:block;margin-bottom:3px}
+main{position:relative;min-width:0;overflow:hidden;background:#a79e7d;isolation:isolate}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+nav,#zoom,#key,.scale{position:absolute;box-shadow:0 2px 10px #151c1840;background:#fffaf0f5;padding:5px;border-radius:5px}
+nav{top:18px;left:18px;display:flex;gap:3px;flex-wrap:wrap;max-width:calc(100% - 90px)}
+nav button,#zoom button{background:none;border:1px solid transparent}
+nav button[aria-pressed=true]{background:#25473d}#zoom{right:18px;top:18px;display:grid}
+#zoom button{font-size:19px;width:35px;height:35px;padding:0}
+#key{bottom:18px;left:18px;max-width:calc(100% - 190px);padding:10px 13px;display:flex;gap:6px 15px;flex-wrap:wrap;font-size:12px}
+#key span{display:flex;align-items:center;gap:6px}#key i{width:11px;height:11px;display:inline-block;border:1px solid #3c372a55}
+.scale{bottom:18px;right:18px;text-align:center;font-size:11px;padding:7px 12px}
+#rule{border:solid #294239;border-width:0 1px 2px;height:5px;margin:2px auto}
+#view{width:100%;margin:9px 0 3px}
+#profile{width:100%;display:block}footer{margin-top:12px}
+@media(max-width:800px){body{display:flex;flex-direction:column;height:auto}main{order:-1;height:68dvh;min-height:435px}aside{padding:20px}nav{top:8px;left:8px}nav button{padding:6px;font-size:12px}#zoom{right:8px;top:8px}#key{left:8px;bottom:8px;max-width:calc(100% - 126px);gap:3px 8px;font-size:11px}.scale{right:8px;bottom:8px}}
+</style></head>
+<body>
+<aside>
+<div class="over"><span>Tamriel Expanded</span><span>Atlas &nbsp; 01</span></div>
+<p class="muted"><a href="Whiterun-Survey.html" style="color:inherit">Mesh survey</a> &nbsp; · &nbsp; <a href="Market-Block.html" style="color:inherit">Market terrace</a></p>
+<h1>Whiterun</h1>
+<p>Can the hill hold 8,000 residents and the approach another 2,000?</p>
+<section><h2>How the hill is built</h2>
+<div class="flex"><button id="stepped">Stepped lanes</button><button id="broad">Broad terraces</button></div>
+<p class="muted" id="method"></p>
+<select id="view" aria-label="Focus map"><option>Whole settlement</option><option>Approach and drawbridge</option><option>Stables and freight yards</option><option>Gate to market</option><option>Gildergreen and temple</option><option>Ascent to Dragonsreach</option><option>Jorrvaskr and Skyforge</option></select>
+</section>
+<section><h2>Housing capacity · people</h2><div id="capacity" aria-live="polite"></div>
+<div id="audit" class="muted"></div>
+</section>
+<section><h2>Test the assumptions</h2>
+<label>Net floor per household <select id="floor"><option>40 m²</option><option selected>50 m²</option><option>60 m²</option></select></label>
+<label>People per household <select id="people"><option>4</option><option selected>5</option><option>6</option></select></label>
+<label class="check"><input id="filter" type="checkbox">Exclude ground gaps over 4 m</label>
+<p class="muted">Four households maximum per building. Upper floors count. Shops take 55% of their ground floor. Allow 78% usable space and 5% vacancy.</p>
+<div id="inspect">Select a roof to inspect its floors, access and ground gap. Drag to pan and scroll to zoom.</div>
+</section>
+<section><h2>From the gate to the hall</h2>
+<svg id="profile" viewBox="0 0 300 93" role="img" aria-label="Relative heights of five object origins"></svg>
+<footer>Vertical offsets of object origins in design metres, spaced by route distance. These are reference points. Door and stair heights still need checking.</footer>
+</section>
+<footer>Symbolic plans within landmark reserves<br>Local planning study · 12 Dec 2026<br>North up · contours every 4 design metres<br>Street, water and building outlines are proposals. Sites remain subject to access, foundations and utility checks.</footer>
+</aside>
+<main>
+<canvas id="map" aria-label="Whiterun planning map"></canvas>
+<nav><button id="existing">Local survey</button><button id="street">Streets</button><button id="roof">Buildings</button><button id="risk">Ground gaps</button></nav>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Whole settlement" aria-label="Reset view">⌂</button></div>
+<div id="key"></div><div class="scale">N ↑ &nbsp; <span id="metres"></span><div id="rule"></div></div>
+</main>
+<script>
+const D=@data@;
+const $=id=>document.getElementById(id),can=$('map'),ctx=can.getContext('2d'),P=D.survey.points,vars=D.case;
+let mode='roof',scheme='stepped',selection=null,z=1,x=0,y=0,w,h,ratio,drag=null;
+let scenes=[[342,280,1000,1120],[105,191,311,350],[112,-83,490,310],[375,144,470,241],[409,345,355,257],[580,571,490,492],[650,348,302,265]];
+const maps={};
+for(const k of ['existing','stepped','broad']){
+ const img=maps[k]=new Image();img.onload=draw;img.src=D[k];
+}
+const fmt=n=>n.toLocaleString('en-US'),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function units(b){return Math.min(vars.household_cap_per_building,Math.floor(b.area/parseInt($('floor').value)))}
+function keep(b){return !$('filter').checked||b.work<=4}
+function section(b){
+ const {run,depth,raw,design}=b.cut;
+ const lo=Math.min(...raw,...design,b.level)-1,hi=Math.max(...raw,...design,b.level)+b.floors*3+2;
+ const sc=Math.min(246/run,148/(hi-lo)),Y=t=>164-(t-lo)*sc,end=18+run*sc,front=end-depth*sc,F=Y(b.level);
+ const trace=v=>v.map((n,i)=>[18+i*run*sc/(v.length-1),Y(n)].join(',')).join(' ');
+ let svg='<svg viewBox="0 0 280 194" width="100%" role="img" aria-label="Section from street to rear wall"><polygon points="18,164 '+trace(raw)+' '+end+',164" fill="#c5b490"/><polyline points="'+trace(raw)+'" stroke="#866346" fill="none" stroke-width="1.7"/>';
+ svg+='<polyline points="'+trace(design)+'" stroke="#157973" stroke-width="2" fill="none" stroke-dasharray="4 2"/>';
+ for(let i=0;i<b.floors;i++)svg+='<rect x="'+front+'" y="'+(F-(i+1)*3*sc)+'" width="'+(depth*sc)+'" height="'+(3*sc)+'" fill="'+(i==0&&b.trade?'#a75c35':'#375646')+'" fill-opacity=".82" stroke="#f5e3c1"/>';
+ svg+='<path d="M'+front+' '+F+' V'+Y(raw[Math.round(34*(run-depth)/run)])+' M'+end+' '+F+' V'+Y(raw[34])+'" stroke="#953a22" stroke-dasharray="2,2" stroke-width="2"/>';
+ return svg+'<g font-size="11" fill="#233a32"><text x="18" y="181">Lane</text><text x="'+Math.max(116,end)+'" text-anchor="end" y="181">Rear · '+run.toFixed(1)+' m</text></g></svg><div class="muted">Brown shows sampled ground. The dashed green line follows the design surface. Storeys use an illustrative 3 m height. This centre cut can miss the largest gap.</div>'
+}
+function report(){
+ const all=D.plans[scheme].buildings;
+ let str='';
+ for(const [inner,label,target] of [[true,'Within the walls',vars.people_inside],[false,'Lower approach',vars.people_outside]]){
+   const area=all.filter(b=>(b.d!='Outskirts')==inner&&keep(b)),n=area.reduce((s,b)=>s+units(b),0),pop=Math.floor(n*(100-vars.vacancy_pct)/100)*Number($('people').value);
+   str+='<div class="numbers"><strong>'+label+'</strong><div><b>'+fmt(pop)+'</b> / '+fmt(target)+'</div></div><div class="bar"><i style="width:'+Math.min(100,100*pop/target)+'%;background:'+(pop<target?'#ad6039':'#42705c')+'"></i></div><p>'+fmt(n)+' homes before vacancy · '+fmt(Math.abs(pop-target))+(pop<target?' short':' spare')+'</p>';
+ }
+ $('capacity').innerHTML=str;
+ let inner=all.filter(b=>b.d!='Outskirts');
+ $('audit').textContent=inner.filter(b=>b.work>4).length+' of '+inner.length+' new buildings inside have a floor more than 4 m from sampled ground somewhere under the footprint.';
+ if(selection){let b=selection;
+ $('inspect').innerHTML='<b>'+b.d+' · '+(b.trade?'Shop and housing':'Housing')+'</b>'+b.floors+' storey'+(b.floors>1?'s':'')+' · '+b.area+' m² net · '+units(b)+' household(s)'+(keep(b)?'':' · excluded')+'<br>Maximum ground gap '+b.work+' m<br>'+(b.rear?'Rear passage':'Frontage')+' · '+b.step+' m vertical difference to lane centre.'+section(b);
+ }else $('inspect').textContent=mode=='existing'?'Points show object origins. Boxes are local object bounds and can include platforms. Dashed cells differ from the exterior terrain.':'Select a roof to inspect its floors, access and ground gap. Drag to pan and scroll to zoom.';
+}
+function refresh(){
+ for(const k of ['stepped','broad','existing','street','roof','risk'])$(k).setAttribute('aria-pressed',k==mode||k==scheme);
+ $('method').textContent=scheme=='stepped'?'Side streets follow smaller steps in the hillside. The main ascent keeps its civic levels.':'Broad platforms join the main landmarks. More homes fit, with larger gaps to the underlying hill.';
+ let key=mode=='existing'?[['#373b33','Wall'],['#804128','Building bounds'],['#19717d','Water'],['#f6cc75','Door'],['#94382a','Changed cell']]:[['#33423a','Landmark reserve'],['#457f88','Water trace'],['#f4ddaa','Road']];
+ if(mode=='roof')key.push(['#985831','Mixed use'],['#665344','Housing']);
+ if(mode=='risk')key.push(['#28695d','≤ 4 m'],['#bd7131','4–10 m'],['#ab3127','> 10 m']);
+ $('key').innerHTML=key.map(([c,l])=>'<span><i style="background:'+c+'"></i>'+l+'</span>').join('');
+ report();draw()
+}
+function fit(i=0){let [a,b,u,v]=scenes[i];x=a;y=b;z=Math.min((w-42)/u,(h-128)/v);$('view').selectedIndex=i;draw()}
+function resize(){const b=can.getBoundingClientRect();w=b.width;h=b.height;ratio=Math.min(2,window.devicePixelRatio||1);can.width=w*ratio;can.height=h*ratio;fit($('view').selectedIndex)}
+function path(p,close=false){ctx.beginPath();p.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));if(close)ctx.closePath()}
+function line(p,c,l,loop=false){path(p,loop);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()}
+function poly(p,c){path(p,true);ctx.fillStyle=c;ctx.fill()}
+function disk(a,b,r,c){ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function label(a,b,name,size=13,ink='#22342d'){
+ ctx.save();ctx.translate(a,b);ctx.scale(1/z,-1/z);ctx.font='bold '+size+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeStyle='#faf0d9ed';ctx.lineWidth=3.8;ctx.strokeText(name,0,0);ctx.fillStyle=ink;ctx.fillText(name,0,0);ctx.restore()
+}
+function survey(){
+ for(let [a,b,gap] of D.survey.cells){
+   if(!gap)continue;
+   ctx.setLineDash([6,5]);ctx.strokeStyle='#94382a';ctx.lineWidth=1.6/z;ctx.strokeRect(a,b,225.28,225.28);ctx.setLineDash([]);label(a+60,b+14,'Δ '+gap+' m',11,'#8c3d25')
+ }
+ line(D.survey.approach,'#f6dfac',6);
+ for(const [group,color] of Object.entries({walls:'#373b33',homes:'#804128',water:'#19717d',doors:'#f6cc75'})){
+  for(const [id,a,b,level,angle,bounds] of D.survey.groups[group]){
+    ctx.save();ctx.translate(a,b);ctx.rotate(angle*Math.PI/180);
+    if(bounds){let [l,m,r,t]=bounds;ctx.strokeStyle=color;ctx.lineWidth=1/z;ctx.strokeRect(l,m,r-l,t-m);ctx.fillStyle=color+'24';ctx.fillRect(l,m,r-l,t-m)}
+    disk(0,0,2.8/z,color);ctx.restore()
+  }
+ }
+ for(const [a,b] of Object.values(P)){disk(a,b,3.6/z,'#273c35');disk(a,b,2/z,'#fff5d6')}
+}
+function reserve(name,p){
+ // Symbolic roof plans inside the reserved footprints. Local Y follows the ridge.
+ const [a,b]=mid(p[0],p[2]),u=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]),v=Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1]);
+ ctx.save();ctx.translate(a,b);ctx.rotate(Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]));
+ function roof(x,y,w,h,turn=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(turn);
+  let q=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
+  poly(q,'#2b4038');poly([q[0],[0,-h/2],[0,h/2],q[3]],'#526556');
+  line(q,'#443828',.9,true);line([[0,-h/2],[0,h/2]],'#cfad70',1);ctx.restore()
+ }
+ if(name=='Dragonsreach'){
+  for(let i of [-1,1]){roof(i*30,22,22,74);roof(i*34,-31,21,32)}
+  roof(0,13,40,99);roof(0,-21,24,89,Math.PI/2);roof(0,-42,29,38);
+  for(let i of [-1,1]){disk(24*i,-9,9,'#2b4038');disk(24*i,-9,6,'#657265')}
+ }else if(name=='Jorrvaskr'){
+  for(const [r,c] of [[19,'#283e37'],[15,'#566752'],[10,'#34493d']]){
+   ctx.beginPath();ctx.ellipse(0,0,r,34,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()
+  }
+  line([[0,-38],[0,38]],'#dab576',1.8)
+ }else if(name=='Temple of Kynareth'){roof(0,0,24,43);roof(0,0,18,42,Math.PI/2);disk(0,0,8,'#203b32')}
+ else if(name.startsWith('WRMarket')){roof(0,0,u,v);for(let i=-2;i<=2;i+=2)line([[i,-2],[i,2]],'#f2c76b',1)}
+ else if(name=='Skyforge'){disk(0,0,12,'#645641');disk(0,0,8,'#342e26');disk(0,0,5,'#c2773a')}
+ else if(name=='Stables'){roof(0,5,10,30,Math.PI/2);roof(10,-2,9,22)}
+ else {roof(0,0,u*.78,v*.97);if(u>17)roof(-u*.18,-v*.2,v*.4,u*.63,Math.PI/2)}
+ ctx.restore()
+}
+function built(){
+ for(const p of D.streams){line(p,'#665e45',10);line(p,'#437883',8);line(p,'#76a3a1',4)}
+ for(const [a,b,u,v] of D.basins){ctx.fillStyle='#477f88';ctx.fillRect(a-u/2,b-v/2,u,v)}
+ for(const [a,b,r] of [[477,144,27],[484,327,40],[150,-70,16],[204,-69,12],[677,645,81]]){
+   disk(a,b,r,'#79694c');disk(a,b,r-1,'#d4bc8f')
+ }
+ for(const p of [D.wall.concat([D.wall[0]]),D.divide,D.upper]){
+   line(p,'#363b32',9);line(p,'#857962',6);line(p,'#b6ab8f',2.6);
+   for(let [a,b] of p){disk(a,b,6,'#393932');disk(a,b,4.7,'#91856e');disk(a,b,2.7,'#625c4c')}
+ }
+ for(const [g,u,p] of D.routes)line(p,'#65563899',u+2);
+ for(const [g,u,p] of D.routes){
+   line(p,g=='stair'?'#ede3c3':g=='lane'?'#e3cca0':'#ffdf98',u);
+   if(g=='stair'){ctx.setLineDash([.5,2]);line(p,'#937d60',u);ctx.setLineDash([])}
+ }
+ for(let [a,b] of [[185,142],[484,238],[277,258],[115,240],[546,511]]){
+  let vert=a!=185;for(let dir of [-1,1]){let i=a+(vert?10*dir:0),j=b+(vert?0:dir*10);disk(i,j,5.5,'#3d3930');disk(i,j,4,'#c6b592')}
+ }
+ for(let [a,b] of [[115,257],[-8.8,224.4],[486,462],[217,142]]){
+  ctx.fillStyle='#744f35';ctx.fillRect(a-5,b-12,10,24);for(let j=-11;j<12;j+=1.6)line([[a-4,b+j],[a+4,b+j]],'#dfbf83',1)
+ }
+ for(const p of D.outer_works){line(p,'#574f40',6);line(p,'#a79b80',3)}
+ for(let [a,b] of [P.approach_tower,[99,240],[132,240],[165,288]]){disk(a,b,9,'#4b493b');disk(a,b,7,'#a69a79');disk(a,b,4,'#605b48')}
+ for(const [name,p] of D.monuments){poly(p,'#6d593839');line(p,'#ead7a977',.9,true);reserve(name,p)}
+ for(const r of [9,6,3])disk(477,144,r,r==6?'#b4a585':'#695b43');
+ line([[473,144],[481,144]],'#f6dba4',1);
+ for(let [a,b] of [[150,-70],[204,-69]])for(let i of [-1,0,1]){ctx.fillStyle='#947043';ctx.fillRect(a+i*4-1,b+2,3,5)}
+ disk(484,327,26,'#517378');disk(484,327,22,'#e6cca2');disk(484,327,14,'#445933');
+ for(let i=0;i<9;i++)disk(484+Math.sin(i*2.4)*8,327+Math.cos(i*2.4)*8,6,i%2?'#7a8647':'#9d9d52')
+ if(mode=='street')return;
+ let homes=D.plans[scheme].buildings;
+ for(const b of homes){if(z>1.2||b.rear)line([b.front,b.street],'#f8e3b4',1.5);poly(b.p.map(([a,c])=>[a+1.2*b.floors,c-b.floors]),'#36240f42')}
+ for(let b of homes){
+   let p=b.p,A=mid(p[0],p[1]),B=mid(p[2],p[3]),c=mode=='risk'?(b.work<=4?'#28695d':b.work<=10?'#bd7131':'#ab3127'):(b.trade?'#99552d':b.floors==3?'#5a493c':'#786346');
+   ctx.globalAlpha=keep(b)?1:.28;poly(p,c);line(p,'#36281c',.55,true);
+   if(mode=='roof'){poly([p[0],A,B,p[3]],b.trade?'#f7b86399':'#f8da9788');line([A,B],'#351e1699',.5)}
+   ctx.globalAlpha=1
+ }
+ if(selection){line(selection.p,'#fff8d9',2.5/z,true);line([selection.front,selection.street],'#fffae2',2/z)}
+}
+function draw(){
+ if(!w||!z)return;
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#ede7d8';ctx.fillRect(0,0,w,h);
+ ctx.translate(w/2,h/2);ctx.scale(z,-z);ctx.translate(-x,-y);ctx.lineJoin='round';ctx.lineCap='butt';
+ const img=maps[mode=='existing'?'existing':scheme];
+ if(img?.naturalWidth){
+  ctx.save();ctx.scale(1,-1);ctx.drawImage(img,-145.5,-841.5,1032,1089);ctx.restore()
+ }
+ ctx.save();ctx.beginPath();ctx.rect(-145.5,-247.5,1032,1089);ctx.clip();
+ if(mode=='existing')survey();else built();
+ const notes=[['hall','Dragonsreach',0,91],['tree','Gildergreen',0,-55],['market','Market',0,-43],['gate','Main gate',-23,-31],['bridge','Drawbridge',-2,29],['stable','Stables',-8,38],['companions','Jorrvaskr',6,-58],['temple','Kynareth',-16,39],['skyforge','Skyforge',0,42],['pool','Upper pool',0,38],['smith','Warmaiden’s',0,-28],['breeze','Breezehome',0,-25],['inn','Bannered Mare',14,-36],['hall_dead','Hall of the Dead',-10,33],['wood_bridge','Timber bridge',0,-33],['hall_bridge','Hall bridge',-34,26]];
+ for(let [i,[key,n,dx,dy]] of notes.entries()){
+   if(i>7&&z<1.05||i>9&&z<1.65)continue;
+   let [a,b]=P[key];label(a+dx,b+dy,n,z>1.2?15:13)
+ }
+ if(mode!='existing'&&z<1.3){label(101,-225,'LOWER APPROACH',12);label(334,507,'WIND DISTRICT',12);label(455,-84,'PLAINS DISTRICT',12)}
+ if(z>=1.3&&mode!='existing'){label(150,-96,'Freight yard',13);label(277,244,'West stair',12)}
+ ctx.restore();let len=[200,100,50,25,10,5].find(n=>n*z<88)||5;$('metres').textContent=len+' m';$('rule').style.width=(len*z)+'px'
+}
+function zoom(f,a=w/2,b=h/2){let old=z;z=Math.max(.2,Math.min(z*f,12));x+=(a-w/2)*(1/old-1/z);y-=(b-h/2)*(1/old-1/z);draw()}
+for(let k of ['existing','street','roof','risk'])$(k).onclick=()=>{mode=k;selection=null;refresh()};
+for(let k of ['stepped','broad'])$(k).onclick=()=>{scheme=k;if(mode=='existing')mode='roof';selection=null;refresh()};
+$('floor').value=vars.net_m2_per_household+' m²';$('people').value=vars.people_per_household;
+$('floor').onchange=$('people').onchange=refresh;
+$('filter').onchange=()=>{if($('filter').checked)mode='risk';refresh()};
+$('view').onchange=()=>{selection=null;fit($('view').selectedIndex);report()};
+$('home').onclick=()=>fit();$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);
+can.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0014),e.offsetX,e.offsetY)};
+can.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,x,y];can.setPointerCapture(e.pointerId)};
+can.onpointermove=e=>{if(!drag)return;x=drag[2]-(e.offsetX-drag[0])/z;y=drag[3]+(e.offsetY-drag[1])/z;draw()};
+can.onpointerup=e=>{
+ if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<4&&['roof','risk'].includes(mode)){
+   let i=x+(e.offsetX-w/2)/z,j=y-(e.offsetY-h/2)/z;
+   selection=D.plans[scheme].buildings.find(({p})=>p.every(([a,b],k)=>{let [c,d]=p[(k+1)%4];return (c-a)*(j-b)>=(d-b)*(i-a)}));refresh();if(selection&&window.innerWidth>800)$('inspect').scrollIntoView({block:'nearest'})
+ }drag=null
+};can.onpointercancel=()=>drag=null;
+function profile(){
+ let last,dist=0;
+ const points=['gate','market','tree','pool','hall_bridge','hall'].map(k=>{
+   let [a,b,c]=P[k];if(last)dist+=Math.hypot(a-last[0],b-last[1]);last=[a,b];return [dist,c-P.gate[2]]
+ });
+ const p=points.map(([u,v])=>[18+259*u/dist,67-v*.39]);
+ $('profile').innerHTML='<path d="M18,67 L'+p.map(a=>a.join(',')).join(' L')+' V68 H18Z" fill="#e4d6bb" stroke="#866344"/>'+p.map(([a,b],i)=>'<circle cx="'+a+'" cy="'+b+'" r="3" fill="#25473d"/><g font-size="10.5" text-anchor="middle" fill="#25473d"><text x="'+a+'" y="'+(b-7)+'">'+Math.round(points[i][1])+'</text><text x="'+a+'" y="84">'+['Gate','Market','Tree','Pool','Bridge','Hall'][i]+'</text></g>').join('')
+}
+profile();window.onresize=resize;resize();refresh()
+</script></body></html>

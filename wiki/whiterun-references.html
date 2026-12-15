@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun | Architectural references</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 4vw 48px;max-width:1640px;background:#f6f4ec;color:#203b39;font:16px/1.5 "Segoe UI",sans-serif}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccc7ba;padding-bottom:18px}a{color:inherit}header b,small,.tag{font:bold 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase}.tag,small{color:#934422}
+h1,h2{font:normal clamp(32px,4vw,58px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:22px 0 10px}h2{font-size:30px;margin:6px 0}p{max-width:90ch;margin:8px 0 20px}nav{justify-content:start;margin:20px 0}
+button{font:600 14px "Segoe UI",sans-serif;color:inherit;border:1px solid #aeb5ab;border-radius:3px;background:none;cursor:pointer;padding:8px 13px}
+button:hover,button[aria-pressed=true]{background:#203b39;color:white}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}figure{margin:0}figure:only-child{grid-column:1/-1}figure img{display:block;background:#202b29;width:100%;height:clamp(220px,26vw,422px);object-fit:contain}figure:only-child img{height:45vh}figcaption{margin-bottom:7px;font-size:13px}
+article{padding:18px 0 4px;margin:0 0 22px;border-bottom:1px solid #ccc7ba}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px}
+#tiles button{padding:0;border:0;text-align:left;overflow:hidden;align-self:start}#tiles img{width:100%;aspect-ratio:1.8;object-fit:contain;background:#202b29;display:block}#tiles span{display:block;padding:9px}
+@media(max-width:720px){#pair{grid-template-columns:1fr}#tiles{grid-template-columns:1fr 1fr}header b{font-size:10px}button{font-size:12px;padding:7px}figure img{height:auto;max-height:42vh}}
+</style>
+<header><b>Tamriel &nbsp; ◆ &nbsp; Expanded</b><a href="../pipeline/whiterun/Whiterun.html">Open the city study ↗</a></header>
+<h1>Whiterun field notes</h1>
+<p>Local references and the current Blender study. Compare the architecture across different viewpoints. Select a frame to open it at full size.</p>
+<nav aria-label="Filter by place"></nav>
+<div id="pair"></div>
+<article aria-live="polite"><div class="row"><small id="place"></small><div><button id="prev" aria-label="Previous image">←</button> <button id="next" aria-label="Next image">→</button></div></div>
+<h2></h2><p id="note"></p></article>
+<div id="tiles"></div>
+<script>
+const entries=[
+  ["Approach","12 Channel","Whiterun_Drawbridge_Missing.jpg","The channel under the deck","The reference shows a fast stream, boulders and a barred opening below four high slits. The matched Blender cutaway hides only the planks, timbers and chains. The far outlet and direction of flow are inferred."],
+  ["Approach","09 Drawbridge","Whiterun_Drawbridge.jpg","The lowered bridge","The chains reach from the sides of the timber deck to the stone passage. Fire bowls stand on its landing. Look for the side gap above the channel."],
+  ["Approach","10 West elevation","Sky_Whiterun.jpg","West front from above","Check the tight gables beside the doors, sloped parapet, central ramp and short flights of steps. Farther left the stone passage sits below the main gate. Perspective and the expanded city change distances."],
+  ["Approach","03 Gate","438726984.jpg","Gate at the last turn","The inner edges of the roofed shelters nearly meet the arch. A rough road gives way to a short stone landing. Lighting and camera height differ."],
+  ["Cloud District","07 Dragonsreach","Dragonsreach.png","Dragonsreach from the front","The dark stone upper walls rise behind the low cross roof. Two round windows align above the entry. The model needs broader stone shoulders, a bridge and a pool on either side of the walk."],
+  ["Cloud District","07 Dragonsreach","The_Cloud_District_Whiterun_Skyrim.png","The bridge from below","Open timber ribs span the walkway. The hall behind has recessed stone arches, golden shingles and upturned ridge ends. Keep the view through the ribs open."],
+  ["Cloud District","07 Dragonsreach","The_Wind_District_Whiterun_Skyrim.png","Sightline from the Wind District","Low stone edges and offset stairs frame the climb. Preserve a glimpse of the hall between the foreground gables as the district fills in."],
+  ["Cloud District","07 Dragonsreach","Talos_in_Whiterun_with_Dragonsreach.png","Upper retaining walls","Water drops into a stone channel beside the shrine. Compare rock outcrops and stacked retaining walls with the exposed round platform in the study."],
+  ["Approach","01 Approach","Whiterun_Exterior.jpg","The hill from the fields","The hall sits to the right of the lower roof cluster from this angle. Broken stonework, open grass, fencing and a windmill interrupt the profile. The model camera is farther up."],
+  ["Approach","01 Approach","Whiterun_City_View.jpg","Wall and water from the valley","Trace the water below the curtain wall and the mills in the middle distance. The foreground roof and tree frame the skyline. Haze obscures detail."],
+  ["Approach","03 Gate","Whiterun_Front_Gate.jpg","Inside the entrance","The storefront, side stair and small open arch face an internal street. The model shows the outer face. Do not use the small arch to size the main doors."],
+  ["Approach",null,"Whiterunatdawn.jpg","Street beyond the threshold","Paired fire bowls and low curved curbs mark the crossing. The road opens between the shops before it bends uphill."],
+  ["Market","08 Market","Whiterun_Skyrim_Market.png","The well and three stalls","The well has a low crossbar and a raised round apron. The tall frame in the model blocks the sightline. Bring the stalls and covered shopfronts closer to the well."],
+  ["Market","08 Market","The_Plains_District_Whiterun_Skyrim.png","Plains District street","Look for the irregular setbacks, short stone steps, roof overhangs and narrow edges of exposed soil. The rising street widens at the market."],
+  ["Market",null,"Breezerhome.jpg","Breezehome frontage","The steep front gable projects beyond the walls. The doors sit behind timber posts on a shallow stepped foundation."],
+  ["Market",null,"Whiterunblacksmith.jpg","Workshop frontage","A deep working porch wraps around the building. The broad canopy sits below a single steep central gable."],
+  ["Wind District","02 Terrace","Whiterun_Skyrim.png","The civic skyline","The tree fills the foreground between the hall and the curved roof of Jorrvaskr. Preserve the distinct silhouette of each landmark."],
+  ["Wind District",null,"The_Wind_District_Whiterun_Skyrim_1.png","Roof clusters","Compare the intersecting ridges, uneven courtyards and open space around the tree. Avoid rows of identical roof pitches."],
+  ["Wind District",null,"Gildergreen_Whiterun_Skyrim.png","Gildergreen court","The tree sits in a raised ring beside water and curved paving. This image records one blossom state."],
+  ["Wind District",null,"TESV_City_Whiterun_Panorama.png","Winter panorama","Use the sweep for the relative order of roofs, stairs and plaza edges. The wide projection distorts apparent distances."],
+  ["Wind District",null,"WhiterunHallofDead.jpg","Hall of the Dead approach","A narrow stepped path rises through a timber frame. Low walls turn the corners and separate the plots."],
+  ["East terrace",null,"Jorrvaskr_Skyrim.png","Jorrvaskr roof","Curved overlapping boards and upswept ends create an inverted hull. The stone terrace and row of round shields establish its base."],
+  ["East terrace",null,"Sky_Forge.png","Skyforge terrace","The carved bird emerges from the rock above the hearth. Braziers follow the edge of the projecting paved terrace."],
+  ["East terrace",null,"Skyforge+skyrim.jpg","Skyforge in sunlight","Useful for the spread of the carved wings, the opening below and warm light on the stone."],
+  ["East terrace",null,"Eorlund_skyforge.png","Skyforge in profile","The head projects beyond the rock face. Use the side view to understand depth and the exposed horizon."],
+  ["East terrace",null,"WhiterunSkyforgeatnight.jpg","Skyforge at night","Firelight picks out the recess at the foot of the stone carving. This is a lighting reference."],
+  ["East terrace",null,"Skyforge.png","Skyforge location","The circled location is a map detail. Cross-check its position relative to Jorrvaskr with the numbered city key."],
+  ["City plan","02 Terrace","Whiterun_Skyrim_Skyview_1.png","The three terraces","The interior wall divides the lower town from the tree court. Two openings serve different routes. Keep the water flanking the central stair legible in the expanded city."],
+  ["City plan","02 Terrace","Whiterun_Skyrim_Skyview.png","Water and district crossings","The reverse view shows paired basins and bridges beside the tree court. It locates the channels but cannot establish flow or supply capacity."],
+  ["City plan","02 Terrace","Whiterunmapkey_03.png","Numbered city key","Follow 1 and 2 at the entrance, 5 at the market, 14 at the tree and 26 at the hall. Check where the route turns and which walls it crosses."],
+  ["City plan","02 Terrace","Whiteruncityplan.png","District plan","Compare named districts and the approach to the upper pool. Use the placement survey to establish orientation and scale."]
+];
+const get=s=>document.querySelector(s), path=file=>'../pipeline/whiterun/'+encodeURIComponent(file);
+let list=entries,index=0;
+function show(i){
+ index=(i+list.length)%list.length;
+ const [group,model,file,title,note]=list[index];
+ get('#place').textContent=group+'   /   '+(index+1)+' of '+list.length;
+ get('h2').textContent=title;
+ get('#note').textContent=note;
+ get('#pair').replaceChildren();
+ function frame(label,url,alt){
+ const f=document.createElement('figure'),cap=document.createElement('figcaption'),link=document.createElement('a'),img=new Image();
+ cap.textContent=label;link.href=url;link.target='_blank';link.rel='noopener';img.src=url;img.alt=alt;
+ link.append(img);f.append(cap,link);get('#pair').append(f);
+ }
+ frame('Reference   /   '+file,path(file),title);
+ if(model)frame('Blender   /   '+model,'../pipeline/entrance/'+encodeURIComponent(model)+'.png',model);
+ [...get('#tiles').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===index));
+}
+function filter(group){
+ list=entries.filter(e=>group==='All'||e[0]===group);
+ [...get('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
+ get('#tiles').replaceChildren();
+ list.forEach(([,model,file,title],i)=>{
+ const b=document.createElement('button'),img=new Image(),label=document.createElement('span');
+ img.src=path(file);img.alt='';label.textContent=title;b.append(img,label);
+ b.onclick=()=>{show(i);get('nav').scrollIntoView()};get('#tiles').append(b);
+ });
+ show(0);
+}
+for(const group of ['All',...new Set(entries.map(e=>e[0]))]){
+ const b=document.createElement('button');b.dataset.group=group;b.textContent=group==='All'?'All · '+entries.length:group;
+ b.onclick=()=>filter(group);get('nav').append(b);
+}
+get('#prev').onclick=()=>show(index-1);get('#next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});
+filter('All');
+</script></html>

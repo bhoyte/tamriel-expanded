@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "study": "whiterun-approach",
+  "episode_01": {
+    "title": "Gate to Market",
+    "question": "How does supper reach a city of 10,000?",
+    "review": "wiki/episode_01.md",
+    "viewer": "pipeline/unreal/review/Gate-to-Market.html",
+    "views": [
+      "Gate",
+      "Smith",
+      "Bench",
+      "Yard",
+      "Ward",
+      "House",
+      "Road",
+      "Market",
+      "District",
+      "Skyline"
+    ],
+    "resolution": [
+      1600,
+      900
+    ],
+    "status": "gate_ward_working_review",
+    "next": "Test the reverse move and transfer up 1.92 m. Resolve the outer bank and road joins visible behind the hearth before close shots. Keep the gable and step axis."
+  },
+  "phase": "episode_01_unreal_layout",
+  "current_viewer": "pipeline/unreal/review/Gate-to-Market.html",
+  "current_review": "wiki/episode_01.md",
+  "architecture_review": {
+    "scene": "pipeline/set/art/Whiterun-Craft05.blend",
+    "folder": "pipeline/set/art/facade",
+    "resolution": [
+      1600,
+      900
+    ],
+    "frames": [
+      "PORCH",
+      "SMITHSHOP",
+      "ALEHOUSE",
+      "GABLES",
+      "HIGHSTREET",
+      "WINDHALL",
+      "TANNERS",
+      "EAVES",
+      "WELL",
+      "BAYS",
+      "LANES",
+      "RIDGELINE"
+    ],
+    "reused_outside_bank_edit": [
+      "PORCH",
+      "SMITHSHOP",
+      "ALEHOUSE",
+      "WINDHALL"
+    ],
+    "comparison": "Street05 matched lenses and camera positions. New daylight direction and exposure. Separate reference photos.",
+    "episode": "streets",
+    "editable": [
+      "E08",
+      "E09",
+      "F08",
+      "F09",
+      "G08",
+      "G09",
+      "H08",
+      "H09",
+      "F05"
+    ],
+    "editable_objects": 141,
+    "status": "structural_review_only"
+  },
+  "street_review": {
+    "scene": "pipeline/set/art/Whiterun-Street05.blend",
+    "folder": "pipeline/set/art/street",
+    "resolution": [
+      1600,
+      900
+    ],
+    "frames": [
+      "BAYS",
+      "WELL",
+      "CARTWAY",
+      "RECEIVING",
+      "MARKETS",
+      "HEARTH",
+      "SMITHY",
+      "YARDS",
+      "FLAX",
+      "STREETPLAN",
+      "LANES",
+      "RIDGELINE"
+    ],
+    "comparison": "Flow04 with matching street camera poses and daylight. Independent supplied references.",
+    "episode": "streets",
+    "editable": [
+      "E08",
+      "F08",
+      "G08",
+      "H08",
+      "F07",
+      "D10"
+    ],
+    "status": "structural_review_only"
+  },
+  "water_stair": {
+    "scene": "pipeline/set/art/Whiterun-Flow04.blend",
+    "frames": [
+      "SWITCHBACK",
+      "WEIR",
+      "CARVING",
+      "UPLAND",
+      "RIDGELINE",
+      "COURTYARD",
+      "MARKETWAY",
+      "LANES",
+      "NETWORK"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ],
+    "folder": "pipeline/set/art/water",
+    "comparison": "WEIR, UPLAND, LANES and NETWORK share West03 camera poses. Reference screenshots are independent.",
+    "portrait": "pipeline/set/art/water/Flow04-WATERSTAIR.png",
+    "portrait_resolution": [
+      1080,
+      1920
+    ],
+    "status": "structural_review_only"
+  },
+  "west_approach": {
+    "scene": "pipeline/set/art/Whiterun-West03.blend",
+    "frames": [
+      "EXTERIOR",
+      "CIRCUIT",
+      "PLATE",
+      "CROSSING",
+      "THRESHOLD"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ],
+    "folder": "pipeline/set/art/west",
+    "comparison": "Before and West03 use matching cameras and west daylight. The supplied game views are independent.",
+    "status": "review_only"
+  },
+  "wide_review": "pipeline/set/art/Whiterun-Wide.html",
+  "dragonsreach": {
+    "materials_review": "pipeline/set/art/reach/Dragonsreach-Weather.html",
+    "scene": "pipeline/set/art/Whiterun-Weather02.blend",
+    "previous_review": "pipeline/set/art/reach/Dragonsreach.html",
+    "timing_test": "pipeline/set/art/reach/Dragonsreach-Weather-3s.mp4",
+    "format": "1080x1920, 30 fps, 90 frames, silent still cuts",
+    "cut_frames": {
+      "PORTRAIT": 32,
+      "RIBS": 20,
+      "CITY": 38
+    },
+    "other_portraits": [
+      "QUARTER",
+      "ASCENT"
+    ],
+    "landscape": [
+      "FRONT",
+      "CROWN",
+      "SE"
+    ],
+    "review": "matched-camera materials, lighting, bridge detailing and rockwork"
+  },
+  "set_desk": "pipeline/set/Whiterun-Set.html",
+  "wide_stills": {
+    "folder": "pipeline/set/art",
+    "prefix": "Whiterun-",
+    "views": [
+      "CROWN",
+      "GATEWAY",
+      "SOUTH",
+      "RIDGE",
+      "SW",
+      "SE"
+    ],
+    "resolution": [
+      2560,
+      1440
+    ],
+    "status": "review_only"
+  },
+  "set_registry": "production/whiterun.json",
+  "set_master": "pipeline/set/Whiterun-Set.blend",
+  "set_work_copies": {
+    "architecture": "pipeline/set/work/WR-craft-05/WR-craft-05.blend",
+    "street_set": "pipeline/set/work/WR-market-street-05/WR-market-street-05.blend",
+    "water_stair": "pipeline/set/work/WR-flow-04/WR-flow-04.blend",
+    "western_approach": "pipeline/set/work/WR-west-03/WR-west-03.blend",
+    "wide": "pipeline/set/work/WR-weather-02/WR-weather-02.blend",
+    "earlier_summit": "pipeline/set/work/WR-reach-02/WR-reach-02.blend",
+    "first_architecture": "pipeline/set/work/WR-wide-02/WR-wide-02.blend",
+    "survey_wide": "pipeline/set/work/WR-wide-01/WR-wide-01.blend",
+    "gate": "pipeline/set/work/WR-gate-01/WR-gate-01.blend",
+    "market": "pipeline/set/work/WR-market-01/WR-market-01.blend",
+    "freight": "pipeline/set/work/WR-freight-01/WR-freight-01.blend"
+  },
+  "human_scale_viewer": "pipeline/urban/Whiterun-Scale.html",
+  "calibration_viewer": "pipeline/urban/Whiterun-Contours.html#measure",
+  "scale_review": "wiki/human_scale.md",
+  "hill_viewer": "pipeline/urban/Whiterun-Hill.html",
+  "hill_review": "wiki/hill.md",
+  "survey_viewer": "pipeline/urban/Whiterun-Survey.html",
+  "survey_review": "wiki/city_survey.md",
+  "companion": {
+    "intent": "Interactive sections and comparisons alongside the channel",
+    "release": "Local reference only. No publication or game file distribution."
+  },
+  "planning_viewer": "pipeline/urban/Whiterun-Atlas.html",
+  "citywide_render": "craft05_review",
+  "next_test": "Trace the delivery from the gate to the inn, inspect exposed banks and verify the service entrances. Check local bundle availability before asset substitution.",
+  "section_view": "pipeline/urban/Market-Block.html",
+  "existing_scene_status": "Earlier geometry kept for comparison",
+  "reference_board": "wiki/whiterun-references.html",
+  "scene": "pipeline/entrance/Whiterun.blend",
+  "survey": "pipeline/survey/measurements.json",
+  "layout": "pipeline/survey/plots.json",
+  "native_views": [
+    "01 Approach",
+    "02 Terrace",
+    "03 Gate",
+    "04 Climb",
+    "05 Stable road",
+    "06 Threshold",
+    "07 Dragonsreach",
+    "08 Market",
+    "09 Drawbridge",
+    "10 West elevation",
+    "11 Inbound",
+    "12 Channel",
+    "13 Waterline",
+    "14 Crossing"
+  ],
+  "viewer": "pipeline/whiterun/Whiterun.html",
+  "visual_target": "photorealism",
+  "people": false,
+  "paid_generation_authorized": false,
+  "budget_usd": 0,
+  "shots": [
+    {
+      "id": "WR01",
+      "structural_review": "pipeline/set/art/west/West03-CIRCUIT.png",
+      "status": "native_and_visual_study",
+      "view": "Approach from the stables",
+      "question": "What makes this Whiterun?",
+      "graphic": "Hold a clean view before identifying the bridge and main gate.",
+      "camera": "01 Approach",
+      "output": "pipeline/whiterun/Approach.png",
+      "comparison": "pipeline/whiterun/Sparse.png",
+      "native_output": "pipeline/entrance/01 Approach.png",
+      "visual_study": "pipeline/survey/Whiterun-southwest.png",
+      "method": "Current native southwest view. The earlier visual study and comparison pair are archived concepts."
+    },
+    {
+      "id": "WR02",
+      "status": "native_study",
+      "view": "Matched oblique over the road and lower slopes",
+      "question": "Where could 10,000 residents live?",
+      "graphic": "Reveal occupied plots and housing capacity in stages, preserving the skyline.",
+      "camera": "02 Terrace",
+      "output": "pipeline/entrance/02 Terrace.png"
+    },
+    {
+      "id": "WR03",
+      "structural_review": "pipeline/set/art/west/West03-PLATE.png",
+      "status": "native_study",
+      "view": "Climb from stables to drawbridge and gate",
+      "question": "How far should heavy loads climb?",
+      "graphic": "Compare two routes against measured terrain and space for unloading.",
+      "camera": "04 Climb",
+      "output": "pipeline/entrance/04 Climb.png"
+    },
+    {
+      "id": "WR03B",
+      "structural_review": "pipeline/set/art/west/West03-CROSSING.png",
+      "status": "reference_revision",
+      "view": "Stone passage, lowered deck and transverse channel",
+      "question": "What crosses the road beneath the planks?",
+      "graphic": "Reveal the watercourse by hiding the timber deck and chains from the same camera position.",
+      "camera": "14 Crossing",
+      "output": "pipeline/entrance/14 Crossing.png",
+      "cutaway": "pipeline/entrance/12 Channel.png",
+      "detail": "pipeline/entrance/13 Waterline.png",
+      "references": [
+        "Whiterun_Drawbridge.jpg",
+        "Whiterun_Drawbridge_Missing.jpg",
+        "Sky_Whiterun.jpg"
+      ],
+      "water": {
+        "direction_assumed": "east to west",
+        "technique": "Sloped ripple mesh with animated noise and foam masks",
+        "discharge_m3_s": null
+      },
+      "open": [
+        "trace the upstream source and downstream route",
+        "calibrate spans and levels"
+      ]
+    },
+    {
+      "id": "WR04",
+      "structural_review": "pipeline/set/art/west/West03-THRESHOLD.png",
+      "status": "reference_revision",
+      "view": "The last rise to the west-facing entrance",
+      "question": "What survives when a city has to move more goods?",
+      "graphic": "Hold the clean facade. Compare the clear opening with the usable carriageway once dimensions are calibrated.",
+      "camera": "03 Gate",
+      "output": "pipeline/entrance/03 Gate.png",
+      "detail": "pipeline/entrance/06 Threshold.png",
+      "visual_study": "pipeline/fidelity/Gate-materials.png",
+      "method": "New exterior geometry from director references. The archived ImageGen material study uses the previous design.",
+      "landmark_checks": [
+        "shallow arch",
+        "four upper openings",
+        "parapet climbs to viewer right",
+        "separate gabled shelters",
+        "paired ring pulls"
+      ],
+      "references": [
+        "Sky_Whiterun.jpg",
+        "438726984.jpg",
+        "Whiterun_Exterior.jpg",
+        "Whiterun_City_View.jpg"
+      ],
+      "open": [
+        "check projected proportions against a calibrated camera",
+        "test door and cart dimensions in metres",
+        "check grade and drainage"
+      ]
+    },
+    {
+      "id": "WR05",
+      "status": "silhouette_study",
+      "view": "Summit from the lower terraces",
+      "camera": "07 Dragonsreach",
+      "output": "pipeline/entrance/07 Dragonsreach.png",
+      "references": [
+        "Dragonsreach.png",
+        "The_Cloud_District_Whiterun_Skyrim.png",
+        "The_Wind_District_Whiterun_Skyrim.png"
+      ],
+      "open": [
+        "restore arched upper masonry and transverse roof",
+        "model ribbed bridge and flanking pools",
+        "match rear roof spacing and finials",
+        "verify stair landing and retaining walls"
+      ]
+    },
+    {
+      "id": "WR06",
+      "block_study": {
+        "model": "pipeline/urban/Market-pair.blend",
+        "views": [
+          "pipeline/urban/Market-pair.png",
+          "pipeline/urban/Market-court.png"
+        ],
+        "status": "original sectional study with illustrative materials"
+      },
+      "status": "layout_study",
+      "view": "Market toward the gate",
+      "camera": "08 Market",
+      "output": "pipeline/entrance/08 Market.png",
+      "references": [
+        "Whiterun_Skyrim_Market.png",
+        "The_Plains_District_Whiterun_Skyrim.png"
+      ],
+      "open": [
+        "lower well crossbar and add raised circular apron",
+        "tighten stall spacing and covered shop fronts",
+        "watercourse and paving levels",
+        "access for deliveries"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate to market • Whiterun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#203a36;font:16px/1.5 "Segoe UI",sans-serif}
+main,header{width:min(94%,1320px);margin:auto}header,.line,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid #bcc2b6}header,b.tag,.tag{font:bold 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase}.tag{color:#99512d}
+h1,h2,h3,.num{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.03em;margin:8px 0}h1{font-size:clamp(36px,4vw,62px)}h3{font-size:25px}
+section{margin:26px 0}p{margin:8px 0 14px;max-width:77ch}.intro p{font-size:18px}
+nav{justify-content:start;gap:5px}button{border:1px solid #adb3a6;background:transparent;color:#24423a;border-radius:3px;padding:10px 16px;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#183f3a;color:white}
+.layout{display:grid;grid-template-columns:2.25fr 1fr;gap:26px;align-items:start}
+#map{display:block;width:100%;background:#a4b394;cursor:crosshair}
+.key{font-size:13px;justify-content:start;margin:10px 0 0;gap:16px}
+i{display:inline-block;width:12px;height:12px;vertical-align:-1px;border:1px solid #0002;margin-right:5px}
+.panel{background:#e6e6d9;padding:20px 22px}.two{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.num{font-size:42px;color:#1a443e}
+small,.small{font-size:14px;color:#42544e}#section{width:100%;display:block;background:#e7ebe2}input{accent-color:#96452c;width:100%;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:10px 4px;text-align:right;border-bottom:1px solid #bac0b6}td:first-child,th:first-child{text-align:left}
+tr.on{font-weight:700;background:#e0e8d9}summary{cursor:pointer;font-weight:600}details{margin:16px 0 32px;padding:15px 0;border-top:1px solid #bcc2b6}
+#story{min-height:5.9em}.intro{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px}
+#maps{display:grid;grid-template-columns:1fr 1fr;gap:20px}#maps svg{background:#a4b394;display:block;width:100%}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.panel{padding:17px}#story{min-height:0}#maps{grid-template-columns:1fr}button{padding:9px;font-size:13px}}
+</style>
+<header><span>Tamriel &nbsp; ◆ &nbsp; Expanded</span><span>Whiterun &nbsp; / &nbsp; Plains District</span></header>
+<main>
+<section class="intro"><div><div class="tag">Street study &nbsp; / &nbsp; 180 m of the market road</div><h1>From the gate to the market</h1></div>
+<nav><button>01 &nbsp; Current</button><button>02 &nbsp; Street edge</button><button>03 &nbsp; Stepped</button></nav></section>
+<section class="layout"><div>
+<svg id="map" viewBox="227 87 216 96" role="img" aria-label="Plan of the street, with contours and the position of the cross-section">
+<g transform="translate(0 270) scale(1 -1)"><g id="land">@contours@</g><g id="plan"></g><g id="cut"></g></g>
+<g fill="#203a36" font-family="Segoe UI" font-size="3.15" font-weight="bold">
+<rect x="227" y="87" width="30" height="7.2" fill="#fbf8ed"/><text x="229" y="92">← GATE</text>
+<rect x="412" y="87" width="31" height="7.2" fill="#fbf8ed"/><text x="415" y="92">MARKET →</text>
+<path d="M231 176h20" stroke="#203a36" stroke-width=".75"/><path d="M231 175v2m10-2v2m10-2v2" stroke="#203a36" stroke-width=".4"/>
+<text x="231" y="181">20 m</text><text x="434" y="179">N ↑</text></g></svg>
+<div class="key"><span><i style="background:#27605b"></i>Housing</span><span><i style="background:#bf713e"></i>Shop below</span><span><i style="background:#9b3032"></i>Over 3 m relief</span><span><i style="background:#b8aa97"></i>Existing neighbours</span><span><i style="background:#f9ebc6"></i>Access</span></div>
+</div>
+<aside class="panel" aria-live="polite"><div class="tag">Same 28 houses · 2,127 m² total footprint</div>
+<h2 id="title"></h2><div class="two"><div><div id="pct" class="num"></div><small>Street edge within 4 m of a house</small></div><div><div id="count" class="num"></div><small>Sites with over 3 m of relief</small></div></div>
+<p id="story"></p><small>The frontage measure covers both sides of the road. The 3 m threshold is a design test.</small></aside></section>
+<section class="layout"><div><div class="line"><h3>Across the slope</h3><label for="station" id="position"></label></div>
+<svg id="section" viewBox="0 0 720 222" role="img" aria-label="Section through the terrain and schematic two-storey houses"></svg>
+<input id="station" type="range" min="245" max="425" value="300" step="1" aria-label="Section location">
+<div class="line small"><span>← Gate end</span><span>Drag to move the section</span><span>Market end →</span></div>
+</div><div><h3>What changes</h3><table><thead><tr><th>Layout</th><th>Edge</th><th>Over 3 m</th><th>Max. relief</th></tr></thead><tbody></tbody></table>
+<p class="small">The current model leaves a broad gap alongside the road. Lining the full street pushes houses across steep banks. The stepped option concentrates shops near the market and puts homes on lower lanes toward the gate.</p></div></section>
+<section><h3>Same ground, different address</h3><div id="maps"></div></section>
+<details open><summary>What this test establishes</summary>
+<p>The existing house boxes were measured directly in Blender. The proposed plans redistribute the same combined footprint over 28 shorter, wider buildings. The provisional lanes in the stepped layout are 2.2 m wide. Their centre lines were sampled every 25 cm or less to check wall clearance. The steepest proposed link climbs about 8 m in 13.4 m of horizontal travel. Stair treads are symbolic. The lower lanes need a separate loading and drainage plan. Roof clearance, foundation design and parcel boundaries remain open.</p>
+<p>Two floors give about 4,253 m² gross. Reserving half of eight ground floors for shops leaves about 3,959 m². The original allocation of 56 households would have about 71 m² each before walls, stairs, circulation and shared space. This calculation tests the available envelope. It cannot establish livability or prove citywide capacity.</p>
+<p>East–west limits are x = 245 to 425 in the study grid. The sample includes wall centres within 32 m north or south of the road. Each 10 cm of projected road length is checked on both sides for a wall within 4 m of the 8.2 m carriageway. Nine by nine ground samples per building estimate relief. Terrain follows the current expanded model. Additional ground shaping is untested.</p>
+<p>The section runs south to north at the same horizontal and vertical scale. Roof pitches and floor levels are schematic. Dashed vertical lines indicate potential foundation depth. Only walls cut by the section are shown. The coloured ground in plan changes at one-metre contours.</p></details></main>
+<script>
+const D=@data@, $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')];
+const labels=['Current model','Street edge','Stepped lanes'], copy=[
+'The buildings line up in parallel rows. Their long axes run almost along the road, so the main street has little sense of enclosure.',
+'The houses turn to face the road. This gives a continuous street, but several plots span nearly two storeys of ground fall.',
+'Keep shops on the gentler market approach. Step down to lanes on the lower ground near the gate. Crossbars mark proposed stairs. Keep deliveries on the high road.'];
+const cases=[D.stats.current,D.stats.trial,D.stats.stepped];
+let mode=2;
+function line(points,color,width,extra=''){return '<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>'}
+function polygon(p,c,s,w=.17){return '<polygon points="'+p.map(v=>v.join(',')).join(' ')+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'}
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function fill(h,i,j){return i<0?'#b8aa97':h.relief>3?'#9b3032':j&&D.shops.includes(i)?'#bf713e':'#27605b'}
+function building(h,i,j){
+ let p=h.p,c=fill(h,i,j),[a,b,e,d]=p;
+ let m=mid(a,b),n=mid(e,d);
+ return polygon(p.map(([x,y])=>[x+.95,y-.8]),'#19352c38','none')+polygon(p,c,i<0?'#998e78':'#203e38',.21)+polygon([m,b,e,n],'#ffffff26','none')+line([m,n],'#fff6d6',.16)+(i>=0?line([a,b],'#17312d',.37):'')
+}
+function plan(j){
+ let out=line(D.road,'#7a725d',8.58)+line(D.road,'#f9ebc6',8.2);
+ if(j===2){
+   for(const p of D.lanes)out+=line(p,'#766f58',2.52)+line(p,'#fff1cb',2.2);
+   for(const {start:[x,a],end:[x2,b]} of D.stairs){
+     for(let k=1;k<14;k++){
+       let y=a+(b-a)*k/14,xi=x+(x2-x)*k/14;
+       out+=line([[xi-1.1,y],[xi+1.1,y]],'#77563d',.24);
+     }
+   }
+ }
+ return out+D.context.map(h=>building(h,-1,j)).join('')+D.houses[j].map((h,i)=>building(h,i,j)).join('')
+}
+function slice(){
+ const x=+$('#station').value,y=D.road[x-227][1],g=D.sections[x-245],z=g[72];
+ $('#position').textContent=(x-245)+' m from the west end';
+ $('#cut').innerHTML=line([[x,87],[x,183]],'#fffcdf',.95)+line([[x,87],[x,183]],'#293a32',.32,'stroke-dasharray="1.4 1"');
+ const ground=v=>g[Math.max(0,Math.min(144,Math.round(v/5)))];
+ const Y=h=>144-10*(h-z);
+ let pts=g.map((v,k)=>[5*k,Y(v)]);
+ let s=polygon([[0,245],...pts,[720,245]],'#c4b999','none')+line(pts,'#636948',1.8);
+ function house(h,i){
+   let ends=[]; h.p.forEach(([a,b],k)=>{let [c,d]=h.p[(k+1)%4]; if(x>=Math.min(a,c)&&x<Math.max(a,c))ends.push(360+10*(b+(x-a)/(c-a)*(d-b)-y))});
+   if(ends.length!==2)return;
+   let [l,r]=ends.sort((a,b)=>a-b),m=(l+r)/2,base=Math.min(Y(ground(l)),Y(ground(r))),t=base-10*h.h;
+   let c=fill(h,i,mode);
+   s+=polygon([[l,base],[r,base],[r,t],[l,t]],c,'#193934',1)+line([[l,base-31],[r,base-31]],'#ffe6b8',1.3)+polygon([[l-4,t],[m,t-Math.min(46,(r-l)*.54)],[r+4,t]],'#433f30','#453a29',1);
+   for(let v=l;v<=r;v+=8)s+=line([[v,base],[v,Y(ground(v))]],'#6f502f',1,'stroke-dasharray="3 2"');
+ }
+ if(mode===2)for(const p of D.lanes.slice(0,2)){
+   const q=p.find(([u])=>Math.abs(u-x)<.13);
+   if(q){const v=360+10*(q[1]-y);s+=line([[v-11,Y(ground(v-11))],[v+11,Y(ground(v+11))]],'#845632',3)}
+ }
+ D.context.forEach(h=>house(h,-1));D.houses[mode].forEach(house);
+ $('#section').innerHTML=s+line([[319,142],[401,142]],'#ae713f',5)+'<g font-size="12" fill="#1c3934" font-family="Segoe UI" font-weight="600"><text x="360" y="130" text-anchor="middle">8.2 m road</text><text x="9" y="18">SOUTH</text><text x="710" y="18" text-anchor="end">NORTH</text></g>';
+}
+function select(j){
+ mode=j;tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===j));
+ $('#plan').innerHTML=plan(j);$('#title').textContent=labels[j];$('#story').textContent=copy[j];
+ $('#pct').textContent=cases[j].edge+'%';$('#count').textContent=cases[j].relief_over_3m;
+ $('tbody').innerHTML=cases.map((v,i)=>'<tr class="'+(i===j?'on':'')+'"><td>'+labels[i]+'</td><td>'+v.edge+'%</td><td>'+v.relief_over_3m+'</td><td>'+v.max_relief+' m</td></tr>').join('');
+ slice()
+}
+$('#maps').innerHTML=[0,2].map(j=>'<div><p class="tag">'+labels[j]+'</p><svg viewBox="227 87 216 96"><g transform="translate(0 270) scale(1 -1)"><use href="#land"/>'+plan(j)+'</g></svg></div>').join('');
+$('#map').onclick=e=>{let box=$('#map').getBoundingClientRect();$('#station').value=227+216*(e.clientX-box.left)/box.width;slice()};
+$('#station').oninput=slice;tabs.forEach((t,i)=>t.onclick=()=>select(i));select(2);
+</script></html>

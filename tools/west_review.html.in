@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun · The western approach</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f0e5;color:#153b35;font:15px/1.5 system-ui}
+header{background:#123732;color:#fff9ea}header>div,main{width:min(1320px,94%);margin:auto}
+header>div,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header>div{padding:17px 0}
+small{font:bold 11px system-ui;letter-spacing:.16em;color:#995126;text-transform:uppercase}
+header small{color:#eab277}a{color:inherit;text-underline-offset:3px}h1,h2{font:clamp(28px,3vw,42px)/1.2 Georgia;margin:4px 0}h2{font-size:26px}
+button{background:transparent;color:inherit;border:1px solid #b6b5a6;border-radius:4px;padding:8px 13px;cursor:pointer;font:inherit;font-size:14px}
+button:hover{border-color:#276755}button[aria-pressed=true]{background:#1d5247;color:white;border-color:#1d5247}
+.buttons{display:flex;gap:5px;flex-wrap:wrap}nav{margin:17px 0 12px}
+figure{position:relative;aspect-ratio:16/9;width:min(100%,122.6667vh);margin:auto;overflow:hidden;touch-action:pan-y;cursor:ew-resize;background:#e7dfcd}
+img,#overlay,#line{position:absolute;inset:0;width:100%;height:100%}#line{inset:auto;top:0;width:2px;background:white;box-shadow:0 0 6px #0008;pointer-events:none}
+#line:after{content:"↔";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#fff;color:#17362e;padding:6px 9px;border-radius:50%}
+#overlay{overflow:hidden;background:#f5f2e9}#map{max-width:100%;pointer-events:none;position:absolute;inset:0}figcaption{position:absolute;bottom:12px;left:12px;background:#142821de;color:white;padding:4px 10px;font-size:13px;border-radius:3px}
+.row{margin:12px auto}#split{accent-color:#225746;flex:1;min-width:74px}
+#note{margin:9px 0 20px}section{border-top:1px solid #bfb8a4;padding:20px 0;display:grid;grid-template-columns:2fr 1fr;gap:32px}
+svg{display:block;width:100%;height:auto}p{margin:7px 0}footer{padding:10px 0 30px}#labels{background:#eae4d5;padding:8px}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:8px}button{font-size:13px;padding:7px}nav{gap:8px}figcaption{font-size:11px;left:5px;bottom:4px}.row{gap:4px}figure{width:100%}}
+</style>
+<header><div><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; · &nbsp; West 03</small><h1>The western approach</h1></div>
+<div><a href="../../Whiterun-Set.html">Set desk</a>　<a href="../Whiterun-West03.blend">Blender scene</a>　<a href="../../../../wiki/west_approach.md">Field notes</a></div></div></header>
+<main><nav><div class="buttons" id="views"></div><div class="buttons"><button id="source">Your reference</button><button id="prior">Earlier set</button><button id="route">Trace route</button></div></nav>
+<figure id="scene"><img id="newer" alt="Rebuilt western approach"><div id="overlay"><img id="old" alt="Comparison frame"></div><svg id="map" viewBox="0 0 1920 1080"></svg><div id="line"></div><figcaption id="caption"></figcaption></figure>
+<div class="row"><button id="fullLeft">Reference</button><input id="split" aria-label="Comparison split" type="range" min="0" max="100" value="0"><button id="half">Split</button><button id="after">West 03</button>　<a id="large">Open full frame</a></div>
+<p id="note"></p>
+<section><div><small>Side view &nbsp; / &nbsp; vertical scale ×2</small><h2>Two crossings, one climb</h2><svg id="profile" viewBox="0 0 775 210"></svg></div>
+<div id="labels"><small>The 10,000-resident trial</small><h2>Room for the climb</h2>
+<p>Clearing 13 proposed buildings frees the two bridge approaches and the space inside the outer ruins. The remaining 204 outer buildings would need roughly 66% of gross floor area for housing under the current assumptions.</p>
+<p>All heights use the same survey scale. The watercourse is inferred. Freight access remains open.</p></div></section>
+<footer>Local reference edition　·　<a href="../../../whiterun/Sky_Whiterun.jpg">Exterior screenshot</a>　·　<a href="../../../whiterun/whiterunpls.jpg">Source map</a>　·　<a href="../../../urban/Whiterun-Scale.html">Scale study</a></footer>
+</main>
+<script>
+const $=k=>document.getElementById(k), controls=@points@, profile=@profile@;
+const frames={
+ EXTERIOR:['West face','Sky_Whiterun.jpg','Look from the outlet arch to the small passage above the timber walk, then up to the twin lodges. The screenshot camera is an estimate. The expanded skyline remains visible behind the original wall line.'],
+ CIRCUIT:['Whole climb',null,'Follow the outer portal to the wooden crossing. The road turns across the slope, doubles back over the drawbridge, then turns east toward the doors. Both renders use the same camera.'],
+ PLATE:['Plan','whiterunpls.jpg','North is up. The supplied map is approximately registered at the west gate. Trace the route to compare the two crossings and the bend into the final court.'],
+ CROSSING:['Drawbridge','Whiterun_Drawbridge.jpg','The deck sits above a recessed watercourse. Compare the straight lintel, chains and side openings. The supplied close view has its own lens and viewpoint.'],
+ THRESHOLD:['Main doors','438726984.jpg','A pedestrian wicket sits in the monumental leaves. Compare the shallow arch, uneven parapet and two separate shelters. The reference is a different view.']
+};
+let key='EXTERIOR',ref=true,drag=false,trace=false;
+const ns='http://www.w3.org/2000/svg';
+function add(svg,type,props,text=''){const el=document.createElementNS(ns,type);for(const [k,v] of Object.entries(props))el.setAttribute(k,v);el.textContent=text;svg.append(el)}
+function draw(){
+ const n=+$('split').value;
+ $('overlay').style.clipPath='inset(0 '+(100-n)+'% 0 0)';$('line').style.left=n+'%';$('line').hidden=n===0||n===100;
+ $('caption').textContent=n===0?'West 03':$('fullLeft').textContent+(n===100?'':'   /   West 03');
+ $('large').href=n===100?$('old').src:$('newer').src;
+}
+function set(n){$('split').value=n;draw()}
+function switchFrame(k,mode,n){
+ key=k;ref=mode&&!!frames[k][1];const map=k==='PLATE'&&ref;
+ $('newer').src='West03-'+k+'.png';$('old').src=ref?'../../../whiterun/'+frames[k][1]:'Before-'+k+'.png';
+ // Align the map at landmark 1. No perspective warp.
+ $('old').style.cssText=map?'width:138.5%;height:274.54%;left:18.985%;top:-108.69%':'';
+ $('note').textContent=frames[k][2];$('fullLeft').textContent=ref?'Reference':'Earlier set';
+ $('source').hidden=!frames[k][1];$('source').setAttribute('aria-pressed',ref);$('prior').setAttribute('aria-pressed',!ref);
+ for(const el of $('views').children)el.setAttribute('aria-pressed',el.dataset.key===k);
+ $('map').style.display=trace&&k==='PLATE'?'block':'none';$('route').setAttribute('aria-pressed',trace&&k==='PLATE');
+ set(n)
+}
+for(const [k,[name]] of Object.entries(frames)){const b=document.createElement('button');b.textContent=name;b.dataset.key=k;b.onclick=()=>{trace=false;switchFrame(k,true,0)};$('views').append(b)}
+$('split').oninput=draw;$('half').onclick=()=>set(50);$('after').onclick=()=>set(0);$('fullLeft').onclick=()=>set(100);
+$('source').onclick=()=>switchFrame(key,true,50);$('prior').onclick=()=>switchFrame(key,false,50);
+$('route').onclick=()=>{trace=key!=='PLATE'||!trace;switchFrame('PLATE',key==='PLATE'?ref:true,key==='PLATE'?+$('split').value:0)};
+function point(e){let r=$('scene').getBoundingClientRect();set(Math.round(100*(e.clientX-r.left)/r.width))}
+$('scene').onpointerdown=e=>{drag=true;$('scene').setPointerCapture(e.pointerId);point(e)};
+$('scene').onpointermove=e=>{if(drag)point(e)};$('scene').onlostpointercapture=()=>drag=false;$('scene').ondragstart=()=>false;
+const plan=controls.map(([x,y])=>[960+(x-73)*1920/735,540-(y-225)*1920/735]);
+for(const [color,w] of [['#102f2c',13],['#ffcd68',6]])add($('map'),'polyline',{points:plan.join(' '),fill:'none',stroke:color,'stroke-width':w});
+const chart=$('profile');
+for(let h=0;h<=60;h+=20){const y=179-2*h;add(chart,'line',{x1:42,x2:745,y1:y,y2:y,stroke:'#cec7b5'});add(chart,'text',{x:8,y:y+5,fill:'#50665d'},h)}
+const pts=profile.map(([d,h])=>[46+d,179-2*h]);
+add(chart,'polygon',{points:'46,179 '+pts.join(' ')+' 733,179',fill:'#c9d4bd'});
+add(chart,'polyline',{points:pts.join(' '),fill:'none',stroke:'#19594c','stroke-width':3});
+for(const [i,name] of [[6,'Outer gate'],[10,'Wood bridge'],[17,'Bend'],[20,'Drawbridge'],[30,'Main doors']]){
+ const [x,y]=plan[i], [u,v]=pts[i];add($('map'),'circle',{cx:x,cy:y,r:12,fill:'#fff',stroke:'#113e36','stroke-width':6});
+ add(chart,'circle',{cx:u,cy:v,r:5,fill:'#a55127'});add(chart,'text',{x:u,y:v-13,'text-anchor':i===30?'end':'middle',fill:'#173d37','font-size':16},name+' · '+controls[i][2].toFixed(1))}
+add(chart,'text',{x:45,y:202,fill:'#50665d','font-size':14},'Survey units from the stable road    /    687 along the proposed line');
+switchFrame('EXTERIOR',true,50)
+</script></html>

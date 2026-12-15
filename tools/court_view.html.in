@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun · The familiar skyline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203c36;background:#f6f2e8;font:15px/1.5 system-ui,sans-serif}header{background:#143f39;color:#fff9eb}
+.row,nav,.buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row{justify-content:space-between}
+header .row,main{width:min(1380px,94%);margin:auto}header .row{padding:20px 0}nav{gap:20px}a{color:inherit;font-size:14px;text-underline-offset:4px}
+h1,h2,h3,strong{font:normal 35px/1.16 Georgia,serif;margin:0}h2{font-size:28px}h3{font-size:23px}strong{font-size:27px}
+small,label{display:block;font:700 11px/1.5 system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#9a4821}header small{color:#e6bd82}
+p{margin:9px 0;color:#485951;font-size:14px}button,select{border:1px solid #b9bbad;border-radius:5px;padding:9px 13px;background:#fffdf7;font:600 13px system-ui;color:#254238;cursor:pointer}
+button:hover{border-color:#294d45}button[aria-pressed=true]{background:#24564b;color:white;border-color:#24564b}
+section{padding:25px 0;border-bottom:1px solid #c7c6b6}.split{display:grid;grid-template-columns:1.56fr 1fr;gap:32px}.split>*{min-width:0}
+#stage{position:relative;overflow:hidden;background:#e6e2d3;isolation:isolate}img{display:block;width:100%}
+#map{display:block;width:100%;height:clamp(510px,46vw,686px);touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}.tools{position:absolute;right:13px;bottom:13px;display:flex;gap:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:7px 3px;text-align:right;border-bottom:1px solid #d6d3c6}th:first-child,td:first-child{text-align:left}th{font-weight:600;font-size:12px}
+.figures{display:flex;justify-content:space-between;gap:10px;margin:15px 0}.figures span{font-size:13px}.figures strong{display:block;margin-bottom:3px}
+.teal{color:#196f65}.sub{font-size:13px}.legend{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;background:var(--c);margin-right:6px;vertical-align:middle}
+#where{margin:10px 0 0;display:flex;gap:4px;flex-wrap:wrap}#where button{font-size:12px;padding:7px 9px}
+#postcard{position:relative;margin-top:15px;display:block;padding:0;width:100%;overflow:hidden;border:0}
+#postcard span{position:absolute;bottom:9px;left:9px;color:white;background:#173c35ed;padding:6px 11px;border-radius:3px}
+#full{width:min(1100px,96%);border:0;background:#f6f2e8;padding:16px;color:inherit}#full::backdrop{background:#0d201ecd}#full .row{margin-bottom:12px}
+#faces{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;margin-top:18px}
+#opening{background:#eae3d2;width:100%;display:block}input{accent-color:#24564b;width:155px}
+.note{padding:12px 15px;background:#e9e5d6;margin-top:15px;font-size:14px}#detail{margin-top:14px}
+footer{padding:18px 0 30px;max-width:85ch;font-size:13px;color:#56635b}
+@media(max-width:960px){.split,#faces{grid-template-columns:1fr;gap:14px}#map{height:clamp(330px,87vw,670px)}header .row{padding:13px 0}section{padding:17px 0}h1{font-size:29px}h2{font-size:24px}nav{gap:11px}.figures strong{font-size:24px}th,td{padding:7px 2px;font-size:12px}.buttons{gap:4px}button{font-size:12px;padding:8px}#where button{padding:6px}.legend{gap:8px;font-size:12px}}
+</style></head>
+<body><header><div class="row"><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; 05</small><h1>The familiar skyline</h1></div>
+<nav><a href="Whiterun-Scale.html">Human scale</a><a href="#measure">Doorways &amp; steps</a><a href="Whiterun-Hill.html">Hill trial</a><a href="Whiterun-Survey.html">Mesh survey</a></nav></div></header>
+<main>
+<section class="split"><div>
+<div class="row" style="margin-bottom:12px"><h2>Where can the hill grow?</h2><div class="buttons" id="mode"><button>Original</button><button>Selective expansion</button></div></div>
+<div id="stage"><canvas id="map" aria-label="North-up relief with highlighted land on the eastern and southern slopes"></canvas>
+<div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Fit</button></div></div>
+<div class="legend"><span><i style="--c:#338575"></i>Gentle ground</span><span><i style="--c:#c3aa6a"></i>Study area</span><span><i style="--c:#a15832"></i>Buildings</span><span><i style="--c:#44868a"></i>Sampled water</span></div>
+<p class="sub">Drag to pan. Both maps share a scale and a fixed historic centre. Pale outlines bound the two terrain tests. The outer slopes show ground only. Blank edges fall outside the survey.</p>
+</div><aside>
+<small>01 &nbsp; / &nbsp; Archived land trial</small><h2 id="budget"></h2>
+<div class="figures" id="figs"></div>
+<table><thead><tr><th>Ground</th><th>Gross area</th><th>Gentle ground</th></tr></thead><tbody id="areas"></tbody></table>
+<p class="sub">Green marks centres of roughly 14 m circles with at most 2 m of relief, clear of sampled water. Roads, farm buildings and utilities still compete for this space.</p>
+<div class="row" style="margin-top:18px"><small>02 &nbsp; / &nbsp; Street views</small><span id="imageCount"></span></div>
+<div id="where"></div>
+<button id="postcard"><img alt="" id="photo"><span>Inspect view ↗</span></button>
+<p id="note"></p><p class="sub" id="accuracy"></p>
+</aside></section>
+<section id="measure">
+<div class="row"><div><small>03 &nbsp; / &nbsp; Architectural scale</small><h2>From doorway to district</h2></div>
+<div><label for="scale">Assumed centre height &nbsp; <output id="unit"></output></label>
+<div class="row"><input type="range" id="scale" min="190" max="230" step="5" value="210"><button id="default">Reset to 2.10 m</button></div></div></div>
+<p>Four ordinary entrances share the same measured centre height. Adjust the real-world assumption to test the dimensions below. The maps and camera checks above stay at 2.10 m.</p>
+<div id="faces"><div>
+<table><thead><tr><th>Opening</th><th>Width</th><th>Height</th><th>Building span</th></tr></thead><tbody id="dims"></tbody></table>
+<p class="sub">Width crosses the opening at the door pivot. Height runs up the centre. Spans include overhangs and porches. Gate figures refer to the masonry, with clearance for the door hardware still to check.</p>
+<div class="note" id="gate"></div>
+</div>
+<div>
+<div class="row" style="margin-bottom:8px"><h3>Opening profile</h3><select id="door" aria-label="Select entrance"></select></div>
+<svg id="opening" viewBox="0 0 450 192" role="img" aria-label="Measured opening at the selected doorway"></svg>
+<p id="detail"></p></div></div>
+<div class="note" id="steps"></div>
+</section>
+<footer>Private local study · Survey geometry and proposed terrain in design metres. Each camera samples opaque surfaces at a 1.65 m eye height. Materials, foliage cutouts and distant scenery are omitted. The two added slopes carry no new rooftops yet. Repeat the checks after placing new buildings.</footer>
+</main><dialog id="full"><div class="row"><h3 id="title"></h3><button id="close">Close</button></div><img id="big" alt=""><p id="caption"></p></dialog>
+<script>
+const D=@data@;
+const $=id=>document.getElementById(id),map=$('map'),ctx=map.getContext('2d'),maps=D.maps.map(src=>{let a=new Image();a.src=src;return a});
+let level=1,view=0,zoom=1,dx=0,dy=0;
+const names=['The paired gatehouses frame the uneven parapet and its four openings.','Breezehome faces the road on the climb from the gate.','The stall roofs and low well frame the Bannered Mare.','Looking west from the eastern stairs. The canopy cards appear solid in this depth study.','The hall rises above the wall beside the stairs and water channels.','The covered bridge leads the eye up to the gables of Dragonsreach.'];
+const groups=['gate assembly','Breezehome shell','market stalls','Gildergreen','hall','hall'];
+function draw(){
+ const box=map.getBoundingClientRect(),w=box.width,h=box.height,r=Math.min(2,devicePixelRatio);
+ map.width=w*r;map.height=h*r;ctx.scale(r,r);
+ const a=maps[level],k=Math.min(w/1015,h/932)*zoom;
+ const left=w/2-507.5*k+dx,top=h/2-466*k+dy;
+ ctx.fillStyle='#e6e2d3';ctx.fillRect(0,0,w,h);ctx.imageSmoothingQuality='high';
+ ctx.drawImage(a,left,top,1015*k,932*k);
+ ctx.textAlign='center';ctx.font='600 '+(w<520?10:13)+'px system-ui';
+ function tag(name,x,y,dark='#153933ef'){
+  const l=ctx.measureText(name).width+16;
+  ctx.fillStyle=dark;ctx.beginPath();ctx.roundRect(x-l/2,y-11,l,22,4);ctx.fill();ctx.fillStyle='#fff9ec';ctx.fillText(name,x,y+4)
+ }
+ for(const [name,x,y] of [['Dragonsreach',686,678],['Gildergreen',482,325],['Market',475,144],['West gate',143,141],['Stables',96,-24],['East',level?1240:946,345],['South',484,level?-512:-177]]){
+  if(k<.43&&name==='Stables')continue;
+  if(k<.38&&name==='Market'){tag('Market',left+(x+331)*k/2+15,top+(947-y)*k/2);continue;}
+  tag(name,left+(x+331)*k/2,top+(947-y)*k/2,name.length<=5?'#12554dee':'#173832e8')
+ }
+ tag('N ↑',33,24);
+ let m=50;while(m*k/(2*D.factor)>135)m/=2;while(m*k/(2*D.factor)<46)m*=2;
+ const width=m*k/(2*D.factor);
+ ctx.fillStyle='#fffbedec';ctx.fillRect(10,h-49,width+24,38);ctx.fillStyle='#183d35';ctx.fillRect(22,h-21,width,3);ctx.fillText(m+' m',22+width/2,h-27)
+}
+function photo(){
+ let v=D.views[view];
+ $('imageCount').textContent=(view+1)+' / 6';
+ Array.from($('where').children).forEach((b,i)=>b.setAttribute('aria-pressed',i==view));
+ $('photo').src=level&&v.second?v.second:v.first;$('photo').alt=v.name+' depth study';
+ $('note').textContent=names[view];
+ $('accuracy').textContent='Terrain hid '+v.obscured+' of '+v.original.toLocaleString('en-US')+' visible samples on the '+groups[view]+'. '+(v.changed?v.changed+' other pixels changed class.':'No surface classes changed in this frame.');
+}
+function change(n){
+ level=n;const rows=D.options[level].slice(1);
+ Array.from($('mode').children).forEach((b,i)=>b.setAttribute('aria-pressed',i==level));
+ $('budget').textContent=level?'Grow south and east':'Before widening the slopes';
+ const sum=k=>rows.reduce((a,b)=>a+b[k],0).toFixed(2);
+ $('figs').innerHTML='<span><strong>'+sum('area')+' ha</strong>Study area</span><span class="teal"><strong>'+sum('gentle')+' ha</strong>Gentle ground</span><span><strong>'+D.anchorCount+'</strong>Fixed placements</span>';
+ $('areas').innerHTML=rows.map(b=>'<tr><td>'+b.name+'</td><td>'+b.area.toFixed(3)+' ha</td><td>'+b.gentle.toFixed(3)+' ha</td></tr>').join('');
+ draw();photo()
+}
+function calibrate(){
+ const m=Number($('scale').value)/100,f=D.factor*m/2.1,d=D.entries[Number($('door').value)],fmt=n=>(n*f).toFixed(2);
+ $('unit').textContent=m.toFixed(2)+' m';
+ $('dims').innerHTML=D.entries.map((a,i)=>'<tr><td>'+a.name+'</td><td>'+fmt(a.width)+' m</td><td>'+fmt(a.height)+' m</td><td>'+a.span.map(fmt).join(' × ')+' m</td></tr>').join('');
+ $('gate').textContent='The outer gate surface is '+fmt(D.entries[5].sill-D.entries[4].sill)+' m above the inner reference floor. Their stone crowns nearly coincide. Resolve the transition across the two worldspaces before grading the road.';
+ const s=Math.min(132/d.height,320/d.width);
+ const line=d.profile.map(([a,b],i)=>[225+s*a,225+s*b,162-s*d.height*(.02+.97*i/49)]);
+ const poly=line.map(([x,_,y])=>[x,y]).concat(line.reverse().map(([_,x,y])=>[x,y]));
+ $('opening').innerHTML='<path stroke="#928d78" d="M20 162H430"/><polygon fill="#285950" points="'+poly.map(p=>p.join(',')).join(' ')+'"/><g font-family="system-ui" font-size="13" fill="#233e32" text-anchor="middle"><text x="225" y="182">'+fmt(d.width)+' m</text><text x="34" y="99">'+fmt(d.height)+' m</text></g>';
+ $('detail').textContent=d.name+' · The reference '+(d.name.includes('gate')?'floor':'sill')+' sits '+Math.abs((d.sill-d.walk)*f*100).toFixed(1)+' cm '+(d.sill>=d.walk?'above':'below')+' the nearby navigation sample, '+fmt(d.walkDist)+' m from the door pivot. The diagram rescales to fit.';
+ $('steps').textContent='Stair check · '+D.stairs.map(b=>b.name+' ('+b.count+' rises) have a median '+(100*f*b.rise).toFixed(1)+' cm rise and '+(100*f*b.run).toFixed(1)+' cm tread depth.').join(' ')+' Keep the landings and redesign the individual treads.';
+}
+async function start(){
+ await Promise.all(maps.map(a=>a.decode()));
+ D.entries.forEach((e,i)=>$('door').add(new Option(e.name,i)));
+ D.views.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v.name;b.onclick=()=>{view=i;photo()};$('where').append(b)});
+ $('postcard').onclick=()=>{$('title').textContent=D.views[view].name;$('big').src=$('photo').src;$('caption').textContent=$('note').textContent+' '+$('accuracy').textContent;$('full').showModal()};
+ $('close').onclick=()=>$('full').close();
+ Array.from($('mode').children).forEach((b,i)=>b.onclick=()=>change(i));
+ $('scale').oninput=calibrate;$('door').onchange=calibrate;$('default').onclick=()=>{$('scale').value=210;calibrate()};
+ function magnify(a){let n=Math.min(5,Math.max(1,zoom*a));dx*=n/zoom;dy*=n/zoom;zoom=n;draw()}
+ $('more').onclick=()=>magnify(1.4);$('less').onclick=()=>magnify(1/1.4);$('reset').onclick=()=>{dx=dy=0;zoom=1;draw()};
+ map.onpointerdown=e=>map.setPointerCapture(e.pointerId);
+ map.onpointermove=e=>{if(map.hasPointerCapture(e.pointerId)){dx+=e.movementX;dy+=e.movementY;draw()}};
+ calibrate();change(0);new ResizeObserver(draw).observe(map);document.body.dataset.ready='yes';
+}
+start();
+</script></body></html>

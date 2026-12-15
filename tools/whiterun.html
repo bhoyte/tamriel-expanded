@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun • A city of ten thousand</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#1d3434;font:16px/1.52 'Segoe UI',sans-serif}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,strong.num{font:normal 2em/1.12 Georgia,serif;text-wrap:balance}
+main,header,footer{max-width:1480px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid #ccc7ba}
+.eyebrow,small,nav,th{font:bold 11px/1.45 'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:24px}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}a:hover{color:#9a4424}
+.intro{padding:36px 0 26px;display:flex;align-items:end;justify-content:space-between;gap:25px}
+h1{font-size:clamp(35px,4.35vw,72px);letter-spacing:-.035em}h2{font-size:clamp(32px,3vw,50px);letter-spacing:-.025em;margin-bottom:.4em}
+.eyebrow{color:#994a2e;margin-bottom:10px}header b{letter-spacing:.21em;font-size:12px}header b i{color:#b06c3c}
+button{background:none;border:1px solid #999f96;color:#243c3b;padding:9px 16px;font:bold 13px 'Segoe UI',sans-serif;cursor:pointer;border-radius:2px}
+button:hover,button[aria-pressed=true]{background:#1d3939;color:white}button:focus-visible,a:focus-visible{outline:3px solid #cb8239;outline-offset:2px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.scene{position:relative;aspect-ratio:1672/941;background:#273b3c;overflow:hidden;--split:0%}
+.scene img{width:100%;height:100%;position:absolute;inset:0}.sparse{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.scene input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.scene:focus-within{outline:3px solid #c3803d;outline-offset:3px}
+#bar{position:absolute;left:var(--split);width:2px;height:100%;background:#fff8e7;pointer-events:none}
+#bar:after{content:"↔";font-size:24px;line-height:44px;text-align:center;background:#fff8e7;width:44px;border-radius:50%;position:absolute;left:-21px;top:48%;box-shadow:0 3px 20px #0003}
+.caption{display:flex;gap:20px;justify-content:space-between;font-size:14px;color:#55605c;margin:14px 0 36px}
+.caption b{white-space:nowrap}.caption span{max-width:78ch}
+section{border-top:1px solid #bdc0b5;padding:44px 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:start}
+.map{border:1px solid #d1c9b5}.map svg{display:block;width:100%}
+.map.limited .outskirts{opacity:.19}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;padding:13px 16px;border-top:1px solid #d1c9b5}
+.legend span:before{content:'';display:inline-block;width:19px;border-top:3px solid;margin:0 8px 4px 0}
+.legend .climb:before{border-top:dashed 2px #923f21}.legend .outer:before{border-top:dotted 3px #40718b}
+.controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0 15px}
+label{cursor:pointer}input{accent-color:#1d3837}.numbers{display:flex;gap:10%;margin:22px 0 15px}
+strong.num{display:block;font-size:clamp(30px,3vw,50px)}small{letter-spacing:.09em;color:#5e6860}
+.outcome{background:#e2e8dd;padding:16px 18px;border-left:3px solid #52736b;margin:12px 0}.short{background:#efe2d4;border-color:#ac592b}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 3px;border-bottom:1px solid #d8d4c8}th:first-child,td:first-child{text-align:left}
+td i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%}th{letter-spacing:.06em}tfoot{font-weight:bold}
+.note{font-size:14px;color:#515f5a;margin-top:14px}details{margin-top:24px;border:1px solid #cdc9ba;padding:16px}
+summary{cursor:pointer;font-weight:600}details p{margin:14px 0} .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:28px}
+h3{font-size:25px;margin-bottom:12px}.trio article{border-top:2px solid #8f5a34;padding-top:18px}
+footer{font-size:14px;padding-bottom:52px}footer p{margin:10px 0}footer a{color:#844122}
+@media(max-width:920px){.grid,.trio{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column;gap:16px}.trio{gap:24px}.map{max-width:660px;margin:auto}.caption{flex-direction:column;gap:8px}.grid{gap:35px}}
+@media(max-width:620px){nav{display:none}.intro{padding-top:22px}button{font-size:12px;padding:9px 12px}section{padding:28px 0}table,th{font-size:12px}.caption{margin-bottom:24px}details{padding:10px}details table{font-size:11px}}
+@media print{nav,.actions,.controls,input,#bar{display:none}section{break-before:page}.grid{display:block}.map{max-width:480px}.trio{display:block}article{margin-bottom:24px}}
+</style>
+<header><b>TAMRIEL <i>◆</i> EXPANDED</b><nav><a href="#approach">Approach</a><a href="#plan">Land use</a><a href="#evidence">Evidence</a></nav></header>
+<main>
+<div class="intro" id="approach"><div><div class="eyebrow">Whiterun &nbsp; / &nbsp; Water and roads 04</div><h1>A city of ten thousand</h1></div></div>
+@survey@
+<details style="margin:0 0 28px"><summary>Earlier concept &nbsp; / &nbsp; Compare the two imagined settlements</summary>
+<div class="intro"><div class="eyebrow">Before the terrain survey</div>
+<div class="actions"><button data-view="100">Sparse</button><button data-view="50">Compare</button><button data-view="0" aria-pressed="true">Expanded</button></div></div>
+<figure>
+<div class="scene" id="scene">
+<img src="data:image/png;base64,@output@" alt="A hilltop Nordic hall above a walled city with an inhabited lower slope, stables, timber sheds and fields.">
+<img class="sparse" src="data:image/png;base64,@comparison@" alt="The same approach with the outer settlement removed.">
+<div id="bar" hidden></div>
+<input type="range" id="wipe" min="0" max="100" value="0" aria-label="Reveal the sparse settlement on the left">
+</div>
+<figcaption class="caption"><b>01 &nbsp; / &nbsp; The southwest approach</b><span>Drag across the view to compare. Follow the road past the stables to the bridge, then back uphill to the gate. Both views are concept illustrations. The sparse view removes proposed growth for comparison.</span></figcaption>
+</figure>
+</details>
+<section id="plan" class="grid">
+<figure><div class="map" id="mapBox">@map@<div class="legend"><span>Proposed wall</span><span class="climb">Climb to the hall</span><span class="outer">Outer road</span></div></div>
+<figcaption class="note">The main wall, temple and great hall line up across both game worldspaces. The map preserves their relative positions. The route is schematic. Grade and bridge geometry in the model are proposals.</figcaption></figure>
+<div><div class="eyebrow">Original land budget &nbsp; / &nbsp; Before fitting plots</div>
+<h2>Where would everyone live?</h2>
+<p>Keep the summit for Dragonsreach. Put homes above shops near the market and give the lower town room to spread along the foot of the hill.</p>
+<div class="controls"><b>Residents per household</b><div class="actions"><button data-size="4">4</button><button data-size="5" aria-pressed="true">5</button><button data-size="6">6</button></div></div>
+<label><input type="checkbox" id="core"> Count only land inside the walls</label>
+<div class="numbers"><div><small>Households needed</small><strong class="num" id="need"></strong></div><div><small>Capacity</small><strong class="num" id="fit"></strong></div></div>
+<p id="outcome" class="outcome" role="status"></p>
+<table><thead><tr><th>District</th><th>Hectares</th><th>Capacity</th><th>Proposed¹</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+<p class="note">¹ Fixed proposal at five residents per household. Capacity counts households, including shared plots. The Cloud District has no ordinary housing allocation. Staff quarters are unresolved.</p></div>
+</section>
+<section id="evidence"><div class="eyebrow">03 &nbsp; / &nbsp; The case for a lower town</div>
+<h2>What earns a place outside the wall?</h2>
+<div class="trio">
+<article><h3>Housing</h3><p>The base proposal puts 3,500 residents outside. Their homes extend along the lower road. Gardens and sheds occupy wider plots than shops in the Plains District. The summit keeps its prominence.</p></article>
+<article><h3>Work yards</h3><p>Keep hay, timber and space to turn a wagon near the stables. Loads bound for the lower town could bypass the climb. A new transfer yard would add handling costs for goods going to the market.</p></article>
+<article><h3>The next measurement</h3><p>Trace the road edges, slope, drainage and turning space at the bridge. Compare direct delivery with unloading below. One difficult bend alone cannot establish the need for a depot.</p></article>
+</div>
+<details open><summary>Land budget and assumptions</summary>
+<p>Each district polygon gives a gross area. Multiply by the housing share and divide by plot area. Round down to whole plots, multiply by average households per plot and round down again. The remaining land includes streets, slopes, workshops, open ground and institutions.</p>
+<table><thead><tr><th>District</th><th>Plot size</th><th>Housing share</th><th>Plots</th><th>Households / plot</th></tr></thead><tbody id="inputs"></tbody></table>
+<p class="note">The design assigns 1.1 m to every 20 game units horizontally. That is a design choice for expansion. A 10% reduction in linear scale removes 19% of land area. Plot depths, occupancy, buildable shares and district boundaries are hypotheses. No vacancy allowance, street-by-street fit, water budget or agricultural catchment has been verified.</p>
+</details></section></main>
+<footer><div class="eyebrow">Evidence &amp; limits</div>
+<p><b>Place.</b> Selected object origins from the local Skyrim Special Edition base master. The bridge and gate have different elevations. The drawings interpret the terrain and sightlines. The 10,000 residents are a scenario.</p>
+<p><b>Historical comparisons.</b> <a href="https://www.medievalists.net/2010/04/occupying-town-plots-on-the-early-development-of-habitation-in-norwegian-medieval-towns/">Molaug on early Norwegian town plots</a> informs the 8 m frontage test. <a href="https://her.york.gov.uk/Monument/MYO5075">York’s Coppergate excavations</a> support testing street plots with usable rear ground. <a href="https://www.londonmuseum.org.uk/collections/london-stories/history-smithfield-market/">London Museum on Smithfield</a> provides an example of trade beyond a wall. These comparisons leave local densities and freight arrangements open.</p>
+<p><b>Images.</b> The fourteen Blender views come from one editable scene. The earlier concept pair uses AI image generation. The plan tests land demand independently of the roofs in those illustrations.</p></footer>
+<script>
+const zones=@zones@, plan=@plan@, el=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+function reveal(n){
+ el('wipe').value=n;
+ el('scene').style.setProperty('--split',n+'%');
+ el('bar').hidden=n===0||n===100;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',n===+b.dataset.view));
+}
+el('wipe').oninput=e=>reveal(+e.target.value);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>reveal(+b.dataset.view));
+let size=plan.design_case.residents_per_household;
+function refresh(){
+ const core=el('core').checked, shown=zones.filter(z=>!core||z.inside_walls);
+ const sum=k=>shown.reduce((t,z)=>t+z[k],0);
+ const need=Math.ceil(plan.population.residents/size), fit=sum('capacity'), diff=fit-need;
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',size===+b.dataset.size));
+ el('mapBox').classList.toggle('limited',core);
+ el('need').textContent=fmt(need);el('fit').textContent=fmt(fit);
+ el('outcome').classList.toggle('short',diff<0);
+ el('outcome').textContent=diff<0?'Short by '+fmt(-diff)+' households. '+(core?'Test the lower slopes or increase occupancy inside the walls.':'The current plan needs more housing land or denser plots.'):'Room for '+fmt(diff)+' additional households at these assumptions. '+(size===5?'The base proposal puts 35% of residents outside the walls.':'The proposal column stays fixed for comparison.');
+ el('rows').innerHTML=shown.map(z=>'<tr><td><i style="background:'+z.colour+'"></i>'+z.name+'</td><td>'+z.hectares.toFixed(1)+'</td><td>'+z.capacity+'</td><td>'+z.allocated_households+'</td></tr>').join('');
+ el('totals').innerHTML='<tr><td>Total</td><td>'+sum('hectares').toFixed(1)+'</td><td>'+fmt(fit)+'</td><td>'+fmt(sum('allocated_households'))+'</td></tr>';
+}
+el('inputs').innerHTML=zones.filter(z=>z.plots).map(z=>'<tr><td>'+z.name+'</td><td>'+z.plot_m.join(' × ')+' m</td><td>'+z.plot_share_pct+'%</td><td>'+z.plots+'</td><td>'+z.households_per_plot+'</td></tr>').join('');
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=+b.dataset.size;refresh()});
+el('core').onchange=refresh;refresh();reveal(0);
+</script></html>

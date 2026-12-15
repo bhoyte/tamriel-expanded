@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiterun in timber and stone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#193e38;font:16px/1.5 system-ui,sans-serif}
+header{background:#153934;color:#fff8ea}main,nav{width:min(94%,1520px);margin:auto}
+nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:18px 0;justify-content:space-between}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#bc702e}nav a{font-size:14px}
+small{font:700 11px/1.6 system-ui;letter-spacing:.15em;text-transform:uppercase;color:#984720}header small{color:#f5c482}
+h1,h2,h3{font:normal clamp(28px,3vw,44px)/1.12 Georgia,serif;margin:.14em 0}
+h2{font-size:clamp(26px,2.4vw,38px)}h3{font-size:22px}
+section{padding:25px 0;border-bottom:1px solid #c1bfae}
+.grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(295px,1fr);gap:clamp(18px,2.5vw,40px)}
+figure,p,aside{margin:0;min-width:0}p{margin:.7em 0}
+button,select,input[type=text]{font:500 14px system-ui;border:1px solid #adb1a6;border-radius:4px;padding:9px 13px;background:#fffdf6;color:#143935;cursor:pointer}
+button[aria-pressed=true],.primary{background:#16483f;color:white}button:hover{border-color:#ab6325}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #e09754;outline-offset:3px}
+#choices{margin-bottom:18px;gap:6px}#choices button{flex:auto}
+#photo{position:relative;background:#23392e;aspect-ratio:16/9}
+#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 100% 0 0)}
+#tag{position:absolute;top:14px;left:14px;background:#143935e6;color:white;padding:5px 10px;font-size:13px}
+.controls{margin-top:12px;font-size:14px}
+.controls input{flex:1;min-width:75px;accent-color:#98541f}
+#reference{display:block;width:100%;height:clamp(160px,15vw,224px);object-fit:contain;background:#e8e3d6;margin-top:18px}
+.caption,figcaption,footer{font-size:14px;color:#485f58}
+#plan .grid{grid-template-columns:minmax(0,1.24fr) minmax(350px,1fr)}
+#plan canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation;background:#143934}
+#plan h2{margin-bottom:18px}
+#summary{border-left:3px solid #b1642a;background:#ebe6d8;padding:13px 15px}
+#list{overflow:auto;max-height:210px;border-top:1px solid #ccc4b4;font-size:14px}
+#list div{display:flex;justify-content:space-between;gap:7px;border-bottom:1px solid #d5cfbf;padding:6px}
+#list span{color:#85552d;text-align:right}code{display:block;background:#e7e3d6;overflow-wrap:anywhere;padding:10px;font-size:13px}
+#plan select{max-width:100%;flex:1}#find{width:100%;margin:10px 0}
+#plan aside{align-self:start}#roles{gap:6px;margin-top:13px}#roles button{padding:6px 9px;font-size:13px}
+footer{padding:25px 0 50px}
+@media(max-width:900px){.grid,#plan .grid{grid-template-columns:100%}section{padding:18px 0}#choices button{font-size:13px;padding:7px 8px}#reference{height:220px}nav{padding:12px 0}#plan select{min-width:155px}.controls{gap:6px}.controls button{padding:7px}}
+</style>
+<header><nav><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun</small><h1>Whiterun in timber and stone</h1></div>
+<div class="row"><a href="#plan">Find a tile</a> · <a href="../../Whiterun-Set.html">Episode desk</a> · <a href="../water/Water-Stair.html">Roads and water</a> · <a id="work">Editable set</a></div></nav></header>
+<main><section><div id="choices" class="row"></div>
+<div class="grid"><figure><div id="photo"><img id="after" alt=""><img id="before" alt="Earlier Street05 view"><span id="tag"></span></div>
+<div class="row controls"><button id="old">Earlier</button><input id="wipe" type="range" aria-label="Compare layers" min="0" max="100" value="100"><button id="new">Current</button><a id="large">Full size ↗</a></div><figcaption>Same lens and position. The current set uses brighter daylight from a different direction. <a href="../street/Street-Book.html">Earlier street book</a></figcaption></figure>
+<aside><small id="step"></small><h2 id="title"></h2><p id="note"></p><a id="locate" href="#plan"></a>
+<figure><a id="source"><img id="reference" alt="Supplied reference for this part of Whiterun"></a><figcaption>Supplied reference · independent viewpoint</figcaption></figure>
+</aside></div></section>
+<section id="plan"><small>Episode planning &nbsp; / &nbsp; North up</small><h2>What’s already on set?</h2>
+<div class="grid"><figure><canvas id="map" width="1320" height="1320" tabindex="0" aria-label="Select a Whiterun tile on the plan. Use the tile selector for keyboard access."></canvas>
+<figcaption>Choose a square to inspect its objects. Pale dots mark frontages, gold marks new buildings and covered stores, green marks courts and coral marks custom scenery. Lines show the locked plan. Objects belong to their anchor tile and can cross a boundary. Filter by &ldquo;check slope&rdquo; for entrances with over 12 cm of fall between the outer sample lines.</figcaption></figure>
+<aside><div class="row"><select id="tile" aria-label="Tile"></select><button id="download" class="primary">Save tile brief</button></div>
+<div class="row" style="margin-top:10px"><select id="slopes" aria-label="Inspect a steep approach across the city"></select></div>
+<p id="summary"></p><div id="sites"></div><div class="caption" id="routes"></div>
+<input type="text" id="find" placeholder="Filter this tile by name, use or door position" aria-label="Filter objects">
+<div id="list"></div>
+<p class="caption" id="help"></p><code id="command"></code>
+<div class="row" id="roles"><button id="copy">Copy command</button><button id="details">Save object data</button></div>
+</aside></div></section>
+<footer><strong>Architecture review</strong> · <span id="checks"></span> The frames show structural scenery. Full clearance, interiors, floor capacity and freight access still need work. <a href="../../../../wiki/architecture.md">Production notes</a> · <a id="scene">Shared scene</a></footer>
+</main>
+<script>
+const data=@BOOK@, $=id=>document.getElementById(id);
+const slides=data.slides;
+function entry(o){
+ if(!o.entry)return '';
+ const e=o.entry;
+ return ' \u00b7 '+['front','side','rear','side'][e.face]+' door at '+[e.x,e.y].map(x=>x.toFixed(1)).join(', ')+' \u00b7 sill '+e.sill.toFixed(2)+' m'+(o.review_slope?' / check slope ('+Math.round(o.cross_fall_m*100)+' cm across)':'');
+}
+const canvas=$('map'),ctx=canvas.getContext('2d'),tiles=data.tiles;
+const choose=$('tile'),palette={frontage:'#eee1c5',court:'#94d998',shop:'#ffb14c',store:'#ffb14c',row:'#ffb14c'};
+function draw(){
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#153831';ctx.fillRect(0,0,1320,1320);
+ ctx.setTransform(1.2,0,0,-1.2,240,1080);
+ ctx.lineJoin='round';
+ function stroke(p,color,width,fill){
+  ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+ }
+ stroke(data.wall,'#bcaa82',4,'#405849');
+ for(const r of data.routes)stroke(r.points,r.kind==='water'?'#64c8cf':r.kind==='lane'?'#f6a240':'#aa9d7f',Math.max(r.width*.68,2.8));
+ for(const p of data.pools)stroke(p,'#62bcca',1,'#62bcca');
+ ctx.setTransform(1,0,0,1,0,0);
+ for(const [key,t] of Object.entries(tiles)){
+   if(key==='Fringe')continue;
+   const x=(key.charCodeAt(0)-65)*120,y=(+key.slice(1)-1)*120;
+   ctx.strokeStyle='#ffffff38';ctx.lineWidth=1;ctx.strokeRect(x,y,120,120);
+   if(key===choose.value){ctx.fillStyle='#f4c5784a';ctx.fillRect(x,y,120,120)}
+   for(const o of t.objects){
+     const [a,b]=o.xy;ctx.fillStyle=palette[o.kind]||'#fe8a66';
+     ctx.beginPath();ctx.arc(240+a*1.2,1080-b*1.2,o.kind==='frontage'?4.5:7,0,Math.PI*2);
+     ctx.fill();ctx.strokeStyle='#183e35';ctx.lineWidth=1.6;ctx.stroke()
+   }
+   ctx.font='500 20px system-ui';ctx.fillStyle='#14332dc9';ctx.fillRect(x+2,y+2,49,26);
+   ctx.fillStyle=t.objects.length||t.sites.length?'#f9edcd':'#90a599';ctx.fillText(key,x+6,y+22);
+ }
+ if(choose.value!=='Fringe'){
+   ctx.strokeStyle='#ffe36b';ctx.lineWidth=6;ctx.strokeRect((choose.value.charCodeAt(0)-65)*120+3,(+choose.value.slice(1)-1)*120+3,114,114)
+ }
+}
+function list(){
+ const filter=$('find').value.toLowerCase();
+ const records=tiles[choose.value].objects.filter(o=>(o.object+' '+o.kind+' '+(o.use||'')+' '+(o.route||'')+entry(o)).toLowerCase().includes(filter));
+ $('list').replaceChildren();
+ for(const o of records){
+  let el=document.createElement('div');el.textContent=o.object;
+  let coord=document.createElement('span');coord.textContent=o.xy.map(Math.round).join(', ')+entry(o);el.append(coord);$('list').append(el)
+ }
+ if(!records.length)$('list').textContent='No matching street objects.'
+}
+function openTile(k){
+ choose.value=k;$('slopes').value='';const t=tiles[k];
+ $('summary').textContent=k+' · '+t.objects.length+' street objects. '+Object.entries(t.counts).map(([key,n])=>key+' × '+n).join('  ·  ');
+ $('sites').replaceChildren();
+ for(const [name,district,note] of t.sites){const p=document.createElement('p'),b=document.createElement('strong');b.textContent=name+'  ';p.append(b,note);$('sites').append(p)}
+ $('routes').textContent='Route traces · '+(t.routes.join(', ')||'none mapped')+'  /  Survey cameras · '+(t.cameras.join(', ')||'none');
+ $('command').textContent=t.command;
+ $('help').textContent=(t.objects.length&&k!=='Fringe'?'Make this street layer editable in a new workfile. The rest of the set stays linked.':'Start with the shared set. This location has no separate editable tile here.')+' Choose a fresh episode name for repeat runs.';
+ if(t.edit_tiles.length>1)$('help').textContent+=' This command includes '+t.edit_tiles[1]+' to keep the landmark and steps together.';
+ $('find').value='';$('copy').textContent='Copy command';list();draw()
+}
+function save(name,content,type){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('download').onclick=()=>{
+ const key=choose.value,t=tiles[key],name='WR-'+data.tag+'-'+key;
+ const md=['# Whiterun · '+key,'','Shared layer '+data.tag,'','## Preserve',...t.sites.map(([a,b,c])=>'- '+a+' · '+c),
+ 'Keep the hill, landmark axes, roads and water reservations fixed. Test new work against the grid and actual scene. Keep human details at the trial scale. No people, paid generation or exports of game material.',
+ '','## Set inventory',...t.objects.map(o=>'- '+o.object+' · '+o.xy.join(', ')+' · '+(o.route||o.kind)+entry(o)),
+ '','## Check nearby','Adjacent tiles · '+t.neighbours.join(', '),'Route traces · '+t.routes.join(', '),'Survey cameras · '+t.cameras.join(', '),
+ '','## Start a work copy',t.command,'','Read wiki/architecture.md. Use a new episode name. Visit any paired tile in the command for the other half of the building. Confirm access, overhangs, joins, shadows and reverse angles before close work.'];
+ save(name+'.md',md.join('\n'),'text/markdown')
+};
+$('details').onclick=()=>save('WR-'+choose.value+'.json',JSON.stringify({revision:data.tag,tile:choose.value,...tiles[choose.value]},null,2),'application/json');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('command').textContent);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('command'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected for copying'}};
+for(const [k,t] of Object.entries(tiles))choose.add(new Option(k+' · '+(t.sites.map(e=>e[0]).join(' / ')||t.objects.length+' objects'),k));
+const slopes=$('slopes');
+const flagged=Object.entries(tiles).flatMap(([tile,t])=>t.objects.filter(o=>o.review_slope).map(o=>[tile,o]))
+ .sort((a,b)=>b[1].cross_fall_m-a[1].cross_fall_m);
+slopes.add(new Option('Inspect a sloping approach ('+flagged.length+' citywide)',''));
+for(const [tile,o] of flagged){
+ const id=o.object.split(' / ')[1];
+ slopes.add(new Option(tile+' / '+id+' / '+Math.round(100*o.cross_fall_m)+' cm across',tile+' '+id))
+}
+slopes.onchange=()=>{
+ const choice=slopes.value;
+ if(!choice){$('find').value='';list();return}
+ const [k,id]=choice.split(' ');openTile(k);slopes.value=choice;$('find').value=id;list()
+};
+choose.onchange=()=>openTile(choose.value);$('find').oninput=()=>{slopes.value='';list()};
+canvas.onclick=e=>{const r=canvas.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)*11/r.width),j=Math.floor((e.clientY-r.top)*11/r.height);openTile(String.fromCharCode(65+i)+String(j+1).padStart(2,'0'))};
+function wipe(n){
+ $('wipe').value=n;$('before').style.clipPath='inset(0 '+n+'% 0 0)';
+ $('tag').textContent=+n===100?data.tag:+n===0?'Street05':'Street05  /  '+data.tag
+}
+function show(i){
+ const [key,button,title,note,k,source]=slides[i];
+ $('after').src=$('large').href=data.tag+'-'+key+'.png';$('before').src=data.before[key];$('after').alt=title;
+ openTile(k);
+ $('step').textContent=k+'   /   View '+(i+1)+' of '+slides.length;
+ $('title').textContent=title;$('note').textContent=note;
+ $('locate').textContent='Explore tile '+k+' ↓';$('locate').onclick=()=>openTile(k);
+ $('reference').src=$('source').href='../../../whiterun/'+source;
+ [...$('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));wipe(100)
+}
+slides.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(i);$('choices').append(b)});
+$('wipe').oninput=e=>wipe(e.target.value);$('old').onclick=()=>wipe(0);$('new').onclick=()=>wipe(100);
+$('scene').href='../Whiterun-'+data.tag+'.blend';$('work').href=data.work;
+$('checks').textContent=data.checks.toLocaleString('en-US')+' samples on the shopping street, square, inn stair and receiving approaches. All 68 added parcels screened separately. Each of the 433 earlier houses has a tested landing. Another '+data.steps.toLocaleString('en-US')+' samples cover the three landmark approaches.';
+show(0)
+</script></html>

@@ -1,0 +1,319 @@
+{
+  "version": "1.0",
+  "layer": "Layer 1 \u00b7 Bare Expanded Land Base (Zero Buildings)",
+  "updated": "2026-12-14",
+  "proportionality": {
+    "strict_uniform_xyz": true,
+    "vanilla_human_door_m_per_su": 0.216495,
+    "expanded_m_per_su": 1.2,
+    "linear_enlargement_factor": 5.543,
+    "area_enlargement_factor": 30.72,
+    "vanilla_bluff_area_ha": 1.52,
+    "expanded_bluff_area_ha": 46.9,
+    "study_window_m": [
+      1800,
+      1704
+    ],
+    "study_window_ha": 306.7,
+    "bluff_rise_to_run_ratio": "1 : 6.69 (exact vanilla 1:1:1 proportion preserved \u2014 zero vertical squashing)",
+    "vanilla_gate_to_summit": {
+      "run_m": 152,
+      "rise_m": 22.8
+    },
+    "expanded_gate_to_summit": {
+      "run_m": 844,
+      "rise_m": 126.1
+    },
+    "real_world_relief_benchmarks": [
+      "Edinburgh Castle Rock: ~120 m above valley",
+      "Salzburg Hohensalzburg: ~120 m above Salzach River",
+      "Tallinn Toompea + Lower Town: ~42 ha walled core",
+      "Orvieto Volcanic Tuff Bluff: ~195 m above valley"
+    ]
+  },
+  "relief_summary_m": {
+    "valley_datum": 0.0,
+    "min_elevation_m": -21.8,
+    "max_elevation_m": 256.2,
+    "total_relief_m": 278.0,
+    "contour_interval_minor_m": 10.0,
+    "contour_interval_major_m": 25.0
+  },
+  "slope_buildability": [
+    {
+      "id": "flat",
+      "label": "0\u20135\u00b0 \u00b7 Flat / Prime Civic",
+      "color": "#5aa469",
+      "valley_ha": 54.8,
+      "valley_pct": 17.9,
+      "bluff_ha": 4.4,
+      "bluff_pct": 9.4
+    },
+    {
+      "id": "gentle",
+      "label": "5\u201310\u00b0 \u00b7 Gentle / Cart-Buildable",
+      "color": "#a8c66c",
+      "valley_ha": 72.2,
+      "valley_pct": 23.5,
+      "bluff_ha": 7.4,
+      "bluff_pct": 15.7
+    },
+    {
+      "id": "moderate",
+      "label": "10\u201318\u00b0 \u00b7 Moderate / Terraced",
+      "color": "#e0b857",
+      "valley_ha": 80.7,
+      "valley_pct": 26.3,
+      "bluff_ha": 11.9,
+      "bluff_pct": 25.4
+    },
+    {
+      "id": "steep",
+      "label": "18\u201330\u00b0 \u00b7 Steep / Retaining/Stair",
+      "color": "#d97a41",
+      "valley_ha": 59.2,
+      "valley_pct": 19.3,
+      "bluff_ha": 12.5,
+      "bluff_pct": 26.7
+    },
+    {
+      "id": "cliff",
+      "label": ">30\u00b0 \u00b7 Sheer Bedrock Cliff",
+      "color": "#9e3b3b",
+      "valley_ha": 39.9,
+      "valley_pct": 13.0,
+      "bluff_ha": 10.7,
+      "bluff_pct": 22.8
+    }
+  ],
+  "geological_composition": [
+    {
+      "id": "bedrock",
+      "label": "Exposed Fractured Bedrock Crag",
+      "color": "#757a7e",
+      "note": "Metamorphic/limestone spine; high bearing strength, quarried foundations, rock-cut vaults & artesian fault.",
+      "valley_ha": 143.1,
+      "valley_pct": 46.6,
+      "bluff_ha": 24.4,
+      "bluff_pct": 52.0
+    },
+    {
+      "id": "talus",
+      "label": "Colluvium & Talus Scree Apron",
+      "color": "#a89476",
+      "note": "Loose cliff-base rockfall & weathered rubble; unstable unless stepped with deep retaining footings.",
+      "valley_ha": 26.1,
+      "valley_pct": 8.5,
+      "bluff_ha": 8.6,
+      "bluff_pct": 18.4
+    },
+    {
+      "id": "till",
+      "label": "Glacial Till & Firm Loam Shelf",
+      "color": "#c9b386",
+      "note": "Compacted glacial moraine & dry tundra loam; prime load-bearing ground for timber/stone foundations & cellars.",
+      "valley_ha": 88.9,
+      "valley_pct": 29.0,
+      "bluff_ha": 13.8,
+      "bluff_pct": 29.5
+    },
+    {
+      "id": "alluvial",
+      "label": "Alluvial Silt & River Gravel",
+      "color": "#7da37e",
+      "note": "Fertile White River & creek floodplain sediment; prime farmland, softer bearing capacity, spring flood zone.",
+      "valley_ha": 31.4,
+      "valley_pct": 10.2,
+      "bluff_ha": 0.0,
+      "bluff_pct": 0.0
+    },
+    {
+      "id": "peat",
+      "label": "Seasonal Wet Tundra / Peat",
+      "color": "#5d7e82",
+      "note": "Flat low-lying meltwater depressions; poor mud-season drainage requiring stone/corduroy roadbeds.",
+      "valley_ha": 2.0,
+      "valley_pct": 0.7,
+      "bluff_ha": 0.0,
+      "bluff_pct": 0.0
+    },
+    {
+      "id": "water",
+      "label": "Natural River & Creek Channel",
+      "color": "#4a90a8",
+      "note": "White River valley floor & western tundra stream cutting below the bluff.",
+      "valley_ha": 15.3,
+      "valley_pct": 5.0,
+      "bluff_ha": 0.0,
+      "bluff_pct": 0.1
+    }
+  ],
+  "ecological_landcover": [
+    {
+      "id": "crag_lichen",
+      "label": "Bare Crag Stone & Lichen",
+      "color": "#868b8d",
+      "valley_ha": 143.1,
+      "valley_pct": 46.6
+    },
+    {
+      "id": "tundra",
+      "label": "Wind-Scoured Tundra Grass",
+      "color": "#bfb178",
+      "valley_ha": 45.2,
+      "valley_pct": 14.7
+    },
+    {
+      "id": "pine",
+      "label": "Sheltered Nordic Pine Stands",
+      "color": "#4e7351",
+      "valley_ha": 44.6,
+      "valley_pct": 14.5
+    },
+    {
+      "id": "meadow",
+      "label": "Fertile Valley Meadow",
+      "color": "#8fa868",
+      "valley_ha": 51.1,
+      "valley_pct": 16.7
+    },
+    {
+      "id": "riparian",
+      "label": "Riparian Willow & Birch",
+      "color": "#5d8f75",
+      "valley_ha": 7.5,
+      "valley_pct": 2.4
+    },
+    {
+      "id": "water",
+      "label": "White River & Tundra Creek",
+      "color": "#4a90a8",
+      "valley_ha": 15.3,
+      "valley_pct": 5.0
+    }
+  ],
+  "microclimate": {
+    "latitude_model_deg_n": 60.0,
+    "winter_solstice_noon_alt_deg": 10.0,
+    "summer_solstice_noon_alt_deg": 53.0,
+    "prevailing_wind": "WNW -> ESE (Azimuth 295 deg)",
+    "wind_notes": "Exposed SW/SE/E shoulders receive strong steady tundra wind; SE lee pockets below cliffs trap winter snowdrifts and stagnant smoke.",
+    "solar_notes": "South/SW-facing Plains & Wind shelves maximize low winter sunlight and melt first; N/NW crag escarpment sits in permanent deep-winter shadow.",
+    "fault_line_note": "Deep SW-to-NE fractured bedrock fault beneath the summit bluff controls natural crag springs and rock-cut vault potential."
+  },
+  "cross_sections": {
+    "A": {
+      "name": "Section A\u2013A\u2032 \u00b7 SW Valley \u2192 Bluff Climb \u2192 Summit Crag (SW\u2192NE)",
+      "length_m": 1885.6,
+      "min_z_m": -2.8,
+      "max_z_m": 207.4
+    },
+    "B": {
+      "name": "Section B\u2013B\u2032 \u00b7 NW Tundra \u2192 North Cliff \u2192 Wind Shelf \u2192 White River Gorge (NW\u2192SE)",
+      "length_m": 1883.8,
+      "min_z_m": 2.8,
+      "max_z_m": 143.1
+    }
+  },
+  "landforms": [
+    {
+      "name": "DRAGONSREACH SUMMIT CRAG",
+      "xy": [
+        705,
+        670
+      ],
+      "z_m": 195,
+      "note": "Sheer fractured bedrock spur rising ~165 m above valley datum; natural fortress plinth & artesian fault focus."
+    },
+    {
+      "name": "NORTH SHADOW ESCARPMENT",
+      "xy": [
+        410,
+        530
+      ],
+      "z_m": 128,
+      "note": "Permanently shaded N/NW rock face in winter (60\u00b0N sun altitude ~10\u00b0); natural cold-trap pocket."
+    },
+    {
+      "name": "EASTERN CLIFF SPUR",
+      "xy": [
+        745,
+        390
+      ],
+      "z_m": 122,
+      "note": "Exposed bare metamorphic rock shelf isolated from lower slopes by steep talus cliffs."
+    },
+    {
+      "name": "MIDDLE BENCH (WIND SHELF)",
+      "xy": [
+        455,
+        335
+      ],
+      "z_m": 106,
+      "note": "Elevated south-tilted glacial till terrace (+106 m), upwind of lower valley haze."
+    },
+    {
+      "name": "LOWER BENCH (PLAINS SHELF)",
+      "xy": [
+        410,
+        125
+      ],
+      "z_m": 84,
+      "note": "Warm south-facing loam terrace catching maximum winter sunlight; earliest snowmelt on the bluff."
+    },
+    {
+      "name": "WESTERN RAVINE & GORGE",
+      "xy": [
+        75,
+        240
+      ],
+      "z_m": 24,
+      "note": "Steep rock-walled transverse stream cut separating the western tundra apron from the bluff."
+    },
+    {
+      "name": "SW TUNDRA APRON",
+      "xy": [
+        40,
+        -140
+      ],
+      "z_m": 16,
+      "note": "Gentle 3\u20137\u00b0 glacial-till apron below the bluff; primary flat/gentle approach ground."
+    },
+    {
+      "name": "SE WIND-EXPOSED SHOULDER",
+      "xy": [
+        720,
+        -120
+      ],
+      "z_m": 42,
+      "note": "Unobstructed ridge catching steady WNW\u2192ESE tundra winds; natural wind-power ridge."
+    },
+    {
+      "name": "WHITE RIVER (50\u201368 m MAIN STEM)",
+      "xy": [
+        1145,
+        -60
+      ],
+      "z_m": 4,
+      "note": "Proportionate 50\u201368 m wide river flowing NNE past the eastern bluff; wide enough for log-driving & gristmills."
+    },
+    {
+      "name": "WHITERUN FORKED CREEK & CONFLUENCE",
+      "xy": [
+        720,
+        -295
+      ],
+      "z_m": 6,
+      "note": "Natural forked spring-fed tributary uniting the twin southern bluff falls (SW & S grates) and joining the White River at the Y-confluence."
+    },
+    {
+      "name": "ALLUVIAL SOUTH MEADOWS",
+      "xy": [
+        450,
+        -370
+      ],
+      "z_m": 22,
+      "note": "Fertile gentle valley floor south of the forked creek; prime arable loam."
+    }
+  ]
+}

@@ -1,0 +1,1024 @@
+{
+  "version": 1,
+  "study": "whiterun-approach",
+  "episode_01": {
+    "set": "GateToMarket",
+    "engine": "5.9",
+    "project": "pipeline/unreal/Whiterun/Whiterun.uproject",
+    "map": "/Game/EP01/Maps/GateToMarket",
+    "source": "Craft05",
+    "upstream_route_sha256": "6a2a6fbf226c7232abace6f5c31f242c20f1af22436e39339127c5919bd09e8c",
+    "origin_m": [
+      330,
+      130,
+      68
+    ],
+    "ue_scale_cm": [
+      100,
+      -100,
+      100
+    ],
+    "context_groups": 15,
+    "property_groups": 5,
+    "cameras": 10,
+    "lighting_actors": 11,
+    "transfer": "pipeline/unreal/transfer",
+    "bundle_packs_imported": 1,
+    "gate_ward": {
+      "actors_total_in_level": 96,
+      "new_mesh_groups": 5,
+      "surface_variants": 4,
+      "placed_props": 50,
+      "asset_root": "/Game/Medieval_Town_kit",
+      "provider": "LAYA DESIGN",
+      "recipe": "tools/ward_finish.py",
+      "recovery": "pipeline/unreal/before-ward",
+      "status": "reloaded_and_checked"
+    }
+  },
+  "survey": "base_master_object_origins",
+  "source": "Skyrim Special Edition / Skyrim.esm",
+  "units": "game_units_rounded",
+  "meters_per_unit": null,
+  "route_surveyed": false,
+  "skyline": {
+    "revision": "Craft05",
+    "base": "WR-01",
+    "status": "architecture_review",
+    "architecture": {
+      "source": "Street05",
+      "objects": "pipeline/set/art/street/Craft05-index.json",
+      "objects_total": 545,
+      "editable_tiles": 51,
+      "fringe_frontages": 56,
+      "landmark_envelopes": 17,
+      "homes": 433,
+      "local_checks": "pipeline/set/art/facade/Craft05-doors.json",
+      "checks": "pipeline/set/art/street/Craft05-check.json",
+      "inherited_checks": "pipeline/set/art/water/Craft05-check.json",
+      "registration": "Common survey scale and Flow04 route lock. Street05 building axes, ridge targets and terrain retained. 39 loose summit stones removed near lot-084.",
+      "reference": "production/facade_views.json",
+      "limits": "Exterior study. Upper levels, continuous access from lanes and close views still need episode checks."
+    },
+    "street_set": {
+      "source": "Flow04",
+      "objects": "pipeline/set/art/street/Street05-index.json",
+      "parcels": "pipeline/set/art/street/sites.json",
+      "checks": "pipeline/set/art/street/Street05-check.json",
+      "inherited_checks": "pipeline/set/art/water/Street05-check.json",
+      "reference": [
+        "The_Plains_District_Whiterun_Skyrim.png",
+        "Whiterun_Skyrim_Market.png",
+        "Breezerhome.jpg",
+        "Whiterunblacksmith.jpg",
+        "The_Wind_District_Whiterun_Skyrim.png"
+      ],
+      "registration": "Flow04 axes and locked road and water grid. Local cuts at the arcade and inn only.",
+      "objects_total": 535,
+      "editable_tiles": 51,
+      "fringe_frontages": 56,
+      "limits": "Structural facade and ground study. Apertures, materials, individual doors and interior routes remain provisional."
+    },
+    "water_stair": {
+      "basis": "West03 with fixed survey alignment and a local regrade for the Cloud District and east ledge.",
+      "reference": [
+        "whiterunpls.jpg",
+        "images.jpg",
+        "1930413-1341871881.webp",
+        "2015-07-04_00044.jpg",
+        "c2229f185658159129720cc6f9fba39a.jpg",
+        "Sky_Forge.png"
+      ],
+      "lock": "production/whiterun_routes.json",
+      "plan": "pipeline/set/art/water/plan.json",
+      "reservation_grid": "pipeline/set/art/water/reserve.npz",
+      "probes": "pipeline/set/art/water/Flow04-check.json",
+      "design_levels": {
+        "lower_pool": 117.91,
+        "crossing": 121,
+        "first_turn": 131.6,
+        "second_turn": 146.6,
+        "upper_pools": 157.14,
+        "bridge": 167.88,
+        "forge_terrace": 146.7
+      },
+      "limits": "These levels are proposed. Survey samples remain separate. Static falls and inferred connections. Skyforge remains screened in EXTERIOR."
+    },
+    "west_approach": {
+      "reference": [
+        "Sky_Whiterun.jpg",
+        "whiterunpls.jpg",
+        "Whiterun_Drawbridge.jpg",
+        "Whiterun_Drawbridge_Missing.jpg",
+        "438726984.jpg"
+      ],
+      "survey": "pipeline/set/art/west/survey.json",
+      "section": "pipeline/set/art/west/West03-section.json",
+      "plan_length_survey_units": 687.37,
+      "outer_arch_floor": 14.6,
+      "wood_deck": 28.05,
+      "draw_deck": 49.05,
+      "outer_sill": 66,
+      "terrain": "Original axes and LAND with surveyed rock envelopes, road grading, bridge abutments and inferred stream cut.",
+      "limits": "Default door poses, approximate exterior lens, interpolated road and water profile. No continuous through-gate registration."
+    },
+    "library": "pipeline/set/art/Whiterun-Craft05.blend",
+    "previous_library": "pipeline/set/art/Whiterun-Street05.blend",
+    "approach_library": "pipeline/set/art/Whiterun-West03.blend",
+    "materials_library": "pipeline/set/art/Whiterun-Weather02.blend",
+    "first_city_pass": "pipeline/set/art/Whiterun-Wide01.blend",
+    "dragonsreach": {
+      "source": "Local castle survey and three supplied exterior images",
+      "origin_xy": [
+        618,
+        584
+      ],
+      "yaw_degrees": -45,
+      "profile_check": "pipeline/set/art/reach/Weather02-profiles.json",
+      "mean_absolute_roofline_error_survey_units": {
+        "front": 3.71,
+        "side": 4.96
+      },
+      "surfaces": "wiki/dragonsreach_weather.md",
+      "status": "Exterior materials and terrain review. Camera poses and lenses preserved from Reach02."
+    },
+    "plots": "pipeline/set/art/plots.json",
+    "excluded_plots": [
+      "pipeline/set/art/west/West03-plots.json",
+      "pipeline/set/art/water/Flow04-plots.json"
+    ],
+    "registration": "Survey XY and common XYZ scale. Local cuts, platforms, walks and banks. Interpretive outer landscape.",
+    "sample_heights_survey": {
+      "west_gate": 63.6,
+      "market": 77.44,
+      "gildergreen": 98.7,
+      "high_bridge_deck": 167.55,
+      "summit_court": 168.7
+    },
+    "gildergreen": {
+      "form": "mature flowering",
+      "root": [
+        484.44,
+        327.36,
+        98.7
+      ],
+      "dimensions": [
+        118.3,
+        123.6,
+        80.58
+      ],
+      "unit": "survey"
+    }
+  },
+  "set_index": {
+    "revision": "WR-01",
+    "coverage": "pipeline/set/coverage.json",
+    "library": "pipeline/set/Reference-WR-01.blend",
+    "extent": [
+      -200,
+      -200,
+      900,
+      900
+    ],
+    "tile_size_survey_units": 100,
+    "tiles": 121,
+    "named_locations": 22,
+    "aerial_envelopes": 2,
+    "street_depth_views": 6,
+    "scope": "Original survey. Planning proxies only. No finished scenery, new occupancy or terrain deformation."
+  },
+  "architectural_calibration": {
+    "date": "2026-12-13",
+    "measurements": "pipeline/survey/recognition/study.json",
+    "record": "wiki/human_scale.md",
+    "sampled_centre_height_at_atlas_scale": [
+      9.7,
+      9.7,
+      9.7,
+      9.7
+    ],
+    "assumed_ordinary_door_m": 2.1,
+    "reference_m_per_game_unit": 0.0119072165,
+    "gate_floor_disagreement_m_at_reference": 0.63,
+    "market_and_upper_stair_rises_sampled": [
+      20,
+      18
+    ],
+    "projection": "Depth checks with opaque surfaces at six camera positions. No material, foliage cutout or new building occlusion check.",
+    "absolute_scale_confirmed": false
+  },
+  "terrain_trial": {
+    "date": "2026-12-13",
+    "basis": "Atlas at 0.055 design m per unit, WhiterunWorld and surrounding terrain. No physical calibration.",
+    "transform": "Scale hill, wall envelope, water and street axes together. Translate rigid surveyed building groups.",
+    "streets": "pipeline/survey/terrain-study/streets.json",
+    "origin_design_m": [
+      142,
+      -90
+    ],
+    "breezehome_sample_span_m": [
+      37.4,
+      49.6
+    ],
+    "door_model": "WRDragonDoor01",
+    "door_samples": 21,
+    "median_mesh_height_m": 9.68,
+    "limits": "Mesh bounds include trim and overhangs. Calibrate common doors and houses separately from land."
+  },
+  "city_mesh_survey": {
+    "date": "2026-12-13",
+    "reference": "Base Skyrim.esm and both Skyrim SE mesh archives, intact environmental study",
+    "source": "tools/whiterun_survey.py",
+    "measurements": "pipeline/survey/city/findings.json",
+    "inventory": "pipeline/survey/city/inventory.json",
+    "frame": "planning_revision",
+    "xy_min": [
+      -429,
+      -801
+    ],
+    "xy_max": [
+      1598,
+      1451
+    ],
+    "step_m": 1,
+    "exterior_land_cells": 90,
+    "city_land_overrides": 7,
+    "differing_overrides": 3,
+    "terrain_seams": 12,
+    "models": 289,
+    "placements": {
+      "WhiterunWorld": 503,
+      "Tamriel": 1947
+    },
+    "narrow_detail_checks": 13,
+    "rotation": "Negative intrinsic XYZ, reference replaces root, child transforms retained",
+    "cross_check": {
+      "models": 22,
+      "market_common_hits": 57410,
+      "inside_median_abs_nav_difference_m": 0.254,
+      "outside_median_abs_nav_difference_m": 0.674
+    },
+    "open": [
+      "world boundary at cell seams",
+      "conditional geometry and time state",
+      "tilted objects",
+      "animation states of the windmill and bridge",
+      "real-world dimensions",
+      "water under the drawbridge"
+    ]
+  },
+  "market_survey": {
+    "date": "2026-12-13",
+    "coverage": "WhiterunWorld gate to market only, base master and two vanilla mesh archives",
+    "sample_frame": "planning_revision",
+    "grid_min_xy_m": [
+      177,
+      75
+    ],
+    "grid_max_xy_m": [
+      547,
+      210
+    ],
+    "grid_step_m": 0.5,
+    "selected_references": 22,
+    "mesh_reader": "PyNifly 30.4.0",
+    "archive_reader": "sse-bsa 1.1.0",
+    "registration": "Use reference position, rotation and scale instead of the scene root, then apply child transforms",
+    "source": "tools/market_survey.py",
+    "checks": "Navigation heights compared against highest road or base triangle samples",
+    "limits": "No active load order, physics, game files in exports or real-world scale calibration"
+  },
+  "planning_revision": {
+    "scale_m_per_unit_xyz": [
+      0.055,
+      0.055,
+      0.055
+    ],
+    "origin_game_xyz": [
+      16000,
+      -10000,
+      -4800
+    ],
+    "purpose": "Uncompressed relief study with a design scale, without real-world calibration",
+    "source": "tools/city_survey.py",
+    "additional_city_origins": [
+      {
+        "id": "bridge_portal",
+        "world": "Tamriel",
+        "record": "WRWallGateDrawBridge01",
+        "xyz": [
+          18112,
+          -5632,
+          -3872
+        ]
+      },
+      {
+        "id": "approach_tower",
+        "world": "Tamriel",
+        "record": "WRWallTower01",
+        "xyz": [
+          17792,
+          -8144,
+          -3760
+        ]
+      },
+      {
+        "id": "gate_lodge_n",
+        "world": "Tamriel",
+        "record": "WRWallMainGateHouse01",
+        "xyz": [
+          19200,
+          -6880,
+          -3520
+        ]
+      },
+      {
+        "id": "gate_lodge_s",
+        "world": "Tamriel",
+        "record": "WRWallMainGateHouse01",
+        "xyz": [
+          19200,
+          -7968,
+          -3520
+        ]
+      },
+      {
+        "id": "gate_divide",
+        "world": "WhiterunWorld",
+        "record": "WRWallTierDivide01",
+        "xyz": [
+          21039,
+          -5315,
+          -2999
+        ]
+      },
+      {
+        "id": "west_grate",
+        "world": "WhiterunWorld",
+        "record": "WRWallWaterGrate01",
+        "xyz": [
+          19960,
+          -5520,
+          -3296
+        ]
+      },
+      {
+        "id": "barracks",
+        "world": "WhiterunWorld",
+        "record": "WRGuardHouse01",
+        "xyz": [
+          20320,
+          -6496,
+          -3520
+        ]
+      },
+      {
+        "id": "smith",
+        "world": "WhiterunWorld",
+        "record": "WRHouseBlackSmith01",
+        "xyz": [
+          20736,
+          -8352,
+          -3424
+        ]
+      },
+      {
+        "id": "breeze",
+        "world": "WhiterunWorld",
+        "record": "WRBreezehome01",
+        "xyz": [
+          21952,
+          -8144,
+          -3648
+        ]
+      },
+      {
+        "id": "inn",
+        "world": "WhiterunWorld",
+        "record": "WRHouseBanneredMare01",
+        "xyz": [
+          26046,
+          -7455,
+          -3376
+        ]
+      },
+      {
+        "id": "shops_w",
+        "world": "WhiterunWorld",
+        "record": "WRHouseStores01",
+        "xyz": [
+          23968,
+          -8468,
+          -3344
+        ]
+      },
+      {
+        "id": "shops_e",
+        "world": "WhiterunWorld",
+        "record": "WRHouseStores02",
+        "xyz": [
+          25183,
+          -8653,
+          -3344
+        ]
+      },
+      {
+        "id": "market_stairs",
+        "world": "WhiterunWorld",
+        "record": "WRStairsWater01",
+        "xyz": [
+          24808,
+          -6000,
+          -3008
+        ]
+      },
+      {
+        "id": "east_stairs",
+        "world": "WhiterunWorld",
+        "record": "WRStairsPlatform01",
+        "xyz": [
+          26328,
+          -4672,
+          -3072
+        ]
+      },
+      {
+        "id": "companions",
+        "world": "WhiterunWorld",
+        "record": "WRJorvaskr01",
+        "xyz": [
+          27864,
+          -4128,
+          -2176
+        ]
+      },
+      {
+        "id": "skyforge",
+        "world": "WhiterunWorld",
+        "record": "WRSkyForge01",
+        "xyz": [
+          29392,
+          -3408,
+          -3712
+        ]
+      },
+      {
+        "id": "hall_dead",
+        "world": "WhiterunWorld",
+        "record": "WRHallOftheDead01",
+        "xyz": [
+          22736,
+          -1632,
+          -2576
+        ]
+      },
+      {
+        "id": "summit_stairs",
+        "world": "WhiterunWorld",
+        "record": "WRCastleStairs01",
+        "xyz": [
+          24828,
+          -2560,
+          -3072
+        ]
+      },
+      {
+        "id": "pool",
+        "world": "WhiterunWorld",
+        "record": "WRWaterPool01",
+        "xyz": [
+          24940,
+          -1604,
+          -2656
+        ]
+      },
+      {
+        "id": "left_run",
+        "world": "WhiterunWorld",
+        "record": "WRStairsStreamLACT",
+        "xyz": [
+          24452,
+          -2726,
+          -3006
+        ]
+      },
+      {
+        "id": "right_run",
+        "world": "WhiterunWorld",
+        "record": "WRStairsStreamRACT",
+        "xyz": [
+          25169,
+          -2701,
+          -3004
+        ]
+      }
+    ],
+    "limits": "Pivots guide registration. Walkable levels, plan outlines and water connections require interpretation."
+  },
+  "anchors": [
+    {
+      "id": "stable",
+      "world": "Tamriel",
+      "record": "WRHouseStables01",
+      "xyz": [
+        17952,
+        -10063,
+        -4392
+      ]
+    },
+    {
+      "id": "bridge",
+      "world": "Tamriel",
+      "record": "WRDrawBridge01",
+      "xyz": [
+        18096,
+        -5330,
+        -3802
+      ]
+    },
+    {
+      "id": "gate",
+      "world": "Tamriel",
+      "record": "WhiterunMainGateRef",
+      "xyz": [
+        19312,
+        -7424,
+        -3520
+      ]
+    },
+    {
+      "id": "outer_wall",
+      "world": "Tamriel",
+      "record": "WRWallMainGate01EXT",
+      "xyz": [
+        19520,
+        -7552,
+        -3520
+      ]
+    },
+    {
+      "id": "inner_wall",
+      "world": "WhiterunWorld",
+      "record": "WRWallMainGate01",
+      "xyz": [
+        19520,
+        -7552,
+        -3520
+      ]
+    },
+    {
+      "id": "inner_door",
+      "world": "WhiterunWorld",
+      "record": "WRDoorMainGate01",
+      "xyz": [
+        19367,
+        -7433,
+        -3547
+      ]
+    },
+    {
+      "id": "market",
+      "world": "WhiterunWorld",
+      "record": "WRMainRoadMarket",
+      "xyz": [
+        24675,
+        -7391,
+        -3392
+      ]
+    },
+    {
+      "id": "tree",
+      "world": "WhiterunWorld",
+      "record": "WRTreeCircle01",
+      "xyz": [
+        24808,
+        -4048,
+        -3040
+      ]
+    },
+    {
+      "id": "temple",
+      "world": "WhiterunWorld",
+      "record": "WRTempleOfK01",
+      "xyz": [
+        23792,
+        -2976,
+        -2584
+      ]
+    },
+    {
+      "id": "temple_ext",
+      "world": "Tamriel",
+      "record": "WRTempleOfK01LOD",
+      "xyz": [
+        23792,
+        -2976,
+        -2584
+      ]
+    },
+    {
+      "id": "hall",
+      "world": "WhiterunWorld",
+      "record": "WRCastleMainBuilding01",
+      "xyz": [
+        28313,
+        1734,
+        -1192
+      ]
+    },
+    {
+      "id": "hall_ext",
+      "world": "Tamriel",
+      "record": "WRCastleMainBuilding01LOD",
+      "xyz": [
+        28313,
+        1734,
+        -1192
+      ]
+    },
+    {
+      "id": "hall_bridge",
+      "world": "WhiterunWorld",
+      "record": "WRCastleBridge01",
+      "xyz": [
+        26783,
+        153,
+        -1783
+      ]
+    },
+    {
+      "id": "hall_bridge_ext",
+      "world": "Tamriel",
+      "record": "WRCastleBridge01LOD",
+      "xyz": [
+        26783,
+        153,
+        -1800
+      ]
+    },
+    {
+      "id": "south_tower",
+      "world": "Tamriel",
+      "record": "WRWallTower01",
+      "xyz": [
+        24448,
+        -10976,
+        -3360
+      ]
+    },
+    {
+      "id": "farm",
+      "world": "Tamriel",
+      "record": "PelagiaFarmExteriorMarker",
+      "xyz": [
+        18147,
+        -17635,
+        -4479
+      ]
+    },
+    {
+      "id": "wood_bridge",
+      "world": "Tamriel",
+      "record": "WRWoodBridge01",
+      "xyz": [
+        15840,
+        -5920,
+        -4288
+      ]
+    },
+    {
+      "id": "north_turn",
+      "world": "Tamriel",
+      "record": "RoadStraight02",
+      "xyz": [
+        17029,
+        -4255,
+        -3966
+      ]
+    },
+    {
+      "id": "stable_road",
+      "world": "Tamriel",
+      "record": "RoadCurveLong45R01",
+      "xyz": [
+        17213,
+        -10941,
+        -4737
+      ]
+    },
+    {
+      "id": "gate_road",
+      "world": "Tamriel",
+      "record": "RoadStraight02",
+      "xyz": [
+        18673,
+        -7397,
+        -3687
+      ]
+    }
+  ],
+  "approach_order": [
+    "stable_road",
+    "wood_bridge",
+    "north_turn",
+    "bridge",
+    "gate_road",
+    "gate"
+  ],
+  "road_centerline": null,
+  "district_boundaries": null,
+  "proposed_plan": {
+    "basis": "Design grid only. Each step represents 20 game units in plan and 1.10 m in the expanded design. No real-world calibration.",
+    "origin_game_xy": [
+      16000,
+      4000
+    ],
+    "game_units_per_step": 20,
+    "design_m_per_step": 1.1,
+    "axis": "east_south",
+    "zones": [
+      {
+        "name": "Cloud District",
+        "colour": "#9f803e",
+        "polygon": [
+          [
+            365,
+            195
+          ],
+          [
+            445,
+            65
+          ],
+          [
+            594,
+            12
+          ],
+          [
+            739,
+            41
+          ],
+          [
+            777,
+            125
+          ],
+          [
+            711,
+            213
+          ],
+          [
+            545,
+            263
+          ],
+          [
+            464,
+            245
+          ]
+        ],
+        "inside_walls": true,
+        "plot_m": [
+          0,
+          0
+        ],
+        "plot_share_pct": 0,
+        "households_per_plot": 0,
+        "allocated_households": 0
+      },
+      {
+        "name": "Wind District",
+        "colour": "#558077",
+        "polygon": [
+          [
+            365,
+            195
+          ],
+          [
+            464,
+            245
+          ],
+          [
+            545,
+            263
+          ],
+          [
+            711,
+            213
+          ],
+          [
+            751,
+            325
+          ],
+          [
+            677,
+            454
+          ],
+          [
+            565,
+            472
+          ],
+          [
+            462,
+            460
+          ],
+          [
+            370,
+            434
+          ],
+          [
+            274,
+            455
+          ],
+          [
+            180,
+            425
+          ],
+          [
+            208,
+            284
+          ]
+        ],
+        "inside_walls": true,
+        "plot_m": [
+          8,
+          25
+        ],
+        "plot_share_pct": 50,
+        "households_per_plot": 1.5,
+        "allocated_households": 500
+      },
+      {
+        "name": "Plains District",
+        "colour": "#ba663e",
+        "polygon": [
+          [
+            180,
+            425
+          ],
+          [
+            274,
+            455
+          ],
+          [
+            370,
+            434
+          ],
+          [
+            462,
+            460
+          ],
+          [
+            565,
+            472
+          ],
+          [
+            677,
+            454
+          ],
+          [
+            641,
+            545
+          ],
+          [
+            541,
+            622
+          ],
+          [
+            422,
+            749
+          ],
+          [
+            250,
+            690
+          ],
+          [
+            176,
+            578
+          ]
+        ],
+        "inside_walls": true,
+        "plot_m": [
+          8,
+          22
+        ],
+        "plot_share_pct": 58,
+        "households_per_plot": 2,
+        "allocated_households": 800
+      },
+      {
+        "name": "Lower town",
+        "colour": "#40718b",
+        "polygon": [
+          [
+            760,
+            382
+          ],
+          [
+            869,
+            394
+          ],
+          [
+            966,
+            494
+          ],
+          [
+            981,
+            606
+          ],
+          [
+            916,
+            700
+          ],
+          [
+            774,
+            789
+          ],
+          [
+            686,
+            852
+          ],
+          [
+            555,
+            884
+          ],
+          [
+            388,
+            867
+          ],
+          [
+            268,
+            792
+          ],
+          [
+            245,
+            740
+          ],
+          [
+            426,
+            790
+          ],
+          [
+            578,
+            650
+          ],
+          [
+            690,
+            557
+          ]
+        ],
+        "inside_walls": false,
+        "plot_m": [
+          9,
+          27
+        ],
+        "plot_share_pct": 62,
+        "households_per_plot": 1.4,
+        "allocated_households": 610
+      },
+      {
+        "name": "Stable quarter",
+        "colour": "#917048",
+        "polygon": [
+          [
+            -18,
+            698
+          ],
+          [
+            76,
+            665
+          ],
+          [
+            198,
+            714
+          ],
+          [
+            219,
+            825
+          ],
+          [
+            327,
+            900
+          ],
+          [
+            289,
+            977
+          ],
+          [
+            70,
+            967
+          ],
+          [
+            -8,
+            868
+          ]
+        ],
+        "inside_walls": false,
+        "plot_m": [
+          10,
+          30
+        ],
+        "plot_share_pct": 35,
+        "households_per_plot": 1,
+        "allocated_households": 90
+      }
+    ]
+  }
+}

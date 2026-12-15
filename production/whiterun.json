@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "id": "WR",
+  "revision": "WR-01",
+  "unit": "survey",
+  "grid": {
+    "west": -200,
+    "south": -200,
+    "count": 11,
+    "step": 100
+  },
+  "anchor": "Original survey, unchanged XY and Z. Appearance and human scale remain provisional.",
+  "levels": [
+    "Survey",
+    "Skyline",
+    "Frontage",
+    "Close"
+  ],
+  "acceptance": [
+    "Reference only. Check source coverage, survey seams and location IDs.",
+    "Review both aerials at delivery size. Complete silhouettes, roof rhythm, district materials, water edges, shadow and distant depth.",
+    "Review the entire camera move and both ends. Finish visible roofs, walls, openings, returns, reflections, ground joins and shadows. Check the reverse angle.",
+    "Check at final lens and resolution. Finish thresholds, human-sized details, wear, supports, contact shadows and the infrastructure the story depends on."
+  ],
+  "locations": {
+    "stable": [
+      "Stables",
+      "Approach",
+      "Feed, turning room, delivery transfer and stable runoff."
+    ],
+    "wood_bridge": [
+      "Low bridge",
+      "Approach",
+      "Width, embankments and the bend back toward the gate."
+    ],
+    "north_turn": [
+      "North turn",
+      "Approach",
+      "Sightline to the crossing and uphill turn for loads."
+    ],
+    "bridge": [
+      "Drawbridge",
+      "Approach",
+      "Keep the transverse water visible under the deck. Check both abutments."
+    ],
+    "gate": [
+      "West gate",
+      "Approach",
+      "Keep the stepped parapet, four lights and paired gables. Resolve the two floor levels and daily passage."
+    ],
+    "barracks": [
+      "Barracks",
+      "Plains",
+      "Check yard access and first street turn."
+    ],
+    "smith": [
+      "Warmaiden’s",
+      "Plains",
+      "Heat, fuel, drainage and the working apron beside the gate."
+    ],
+    "breeze": [
+      "Breezehome",
+      "Plains",
+      "Keep the gable and door position. Fit everyday entrances and a service court."
+    ],
+    "shops_w": [
+      "West shops",
+      "Plains",
+      "Check the covered frontage and receiving doors."
+    ],
+    "shops_e": [
+      "East shops",
+      "Plains",
+      "Keep the shop walk clear beside the stairs."
+    ],
+    "market": [
+      "Market",
+      "Plains",
+      "Preserve the well and three stall groups. Test unloading, storage and access uphill."
+    ],
+    "inn": [
+      "Bannered Mare",
+      "Plains",
+      "Maintain the market sightline. Check kitchen, stores, refuse and alley access."
+    ],
+    "market_stairs": [
+      "Market steps",
+      "Wind",
+      "Rebuild everyday treads between fixed landings. Find a separate route for loads."
+    ],
+    "tree": [
+      "Gildergreen",
+      "Wind",
+      "Protect the canopy, root zone, water ring and radial walks."
+    ],
+    "temple": [
+      "Temple of Kynareth",
+      "Wind",
+      "Check the court edge, roof profile and shaded entrances."
+    ],
+    "companions": [
+      "Jorrvaskr",
+      "Wind",
+      "Preserve the long roof silhouette and east stair approach."
+    ],
+    "skyforge": [
+      "Skyforge",
+      "Wind",
+      "Reserve the crag profile, fuel route and separation from roofs."
+    ],
+    "hall_dead": [
+      "Hall of the Dead",
+      "Wind",
+      "Respect the west terraces and retaining edges."
+    ],
+    "summit_stairs": [
+      "Upper steps",
+      "Cloud",
+      "Keep the paired channels. Resolve treads and the water drop."
+    ],
+    "pool": [
+      "Upper pool",
+      "Cloud",
+      "Establish true banks, source, depth and overflow before adding structures."
+    ],
+    "hall_bridge": [
+      "High bridge",
+      "Cloud",
+      "Separate the walking deck from canopy and water. Preserve the framed reveal."
+    ],
+    "hall": [
+      "Dragonsreach",
+      "Cloud",
+      "Check the stepped hall roof, tower spacing and silhouette from below."
+    ]
+  },
+  "cameras": {
+    "SW": [
+      "Southwest wide",
+      null
+    ],
+    "SE": [
+      "Eastern wide",
+      null
+    ],
+    "GATE": [
+      "West gate",
+      "gate"
+    ],
+    "HOME": [
+      "Breezehome",
+      "breeze"
+    ],
+    "MARKET": [
+      "Market",
+      "market"
+    ],
+    "TREE": [
+      "Gildergreen",
+      "tree"
+    ],
+    "RISE": [
+      "Upper steps",
+      "summit_stairs"
+    ],
+    "HALL": [
+      "Dragonsreach",
+      "hall_bridge"
+    ]
+  },
+  "routes": {
+    "approach": [
+      "Stable road",
+      "stable wood_bridge north_turn bridge gate",
+      "Road alignment is provisional. Verify loaded turns, transfer yards and crossing width."
+    ],
+    "supply": [
+      "Gate to market",
+      "gate smith breeze shops_w market inn",
+      "Trace unloading and waste removal. Confirm clear width and grade before assuming cart access."
+    ],
+    "climb": [
+      "Stair climb",
+      "market market_stairs tree summit_stairs pool hall_bridge hall",
+      "Pedestrian itinerary. Keep deliveries separate until a service route is proven."
+    ],
+    "water": [
+      "Water investigation",
+      "pool summit_stairs tree market_stairs bridge",
+      "Research stops only. Trace outfalls, stages and grade. No continuous flow or underground link established."
+    ],
+    "craft": [
+      "Workshop supply",
+      "smith market market_stairs tree companions skyforge",
+      "Resolve fuel handling, upper delivery access and fire separation."
+    ]
+  },
+  "episodes": {
+    "skyline": {
+      "title": "Whiterun from afar",
+      "question": "Does the whole city read from both approaches?",
+      "cameras": [
+        "SW",
+        "SE"
+      ],
+      "routes": [],
+      "focus": []
+    },
+    "freight": {
+      "title": "Through the gate",
+      "question": "Where do deliveries change hands before market?",
+      "cameras": [
+        "SW",
+        "GATE",
+        "MARKET"
+      ],
+      "routes": [
+        "approach",
+        "supply"
+      ],
+      "focus": [
+        "bridge",
+        "gate",
+        "market"
+      ]
+    },
+    "water": {
+      "title": "Water on the hill",
+      "question": "What connects the pools, steps and approaches?",
+      "cameras": [
+        "SE",
+        "TREE",
+        "RISE"
+      ],
+      "routes": [
+        "water"
+      ],
+      "focus": [
+        "tree",
+        "pool",
+        "bridge"
+      ]
+    },
+    "summit": {
+      "title": "The climb to Dragonsreach",
+      "question": "How do goods get up a city built around stairs?",
+      "cameras": [
+        "SW",
+        "MARKET",
+        "TREE",
+        "RISE",
+        "HALL"
+      ],
+      "routes": [
+        "climb"
+      ],
+      "focus": [
+        "hall"
+      ]
+    },
+    "craft": {
+      "title": "From forge to forge",
+      "question": "How do the lower and upper workshops share supplies?",
+      "cameras": [
+        "SE",
+        "HOME",
+        "TREE"
+      ],
+      "routes": [
+        "craft"
+      ],
+      "focus": [
+        "smith",
+        "companions",
+        "skyforge"
+      ]
+    },
+    "single": {
+      "title": "Single shot",
+      "question": "What must this frame show? Add any routes, off-camera effects and extra close work below.",
+      "cameras": [
+        "GATE"
+      ],
+      "routes": [],
+      "focus": []
+    },
+    "streets": {
+      "title": "Market and working streets",
+      "question": "How does a load reach the market and the inn above it?",
+      "cameras": [
+        "GATE",
+        "MARKET",
+        "TREE",
+        "SE"
+      ],
+      "routes": [
+        "supply"
+      ],
+      "focus": [
+        "smith",
+        "breeze",
+        "shops_w",
+        "shops_e",
+        "market",
+        "inn",
+        "market_stairs"
+      ]
+    }
+  },
+  "production": {},
+  "shared_layers": [
+    {
+      "path": "pipeline/set/art/Whiterun-Craft05.blend",
+      "collection": "WR | Crown and valley Craft05",
+      "replaces_reference": true,
+      "world": "Nordic daylight",
+      "sun": "Raking daylight",
+      "exposure": 0.48,
+      "status": "Timber architecture and threshold review. Preserve the Flow04 road and water plan.",
+      "review": "pipeline/set/art/facade/Architecture.html"
+    }
+  ],
+  "review": "Record the highest reviewed level per tile with an evidence path and the camera IDs reviewed. Missing records are survey only.",
+  "street": {
+    "revision": "Craft05",
+    "index": "pipeline/set/art/street/Craft05-index.json",
+    "review": "pipeline/set/art/facade/Architecture.html",
+    "cameras": [
+      "PORCH",
+      "SMITHSHOP",
+      "ALEHOUSE",
+      "GABLES",
+      "HIGHSTREET",
+      "WINDHALL",
+      "TANNERS",
+      "EAVES",
+      "WELL",
+      "BAYS",
+      "LANES",
+      "RIDGELINE"
+    ],
+    "work": "pipeline/set/work/WR-craft-05/WR-craft-05.blend"
+  }
+}

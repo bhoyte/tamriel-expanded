@@ -1,0 +1,33 @@
+[
+  {
+    "id": "01",
+    "name": "The approach",
+    "seconds": 8,
+    "from": [-18, -36, 15],
+    "to": [-10, -31, 12],
+    "aim": [0, 0, 6.8],
+    "lens": 27,
+    "line": "How would you feed a bigger White Run? Imagine ten thousand people living behind these walls."
+  },
+  {
+    "id": "02",
+    "name": "The unloading yard",
+    "seconds": 10,
+    "from": [0.6, -19, 1.68],
+    "to": [0.1, -13.8, 1.68],
+    "aim": [-1.2, 0, 3.6],
+    "lens": 22,
+    "line": "At half a kilo of grain each per day, that's ten cartloads of five hundred kilos. We'd unload them here, outside the gate.",
+    "prompt": "One continuous ten-second slow, steady eye-level dolly forward along the road toward the gate. Match the stylized low-poly scene and warm sunlight. The loaded wooden cart stays parked on the left, its wheels completely still. Two adult porters in plain wool tunics walk in from the LEFT edge beside the stall, bend their knees at the near end of the cart, grip opposite ends of one heavy grain sack with both hands and lift it together with effort. They carry it out of frame to the left as the camera passes. Keep the centre lane empty. Preserve the gate opening, timber beams, two stone towers, red and gold banners and rooflines throughout. No cuts, zooms, camera turns, new buildings or text."
+  },
+  {
+    "id": "03",
+    "name": "The winter test",
+    "seconds": 12,
+    "from": [0.1, -13.8, 1.68],
+    "to": [3.9, -22, 5.9],
+    "aim": [-1.2, 0, 3.6],
+    "lens": 22,
+    "line": "Now put snow on the road. If the carts stop for a week, the city needs thirty-five thousand kilos of grain in reserve. Where would you put it?"
+  }
+]

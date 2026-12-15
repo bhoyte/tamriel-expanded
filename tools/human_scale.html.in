@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Whiterun · A door within a gate</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e9;color:#1d3c37;font:15px/1.5 system-ui}
+main,header>div{max-width:1420px;width:94%;margin:auto}header{background:#133f39;color:#fff9e8;padding:18px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong{font:normal 36px/1.2 Georgia,serif}h2{font-size:26px}h3,strong{font-size:23px}
+a{color:inherit;text-underline-offset:4px}a,p{font-size:14px}p{color:#485d54;margin-top:7px}
+small{display:block;font:bold 11px/1.5 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#92502d}header small{color:#edc48d}
+.layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(305px,1fr);gap:30px;padding:23px 0}
+canvas,img{display:block;width:100%}canvas{background:#eae6d7}img{margin:14px 0 5px}#facade{margin-top:12px}
+input{accent-color:#21574b;width:100%;margin:12px 0 6px}output{font:normal 31px Georgia;color:#99532b}
+button{border:1px solid #b9b9ac;border-radius:4px;background:#fffdf6;color:#1d3c37;padding:7px 13px;cursor:pointer;font:600 13px system-ui}
+button[aria-pressed=true]{background:#20544a;color:white;border-color:#20544a}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);background:#e9e4d4;gap:12px;padding:14px 16px}
+strong{display:block;font-variant-numeric:tabular-nums}.numbers div{font-size:13px}aside,article{min-width:0}
+section,footer{border-top:1px solid #c9c7b5;padding:19px 0}section{margin-top:17px}
+#water{margin-top:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer{font-size:13px;color:#506057}table{font-size:14px;width:100%;border-collapse:collapse;margin-top:12px}td{padding:7px 1px;border-bottom:1px solid #d9d5c8}td:last-child{text-align:right;color:#91421c;font-weight:600}
+@media(max-width:880px){.layout{display:flex;flex-direction:column;gap:15px}aside{display:contents}#control{order:-1}h1{font-size:29px}.pair{grid-template-columns:1fr;gap:8px}.numbers{padding:10px;gap:5px}.numbers div{font-size:11px}strong{font-size:19px}h2{font-size:23px}section{padding:12px 0;margin:12px 0}}
+</style></head>
+<body><header><div class="row"><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; 06</small><h1>A door within a gate</h1></div><a href="Whiterun-Contours.html#measure">Doorway survey ↗</a></div></header>
+<main><div class="layout"><article>
+<div class="row"><h2>The west entrance</h2><small>Proposed elevation</small></div>
+<canvas id="facade" width="1900" height="1090" aria-label="West gate elevation showing stone courses, paired shelters, four openings and a pedestrian door"></canvas>
+<div class="numbers"><div><strong id="arch"></strong>Stone opening</div><div><strong id="wicket"></strong>Pedestrian door</div><div><strong id="courses"></strong>Courses to crown</div></div>
+<p>The surveyed parapet and arch keep their proportions. Look for the small door in the right leaf. Its height stays at 2.10 m while the number of planks, stones and steps changes. The 30 cm courses and timber framing are illustrative. The arch span does not establish the size of a moving door.</p>
+<section><div class="row"><h2>When does a crossing need a bridge?</h2><small>Upper stairs · west channel</small></div>
+<canvas id="water" width="1900" height="350" aria-label="Section through the water ribbon with an illustrative timber footbridge"></canvas>
+<div class="pair"><p id="flow"></p><p id="pool"></p></div></section>
+</article>
+<aside>
+<div id="control"><small>01 &nbsp; / &nbsp; Choose the scale</small><div class="row"><h3>Same hill, same streets</h3><output id="factor"></output></div>
+<input type="range" min="100" max="462" step="1" value="300" aria-label="World size relative to ordinary doors" id="scale">
+<div id="choices" class="row"><button>1×</button><button>2×</button><button>3×</button><button>4×</button><button>4.62×</button></div>
+<p>At 1× the four ordinary doorways are assigned a centre height of 2.10 m. Increase the setting to see the same place with smaller everyday fittings. The last setting approximates the earlier atlas.</p></div>
+<section><small>02 &nbsp; / &nbsp; What the eye remembers</small><img id="reference" alt="Original perspective depth survey from the approach to the gate"><p>The entrance from the road. Keep the stepped parapet, four lights and paired gables recognizable from this angle.</p>
+<table id="measurements"></table>
+<p id="meaning"></p></section>
+</aside></div>
+<footer>Local design experiment · Size is hypothetical. All locations and elevations use one common ratio. The drawings fit the available space independently. The site spans include overhangs. The water samples cannot establish depth, navigability or a need for a dock. No housing capacity is assumed.</footer>
+</main>
+<script>
+const D=@data@,$=id=>document.getElementById(id);
+$('reference').src=D.survey;
+let c,seed;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function poly(points,col,stroke,weight=.1){
+ c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.closePath();
+ if(col){c.fillStyle=col;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=weight;c.stroke()}
+}
+function line(x,y,a,b,col,w){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function stone(x,y,w,h,m,light=0){
+ rect(x,y,w,h,'#645a4a');
+ let row=.30/m,idx=0;
+ for(let j=y;j<y+h;j+=row){
+  let a=x-(idx++%2)*row;
+  while(a<x+w){
+   let len=(1.55+random()*1.18)*row;
+   const left=Math.max(a,x),right=Math.min(x+w,a+len);
+   let l=light+46+random()*13;
+   rect(left,j,right-left-.018/m,row-.018/m,'hsl(36 15% '+l+'%)');
+   rect(left,j+row*.84,right-left-.018/m,row*.1,'#f1dab753');
+   a+=len;
+  }
+ }
+}
+function porch(cx,m){
+ const dark='#352d26',o='#775130';
+ c.save();c.translate(cx,0);
+ poly([[-12,0],[-12,17],[0,30],[12,17],[12,0]],'#49392b');
+ for(let y=0;y<19;y+=.26/m)rect(-11,y,22,.241/m,random()<.5?'#744a2c':'#86603a');
+ poly([[-12,17],[0,30],[12,17]],'#513921');
+ for(let i=-9;i<=9;i+=1.5)line(i,18,i,28-Math.abs(i),o,.82);
+ rect(-9,0,18,16,'#28271f');
+ for(let i of [-10,10]){
+  rect(i-1.1,3,2.2,15,dark);rect(i-.85,3,1.22,15,'#92683f');
+  line(i*.95,12,i*.43,17,'#9f7747',1.15);
+  c.save();rect(i-2.,0,4,5,dark);c.beginPath();c.rect(i-2,0,4,5);c.clip();stone(i-2,0,4,5,m,-4);c.restore();
+ }
+ for(let sign of [-1,1]){
+  line(-sign*2,32,sign*14,16,dark,2.6);
+  line(-sign*2,32.4,sign*14,16.4,'#b68b57',1);
+  line(sign*1.7,31,sign*4,32.4,'#5b432e',1.2)
+ }
+ rect(-12,16,24,1.7,'#382719');rect(-12,16.7,24,.75,'#b28c53');
+ // Individual risers within the constant entrance plinth.
+ let n=Math.ceil(3*m/.175);
+ for(let i=0;i<n;i++)rect(-8+i/n,i*3/n,16-2*i/n,2.86/n,i%2?'#948471':'#b9a68a');
+ c.restore()
+}
+function facade(m){
+ const el=$('facade');c=el.getContext('2d');c.setTransform(1,0,0,1,0,0);seed=14;
+ const bg=c.createLinearGradient(0,0,0,1090);bg.addColorStop(0,'#bdced0');bg.addColorStop(1,'#f7e6c9');rect(0,0,1900,1090,bg);
+ c.translate(950,994);c.scale(17.5,-17.5);
+ for(let k=0;k<2;k++){
+  let ridge=[[-60,0]];for(let a=-60;a<=65;a+=5)ridge.push([a,26-9*k+random()*10]);
+  ridge.push([65,0]);poly(ridge,k?'#a7aa97':'#bdc2b4')
+ }
+ rect(-60,-6,120,6,'#cbbb96');
+ for(let i=0;i<320;i++)rect(random()*120-60,-random()*5,random()*1.8,.12,'#907d5859');
+ const edge=[[D.top[0][0],0],...D.top,[D.top.at(-1)[0],0]];
+ c.save();poly(edge,'#675d50');c.clip();stone(-46,0,92,53,m);c.restore();
+ for(let i=1;i<D.top.length;i++){let a=D.top[i-1],b=D.top[i];line(...a,...b,'#554c3c',.83)}
+ // Four surveyed lights above a shallow arch.
+ for(let x of [-9,-3,3,9]){
+  c.beginPath();c.arc(x,32.1,2.04,0,Math.PI);c.lineTo(x-2.04,28.9);c.lineTo(x+2.04,28.9);c.closePath();
+  c.fillStyle='#28271f';c.fill();c.strokeStyle='#c6af89';c.lineWidth=.54;c.stroke();
+  line(x-1.1,29,x-1.1,32,'#8fa6a3',.62)
+ }
+ let profile=D.gate.profile;
+ const arch=profile.map(([a,b],i)=>[-b,D.gate.height*(.02+.97*i/49)]);
+ const rim=[[-17.2,0],...arch,...profile.map(([a,b],i)=>[-a,D.gate.height*(.02+.97*i/49)]).reverse(),[17.2,0]];
+ poly(rim,'#302a21','#5d503e',4);
+ const blocks=2*Math.ceil(17*m/.59)+1;
+ for(let i=0;i<blocks;i++){
+  function arc(j,r){const x=2*j/blocks-1;return [(17.6+r*.32)*x,19.64+r-3.7*x*x]}
+  poly([arc(i,0),arc(i+1,0),arc(i+1,1.9),arc(i,1.9)],i%3?'#b1a086':'#c4b392','#594e3b',.032/m);
+ }
+ c.save();poly(rim,'#342b20');c.clip();
+ let planks=Math.ceil(16*m/.26),pw=16/planks;
+ for(let i=-planks;i<planks;i++)rect(i*pw,0,pw-.018/m,21,'hsl(24 44% '+(26+random()*9)+'%)');
+ for(let s of [-1,1]){
+  rect(s*15.9-1,0,2,21,'#493426');
+  rect(s*15.9-.5,0,.36,21,'#aa7c4b');
+  for(let y of [3,12,17]){
+   rect(s>0?2:-15,y,13,.75,'#39342a');
+   for(let x=3;x<=14;x+=2)c.fillStyle='#b08851',c.fillRect(s*x,y+.25,.25,.25)
+  }
+ }
+ rect(-.23,0,.46,23,'#281f17');
+ const a=1.1/m,b=2.1/m,x=6.5-a/2;
+ rect(x-.14/m,0,a+.28/m,b+.14/m,'#221f1b');
+ rect(x,0,a,b,'#daa657');
+ for(let i=0;i<6;i++)rect(x+i*a/6,0,a*.153,b,'#8d4e29');
+ for(let y of [.18,.82])rect(x,b*y,a,.065/m,'#342f25');
+ rect(x+.85/m,.94/m,.13/m,.1/m,'#eac784');
+ c.restore();
+ // Lantern, fitted at a fixed reach height.
+ rect(6.5+a*.85,1.7/m,.21/m,.35/m,'#40342b');rect(6.5+a*.85+.03/m,1.74/m,.15/m,.25/m,'#ffdb7a');
+ porch(-29.3,m);porch(30.35,m);
+ c.setTransform(1,0,0,1,0,0);
+ c.font='600 27px system-ui';c.fillStyle='#253d35';c.fillText('WEST   /   EXTERIOR',54,71);
+ const q=950+6.5*17.5;
+ line(q,992,q,1043,'#183931',2.5);line(q,1043,q+65,1043,'#183931',2.5);
+ c.fillText('2.10 m door',q+75,1051)
+}
+function crossing(m){
+ c=$('water').getContext('2d');c.setTransform(1,0,0,1,0,0);rect(0,0,1900,350,'#ede7d7');
+ const span=(D.stream[1][1]-D.stream[1][0])*m, px=1660/(span+5),x=(1900-span*px)/2;
+ rect(0,204,1900,146,'#b7aa8b');rect(x,210,span*px,140,'#61a1a3');
+ for(let i=0;i<95;i++)rect(x+random()*span*px,220+random()*120,random()*23+2,2,'#dbe7d7');
+ const a=x-.38*px,b=1900-a;
+ for(let x0 of [a,b-.38*px]){
+  rect(x0,177,.38*px,60,'#6d6655');
+  rect(x0,178,.38*px,19,'#989078')
+ }
+ rect(a,156,b-a,22,'#694327');
+ for(let i=a;i<b;i+=.22*px)rect(i,145,Math.min(.21*px,b-i),11,'#aa7846');
+ let count=Math.ceil((span+.76)/1.65);
+ for(let i=0;i<=count;i++)rect(a+i*(b-a)/count-6,63,12,89,'#67452a');
+ rect(a-8,57,b-a+16,10,'#6c492f');
+ rect(752,279,396,54,'#fbf3d9ed');c.fillStyle='#15433e';c.font='600 30px system-ui';c.textAlign='center';c.fillText(span.toFixed(1)+' m sampled span',950,316);
+ c.textAlign='left';c.font='500 22px system-ui';c.fillText('Schematic section · vertical dimensions illustrative',24,31);
+}
+function update(){
+ let n=Number($('scale').value)/100,m=D.unit*n,one=v=>(v*m).toFixed(1);
+ $('factor').textContent=n.toFixed(2)+'×';
+ Array.from($('choices').children).forEach((b,i)=>b.setAttribute('aria-pressed',n==[1,2,3,4,4.62][i]));
+ facade(m);crossing(m);
+ $('arch').textContent=one(D.gate.width)+' × '+one(D.gate.height)+' m';
+ $('wicket').textContent='1.10 × 2.10 m';$('courses').textContent='≈ '+Math.round(D.gate.height*m/.30);
+ $('measurements').innerHTML=[['Gildergreen height',one(D.tree)+' m'],['Breezehome outline',D.breeze.map(one).join(' × ')+' m'],['Gate to upper court',Math.round(D.street*m)+' m'],['Inside the old perimeter',(D.area*m*m).toFixed(2)+' ha'],['Unchanged market riser',Math.round(D.stairs*m*100)+' cm']].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('');
+ $('meaning').textContent=n<1.6?'A reference for the original doorways. Check the stair risers even at this setting.':'Keep the roofline. Divide the space beneath it into rooms, work bays and entrances. Rebuild the stair flights between the same landings.';
+ $('flow').textContent='West channel · '+one(D.stream[1][1]-D.stream[1][0])+' m between outer samples. A narrow timber crossing could serve a path here if both banks connect. The deck is a proposal.';
+ $('pool').textContent='Upper pool · '+one(D.pool[1][1]-D.pool[1][0])+' m across the sampled water plane. Check the actual banks, depth and purpose before adding a landing.'
+}
+$('reference').alt='Gate depth survey';$('scale').oninput=update;
+Array.from($('choices').children).forEach((b,i)=>b.onclick=()=>{$('scale').value=[100,200,300,400,462][i];update()});
+update();document.body.dataset.ready='yes';
+</script></body></html>

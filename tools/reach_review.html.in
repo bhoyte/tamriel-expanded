@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonsreach · Tamriel Expanded</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f0e6;color:#163d37;margin:auto;padding:0 4%;max-width:1500px;font:16px/1.45 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.18em}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;border-bottom:1px solid #bcb39c;padding:16px 0}
+small{color:#8c491f;letter-spacing:.12em;font-weight:700;text-transform:uppercase;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:4%;margin:22px 0}
+figure{margin:0;text-align:center;align-self:start;position:sticky;top:12px}
+video,img{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 135px);object-fit:contain;background:#223832}
+video{aspect-ratio:9/16;width:min(100%,47vh)}
+figcaption{margin-top:10px;font:14px system-ui}
+aside{padding:1vh 0 20px}
+[hidden]{display:none}
+h1{font:normal clamp(39px,4vw,62px)/1.05 Georgia,serif;margin:8px 0 13px}
+h2{font:normal 25px Georgia,serif;margin:21px 0 11px}
+p{margin:10px 0 14px;max-width:52ch}
+nav{gap:6px}
+button{cursor:pointer;padding:10px 12px;border-radius:4px;color:inherit;font:600 14px system-ui;background:transparent;border:1px solid #b2a88d}
+button:hover{background:#e7e1d1}button[aria-pressed=true]{background:#153f38;color:white;border-color:#153f38}
+#play{background:#163d37;color:white}
+details{margin-top:18px;border-top:1px solid #bcb39c;padding-top:12px;font-size:15px}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:810px){main{display:block}figure{position:static}video,img{max-height:60vh}header{font-size:14px}aside{padding-top:24px}}
+</style>
+<header><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; · &nbsp; Reach 02</small>
+<nav><a href="../../Whiterun-Set.html">Set desk</a> · <a href="../Whiterun-Wide.html">First city pass</a> · <a href="../Whiterun-Reach02.blend">Blender scene</a></nav></header>
+<main>
+<figure>
+<video controls playsinline muted preload="auto" src="Dragonsreach-3s.mp4" poster="Reach02-PORTRAIT.png"></video>
+<img hidden alt="Dragonsreach from the bridge axis">
+<figcaption><a id="full" href="Dragonsreach-3s.mp4" target="_blank">Open three-second cut ↗</a></figcaption>
+</figure>
+<aside>
+<small>Cloud District &nbsp; / &nbsp; Opening shot</small>
+<h1>Dragonsreach</h1>
+<p>Start with the twin peaks around the timber crown. Cut to the carved bridge, then reveal the climb above the Gildergreen.</p>
+<button id="play">▶ Play 3 seconds</button>
+<h2>Vertical frames</h2><nav id="tall"></nav>
+<h2>In the landscape</h2><nav id="wide"></nav>
+<h2>Supplied references</h2><nav id="refs"></nav>
+<p id="note" aria-live="polite">Silent timing study. Three stills, two hard cuts, 30 frames per second.</p>
+<details><summary>How closely does the outline match?</summary><p id="results"></p><p>The check compares the highest point in each vertical slice of the orthographic survey. It leaves out the outermost tips and rear extension. It measures shape alone. The framing, surface finishes and daylight are design choices.</p></details>
+</aside></main>
+<script>
+const q=s=>document.querySelector(s),img=q('img'),vid=q('video'),link=q('#full'),stats=@data@;
+q('#results').textContent='Mean roofline error in survey units fell from '+stats.Wide01.front+' to '+stats.Reach02.front+' head-on and from '+stats.Wide01.side+' to '+stats.Reach02.side+' in profile.';
+const views=[
+ ['tall','Head-on','PORTRAIT','Watch the two round windows and the central roof cap.'],
+ ['tall','Bridge','RIBS','The ribs overlap at this low angle.'],
+ ['tall','City','CITY','The court, roofs and gate reveal the scale of the hill.'],
+ ['tall','Three-quarter','QUARTER','Look for the stepped wings and deep masonry bays.'],
+ ['tall','Ascent','ASCENT','The long approach seen from over the roofs.'],
+ ['wide','Front','FRONT','Compare with the supplied head-on reference.'],
+ ['wide','Crown','CROWN','The summit from the original Crown camera.'],
+ ['wide','Earlier Crown','../Whiterun-CROWN.png','Wide 01 from the same camera. The lighting also changed.'],
+ ['wide','Southeast','SE','The long side of the hall behind the tree.'],
+ ['refs','Axis','../../../whiterun/Dragonsreach.png','Supplied reference · Front elevation.'],
+ ['refs','Low angle','../../../whiterun/The_Cloud_District_Whiterun_Skyrim.png','Supplied reference · Bridge and finials.'],
+ ['refs','Aerial','../../../whiterun/Whiterun_Skyrim_Skyview_1.png','Supplied reference · Skyline in context.']
+];
+function active(b){for(const x of document.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)}
+for(const [group,name,key,note] of views){
+ const b=document.createElement('button');q('#'+group).append(b);b.textContent=name;
+ b.onclick=()=>{
+  vid.pause();vid.hidden=true;img.hidden=false;img.alt=note;
+  img.src=link.href=key.endsWith('.png')?key:'Reach02-'+key+'.png';link.textContent='Open full image ↗';
+  q('#note').textContent=note;active(b);if(innerWidth<811)q('figure').scrollIntoView();
+ };
+}
+q('#play').onclick=()=>{
+ img.hidden=true;vid.hidden=false;vid.currentTime=0;vid.play();active(q('#play'));link.href=vid.src;
+ q('#note').textContent='Silent timing study. Three stills, two hard cuts, 30 frames per second.';
+ link.textContent='Open three-second cut ↗';if(innerWidth<811)q('figure').scrollIntoView()
+};
+</script>
+</html>

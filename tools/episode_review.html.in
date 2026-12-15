@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gate to Market · Episode 01</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3eb;color:#173c37;margin:0;font:16px/1.52 system-ui}nav,main{width:min(94%,1480px);margin:auto}header{background:#113a35;color:#fff9e9}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{padding:18px 0}h1,h2,h3{font:normal 42px/1.1 Georgia;margin:.16em 0}h2{font-size:34px}h3{font-size:24px}small{color:#994a26;text-transform:uppercase;font:bold 12px system-ui;letter-spacing:1.7px}header small{color:#f6bb7a}a{color:inherit;text-underline-offset:3px}section{border-bottom:1px solid #b7beae;padding:24px 0}.grid{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(285px,1fr);gap:25px}img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#123633}button{border:1px solid #a3ac97;padding:9px 11px;color:inherit;background:#fffdf7;border-radius:4px;font:500 15px system-ui;cursor:pointer;flex:auto}button[aria-pressed=true]{background:#18463f;color:#fff}#views{margin-bottom:18px;gap:6px}p{margin:12px 0}.meta,footer{font-size:14px;color:#466058}svg{width:100%;display:block;background:#173c37}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #cbc7b9}footer{padding:20px 0 42px}#current{padding-top:11px}.rule{color:#a45126}aside{min-width:0}
+@media(max-width:890px){.grid{grid-template-columns:100%}h1{font-size:33px}button{font-size:13px;padding:7px}section{padding:16px 0}h2{font-size:28px}}
+#compare{position:relative}#before{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 100% 0 0)}
+#wipe,#trip{width:100%;accent-color:#ad592c;margin:10px 0;cursor:pointer}
+#delivery{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5%;align-items:center}
+#detail{border-radius:4px}output{font-variant-numeric:tabular-nums;color:#a34b25}
+@media(max-width:740px){#delivery{grid-template-columns:100%;gap:16px}}
+</style>
+<header><nav><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; / &nbsp; 01</small><h1>Gate to Market</h1></div>
+<div class="row"><a href="../../set/Whiterun-Set.html">Episode desk</a> · <a href="../../set/art/facade/Architecture.html">Earlier set</a> · <a href="../../../wiki/episode_01.md">Field notes</a></div></nav></header>
+<main><section><div class="row" id="views"></div><div class="grid">
+<div><div id="compare"><a id="large"><img id="frame" alt=""></a><img id="before" alt="Original smithy layout" src="../before-ward/Smith.png"></div>
+<div id="control"><div class="row meta"><span>Current ward</span><span>Drag to reveal the first layout →</span></div><input id="wipe" aria-label="Reveal original smithy" type="range" value="0"></div>
+<div class="row meta" id="current"><span id="lens"></span><span>UE 5.9 · Working geometry · 1600 × 900</span></div></div>
+<aside><small id="count"></small><h2 id="title"></h2><p id="note"></p><div id="details"></div></aside></div></section>
+<section id="delivery"><svg id="detail" viewBox="245 -146 52 47" role="img" aria-label="Gate ward plan facing north. A handcart turns south from the gate road and west to the wheelwright.">
+<path id="spine" fill="none" stroke="#817e68" stroke-width="10"/>
+<path d="M259 -140V-117" stroke="#88ccc4" stroke-width="1.1" stroke-dasharray="1 .5"/>
+<path d="M251 -124H267V-116H251ZM267 -126H275.39V-116H266.61ZM270 -110H280V-107H270Z" fill="#bcb291"/>
+<path d="M254.1 -116.2H263.9V-100.2H254.1ZM271 -107H279V-99H271Z" fill="#f4ebcd"/>
+<polyline id="route" stroke="#ffb16b" stroke-width="1.8" fill="none"/>
+<g fill="#173c37" text-anchor="middle" font-size="1.35" font-weight="bold"><text x="259" y="-110">Smithy</text><text x="275" y="-103">Wheels</text><text x="271" y="-121">House</text></g>
+<g fill="#fff4d6" font-size="1.6"><text x="247" y="-140">Gate →</text><text x="265" y="-139">Market →</text><text x="284" y="-120">Deliveries</text><text x="247" y="-128">Customers</text><text x="291" y="-142">N ↑</text><text x="287" y="-104">5 m</text></g>
+<path stroke="#fff4d6" stroke-width=".32" d="M287 -103H292"/>
+<rect id="cart" x="-.9" y="-2.15" width="1.8" height="3.2" fill="#ca5626" stroke="#fff" stroke-width=".19"/>
+</svg>
+<div><small>Gate ward &nbsp; / &nbsp; Delivery trial</small><h2>Can a cart get through?</h2>
+<p>The blue line leads to the shop. Follow the orange lane to see why a delivery takes the longer way around. The proposed handcart needs a clear strip 1.8 m wide and 3.2 m long.</p>
+<output id="readout" for="trip"></output><input id="trip" type="range" value="0" aria-label="Handcart position">
+<div class="row"><button id="start">Gate road</button><button id="bend">Turn</button><button id="end">Unload</button></div>
+<p class="meta" id="screen"></p><p class="meta">The screen checks sampled geometry in one direction. The load, return trip and transfer up the stairs remain open questions. Only nearby buildings are shown.</p></div></section>
+<section><small>Plan &nbsp; / &nbsp; North up</small><h2>Where does each delivery go?</h2>
+<p>Choose a building to see its property group. Gold marks the proposed fronts. The broad road runs from the gate at left to the well and the inn terrace.</p>
+<svg id="map" viewBox="165 -200 439 160" aria-label="Plan of five redesigned properties and the gate road"></svg>
+<p class="meta">Only the 22 new main footprints are drawn. The plan omits surrounding properties, stairs, porches and alleys. Entry dots show design axes. Access remains under review.</p>
+</section><footer>Private set review · <a href="../Whiterun/Whiterun.uproject">Unreal project</a> · <a href="../../../production/gate_market.json">Property and camera data</a></footer></main>
+<script>
+const {intro,register,street,plan,access}=@DATA@,keys=Object.keys(intro),$=k=>document.getElementById(k);
+const track=access.trace, dist=[0];
+track.slice(1).forEach(([x,y],i)=>dist.push(dist[i]+Math.hypot(x-track[i][0],y-track[i][1])));
+$('spine').setAttribute('d','M'+street.map(([x,y])=>x+' '+(-y)).join('L'));
+$('route').setAttribute('points',track.map(([x,y])=>x+','+(-y)).join(' '));
+$('trip').max=track.length-1;
+function move(i){
+ const [x,y,z]=track[i],j=Math.max(0,i-1),[a,b]=track[j],[c,d]=track[j+1];
+ $('cart').setAttribute('transform','translate('+x+' '+(-y)+') rotate('+Math.atan2(a-c,b-d)*180/Math.PI+')');
+ $('trip').value=i;
+ $('readout').textContent=dist[i].toFixed(2)+' m travelled  ·  Elevation '+z.toFixed(2)+' m';
+}
+$('trip').oninput=e=>move(+e.target.value);$('start').onclick=()=>move(0);$('bend').onclick=()=>move(87);$('end').onclick=()=>move(track.length-1);move(0);
+$('screen').textContent=access.stations+' positions screened · '+access.obstructions+' obstructions found · '+access.peak_sampled_grade_pct+'% peak sampled grade · '+access.peak_crossfall_pct+'% peak crossfall';
+$('wipe').oninput=()=>$('before').style.clipPath='inset(0 '+(100-$('wipe').value)+'% 0 0)';
+let active=3;
+function show(i){
+ active=(i+keys.length)%keys.length;
+ const k=keys[active],[title,note,group]=intro[k],pos=plan.cameras[k][0];
+ $('control').hidden=$('before').hidden=k!=='Smith';$('before').style.display=k==='Smith'?'block':'none';
+ $('large').href=$('frame').src=k+'.png';$('frame').alt=title;
+ $('title').textContent=title;$('note').textContent=note;
+ $('count').textContent='View '+(active+1)+' of '+keys.length;
+ $('lens').textContent='Lens_'+k+' · Survey position '+pos.join(', ')+' m';
+ const houses=register.filter(r=>r.site===group);
+ $('details').innerHTML=group?'<table><tr><th>Building</th><th>W × D (m)</th><th>Ridge</th></tr>'+houses.map(r=>'<tr><td>'+r.use+'</td><td>'+r.width+' × '+r.depth+'</td><td>'+r.ridge.toFixed(1)+' m</td></tr>').join('')+'</table><p class="meta">Trial dimensions of the main volumes. Heights start at the design floor and exclude finials.</p>':'<p class="rule">10,000 residents remains a planning scenario.</p>';
+ [...$('views').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+ $('map').innerHTML='<polyline fill="none" stroke="#a49b7e" stroke-width="10" points="'+street.map(([x,y])=>x+','+(-y)).join(' ')+'"/><circle cx="477" cy="-144" r="22" fill="#a49b7e"/><circle cx="477" cy="-144" r="4" fill="#376e73"/>'+plan.buildings.map(([g,label,x,y,a,w,d])=>'<g data-site="'+g+'" transform="translate('+x+' '+(-y)+') rotate('+(-a)+')" style="cursor:pointer"><title>'+label+'</title><rect x="'+(-w/2)+'" y="'+(-d)+'" width="'+w+'" height="'+d+'" fill="'+(g===group?'#e88d50':'#f4ebcd')+'"/><circle r="1.4" fill="#ffc83d"/></g>').join('')+'<path d="M180 -55h25" stroke="white" stroke-width="1"/><text x="180" y="-59" font-size="6" fill="white">25 m</text>';
+ for(const el of $('map').querySelectorAll('g'))el.onclick=()=>{show(keys.findIndex(key=>intro[key][2]===el.dataset.site));$('views').scrollIntoView()}
+}
+keys.forEach((key,i)=>{const b=document.createElement('button');b.textContent=['Gate','Warmaiden’s','Workbench','Wheelwright','Gate ward','Breezehome','High street','Bannered Mare','Roof plan','Skyline'][i];b.onclick=()=>show(i);$('views').append(b)});
+document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')show(active+1);if(e.key==='ArrowLeft')show(active-1)};show(1)
+</script></html>

@@ -1,0 +1,8 @@
+/pipeline/
+*.esm
+*.esp
+*.esl
+*.bsa
+*.nif
+*.dds
+__pycache__/

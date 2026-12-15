@@ -1,0 +1,9 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.9",
+ "Category": "Film",
+ "Plugins": [
+   {"Name":"PythonScriptPlugin","Enabled":true},
+   {"Name":"EditorScriptingUtilities","Enabled":true}
+ ]
+}

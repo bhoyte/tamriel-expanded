@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun | The city and the hill</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ec;color:#213d36;font:14px/1.45 'Segoe UI',sans-serif}
+header,nav,.row,.flex,footer{display:flex;gap:8px;align-items:center;justify-content:space-between}
+header{background:#183a33;color:#f8efd9;padding:13px 25px;border-bottom:3px solid #b18956}
+.brand,small,h3{font-size:11px;letter-spacing:1.75px;font-weight:650;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:14px}.mark{font:24px Georgia;color:#dfbb7e;border:1px solid #c9ac74;line-height:31px;width:32px;text-align:center;transform:rotate(45deg) scale(.77)}.mark span{display:block;transform:rotate(-45deg)}
+a{color:inherit}header a{font-size:13px;color:#eedcbc;margin-left:15px;text-underline-offset:4px}
+main{height:calc(100dvh - 61px);display:grid;grid-template-columns:minmax(0,1fr) 360px}
+aside{overflow-y:auto;padding:24px 23px;background:#f9f5eb;box-shadow:-3px 0 12px #33260a19;z-index:1}
+h1,h2,h3,p{margin:0}h1{font:35px/1.1 Georgia;letter-spacing:-.85px;margin:6px 0 10px}h2{font:23px Georgia}
+h3,small{color:#96512c}section{margin-top:17px;padding-top:16px;border-top:1px solid #d9cfb9}
+p{margin:7px 0 10px}button,select{font:600 13px 'Segoe UI';color:inherit;background:#fffaf1;border:1px solid #c3baa5;padding:8px 11px;border-radius:4px;cursor:pointer}button:hover{color:#904726;border-color:#9d7551}button[aria-pressed=true]{color:#fffcf2;background:#265448;border-color:#265448}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cf8316}
+#mapArea{position:relative;min-width:0;overflow:hidden;background:#ccc3a9}
+canvas{display:block;touch-action:none;width:100%;height:100%;cursor:crosshair}
+nav,.float{position:absolute;background:#fbf8eff5;padding:5px;border-radius:6px;box-shadow:0 2px 12px #251b1630}
+nav{top:17px;left:17px;justify-content:start;flex-wrap:wrap;gap:2px;max-width:calc(100% - 96px)}
+nav button,#zoom button{border-color:transparent;background:none}
+nav button[aria-pressed=true]{background:#24483f}
+#zoom{right:17px;top:17px;display:grid}#zoom button{width:36px;height:35px;padding:0;font-size:20px}
+#legend{left:17px;bottom:17px;max-width:calc(100% - 190px);padding:10px 14px;display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px}
+#legend span,.keys span{display:flex;align-items:center;gap:6px}i{width:11px;height:11px;display:inline-block;border:1px solid #28201233}
+#scale{bottom:17px;right:17px;padding:9px 13px;font-size:12px;text-align:center}#rule{height:6px;border:solid #254038;border-width:0 1px 2px;margin:1px auto}
+#option{left:17px;top:77px;font-size:13px;padding:7px 12px}#option input{vertical-align:middle;accent-color:#215e4b;width:145px}
+#status{left:50%;top:50%;transform:translate(-50%,-50%);padding:17px 20px;font:21px Georgia;pointer-events:none}
+#jump{width:100%;margin:6px 0}
+.note,footer,details{font-size:12.5px;color:#57665e}
+#caption{font-size:13px;min-height:36px}
+#point{font-weight:600;margin:9px 0 7px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:1fr auto;margin:5px 0 10px;gap:3px 6px}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#diff{font:26px Georgia;color:#a1502a}
+.number{padding:9px 11px;background:#ece6d6;border-left:3px solid #ac6d43;margin-bottom:6px}
+#plot{width:100%;display:block;margin-top:7px}.keys{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px}.keys i{height:3px;border:none}
+#axis{font-size:12px;padding:4px}summary{cursor:pointer;font-weight:600}details{margin-top:12px}.mini{padding:5px 8px;font-size:12px}
+#coords{font-size:12px;font-variant-numeric:tabular-nums}footer{margin-top:15px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr) 305px}aside{padding:18px 16px}nav button{padding:7px 6px}#option{top:113px}}
+@media(max-width:740px){header{padding:9px 12px}.brand{font-size:10px;gap:8px}header a{font-size:11px;margin:0 0 0 7px}main{height:auto;display:block}#mapArea{height:65dvh;min-height:460px}aside{padding:19px}nav{top:8px;left:8px;max-width:calc(100% - 65px)}nav button{font-size:12px}#zoom{right:8px;top:8px}#zoom button{width:29px}#legend{left:8px;bottom:8px;max-width:calc(100% - 132px);font-size:11px;gap:3px 7px}#scale{right:8px;bottom:8px}#option{left:8px;top:96px}.mark{display:none}#plot{max-height:240px}}
+</style></head><body>
+<header><div class="brand"><div class="mark"><span>W</span></div>Tamriel Expanded &nbsp; / &nbsp; 03</div><div><a href="Whiterun-Atlas.html">City plan</a><a href="Market-Block.html">Market terrace</a></div></header>
+<main>
+<div id="mapArea">
+<canvas id="map" aria-label="Whiterun height survey. Select a location to inspect it. Use the landmark menu for keyboard controls."></canvas>
+<nav><button id="city">Built city</button><button id="bare">Terrain</button><button id="compare">Compare</button><button id="walk">Navigation</button><button id="sites">Plot review</button></nav>
+<div id="option" class="float" hidden><label id="wipe">Terrain <input type="range" id="split" min="0" max="100" value="46" aria-label="Terrain coverage"> City</label>
+<select id="variant" aria-label="Earlier housing layout"><option value="stepped">Stepped lanes</option><option value="broad">Broad terraces</option></select></div>
+<div id="zoom" class="float"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Return to Whiterun">⌂</button></div>
+<div class="float" id="legend"></div><div class="float" id="scale">N ↑ &nbsp; <span id="metres"></span><div id="rule"></div></div>
+<div id="status" class="float">Reading surveyed heights…</div>
+</div>
+<aside>
+<small>Whiterun &nbsp; / &nbsp; Surface survey</small>
+<h1>The city and the hill</h1>
+<p id="caption"></p>
+<select id="jump" aria-label="Inspect a survey point"></select>
+<div class="note">Click to move the section. Drag to pan, scroll to zoom. Heights are design metres.</div>
+<section>
+<div class="row"><h3>Survey pin</h3><span id="coords"></span></div>
+<div id="point"></div>
+<div class="number"><div id="diff"></div><div id="what" class="note"></div></div>
+<dl id="measure"></dl>
+<div class="note" id="ref"></div>
+</section>
+<section>
+<div class="row"><h3>Cross-section</h3><select id="axis" aria-label="Section direction"><option>West to east</option><option>South to north</option></select></div>
+<svg viewBox="0 0 315 165" id="plot" role="img" aria-label="Heights along the pinned line"></svg>
+<div class="keys"><span><i style="background:#a4713c"></i>Terrain</span><span><i style="background:#277065"></i>Surface</span><span><i style="background:#9b4334"></i>Navigation</span><span><i style="background:#807969"></i>Top hit</span></div>
+<p class="note" id="distance"></p>
+</section>
+<section><h3>Survey coverage</h3><p id="coverage"></p>
+<details><summary>How to read the layers</summary><p>Each dot on the measurement grid is one design metre apart. The earlier wall line selects city terrain and navigation inside, exterior data outside. Sampled city buildings can extend over that line. The terrain view marks differences at the edges of city tiles.</p>
+<p>The surface is the highest hit on a selected road, stair, bridge floor or platform. Top hits may include overhangs and trees. Navigation is an independent game pathing surface, sometimes on another level. Dashes mark missing measurements. Blue features are water-related meshes. They do not establish flow or depth.</p>
+<p>One mature Gildergreen variant is shown. The survey uses the base game and assumes intact buildings. A plot overlap is a reason to inspect the site. It does not establish a wall collision.</p></details>
+<footer>Local study · 13 Dec 2026 <button class="mini" id="labels" aria-pressed="true">Labels</button></footer>
+</section>
+</aside></main>
+<script>
+const D=@data@;
+const $=id=>document.getElementById(id),can=$('map'),ctx=can.getContext('2d'),[H,W]=D.shape,[X,Y]=D.origin,S=D.summary;
+const maps={},grids={},colors={building:'#b3673b',wall:'#686357',passage:'#ba915d',water:'#418d95',rock:'#999383',platform:'#c9b896'};
+let ready=false,z=1,cx=388,cy=335,w,h,ratio,mode='city',pin=[477,144],drag=null,labels=true;
+const modes=['city','bare','compare','walk','sites'];
+const cuts=[['Whole city',390,335,935,1020,477,144],['Full terrain window',X+(W-1)/2,Y+(H-1)/2,W,H,115,257],['Lower approach',90,-89,540,485,107,-4],['Gate to market',353,139,508,250,415,138],['Cloud District',620,601,493,483,593,558],['Wind District',473,366,655,316,485,410],...S.points.map(p=>[p.name,p.x,p.y,300,295,p.x,p.y])];
+const descriptions={city:'Inspect the city from the bridge below the gate to the high walk at Dragonsreach.',bare:'Bare land, with contours every 10 m. Red lines mark mismatched edges in the city terrain data.',compare:'Move the divider to uncover the terrain beneath streets, masonry and roofs.',walk:'Compare navigation heights with measured roads and platforms. Orange marks a difference above 1 m.',sites:'Compare the proposed housing with the survey. Overlaps include roof edges, towers and walls.'};
+const notes=[['hall','Dragonsreach',0,95],['tree','Gildergreen',0,-56],['market','Market',0,-46],['gate','Main gate',-22,-39],['bridge','Drawbridge',-45,37],['stable','Stables',6,42],['companions','Jorrvaskr',18,-59],['temple','Kynareth',-36,49],['skyforge','Skyforge',0,68],['pool','Upper pool',-49,36],['wood_bridge','Timber bridge',-28,-30],['smith','Warmaiden’s',-4,-43],['breeze','Breezehome',0,-35],['inn','Bannered Mare',15,-58],['hall_dead','Hall of the Dead',0,41],['hall_bridge','High bridge',-31,33],['farm','Pelagia Farm',0,-37]];
+function setup(){
+ $('jump').innerHTML=cuts.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')+'<option value="-1">Custom point</option>';
+ $('jump').onchange=()=>{if(+$('jump').value>=0)fit(+$('jump').value)};
+ $('reset').onclick=()=>fit(0);$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);
+ $('labels').onclick=()=>{labels=!labels;$('labels').setAttribute('aria-pressed',labels);draw()};
+ $('axis').onchange=draw;$('variant').onchange=refresh;$('split').oninput=draw;
+ for(let k of modes)$(k).onclick=()=>{mode=k;refresh()};
+ window.onresize=resize;resize();refresh()
+}
+function resize(){
+ const b=can.getBoundingClientRect();w=b.width;h=b.height;ratio=Math.min(2,devicePixelRatio||1);can.width=w*ratio;can.height=h*ratio;
+ if(+$('jump').value>=0)fit(+$('jump').value);else draw()
+}
+function fit(i){let [,x,y,a,b,u,v]=cuts[i];cx=x;cy=y;pin=[u,v];z=Math.min((w-28)/a,(h-112)/b);$('jump').value=i;draw()}
+function refresh(){
+ for(const k of modes)$(k).setAttribute('aria-pressed',mode==k);
+ $('option').hidden=!['compare','sites'].includes(mode);$('wipe').hidden=mode!='compare';$('variant').hidden=mode!='sites';
+ $('caption').textContent=descriptions[mode];
+ let keys=mode=='walk'?[['#45977c','Within 1 m'],['#e68c41','Over 1 m'],['#43676b','Navigation only']]:mode=='bare'?[['#973c2a','Cell seam'],['#c7b584','10 m contours']]:mode=='sites'?[['#e85f39','Overlap'],['#286c57','Clear of sampled structures']]:[['#b3673b','Building'],['#686357','Wall'],['#e4cb97','Street'],['#418d95','Water feature']];
+ $('legend').innerHTML=keys.map(([c,l])=>'<span><i style="background:'+c+'"></i>'+l+'</span>').join('');
+ const r=S.layout[$('variant').value],n=r.Wind.anyHit+r.Plains.anyHit;
+ $('coverage').textContent=mode=='sites'?n+' of '+(r.Wind.sites+r.Plains.sites)+' proposed plots inside touch a surveyed structure. '+r.Outskirts.anyHit+' of '+r.Outskirts.sites+' do so outside.':S.worlds.WhiterunWorld+' city placements and '+S.worlds.Tamriel.toLocaleString('en-US')+' exterior placements. '+S.terrain.exteriorCells+' exterior terrain cells and '+S.terrain.cells.length+' city overrides. '+S.narrow+' narrow details measured separately.';
+ draw()
+}
+const sx=a=>w/2+(a-cx)*z,sy=a=>h/2-(a-cy)*z;
+function line(points,c,width=1,fill=null){
+ ctx.beginPath();for(const [a,b] of points)ctx.lineTo(sx(a),sy(b));
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()
+}
+function label(a,b,str){ctx.font='bold 13px Georgia';ctx.textAlign='center';ctx.strokeStyle='#fff4d9eb';ctx.lineWidth=3.6;ctx.strokeText(str,sx(a),sy(b));ctx.fillStyle='#22392e';ctx.fillText(str,sx(a),sy(b))}
+function draw(){
+ if(!ready)return;
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#e5dfce';ctx.fillRect(0,0,w,h);ctx.lineJoin='round';
+ function layer(k){ctx.drawImage(maps[k],sx(X-.5),sy(Y+H-.5),W*z,H*z)}
+ layer(mode=='walk'||mode=='bare'?mode:'city');
+ if(mode=='compare'){
+ const cut=w*$('split').value/100;ctx.save();ctx.beginPath();ctx.rect(0,0,cut,h);ctx.clip();layer('bare');ctx.restore();
+ ctx.fillStyle='#fffce9';ctx.fillRect(cut-1,0,2,h)}
+ if(mode=='sites'){
+  for(let [p,pct] of D.sites[$('variant').value])line(p,pct?'#783623':'#14483d',.85,pct?'#fa613ed9':'#287460c9')
+ }
+ if(mode=='bare'){
+  ctx.setLineDash([5,4]);
+  for(let [i,j,u,v] of S.terrain.joins){
+    let x=i*225.28-880,y=j*225.28+550,r=225.28;
+    line(u>i?[[x+r,y],[x+r,y+r]]:[[x,y+r],[x+r,y+r]],'#983d30',1.5)
+  }ctx.setLineDash([])
+ }
+ if(labels)for(let [i,[k,n,dx,dy]] of notes.entries()){
+  if(z<.47&&i>3&&k!='farm'||z<1&&i>8&&k!='farm'||z<1.7&&i>10&&k!='farm')continue;
+  const [a,b]=D.points[k];label(a+dx,b+dy,n)
+ }
+ let vertical=$('axis').selectedIndex==1,span=Math.max(32,Math.min(700,Math.round((vertical?h:w)*.35/z)));
+ let [a,b]=pin;
+ ctx.setLineDash([6,4]);line(vertical?[[a,b-span],[a,b+span]]:[[a-span,b],[a+span,b]],'#fff5d9',2.2);
+ ctx.setLineDash([]);ctx.beginPath();ctx.arc(sx(a),sy(b),6,0,Math.PI*2);ctx.fillStyle='#ad4328';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+ const len=[500,200,100,50,20,10,5].find(k=>k*z<=84)||5;$('rule').style.width=len*z+'px';$('metres').textContent=len+' m';
+ inspect(span,vertical)
+}
+const idx=(x,y)=>x<X||y<Y||x>=W+X||y>=H+Y?-1:(y-Y)*W+(x-X);
+const get=(k,i)=>grids[k][i]?(grids[k][i]-10000)/10:null;
+const fmt=a=>a==null?'—':a.toFixed(1)+' m';
+function inspect(span,vertical){
+ const [x,y]=pin,i=idx(x,y),land=get('land',i),nav=get('nav',i),floor=get('base',i),top=get('top',i);
+ const obj=D.objects[grids.cover[i]],surface=D.objects[grids.base_owner[i]];
+ $('coords').textContent='E '+x+'   N '+y;
+ $('point').textContent=obj?obj[0]+(obj[3]?' *':''):'Terrain';
+ let mark=floor??nav??top;
+ $('diff').textContent=mark==null?'Land only':(mark>=land?'+':'')+(mark-land).toFixed(1)+' m';
+ $('what').textContent=mark==null?'No mesh or navigation hit':(floor!=null?'Surface':nav!=null?'Navigation':'Top hit')+' relative to bare land';
+ $('measure').innerHTML=[['Bare land',land],['Road, floor or platform',floor],['Game navigation',nav],['Highest mesh hit',top],['City minus exterior land',get('change',i)]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+fmt(v)+'</dd>').join('');
+ let note=(surface?'Surface · '+surface[0]+'. ':'')+(obj?obj[2]+(obj[3]?' · * Conditional placement':''):'');
+ if(mode=='sites'){
+ let ix=D.sites[$('variant').value].findIndex(([p])=>p.every(([a,b],j)=>{let [c,d]=p[(j+1)%4];return (c-a)*(y-b)>=(d-b)*(x-a)}));
+ if(ix>=0){const [,pct,items]=D.sites[$('variant').value][ix];note='Plot '+ix+' · '+pct+'% overlap. '+items}
+ }
+ $('ref').textContent=note;
+ const cuts=[];
+ for(let s=-span;s<=span;s++){
+  let j=idx(x+(vertical?0:s),y+(vertical?s:0));cuts.push(['land','top','base','nav'].map(k=>get(k,j)))
+ }
+ let heights=cuts.flat().filter(a=>a!=null),lo=Math.floor(Math.min(...heights)/10)*10,hi=Math.max(lo+10,Math.ceil(Math.max(...heights)/10)*10);
+ let chart='',px=j=>32+277*j/(cuts.length-1),py=t=>136-120*(t-lo)/(hi-lo);
+ for(let e of [lo,(hi+lo)/2,hi]){
+ chart+='<path d="M32 '+py(e)+'H309" stroke="#d9d1bb"/><text x="28" y="'+(py(e)+4)+'" fill="#4f5e50" font-size="11" text-anchor="end">'+e+'</text>'
+ }
+ for(let [j,col,width] of [[1,'#807969',1.2],[0,'#a4713c',2],[2,'#277065',2.4],[3,'#9b4334',1.6]]){
+ let run=false,d='';
+ cuts.forEach((p,k)=>{let val=p[j];if(val==null){run=false;return}d+=(run?'L':'M')+px(k).toFixed(2)+' '+py(val).toFixed(2);run=true});
+ chart+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+width+'" '+(j==3?'stroke-dasharray="3 2"':'')+'/>'
+ }
+ chart+='<path d="M170.5 9V140" stroke="#785036" stroke-dasharray="3 3"/>';
+ for(let [k,t] of [[0,-span],[span,0],[span*2,span]])chart+='<text x="'+Math.min(295,px(k))+'" y="157" text-anchor="middle" font-size="11" fill="#4f5e50">'+t+'</text>';
+ $('plot').innerHTML=chart;
+ $('distance').textContent=(span*2)+' m across the pin. Each axis scales independently. Gaps indicate missing samples.'
+}
+function zoom(f,a=w/2,b=h/2){let old=z;z=Math.max(.09,Math.min(z*f,10));cx+=(a-w/2)*(1/old-1/z);cy-=(b-h/2)*(1/old-1/z);draw()}
+can.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)};
+can.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,cx,cy];can.setPointerCapture(e.pointerId)};
+can.onpointermove=e=>{if(!drag)return;cx=drag[2]-(e.offsetX-drag[0])/z;cy=drag[3]+(e.offsetY-drag[1])/z;draw()};
+can.onpointercancel=()=>drag=null;
+can.onpointerup=e=>{
+ if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5){
+  let x=Math.round(cx+(e.offsetX-w/2)/z),y=Math.round(cy-(e.offsetY-h/2)/z);
+  if(idx(x,y)>=0){pin=[x,y];$('jump').value=-1;draw()}
+ }
+ drag=null
+};
+async function load(){
+ for(const [k,uri] of Object.entries(D.charts)){let img=maps[k]=new Image();img.src=uri;await img.decode()}
+ for(let [k,b] of Object.entries(D.packed)){
+  let raw=atob(b),input=new Uint8Array(raw.length);
+  for(let j=0;j<raw.length;j++)input[j]=raw.charCodeAt(j);
+  let stream=new Blob([input]).stream().pipeThrough(new DecompressionStream('deflate'));
+  let arr=new Uint16Array(await new Response(stream).arrayBuffer());
+  if(arr.length!=W*H)throw Error('grid size');
+  for(let a=0;a<arr.length;a+=W)for(let j=1;j<W;j++)arr[a+j]+=arr[a+j-1];
+  grids[k]=arr
+ }
+ ready=true;setup();$('status').hidden=true
+}
+load().catch(e=>{$('status').textContent='The survey could not load in this browser. Open the local file in current Chrome or Edge.';console.error(e)});
+</script></body></html>

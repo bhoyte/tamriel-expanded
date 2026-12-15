@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun · The climb to Dragonsreach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173832;background:#f6f2e8;font:16px/1.47 system-ui,sans-serif}
+header,main{width:min(94%,1480px);margin:auto}
+header,nav,footer,.strip,#compare{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:15px 0;border-bottom:1px solid #b9b9a5}
+a{color:inherit;text-underline-offset:4px}
+small{font-weight:bold;text-transform:uppercase;letter-spacing:.15em;color:#985128;font-size:12px}
+h1,h2{font:normal clamp(28px,3vw,47px)/1.1 Georgia,serif;margin:0}
+h2{font-size:27px;margin-top:4px}
+.strip{justify-content:space-between;margin:19px 0 15px}
+nav{gap:6px}button{cursor:pointer;padding:9px 12px;background:transparent;border-radius:3px;color:inherit;font:600 14px system-ui;border:1px solid #baaf99}
+button:hover{background:#e6e1cf}button[aria-pressed=true]{background:#153f38;color:white;border-color:#153f38}
+figure{margin:0;position:relative;isolation:isolate;background:#283833;aspect-ratio:16/9}
+img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:white;box-shadow:0 0 8px #0009}
+[hidden]{display:none!important}#compare{background:#183d37;color:#fff;padding:9px 14px;display:flex;flex-wrap:nowrap;font-size:14px}
+input{flex:1;min-width:30px;cursor:ew-resize;accent-color:#f5bf78}
+footer{border-bottom:1px solid #b9b9a5;padding:10px 0 16px;font-size:15px}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:28px 0 45px}
+p{max-width:62ch;margin:11px 0 0}section+section{border-left:1px solid #b9b9a5;padding-left:7%}
+@media(max-width:900px){aside{display:block}section+section{margin-top:20px;border:0;padding:0}nav{width:100%}button{flex:auto}header{font-size:14px}p{max-width:none}}
+</style>
+<header><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; · &nbsp; Wide 01</small>
+<nav><a href="reach/Dragonsreach.html">Revised Dragonsreach</a> &nbsp; <a href="../Whiterun-Set.html">Set desk</a> &nbsp; <a href="../../urban/Whiterun-Scale.html">Human scale</a> &nbsp; <a href="Whiterun-Wide01.blend">Blender scene</a></nav></header>
+<main>
+<div class="strip"><h1>The climb to Dragonsreach</h1><nav aria-label="Camera" id="views"></nav></div>
+<figure><img id="art" src="Whiterun-CROWN.png" alt="Whiterun from the southwest"><img id="survey" alt="Survey relief" hidden><div id="divider" hidden></div></figure>
+<label id="compare" hidden>Survey<input id="slide" aria-label="Survey coverage" type="range" min="0" max="100" value="42">Architecture</label>
+<footer><span id="caption" aria-live="polite"></span><a id="full" href="Whiterun-CROWN.png" target="_blank">Full frame ↗</a></footer>
+<aside>
+<section><small>01 &nbsp; / &nbsp; The hill</small><h2>105.1 units of rise</h2>
+<p>From the main gate at 63.6, the street reaches the market at 77.4. The tree stands at 98.7. Beyond the pools, the high bridge crosses at 167.6 and the summit court sits at 168.7.</p>
+<p>Choose either aerial and drag the slider to compare the survey with the built terraces. Local grading and the distant valley are design work.</p></section>
+<section><small>02 &nbsp; / &nbsp; The canopy</small><h2>A second skyline</h2>
+<p>The flowering Gildergreen rises 80.6 units above its court. At 118.3 by 123.6 units across, it reaches over the circular walks. Look for the curve of Jorrvaskr’s roof just beyond it.</p>
+<p>The hill and tree share one scale. This draft treats one survey unit as one design metre, about 4.62× the ordinary door calibration.</p></section>
+<section><small>03 &nbsp; / &nbsp; Housing test</small><h2>Can 10,000 live here?</h2>
+<p>For 8,000 inside the walls, @inside_homes@ homes would take @inside_residential_pct@% of @inside_gross@ m² of modeled floors. Another 2,000 outside would need @outside_homes@ homes and @outside_residential_pct@% of @outside_gross@ m².</p>
+<p>This assumes five people per household, 50 m² net, 78% usable space and 5% vacancy. Access, subdivisions and services still need testing. <a href="Wide01-checks.json">View calculations</a></p></section>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cameras=[
+ ['CROWN','Crown','Follow the flowering crown up the steps and through the timber ribs of the high bridge.'],
+ ['GATEWAY','Approach','The outer crossing, west gate and stepped halls line up from the valley road.'],
+ ['SOUTH','South','The wall below the tree marks the change from the market to the Wind District.'],
+ ['RIDGE','East ridge','Look across Jorrvaskr to the tree court, the market stairs and the upper pools.'],
+ ['SW','SW aerial','Compare the silhouette above the approach. Drag right for more of the survey.'],
+ ['SE','SE aerial','Compare the courts and the rise behind the tree. Drag right for more of the survey.']
+];
+function wipe(){
+ const n=$('slide').value;
+ $('survey').style.clipPath='inset(0 '+(100-n)+'% 0 0)';
+ $('divider').style.left=n+'%';
+}
+function select(key){
+ const [,name,caption]=cameras.find(c=>c[0]===key);
+ for(const el of $('views').children)el.setAttribute('aria-pressed',el.dataset.key===key);
+ $('art').src=$('full').href='Whiterun-'+key+'.png';
+ $('art').alt='Whiterun · '+name;
+ $('caption').textContent=caption;
+ const pair=key==='SW'||key==='SE';
+ for(const id of ['survey','compare','divider'])$(id).hidden=!pair;
+ if(pair){$('survey').src='../'+key+'.png';wipe()}
+ history.replaceState(null,'','#'+key);
+}
+for(const [key,name] of cameras){
+ const b=document.createElement('button');b.textContent=name;b.dataset.key=key;b.onclick=()=>select(key);$('views').append(b);
+}
+$('slide').oninput=wipe;
+select(cameras.some(c=>'#'+c[0]===location.hash)?location.hash.slice(1):'CROWN');
+</script>
+</html>

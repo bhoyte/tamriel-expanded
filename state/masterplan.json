@@ -1,0 +1,347 @@
+{
+  "version": "0.1",
+  "status": "layers_1_to_4_locked",
+  "updated": "2026-12-14",
+  "creative_thesis": "Lore is the brick, science and engineering is the mortar.",
+  "format": "Primetime edu-tainment (History Channel medieval cinema meets how-they-built-it / how-they-lived) with 16:9 long-form and 9:16 short-form viral hooks.",
+  "scale_and_datum": {
+    "survey_origin_game_xyz": [16000, -10000, -4800],
+    "survey_units_per_game_unit": 0.055,
+    "horizontal_m_per_survey_unit": 1.20,
+    "vertical_m_per_survey_unit": 0.52,
+    "valley_datum_survey_z": 0.0,
+    "human_door_height_m": 2.08,
+    "human_stair_riser_m": 0.17,
+    "burgage_frontage_range_m": [5.5, 7.5],
+    "burgage_depth_range_m": [16.0, 24.0],
+    "walled_core_area_ha": 45.1,
+    "extramural_built_area_ha": 32.5,
+    "historical_benchmark": "Medieval Tallinn (Reval): ~42 ha walled hilltop citadel + lower trade town housing ~7,500-8,000 residents.",
+    "elevation_ladder_m": {
+      "white_river_valley_datum": 0.0,
+      "whiterun_stables_caravanserai": 8.0,
+      "lower_wood_bridge": 15.0,
+      "exterior_drawbridge_deck": 25.5,
+      "main_west_gate_threshold": 33.0,
+      "plains_market_plaza": 40.5,
+      "wind_gildergreen_plaza": 51.5,
+      "jorrvaskr_terrace": 62.0,
+      "skyforge_crag": 76.0,
+      "dragonsreach_twin_pools": 82.0,
+      "dragonsreach_court_and_bridge": 88.0,
+      "dragonsreach_ridge_peak": 120.0
+    }
+  },
+  "population_model": {
+    "urban_target": 10000,
+    "distribution_target": {
+      "ring_1_cloud_district": { "area_ha": 5.5, "residents": 300, "role": "Royal court, administration, garrison, arcane study, winter citadel" },
+      "ring_2_wind_district": { "area_ha": 16.5, "residents": 2200, "role": "Noble clan estates, Temple & infirmary, Companions, merchant townhouses" },
+      "ring_3_plains_district": { "area_ha": 23.1, "residents": 4300, "role": "Dense 2-3 story burgage shopfronts, artisans, Smiths' Row, markets, inns" },
+      "ring_4_extramural_lower_town": { "area_ha": 32.5, "residents": 3200, "role": "Stables caravanserai, Khajiit grounds, stockyards, timber yards, mills, tanneries, worker cottages" }
+    },
+    "inside_walls_total": 6800,
+    "outside_walls_total": 3200,
+    "rural_hinterland_estimate": {
+      "residents": 65000,
+      "catchment_km2": 120,
+      "rural_share_pct": 87,
+      "note": "Off-map Whiterun Hold grain plains, tundra pastures, Riverwood/Falkreath timberlands."
+    },
+    "parcel_capacity_verified": false,
+    "verification_scheduled_in": "layer_6_burgage_housing"
+  },
+  "layer_1_environment": {
+    "status": "locked",
+    "geology": "Fractured bedrock spur (Dragonsreach Bluff) rising out of glacial-till tundra plains; sheer unassailable cliffs on N/NE/E faces; early lower-skirt quarry benches reused for storage vaults and catacomb portals.",
+    "prevailing_wind": {
+      "from_azimuth_deg": 295,
+      "direction_label": "WNW -> ESE",
+      "effects": [
+        "Keeps Cloud and Wind Districts upwind of Plains hearth smoke",
+        "Pushes Smiths' Row forge haze SE past the south wall rather than into Market Square",
+        "Forces tanneries, slaughterhouses, lime/charcoal kilns, and night-soil beds strictly SE and downstream along the White River",
+        "Powers exposed ridge windmills on SW, SE, and E shoulders"
+      ]
+    },
+    "solar_aspect": {
+      "warm_south_sw_terraces": "Plains Market, Breezehome row, Bannered Mare court, Temple of Kynareth south herb terrace — earliest spring/winter snowmelt.",
+      "cold_north_shadow_belt": "North face of Dragonsreach crag, Hall of the Dead (#25) terrace, inner north curtain wall — sited for municipal icehouses (White River winter ice in sawdust), game/ale cold cellars, and mortuary crypts."
+    },
+    "windmills": [
+      { "id": "WM-SW", "name": "Pelagia Ridge Mill", "survey_xy": [186.6, -483.1], "status": "canonical_survey" },
+      { "id": "WM-SE", "name": "South Shoulder Mill", "survey_xy": [710.3, -103.9], "status": "canonical_survey" },
+      { "id": "WM-E", "name": "Battle-Born Ridge Mill", "survey_xy": [953.4, 169.2], "status": "canonical_survey" }
+    ],
+    "seasons_and_holidays": {
+      "summer": {
+        "months": "Second Seed - Last Seed",
+        "holiday": "Midyear & Sun's Rest Trade Fair",
+        "environmental_state": "Dry tundra wind, peak overland caravan volume, Gildergreen in full pink blossom, dust & downstream odor control active.",
+        "spatial_overlay": "Striped retail awnings unfurled in Market (#5); temporary timber/canvas fairground booths erupt outside Stables; peak White River log-driving."
+      },
+      "autumn": {
+        "months": "Hearthfire - Sun's Dusk",
+        "holiday": "Hearthfire Harvest & Frostfall Granary Sealing",
+        "environmental_state": "Peak annual logistical stress: harvest grain/root inflows, herd culling/salting before winter hay limits, final river log drives before freeze-up.",
+        "spatial_overlay": "Overflow grain wagons staging at Stables; mandatory City Watch chimney sweeps; cordwood walls stacked in courtyards; autumn cattle fair."
+      },
+      "winter": {
+        "months": "Evening Star - Sun's Dawn",
+        "holiday": "New Life Festival & Saturalia",
+        "environmental_state": "WNW blizzards pile snowdrifts on SE lee walls; White River frozen; unfrozen artesian standpipes keep potable water flowing without ice-chopping.",
+        "spatial_overlay": "Rampart snow-dump chutes active; timber duckboards in slushy Plains lanes; pine-bough garlands & tallow braziers lighting Main Gate -> Gildergreen -> Bannered Mare procession."
+      },
+      "spring": {
+        "months": "First Seed - Rain's Hand",
+        "holiday": "First Seed Planting & Thaw",
+        "environmental_state": "High snowmelt runoff testing culverts, weep holes, and bridges; mud-season axle ruts outside walls require cobbled/corduroy Stables aprons.",
+        "spatial_overlay": "Night-soil compost carts haul winter fertilizer from SE beds to Pelagia, Chillfurrow, and Battle-Born fields; river ice breakup restarts log rafting."
+      }
+    }
+  },
+  "layer_2_hydrology": {
+    "status": "locked",
+    "source": {
+      "type": "Pressurized, lightly geothermal artesian fault spring beneath Dragonsreach crag",
+      "head_elevation_m": 82.0,
+      "nominal_flow_l_per_s": 32.0,
+      "range_l_per_s": [25.0, 40.0],
+      "siege_storage_days": 30,
+      "lore_engineering_link": "Explains why Whiterun was founded on a dry tundra bluff (siege-proof, winter-unfrozen water) and how the lightly warm, mineral-rich spring around the Gildergreen basin sustains a flowering Eldergleam tree in sub-arctic Skyrim."
+    },
+    "daily_demand_liters": {
+      "domestic_potable": 300000,
+      "livestock_and_draft": 70000,
+      "crafts_forges_baths_brewing": 100000,
+      "total_minimum_l_per_day": 470000,
+      "min_flow_l_per_s": 5.5
+    },
+    "circuits": [
+      {
+        "id": "HYD-1",
+        "name": "Summit Head-Tanks & Vaulted Siege Cisterns",
+        "elevation_m": 82.0,
+        "role": "Twin open Dragonsreach pools sitting over covered settling cisterns storing 30 days of clean reserve."
+      },
+      {
+        "id": "HYD-2",
+        "name": "Sealed Potable Conduit Network",
+        "role": "Buried bored-larch and clay-tile pipes tapping clean cisterns directly to Dragonsreach kitchens, Temple of Kynareth healing baths, Wind clan fountains, Market Well (#5), and 8 ward standpipes (max 120 m walk; fire-bucket supply)."
+      },
+      {
+        "id": "HYD-3A",
+        "name": "Central Civic Surface Cascade",
+        "path_survey_xy": [[605, 555], [535, 495], [492, 462], [485, 400], [484, 327], [484, 220], [484, 155], [495, 70], [497, -59], [520, -190], [680, -340], [1050, -390]],
+        "role": "Twin water-stairs -> Gildergreen geothermal basin -> Market Stair -> vaulted culvert flushing Provisions/Shambles floor -> exits East-South Water-Gate toward White River."
+      },
+      {
+        "id": "HYD-3B",
+        "name": "Western Smiths' Canal & Drawbridge Moat Branch",
+        "path_survey_xy": [[492, 462], [350, 440], [253, 444], [240, 355], [216, 266], [218, 175], [225, 110], [234, 28], [245, -90], [320, -240]],
+        "moat_branch_survey_xy": [[218, 175], [160, 215], [115, 257], [40, 240], [-9, 224], [-73, 207], [-129, 189], [-172, 81]],
+        "role": "Runs west past Carlotta's (#23) and tier water-grate, splitting at Gate-Ward Sluice to power Warmaiden's (#13) quenching/grindstone wheel (exiting West-South Water-Gate) AND feeding the transverse ravine stream beneath Drawbridge (#1) and Lower Wood Bridge."
+      },
+      {
+        "id": "HYD-4",
+        "name": "Separated Sanitation, Storm Culverts & Night-Soil Composting",
+        "role": "Crowned cobbles drain to side runnels and grated culverts exiting strictly via S/SE wall outfalls; lined rear burgage cesspits emptied pre-dawn to SE downwind manure beds fertilizing Pelagia, Chillfurrow, and Battle-Born farms."
+      }
+    ],
+    "potable_standpipes_survey_xy": [
+      [625, 595],
+      [430, 365],
+      [335, 360],
+      [615, 305],
+      [477, 144],
+      [285, 138],
+      [385, 65],
+      [535, 55],
+      [115, 35]
+    ]
+  },
+  "layer_3_defense_rings": {
+    "status": "locked",
+    "rings": [
+      { "id": "R1", "name": "Cloud District (Royal Citadel)", "area_ha": 5.5, "defense": "Sheer N/NE/E bedrock cliffs; single High Bridge choke point." },
+      { "id": "R2", "name": "Wind District (Noble & Sacred Plateau)", "area_ha": 16.5, "defense": "Curtain walls + Plains-Wind Tier Divider Wall; Gildergreen Plaza serves as 45 m urban firebreak." },
+      { "id": "R3", "name": "Plains District (Walled Commercial Core)", "area_ha": 23.1, "defense": "Primary stone curtain wall, crenellated towers, drawbridge kill-zone, barred water-grates." },
+      { "id": "R4", "name": "Extramural Lower Town, Stables & River Strip", "area_ha": 32.5, "defense": "Earthen bank, dry ditch, timber palisade, 3 Highway Toll Bars, giant-breaker boulder bollards, and cleared 40 m defensive glacis beneath the main stone walls." }
+    ],
+    "gates": [
+      { "id": "G1", "name": "Main West Gate & Drawbridge", "survey_xy": [185.2, 141.2], "kind": "primary_ceremonial_and_merchant", "note": "Iconic fortified double-switchback entrance with transverse moat drawbridge, winch gatehouse, and customs check." },
+      { "id": "G2", "name": "South Freight / River Gate (Cart Gate)", "survey_xy": [464.6, -65.1], "kind": "secondary_freight_and_service", "note": "Decision 1.a locked: activates the canonical South Wall Bastion directly below Ysolda's (#9) for Honningbrew mead drays, river timber carts, wholesale grain, and pre-dawn night-soil egress." },
+      { "id": "G3", "name": "East Watch / Cemetery Postern", "survey_xy": [605.4, 88.0], "kind": "pedestrian_and_funeral_postern", "note": "Narrow defended postern near the eastern bastion serving farmhands, fire-watch patrols, and extramural burial processions." },
+      { "id": "G4", "name": "Western Tier Gate (Plains -> Wind)", "survey_xy": [277.1, 257.7], "kind": "internal_service_gate", "note": "Passes the West Mule & Handcart Switchback up into the Wind District." },
+      { "id": "G5", "name": "Central Market-Gildergreen Arch", "survey_xy": [484.4, 220.0], "kind": "internal_ceremonial_stair", "note": "Purely pedestrian ceremonial arch rising beside the twin water flumes." },
+      { "id": "G6", "name": "Eastern Tier Checkpoint (Barracks East #7)", "survey_xy": [610.1, 213.8], "kind": "internal_service_and_watch", "note": "Guards the eastern service ramp to Jorrvaskr and houses the fire-watch bell tower." },
+      { "id": "G7", "name": "Underforge Secret Cliff Exit", "survey_xy": [785.0, 415.0], "kind": "concealed_lore_passage", "note": "Hidden rock passage beneath the Skyforge crag." }
+    ],
+    "outer_toll_bars": [
+      { "id": "BAR-W", "name": "West Toll Bar (Rorikstead / Solitude Road)", "survey_xy": [-145.0, -90.0] },
+      { "id": "BAR-S", "name": "South Toll Bar (Riverwood / Falkreath Road)", "survey_xy": [265.0, -410.0] },
+      { "id": "BAR-E", "name": "East Toll Bar (Windhelm / Honningbrew Road)", "survey_xy": [865.0, -255.0] }
+    ],
+    "glacis_width_m": 40.0
+  },
+  "layer_4_conveyance": {
+    "status": "locked",
+    "white_river_log_drive": {
+      "enabled": true,
+      "decision": "3.yes",
+      "timber_boom_survey_xy": [1085.0, -345.0],
+      "seasoning_yard_survey_xy": [960.0, -280.0],
+      "role": "Felled pine logs from Riverwood & Falkreath float down the White River spring-autumn into a chained log boom on the SE bend, eliminating 25+ daily firewood ox-wagons from choking the south highway."
+    },
+    "mechanical_hoists": [
+      {
+        "id": "HOIST-1",
+        "name": "Dragonsreach Summit Treadwheel Crane",
+        "decision": "2.im_in",
+        "survey_xy": [758.0, 565.0],
+        "lift_m": 32.0,
+        "base_landing_survey_xy": [785.0, 515.0],
+        "role": "Mont-Saint-Michel-style twin-drum treadwheel crane cantilevered from a hidden N/E service bastion, hoisting grain sacks, wine casks, firewood, and stone directly into Dragonsreach's vaulted undercroft kitchen & royal granary without spoiling front hero sightlines."
+      },
+      {
+        "id": "HOIST-2",
+        "name": "Skyforge Cliff Fuel Hoist",
+        "decision": "2.im_in",
+        "survey_xy": [755.0, 395.0],
+        "lift_m": 16.0,
+        "base_landing_survey_xy": [740.0, 330.0],
+        "role": "Compact timber jib-winch behind Jorrvaskr hauling charcoal baskets and iron ingots straight up the crag to Eorlund's hearth, keeping coal soot off the Gildergreen plaza."
+      }
+    ],
+    "corridors": [
+      {
+        "id": "C-WEST-HWY",
+        "tier": 1,
+        "name": "West Regional Highway (Rorikstead / Solitude)",
+        "width_m": 8.0,
+        "max_grade_pct": 6.0,
+        "points": [[-260, -145], [-145, -90], [-10, -45], [85, -30]]
+      },
+      {
+        "id": "C-SOUTH-HWY",
+        "tier": 1,
+        "name": "South Regional Highway (Riverwood / Falkreath)",
+        "width_m": 8.0,
+        "max_grade_pct": 6.5,
+        "points": [[210, -610], [245, -510], [265, -410], [210, -260], [140, -120], [85, -30]]
+      },
+      {
+        "id": "C-EAST-HWY",
+        "tier": 1,
+        "name": "East Regional Highway (Windhelm / Honningbrew)",
+        "width_m": 8.0,
+        "max_grade_pct": 6.5,
+        "points": [[1180, -390], [1020, -380], [890, -340], [865, -255], [760, -220], [600, -210], [455, -195], [285, -225], [210, -260]]
+      },
+      {
+        "id": "C-APPROACH",
+        "tier": 2,
+        "name": "Iconic West Approach & Switchback Drawbridge",
+        "width_m": 7.0,
+        "max_grade_pct": 7.5,
+        "points": [[85, -30], [25, 45], [-15, 130], [-9, 224], [18, 315], [85, 325], [115, 257], [132, 165], [185, 141]]
+      },
+      {
+        "id": "C-PLAINS-SPINE",
+        "tier": 2,
+        "name": "Plains Commercial Spine (Gate -> Market -> Bannered Mare)",
+        "width_m": 7.5,
+        "max_grade_pct": 6.0,
+        "points": [[185, 141], [255, 138], [327, 131], [405, 124], [477, 144], [525, 142]]
+      },
+      {
+        "id": "C-SOUTH-FREIGHT",
+        "tier": 2,
+        "name": "South Freight Artery (Lower Town -> South Cart Gate -> Market Yard)",
+        "width_m": 6.5,
+        "max_grade_pct": 7.0,
+        "points": [[455, -195], [462, -120], [464.6, -65.1], [465, 15], [470, 75], [477, 144]]
+      },
+      {
+        "id": "C-TIMBER-HAUL",
+        "tier": 2,
+        "name": "Timber Boom to South Gate & Stables Haul Road",
+        "width_m": 6.5,
+        "max_grade_pct": 6.0,
+        "points": [[1040, -335], [960, -280], [865, -255], [760, -220], [600, -210], [455, -195]]
+      },
+      {
+        "id": "C-WEST-MULE",
+        "tier": 3,
+        "name": "West Pack-Mule & Handcart Switchback (Plains -> Wind)",
+        "width_m": 4.0,
+        "max_grade_pct": 10.0,
+        "points": [[260, 140], [274, 195], [277, 258], [285, 315], [275, 370], [315, 420], [380, 415], [425, 355]]
+      },
+      {
+        "id": "C-EAST-RAMP",
+        "tier": 3,
+        "name": "East Service Ramp (Market -> Barracks East -> Jorrvaskr & Hoists)",
+        "width_m": 4.0,
+        "max_grade_pct": 10.5,
+        "points": [[525, 142], [585, 170], [610, 214], [625, 275], [685, 290], [740, 330], [785, 515]]
+      },
+      {
+        "id": "C-CEREMONIAL",
+        "tier": 4,
+        "name": "Ceremonial Axial Pedestrian Stair (Market -> Gildergreen -> Dragonsreach)",
+        "width_m": 4.5,
+        "max_grade_pct": 24.0,
+        "points": [[477, 144], [484, 220], [484, 290], [484, 365], [485, 455], [530, 500], [593, 558], [637, 606]]
+      }
+    ],
+    "daily_traffic_clock": [
+      { "window": "04:00-06:30", "mode": "Pre-dawn night-soil egress via South Gate; communal ovens fired." },
+      { "window": "06:30-10:00", "mode": "Inbound freight priority (Main West Gate & South Freight Gate); wholesale grain/meat/mead unload." },
+      { "window": "10:00-16:00", "mode": "Market Square (#5) bollards drop — cart-free retail & pedestrian peak." },
+      { "window": "16:00-Dusk", "mode": "Outbound empty carts, refuse/ash removal; drawbridge raised & outer Toll Bars locked at curfew." }
+    ]
+  },
+  "landmarks_26": [
+    { "num": 1, "name": "City Gates & Drawbridge", "district": "Approach/Plains", "survey_xy": [185.2, 141.2], "drawbridge_xy": [115.3, 256.8], "lore": "Fortified double-switchback main entrance over a transverse ravine.", "mortar": "Timed one-way cart gate with widened switchback aprons, grooved ice-grip cobbles, and active defensive moat fed by the west artesian branch." },
+    { "num": 2, "name": "Main Gate & Guard Barracks", "district": "Plains", "survey_xy": [237.6, 192.7], "lore": "Whiterun Guard headquarters immediately inside the west wall.", "mortar": "Controls drawbridge winches, morning inbound cart flags, customs toll registry, and lockup cells." },
+    { "num": 3, "name": "The Drunken Huntsman", "district": "Plains", "survey_xy": [325.5, 185.6], "lore": "Fletcher, bowyer, and hunting-provisioner tavern near the gate.", "mortar": "Serves incoming rural hunters and wagoners; backed by a north-shadow game larder and smokehouse." },
+    { "num": 4, "name": "Severio Pelagia's House", "district": "Plains", "survey_xy": [420.6, 186.6], "lore": "Town residence of Pelagia Farm's proprietor.", "mortar": "Classic medieval landed-farmer townhouse with grain-sample counting room and dry vaulted cellar linking Pelagia Farm to the Market." },
+    { "num": 5, "name": "Marketplace", "district": "Plains", "survey_xy": [477.2, 143.5], "lore": "Central four-stall plaza and stone well at the heart of Plains.", "mortar": "High-value retail plaza & clean artesian-fed wellhead; flanked by covered provisions hall/shambles and weighhouse so bulk goods stay organized." },
+    { "num": 6, "name": "The Bannered Mare", "district": "Plains", "survey_xy": [552.5, 140.0], "lore": "Grand iconic Nordic coaching hall and social heart of Whiterun.", "mortar": "Supported by a rear service court housing communal bakehouses, cooperage, kitchen receiving cellar, and Honningbrew mead delivery lane." },
+    { "num": 7, "name": "Guard Barracks (East)", "district": "Plains/Wind", "survey_xy": [610.1, 213.8], "lore": "Eastern tier watchhouse guarding the passage between Plains and Wind.", "mortar": "Controls the East Service Ramp to Jorrvaskr and houses the city's central fire-watch bell tower." },
+    { "num": 8, "name": "Arcadia's Cauldron", "district": "Plains", "survey_xy": [505.1, 74.1], "lore": "Alchemist and apothecary just south of the Market plaza.", "mortar": "South-facing sunlit herb-drying loft and small apothecary garden with clean piped standpipe access nearby." },
+    { "num": 9, "name": "Ysolda's House", "district": "Plains", "survey_xy": [487.5, 6.2], "lore": "Aspiring merchant & Khajiit caravan broker near the south wall.", "mortar": "Strategically steps from the activated South Freight / River Gate (#G2)—direct access to outer Khajiit caravan goods and river trade." },
+    { "num": 10, "name": "Belethor's General Goods", "district": "Plains", "survey_xy": [438.2, 84.3], "lore": "General trade shop on the south edge of the Market.", "mortar": "3-story timber-over-stone merchant factor's house with street shopfront, vaulted wholesale cellar, and residential floors above." },
+    { "num": 11, "name": "Olava the Feeble's House", "district": "Plains", "survey_xy": [338.8, 28.2], "lore": "Humble older residence in the quiet SW Plains residential lanes.", "mortar": "Narrow burgage cottage tucked near a neighborhood standpipe and sheltered from prevailing WNW wind by the outer wall." },
+    { "num": 12, "name": "Breezehome", "district": "Plains", "survey_xy": [327.4, 102.1], "lore": "Iconic player townhouse on the main Plains street.", "mortar": "True human-scale timber-framed townhouse anchor set inside a dense medieval burgage row—with rear firewood shed, privy lane, and instant nostalgia recognition." },
+    { "num": 13, "name": "Warmaiden's", "district": "Plains", "survey_xy": [260.5, 90.6], "lore": "Master smithy & armory immediately inside the Main Gate.", "mortar": "Historically dead-on gate-ward anchor for Smiths' Row: flanked by wheelwrights, farriers, saddlers, charcoal stores, and a water-powered grindstone on the West Canal." },
+    { "num": 14, "name": "Gildergreen Tree", "district": "Wind", "survey_xy": [484.4, 327.4], "lore": "Sacred flowering sapling of the Eldergleam in the Wind District plaza.", "mortar": "Circular stone basin fed by lightly warm mineral artesian water (frost-free root microclimate) while the 45 m open stone plaza acts as a vital urban firebreak." },
+    { "num": 15, "name": "Temple of Kynareth", "district": "Wind", "survey_xy": [428.6, 386.3], "lore": "Sacred healing sanctuary overlooking the Gildergreen.", "mortar": "Expanded with an infirmary cloister, Restoration hospice wing, clean piped healing bathhouse, and sunlit medicinal herb terrace." },
+    { "num": 16, "name": "Heimskr's House", "district": "Wind", "survey_xy": [534.0, 275.8], "lore": "Preacher's modest cottage beside the Gildergreen steps.", "mortar": "Compact human-scale timber dwelling tucked neatly against the plaza retaining terrace—rewatch Easter egg." },
+    { "num": 17, "name": "Shrine of Talos", "district": "Wind", "survey_xy": [545.0, 405.0], "lore": "Open-air memorial shrine overlooking the Gildergreen plaza.", "mortar": "Stepped acoustic stone terrace backed by the upper water-stair masonry so a speaker's voice naturally carries across the square." },
+    { "num": 18, "name": "Jorrvaskr", "district": "Wind", "survey_xy": [652.5, 323.0], "lore": "Ancient overturned longship mead-hall of the Companions — oldest structure in Whiterun.", "mortar": "Monumental timber hull anchored to a stone undercroft barracks, surrounded by a terraced martial training yard, armory, and East Service Ramp access." },
+    { "num": 19, "name": "Skyforge & the Underforge", "district": "Wind", "survey_xy": [725.0, 425.0], "lore": "Ancient eagle-carved cliff forge predating the city, with secret Underforge chamber below.", "mortar": "Isolated on bare bedrock for total fire safety; supplied with charcoal & ore by the Skyforge Cliff Fuel Hoist (#HOIST-2) rather than hauling soot through the plaza." },
+    { "num": 20, "name": "House Gray-Mane", "district": "Wind", "survey_xy": [405.9, 294.4], "lore": "Traditional Nordic noble clan hall facing the Gildergreen terrace.", "mortar": "Walled family courtyard compound with weaving/craft wing and private cistern facing rival Clan Battle-Born across the Wind plateau." },
+    { "num": 21, "name": "Uthgerd's House", "district": "Wind", "survey_xy": [310.0, 295.0], "lore": "Veteran sellsword's sturdy Wind District house.", "mortar": "Compact stone-based townhouse on the stepped western Wind lane with quick stair access down to the Bannered Mare and West Gate." },
+    { "num": 22, "name": "Amren's House", "district": "Wind", "survey_xy": [332.0, 322.0], "lore": "Redguard veteran & family townhouse in the Wind District.", "mortar": "Paired mid-tier Wind burgage house illustrating Whiterun's cosmopolitan crossroads demographics." },
+    { "num": 23, "name": "Carlotta Valentia's House", "district": "Wind", "survey_xy": [253.2, 298.7], "lore": "Produce vendor's home overlooking the western canal.", "mortar": "Sits directly above the Western Tier Gate & Mule Ramp—a 2-minute morning commute down to her stall in Market Square (#5)." },
+    { "num": 24, "name": "House of Clan Battle-Born", "district": "Wind", "survey_xy": [297.2, 405.7], "lore": "Wealthy Imperial-aligned landed clan manor in upper-west Wind.", "mortar": "Fortified noble compound with steward's gatehouse, private winter granary, and direct sightline to their rural estates outside the walls." },
+    { "num": 25, "name": "Hall of the Dead", "district": "Wind", "survey_xy": [370.5, 460.2], "lore": "Arkay's mortuary chapel & crypts on the cool northern Wind terrace.", "mortar": "Sited in the permanently shaded north cold belt; serves as ceremonial entry to deep rock-cut crag catacombs (handling ~350 deaths/year alongside an extramural burial ground)." },
+    { "num": 26, "name": "Dragonsreach", "district": "Cloud", "survey_xy": [677.2, 645.4], "lore": "Jarl's colossal timber-and-stone summit palace built by King Olaf to trap Numinex.", "mortar": "Crowning citadel built directly over the artesian fault spring; houses court, arcane tower, dungeon, royal winter granary, and concealed N/E Treadwheel Hoist (#HOIST-1)." }
+  ],
+  "outer_anchors": [
+    { "id": "OUT-STABLES", "name": "Whiterun Stables & Caravanserai", "survey_xy": [107.3, -3.5], "role": "Break-of-bulk wagon hub, weighbridge, coaching inns, Khajiit caravan grounds." },
+    { "id": "OUT-PELAGIA", "name": "Pelagia Farm", "survey_xy": [108.0, -455.4], "role": "SW grain & cabbage farmstead fed by First Seed composted night-soil." },
+    { "id": "OUT-HONNINGBREW", "name": "Honningbrew Meadery", "survey_xy": [781.4, -454.1], "role": "Major regional mead brewery on the SE White River road supplying the Bannered Mare." },
+    { "id": "OUT-BATTLEBORN-FARM", "name": "Battle-Born & Chillfurrow Farms", "survey_xy": [963.7, 290.8], "role": "Eastern arable grain estates with ridge windmill & road link." },
+    { "id": "OUT-LOGBOOM", "name": "White River Timber Boom & Fuel Yard", "survey_xy": [1085.0, -345.0], "role": "River-floated pine catch boom, seasoning stacks, and charcoal staging." },
+    { "id": "OUT-TANNERY", "name": "Downstream Watermills & Tannery Ward", "survey_xy": [1170.0, -110.0], "role": "Water-powered gristmills and downwind/downstream tanneries & slaughterhouses." }
+  ],
+  "layers_pending": [
+    "layer_5_metabolism_and_logistics",
+    "layer_6_burgage_landuse_and_housing_math",
+    "layer_7_civic_social_amenities",
+    "layer_8_regional_hinterland_catchments"
+  ]
+}

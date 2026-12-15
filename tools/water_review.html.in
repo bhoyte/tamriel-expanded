@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The water stair · Whiterun</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#173c36;font:16px/1.5 system-ui,sans-serif}
+header{background:#133c36;color:#fff9e8}main,nav{width:min(94%,1520px);margin:auto}
+nav,.row,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;padding:17px 0}a{color:inherit;text-underline-offset:4px}nav a{font-size:14px}
+small{font:bold 11px/1.5 system-ui;letter-spacing:.15em;color:#944618;text-transform:uppercase}header small{color:#f1b878}
+h1,h2,h3{font:normal clamp(32px,3vw,48px)/1.13 Georgia,serif;margin:.12em 0}h2{font-size:clamp(27px,2.25vw,36px)}h3{font-size:23px}
+section{padding:28px 0;border-bottom:1px solid #bbb8a6}figure,p{margin:0}p{margin:.7em 0}
+.grid{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(295px,1fr);gap:clamp(18px,2.6vw,42px)}
+button,select{font:500 14px system-ui;border-radius:4px;border:1px solid #a7afa4;background:#fffdf5;color:#173c36;padding:9px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#143d37;background:#e5e4d4}button[aria-pressed=true]{background:#16443a;color:#fff}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #cb702c;outline-offset:3px}
+#choices{margin:0 0 17px;gap:6px}#choices button{flex:auto}
+.frame{background:#142e2b;position:relative;aspect-ratio:16/9;overflow:hidden}
+.frame img,canvas{display:block;width:100%;height:100%;object-fit:contain}canvas{cursor:crosshair;touch-action:manipulation}
+#tag,.north{position:absolute;left:12px;top:12px;background:#0e302beb;color:white;padding:4px 9px;font:600 12px system-ui;pointer-events:none}
+.controls{margin-top:12px;font-size:14px}.controls>a:last-child{margin-left:auto}
+#compare{display:flex;align-items:center;gap:8px}#compare[hidden]{display:none}input{accent-color:#a8511f;max-width:32vw}
+aside{align-self:start}#ref{width:100%;display:block;max-height:210px;object-fit:contain;background:#dfddcf}
+.caption,figcaption,footer{font-size:14px;color:#41635b}figcaption{margin-top:8px}
+.insight{background:#e7e5d7;border-left:3px solid #af5826;padding:13px 16px;margin:17px 0 0}
+aside .row{margin:12px 0}#probe{font-variant-numeric:tabular-nums;display:block}
+.key{height:11px;width:11px;display:inline-block;margin-right:6px;border:1px solid #27453e;border-radius:50%}
+#layers{gap:6px;margin:15px 0}#layers button{padding:7px 10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{text-align:right;border-bottom:1px solid #d4d1bf;padding:10px 5px}td:first-child,th:first-child{text-align:left}footer{padding:24px 0 40px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}section{padding:19px 0}aside{width:100%;min-width:0}#choices{gap:4px}#choices button{padding:7px;font-size:13px}#ref{max-height:260px}nav{padding:12px 0}.controls>a:last-child{margin-left:0}td,th{font-size:13px;padding:8px 2px}}
+</style>
+<header><nav><div><small>Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp;·&nbsp; Flow 04</small><h1>The water stair</h1></div>
+<div class="row"><a href="Flow04-WATERSTAIR.png">Vertical frame</a> · <a href="#plan">Street plan</a> · <a href="#climb">Stair section</a> · <a href="../../Whiterun-Set.html">Set desk</a> · <a href="../Whiterun-Flow04.blend">Blender scene</a></div></nav></header>
+<main><section><div class="row" id="choices"></div><div class="grid"><figure>
+<div class="frame"><img id="frame" alt=""><span id="tag"></span></div>
+<div class="controls"><div id="compare" hidden><button id="before">Earlier</button><input type="range" aria-label="Compare with West03" min="0" max="100" value="100"><button id="after">Current</button></div><a id="full" href="">Full resolution ↗</a></div>
+</figure><aside><small id="num"></small><h2 id="title"></h2><p id="note"></p>
+<figure><a id="source" href=""><img id="ref" alt=""></a><figcaption id="caption"></figcaption></figure></aside></div></section>
+<section id="plan"><small>02 &nbsp; / &nbsp; Building placement</small><h2>Where the ground stays open</h2>
+<div class="row" id="layers"></div><div class="grid"><div>
+<div class="frame"><canvas id="map" width="1920" height="1080" aria-label="Street and water reservations. Click to test an eight by twelve footprint. Arrow keys move the test pad." tabindex="0"></canvas><span class="north">N ↑</span></div>
+<div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button><label for="lane">Locate</label><select id="lane"><option value="">A new lane…</option></select><a href="Flow04-NETWORK.png">Clean plan ↗</a></div></div>
+<aside><h3>Try a building footprint</h3><p>Click the plan to place an 8 × 12 test pad. Zoom centres on the pad. Use the arrow keys to move it one unit at a time.</p>
+<output id="probe" class="insight" aria-live="polite"></output>
+<p id="detail"></p><p id="result" class="caption"></p><p class="caption">The test always checks both layers on a one-unit grid. Overlap can indicate a bridge. A clear result still needs checks for existing buildings, foundations, slopes and access.</p></aside></div></section>
+<section id="climb"><small>03 &nbsp; / &nbsp; On foot</small><h2>From the market to the hall</h2><div class="grid">
+<div><table><thead><tr><th>Stair</th><th>Level</th><th>Steps</th><th>Flights</th><th>Rise / step</th></tr></thead><tbody id="stages"></tbody></table>
+<p class="caption">Levels use the local survey datum. A design unit equals one metre in this trial. Riser dimensions depend on that choice.</p></div>
+<aside><h3>Two turns above the pond</h3><p>Walk around the Gildergreen, cross the pool and turn east. The last flight angles towards the covered bridge. The final three runs gain 46.88 units in 265 steps, with a landing between flights.</p><p class="caption" id="audit"></p></aside></div></section>
+<footer>Private production review · Static water study. The channels show proposed connections. Supply, discharge, underground passages and freight access remain open. &nbsp; <a href="../west/West-Approach.html">Western approach</a> · <a href="../../../../wiki/water_stair.md">Build notes</a></footer></main>
+<script>
+const data=@DATA@, $=id=>document.getElementById(id);
+const slides=[
+['SWITCHBACK','Water stair','A stair between falls','From the lower pool, a broad crossing leads to two turns in the rock. Three outlets break up the retaining wall. Twin cascades drop on the right, with a divided channel on the left.','images.jpg','Lower pond and turning stair'],
+['WEIR','Spillways','At the waterline','Look up from the pond. A short landing breaks each flight. The three mouths beneath the stairs and the falls beyond them follow the lower basin reference.','1930413-1341871881.webp','Base of the Cloud District'],
+['COURTYARD','High pools','Across the high court','The bridge frames the doors. Two sunken pools flank the timber deck, with side stairs down to the water and outlets under the forecourt.','2015-07-04_00044.jpg','High pool and bridge'],
+['UPLAND','East ridge','Above Jorrvaskr','The route to the Skyforge turns north beside the hall and climbs to a separate shelf. Compare the angle with the previous set to check what the roofs hide.','c2229f185658159129720cc6f9fba39a.jpg','Jorrvaskr and the ridge'],
+['CARVING','Skyforge','The eagle over the fire','The hooked beak, folded mantle and bright hearth separate the forge from the cliffs. The bird and its stone seat are original draft geometry.','Sky_Forge.png','Carved eagle and hearth'],
+['RIDGELINE','Skyline','Three landmarks in one frame','The Gildergreen keeps its full canopy. Look to the right of Dragonsreach for the hearth above the mead hall. At the west gate the tree still screens it.','Whiterun_Skyrim_Skyview_1.png','View over the districts'],
+['MARKETWAY','Market','The first rise','Two channels run down either side of the market steps. The water ring has four short crossings at the Gildergreen.','whiterunpls.jpg','District plan'],
+['LANES','Frontages','Finding room to branch','Four short links join streets and four spurs serve the backs of plots. Six draft sites were left open to protect the hall stair and western road.','whiterunpls.jpg','Original street layout'],
+['NETWORK','Overhead','The shape of the streets','Follow the west gate road to the market, then north to the tree. Use the street plan below to switch each reservation on or off.','whiterunpls.jpg','Original street layout']];
+const slider=document.querySelector('input'), overlay=new Image();
+overlay.style.cssText='position:absolute;inset:0;clip-path:inset(0 100% 0 0)';overlay.alt='West03 matched camera';$('tag').before(overlay);
+function wipe(value){
+ slider.value=value;overlay.style.clipPath='inset(0 '+value+'% 0 0)';
+ $('tag').textContent=+value===100?'Flow 04':+value===0?'West 03':'West 03  /  Flow 04';
+}
+function show(n){
+ const [id,label,title,note,src,cap]=slides[n];
+ Array.from($('choices').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('frame').src=$('full').href='Flow04-'+id+'.png';$('frame').alt=title;
+ $('num').textContent='01  /  View '+(n+1)+' of '+slides.length;$('title').textContent=title;$('note').textContent=note;
+ $('ref').src=$('source').href='../../../whiterun/'+src;$('ref').alt=cap;
+ $('caption').textContent='Reference · '+cap+' ↗';
+ const matched=['WEIR','UPLAND','NETWORK','LANES'].includes(id);
+ $('compare').hidden=overlay.hidden=!matched;
+ if(matched)overlay.src='West03-'+id+'.png';
+ wipe(100)
+}
+slides.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(i);$('choices').append(b)});
+slider.oninput=()=>wipe(slider.value);$('before').onclick=()=>wipe(0);$('after').onclick=()=>wipe(100);show(0);
+
+const map=$('map'),ctx=map.getContext('2d'),base=new Image(),colors=['#f5d28a','#32cee1','#ff8433','#feedef'];
+let active=[true,true,true,true],cx=422,cy=270,zoom=1,x=485,y=456;
+const width=1210,height=width*9/16;
+['Roads & stairs','Water','New lanes','Open sites'].forEach((v,i)=>{
+ const b=document.createElement('button');b.innerHTML='<span class="key" style="background:'+colors[i]+'"></span>'+v;
+ b.setAttribute('aria-pressed',true);b.onclick=()=>{active[i]=!active[i];b.setAttribute('aria-pressed',active[i]);draw()};$('layers').append(b)
+});
+function draw(){
+ const scale=1920*zoom/width;
+ ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#123b35';ctx.fillRect(0,0,1920,1080);
+ ctx.setTransform(scale,0,0,scale,960-cx*scale,540+cy*scale);
+ if(base.naturalWidth)ctx.drawImage(base,422-width/2,-270-height/2,width,height);
+ if(active.some(Boolean)){ctx.fillStyle='#10282162';ctx.fillRect(422-width/2,-270-height/2,width,height)}
+ let mask=0;
+ ctx.globalAlpha=.77;
+ for(const [a,b,j,m] of data.runs){
+   if(j>=y-6&&j<=y+6&&a<=x+4&&b>x-4)mask|=m;
+   if(Math.abs(j-cy)>height/zoom/2+2||a>cx+width/zoom/2||b<cx-width/zoom/2)continue;
+   const k=m&(active[0]+2*active[1]);if(!k)continue;
+   ctx.fillStyle=k===3?'#f9fcff':colors[k-1];ctx.fillRect(a-.5,-j-.51,b-a,1.08)
+ }
+ ctx.globalAlpha=1;
+ if(active[2])data.lanes.forEach((r,i)=>{
+    const [a,b]=r.points[0],[u,v]=r.points.at(-1);
+    ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a,-b);ctx.lineTo(u,-v);ctx.strokeStyle=colors[2];ctx.lineWidth=4.4;ctx.stroke();
+    let t=13/Math.sqrt(zoom);
+    ctx.beginPath();ctx.arc((a+u)/2,-(b+v)/2,t,0,2*Math.PI);ctx.fillStyle='#522510';ctx.fill();
+    ctx.strokeStyle=colors[2];ctx.lineWidth=2/zoom;ctx.stroke();
+    ctx.font='bold '+(t*1.4)+'px system-ui';ctx.textAlign='center';ctx.fillStyle='white';ctx.fillText(i+1,(a+u)/2,-(b+v)/2+t*.47)
+ });
+ if(active[3])data.vacant.forEach(([u,v])=>{
+    ctx.beginPath();ctx.moveTo(u-4,-v-4);ctx.lineTo(u+4,-v+4);ctx.moveTo(u-4,-v+4);ctx.lineTo(u+4,-v-4);
+    ctx.strokeStyle='#3b1513';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=colors[3];ctx.lineWidth=2.8;ctx.stroke()
+ });
+ ctx.lineWidth=4/zoom;ctx.strokeStyle='#142923';ctx.strokeRect(x-4,-y-6,8,12);
+ ctx.strokeStyle=mask?'#ff5770':'#c1ff5d';ctx.lineWidth=2.6/zoom;ctx.strokeRect(x-4,-y-6,8,12);
+ ctx.beginPath();ctx.arc(x,-y,10+8/zoom,0,Math.PI*2);ctx.stroke();
+ $('probe').textContent='E '+x+'  ·  N '+y+'   /   '+['Clear of routes','Road reservation','Water reservation','Road and water overlap'][mask];
+ $('minus').disabled=zoom===1;$('plus').disabled=zoom>=8;
+}
+function centre(){
+ const dx=width/2*(1-1/zoom),dy=height/2*(1-1/zoom);
+ cx=Math.min(422+dx,Math.max(422-dx,x));cy=Math.min(270+dy,Math.max(270-dy,y));draw()
+}
+function place(u,v){
+ x=Math.round(Math.max(-183,Math.min(1027,u)));y=Math.round(Math.max(-70,Math.min(610,v)));
+ $('lane').value='';$('detail').textContent='';
+ if(Math.abs(x-cx)>width/(2*zoom)-7||Math.abs(y-cy)>height/(2*zoom)-7)centre();else draw()
+}
+map.onclick=e=>{const r=map.getBoundingClientRect();place(cx+((e.clientX-r.left)/r.width-.5)*width/zoom,cy-((e.clientY-r.top)/r.height-.5)*height/zoom)};
+map.onkeydown=e=>{const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(d){e.preventDefault();place(x+d[0],y+d[1])}};
+$('plus').onclick=()=>{zoom=Math.min(zoom*2,8);centre()};$('minus').onclick=()=>{zoom=Math.max(1,zoom/2);centre()};$('fit').onclick=()=>{zoom=1;centre()};
+data.lanes.forEach((r,i)=>$('lane').add(new Option('Lane '+(i+1)+' · '+(r.through?'link':'spur'),i)));
+$('lane').onchange=()=>{
+ if(!$('lane').value){$('detail').textContent='';return}
+ const r=data.lanes[+$('lane').value],[a,b]=r.points[0],[u,v]=r.points.at(-1);
+ x=Math.round((a+u)/2);y=Math.round((b+v)/2);zoom=4;centre();
+ $('detail').textContent=(r.through?'Street to street':'Rear access')+' · '+Math.hypot(a-u,b-v).toFixed(1)+' units long × '+r.width+' wide. Elevation change '+r.rise+' units.'
+};
+base.onload=draw;base.src='Flow04-NETWORK.png';
+$('result').textContent=data.count+' draft footprints clear the reservations. Crosses mark the six sites left open. White marks overlapping road and water.';
+data.stairs.slice(0,5).forEach(([key,a,b,w,steps,flights],i)=>{
+ const tr=$('stages').insertRow();
+ for(const t of [['Market','Wind District','North','East','Bridge'][i],b[2].toFixed(2),steps,flights,((b[2]-a[2])*100/steps).toFixed(1)+' cm'])tr.insertCell().textContent=t;
+});
+$('audit').textContent=data.probes.toLocaleString('en-US')+' surface samples across '+data.paths+' test paths, including both sides of each main stair and both ways around the tree. Full widths and continuous access through the city remain to be tested.';
+</script></html>

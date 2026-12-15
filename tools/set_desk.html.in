@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun • Set desk</title><style>
+*{box-sizing:border-box}body{background:#f5f2e9;color:#1c3833;font:14px/1.45 system-ui,sans-serif;margin:0}
+header{background:#153c36;color:#fffbed}main,header>div{max-width:1660px;margin:auto;padding:17px 2vw}
+.row,.buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 29px Georgia,serif}h2{font-size:23px}h3{font-size:20px}
+small,.tag{display:block;text-transform:uppercase;font:700 11px/1.45 system-ui;letter-spacing:1.4px;color:#8f4a27}header small{color:#e4b17c}
+button,select,input,textarea,.open{border:1px solid #c7c5b8;background:#fffdf7;border-radius:5px;color:inherit;font:600 13px system-ui;padding:8px 10px;max-width:100%;cursor:pointer}
+button:hover,.open:hover,select:hover{border-color:#1f685c}button[aria-pressed=true],.primary{background:#22574d;color:white;border-color:#22574d}
+header button,header .open{border-color:#638379;background:transparent;color:#fffefa}header .primary{background:#f6e5bb;color:#193d34}
+p,.sub{color:#566158;font-size:13px}p{margin-top:6px}
+a{color:inherit;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr) minmax(292px,345px);gap:24px}
+aside,article{min-width:0}section{border-top:1px solid #d4d1c4;margin-top:16px;padding-top:14px}select{width:100%;margin:6px 0}#episode{font:20px Georgia}
+#shots,#routes{display:grid;gap:3px;margin-top:8px}
+.pick{display:flex;align-items:center;gap:4px;border-radius:5px;background:#e9e6db;padding:3px 6px}
+.pick button{display:flex;align-items:center;gap:7px;flex:1;text-align:left;padding:0;border:0;background:transparent}
+.pick img{width:48px;height:32px;object-fit:cover;border-radius:3px}
+.pick.current{outline:2px solid #326e60;background:#fffdf4}
+input[type=checkbox]{accent-color:#296457;width:16px;height:16px;flex-shrink:0}
+#routes label,.tick{display:flex;gap:6px;align-items:center;cursor:pointer}
+#routes label{font-size:13px}
+textarea{width:100%;resize:vertical;cursor:text;font:14px/1.4 system-ui;margin-top:6px}
+.bar{margin:0 0 10px}.bar button,#pin button{padding:6px 8px}
+#map{width:100%;max-width:775px;display:block;margin:auto;aspect-ratio:1;cursor:crosshair;touch-action:manipulation}
+.board{background:#ddd9ca;border:1px solid #cbc6b5;border-radius:7px;overflow:hidden}
+#tally{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 7px}
+#tally button{border-top:4px solid var(--c);text-align:left;font-weight:500;padding:6px 9px}
+#tally b{font:23px Georgia;display:block}
+#photo{width:100%;display:block;padding:0;overflow:hidden;position:relative;margin:8px 0}#photo img,#full{display:block;width:100%}
+#photo span{position:absolute;right:7px;bottom:7px;background:#183e37e6;color:white;padding:4px 8px;border-radius:4px}
+#spot{padding:9px 0 3px}#where{font:20px Georgia}
+#why{margin:7px 0;padding-left:19px;font-size:13px}
+#why li{margin:3px 0}#explain{padding:9px;background:#ebe6d8;border-radius:4px}
+#save{font-size:12px;color:#cfe8dc}footer{border-top:1px solid #c9c6b9;margin-top:23px;padding:14px 0;font-size:13px}
+dialog{width:min(940px,95%);max-height:92vh;border:1px solid #bab7a7;padding:18px;background:#fcf9f1;color:inherit;border-radius:9px}dialog::backdrop{background:#0c201dc2}
+dialog .row{margin-bottom:12px}#brief{height:56vh;font:14px/1.5 Consolas,monospace}#queue{display:flex;flex-wrap:wrap;gap:6px}#queue button{text-align:left}
+#queue small{font-size:10px}#focus{margin-top:6px}
+#legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}#legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;background:var(--c);margin-right:4px}
+#reset{border:0;background:none;text-decoration:underline;font-size:12px}
+@media(max-width:1200px){.grid{grid-template-columns:218px minmax(0,1fr) 285px;gap:14px}.pick button{font-size:12px}.bar h2{font-size:20px}}
+@media(max-width:970px){.grid{grid-template-columns:1fr 1fr}.grid article{grid-column:1/-1;grid-row:1}.board{max-width:660px;margin:auto}}
+@media(max-width:600px){.grid{display:flex;flex-direction:column;gap:18px}aside:first-child{display:contents}aside:first-child section{order:3;margin:0}#episode{font-size:18px}main,header>div{padding:13px 4vw}header .buttons{gap:4px}header button,header .open{font-size:12px;padding:7px}h1{font-size:26px}#save{display:none}.bar h2{display:none}#tally button{font-size:12px}#shots{grid-template-columns:1fr 1fr}.pick img{display:none}.pick{min-height:40px}#why{font-size:13px}}
+</style></head>
+<body><header><div class="row"><div><small>Tamriel Expanded &nbsp; / &nbsp; Private production</small><h1>Whiterun set desk</h1></div><div class="buttons">
+<span id="save"></span><button id="import">Load plan</button><input type="file" accept=".json" hidden id="file">
+<button id="export">Save plan</button><button class="primary" id="handoff">Build brief ↗</button></div></div></header>
+<main><div class="grid">
+<aside>
+<div><div class="row"><small>Episode</small><button id="reset">Reset draft</button></div><select id="episode" aria-label="Episode"></select><p id="question"></p></div>
+<section><small>Camera list</small><p>Check to include. Select a name to inspect the frame.</p><div id="shots"></div></section>
+<section><small>Logistics</small><div id="routes"></div><p>These are stops to investigate. Route continuity still needs a survey.</p></section>
+<section><label for="notes" class="tag">Director notes</label><textarea id="notes" maxlength="3000" rows="3" placeholder="What must the shot explain?"></textarea></section>
+</aside>
+<article><div class="bar row"><h2>Set coverage</h2><div id="modes" class="buttons"><button>Episode</button><button>Camera</button><button>Reviewed</button><button>Clean</button></div></div>
+<div class="board"><canvas width="1332" height="1332" id="map" aria-label="Select a tile on the Whiterun production grid"></canvas></div>
+<div id="tally"></div><div class="row"><span id="legend"></span><button id="work">Work list ↗</button></div>
+<p id="guide"></p><p id="progress"></p>
+</article>
+<aside><div class="row"><small id="frameid"></small><span class="sub" id="included"></span></div>
+<button id="photo"><img id="thumb" alt=""><span>Inspect ↗</span></button><div class="row"><h3 id="frame"></h3><button id="isolate">Isolate frame</button></div>
+<p id="coverage"></p>
+<section><small>Find a location</small><select id="find" aria-label="Location or tile"></select>
+<div id="spot" class="row"><span id="where"></span><span id="need" class="tag"></span></div><p id="explain"></p>
+<div id="focus"></div>
+<ul id="why"></ul>
+<small>Minimum detail for this tile</small><div id="pin" class="buttons"><button>Auto</button><button>Skyline</button><button>Frontage</button><button>Close</button></div>
+<p id="rule"></p></section>
+</aside></div>
+<footer><div class="buttons"><a href="../unreal/review/Gate-to-Market.html">Episode 01 in Unreal</a> &middot; <a href="art/facade/Architecture.html">Architecture and doorways</a> &middot; <a href="art/street/Street-Book.html">Earlier streets</a> · <a href="art/water/Water-Stair.html">Roads and water</a> · <a href="art/west/West-Approach.html">Western approach</a> · <a href="art/reach/Dragonsreach-Weather.html">Dragonsreach materials</a> · <a href="art/reach/Dragonsreach.html">Earlier summit</a> · <a href="art/Whiterun-Wide.html">Citywide architecture</a> · <a href="../urban/Whiterun-Scale.html">Human scale</a> · <a href="../urban/Whiterun-Survey.html">Mesh survey</a> · <a href="Whiterun-Set.blend">Blender work file</a> · <a href="../../wiki/set_desk.md">Production guide</a></div>
+<p>Survey previews only. Wide views show roof envelopes. Street views use the original doorway reference scale. Camera coverage uses fixed frames, excludes sky and cannot predict reflections, movement or future buildings. No people or paid generation.</p></footer>
+</main>
+<dialog id="viewer"><div class="row"><h2 id="title"></h2><button id="close">Close</button></div>
+<div id="copybox"><div class="buttons"><button id="copy" class="primary">Copy for agent</button><button id="download">Save Markdown</button><span id="copied"></span></div><textarea id="brief" readonly aria-label="Agent brief"></textarea></div>
+<img id="full" hidden alt=""><div id="queue"></div><p id="remark"></p></dialog>
+<script>
+@logic@
+const D=@data@;
+const C=D.config,I=D.index,api=desk(C,I),$=id=>document.getElementById(id);
+const map=$('map'),ctx=map.getContext('2d'),bg=new Image(),colors=['#777d76','#426781','#d18b2e','#bd4a31'];
+const all=Object.entries,children=id=>Array.from($(id).children),names=Object.keys;
+let p,focus='G08',camera='SW',mode=0,scope;
+function node(type,parent,label){const n=document.createElement(type);parent.append(n);if(label)n.textContent=label;return n}
+function press(b,yes){b.setAttribute('aria-pressed',yes)}
+function storage(id){return 'WRdesk.'+C.revision+'.'+id}
+function storePlan(){
+ try{localStorage.setItem(storage(p.id),JSON.stringify(p));localStorage.setItem('WRdesk.last',p.id);$('save').textContent='Draft saved locally'}
+ catch{$('save').textContent='Use Save plan to keep changes'}
+}
+function selectEpisode(id,custom){
+ let saved;try{saved=api.validate(JSON.parse(localStorage.getItem(storage(id))))}catch{}
+ p=custom||saved||api.preset(id);$('episode').value=p.id;$('notes').value=p.notes;
+ camera=p.cameras[0]||'SW';$('isolate').hidden=p.id==='single';focus=I.sites[p.focus[0]||I.views[camera].target||'market'].tile;
+ $('question').textContent=C.episodes[p.id].question;mode=0;refresh();
+}
+function toggle(group,id,val){
+ p[group]=p[group].filter(k=>k!==id);if(val)p[group].push(id);refresh()
+}
+function select(id){focus=id;inspect();draw()}
+function inspect(){
+ const row=scope.rows[focus],names=row.locations.map(k=>I.sites[k].name);
+ $('find').value=focus;$('where').textContent=focus+' · '+(names.join(' / ')||'Connecting scenery');
+ $('need').textContent=row.need?C.levels[row.need]+' needed':'Outside shot';
+ $('explain').textContent=row.locations.map(k=>I.sites[k].note).join(' ')||'Check the visible edge, roofline and ground joins with adjoining tiles.';
+ $('focus').replaceChildren();
+ for(const k of row.locations){
+  const label=node('label',$('focus'));label.className='tick';
+  const box=node('input',label);box.type='checkbox';box.checked=p.focus.includes(k);box.onchange=()=>toggle('focus',k,box.checked);
+  node('span',label,'Close work at '+I.sites[k].name)
+ }
+ $('why').replaceChildren();for(const reason of row.why.slice(1))node('li',$('why'),reason);
+ if(row.why.length===1)node('li',$('why'),row.need?'Citywide skyline baseline':'No sampled hit. Add off-camera work manually.');
+ children('pin').forEach((b,i)=>press(b,(p.pins[focus]||0)===i));
+ $('rule').textContent=(row.recheck.length?'Recheck '+row.recheck.join(', ')+'. ':'')+'Reviewed through '+C.levels[row.done]+'. '+C.acceptance[row.need]+(row.need>(p.pins[focus]||3)?' A shot or neighboring tile needs higher detail.':'');
+}
+function draw(){
+ const clean=mode===3;ctx.fillStyle='#eee8d6';ctx.fillRect(0,0,1332,1332);
+ ctx.drawImage(bg,36,36,1260,1260);
+ const cell=1260/11,v=I.views[camera];
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 23px system-ui';ctx.fillStyle='#203c35';
+ for(let j=0;j<11;j++){
+  for(const x of [18,1314])ctx.fillText(String(j+1).padStart(2,'0'),x,36+(j+.5)*cell);
+  for(const y of [18,1314])ctx.fillText('ABCDEFGHIJK'[j],36+(j+.5)*cell,y)
+ }
+ if(clean)return;
+ for(const [i,id] of I.tiles.entries()){
+  const x=36+i%11*cell,y=36+Math.floor(i/11)*cell,r=scope.rows[id],hits=v.pixels[id]||0;
+  const level=mode===2?r.done:r.need;
+  ctx.fillStyle=mode===1?(hits?'#ffcb4d':'#0b3029'):colors[level];
+  ctx.globalAlpha=mode===1?(hits?.19+.49*Math.min(1,Math.sqrt(hits/40000)):.64):level===3?.56:level===2?.42:level===0?.44:.12;
+  ctx.fillRect(x,y,cell,cell);ctx.globalAlpha=1;
+  ctx.lineWidth=1.7;ctx.strokeStyle='#fff7db99';ctx.strokeRect(x,y,cell,cell);
+  if(mode===0&&level>1){
+   ctx.lineWidth=4;ctx.strokeStyle=colors[level];ctx.strokeRect(x+3,y+3,cell-6,cell-6)
+  }
+  if(id===focus){
+   ctx.lineWidth=11;ctx.strokeStyle='#173b34';ctx.strokeRect(x+6,y+6,cell-12,cell-12);
+   ctx.lineWidth=6;ctx.strokeStyle='#fff9e9';ctx.strokeRect(x+6,y+6,cell-12,cell-12)
+  }
+  if(mode===0&&p.pins[id]){
+   ctx.fillStyle='#fffcdf';ctx.fillRect(x+12,y+12,17,17)
+  }
+ }
+ for(const [k,r] of all(I.sites)){
+  const [a,b]=r.xyz,x=36+(a+200)/1100*1260,y=36+(900-b)/1100*1260;
+  ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fillStyle='#fff8da';ctx.fill();ctx.strokeStyle='#192f29';ctx.lineWidth=3;ctx.stroke();
+ }
+ for(const [k,label,offset] of [['stable','Stables',28],['gate','Gate',30],['bridge','Drawbridge',-30],['market','Market',-30],['tree','Gildergreen',-27],['companions','Jorrvaskr',30],['hall','Dragonsreach',-28]]){
+  const [a,b]=I.sites[k].xyz,x=36+(a+200)/1100*1260,y=36+(900-b)/1100*1260+offset;
+  ctx.font='600 23px system-ui';const len=ctx.measureText(label).width+22;
+  ctx.fillStyle='#102f2bee';ctx.beginPath();ctx.roundRect(x-len/2,y-18,len,36,6);ctx.fill();ctx.fillStyle='#fffbe8';ctx.fillText(label,x,y)
+ }
+}
+
+function refresh(){
+ scope=api.scope(p);
+ const v=I.views[camera];$('frameid').textContent='Frame '+(names(I.views).indexOf(camera)+1)+' / '+camera;
+ $('included').textContent=p.id==='single'?'Single frame':p.cameras.includes(camera)?'Included':'Preview only';
+ $('frame').textContent=v.name;$('thumb').src=v.photo;$('thumb').alt=v.name+' survey';
+ $('coverage').textContent=names(v.pixels).length+' tiles in the sampled view. '+(v.offGrid?v.offGrid.toLocaleString('en-US')+' samples beyond the grid need a backdrop.':'Check the horizon and camera movement.');
+ children('shots').forEach((r,i)=>{const id=names(I.views)[i];r.classList.toggle('current',id===camera);r.firstChild.checked=p.cameras.includes(id);r.firstChild.disabled=p.id==='single'});
+ children('routes').forEach((r,i)=>r.firstChild.checked=p.routes.includes(names(C.routes)[i]));
+ children('modes').forEach((b,i)=>press(b,mode===i));
+ $('tally').replaceChildren();
+ for(let i=1;i<=3;i++){
+  const b=node('button',$('tally'));b.style.setProperty('--c',colors[i]);
+  node('b',b,String(Object.values(scope.rows).filter(r=>r.need===i).length));node('span',b,C.levels[i]+' tiles');b.onclick=()=>queue(i);
+ }
+ $('legend').innerHTML=['<span>White outline · selected tile</span> <span>Square · manual minimum</span>','<span>Gold · visible in '+v.name+'</span>','<span>Unreviewed areas stay grey</span>','<span>North up · unaltered survey</span>'][mode];
+ $('guide').textContent=['Episode needs include the eight neighbors around each close tile. Select a tile for its reasons.','Coverage shows the preview camera even when excluded from the episode. Dark areas lack a sampled hit.','These are recorded reviews. The numbers above show requested detail.','Survey relief with no production overlays. Select a tile to return.'][mode];
+ if(p.id==='single'&&mode===0)$('guide').textContent='Grey tiles fall outside this frame. Camera names switch the active shot. Add shadow, reflection and movement needs manually.';
+ $('progress').textContent=scope.work.length+' of '+Object.values(scope.rows).filter(r=>r.need>0).length+' scoped tiles needing work or review. '+scope.work.filter(r=>r.need>=2).length+' need frontage or closer review.';
+ inspect();draw();storePlan()
+}
+function dialog(title,kind,note){
+ $('title').textContent=title;$('remark').textContent=note;
+ $('copybox').hidden=kind!=='brief';$('full').style.display=kind==='photo'?'block':'none';$('queue').replaceChildren();$('viewer').showModal()
+}
+function queue(n){
+ dialog(n?C.levels[n]+' tiles':'Outstanding work','queue','Select a tile to inspect its location, dependencies and review status.');
+ const list=Object.values(scope.rows).filter(r=>n?r.need===n:r.need>r.done||r.recheck.length).sort((a,b)=>b.need-a.need||b.shots.length-a.shots.length);
+ for(const r of list){
+  const b=node('button',$('queue'),r.id+' · '+(r.locations.map(k=>I.sites[k].name).join(' / ')||C.levels[r.need]));
+  node('small',b,C.levels[r.done]+' → '+C.levels[r.need]);b.onclick=()=>{$('viewer').close();mode=0;focus=r.id;refresh()}
+ }
+}
+function download(name,content,type){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+async function start(){
+ bg.src=D.map;await bg.decode();
+ for(const [k,e] of all(C.episodes))$('episode').add(new Option(e.title,k));
+ $('isolate').onclick=()=>{
+  let existing=false;try{existing=!!localStorage.getItem(storage('single'))}catch{}
+  if(existing&&!confirm('Replace the single shot draft with this frame? Your full episode draft stays saved.'))return;
+  const next=api.preset('single');next.cameras=[camera];selectEpisode('single',next)
+ };
+ $('episode').onchange=()=>selectEpisode($('episode').value);
+ for(const [k,v] of all(I.views)){
+  const r=node('div',$('shots'));r.className='pick';
+  const box=node('input',r);box.type='checkbox';box.setAttribute('aria-label','Include '+v.name);box.onchange=()=>toggle('cameras',k,box.checked);
+  const b=node('button',r);const img=node('img',b);img.src=v.photo;img.alt='';node('span',b,v.name);
+  b.onclick=()=>{camera=k;if(p.id==='single')p.cameras=[k];if(v.target)focus=I.sites[v.target].tile;mode=1;refresh()}
+ }
+ for(const [k,[name,_,note]] of all(C.routes)){
+  const l=node('label',$('routes'));l.title=note;const box=node('input',l);box.type='checkbox';node('span',l,name);box.onchange=()=>toggle('routes',k,box.checked);
+ }
+ for(const id of I.tiles.slice().sort((a,b)=>a.localeCompare(b))){
+   const sites=Object.values(I.sites).filter(r=>r.tile===id).map(r=>r.name);
+   if(sites.length)$('find').add(new Option(id+' · '+sites.join(' / '),id));
+ }
+ for(const id of I.tiles)if(!Array.from($('find').options).some(o=>o.value===id))$('find').add(new Option(id+' · Connecting scenery',id));
+ $('find').onchange=()=>select($('find').value);
+ $('notes').oninput=()=>{p.notes=$('notes').value;storePlan()};
+ $('reset').onclick=()=>{if(confirm('Replace this episode draft and its notes with the starting plan?'))selectEpisode(p.id,api.preset(p.id))};
+ children('modes').forEach((b,i)=>b.onclick=()=>{mode=i;refresh()});
+ children('pin').forEach((b,i)=>b.onclick=()=>{if(i)p.pins[focus]=i;else delete p.pins[focus];mode=0;refresh()});
+ map.onclick=e=>{
+  const box=map.getBoundingClientRect(),col=Math.floor(((e.clientX-box.left)*1332/box.width-36)*11/1260),row=Math.floor(((e.clientY-box.top)*1332/box.height-36)*11/1260);
+  if(col<0||row<0||col>=11||row>=11)return;
+  if(mode===3)mode=0;focus=I.tiles[row*11+col];refresh()
+ };
+ $('photo').onclick=()=>{$('full').src=I.views[camera].photo;$('full').alt=I.views[camera].name;dialog(I.views[camera].name,'photo',$('coverage').textContent)};
+ $('handoff').onclick=()=>{$('brief').value=api.brief(p);$('copied').textContent='';dialog('Episode brief','brief','Save the plan as JSON to reopen these selections. The brief includes the tile IDs, review requirements and open questions.')};
+ $('work').onclick=()=>queue(0);
+ $('close').onclick=()=>$('viewer').close();
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').value);$('copied').textContent='Copied'}catch{$('brief').select();$('copied').textContent='Press Ctrl+C to copy'}};
+ $('download').onclick=()=>download('WR-'+p.id+(p.id==='single'?'-'+camera:'')+'.md',api.brief(p),'text/markdown');
+ $('export').onclick=()=>download('WR-'+p.id+(p.id==='single'?'-'+camera:'')+'.json',JSON.stringify(p,null,2),'application/json');
+ $('import').onclick=()=>$('file').click();
+ $('file').onchange=async()=>{
+  try{const file=$('file').files[0];if(!file)return;if(file.size>100000)throw Error('Plan is too large');
+   const next=api.validate(JSON.parse(await file.text()));
+   if(confirm('Load this plan in place of the local draft for '+C.episodes[next.id].title+'?'))selectEpisode(next.id,next)
+  }catch(e){alert('Could not open the plan. '+e.message)}
+  finally{$('file').value=''}
+ };
+ let id;try{id=localStorage.getItem('WRdesk.last')}catch{}
+ selectEpisode(Object.hasOwn(C.episodes,id)?id:'skyline');document.body.dataset.ready='yes';
+}
+start();
+</script></body></html>

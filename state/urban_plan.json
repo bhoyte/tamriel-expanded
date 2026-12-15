@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "study": "whiterun-approach",
+  "masterplan_2d": {
+    "version": "1.0-layer2-hydrology",
+    "date": "2026-12-14",
+    "status": "layer_1_locked_layer_2_hydrology_ready_for_review",
+    "layer_1_spec": "state/layer1_base.json",
+    "layer_1_viewer": "pipeline/urban/Whiterun-Layer1-Base.html",
+    "layer_1_notes": "wiki/layer1_base.md",
+    "layer_2_spec": "state/layer2_hydrology.json",
+    "layer_2_viewer": "pipeline/urban/Whiterun-Layer2-Hydrology.html",
+    "layer_2_notes": "wiki/layer2_hydrology.md",
+    "strict_uniform_xyz_m_per_su": 1.2,
+    "linear_enlargement_vs_vanilla_1x": 5.543,
+    "area_enlargement_vs_vanilla_1x": 30.72,
+    "bluff_core_ha": 46.9,
+    "valley_study_window_ha": 306.7,
+    "layers_completed": [1, 2],
+    "layers_queued": [3, 4, 5, 6, 7, 8],
+    "earlier_v01_spec": "state/masterplan.json",
+    "earlier_v01_viewer": "pipeline/urban/Whiterun-Masterplan.html",
+    "capacity_verified": false
+  },
+  "episode_01": {
+    "premise": "Keep landmark sites, allow ordinary buildings to subdivide, test access and supply before capacity.",
+    "register": "production/gate_market.json",
+    "properties": 5,
+    "buildings": 22,
+    "plots_screened": true,
+    "route_access_verified": false,
+    "capacity_verified": false,
+    "households_added_to_estimate": 0,
+    "logistics": [
+      "bulk arrival",
+      "processing",
+      "exchange",
+      "winter stock",
+      "water and waste"
+    ],
+    "handcart_screen": {
+      "envelope_m": [
+        1.8,
+        3.2,
+        2.2
+      ],
+      "radius_m": 3.5,
+      "stations": 112,
+      "length_m": 26.75,
+      "obstructions": 0,
+      "peak_sampled_grade_pct": 5.2,
+      "peak_crossfall_pct": 3.9,
+      "customer": {
+        "rise_m": 2.089,
+        "largest_step_m": 0.17
+      },
+      "receiving": {
+        "rise_m": 1.922,
+        "largest_step_m": 0.164
+      },
+      "scope": "One approach from the gate road to the wheelwright. Center grade starts on the crossover. Sampled clearance only. No return trip, handling test or stair transfer.",
+      "report": "pipeline/unreal/transfer/ward_access.json"
+    }
+  },
+  "population": {
+    "residents": 10000,
+    "basis": "director_scenario",
+    "proposed_boundary": "urban_core_and_built_up_outskirts",
+    "boundary_confirmed": true
+  },
+  "household_sensitivity": [
+    {
+      "residents_per_household": 4,
+      "households_required": 2500
+    },
+    {
+      "residents_per_household": 5,
+      "households_required": 2000
+    },
+    {
+      "residents_per_household": 6,
+      "households_required": 1667
+    }
+  ],
+  "household_basis": "illustrative_only",
+  "architecture_test": {
+    "revision": "Craft05",
+    "basis": "Street05 plots and trial design metres. Human door and step sizes. No new area credit for lofts.",
+    "landmark_approach_samples": 1368,
+    "local_landings_passed": 433,
+    "previously_deferred": 207,
+    "entrance_faces": {
+      "front": 287,
+      "side": 124,
+      "rear": 22
+    },
+    "landing_samples": 18186,
+    "door_rays": 1299,
+    "review_slope": 42,
+    "review_slope_rule": "Flag cross fall over 0.12 m on the local approach for closer treatment. Check all routes through to the street before shooting.",
+    "capacity_verified": false,
+    "status": "Remeasure usable floor areas under pitched roofs before relying on previous estimates."
+  },
+  "street_test": {
+    "revision": "Street05",
+    "basis": "Flow04 footprint reservations. Trial design metres. No change to occupancy assumptions.",
+    "sites": "pipeline/set/art/street/sites.json",
+    "new_inside": {
+      "shop": 11,
+      "lodging": 2,
+      "court": 6,
+      "covered_store": 9
+    },
+    "new_outside": {
+      "shop": 25,
+      "lodging": 7,
+      "court": 5,
+      "covered_store": 3
+    },
+    "pad_area_including_aprons": 3717.12,
+    "older_frontages": 433,
+    "older_aprons_screened_in": 226,
+    "older_thresholds_pending": 207,
+    "arcade_bays": 10,
+    "market_groups": 3,
+    "inn_receiving_doors": 4,
+    "inn_steps": 45,
+    "capacity_verified": false,
+    "status": "New shells have no residential credit. Test deliveries, door access, foundations and interior connections by episode."
+  },
+  "water_stair_test": {
+    "revision": "Flow04",
+    "inherits": "West03 exclusions and Wide01 household sensitivity at one trial metre per survey unit",
+    "ledger": "pipeline/set/art/Flow04-floors.json",
+    "reservations": "pipeline/set/art/water/placement.json",
+    "setbacks": "pipeline/set/art/water/Flow04-plots.json",
+    "gross_removed_m2_at_trial_scale": 1279.5,
+    "inside": {
+      "infill": 231,
+      "mixed_compounds": 14,
+      "gross_m2": 180210,
+      "required_homes": 1685,
+      "residential_percent": 59.9
+    },
+    "outside": {
+      "buildings": 202,
+      "gross_m2": 40407.5,
+      "required_homes": 422,
+      "residential_percent": 66.9
+    },
+    "roads": {
+      "city_traces": 35,
+      "valley_traces": 11,
+      "west_approach": 1,
+      "new_links": 4,
+      "new_spurs": 4,
+      "lane_width": 3.2
+    },
+    "status": "433 proposed infill and outskirt pads clear the road and water grid. Landmark compounds, roofs, porches, grades and freight clearance still need review. Gross floor sensitivity only."
+  },
+  "west_approach_test": {
+    "revision": "West03",
+    "inherits": "skyline_test design scale, inner totals and terrace_test assumptions",
+    "ledger": "pipeline/set/art/West03-floors.json",
+    "reservations": "pipeline/set/art/west/West03-plots.json",
+    "excluded_outer_buildings": 13,
+    "gross_removed_m2_at_trial_scale": 2577.9,
+    "outside": {
+      "buildings": 204,
+      "gross_m2": 40858.1,
+      "required_homes": 422,
+      "residential_percent": 66.2
+    },
+    "status": "Gross floor sensitivity only. Keep the road, rock shoulders, outer ruins and crossing heads open. No reallocation or validated capacity.",
+    "grade_check": "661 assembled surface samples within one survey unit of the proposed centerline profile. Width, turns and drainage remain open."
+  },
+  "skyline_test": {
+    "revision": "Wide01",
+    "applies_to": [
+      "Wide01",
+      "Reach02",
+      "Weather02"
+    ],
+    "summit_revision": "Dragonsreach is outside the housing ledger. Both later passes preserve every candidate floor entry. Local talus and stair finishes require clearance checks before route work.",
+    "status": "gross_floor_sensitivity_only",
+    "design_metres_per_survey_unit": 1,
+    "trial_multiplier": 4.619047619,
+    "assumptions": "Use terrace_test household size, vacancy, net area and usable fraction. Test subdivision of mixed compounds without the earlier four-home cap.",
+    "inside": {
+      "infill": 235,
+      "mixed_compounds": 14,
+      "gross_m2": 181038.9,
+      "required_homes": 1685,
+      "residential_percent": 59.7
+    },
+    "outside": {
+      "buildings": 217,
+      "gross_m2": 43436.0,
+      "required_homes": 422,
+      "residential_percent": 62.3
+    },
+    "ledger": "pipeline/set/art/Wide01-floors.json",
+    "checks": "pipeline/set/art/Wide01-checks.json",
+    "open": [
+      "subdivision",
+      "daylight",
+      "street access",
+      "foundation checks",
+      "freight",
+      "water and waste"
+    ]
+  },
+  "set_strategy": {
+    "date": "2026-12-13",
+    "scope": "One persistent skyline, camera-facing frontage and episode-specific close work.",
+    "location_rules": "production/whiterun.json",
+    "first_episode_candidate": "freight",
+    "staged_coverage": {
+      "skyline_only": 96,
+      "frontage": 22,
+      "close": 3
+    },
+    "route_status": "Investigation stops only. No continuous freight or hydraulic path certified.",
+    "occupancy_revised": false
+  },
+  "human_scale": {
+    "status": "current_direction",
+    "preserve": "Terrain, landmark envelopes, street and water relationships. Use a common metric for the full survey.",
+    "redesign": "Keep ordinary doors, steps, fittings and construction units human-sized. Fit additional uses and infrastructure to the resulting space.",
+    "data": "pipeline/survey/recognition/human-scale.json",
+    "example_world_multiplier": 3,
+    "adopted_multiplier": null,
+    "capacity_verified": false,
+    "people_visible": false
+  },
+  "selective_trial": {
+    "status": "set_aside_by_director",
+    "viewer": "pipeline/urban/Whiterun-Contours.html",
+    "fixed_placements_checked": 278,
+    "gentle_area_ha_before": [
+      0.076,
+      0.096
+    ],
+    "gentle_area_ha_after": [
+      0.533,
+      0.57
+    ],
+    "production_geometry_changed": false
+  },
+  "hill_test": {
+    "status": "sensitivity_only_pending_architecture_scale",
+    "results": "pipeline/survey/terrain-study/tests.json",
+    "width_factors": [
+      1,
+      1.25,
+      1.5,
+      1.75,
+      2,
+      2.25
+    ],
+    "earlier_336_overlaps": [
+      132,
+      79,
+      48,
+      28,
+      15,
+      12
+    ],
+    "sites_keep_slopes": [
+      90,
+      237,
+      416,
+      607,
+      765,
+      958
+    ],
+    "sites_keep_height": [
+      90,
+      260,
+      489,
+      729,
+      968,
+      1224
+    ],
+    "reference_for_comparison": 1.75,
+    "new_site_m": [
+      8,
+      12
+    ],
+    "inside_people_at_two_homes": 5765,
+    "inside_people_at_three_homes": 8645,
+    "adopted_scale": null,
+    "outside_replanned": false
+  },
+  "design_case": {
+    "residents_per_household": 5,
+    "capacity_method": "Round gross area times residential share down to whole plots, then round household capacity down by district.",
+    "vacancy_allowance_pct": 0,
+    "allocation_source": "city_manifest.json / proposed_plan / zones",
+    "unverified": [
+      "plot_depth",
+      "residential_share",
+      "mixed_occupancy",
+      "terrain_fit",
+      "utility_capacity",
+      "farm_catchment"
+    ]
+  },
+  "building_count": null,
+  "terrace_test": {
+    "status": "both_layouts_short_inside",
+    "candidate_for_section_review": "stepped",
+    "screen_m": 4,
+    "test_summary": {
+      "stepped": {
+        "buildings_inside": 336,
+        "units_inside": 1027,
+        "people_inside": 4875,
+        "flagged_inside": 115,
+        "screened_people_inside": 3200
+      },
+      "broad": {
+        "buildings_inside": 382,
+        "units_inside": 1176,
+        "people_inside": 5585,
+        "flagged_inside": 325,
+        "screened_people_inside": 795
+      },
+      "shared_approach": {
+        "buildings": 211,
+        "units": 431,
+        "people": 2045,
+        "flagged": 0
+      }
+    },
+    "people_inside": 8000,
+    "people_outside": 2000,
+    "people_per_household": 5,
+    "net_m2_per_household": 50,
+    "usable_fraction": 0.78,
+    "vacancy_pct": 5,
+    "household_cap_per_building": 4,
+    "review": "pipeline/urban/Whiterun-Atlas.html",
+    "results": "pipeline/urban/terraces.json",
+    "open": [
+      "historical occupancy",
+      "individual stairs and doors",
+      "earthworks",
+      "year-round supply",
+      "water balance",
+      "evacuation and fire spacing"
+    ]
+  },
+  "mesh_review": {
+    "status": "both_plans_require_relayout",
+    "data": "pipeline/survey/city/site-review.csv",
+    "category": "Sampled building and wall projections. Fences and loose rubble recorded separately.",
+    "stepped_inside": {
+      "plots": 336,
+      "overlap": 132,
+      "half_or_more": 73
+    },
+    "broad_inside": {
+      "plots": 382,
+      "overlap": 154,
+      "half_or_more": 87
+    },
+    "shared_outskirts": {
+      "plots": 211,
+      "overlap": 19,
+      "half_or_more": 8
+    },
+    "citywide_capacity_revised": false,
+    "next": "Use surveyed buildings and walls to reserve land first, inspect eaves, then rebuild access and recalculate the housing balance."
+  },
+  "market_block": {
+    "status": "local_alternative_only",
+    "plan": "stepped",
+    "view": "pipeline/urban/Market-Block.html",
+    "data": "pipeline/urban/market-block.json",
+    "trade_plots": 26,
+    "building_projection_conflicts": [
+      3,
+      483,
+      484,
+      485,
+      524
+    ],
+    "north_atlas_indices": [
+      9,
+      10,
+      11
+    ],
+    "median_platform_above_floor_m": [
+      7.06,
+      7.38,
+      5.95
+    ],
+    "north_homes_before": 12,
+    "proposed_homes": 4,
+    "freight_strip_indices": [
+      13,
+      14,
+      461
+    ],
+    "south_homes_held": 11,
+    "net_homes_delta_on_six_plots": -19,
+    "freight_strip_m": [
+      51,
+      6
+    ],
+    "road_grade_pct": 8.2,
+    "road_samples": 1339,
+    "max_road_nav_difference_m": 0.69,
+    "max_vertical_adjustment_m": 1.57,
+    "shop_and_rear_levels_m": [
+      82.9,
+      86.2
+    ],
+    "limits": [
+      "upper freight route",
+      "stair interiors",
+      "drain outfall",
+      "existing household inventory",
+      "street connections",
+      "scale"
+    ],
+    "citywide_totals_revised": false
+  },
+  "market_road_test": {
+    "status": "comparison_only",
+    "viewer": "pipeline/urban/Market-Street.html",
+    "data": "pipeline/urban/street.json",
+    "baseline": "pipeline/entrance/Whiterun.blend",
+    "east_west_run_m": 180,
+    "houses": 28,
+    "footprint_m2_rounded": 2127,
+    "test_edge_distance_m": 4,
+    "relief_screen_m": 3,
+    "recommended_for_further_testing": "stepped",
+    "untested": [
+      "roof_clearances",
+      "foundations",
+      "stairs",
+      "freight_access",
+      "water_and_drainage",
+      "household_capacity"
+    ]
+  },
+  "fitted_case": {
+    "status": "earlier_baseline",
+    "source": "pipeline/survey/plots.json",
+    "max_mean_grade": 0.25,
+    "max_plot_relief_m": 6,
+    "households_by_district": {
+      "Wind District": 500,
+      "Plains District": 774,
+      "Lower town": 636,
+      "Stable quarter": 90
+    },
+    "lower_town_two_household_plots": 200,
+    "reason": "The Plains layout fits 387 two-household plots. Shift 26 households into shared lower-town buildings.",
+    "outstanding": [
+      "continuous_street_access",
+      "utilities",
+      "floor_area",
+      "excavation_cost",
+      "vacancy"
+    ]
+  },
+  "residential_area_ha": null,
+  "supply_catchment_ha": null,
+  "freight_options": [
+    "direct_to_lower_market",
+    "transfer_near_stables"
+  ],
+  "selected_freight_option": null,
+  "historical_inputs_verified": false
+}
