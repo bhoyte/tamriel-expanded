@@ -1,0 +1,756 @@
+{
+  "version": "3.1-layer3-fortifications-barbican-terraces",
+  "layer": "Layer 3 v3.1 \u00b7 Fortifications, Western Barbican, Retaining Terraces, Gates & Glacis",
+  "updated": "2026-12-15",
+  "built_on": [
+    "Layer 1 Bare Expanded Land Base (1.20 m/su)",
+    "Layer 2 v2.1 Water, Sewers & Waste"
+  ],
+  "headline_metrics": {
+    "stone_curtain_perimeter_m": 2897.3,
+    "internal_divider_wall_m": 533.5,
+    "outer_palisade_ditch_m": 2548.7,
+    "retaining_terrace_walls_m": 2456.3,
+    "western_barbican_bailey_ha": 7.87,
+    "western_barbican_gauntlet_m": 567.6,
+    "walled_core_ha": 44.7,
+    "ring1_cloud_ha": 6.5,
+    "ring2_wind_ha": 23.07,
+    "ring3_plains_ha": 15.16,
+    "ring4_extramural_ha": 42.6,
+    "buildable_area_before_terracing_ha": 23.7,
+    "buildable_area_after_terracing_ha": 34.8,
+    "buildable_gain_pct": 46.8,
+    "quarried_stone_budget_m3": 215000,
+    "human_scaled_wall_height_m": "8.5\u201311.0 m (NOT scaled 5.5\u00d7 to 50 m!)",
+    "wall_thickness_m": "2.6\u20133.2 m rubble-core ashlar",
+    "glacis_clearance_m": 40.0,
+    "garrison_standing_watch": 450,
+    "garrison_siege_militia": 1200,
+    "surveyed_ruined_pieces_4E201": 135,
+    "surveyed_stockade_patches_4E201": 20
+  },
+  "defense_rings": [
+    {
+      "id": "R1",
+      "name": "Ring 1 \u00b7 Cloud District Citadel",
+      "era": "First Era (Ysgramor / Companions Era)",
+      "area_ha": 6.5,
+      "color": "#e86452",
+      "defense": "Sheer 30\u201348\u00b0 granite summit crag (+144\u2013214 m) + single High Bridge choke point + 15,000 m\u00b3 C1 siege cistern."
+    },
+    {
+      "id": "R2",
+      "name": "Ring 2 \u00b7 Wind District Noble Plateau",
+      "era": "Second Era Expansion",
+      "area_ha": 23.07,
+      "color": "#dfa946",
+      "defense": "Protected south by 8 m Plains-Wind Stone Divider Wall (doubles as urban firebreak) + 45 m Gildergreen water plaza."
+    },
+    {
+      "id": "R3",
+      "name": "Ring 3 \u00b7 Plains Commercial Core",
+      "era": "Third Era Commercial Boom",
+      "area_ha": 15.16,
+      "color": "#35d4e8",
+      "defense": "2897 m crenellated stone curtain wall, 9 bastion towers, barred waterfall grates & 40 m cleared glacis."
+    },
+    {
+      "id": "R4",
+      "name": "Ring 4 \u00b7 Extramural Lower Town & Stables",
+      "era": "Fourth Era Suburban Spillover",
+      "area_ha": 42.6,
+      "color": "#58b882",
+      "defense": "2549 m earthen bank, dry ditch & timber palisade, 3 Highway Toll Bars & granite giant-breaker bollards."
+    }
+  ],
+  "towers": [
+    {
+      "id": "T1",
+      "name": "Outer Barbican Bastion",
+      "xy": [
+        98.6,
+        102.1
+      ],
+      "z_m": 60.2,
+      "height_m": 15.0,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "intact",
+      "role": "Anchors the outer switchback hairpin; enfilades attackers marching uphill from the Tar-Trap Entry and Drawbridge Gorge on their unshielded right flank."
+    },
+    {
+      "id": "T2",
+      "name": "West Tier Corner Bastion",
+      "xy": [
+        198.0,
+        265.8
+      ],
+      "z_m": 65.6,
+      "height_m": 14.5,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "repaired",
+      "role": "Commands the Western Ravine & Drawbridge gorge; ties the Plains-Wind Divider Wall into the western curtain (patched next to rubbled 4E 201 tower chunk)."
+    },
+    {
+      "id": "T3",
+      "name": "NW Cliff Bastion (Hall of the Dead Shoulder)",
+      "xy": [
+        228.8,
+        457.6
+      ],
+      "z_m": 123.3,
+      "height_m": 16.0,
+      "bow_r_m": 180,
+      "treb_r_m": 280,
+      "state": "intact",
+      "role": "High northwest artillery platform (+123 m); counterweight onager/trebuchet arc denies siege-camp assembly across the entire western tundra approach."
+    },
+    {
+      "id": "T4",
+      "name": "SW Forge-Cliff Bastion",
+      "xy": [
+        275.4,
+        11.4
+      ],
+      "z_m": 54.0,
+      "height_m": 14.0,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "intact",
+      "role": "Protects the barred West Waterfall Grate (234,28) and Warmaiden's smithy quarter; interlocking bowfire covers the SW Stables glacis."
+    },
+    {
+      "id": "T5",
+      "name": "South Freight Gatehouse Bastion",
+      "xy": [
+        464.6,
+        -53.7
+      ],
+      "z_m": 53.7,
+      "height_m": 15.5,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "intact",
+      "role": "Fortifies the activated South Freight / River Gate (G2) and defends the East Waterfall Grate (497,-60) overlooking Forked Whiterun Creek."
+    },
+    {
+      "id": "T6",
+      "name": "East Watch / Postern Bastion",
+      "xy": [
+        594.9,
+        86.2
+      ],
+      "z_m": 79.1,
+      "height_m": 14.5,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "intact",
+      "role": "Defends the narrow East Watch Postern (G3), monitors the Honningbrew/White River plain, and coordinates fire-watch beacons."
+    },
+    {
+      "id": "T7",
+      "name": "Jorrvaskr Escarpment Bastion",
+      "xy": [
+        744.5,
+        270.2
+      ],
+      "z_m": 107.4,
+      "height_m": 15.0,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "intact",
+      "role": "Crowns the eastern cliff spur beside Jorrvaskr (+107 m); dominates the White River valley and guards the Underforge rock shoulder."
+    },
+    {
+      "id": "T8",
+      "name": "Dragonsreach Citadel Stone Keep",
+      "xy": [
+        727.0,
+        695.2
+      ],
+      "z_m": 182.7,
+      "height_m": 28.0,
+      "bow_r_m": 200,
+      "treb_r_m": 320,
+      "state": "citadel",
+      "role": "Ultimate summit artillery & watch keep (+183 m); commands 360\u00b0 signals to Western Watchtower, Riverwood pass & Fort Greymoor."
+    },
+    {
+      "id": "T9",
+      "name": "High Bridge Barbican Gatehouse",
+      "xy": [
+        593.1,
+        558.4
+      ],
+      "z_m": 143.9,
+      "height_m": 16.0,
+      "bow_r_m": 180,
+      "treb_r_m": 0,
+      "state": "citadel",
+      "role": "Seals the single narrow masonry High Bridge entering the Cloud District Citadel\u2014if Plains & Wind fall, 40 guards can hold this bridge indefinitely."
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Main West Gate & Twin Gatehouses",
+      "xy": [
+        185.2,
+        141.2
+      ],
+      "z_m": 67.5,
+      "tier": "Primary",
+      "width_m": 5.2,
+      "role": "Ceremonial & merchant double-switchback entrance; iron portcullis, murder-holes, customs toll office & permanent guard barracks."
+    },
+    {
+      "id": "G2",
+      "name": "South Freight / River Gate (Cart Gate)",
+      "xy": [
+        464.6,
+        -53.7
+      ],
+      "z_m": 53.7,
+      "tier": "Freight (Locked)",
+      "width_m": 4.4,
+      "role": "User-locked Decision 1.a: activates the canonical South Wall Bastion for Honningbrew mead drays, river timber carts, bulk grain & 02:00\u201305:30 AM gong-farmers."
+    },
+    {
+      "id": "G3",
+      "name": "East Watch / Cemetery Postern",
+      "xy": [
+        594.9,
+        86.2
+      ],
+      "z_m": 79.1,
+      "tier": "Postern",
+      "width_m": 2.2,
+      "role": "Narrow iron-bound foot postern for farmhands, watch patrols, and funeral processions to extramural barrows; bricked up within 2 hours during siege."
+    },
+    {
+      "id": "G4",
+      "name": "West Tier Gate (Plains \u2192 Wind)",
+      "xy": [
+        277.1,
+        257.7
+      ],
+      "z_m": 85.9,
+      "tier": "Internal Divider",
+      "width_m": 4.0,
+      "role": "Primary wheeled service ramp linking the western forge ward up to the Wind District noble quarter; seals Ring 2 during fire or riot."
+    },
+    {
+      "id": "G5",
+      "name": "Central Market\u2013Gildergreen Arch",
+      "xy": [
+        484.4,
+        220.0
+      ],
+      "z_m": 86.3,
+      "tier": "Internal Divider",
+      "width_m": 6.0,
+      "role": "Monumental stepped ceremonial archway spanning the Central Water Stair between Market Square and the Gildergreen Plaza."
+    },
+    {
+      "id": "G6",
+      "name": "East Tier Checkpoint (Barracks #7)",
+      "xy": [
+        610.1,
+        213.8
+      ],
+      "z_m": 98.0,
+      "tier": "Internal Divider",
+      "width_m": 3.4,
+      "role": "Eastern military sally-port connecting Plains Barracks directly to Jorrvaskr terrace & East Escarpment wall-walk."
+    },
+    {
+      "id": "G7",
+      "name": "High Bridge Citadel Gate (Cloud Entry)",
+      "xy": [
+        593.1,
+        558.4
+      ],
+      "z_m": 143.9,
+      "tier": "Citadel",
+      "width_m": 4.2,
+      "role": "Single fortified choke point into Ring 1 Cloud District; removable timber deck span drops 24 m into the artesian cascade gorge."
+    },
+    {
+      "id": "TB-W",
+      "name": "West Approach Highway Toll Bar & Tar-Trap",
+      "xy": [
+        5.3,
+        110.0
+      ],
+      "z_m": 7.9,
+      "tier": "Outer Toll Bar",
+      "width_m": 6.0,
+      "role": "Surveyed WRWallGateTarTrap01: outer customs bar, giant-breaker boulder bollards & boiling-pitch choke before the drawbridge climb."
+    },
+    {
+      "id": "TB-S",
+      "name": "South River-Bridge Customs Bar",
+      "xy": [
+        475.0,
+        -225.0
+      ],
+      "z_m": -2.1,
+      "tier": "Outer Toll Bar",
+      "width_m": 5.5,
+      "role": "Controls the twin-arch stone bridge over Forked Whiterun Creek heading south to Riverwood & Honningbrew; collects bridge & cartage tolls."
+    },
+    {
+      "id": "TB-E",
+      "name": "East Mill-Road & Timber Toll Bar",
+      "xy": [
+        885.0,
+        -240.0
+      ],
+      "z_m": 4.5,
+      "tier": "Outer Toll Bar",
+      "width_m": 5.5,
+      "role": "Guards the eastern palisade approach toward the White River Mill-Leat, timber-boom landing & Eastmarch road."
+    }
+  ],
+  "terraces": [
+    {
+      "id": "RT-1",
+      "name": "Lower Plains Commercial Bench",
+      "bench_z_m": 72.0,
+      "wall_h_m": "4.5\u20137.5 m",
+      "area_ha": 7.8,
+      "pts": [
+        [
+          205,
+          85
+        ],
+        [
+          310,
+          40
+        ],
+        [
+          455,
+          18
+        ],
+        [
+          555,
+          58
+        ],
+        [
+          575,
+          128
+        ]
+      ],
+      "spec": "Battered dry-stone & lime-mortar retaining wall with stone weep-holes every 4 m to prevent Nordic frost heave; stabilizes Breezehome, Warmaiden's & lower market plots."
+    },
+    {
+      "id": "RT-2",
+      "name": "Upper Plains Market & Inn Terrace",
+      "bench_z_m": 85.0,
+      "wall_h_m": "3.5\u20136.0 m",
+      "area_ha": 8.4,
+      "pts": [
+        [
+          215,
+          175
+        ],
+        [
+          335,
+          155
+        ],
+        [
+          475,
+          145
+        ],
+        [
+          585,
+          165
+        ]
+      ],
+      "spec": "Stepped granite ashlar terrace carving level ground for the 24\u00d734 m Market Square, Belethor's arcade & Bannered Mare receiving court."
+    },
+    {
+      "id": "RT-3",
+      "name": "Plains\u2013Wind Master Tier Scarp (Firebreak Wall)",
+      "bench_z_m": 102.0,
+      "wall_h_m": "7.0\u20139.5 m",
+      "area_ha": 9.2,
+      "pts": [
+        [
+          198,
+          266
+        ],
+        [
+          277,
+          258
+        ],
+        [
+          390,
+          236
+        ],
+        [
+          484,
+          220
+        ],
+        [
+          610,
+          214
+        ],
+        [
+          627,
+          191
+        ]
+      ],
+      "spec": "Heaviest internal civil work in Whiterun: dual-purpose structural retaining scarp + 8 m crenellated inner defense wall & urban firebreak supporting the Gildergreen shelf."
+    },
+    {
+      "id": "RT-4",
+      "name": "Upper Wind & Temple Plateau Bench",
+      "bench_z_m": 116.0,
+      "wall_h_m": "4.0\u20136.5 m",
+      "area_ha": 5.1,
+      "pts": [
+        [
+          220,
+          365
+        ],
+        [
+          335,
+          385
+        ],
+        [
+          455,
+          415
+        ],
+        [
+          555,
+          445
+        ]
+      ],
+      "spec": "Cut-and-fill bedrock shelf leveling the Temple of Kynareth, Clan Battle-Born manor & Hall of the Dead crypt vaults against the 22\u00b0 northern hillslope."
+    },
+    {
+      "id": "RT-5",
+      "name": "Jorrvaskr & Skyforge East Escarpment Bench",
+      "bench_z_m": 114.0,
+      "wall_h_m": "5.5\u20138.5 m",
+      "area_ha": 2.7,
+      "pts": [
+        [
+          615,
+          265
+        ],
+        [
+          685,
+          295
+        ],
+        [
+          745,
+          345
+        ],
+        [
+          755,
+          425
+        ]
+      ],
+      "spec": "Buttressed basalt plinth cantilevered along the eastern cliff face, securing Jorrvaskr's upturned-ship mead hall and the Skyforge plinth."
+    },
+    {
+      "id": "RT-6",
+      "name": "Cloud Citadel Forecourt & Cistern Plinth",
+      "bench_z_m": 154.0,
+      "wall_h_m": "8.0\u201312.0 m",
+      "area_ha": 1.6,
+      "pts": [
+        [
+          580,
+          585
+        ],
+        [
+          635,
+          555
+        ],
+        [
+          715,
+          545
+        ],
+        [
+          765,
+          585
+        ]
+      ],
+      "spec": "Cyclopean First Era bedrock masonry housing the 15,000 m\u00b3 C1 Summit Siege Cistern inside its vaulted undercroft beneath Dragonsreach's forecourt."
+    }
+  ],
+  "western_barbican": {
+    "area_ha": 7.87,
+    "gauntlet_length_m": 567.6,
+    "stages": 4,
+    "nodes": [
+      {
+        "id": "B1",
+        "name": "Tar-Trap Outer Gatehouse (WRWallGateTarTrap01)",
+        "xy": [
+          5.3,
+          110.0
+        ],
+        "z_m": 7.9,
+        "kind": "gatehouse",
+        "detail": "Stage 1 choke point: vaulted stone breastwork with overhead boiling-pitch/tar trap, barred drainage arch below, and timber catwalk linking watchtower WT-1."
+      },
+      {
+        "id": "B2",
+        "name": "Lower Wooden Ravine Bridge (WRWoodBridge01)",
+        "xy": [
+          -8.8,
+          224.4
+        ],
+        "z_m": 21.1,
+        "kind": "bridge",
+        "detail": "Stage 2 crossing: narrow replaceable timber bridge spanning the lower Western Ravine stream under direct fire from the middle breastwork wall and NW watchtower WT-3\u2014easily torched if Stage 1 falls."
+      },
+      {
+        "id": "B3",
+        "name": "Chain-Winch Drawbridge Gatehouse & Barred Moat",
+        "xy": [
+          115.3,
+          256.8
+        ],
+        "z_m": 0.1,
+        "kind": "drawbridge",
+        "detail": "Stage 3 centerpiece (WRDrawBridge01 + WRWallGateDrawBridge01): heavy timber drawbridge lifted by twin overhead chains across a stone-lined ravine moat with a barred iron water-grate culvert underneath and 4 flanking arrow-slits (embrasures) raking the deck."
+      },
+      {
+        "id": "B4",
+        "name": "Neglected North Outwork & Collapsed Bastion",
+        "xy": [
+          164.6,
+          287.8
+        ],
+        "z_m": 79.8,
+        "kind": "ruined",
+        "detail": "Surveyed WRWallTowerRubbled01 + northern ruined curtain (X=-30..165, Y=283..356): centuries of peace left this outer stone parapet crumbling; patched in 4E 201 with elevated timber catwalks, spikes & stilt watchtower WT-4."
+      },
+      {
+        "id": "B5",
+        "name": "Upper Barbican Killing Courtyard (Main Gate Apron)",
+        "xy": [
+          126.0,
+          178.0
+        ],
+        "z_m": 55.9,
+        "kind": "courtyard",
+        "detail": "Stage 4 killing box: after crossing the drawbridge, attackers turn 90\u00b0 south and then 90\u00b0 east across an open cobbled apron under 3-sided crossfire from Main Gate G1, Outer Bastion T1, and the middle hoarding wall\u2014making battering-ram runs impossible."
+      }
+    ],
+    "outer_watchtowers": [
+      {
+        "id": "WT-1",
+        "name": "SW Tar-Trap Stilt Watchtower",
+        "xy": [
+          -42.2,
+          90.6
+        ],
+        "z_m": 9.1
+      },
+      {
+        "id": "WT-2",
+        "name": "Inner Approach Watchtower",
+        "xy": [
+          28.2,
+          125.8
+        ],
+        "z_m": 15.2
+      },
+      {
+        "id": "WT-3",
+        "name": "NW Ravine Outwork Watchtower",
+        "xy": [
+          -21.1,
+          303.6
+        ],
+        "z_m": 27.3
+      },
+      {
+        "id": "WT-4",
+        "name": "North Outwork Cliff Watchtower",
+        "xy": [
+          81.0,
+          351.1
+        ],
+        "z_m": 67.1
+      }
+    ],
+    "summary": "Concentric 4-stage bent-entrance Barbican & neglected Outer Bailey outside Main Gate G1: Tar-Trap Gatehouse \u2192 Lower Wooden Ravine Bridge \u2192 Chain-Winch Drawbridge over Barred Ravine Moat (4 arrow-slits) \u2192 3-sided Main Gate Killing Courtyard, patched in 4E 201 with timber hoardings & 4 stilt watchtowers."
+  },
+  "ruined_4e201_count": 135,
+  "stockade_4e201_count": 20,
+  "vanilla_vs_expanded_fortifications": [
+    {
+      "group": "Walls & Silhouette",
+      "feature": "Stone Curtain Perimeter",
+      "vanilla": "523 m (1.3 running tracks)",
+      "expanded": "2,897 m (2.90 km)",
+      "factor": "5.54\u00d7 linear",
+      "anchor": "1 running track \u2192 medieval Carcassonne (3 km) / Tallinn ring",
+      "camera_note": "Hugs the exact 24 surveyed Skyrim wall sectors so overlays match."
+    },
+    {
+      "group": "Walls & Silhouette",
+      "feature": "Curtain Wall Height (Human-Scale Rule!)",
+      "vanilla": "8\u201310 m (human scaled)",
+      "expanded": "8.5\u201311.0 m (KEPT HUMAN!)",
+      "factor": "1.0\u00d7 (NOT 5.5\u00d7!)",
+      "anchor": "3-story stone fortress wall \u2014 NOT a 50 m Attack-on-Titan cliff",
+      "camera_note": "CRITICAL RULE: Terrain grows 5.54\u00d7, doors & walls stay human-sized!"
+    },
+    {
+      "group": "Walls & Silhouette",
+      "feature": "Bastion Tower Spacing",
+      "vanilla": "~28\u201338 m apart (crowded)",
+      "expanded": "120\u2013165 m apart (optimal)",
+      "factor": "True Bowshot",
+      "anchor": "Exact interlocking 180 m Nordic longbow crossfire zones",
+      "camera_note": "Fixes game crowding so every bastion covers its neighbor's blind spots."
+    },
+    {
+      "group": "Walls & Silhouette",
+      "feature": "Walled Core Area (R1+R2+R3)",
+      "vanilla": "1.46 ha (~2 soccer fields)",
+      "expanded": "44.7 ha (~63 soccer fields)",
+      "factor": "30.72\u00d7 area",
+      "anchor": "Tallinn Old Town (42 ha) \u00b7 Rothenburg (41 ha)",
+      "camera_note": "Real medieval urban footprint capable of holding 8,000 inner residents."
+    },
+    {
+      "group": "Gates & Siege Kill-Zones",
+      "feature": "Western Barbican & Outer Bailey",
+      "vanilla": "0.18 ha crumbling outwork",
+      "expanded": "7.87 ha \u00b7 568 m 4-stage gauntlet",
+      "factor": "30.72\u00d7 area",
+      "anchor": "Carcassonne Barbican / Krak des Chevaliers bent-entrance ramp",
+      "camera_note": "4 sequential traps (Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Yard) stop rams cold."
+    },
+    {
+      "group": "Gates & Siege Kill-Zones",
+      "feature": "Chain-Winch Drawbridge & Barred Moat",
+      "vanilla": "2.4 m timber span over trickle",
+      "expanded": "12 m timber lift-deck over 18 m stone gorge",
+      "factor": "Human-Scaled Deck",
+      "anchor": "4 flanking arrow-slits + barred iron culvert passing Western Ravine Stream",
+      "camera_note": "Severs the only wheeled approach to Main Gate G1 in 45 seconds of cranking."
+    },
+    {
+      "group": "Gates & Siege Kill-Zones",
+      "feature": "Active Exterior Gates & Toll Bars",
+      "vanilla": "1 open gate (South sealed)",
+      "expanded": "3 Stone Gates + 3 Outer Toll Bars",
+      "factor": "Freight Solved",
+      "anchor": "Activates South Freight Gate (G2) for Honningbrew, timber & night-soil",
+      "camera_note": "Prevents heavy grain & manure carts from choking the ceremonial West Gate."
+    },
+    {
+      "group": "Gates & Siege Kill-Zones",
+      "feature": "Cleared Defensive Glacis",
+      "vanilla": "0 m (farms hug walls)",
+      "expanded": "40 m cleared no-build strip",
+      "factor": "Siege Doctrine",
+      "anchor": "Width of a 10-lane boulevard cleared of permanent stone cover",
+      "camera_note": "Only removable timber fair-booths allowed\u2014torched in 20 mins on siege horn."
+    },
+    {
+      "group": "Terraces & Civil Earthworks",
+      "feature": "Engineered Retaining Terraces (RT-1..6)",
+      "vanilla": "Small cosmetic stone steps",
+      "expanded": "2,456 m of 4\u201312 m battered walls",
+      "factor": "+46.8% buildable",
+      "anchor": "Rescues +11.1 ha of steep cliffside (23.7 \u2192 34.8 ha usable inside walls)",
+      "camera_note": "Cut-and-fill rock quarried from the bluff itself (~215,000 m\u00b3 total masonry)!"
+    },
+    {
+      "group": "Terraces & Civil Earthworks",
+      "feature": "Outer Ring 4 Palisade & Giant-Breakers",
+      "vanilla": "Open tundra + 5 wood towers",
+      "expanded": "2,549 m bank/ditch + boulder bollards",
+      "factor": "42.6 ha suburb",
+      "anchor": "Protects Stables & Lower Town from bandits & giant/mammoth charges",
+      "camera_note": "Low-cost earth/timber ring vs. expensive stone curtain reserved for bluff."
+    },
+    {
+      "group": "Garrison & 4E 201 Lore",
+      "feature": "Standing Watch & Siege Militia",
+      "vanilla": "~18 NPC guards total",
+      "expanded": "450 professional watch + 1,200 militia",
+      "factor": "1 guard / 5 m",
+      "anchor": "Historical medieval rule: 1 defender per 1.5\u20132 m of wall under siege",
+      "camera_note": "Explains why Whiterun needs real barracks, armories & food logistics."
+    }
+  ],
+  "script_assistant_cues": {
+    "rings": {
+      "title": "Four Rings of Stone \u00b7 How Whiterun Grew Over Three Eras",
+      "shorts_hook": "Whiterun isn't one fortress\u2014it's four concentric medieval cities stacked like Russian nesting dolls on top of a granite hill.",
+      "shorts_script": "Most players sprint straight up Whiterun's hill without noticing its growth rings. Like real European hill-capitals, Whiterun expanded downward over three thousand years. Ring One is the First Era Cloud Citadel\u2014Dragonsreach perched on sheer cliffs behind one single High Bridge. Ring Two is the Wind District plateau, sealed off by an eight-meter internal wall. Ring Three wraps 2.9 kilometers of stone curtain wall around the bustling Plains market. And Ring Four\u2014the Stables and Lower Town\u2014sits behind a cheap earthen ditch, timber palisade, and granite giant-breaker boulders.",
+      "doc_beat": "Every great historic city carries its biography in its walls. Rather than inventing an arbitrary ring, Layer 3 locks directly onto all 24 surveyed wall sectors from Skyrim's worldspace, revealing four distinct defensive tiers. From the First Era summit crag of Dragonsreach down through the Wind plateau, the 2.9-kilometer Plains stone curtain, and the 42.6-hectare extramural Lower Town behind its earthen ditch and timber palisade, Whiterun's silhouette stays 100% recognizable while obeying real medieval growth economics.",
+      "graphic_callout": "4 GROWTH RINGS: R1 Cloud Citadel (6.5 ha) \u2192 R2 Wind Plateau (23.1 ha) \u2192 R3 Plains Core (15.2 ha) \u2192 R4 Palisade Suburbs (42.6 ha)",
+      "comment_shield": "Key architectural rule: we enlarged the HILL and WALL PERIMETER by 5.54\u00d7, but we kept the WALL HEIGHT at a realistic human 9\u201311 meters\u2014no absurd 50-meter anime walls!",
+      "discussion_prompt": "If the Stormcloaks actually besieged this realistic 4-ring Whiterun, which ring do you think would break first\u2014and could Dragonsreach hold out behind that single High Bridge?"
+    },
+    "terraces": {
+      "title": "Carving Flat Ground \u00b7 2.4 Kilometers of Hidden Retaining Walls",
+      "shorts_hook": "Almost HALF of Whiterun's famous hill is too steep to build a single house on. Here's the medieval engineering trick that fixes it.",
+      "shorts_script": "Back in Layer One, our slope map uncovered a brutal problem: 49.5 percent of Whiterun's walled bluff is steeper than eighteen degrees\u2014way too steep for timber-framed houses or wheeled carts. You can't flatten a granite mountain with medieval shovels, so engineers do what Machu Picchu and medieval Siena did: cut-and-fill stone terracing. Six massive battered retaining walls totaling 2.4 kilometers carve flat benches into the hillside, rescuing eleven extra hectares of buildable ground\u2014and the rock blasted out of the cliffs is the exact stone that builds the city walls!",
+      "doc_beat": "Scale up a video-game hill and gravity immediately exposes hidden construction challenges. Nearly half of our 46.9-hectare bluff exceeds an 18-degree grade. To house 8,000 inner residents without collapsing foundations, Layer 3 introduces six engineered battered-stone retaining terraces fitted with frost weep-holes every four meters to survive -15\u00b0C Nordic freeze-thaw cycles. This cut-and-fill terrace network expands usable urban ground by 46.8 percent while supplying over 215,000 cubic meters of locally quarried granite right on site.",
+      "graphic_callout": "TERRACE ENGINEERING: 2,450 m Battered Stone Walls | Buildable Core: 23.7 ha \u2192 34.8 ha (+46.8% Gain) | 215,000 m\u00b3 Quarried On-Site",
+      "comment_shield": "Notice the frost weep-holes on the bottom cutaway diagram\u2014without drainage holes behind a 9-meter retaining wall in Skyrim winters, freezing groundwater would blow the masonry outward in five years.",
+      "discussion_prompt": "Look how much rock had to be quarried right off the hillside\u2014should we turn the quarry scar on the north cliff into a dramatic stone amphitheater or storage vaults on Layer 4?"
+    },
+    "siege": {
+      "title": "The 360-Meter Kill-Zone \u00b7 Why Attacking Whiterun's Main Gate Is Suicide",
+      "shorts_hook": "Skyrim's Main Gate looks weirdly twisty\u2014until you put a medieval military engineer in front of it and realize it's a 360-meter death trap.",
+      "shorts_script": "Why does Whiterun's front entrance make you zigzag back and forth over a wooden drawbridge? That isn't bad level design\u2014it's textbook medieval fortification genius. When you scale Whiterun up, an attacking army enters at the outer tar-trap gate and has to march 360 meters uphill. Because medieval soldiers hold shields in their LEFT hand, forcing them up a left-turning switchback exposes their unshielded RIGHT sword arm to arrows from the Outer Barbican tower for over two hundred meters\u2014before they even reach the drawbridge drop!",
+      "doc_beat": "Superimposing true 180-meter Nordic longbow firing arcs across all nine surveyed bastion towers proves why Whiterun's western approach is one of Tamriel's most lethal killing zones. Every bastion sits 120 to 165 meters from its neighbor for seamless interlocking crossfire, while counterweight trebuchets atop Dragonsreach (+183 m) and the NW Cliff Bastion (+123 m) deny siege-engine assembly across the western tundra. Outside the stone curtain, a strictly enforced 40-meter cleared glacis strips attackers of all cover.",
+      "graphic_callout": "KILL-ZONE METRICS: 360 m Switchback Climb | 180 m Longbow Crossfire | 320 m Summit Trebuchet Arc | 40 m Cleared Glacis",
+      "comment_shield": "Every single one of those nine bastion towers (T1\u2013T9) sits on the exact surveyed coordinates of Skyrim's actual WRWallTower01 meshes!",
+      "discussion_prompt": "Be honest\u2014would you rather storm Whiterun's 360-meter switchback Main Gate, or try climbing the 46-meter twin waterfall cliffs on the south side?"
+    },
+    "maintenance": {
+      "title": "Why Are Whiterun's Walls Crumbling in 4E 201?",
+      "shorts_hook": "Have you ever wondered why the richest trade city in Skyrim has literal holes and crumbling rubble in its front walls?",
+      "shorts_script": "Open Skyrim's map files and you find dozens of crumbling wall chunks right beside Whiterun's drawbridge\u2014plus hasty wooden spikes and timber palisades slapped in front of them. Why would a rich city let its walls decay? Real medieval history explains it instantly! Stone curtain walls are brutally expensive to maintain. After two centuries of peace since the Oblivion Crisis, Jarl Balgruuf's predecessors spent gold on trade roads instead of mortar\u2014until Ulfric Stormcloak and dragons suddenly showed up in 4E 201, forcing emergency timber stockades overnight!",
+      "doc_beat": "Rather than airbrushing away Skyrim's famous crumbling masonry, Layer 3 plots the exact surveyed locations of the game's rubbled wall towers alongside the emergency timber stockades. This tells a vivid economic story on camera: maintaining 2.2 kilometers of ashlar wall drains a medieval treasury. Decades of peace encouraged deferred maintenance on the outer curtain\u2014while the sudden 4E 201 Civil War crisis triggered rapid timber palisade patching and the activation of our heavy South Freight Gate to keep supply wagons moving.",
+      "graphic_callout": "4E 201 WALL AUDIT: Intact Core Curtain vs. Surveyed Rubble Breaches & Emergency Timber Stockades + South Cart Gate (G2)",
+      "comment_shield": "Yes\u2014we activated the canonical South Wall Bastion as our South Freight / River Gate (G2) so Honningbrew mead wagons, river timber, and pre-dawn gong-farmers never clog the Main West Gate!",
+      "discussion_prompt": "If Jarl Balgruuf handed you 50,000 septims right before the Battle of Whiterun, do you spend it repairing the crumbling outer western curtain or fortifying the South Freight Gate?"
+    },
+    "firebreak": {
+      "title": "Stopping a Medieval Firestorm \u00b7 Walls That Fight Flames, Not Just Armies",
+      "shorts_hook": "A medieval city's deadliest enemy wasn't a dragon or a catapult\u2014it was one knocked-over oil lamp on a windy night.",
+      "shorts_script": "Whiterun is packed with wooden roofs, thatch, and roaring forges\u2014and Layer One proved that fierce tundra winds blast straight across the hill from west-northwest to east-southeast. One tavern fire in the Plains District could burn Dragonsreach to ash in an hour. Watch how Layer Three's walls double as a fire-defense machine: the eight-meter stone divider wall stops ground flames cold, the 45-meter Gildergreen Plaza and warm water cascade act as a wet firebreak, and every neighborhood sits inside 120 meters of a pressurized Layer Two standpipe!",
+      "doc_beat": "Medieval urban planning treated fire as an inevitable siege from within. By overlaying Layer 1's prevailing WNW-to-ESE wind corridor and Layer 2's 120-meter standpipe radii onto Layer 3's masonry compartments, we reveal Whiterun's hidden fire-safety architecture. Three independent stone wards (Plains, Wind, Cloud) can be sealed at internal iron gates G4, G5, and G6, while the open 45-meter Gildergreen plaza and continuously flowing central water stair starve airborne embers before they reach the sacred tree or the summit palace.",
+      "graphic_callout": "FIRE COMPARTMENTALIZATION: WNW\u2192ESE Wind Vector | 8 m Masonry Divider Wall | 45 m Gildergreen Water Break | 120 m Bucket-Brigade Radii",
+      "comment_shield": "This also explains why heavy iron-forging and Warmaiden's stay pinned to the western wall right beside the 10 L/s Western Forge Canal\u2014instant quench water if a roof catches fire.",
+      "discussion_prompt": "With dragons literally breathing fire over the walls in 4E 201, should Layer 6 replace traditional Nordic thatch roofs with fireproof slate or clay tile inside the inner rings?"
+    },
+    "barbican": {
+      "title": "The Forgotten Fortress Outside the Gate \u00b7 Whiterun's 4-Stage Barbican",
+      "shorts_hook": "Every Skyrim player runs straight past Whiterun's crumbling outer ruins without realizing they're walking through a four-stage medieval death-maze.",
+      "shorts_script": "Stop right outside Whiterun's front gate and look down. That neglected, crumbling maze of walls and wooden catwalks isn't random clutter\u2014it's a full concentric Barbican and Outer Bailey covering 7.9 hectares at realistic scale! To reach the Main Gate, an enemy army has to survive a 568-meter gauntlet through four brutal traps in a row: first, a boiling-pitch Tar-Trap arch; second, a burnable wooden bridge over the ravine; third, a chain-winch drawbridge flanked by four arrow-slits right above a barred stone water-moat; and fourth, an open killing courtyard under three-sided crossfire. Battering rams literally cannot make the turns\u2014and those hasty wooden hoardings on top? That's Jarl Balgruuf patching two centuries of peaceful neglect right before the Civil War!",
+      "doc_beat": "In medieval military architecture, the strongest gates were never approached in a straight line\u2014think of Krak des Chevaliers or Carcassonne's Barbican. Surveying all 94 wall, bridge, and hoarding meshes west of Whiterun's Main Gate reveals an entire 7.9-hectare, 4-stage bent-entrance fortress sitting outside the main curtain. Attackers must climb 568 meters through four right-angle hairpins, cross a stone-lined moat via a chain-winch drawbridge guarded by four enfilading arrow-slits and an iron water-grate culvert, and enter a 3-sided killing courtyard\u2014all while centuries of peaceful neglect forced the 4E 201 garrison to crown the crumbling stone breastworks with emergency timber hoardings and stilt watchtowers.",
+      "graphic_callout": "4-STAGE WESTERN BARBICAN: B1 Tar-Trap Arch \u2192 B2 Burnable Wood Bridge \u2192 B3 Chain-Winch Drawbridge Moat (4 Arrow-Slits) \u2192 B5 3-Sided Killing Yard",
+      "comment_shield": "Every single crumbled outer wall, wooden hoarding catwalk, stilt watchtower (WT-1..4), and the barred water-grate under the drawbridge are plotted from Skyrim's exact surveyed worldspace coordinates!",
+      "discussion_prompt": "How many hours did you play Skyrim before noticing the iron water-grate and four arrow-slits hidden right inside Whiterun's drawbridge gatehouse?"
+    },
+    "scale": {
+      "title": "Why We DIDN'T Scale the Walls 5.5\u00d7 (The Human-Scale Rule)",
+      "shorts_hook": "Here's the #1 mistake people make when scaling up video-game cities: if you multiply EVERYTHING by 5.5, you accidentally build Attack on Titan.",
+      "shorts_script": "When you enlarge Whiterun's hillside 5.5 times for ten thousand real people, the curtain perimeter stretches from 523 meters to 2.9 kilometers\u2014awesome. The switchback gate grows from 65 meters into a terrifying 360-meter kill-zone\u2014awesome. But if you blindly scale wall height by 5.5 too, your medieval stone walls suddenly shoot fifty meters into the sky like a sci-fi megastructure! That's our golden rule for Tamriel Expanded: terrain and distance scale up to real geography, while doors, steps, and 9-meter curtain walls stay strictly human-sized.",
+      "doc_beat": "Scale literacy is what separates believable historical reconstruction from bloated fantasy spectacle. On our Layer 3 Scale Lab, terrain footprint grows 30.7\u00d7 (to 44.7 walled hectares) and bastion spacing stretches from a cramped 30 meters to an authentic 140-meter longbow interval\u2014yet curtain wall height stays locked at 8.5 to 11 meters and gate widths stay locked to real medieval ox-cart clearance (4.4 to 5.2 meters). Meanwhile, the garrison scales from 18 game guards to 450 standing watch and 1,200 siege militia\u2014one defender every two meters of parapet.",
+      "graphic_callout": "THE HUMAN-SCALE RULE: Perimeter 523 m \u2192 2,897 m (5.54\u00d7) | Wall Height: 9.5 m LOCKED (1.0\u00d7) | Garrison: 18 Guards \u2192 450 Watch + 1,200 Militia",
+      "comment_shield": "Compare that 44.7-hectare walled core and 2.9-kilometer curtain directly against real medieval Carcassonne (3.0 km curtain) and Tallinn (42 ha)\u2014nearly identical!",
+      "discussion_prompt": "Do you love keeping the walls at a grounded 9\u201311 meters for historical realism, or does part of you still want slightly taller dramatic towers around Dragonsreach?"
+    }
+  }
+}
