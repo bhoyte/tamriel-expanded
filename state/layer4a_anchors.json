@@ -1,0 +1,1633 @@
+{
+  "version": "4A.0-district-anchors-and-emergent-roads",
+  "layer": "Layer 4A \u00b7 26 Landmark District Anchors, Urban Zoning & Emergent Street Network",
+  "updated": "2026-12-15",
+  "philosophy": "Don't rearrange a diorama\u2014treat all 26 canonical landmarks as Formal Civic/Guild Complexes or Informal Neighborhood Anchors placed where Layer 1-3 topography, water, walls, and lore actually demand, then let the organic urban street skeleton emerge naturally between them.",
+  "summary_counts": {
+    "total_canonical_landmarks": 26,
+    "tier_a_immovable_iconic": 8,
+    "tier_b_evolved_district_anchors": 14,
+    "tier_c_strategic_repositionings": 4,
+    "extramural_valley_anchors": 6,
+    "functional_districts": 12,
+    "inner_population_target": 8000,
+    "outer_population_target": 2000
+  },
+  "districts": [
+    {
+      "id": "D1",
+      "name": "Cloud Royal Citadel",
+      "ring": "R1",
+      "color": "#e86452",
+      "pop_target": 250,
+      "pts": [
+        [
+          568,
+          565
+        ],
+        [
+          591,
+          726
+        ],
+        [
+          707,
+          771
+        ],
+        [
+          798,
+          659
+        ],
+        [
+          770,
+          527
+        ],
+        [
+          682,
+          485
+        ],
+        [
+          593,
+          558
+        ]
+      ],
+      "role": "Jarl's court, chancery, royal garrison, C1 15,000 m\u00b3 siege cistern & Dragonsreach Hoist-1 undercroft."
+    },
+    {
+      "id": "D2",
+      "name": "Sacred Gildergreen & Temple Quarter",
+      "ring": "R2",
+      "color": "#e07aa8",
+      "pop_target": 350,
+      "pts": [
+        [
+          390,
+          255
+        ],
+        [
+          385,
+          435
+        ],
+        [
+          560,
+          495
+        ],
+        [
+          585,
+          235
+        ],
+        [
+          484,
+          220
+        ]
+      ],
+      "role": "Heart of Wind District anchored by the 45 m Gildergreen geothermal plaza (#14), Cathedral-Infirmary of Kynareth (#15), Shrine of Talos (#17) & Priests' Alley (#16)."
+    },
+    {
+      "id": "D3",
+      "name": "Companions' Martial & Skyforge Spur",
+      "ring": "R2",
+      "color": "#d98245",
+      "pop_target": 300,
+      "pts": [
+        [
+          585,
+          235
+        ],
+        [
+          560,
+          495
+        ],
+        [
+          682,
+          485
+        ],
+        [
+          770,
+          527
+        ],
+        [
+          789,
+          428
+        ],
+        [
+          778,
+          338
+        ],
+        [
+          745,
+          270
+        ],
+        [
+          714,
+          235
+        ],
+        [
+          627,
+          191
+        ]
+      ],
+      "role": "Eastern basalt cliff spur anchored by Jorrvaskr Mead Hall & tiltyard (#18) + Skyforge/Underforge (#19) supplied by HOIST-2."
+    },
+    {
+      "id": "D4",
+      "name": "Wind Patrician & Clan Estates Quarter",
+      "ring": "R2",
+      "color": "#dfa946",
+      "pop_target": 1550,
+      "pts": [
+        [
+          198,
+          266
+        ],
+        [
+          165,
+          288
+        ],
+        [
+          207,
+          389
+        ],
+        [
+          229,
+          458
+        ],
+        [
+          385,
+          435
+        ],
+        [
+          390,
+          255
+        ],
+        [
+          277,
+          258
+        ]
+      ],
+      "role": "Elevated south-tilted residential terraces anchored by rival walled Clan Estates (Battle-Born #24 NW vs. Gray-Mane #20 SE), ramp-head families (#23) & veterans (#21/#22)."
+    },
+    {
+      "id": "D5",
+      "name": "North Shadow Crypts & Chapel of Arkay",
+      "ring": "R2",
+      "color": "#948cc4",
+      "pop_target": 50,
+      "pts": [
+        [
+          229,
+          458
+        ],
+        [
+          259,
+          496
+        ],
+        [
+          354,
+          488
+        ],
+        [
+          470,
+          526
+        ],
+        [
+          560,
+          495
+        ],
+        [
+          385,
+          435
+        ]
+      ],
+      "role": "REPOSITIONED ANCHOR (#25): Uses Layer 1's permanently-shaded northern cold-trap cliff for the Chapel of Arkay & noble crypts, linked via Funeral Lane out Postern G3 to extramural barrows!"
+    },
+    {
+      "id": "D6",
+      "name": "West Gate Garrison & Smiths' Forge Row",
+      "ring": "R3",
+      "color": "#7b9eb8",
+      "pop_target": 950,
+      "pts": [
+        [
+          185,
+          141
+        ],
+        [
+          176,
+          185
+        ],
+        [
+          172,
+          231
+        ],
+        [
+          198,
+          266
+        ],
+        [
+          277,
+          258
+        ],
+        [
+          295,
+          145
+        ],
+        [
+          275,
+          11
+        ],
+        [
+          234,
+          28
+        ],
+        [
+          182,
+          75
+        ],
+        [
+          176,
+          112
+        ]
+      ],
+      "role": "Anchored by Gate Barracks (#2), Drunken Huntsman Outfitter Row (#3) & Warmaiden's Smiths' Guild (#13) powered directly by Layer 2's 1.4 kW Western Forge Canal waterwheels!"
+    },
+    {
+      "id": "D7",
+      "name": "Plains Merchant-Artisan & Sun-Terrace Ward",
+      "ring": "R3",
+      "color": "#58b882",
+      "pop_target": 2150,
+      "pts": [
+        [
+          277,
+          258
+        ],
+        [
+          415,
+          232
+        ],
+        [
+          415,
+          105
+        ],
+        [
+          395,
+          -34
+        ],
+        [
+          308,
+          -12
+        ],
+        [
+          275,
+          11
+        ],
+        [
+          295,
+          145
+        ]
+      ],
+      "role": "Warmest south-facing winter-sun terraces on the bluff\u2014anchored by Breezehome Burgage Row (#12), Pelagia's Grain Counting-House (#4), and Olava's quiet SW Weavers'/Elders' Terrace (#11)."
+    },
+    {
+      "id": "D8",
+      "name": "Grand Market Core & Coaching Inn Quarter",
+      "ring": "R3",
+      "color": "#f0c251",
+      "pop_target": 1500,
+      "pts": [
+        [
+          415,
+          232
+        ],
+        [
+          484,
+          220
+        ],
+        [
+          610,
+          214
+        ],
+        [
+          627,
+          191
+        ],
+        [
+          616,
+          160
+        ],
+        [
+          595,
+          86
+        ],
+        [
+          555,
+          55
+        ],
+        [
+          415,
+          55
+        ]
+      ],
+      "role": "Commercial heart anchored tightly around Market Square (#5): Belethor's Covered Arcade (#10 West), Arcadia's Apothecary Corner (#8 South), Bannered Mare Coaching Inn (#6 East) & East Barracks (#7)."
+    },
+    {
+      "id": "D9",
+      "name": "South Freight Gate & Caravan-Broker Ward",
+      "ring": "R3",
+      "color": "#e88a54",
+      "pop_target": 900,
+      "pts": [
+        [
+          415,
+          55
+        ],
+        [
+          555,
+          55
+        ],
+        [
+          595,
+          86
+        ],
+        [
+          557,
+          -9
+        ],
+        [
+          497,
+          -61
+        ],
+        [
+          465,
+          -54
+        ],
+        [
+          395,
+          -34
+        ]
+      ],
+      "role": "EVOLVED ANCHOR (#9 Ysolda): Directly inside South Freight Gate G2\u2014warehouses, granaries, cart-brokers, and Ysolda's Caravan-Broker Corner managing Honningbrew, Riverwood & Khajiit trade!"
+    },
+    {
+      "id": "D10",
+      "name": "Stables, Caravanserai & Khajiit Fairground",
+      "ring": "R4",
+      "color": "#90b072",
+      "pop_target": 750,
+      "pts": [
+        [
+          -50,
+          -90
+        ],
+        [
+          215,
+          -135
+        ],
+        [
+          220,
+          45
+        ],
+        [
+          50,
+          75
+        ],
+        [
+          -60,
+          45
+        ]
+      ],
+      "role": "Extramural western break-of-bulk hub (EX-1): Whiterun Stables, Imperial coaching inns, wainwrights, horse-traders & the Khajiit Caravan trading meadow outside the Barbican."
+    },
+    {
+      "id": "D11",
+      "name": "Southbridge Teamsters' & Timber Suburb",
+      "ring": "R4",
+      "color": "#68a89a",
+      "pop_target": 850,
+      "pts": [
+        [
+          245,
+          -155
+        ],
+        [
+          760,
+          -185
+        ],
+        [
+          780,
+          -45
+        ],
+        [
+          575,
+          -55
+        ],
+        [
+          465,
+          -75
+        ],
+        [
+          260,
+          -45
+        ]
+      ],
+      "role": "Lower-town working suburb between South Freight Gate G2, Twin-Arch Bridge BR-1 & SE Windmill Ridge\u2014coopers, grain mills, lumber yards, teamsters & pre-dawn gong-farmer stables."
+    },
+    {
+      "id": "D12",
+      "name": "Extramural Barrows, Downstream Shambles & Mill Valley",
+      "ring": "R4",
+      "color": "#8e829e",
+      "pop_target": 400,
+      "pts": [
+        [
+          665,
+          45
+        ],
+        [
+          1085,
+          -45
+        ],
+        [
+          1110,
+          -485
+        ],
+        [
+          780,
+          -485
+        ],
+        [
+          755,
+          -210
+        ],
+        [
+          800,
+          195
+        ]
+      ],
+      "role": "East valley & downstream corridor: Extramural Barrow-Field outside Postern G3, Honningbrew Meadery (protected upstream!), 49 kW Mill-Leat, White River Timber Boom, and downstream Shambles/Compost."
+    }
+  ],
+  "landmarks_26": [
+    {
+      "num": 26,
+      "name": "Dragonsreach",
+      "tier": "A",
+      "kind": "Formal Citadel Complex",
+      "district": "D1",
+      "vanilla_xy": [
+        677.2,
+        645.4
+      ],
+      "xy": [
+        680.0,
+        648.0
+      ],
+      "anchor_role": "Royal Citadel Complex: Great Hall, Jarl's Chancery, Royal Barracks, Kitchen Undercroft, C1 15,000 m\u00b3 Siege Cistern & HOIST-1 Cliff Crane.",
+      "why": "Immovable summit crown (+183 m). Preserves instant 2-second silhouette while expanding into a full fortress complex.",
+      "z_m": 168.0,
+      "shift_m": 4.6
+    },
+    {
+      "num": 14,
+      "name": "Gildergreen Tree & Plaza",
+      "tier": "A",
+      "kind": "Formal Sacred Civic Heart",
+      "district": "D2",
+      "vanilla_xy": [
+        484.4,
+        327.4
+      ],
+      "xy": [
+        484.4,
+        327.4
+      ],
+      "anchor_role": "45 m Circular Stone Civic Plaza, Geothermal Root Basin (+4\u00b0C winter halo) & Wind District Urban Firebreak.",
+      "why": "Immovable emotional heart of Whiterun\u2014anchors the entire Wind Plateau and Central Water Stair axis.",
+      "z_m": 95.2,
+      "shift_m": 0.0
+    },
+    {
+      "num": 18,
+      "name": "Jorrvaskr",
+      "tier": "A",
+      "kind": "Formal Martial Guildhall",
+      "district": "D3",
+      "vanilla_xy": [
+        652.5,
+        323.0
+      ],
+      "xy": [
+        652.5,
+        323.0
+      ],
+      "anchor_role": "Companions' Martial Compound: Iconic upturned-skyship Mead Hall + fenced training tiltyard, armory, smithy-store & bunkhouses.",
+      "why": "Immovable First Era landmark\u2014the oldest structure in Whiterun, predating the city walls themselves.",
+      "z_m": 107.6,
+      "shift_m": 0.0
+    },
+    {
+      "num": 19,
+      "name": "Skyforge & Underforge",
+      "tier": "A",
+      "kind": "Formal Legendary Forge",
+      "district": "D3",
+      "vanilla_xy": [
+        725.0,
+        425.0
+      ],
+      "xy": [
+        725.0,
+        425.0
+      ],
+      "anchor_role": "Ancient eagle-carved cliff forge + Underforge cavern, served by rear-cliff HOIST-2 (19 m ore/charcoal crane).",
+      "why": "Immovable ancient relic embedded directly into the eastern granite escarpment.",
+      "z_m": 129.3,
+      "shift_m": 0.0
+    },
+    {
+      "num": 1,
+      "name": "City Gates & Western Barbican (G1)",
+      "tier": "A",
+      "kind": "Formal Defense & Ceremonial Gate",
+      "district": "D6",
+      "vanilla_xy": [
+        185.2,
+        141.2
+      ],
+      "xy": [
+        185.2,
+        141.2
+      ],
+      "anchor_role": "4-Stage Western Barbican (7.87 ha \u00b7 568 m gauntlet: Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Courtyard \u2192 Twin Gatehouses).",
+      "why": "Immovable iconic entry framing the documentary's opening approach sequence.",
+      "z_m": 67.5,
+      "shift_m": 0.0
+    },
+    {
+      "num": 5,
+      "name": "Marketplace",
+      "tier": "A",
+      "kind": "Formal Commercial Square",
+      "district": "D8",
+      "vanilla_xy": [
+        477.2,
+        143.5
+      ],
+      "xy": [
+        477.2,
+        143.5
+      ],
+      "anchor_role": "Grand Stepped Market Square (48\u00d736 m): Covered Cloth & Produce Shambles, Weigh-House, SP-06 Central Well & G2 Freight Receiving Apron.",
+      "why": "Immovable economic heart where the Gate-to-Market Boulevard, G2 Freight Spine & Central Water Stair converge.",
+      "z_m": 81.8,
+      "shift_m": 0.0
+    },
+    {
+      "num": 15,
+      "name": "Temple of Kynareth",
+      "tier": "A",
+      "kind": "Formal Cathedral & Infirmary",
+      "district": "D2",
+      "vanilla_xy": [
+        428.6,
+        386.3
+      ],
+      "xy": [
+        428.6,
+        386.3
+      ],
+      "anchor_role": "Cathedral-Infirmary Complex: Main Sanctuary, Pilgrims' Hospice, Healers' Wing & Geothermal Medicinal Herb Cloister.",
+      "why": "Immovable ecclesiastical anchor facing the Gildergreen Plaza; evolves into Whiterun's 10,000-resident public hospital.",
+      "z_m": 98.9,
+      "shift_m": 0.0
+    },
+    {
+      "num": 17,
+      "name": "Shrine of Talos",
+      "tier": "A",
+      "kind": "Informal Public Forum",
+      "district": "D2",
+      "vanilla_xy": [
+        545.0,
+        405.0
+      ],
+      "xy": [
+        535.0,
+        392.0
+      ],
+      "anchor_role": "Stepped Speakers' Terrace & Public Debate Forum overlooking the Gildergreen water stairs.",
+      "why": "Remains overlooking the Gildergreen plaza steps where Heimskr addresses passing crowds.",
+      "z_m": 108.0,
+      "shift_m": 19.7
+    },
+    {
+      "num": 2,
+      "name": "Main Gate & West Guard Barracks",
+      "tier": "B",
+      "kind": "Formal Garrison & Customs Precinct",
+      "district": "D6",
+      "vanilla_xy": [
+        237.6,
+        192.7
+      ],
+      "xy": [
+        222.0,
+        188.0
+      ],
+      "anchor_role": "West Watch Garrison, Customs Assay Office & Gate Armoury fronting the Gate Forecourt and Pomerium Military Lane.",
+      "why": "Pulled right against the Main Gate forecourt & northern Pomerium lane so 220 watchmen deploy instantly to G1 & the Barbican.",
+      "z_m": 57.1,
+      "shift_m": 19.6
+    },
+    {
+      "num": 13,
+      "name": "Warmaiden's (Smiths' Guild Row)",
+      "tier": "B",
+      "kind": "Formal Craft Guild Anchor",
+      "district": "D6",
+      "vanilla_xy": [
+        260.5,
+        90.6
+      ],
+      "xy": [
+        232.0,
+        96.0
+      ],
+      "anchor_role": "Flagship storefront of the entire Ironworkers', Farriers' & Wheelwrights' Row\u2014tapped directly into Layer 2's 1.4 kW Western Forge Canal waterwheels & FL-02 Slag Trap!",
+      "why": "Shifted ~28 m west directly onto the rushing 10 L/s Forge Canal bank so Adrianne's bellows & trip-hammers run on real hydropower!",
+      "z_m": 55.3,
+      "shift_m": 34.8
+    },
+    {
+      "num": 3,
+      "name": "The Drunken Huntsman (Outfitters' Row)",
+      "tier": "B",
+      "kind": "Informal Commercial Anchor",
+      "district": "D6",
+      "vanilla_xy": [
+        325.5,
+        185.6
+      ],
+      "xy": [
+        298.0,
+        168.0
+      ],
+      "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
+      "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
+      "z_m": 64.7,
+      "shift_m": 39.2
+    },
+    {
+      "num": 12,
+      "name": "Breezehome (Burgage Townhouse Row)",
+      "tier": "B",
+      "kind": "Informal Residential Anchor",
+      "district": "D7",
+      "vanilla_xy": [
+        327.4,
+        102.1
+      ],
+      "xy": [
+        332.0,
+        118.0
+      ],
+      "anchor_role": "Flagship 2-story medieval burgage townhouse anchoring the Plains Artisan-Merchant Street\u2014narrow shop/front door on the street, deep backyard garden & cesspit vault.",
+      "why": "Aligned cleanly to the main Gate-to-Market curve so it illustrates real medieval burgage plot density on camera.",
+      "z_m": 67.8,
+      "shift_m": 19.9
+    },
+    {
+      "num": 10,
+      "name": "Belethor's General Goods (Market Arcade)",
+      "tier": "B",
+      "kind": "Formal Retail Arcade Anchor",
+      "district": "D8",
+      "vanilla_xy": [
+        438.2,
+        84.3
+      ],
+      "xy": [
+        432.0,
+        128.0
+      ],
+      "anchor_role": "Anchors the West Market Covered Stone Arcade\u2014cloth merchants, haberdashers, pawnbrokers & import factors lining Market Square's western portico.",
+      "why": "Pulled 44 m north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!",
+      "z_m": 77.0,
+      "shift_m": 53.0
+    },
+    {
+      "num": 8,
+      "name": "Arcadia's Cauldron (Apothecaries' Corner)",
+      "tier": "B",
+      "kind": "Formal Specialty Guild Anchor",
+      "district": "D8",
+      "vanilla_xy": [
+        505.1,
+        74.1
+      ],
+      "xy": [
+        508.0,
+        102.0
+      ],
+      "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner\u2014steps from clean potable well SP-06 and south-gate herb deliveries.",
+      "why": "Tightened 28 m north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare.",
+      "z_m": 80.5,
+      "shift_m": 33.7
+    },
+    {
+      "num": 6,
+      "name": "The Bannered Mare (Grand Coaching Inn)",
+      "tier": "B",
+      "kind": "Formal Hospitality Complex",
+      "district": "D8",
+      "vanilla_xy": [
+        552.5,
+        140.0
+      ],
+      "xy": [
+        545.0,
+        148.0
+      ],
+      "anchor_role": "Grand Galleria Coaching Inn & Ale-Hall anchoring Market Square East\u2014two-story timber gallery around a wagon courtyard, vaulted beer cellars & minstrel hall.",
+      "why": "Faces directly onto Market Square East while its rear courtyard takes barrel deliveries straight off the G2 Freight Spur!",
+      "z_m": 95.4,
+      "shift_m": 13.2
+    },
+    {
+      "num": 7,
+      "name": "Guard Barracks (East \u00b7 Gate G6)",
+      "tier": "B",
+      "kind": "Formal Tier-Divider Garrison",
+      "district": "D8",
+      "vanilla_xy": [
+        610.1,
+        213.8
+      ],
+      "xy": [
+        610.1,
+        213.8
+      ],
+      "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the East Escarpment.",
+      "why": "Exact surveyed location locks cleanly onto the Plains-Wind Divider Wall and East Escarpment Ore Lane.",
+      "z_m": 98.0,
+      "shift_m": 0.0
+    },
+    {
+      "num": 20,
+      "name": "House Gray-Mane (Patrician Clan Estate)",
+      "tier": "B",
+      "kind": "Formal Clan Compound Anchor",
+      "district": "D4",
+      "vanilla_xy": [
+        405.9,
+        294.4
+      ],
+      "xy": [
+        382.0,
+        296.0
+      ],
+      "anchor_role": "Walled Patrician Clan Compound (SE Wind): Main longhall, wool-guild counting rooms, servants' wing, private courtyard & garden facing Battle-Born across Wind Avenue.",
+      "why": "Anchors the southern Wind District patrician terraces right between the Gildergreen and the G4 Wind Avenue.",
+      "z_m": 102.2,
+      "shift_m": 28.7
+    },
+    {
+      "num": 24,
+      "name": "House of Clan Battle-Born (Patrician Estate)",
+      "tier": "B",
+      "kind": "Formal Clan Compound Anchor",
+      "district": "D4",
+      "vanilla_xy": [
+        297.2,
+        405.7
+      ],
+      "xy": [
+        288.0,
+        408.0
+      ],
+      "anchor_role": "Walled Patrician Clan Compound (NW Wind): Fortified stone-base manor, Imperial grain-contract offices, retainers' wing & private stables.",
+      "why": "Anchors NW Wind on the high terrace opposite Gray-Mane\u2014physically dramatizing Whiterun's rival aristocratic halves.",
+      "z_m": 120.1,
+      "shift_m": 11.4
+    },
+    {
+      "num": 23,
+      "name": "Carlotta Valentia's House (Ramp-Head Terrace)",
+      "tier": "B",
+      "kind": "Informal Neighborhood Anchor",
+      "district": "D4",
+      "vanilla_xy": [
+        253.2,
+        298.7
+      ],
+      "xy": [
+        264.0,
+        292.0
+      ],
+      "anchor_role": "Anchors the G4 Ramp-Head Merchant-Families' Terrace\u2014directly above West Tier Gate G4 so Carlotta wheels her produce handcart straight down to Market Square!",
+      "why": "Lore-engineering synergy: puts the market produce vendor right at the top of the ONLY wheeled Plains-to-Wind ramp!",
+      "z_m": 105.2,
+      "shift_m": 15.3
+    },
+    {
+      "num": 21,
+      "name": "Uthgerd's House (Veterans' Terrace)",
+      "tier": "B",
+      "kind": "Informal Neighborhood Anchor",
+      "district": "D4",
+      "vanilla_xy": [
+        310.0,
+        295.0
+      ],
+      "xy": [
+        312.0,
+        315.0
+      ],
+      "anchor_role": "Anchors the Middle Wind Retainers' & Retired-Mercenaries' Row along the stepped cross-terrace lane between Carlotta's and Gray-Mane.",
+      "why": "Connects seamlessly onto the new middle Wind District residential contour street.",
+      "z_m": 103.6,
+      "shift_m": 24.1
+    },
+    {
+      "num": 22,
+      "name": "Amren's House (Sword-Masters' Lane)",
+      "tier": "B",
+      "kind": "Informal Neighborhood Anchor",
+      "district": "D4",
+      "vanilla_xy": [
+        332.0,
+        322.0
+      ],
+      "xy": [
+        342.0,
+        350.0
+      ],
+      "anchor_role": "Anchors the Upper Wind Retainers' & Guard-Officers' Terrace between Clan Battle-Born and Temple of Kynareth.",
+      "why": "Steps naturally up the +116 m retaining bench (RT-4) facing the Temple cloister.",
+      "z_m": 101.7,
+      "shift_m": 35.7
+    },
+    {
+      "num": 16,
+      "name": "Heimskr's House (Priests' & Orators' Alley)",
+      "tier": "B",
+      "kind": "Informal Neighborhood Anchor",
+      "district": "D2",
+      "vanilla_xy": [
+        534.0,
+        275.8
+      ],
+      "xy": [
+        538.0,
+        286.0
+      ],
+      "anchor_role": "Anchors the small Clerics', Scribes' & Orators' Alley tucked along the east rim of the Gildergreen Plaza right below the Shrine of Talos.",
+      "why": "Keeps Heimskr a 30-second walk from his Talos pulpit while framing the eastern plaza edge.",
+      "z_m": 110.6,
+      "shift_m": 13.1
+    },
+    {
+      "num": 25,
+      "name": "Hall of the Dead (North Cold-Trap Crypts + G3 Barrows)",
+      "tier": "C",
+      "kind": "Repositioned Civic Necropolis Anchor",
+      "district": "D5",
+      "vanilla_xy": [
+        370.5,
+        460.2
+      ],
+      "xy": [
+        415.0,
+        488.0
+      ],
+      "anchor_role": "REPOSITIONED & EXPANDED: Chapel of Arkay & Rock-Cut Noble Crypts anchored into Layer 1's permanently-shaded North Shadow Cliff (natural cold-trap!), linked via a dedicated Funeral Lane out East Postern G3 to the Extramural Barrow-Field (350\u2013400 burials/yr!).",
+      "why": "10,000 people generate ~380 burials/year\u2014far too many for a tiny inner cellar behind the Temple! The N/NW shadow cliff gives natural refrigeration while Postern G3 handles common burials strictly off the potable watershed.",
+      "z_m": 141.4,
+      "shift_m": 63.0
+    },
+    {
+      "num": 4,
+      "name": "Severio Pelagia's House (Grain Factor's Townhouse)",
+      "tier": "C",
+      "kind": "Recategorized Townhouse / Counting-House",
+      "district": "D7",
+      "vanilla_xy": [
+        420.6,
+        186.6
+      ],
+      "xy": [
+        388.0,
+        178.0
+      ],
+      "anchor_role": "RECATEGORIZED: No longer an isolated farmhouse inside the walls\u2014becomes Pelagia's Urban Townhouse & Grain Factor's Counting-House fronting the Market-to-G4 Avenue (paired with his working fields at Pelagia Farm outside!).",
+      "why": "Reconciles vanilla lore (Severio owns Pelagia Farm outside yet lives inside Plains) with real medieval landholding\u2014wealthy estate farmers kept urban counting-houses right beside the market!",
+      "z_m": 89.9,
+      "shift_m": 40.5
+    },
+    {
+      "num": 9,
+      "name": "Ysolda's House (Caravan-Broker's Quarter @ G2)",
+      "tier": "C",
+      "kind": "Evolved Freight-Gate Broker Anchor",
+      "district": "D9",
+      "vanilla_xy": [
+        487.5,
+        6.2
+      ],
+      "xy": [
+        498.0,
+        -8.0
+      ],
+      "anchor_role": "EVOLVED ANCHOR: Anchors the South Freight Gate (G2) Broker & Foreign-Trade Plaza\u2014warehouses, spice/tusk factors & Ysolda's future merchant-house directly overlooking incoming Honningbrew, Riverwood & Khajiit trade drays!",
+      "why": "Matches Ysolda's exact lore arc (aspiring merchant trading with Khajiit caravans & wholesalers) right next to her canonical south-wall spot\u2014now activated by G2!",
+      "z_m": 69.0,
+      "shift_m": 21.2
+    },
+    {
+      "num": 11,
+      "name": "Olava the Feeble's House (SW Sun-Terrace Quarter)",
+      "tier": "C",
+      "kind": "Informal Quiet-Ward Anchor",
+      "district": "D7",
+      "vanilla_xy": [
+        338.8,
+        28.2
+      ],
+      "xy": [
+        328.0,
+        42.0
+      ],
+      "anchor_role": "Anchors the quiet, sunlit SW Plains Weavers', Spinners' & Elders' Terrace\u2014tucked away from heavy G2 freight roar on the warmest south-facing winter-sun shelf of the entire bluff (Layer 1 solar map!).",
+      "why": "Uses Layer 1's 60\u00b0N solar proof: elderly & textile workshops gravitate to the sunniest, wind-sheltered SW terrace overlooking the valley.",
+      "z_m": 65.8,
+      "shift_m": 21.0
+    }
+  ],
+  "extramural_anchors": [
+    {
+      "id": "EX-1",
+      "name": "Whiterun Stables, Caravanserai & Khajiit Meadow",
+      "xy": [
+        107.0,
+        -25.0
+      ],
+      "z_m": 4.7,
+      "district": "D10",
+      "role": "1.4 ha western break-of-bulk depot, coaching inns, horse-traders & designated Khajiit Caravan fairground outside the Western Barbican."
+    },
+    {
+      "id": "EX-2",
+      "name": "Southbridge Lower Town & Teamsters' Suburb",
+      "xy": [
+        465.0,
+        -145.0
+      ],
+      "z_m": 20.1,
+      "district": "D11",
+      "role": "Working suburb straddling Twin-Arch Bridge BR-1 and the G2 Freight Switchback\u2014coopers, wheelwrights, ale-houses, teamsters & pre-dawn gong-farmer yards."
+    },
+    {
+      "id": "EX-3",
+      "name": "Pelagia Farm & SW Alluvial Grain Estates",
+      "xy": [
+        108.0,
+        -435.0
+      ],
+      "z_m": 13.1,
+      "district": "D10",
+      "role": "Severio Pelagia's working wheat & cabbage farm on Layer 1's prime flat SW alluvial loam, directly linked to his urban counting-house (#4)."
+    },
+    {
+      "id": "EX-4",
+      "name": "Honningbrew Meadery (Protected Upstream)",
+      "xy": [
+        781.0,
+        -454.0
+      ],
+      "z_m": 26.7,
+      "district": "D12",
+      "role": "Iconic commercial meadery strictly upstream of all sewers & tanneries, shipping casks north across BR-1 into G2 South Freight Gate."
+    },
+    {
+      "id": "EX-5",
+      "name": "SE Windmill Ridge, 49 kW Mill-Leat & Timber Boom",
+      "xy": [
+        695.0,
+        -125.0
+      ],
+      "z_m": 30.0,
+      "district": "D11",
+      "role": "Industrial energy & lumber corridor uniting the SE Windmills, 49 kW White River gristmills & Riverwood Log Catch-Boom (BOOM-1)."
+    },
+    {
+      "id": "EX-6",
+      "name": "Extramural Barrow-Field & Downstream Shambles",
+      "xy": [
+        815.0,
+        95.0
+      ],
+      "z_m": 41.8,
+      "district": "D12",
+      "role": "Common cemetery barrows outside Postern G3 (paired with Hall of the Dead #25) + downwind SE Shambles, Tannery & 3.8 ha NE Compost Windrows."
+    }
+  ],
+  "emergent_streets": [
+    {
+      "id": "AV-1",
+      "cls": "avenue",
+      "name": "Grand Gate-to-Market Avenue (#1 \u2192 #2 \u2192 #3 \u2192 #12 \u2192 #10 \u2192 #5)",
+      "pts": [
+        [
+          185,
+          141
+        ],
+        [
+          235,
+          150
+        ],
+        [
+          295,
+          146
+        ],
+        [
+          358,
+          134
+        ],
+        [
+          418,
+          132
+        ],
+        [
+          477,
+          143
+        ]
+      ],
+      "note": "Iconic sweeping commercial spine linking Main Gate #1 past Gate Barracks, Drunken Huntsman, Breezehome & Belethor's Arcade directly into Market Square #5.",
+      "svg_d": "M 425,719 C 432.5,717.6 458.5,710.8 475.0,710.0 C 491.5,709.2 516.5,711.6 535.0,714.0 C 553.5,716.4 579.5,723.9 598.0,726.0 C 616.5,728.1 640.1,729.4 658.0,728.0 C 675.9,726.6 708.1,718.6 717.0,717.0",
+      "length_m": 354.1
+    },
+    {
+      "id": "AV-2",
+      "cls": "avenue",
+      "name": "South Freight & Caravan Avenue (BR-1 \u2192 SE Windmills \u2192 G2 \u2192 #9 \u2192 #5)",
+      "pts": [
+        [
+          475,
+          -222
+        ],
+        [
+          568,
+          -208
+        ],
+        [
+          670,
+          -178
+        ],
+        [
+          735,
+          -128
+        ],
+        [
+          728,
+          -72
+        ],
+        [
+          655,
+          -42
+        ],
+        [
+          568,
+          -48
+        ],
+        [
+          465,
+          -54
+        ],
+        [
+          472,
+          -6
+        ],
+        [
+          474,
+          65
+        ],
+        [
+          477,
+          143
+        ]
+      ],
+      "note": "Primary <=6.8% heavy freight spine climbing past the SE Windmills through South Freight Gate G2 & Ysolda's Broker Plaza (#9) straight into Market Square (#5).",
+      "svg_d": "M 715,1082 C 729.0,1079.9 778.8,1074.6 808.0,1068.0 C 837.2,1061.4 885.0,1050.0 910.0,1038.0 C 935.0,1026.0 966.3,1003.9 975.0,988.0 C 983.7,972.1 980.0,944.9 968.0,932.0 C 956.0,919.1 919.0,905.6 895.0,902.0 C 871.0,898.4 836.5,906.2 808.0,908.0 C 779.5,909.8 719.4,920.3 705.0,914.0 C 690.6,907.7 710.6,883.9 712.0,866.0 C 713.4,848.1 713.2,817.4 714.0,795.0 C 714.8,772.6 716.5,728.7 717.0,717.0",
+      "length_m": 966.9
+    },
+    {
+      "id": "AV-3",
+      "cls": "avenue",
+      "name": "Plains-to-Wind Wheeled Avenue (#5 \u2192 #4 \u2192 G4 \u2192 #23 \u2192 #20 \u2192 #15 \u2192 Hoist-1)",
+      "pts": [
+        [
+          477,
+          143
+        ],
+        [
+          398,
+          166
+        ],
+        [
+          312,
+          180
+        ],
+        [
+          248,
+          214
+        ],
+        [
+          277,
+          258
+        ],
+        [
+          308,
+          294
+        ],
+        [
+          355,
+          336
+        ],
+        [
+          412,
+          368
+        ],
+        [
+          488,
+          412
+        ],
+        [
+          552,
+          442
+        ]
+      ],
+      "note": "The <=7.6% wheeled boulevard connecting Market Square (#5) past Pelagia's Counting-House (#4), through Gate G4 past Carlotta's (#23), Gray-Mane (#20) & Temple of Kynareth (#15) to Dragonsreach Hoist-1!",
+      "svg_d": "M 717,717 C 705.1,713.5 662.8,699.5 638.0,694.0 C 613.2,688.5 574.5,687.2 552.0,680.0 C 529.5,672.8 493.2,657.7 488.0,646.0 C 482.8,634.3 508.0,614.0 517.0,602.0 C 526.0,590.0 536.3,577.7 548.0,566.0 C 559.7,554.3 579.4,535.1 595.0,524.0 C 610.6,512.9 632.0,503.4 652.0,492.0 C 672.0,480.6 707.0,459.1 728.0,448.0 C 749.0,436.9 782.4,422.5 792.0,418.0",
+      "length_m": 754.8
+    },
+    {
+      "id": "AV-4",
+      "cls": "avenue",
+      "name": "Western Valley Highway & Barbican Approach (Stables EX-1 \u2194 BR-0 \u2194 BR-1 \u2194 Honningbrew)",
+      "pts": [
+        [
+          -230,
+          -210
+        ],
+        [
+          -105,
+          -142
+        ],
+        [
+          18,
+          -70
+        ],
+        [
+          107,
+          -38
+        ],
+        [
+          180,
+          -108
+        ],
+        [
+          238,
+          -148
+        ],
+        [
+          350,
+          -195
+        ],
+        [
+          475,
+          -222
+        ],
+        [
+          548,
+          -320
+        ],
+        [
+          665,
+          -402
+        ],
+        [
+          781,
+          -454
+        ],
+        [
+          950,
+          -518
+        ]
+      ],
+      "note": "Main valley arterial linking Western Tundra, Stables Caravanserai (EX-1), West Fork Bridge BR-0, South Creek Bridge BR-1 & Honningbrew Meadery (EX-4).",
+      "svg_d": "M 10,1070 C 28.8,1059.8 97.8,1023.0 135.0,1002.0 C 172.2,981.0 226.2,945.6 258.0,930.0 C 289.8,914.4 322.7,892.3 347.0,898.0 C 371.3,903.7 400.4,951.5 420.0,968.0 C 439.6,984.5 452.5,995.0 478.0,1008.0 C 503.5,1021.0 554.5,1043.9 590.0,1055.0 C 625.5,1066.1 685.3,1063.2 715.0,1082.0 C 744.7,1100.8 759.5,1153.0 788.0,1180.0 C 816.5,1207.0 870.0,1241.9 905.0,1262.0 C 940.0,1282.1 978.2,1296.6 1021.0,1314.0 C 1063.8,1331.4 1164.7,1368.4 1190.0,1378.0",
+      "length_m": 1647.9
+    },
+    {
+      "id": "AV-5",
+      "cls": "avenue",
+      "name": "White River Timber & Mill Road (BOOM-1 \u2192 DOCK-1 \u2192 BR-2 \u2192 SE Windmills)",
+      "pts": [
+        [
+          1075,
+          -445
+        ],
+        [
+          1015,
+          -395
+        ],
+        [
+          952,
+          -320
+        ],
+        [
+          888,
+          -242
+        ],
+        [
+          812,
+          -192
+        ],
+        [
+          735,
+          -128
+        ]
+      ],
+      "note": "Connects the White River Timber Catch-Boom & Sawpit cleanly over East Bridge BR-2 onto the SE Freight Spine.",
+      "svg_d": "M 1315,1305 C 1306.0,1297.5 1273.5,1273.8 1255.0,1255.0 C 1236.5,1236.2 1211.0,1203.0 1192.0,1180.0 C 1173.0,1157.0 1149.0,1121.2 1128.0,1102.0 C 1107.0,1082.8 1075.0,1069.1 1052.0,1052.0 C 1029.0,1034.9 986.5,997.6 975.0,988.0",
+      "length_m": 561.7
+    },
+    {
+      "id": "CO-1",
+      "cls": "collector",
+      "name": "Western Barbican Ceremonial Switchback (EX-1 \u2192 B1 \u2192 B2 \u2192 B3 \u2192 B5 \u2192 #1)",
+      "pts": [
+        [
+          107,
+          -38
+        ],
+        [
+          48,
+          28
+        ],
+        [
+          -16,
+          74
+        ],
+        [
+          5,
+          110
+        ],
+        [
+          -14,
+          168
+        ],
+        [
+          -9,
+          224
+        ],
+        [
+          38,
+          254
+        ],
+        [
+          115,
+          257
+        ],
+        [
+          134,
+          202
+        ],
+        [
+          134,
+          152
+        ],
+        [
+          185,
+          141
+        ]
+      ],
+      "note": "4-stage bent-entrance ceremonial road from Whiterun Stables through the Barbican directly into Main Gate #1.",
+      "svg_d": "M 347,898 C 338.1,888.1 306.4,848.8 288.0,832.0 C 269.6,815.2 230.4,798.3 224.0,786.0 C 217.6,773.7 244.7,764.1 245.0,750.0 C 245.3,735.9 228.1,709.1 226.0,692.0 C 223.9,674.9 223.2,648.9 231.0,636.0 C 238.8,623.1 259.4,611.0 278.0,606.0 C 296.6,601.0 340.6,595.2 355.0,603.0 C 369.4,610.8 371.1,642.2 374.0,658.0 C 376.9,673.8 366.4,698.9 374.0,708.0 C 381.6,717.1 417.4,717.4 425.0,719.0",
+      "length_m": 743.3
+    },
+    {
+      "id": "CO-2",
+      "cls": "collector",
+      "name": "Smiths' Canal & SW Sun-Terrace Loop (#1 \u2192 #13 \u2192 #11 \u2192 #9 \u2192 #8 \u2192 #5)",
+      "pts": [
+        [
+          185,
+          141
+        ],
+        [
+          228,
+          96
+        ],
+        [
+          268,
+          48
+        ],
+        [
+          328,
+          42
+        ],
+        [
+          405,
+          18
+        ],
+        [
+          472,
+          -6
+        ],
+        [
+          510,
+          48
+        ],
+        [
+          508,
+          102
+        ],
+        [
+          477,
+          143
+        ]
+      ],
+      "note": "Southern Plains residential & craft loop connecting Warmaiden's Forge Row (#13), Olava's quiet SW Sun-Terrace (#11), Ysolda's G2 Plaza (#9) & Arcadia's Corner (#8).",
+      "svg_d": "M 425,719 C 431.4,725.8 455.6,750.0 468.0,764.0 C 480.4,778.0 493.0,803.9 508.0,812.0 C 523.0,820.1 547.5,813.5 568.0,818.0 C 588.5,822.5 623.4,834.8 645.0,842.0 C 666.6,849.2 696.2,870.5 712.0,866.0 C 727.8,861.5 744.6,828.2 750.0,812.0 C 755.4,795.8 753.0,772.2 748.0,758.0 C 743.0,743.8 721.6,723.1 717.0,717.0",
+      "length_m": 610.0
+    },
+    {
+      "id": "CO-3",
+      "cls": "collector",
+      "name": "East Market, Bannered Mare & Jorrvaskr Ore Street (#5 \u2192 #6 \u2192 #7/G6 \u2192 #18 \u2192 #19)",
+      "pts": [
+        [
+          477,
+          143
+        ],
+        [
+          545,
+          148
+        ],
+        [
+          588,
+          180
+        ],
+        [
+          610,
+          214
+        ],
+        [
+          648,
+          265
+        ],
+        [
+          652,
+          323
+        ],
+        [
+          712,
+          355
+        ],
+        [
+          736,
+          405
+        ]
+      ],
+      "note": "Eastern craft & hospitality connector linking Market Square past the Bannered Mare (#6), East Barracks (#7 / G6) and Jorrvaskr (#18) up to Skyforge Hoist-2 (#19).",
+      "svg_d": "M 717,717 C 727.2,716.2 768.4,717.5 785.0,712.0 C 801.6,706.5 818.2,689.9 828.0,680.0 C 837.8,670.1 841.0,658.8 850.0,646.0 C 859.0,633.2 881.7,611.4 888.0,595.0 C 894.3,578.6 882.4,550.5 892.0,537.0 C 901.6,523.5 939.4,517.3 952.0,505.0 C 964.6,492.7 972.4,462.5 976.0,455.0",
+      "length_m": 489.0
+    },
+    {
+      "id": "CO-4",
+      "cls": "collector",
+      "name": "Upper Wind Patrician & Clan Loop (#23 \u2192 #24 Battle-Born \u2192 #25 Chapel \u2192 #15 \u2192 #14)",
+      "pts": [
+        [
+          277,
+          258
+        ],
+        [
+          248,
+          345
+        ],
+        [
+          288,
+          408
+        ],
+        [
+          355,
+          452
+        ],
+        [
+          415,
+          488
+        ],
+        [
+          442,
+          435
+        ],
+        [
+          428,
+          386
+        ],
+        [
+          484,
+          327
+        ]
+      ],
+      "note": "Noble residential contour street looping past Clan Battle-Born (#24), the North Shadow Hall of the Dead Chapel (#25), and Temple of Kynareth (#15) into Gildergreen Plaza (#14).",
+      "svg_d": "M 517,602 C 512.6,589.0 486.4,537.5 488.0,515.0 C 489.6,492.5 511.9,468.1 528.0,452.0 C 544.0,435.9 576.0,420.0 595.0,408.0 C 614.0,396.0 642.0,369.4 655.0,372.0 C 668.0,374.6 680.0,409.7 682.0,425.0 C 684.0,440.3 661.7,457.8 668.0,474.0 C 674.3,490.2 715.6,524.1 724.0,533.0",
+      "length_m": 609.9
+    },
+    {
+      "id": "CO-5",
+      "cls": "collector",
+      "name": "Middle Wind Veterans' Cross-Terrace (#23 \u2192 #21 \u2192 #22 \u2192 #20 \u2192 #14)",
+      "pts": [
+        [
+          264,
+          292
+        ],
+        [
+          312,
+          315
+        ],
+        [
+          342,
+          350
+        ],
+        [
+          382,
+          296
+        ],
+        [
+          442,
+          312
+        ],
+        [
+          484,
+          327
+        ]
+      ],
+      "note": "Terrace lane threading Uthgerd's (#21), Amren's (#22) and Clan Gray-Mane (#20) directly to the Gildergreen Plaza.",
+      "svg_d": "M 504,568 C 511.2,564.5 540.3,553.7 552.0,545.0 C 563.7,536.3 571.5,507.1 582.0,510.0 C 592.5,512.9 607.0,558.3 622.0,564.0 C 637.0,569.7 666.7,552.6 682.0,548.0 C 697.3,543.4 717.7,535.2 724.0,533.0",
+      "length_m": 327.9
+    },
+    {
+      "id": "PD-1",
+      "cls": "stair",
+      "name": "Central Water Stair & Dragonsreach High Bridge (#5 \u2192 G5 \u2192 #14 \u2192 #17 \u2192 G7 \u2192 #26)",
+      "pts": [
+        [
+          477,
+          143
+        ],
+        [
+          484,
+          220
+        ],
+        [
+          484,
+          327
+        ],
+        [
+          525,
+          408
+        ],
+        [
+          562,
+          495
+        ],
+        [
+          593,
+          558
+        ],
+        [
+          652,
+          616
+        ]
+      ],
+      "note": "100% unwheeled ceremonial spine climbing from Market Square through Arch G5 to the Gildergreen (#14) and up the High Bridge to Dragonsreach (#26).",
+      "svg_d": "M 717,717 C 717.4,713.1 723.6,649.2 724.0,640.0 C 724.4,630.8 722.0,542.4 724.0,533.0 C 726.0,523.6 761.1,460.4 765.0,452.0 C 768.9,443.6 798.6,372.5 802.0,365.0 C 805.4,357.5 828.5,308.1 833.0,302.0 C 837.5,295.9 889.0,246.9 892.0,244.0",
+      "length_m": 627.1
+    },
+    {
+      "id": "PD-2",
+      "cls": "stair",
+      "name": "Gildergreen \u2192 Jorrvaskr Ceremonial Stair (#14 \u2192 #16 \u2192 #18)",
+      "pts": [
+        [
+          484,
+          327
+        ],
+        [
+          538,
+          315
+        ],
+        [
+          595,
+          320
+        ],
+        [
+          652,
+          323
+        ]
+      ],
+      "note": "Iconic east-west pedestrian stair bridge connecting the Gildergreen Plaza past Heimskr's Alley (#16) straight to Jorrvaskr's front doors (#18).",
+      "svg_d": "M 724,533 C 726.7,533.6 772.5,544.6 778.0,545.0 C 783.5,545.4 829.3,540.4 835.0,540.0 C 840.7,539.6 889.1,537.1 892.0,537.0",
+      "length_m": 203.5
+    },
+    {
+      "id": "PD-3",
+      "cls": "funeral",
+      "name": "Arkay Funeral Procession Lane (#25 Chapel \u2192 G3 East Postern \u2192 EX-6 Barrow-Field)",
+      "pts": [
+        [
+          415,
+          488
+        ],
+        [
+          545,
+          425
+        ],
+        [
+          588,
+          285
+        ],
+        [
+          610,
+          214
+        ],
+        [
+          595,
+          86
+        ],
+        [
+          695,
+          85
+        ],
+        [
+          815,
+          95
+        ]
+      ],
+      "note": "Dedicated ceremonial funeral route linking the North Shadow Chapel of Arkay (#25) down through East Postern G3 directly to the Extramural Barrow-Field (EX-6)\u2014zero corpses carried through Market Square!",
+      "svg_d": "M 655,372 C 674.5,381.4 759.0,404.6 785.0,435.0 C 811.0,465.4 818.2,543.4 828.0,575.0 C 837.8,606.6 849.0,616.1 850.0,646.0 C 851.0,675.9 822.2,754.6 835.0,774.0 C 847.8,793.4 902.0,776.4 935.0,775.0 C 968.0,773.6 1037.0,766.5 1055.0,765.0",
+      "length_m": 857.5
+    }
+  ],
+  "script_assistant_cues": {
+    "anchors": {
+      "title": "Not a Diorama \u00b7 Turning 26 Game Buildings Into 26 Real District Anchors",
+      "shorts_hook": "If you just scale Skyrim's 26 Whiterun buildings up onto a giant hill, you don't get a real city\u2014you get 26 lonely cottages floating in a field.",
+      "shorts_script": "Here's the biggest trap when expanding a video-game city: treating it like a miniature diorama. In vanilla Skyrim, Whiterun has 26 named locations jammed inches apart. Stretch the hill 5.5 times for ten thousand real people, and suddenly Belethor's shop is seventy meters from the Market and Warmaiden's is nowhere near its waterwheel! Instead, we keep all 26 iconic landmarks\u2014but turn every single one into a real DISTRICT ANCHOR. Warmaiden's anchors the entire hydro-powered Smiths' Row; Bannered Mare becomes a grand courtyard coaching inn; Clan Battle-Born and Gray-Mane become rival walled estates\u2014and THEN the organic streets grow naturally between them!",
+      "doc_beat": "Reconstructing a believable city of 10,000 requires breaking free of raw video-game coordinate placement without ever breaking player recognition. On Layer 4A, every single one of Whiterun's 26 canonical landmarks is preserved\u20148 immovable skyline anchors keep the exact silhouette recognizable in two seconds, 14 landmarks evolve into street-fronting district anchors, and 4 strategic recategorizations solve genuine urban-planning contradictions grounded directly in Skyrim's own lore.",
+      "graphic_callout": "ALL 26 LANDMARKS PRESERVED: 8 Immovable Icons (Tier A) \u00b7 14 Evolved District Anchors (Tier B) \u00b7 4 Strategic Lore Shifts (Tier C)",
+      "comment_shield": "Toggle the 'Vanilla \u2192 Expanded Shift Arrows' overlay to see every single move transparently\u2014nothing changes arbitrarily, and every single one of the 26 original landmarks is accounted for!",
+      "discussion_prompt": "Which landmark upgrade excites you most\u2014turning Warmaiden's into a hydro-powered Smiths' Guild Row, or expanding Bannered Mare into a massive medieval coaching inn?"
+    },
+    "shifts": {
+      "title": "4 Smart Lore-Faithful Moves That Fix Vanilla Skyrim's City Planning",
+      "shorts_hook": "We moved or evolved four famous Whiterun landmarks\u2014and Skyrim's own lore actually PROVES why they belong there.",
+      "shorts_script": "We didn't move a single landmark randomly\u2014we let lore and physics vote. One: Hall of the Dead (#25) shifts back onto the permanently-shaded North Shadow Cliff\u2014natural cold-storage for 380 burials a year\u2014linked via East Postern G3 straight to an outside barrow-field! Two: Warmaiden's (#13) shifts 28 meters onto the rushing Forge Canal so Adrianne's trip-hammers run on real waterwheels! Three: Severio Pelagia's house (#4) becomes his urban Grain Counting-House tied to his farm outside! And four: Ysolda's house (#9) anchors our new South Freight Gate\u2014right where her Khajiit & Honningbrew trade caravans actually roll in!",
+      "doc_beat": "Good urban reconstruction respects lore as the brick and engineering as the mortar. Highlighting our Vanilla-to-Expanded Shift Vector map shows why four targeted adjustments transform Whiterun from a game level into a living capital: pairing Pelagia's townhouse with his outside grain estate, uniting Ysolda's merchant ambitions with the South Freight Gate, placing Warmaiden's onto hydraulic power, and giving a 10,000-resident city a hygienic cold-cliff Chapel of Arkay linked to extramural barrows.",
+      "graphic_callout": "4 STRATEGIC LORE UPGRADES: #25 Hall of Dead (Cold Cliff + G3 Barrows) \u00b7 #13 Warmaiden's (1.4 kW Canal) \u00b7 #4 Pelagia (Grain Office) \u00b7 #9 Ysolda (G2 Caravan Plaza)",
+      "comment_shield": "Notice how #23 Carlotta Valentia stays right at the top of West Tier Gate G4\u2014so the market produce seller walks her handcart straight down the ONLY wheeled ramp to Market Square!",
+      "discussion_prompt": "Putting Ysolda's merchant corner right above the new South Freight Gate where Honningbrew and Khajiit trade wagons arrive\u2014does that fit her character 100%?"
+    },
+    "districts": {
+      "title": "12 Living Wards \u00b7 Where 10,000 Residents Actually Live & Work",
+      "shorts_hook": "In vanilla Skyrim, Whiterun has three districts and seventy people. At real scale, our hill naturally divides into TWELVE distinct medieval neighborhoods.",
+      "shorts_script": "Once you lock all 26 landmarks as district anchors onto our terraced hillside, twelve real medieval wards snap right into focus\u2014totalling 8,000 residents inside the stone walls and 2,000 in the working suburbs outside! Up top sits the 250-person Royal Citadel. Below it, Wind District splits into the Sacred Gildergreen Plaza, the Companions' cliff spur, rival Patrician Clan Estates, and the cold North Shadow Crypts. Down in Plains: Smiths' Row on the western canal, sunny Breezehome artisan terraces, the Grand Market Arcade, and Ysolda's South Freight Ward!",
+      "doc_beat": "Zoning in a real medieval city wasn't drawn on a bureaucrat's grid\u2014it emerged organically from topography, water access, wind direction, and gate proximity. Layer 4A's 12 functional wards balance our 10,000-resident population budget (8,000 inside Rings 1\u20133, 2,000 across Ring 4's Stables Caravanserai, Southbridge Suburb, and Mill Valley) while setting exact density targets for our upcoming Burgage Housing layer.",
+      "graphic_callout": "10,000-RESIDENT ZONING: 8,000 Inside Walls (D1\u2013D9 \u00b7 44.7 ha) + 2,000 Extramural Valley (D10\u2013D12 \u00b7 42.6 ha) = 12 Living Wards",
+      "comment_shield": "Check the population sum right in the left panel: 250 + 350 + 300 + 1,550 + 50 + 950 + 2,150 + 1,500 + 900 = exactly 8,000 inner residents, plus 750 + 850 + 400 = exactly 2,000 extramural residents!",
+      "discussion_prompt": "Out of all 12 neighborhoods\u2014from the sunny SW Weavers' Terrace to the bustling Southbridge Suburb\u2014which Whiterun ward would you actually rent a house in?"
+    },
+    "streets": {
+      "title": "Emergent Streets \u00b7 Designing Roads FROM the Districts, Not Over Empty Dirt",
+      "shorts_hook": "You can't design a real city's streets until you know WHERE people are actually walking, shopping, smithing, and burying their dead.",
+      "shorts_script": "Watch how completely natural Whiterun's street network becomes once our 26 landmark anchors are locked in! Five wide Primary Avenues form the city's skeleton\u2014curving from Main Gate past Drunken Huntsman and Breezehome into Market Square, sweeping up the SE Windmill Switchback through South Gate Two, and winding up Gate Four past Carlotta's and Clan Gray-Mane to the Dragonsreach Hoist. Five secondary collector loops tie the smithies, inns, and rival Wind clans together\u2014plus a dedicated Funeral Lane that carries processions from the Hall of the Dead straight out East Postern G3 without ever crossing Market Square!",
+      "doc_beat": "True medieval streets weren't abstract lines drawn over bare terrain\u2014they were desire paths carved by commerce, craft, ceremony, and slope physics. By anchoring all 26 landmarks first, Layer 4A derives a clean three-tier organic street skeleton (Primary Avenues, District Collectors, and Ceremonial/Funeral Lanes) where every single turn hugs a real terrace bench, enters an actual gate, or opens into a real plaza.",
+      "graphic_callout": "EMERGENT STREET SKELETON: 5 Primary Avenues (Cream/Gold) \u00b7 5 District Collector Loops (Mint) \u00b7 2 Ceremonial Stairs (Red) \u00b7 1 Arkay Funeral Lane (Violet)",
+      "comment_shield": "Every single avenue respects Layer 4's <=7.6% heavy freight limit while preserving Skyrim's iconic curved Gate-to-Market boulevard and unwheeled Central Water Stair!",
+      "discussion_prompt": "Notice that dedicated violet Funeral Lane routing burials from the Hall of the Dead straight out East Postern G3\u2014should we line it with ancient Nordic cypress/pine avenues and stone cairns?"
+    },
+    "extramural": {
+      "title": "Beyond the Walls \u00b7 The Working Valley Economy (Ring 4)",
+      "shorts_hook": "A medieval city of 10,000 people doesn't stop at its stone gate\u2014twenty percent of the city lives and works in the valley outside.",
+      "shorts_script": "Walk outside Whiterun's walls in vanilla Skyrim and you see a stable and two tiny farms. In a real 10,000-resident hold capital, the Ring 4 palisade suburb outside the walls is where the heavy work happens! West of the Barbican sits the 1.4-hectare Stables Caravanserai and Khajiit trading meadow. South below Gate Two sprawls Southbridge Suburb\u2014home to teamsters, coopers, and lumber yards straddling our Twin-Arch Creek Bridge. Upstream sits protected Honningbrew Meadery, while downwind east sit the Windmills, 49-kilowatt gristmills, White River Timber Boom, barrow-field, and compost beds!",
+      "doc_beat": "Separating noisy, bulky, or land-hungry industries from the cramped walled hilltop is the hallmark of real European medieval towns. Layer 4A's six extramural anchors organize Ring 4's 2,000 suburban residents into clear functional hubs tied directly to our valley bridges, the protected Honningbrew watershed, and the White River energy corridor.",
+      "graphic_callout": "6 EXTRAMURAL ANCHORS: EX-1 Stables Caravanserai \u00b7 EX-2 Southbridge Suburb \u00b7 EX-3 Pelagia Farms \u00b7 EX-4 Honningbrew \u00b7 EX-5 Mills/Boom \u00b7 EX-6 Barrows/Shambles",
+      "comment_shield": "All 6 extramural hubs strictly obey Layer 3's 40-meter cleared defensive glacis right outside the main stone curtain wall!",
+      "discussion_prompt": "Should we give the Khajiit Caravan Meadow outside Whiterun Stables permanent timber pavilion posts where Ri'saad's tents pitch every month?"
+    }
+  }
+}
