@@ -3,8 +3,8 @@
   "layer": "Layer 4 \u00b7 Physical Assets & Urban Architecture (Clean POI Canvas \u2014 Ready for Asset #1)",
   "updated": "2026-12-16",
   "headline_metrics": {
-    "placed_physical_assets": 8,
-    "remaining_landmark_pois": 18,
+    "placed_physical_assets": 10,
+    "remaining_landmark_pois": 16,
     "total_planned_network_km": 0.0,
     "primary_carriageway_km": 0.0,
     "collector_and_pomerium_km": 0.0,
@@ -3968,6 +3968,851 @@
           "#7 East Guard Barracks"
         ]
       }
+    },
+    {
+      "id": "WR_D9_01_SouthGateFreightHub_Ysolda",
+      "name": "D9 South Freight Gate Hub, #9 Ysolda's Corner & AVE-G2-SOUTH (8 Civic/Trade Blocks \u00b7 24 HH)",
+      "landmark_anchor": "D9 South Freight Core (G2 \u2192 PLZ-G2 \u00b7 Places #9 Ysolda honestly!)",
+      "district": "D9",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "replaces_poi_nums": [
+        9
+      ],
+      "world_su": [
+        478.0,
+        -12.0
+      ],
+      "world_m": [
+        573.6,
+        -14.4,
+        64.9
+      ],
+      "ue5_cm": [
+        57360,
+        -1440,
+        6490
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "d9_south_freight_hub",
+        "building_count": 8,
+        "households_added": 26,
+        "residents_added": 130,
+        "freight_ave_width_m": 6.5,
+        "freight_ave_grade_pct": 5.9,
+        "pomerium_width_m": 6.0,
+        "layer2_upgrades": [
+          "SP-09S (PLZ-G2 Trough <=3.43 bar)",
+          "SP-09E (East Courtyard 2.89 bar)",
+          "SEW-D9-W lateral vault"
+        ],
+        "layer3_upgrades": [
+          "PAD-D9-NORTH (+70.5 m)",
+          "PAD-D9-SOUTH (+65.0 m)"
+        ]
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Fantasy Forest Village Kit + Sewers Modular Kit (LAYA DESIGN)",
+        "kitbash_notes": "Kitbash G2 Customs House, #9 Ysolda's 1-bay corner house, Factors' Exchange, Axle & Oat Hostel & Cooperage from Medieval Fantasy City Kit; use Fantasy Forest Village Kit timber barn/paddock bays for Transshipment Shed & Ox-Yard; Sewers Modular Kit for D9 Latrine & FLUME-D9 culvert."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_D9_Complete_Ward_Spec.html",
+      "buildings": [
+        {
+          "id": "D9-CUSTOMS",
+          "side": "gate_civic",
+          "kind": "customs_house",
+          "named_poi": null,
+          "name": "G2 South Gate Customs House, Axle-Weighbridge & Watch Post",
+          "social_tier": "Municipal Gate-Tax & Freight Inspection Post",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            454.0,
+            -34.0
+          ],
+          "w_m": 16.0,
+          "d_m": 11.0,
+          "h_m": 9.6,
+          "fill_hex": "#7f725b",
+          "stroke_hex": "#fff0bd",
+          "roof_hex": "#a88d42",
+          "role": "Flanks the inside of G2 Twin Gatehouses: every Honningbrew mead dray, Riverwood timber cart & grain wagon rolls over its stone axle-scale & octroi ledger booth before entering PLZ-G2.",
+          "fab_pack": "Medieval Fantasy City Kit (stone-base gate customs hall + weigh-beam awning)",
+          "z_m": 65.3,
+          "world_m": [
+            544.8,
+            -40.8,
+            65.3
+          ],
+          "ue5_cm": [
+            54480,
+            -4080,
+            6530
+          ]
+        },
+        {
+          "id": "D9-YSOLDA",
+          "side": "broker_core",
+          "kind": "broker_house",
+          "named_poi": 9,
+          "name": "#9 Ysolda's Caravan-Broker Corner (Modest Single-Bay House)",
+          "social_tier": "Ambitious Independent Young Merchant (Modest 1-Bay \u2014 NOT a Magnate!)",
+          "households": 2,
+          "residents": 10,
+          "world_su": [
+            504.0,
+            -4.0
+          ],
+          "w_m": 11.0,
+          "d_m": 10.0,
+          "h_m": 8.6,
+          "fill_hex": "#9c7544",
+          "stroke_hex": "#ffe89e",
+          "roof_hex": "#cfa846",
+          "role": "Scaled honestly to Ysolda's real lore standing: a tidy 1-bay timber-over-stone corner house & front sample-bench overlooking PLZ-G2 right where Riverwood, Honningbrew & Khajiit factors settle bills!",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay Nord timber townhouse + covered front porch & sample crates)",
+          "z_m": 65.2,
+          "world_m": [
+            604.8,
+            -4.8,
+            65.2
+          ],
+          "ue5_cm": [
+            60480,
+            -480,
+            6520
+          ]
+        },
+        {
+          "id": "D9-BROKERHALL",
+          "side": "broker_core",
+          "kind": "exchange",
+          "named_poi": null,
+          "name": "Southbridge Caravan Factors' Exchange & Bill-of-Lading Hall",
+          "social_tier": "Working Freight-Brokers' Counting House (4 Households \u00b7 ~20 Res)",
+          "households": 4,
+          "residents": 20,
+          "world_su": [
+            454.0,
+            -8.0
+          ],
+          "w_m": 15.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "fill_hex": "#856a4c",
+          "stroke_hex": "#f2dfb8",
+          "roof_hex": "#a88d42",
+          "role": "Ordinary timber-over-stone exchange hall on the west edge of PLZ-G2 where grain millers, Honningbrew teamsters & Whiterun buyers sign freight tallies and hire porters.",
+          "fab_pack": "Medieval Fantasy City Kit (2.5-story counting house + stone steps & notice board)",
+          "z_m": 65.1,
+          "world_m": [
+            544.8,
+            -9.6,
+            65.1
+          ],
+          "ue5_cm": [
+            54480,
+            -960,
+            6510
+          ]
+        },
+        {
+          "id": "D9-CARAVANSERAI",
+          "side": "west_trade",
+          "kind": "hostel",
+          "named_poi": null,
+          "name": "The Axle & Oat (Teamsters' Hostel, Cookshop & Dormitory)",
+          "social_tier": "Working-Class Wagoners' Inn (12 Lodging Households \u00b7 ~60 Res)",
+          "households": 12,
+          "residents": 60,
+          "world_su": [
+            442.0,
+            14.0
+          ],
+          "w_m": 24.0,
+          "d_m": 13.0,
+          "h_m": 9.8,
+          "fill_hex": "#8c5c42",
+          "stroke_hex": "#ffd4ad",
+          "roof_hex": "#a8823c",
+          "role": "Honest blue-collar teamsters' hostel paired with D9-OXYARD so arriving carters have cheap hot broth, straw bunks & dry tack-rooms right inside G2 without crowding the Bannered Mare!",
+          "fab_pack": "Medieval Fantasy City Kit (2.5-story hostel hall + overhanging timber gallery)",
+          "z_m": 70.0,
+          "world_m": [
+            530.4,
+            16.8,
+            70.0
+          ],
+          "ue5_cm": [
+            53040,
+            1680,
+            7000
+          ]
+        },
+        {
+          "id": "D9-OXYARD",
+          "side": "west_trade",
+          "kind": "ox_yard",
+          "named_poi": null,
+          "name": "D9 4-Oxen Unhitching & Dray-Staging Pen",
+          "social_tier": "Break-of-Bulk Freight Logistics Yard (Paired w/ SP-09S Trough)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            436.0,
+            -18.0
+          ],
+          "w_m": 18.0,
+          "d_m": 12.0,
+          "h_m": 3.4,
+          "fill_hex": "#5e634c",
+          "stroke_hex": "#c9d49c",
+          "roof_hex": "#6c5a3f",
+          "role": "Fenced stone-paved ox-pen & lean-to tack shed where rural farmers unhitch heavy 4-oxen rigs immediately inside G2 and transfer sacks onto pushcarts for the Market climb.",
+          "fab_pack": "Fantasy Forest Village Kit + Medieval Fantasy City Kit (timber paddock, water trough & fodder rack)",
+          "z_m": 65.3,
+          "world_m": [
+            523.2,
+            -21.6,
+            65.3
+          ],
+          "ue5_cm": [
+            52320,
+            -2160,
+            6530
+          ]
+        },
+        {
+          "id": "D9-WAGONSHED",
+          "side": "se_trade",
+          "kind": "transshipment",
+          "named_poi": null,
+          "name": "Municipal Bulk Transshipment Shed & Fodder/Salt Depot",
+          "social_tier": "Covered Break-of-Bulk Transfer Barn (SE of PLZ-G2)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            512.0,
+            -26.0
+          ],
+          "w_m": 22.0,
+          "d_m": 12.0,
+          "h_m": 8.8,
+          "fill_hex": "#755f46",
+          "stroke_hex": "#e8cfa0",
+          "roof_hex": "#8c723e",
+          "role": "Open-sided heavy timber freight barn shielding bulk grain sacks, oats, baled hay & firewood from snow/rain during wagon-to-handcart transshipment.",
+          "fab_pack": "Fantasy Forest Village Kit + Medieval Fantasy City Kit (open timber barn + stacked hay/barrels)",
+          "z_m": 65.5,
+          "world_m": [
+            614.4,
+            -31.2,
+            65.5
+          ],
+          "ue5_cm": [
+            61440,
+            -3120,
+            6550
+          ]
+        },
+        {
+          "id": "D9-COOPER-S",
+          "side": "east_trade",
+          "kind": "cooper_flats",
+          "named_poi": null,
+          "name": "Honningbrew Barrel-Inspection Yard & Cooper's Flats",
+          "social_tier": "Beverage-Trade Cooperage + Workers' Flats (8 Households \u00b7 ~40 Res)",
+          "households": 8,
+          "residents": 40,
+          "world_su": [
+            523.0,
+            -4.0
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 9.6,
+          "fill_hex": "#7d6247",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#9c823e",
+          "role": "Re-hoops leaky casks & inspects Honningbrew excise seals right beside the FLUME-D9 cascade wash-channel before barrels roll uphill to D8's Bonded Mead Vault.",
+          "fab_pack": "Medieval Fantasy City Kit (cooper workshop + upper timber flats + oak cask stacks)",
+          "z_m": 65.4,
+          "world_m": [
+            627.6,
+            -4.8,
+            65.4
+          ],
+          "ue5_cm": [
+            62760,
+            -480,
+            6540
+          ]
+        },
+        {
+          "id": "D9-LATRINE",
+          "side": "se_utility",
+          "kind": "latrine",
+          "named_poi": null,
+          "name": "G2 Teamsters' Public Flushing Latrines (Necessarium -> SEW-C)",
+          "social_tier": "Essential Gate-Yard Sanitation Utility",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            506.0,
+            -38.0
+          ],
+          "w_m": 9.0,
+          "d_m": 6.0,
+          "h_m": 4.2,
+          "fill_hex": "#527a8a",
+          "stroke_hex": "#9ef4ff",
+          "roof_hex": "#6a7d87",
+          "role": "Serves arriving caravan teamsters & G2 guards on the downwind SE edge, draining directly into Layer 2 SEW-C / SEW-D9-W strictly underground before DM-02!",
+          "fab_pack": "Medieval Fantasy City Kit (stone shell) + Sewers Modular Kit (flushing trench & iron grates)",
+          "z_m": 65.3,
+          "world_m": [
+            607.2,
+            -45.6,
+            65.3
+          ],
+          "ue5_cm": [
+            60720,
+            -4560,
+            6530
+          ]
+        }
+      ],
+      "infra": {
+        "ave_g2_south": {
+          "id": "AVE-G2-SOUTH",
+          "name": "South Freight Gate Primary Avenue (6.5 m Crowned Granite \u00b7 5.9% Grade)",
+          "width_m": 6.5,
+          "grade_pct": 5.9,
+          "pts_su": [
+            [
+              465.0,
+              -54.0
+            ],
+            [
+              472.0,
+              -24.0
+            ],
+            [
+              477.0,
+              -8.0
+            ],
+            [
+              477.0,
+              44.0
+            ]
+          ],
+          "note": "Continuous 6.5 m crowned granite freight spine climbing smoothly at 5.9% from G2 Twin Gatehouses across PLZ-G2 directly into D8's AVE-SOUTH!"
+        },
+        "d9_cross_lanes": [
+          {
+            "id": "LANE-D9-W",
+            "w_m": 4.8,
+            "pts_su": [
+              [
+                426.0,
+                26.0
+              ],
+              [
+                477.0,
+                26.0
+              ],
+              [
+                534.0,
+                26.0
+              ]
+            ],
+            "name": "D9 Upper Broker Cross-Lane (4.8 m)"
+          },
+          {
+            "id": "LANE-D9-E",
+            "w_m": 4.8,
+            "pts_su": [
+              [
+                477.0,
+                -14.0
+              ],
+              [
+                516.0,
+                -14.0
+              ],
+              [
+                536.0,
+                4.0
+              ]
+            ],
+            "name": "PLZ-G2 East Cooperage & Transshipment Lane"
+          }
+        ],
+        "pomerium_south_su": [
+          [
+            402.0,
+            -28.0
+          ],
+          [
+            464.0,
+            -47.0
+          ],
+          [
+            496.0,
+            -53.0
+          ],
+          [
+            550.0,
+            -9.0
+          ],
+          [
+            568.0,
+            38.0
+          ],
+          [
+            588.0,
+            88.0
+          ]
+        ],
+        "flume_d9_su": [
+          [
+            492.0,
+            50.0
+          ],
+          [
+            494.0,
+            12.0
+          ],
+          [
+            496.0,
+            -22.0
+          ],
+          [
+            497.0,
+            -59.0
+          ]
+        ],
+        "standpipes": [
+          {
+            "id": "SP-09S",
+            "xy": [
+              472.0,
+              -14.0
+            ],
+            "z_m": 64.9,
+            "pressure_bar": 3.44
+          },
+          {
+            "id": "SP-09E",
+            "xy": [
+              532.0,
+              26.0
+            ],
+            "z_m": 70.6,
+            "pressure_bar": 2.88
+          }
+        ],
+        "braziers_su": [
+          [
+            468.0,
+            -42.0
+          ],
+          [
+            472.0,
+            -8.0
+          ],
+          [
+            498.0,
+            -10.0
+          ],
+          [
+            472.0,
+            26.0
+          ],
+          [
+            532.0,
+            22.0
+          ],
+          [
+            430.0,
+            26.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WR_D9_02_TeamstersQuarter_ResidentialBlocks",
+      "name": "D9 Teamsters' & Caravan-Workers' Residential Blocks (7 Blocks \u00b7 156 HH \u00b7 D9 100% Complete!)",
+      "landmark_anchor": "D9 Residential Ring (Closes D9 @ 180 HH / 900 Res \u00b7 100%!)",
+      "district": "D9",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        480.0,
+        22.0
+      ],
+      "world_m": [
+        576.0,
+        26.4,
+        70.6
+      ],
+      "ue5_cm": [
+        57600,
+        2640,
+        7060
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "d9_residential_ring",
+        "building_count": 7,
+        "households_added": 154,
+        "residents_added": 770,
+        "d9_total_households": 180,
+        "d9_total_residents": 900
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit (stone plinths & courtyard cesspit vaults)",
+        "kitbash_notes": "Assemble 7 modular 3-story timber-over-stone teamster & worker courtyard blocks with 0.8 m stone fire party-walls around SP-09E & PLZ-G2."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_D9_Complete_Ward_Spec.html",
+      "buildings": [
+        {
+          "id": "D9-RES-NW1",
+          "side": "nw_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "D9 North-West Teamsters' Courtyard Row (5 \u00d7 3-Story Flats)",
+          "social_tier": "Wagoners, Wheelwright Hands & Granary Porters (26 HH \u00b7 ~130 Res)",
+          "households": 26,
+          "residents": 130,
+          "world_su": [
+            442.0,
+            36.0
+          ],
+          "w_m": 34.0,
+          "d_m": 12.0,
+          "h_m": 10.4,
+          "fill_hex": "#7d6048",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#9c823e",
+          "role": "Sits on D9's +70.5 m upper shelf directly below RT-1 & D8's Granary/Cartwright, divided by 2 stone fire party-walls.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story timber-over-stone tenements)",
+          "z_m": 70.6,
+          "world_m": [
+            530.4,
+            43.2,
+            70.6
+          ],
+          "ue5_cm": [
+            53040,
+            4320,
+            7060
+          ]
+        },
+        {
+          "id": "D9-RES-NW2",
+          "side": "nw_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "West Broker Alley Burgage Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Freight Clerks & Harness-Makers (24 HH \u00b7 ~120 Res)",
+          "households": 24,
+          "residents": 120,
+          "world_su": [
+            413.0,
+            22.0
+          ],
+          "w_m": 14.0,
+          "d_m": 30.0,
+          "h_m": 10.4,
+          "fill_hex": "#785d47",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#99803c",
+          "role": "Frames the D9/D7 western border cleanly across a 10.8 m cobbled service lane from The Axle & Oat hostel.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story burgage flats + stone fire party-wall)",
+          "z_m": 70.5,
+          "world_m": [
+            495.6,
+            26.4,
+            70.5
+          ],
+          "ue5_cm": [
+            49560,
+            2640,
+            7050
+          ]
+        },
+        {
+          "id": "D9-RES-SW1",
+          "side": "sw_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "SW Curtain Pomerium Flats (5 \u00d7 3-Story Flats)",
+          "social_tier": "Gate-Watch Families & Draymen (22 HH \u00b7 ~110 Res)",
+          "households": 22,
+          "residents": 110,
+          "world_su": [
+            414.0,
+            -10.0
+          ],
+          "w_m": 16.0,
+          "d_m": 24.0,
+          "h_m": 10.4,
+          "fill_hex": "#7a5f49",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#9c823e",
+          "role": "Preserves the unobstructed 6.0 m SW Curtain Pomerium while housing G2 watchmen & SW teamster families.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story flats + stone plinths)",
+          "z_m": 65.2,
+          "world_m": [
+            496.8,
+            -12.0,
+            65.2
+          ],
+          "ue5_cm": [
+            49680,
+            -1200,
+            6520
+          ]
+        },
+        {
+          "id": "D9-RES-NE1",
+          "side": "ne_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "East Cascade-Side Granary Workers' Row (5 \u00d7 3-Story Flats)",
+          "social_tier": "Mill-Flour Haulers & Excise Hands (24 HH \u00b7 ~120 Res)",
+          "households": 24,
+          "residents": 120,
+          "world_su": [
+            526.0,
+            39.0
+          ],
+          "w_m": 36.0,
+          "d_m": 12.0,
+          "h_m": 10.6,
+          "fill_hex": "#80634a",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Flanks D9's north-east +70.5 m terrace right below D8's RT-1 SE tenements and beside SP-09E East Courtyard Tap.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story timber-over-stone tenements)",
+          "z_m": 70.6,
+          "world_m": [
+            631.2,
+            46.8,
+            70.6
+          ],
+          "ue5_cm": [
+            63120,
+            4680,
+            7060
+          ]
+        },
+        {
+          "id": "D9-RES-E1",
+          "side": "east_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "SE Curtain Pomerium Courtyard Block (5 \u00d7 3-Story Flats)",
+          "social_tier": "Caravan Guards, Coopers' Hands & Porters (24 HH \u00b7 ~120 Res)",
+          "households": 24,
+          "residents": 120,
+          "world_su": [
+            549.0,
+            22.0
+          ],
+          "w_m": 14.5,
+          "d_m": 26.0,
+          "h_m": 10.6,
+          "fill_hex": "#755c47",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#99803c",
+          "role": "Backs cleanly onto the 6.0 m SE Pomerium linking G2 to G3, enclosing a sunny inner courtyard w/ shared oven & SP-09E.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story courtyard flats + 2 stone fire party-walls)",
+          "z_m": 70.8,
+          "world_m": [
+            658.8,
+            26.4,
+            70.8
+          ],
+          "ue5_cm": [
+            65880,
+            2640,
+            7080
+          ]
+        },
+        {
+          "id": "D9-RES-E2",
+          "side": "east_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "East Broker Courtyard Row Mid (4 \u00d7 3-Story Flats)",
+          "social_tier": "Broker Apprentices & Laundresses (18 HH \u00b7 ~90 Res)",
+          "households": 18,
+          "residents": 90,
+          "world_su": [
+            521.0,
+            16.0
+          ],
+          "w_m": 24.0,
+          "d_m": 12.0,
+          "h_m": 10.4,
+          "fill_hex": "#826549",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Faces SP-09E Courtyard Plaza (2.89 bar) with <25 m walk to water and quick access to #9 Ysolda's & PLZ-G2.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story burgage flats)",
+          "z_m": 70.4,
+          "world_m": [
+            625.2,
+            19.2,
+            70.4
+          ],
+          "ue5_cm": [
+            62520,
+            1920,
+            7040
+          ]
+        },
+        {
+          "id": "D9-RES-SE1",
+          "side": "se_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "Water-Gate East Porters' Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Transshipment Porters & Teamster Families (16 HH \u00b7 ~80 Res)",
+          "households": 16,
+          "residents": 80,
+          "world_su": [
+            539.0,
+            -10.0
+          ],
+          "w_m": 14.0,
+          "d_m": 16.0,
+          "h_m": 10.2,
+          "fill_hex": "#7d6148",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#9c823e",
+          "role": "Tucks cleanly inside the SE Curtain Pomerium just east of the Honningbrew Cooperage & north of the Transshipment Shed.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story timber townhouses)",
+          "z_m": 65.5,
+          "world_m": [
+            646.8,
+            -12.0,
+            65.5
+          ],
+          "ue5_cm": [
+            64680,
+            -1200,
+            6550
+          ]
+        }
+      ],
+      "infra": {
+        "fire_party_walls_su": [
+          [
+            [
+              436.0,
+              31.0
+            ],
+            [
+              436.0,
+              41.0
+            ]
+          ],
+          [
+            [
+              448.0,
+              31.0
+            ],
+            [
+              448.0,
+              41.0
+            ]
+          ],
+          [
+            [
+              407.0,
+              22.0
+            ],
+            [
+              419.0,
+              22.0
+            ]
+          ],
+          [
+            [
+              407.0,
+              -10.0
+            ],
+            [
+              421.0,
+              -10.0
+            ]
+          ],
+          [
+            [
+              520.0,
+              34.0
+            ],
+            [
+              520.0,
+              44.0
+            ]
+          ],
+          [
+            [
+              532.0,
+              34.0
+            ],
+            [
+              532.0,
+              44.0
+            ]
+          ],
+          [
+            [
+              543.0,
+              18.0
+            ],
+            [
+              555.0,
+              18.0
+            ]
+          ],
+          [
+            [
+              543.0,
+              26.0
+            ],
+            [
+              555.0,
+              26.0
+            ]
+          ]
+        ],
+        "east_courtyard_su": [
+          [
+            514.0,
+            22.0
+          ],
+          [
+            542.0,
+            22.0
+          ],
+          [
+            542.0,
+            33.0
+          ],
+          [
+            514.0,
+            33.0
+          ]
+        ]
+      }
     }
   ],
   "owned_fab_packs": [
@@ -4342,7 +5187,7 @@
       ],
       "anchor_role": "Royal Citadel Complex: Great Hall, Jarl's Chancery, Royal Barracks, Kitchen Undercroft, C1 15,000 m\u00b3 Siege Cistern & HOIST-1 Cliff Crane.",
       "why": "Immovable summit crown (+183 m). Preserves instant 2-second silhouette while expanding into a full fortress complex.",
-      "z_m": 168.0,
+      "z_m": 159.9,
       "shift_m": 4.6
     },
     {
@@ -4361,7 +5206,7 @@
       ],
       "anchor_role": "45 m Circular Stone Civic Plaza, Geothermal Root Basin (+4\u00b0C winter halo) & Wind District Urban Firebreak.",
       "why": "Immovable emotional heart of Whiterun\u2014anchors the entire Wind Plateau and Central Water Stair axis.",
-      "z_m": 95.2,
+      "z_m": 102.0,
       "shift_m": 0.0
     },
     {
@@ -4380,7 +5225,7 @@
       ],
       "anchor_role": "Companions' Martial Compound: Iconic upturned-skyship Mead Hall + fenced training tiltyard, armory, smithy-store & bunkhouses.",
       "why": "Immovable First Era landmark\u2014the oldest structure in Whiterun, predating the city walls themselves.",
-      "z_m": 107.6,
+      "z_m": 112.1,
       "shift_m": 0.0
     },
     {
@@ -4399,7 +5244,7 @@
       ],
       "anchor_role": "Ancient eagle-carved cliff forge + Underforge cavern, served by rear-cliff HOIST-2 (19 m ore/charcoal crane).",
       "why": "Immovable ancient relic embedded directly into the eastern granite escarpment.",
-      "z_m": 129.3,
+      "z_m": 136.7,
       "shift_m": 0.0
     },
     {
@@ -4418,7 +5263,7 @@
       ],
       "anchor_role": "4-Stage Western Barbican (7.87 ha \u00b7 568 m gauntlet: Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Courtyard \u2192 Twin Gatehouses).",
       "why": "Immovable iconic entry framing the documentary's opening approach sequence.",
-      "z_m": 67.5,
+      "z_m": 74.6,
       "shift_m": 0.0
     },
     {
@@ -4437,7 +5282,7 @@
       ],
       "anchor_role": "Grand Stepped Market Square (48\u00d736 m): Covered Cloth & Produce Shambles, Weigh-House, SP-06 Central Well & G2 Freight Receiving Apron.",
       "why": "Immovable economic heart where the Gate-to-Market Boulevard, G2 Freight Spine & Central Water Stair converge.",
-      "z_m": 81.8,
+      "z_m": 78.6,
       "shift_m": 0.0
     },
     {
@@ -4456,7 +5301,7 @@
       ],
       "anchor_role": "Cathedral-Infirmary Complex: Main Sanctuary, Pilgrims' Hospice, Healers' Wing & Geothermal Medicinal Herb Cloister.",
       "why": "Immovable ecclesiastical anchor facing the Gildergreen Plaza; evolves into Whiterun's 10,000-resident public hospital.",
-      "z_m": 98.9,
+      "z_m": 102.9,
       "shift_m": 0.0
     },
     {
@@ -4475,7 +5320,7 @@
       ],
       "anchor_role": "Stepped Speakers' Terrace & Public Debate Forum overlooking the Gildergreen water stairs.",
       "why": "Remains overlooking the Gildergreen plaza steps where Heimskr addresses passing crowds.",
-      "z_m": 108.0,
+      "z_m": 104.7,
       "shift_m": 19.7
     },
     {
@@ -4494,7 +5339,7 @@
       ],
       "anchor_role": "West Watch Garrison, Customs Assay Office & Gate Armoury fronting the Gate Forecourt and Pomerium Military Lane.",
       "why": "Pulled right against the Main Gate forecourt & northern Pomerium lane so 220 watchmen deploy instantly to G1 & the Barbican.",
-      "z_m": 57.1,
+      "z_m": 74.1,
       "shift_m": 19.6
     },
     {
@@ -4513,7 +5358,7 @@
       ],
       "anchor_role": "Flagship storefront of the entire Ironworkers', Farriers' & Wheelwrights' Row\u2014tapped directly into Layer 2's 1.4 kW Western Forge Canal waterwheels & FL-02 Slag Trap!",
       "why": "Shifted ~28 m west directly onto the rushing 10 L/s Forge Canal bank so Adrianne's bellows & trip-hammers run on real hydropower!",
-      "z_m": 55.3,
+      "z_m": 66.5,
       "shift_m": 34.8
     },
     {
@@ -4532,7 +5377,7 @@
       ],
       "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
       "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
-      "z_m": 64.7,
+      "z_m": 75.6,
       "shift_m": 39.2
     },
     {
@@ -4551,7 +5396,7 @@
       ],
       "anchor_role": "Flagship 2-story medieval burgage townhouse anchoring the Plains Artisan-Merchant Street\u2014narrow shop/front door on the street, deep backyard garden & cesspit vault.",
       "why": "Aligned cleanly to the main Gate-to-Market curve so it illustrates real medieval burgage plot density on camera.",
-      "z_m": 67.8,
+      "z_m": 76.0,
       "shift_m": 19.9
     },
     {
@@ -4565,13 +5410,13 @@
         84.3
       ],
       "xy": [
-        432.0,
-        128.0
+        441.0,
+        134.2
       ],
-      "anchor_role": "Anchors the West Market Covered Stone Arcade\u2014cloth merchants, haberdashers, pawnbrokers & import factors lining Market Square's western portico.",
-      "why": "Pulled 44 m north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!",
-      "z_m": 77.0,
-      "shift_m": 53.0
+      "anchor_role": "Anchors the West Market Covered Stone Arcade\u2014honest 10\u00d710 m double-bay merchant shop amidst cloth merchants, haberdashers & factors lining Market Square's western portico.",
+      "why": "Pulled north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!",
+      "z_m": 78.5,
+      "shift_m": 60.0
     },
     {
       "num": 8,
@@ -4584,13 +5429,13 @@
         74.1
       ],
       "xy": [
-        508.0,
-        102.0
+        519.0,
+        117.5
       ],
-      "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner\u2014steps from clean potable well SP-06 and south-gate herb deliveries.",
-      "why": "Tightened 28 m north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare.",
+      "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner\u2014honest 10\u00d710 m herb shop & cellar steps from clean potable well SP-06 and south-gate herb deliveries.",
+      "why": "Tightened north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare.",
       "z_m": 80.5,
-      "shift_m": 33.7
+      "shift_m": 54.7
     },
     {
       "num": 6,
@@ -4603,13 +5448,13 @@
         140.0
       ],
       "xy": [
-        545.0,
-        148.0
+        523.5,
+        152.5
       ],
-      "anchor_role": "Grand Galleria Coaching Inn & Ale-Hall anchoring Market Square East\u2014two-story timber gallery around a wagon courtyard, vaulted beer cellars & minstrel hall.",
+      "anchor_role": "Working 18\u00d716 m Stone-Base Coaching Inn & Ale-Hall anchoring Market Square East\u2014fronting the square with rear MEWS-E wagon courtyard & cellar trapdoor.",
       "why": "Faces directly onto Market Square East while its rear courtyard takes barrel deliveries straight off the G2 Freight Spur!",
-      "z_m": 95.4,
-      "shift_m": 13.2
+      "z_m": 80.5,
+      "shift_m": 37.9
     },
     {
       "num": 7,
@@ -4622,13 +5467,13 @@
         213.8
       ],
       "xy": [
-        610.1,
-        213.8
+        594.0,
+        200.5
       ],
-      "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the East Escarpment.",
-      "why": "Exact surveyed location locks cleanly onto the Plains-Wind Divider Wall and East Escarpment Ore Lane.",
-      "z_m": 98.0,
-      "shift_m": 0.0
+      "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the 6 m Pomerium Military Lane.",
+      "why": "Pulled cleanly inside the eastern curtain Pomerium clearing to lock the Plains-Wind Divider Wall and East Escarpment Ore Lane.",
+      "z_m": 84.9,
+      "shift_m": 25.1
     },
     {
       "num": 20,
@@ -4646,7 +5491,7 @@
       ],
       "anchor_role": "Walled Patrician Clan Compound (SE Wind): Main longhall, wool-guild counting rooms, servants' wing, private courtyard & garden facing Battle-Born across Wind Avenue.",
       "why": "Anchors the southern Wind District patrician terraces right between the Gildergreen and the G4 Wind Avenue.",
-      "z_m": 102.2,
+      "z_m": 105.5,
       "shift_m": 28.7
     },
     {
@@ -4665,7 +5510,7 @@
       ],
       "anchor_role": "Walled Patrician Clan Compound (NW Wind): Fortified stone-base manor, Imperial grain-contract offices, retainers' wing & private stables.",
       "why": "Anchors NW Wind on the high terrace opposite Gray-Mane\u2014physically dramatizing Whiterun's rival aristocratic halves.",
-      "z_m": 120.1,
+      "z_m": 120.3,
       "shift_m": 11.4
     },
     {
@@ -4684,7 +5529,7 @@
       ],
       "anchor_role": "Anchors the G4 Ramp-Head Merchant-Families' Terrace\u2014directly above West Tier Gate G4 so Carlotta wheels her produce handcart straight down to Market Square!",
       "why": "Lore-engineering synergy: puts the market produce vendor right at the top of the ONLY wheeled Plains-to-Wind ramp!",
-      "z_m": 105.2,
+      "z_m": 106.1,
       "shift_m": 15.3
     },
     {
@@ -4703,7 +5548,7 @@
       ],
       "anchor_role": "Anchors the Middle Wind Retainers' & Retired-Mercenaries' Row along the stepped cross-terrace lane between Carlotta's and Gray-Mane.",
       "why": "Connects seamlessly onto the new middle Wind District residential contour street.",
-      "z_m": 103.6,
+      "z_m": 105.8,
       "shift_m": 24.1
     },
     {
@@ -4722,7 +5567,7 @@
       ],
       "anchor_role": "Anchors the Upper Wind Retainers' & Guard-Officers' Terrace between Clan Battle-Born and Temple of Kynareth.",
       "why": "Steps naturally up the +116 m retaining bench (RT-4) facing the Temple cloister.",
-      "z_m": 101.7,
+      "z_m": 105.4,
       "shift_m": 35.7
     },
     {
@@ -4741,7 +5586,7 @@
       ],
       "anchor_role": "Anchors the small Clerics', Scribes' & Orators' Alley tucked along the east rim of the Gildergreen Plaza right below the Shrine of Talos.",
       "why": "Keeps Heimskr a 30-second walk from his Talos pulpit while framing the eastern plaza edge.",
-      "z_m": 110.6,
+      "z_m": 105.2,
       "shift_m": 13.1
     },
     {
@@ -4760,7 +5605,7 @@
       ],
       "anchor_role": "REPOSITIONED & EXPANDED: Chapel of Arkay & Rock-Cut Noble Crypts anchored into Layer 1's permanently-shaded North Shadow Cliff (natural cold-trap!), linked via a dedicated Funeral Lane out East Postern G3 to the Extramural Barrow-Field (350\u2013400 burials/yr!).",
       "why": "10,000 people generate ~380 burials/year\u2014far too many for a tiny inner cellar behind the Temple! The N/NW shadow cliff gives natural refrigeration while Postern G3 handles common burials strictly off the potable watershed.",
-      "z_m": 141.4,
+      "z_m": 141.5,
       "shift_m": 63.0
     },
     {
@@ -4779,7 +5624,7 @@
       ],
       "anchor_role": "RECATEGORIZED: No longer an isolated farmhouse inside the walls\u2014becomes Pelagia's Urban Townhouse & Grain Factor's Counting-House fronting the Market-to-G4 Avenue (paired with his working fields at Pelagia Farm outside!).",
       "why": "Reconciles vanilla lore (Severio owns Pelagia Farm outside yet lives inside Plains) with real medieval landholding\u2014wealthy estate farmers kept urban counting-houses right beside the market!",
-      "z_m": 89.9,
+      "z_m": 80.7,
       "shift_m": 40.5
     },
     {
@@ -4793,13 +5638,13 @@
         6.2
       ],
       "xy": [
-        498.0,
-        -8.0
+        504.0,
+        -4.0
       ],
-      "anchor_role": "EVOLVED ANCHOR: Anchors the South Freight Gate (G2) Broker & Foreign-Trade Plaza\u2014warehouses, spice/tusk factors & Ysolda's future merchant-house directly overlooking incoming Honningbrew, Riverwood & Khajiit trade drays!",
+      "anchor_role": "EVOLVED ANCHOR: Honest 11\u00d710 m single-bay aspiring broker's townhouse fronting PLZ-G2 South Freight Plaza\u2014steps from Customs Weigh-House, Broker Hall & incoming Khajiit/Honningbrew drays!",
       "why": "Matches Ysolda's exact lore arc (aspiring merchant trading with Khajiit caravans & wholesalers) right next to her canonical south-wall spot\u2014now activated by G2!",
-      "z_m": 69.0,
-      "shift_m": 21.2
+      "z_m": 65.2,
+      "shift_m": 23.3
     },
     {
       "num": 11,
@@ -4817,7 +5662,7 @@
       ],
       "anchor_role": "Anchors the quiet, sunlit SW Plains Weavers', Spinners' & Elders' Terrace\u2014tucked away from heavy G2 freight roar on the warmest south-facing winter-sun shelf of the entire bluff (Layer 1 solar map!).",
       "why": "Uses Layer 1's 60\u00b0N solar proof: elderly & textile workshops gravitate to the sunniest, wind-sheltered SW terrace overlooking the valley.",
-      "z_m": 65.8,
+      "z_m": 68.6,
       "shift_m": 21.0
     }
   ],
@@ -5364,11 +6209,11 @@
       "roof": "pitched_timber",
       "bow_r_m": 180,
       "treb_r_m": 0,
-      "z_m": 61.3,
+      "z_m": 61.6,
       "ue5_cm": [
         55752,
         -6444,
-        6130
+        6160
       ]
     },
     {
@@ -5482,11 +6327,11 @@
       "d_m": 11.0,
       "clear_m": 4.6,
       "ue5_cue": "Activated South Bastion freight arch (4.6 m wide x 4.4 m tall clearance) for 2-ton grain, mead & timber wagons.",
-      "z_m": 61.3,
+      "z_m": 61.6,
       "ue5_cm": [
         55752,
         -6444,
-        6130
+        6160
       ]
     },
     {

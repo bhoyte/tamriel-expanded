@@ -3,22 +3,22 @@
   "layer": "Layer 3 v4.1 \u00b7 Graded Site, Anti-Ant-Man Barbican, Illustrated Fortifications & UE5 Kit",
   "updated": "2026-12-15",
   "earthwork_metrics": {
-    "total_rock_and_earth_cut_m3": 3268325,
-    "total_retained_fill_m3": 490271,
-    "net_quarried_stone_surplus_m3": 2778054,
+    "total_rock_and_earth_cut_m3": 3333400,
+    "total_retained_fill_m3": 490833,
+    "net_quarried_stone_surplus_m3": 2842567,
     "raw_gentle_area_in_walls_ha": 18.8,
-    "graded_gentle_area_in_walls_ha": 30.5,
-    "buildable_gain_pct": 62.2
+    "graded_gentle_area_in_walls_ha": 30.7,
+    "buildable_gain_pct": 63.3
   },
   "headline_metrics": {
     "stone_curtain_perimeter_m": 2897.3,
     "retaining_terrace_walls_m": 2397.9,
     "outer_palisade_ditch_m": 2198.3,
     "raw_gentle_area_in_walls_ha": 18.8,
-    "graded_gentle_area_in_walls_ha": 30.5,
-    "buildable_gain_pct": 62.2,
-    "total_cut_m3": 3268325,
-    "total_fill_m3": 490271,
+    "graded_gentle_area_in_walls_ha": 30.7,
+    "buildable_gain_pct": 63.3,
+    "total_cut_m3": 3333400,
+    "total_fill_m3": 490833,
     "illustrated_structures_count": 27,
     "ue5_exports": [
       "pipeline/urban/ue5-layer3/Whiterun_L3_Graded_Heightmap_16bit.png",
@@ -1109,11 +1109,11 @@
       "roof": "pitched_timber",
       "bow_r_m": 180,
       "treb_r_m": 0,
-      "z_m": 61.3,
+      "z_m": 61.6,
       "ue5_cm": [
         55752,
         -6444,
-        6130
+        6160
       ]
     },
     {
@@ -1227,11 +1227,11 @@
       "d_m": 11.0,
       "clear_m": 4.6,
       "ue5_cue": "Activated South Bastion freight arch (4.6 m wide x 4.4 m tall clearance) for 2-ton grain, mead & timber wagons.",
-      "z_m": 61.3,
+      "z_m": 61.6,
       "ue5_cm": [
         55752,
         -6444,
-        6130
+        6160
       ]
     },
     {

@@ -676,7 +676,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div class="bar-group" id="viewBar">
       <button class="btn active" data-view="bluff">Walled City</button>
-      <button class="btn" data-view="market">#5 Market Close-Up</button>
+      <button class="btn" data-view="market">D8 Market &amp; D9 South</button>
+      <button class="btn" data-view="d9">D9 South Gate (#9)</button>
       <button class="btn" data-view="valley">Full Valley &amp; River</button>
       <button class="btn" data-view="hoists">Hoists &amp; Summit</button>
       <button class="btn script-btn" id="topScriptBtn">Script Studio</button>
@@ -763,11 +764,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div id="rightInspectorPane">
       <div class="card" id="inspector">
-        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D8 MARKET DISTRICT 100% COMPLETE · 8 ASSETS PLACED (1,500 / 1,500 RES)</div>
-        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Complete D8 Functional Vertical Slice Ready for UE5 &amp; Blender</div>
+        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D8 + D9 100% COMPLETE · 10 ASSETS PLACED (2,400 / 2,400 RES)</div>
+        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Grand Market (D8) + South Freight Gate &amp; #9 Ysolda (D9)</div>
         <div style="font-size:10.4px;color:#d2dfe5;line-height:1.4">
-          <b>#01–#08 Full District:</b> <b>300 households (1,500 residents · 100%)</b>, <b>5</b> named landmarks scaled honestly (<code>#5</code>, <code>#10</code>, <code>#8</code>, <code>#6</code>, <code>#7</code>), <b>6</b> Layer 2 cisterns (<code>81.1 m</code> max water walk), <b>6</b> vaulted sewers, <b>4</b> graded Layer 3 benches (<code>+70.5 → +84.5 m</code>), organic paved streets (<code>AVE-WEST</code>, <code>AVE-SOUTH 6.4%</code>, East/G3/Guild vennels) &amp; 14 night braziers!<br/>
-          <b>Export Kit:</b> <code>pipeline/urban/ue5-d8-vertical-slice/</code>
+          <b>#01–#08 District D8 (1,500 Res · 100%):</b> Complete Market Core, North Guild Terrace + Water-Stair, East Curtain Quarter (<code>#7</code>) &amp; South Wholesale Terrace.<br/>
+          <b>#09–#10 District D9 (900 Res · 100%):</b> <b>G2</b> Customs &amp; Axle-Scale, <b>#9 Ysolda's</b> modest 1-bay corner house, Factors' Exchange, <b>Axle &amp; Oat</b> Teamsters' Hostel + Ox-Yard, Transshipment Shed, Honningbrew Cooperage, <code>6.5 m</code> <b>AVE-G2-SOUTH (5.9%)</b>, <code>FLUME-D9</code> Water-Gate, <code>6.0 m</code> SE Pomerium, <code>SP-09S/E</code> &amp; <b>180 HH</b>!
         </div>
       </div>
       <div class="sec-h" id="rightModeH">Active Conveyance Breakdown</div>
@@ -792,9 +793,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="bot-right">
       <div class="sec-h" style="margin-top:0">Fab Kitbash &amp; UE5 Placement</div>
       <div style="font-size:9.6px;color:#cfdce2;line-height:1.34">
-        • <b>D8 Complete (#01–#08):</b> <code style="color:#9df7bf">300 HH / 1,500 Res (100%)</code> · <code style="color:#7ef4ff">5 Named POIs</code> · <code style="color:#ffd875">Organic Streets</code><br/>
-        • <b>Turnkey Vertical Slice:</b> <code>pipeline/urban/ue5-d8-vertical-slice/</code> (16-bit crop + CSV + Blender py)<br/>
-        • <b>Audit:</b> <code>81.1 m</code> max water walk (&lt;120 m limit) · <code>6</code> cisterns · <code>6</code> L2 sewers · <code>20</code> stone firewalls!
+        • <b>D8 + D9 Complete (#01–#10):</b> <code style="color:#9df7bf">480 HH / 2,400 Res (100%)</code> · <code style="color:#7ef4ff">6 Named POIs (#5–#10)</code><br/>
+        • <b>Freight Spine:</b> <code>G2 → PLZ-G2 (#9) → 5.9% Ave → D8 Granary → 6.4% Ramp → #5 Well</code>!<br/>
+        • <b>Full-Stack Lint:</b> <code>0</code> cross-layer issues across L1, L2, L3, L4A &amp; L4!
       </div>
     </div>
   </footer>
@@ -813,13 +814,14 @@ document.getElementById('kNet').textContent = `${(D.placed_assets || []).length}
 
 const VIEWS = {
   bluff:  { vb: [195, 55, 895, 920],    lbl: "Walled City Physical Assets & Remaining POIs" },
-  market: { vb: [540, 550, 368, 348],   lbl: "✓ District D8 Grand Market — 100% Complete Functional Vertical Slice (300 HH / 1,500 Res)" },
+  market: { vb: [540, 550, 368, 398],   lbl: "✓ Districts D8 + D9 Complete (480 HH / 2,400 Res · G2 → #9 Ysolda → #5 Market → G5)" },
+  d9:     { vb: [565, 745, 315, 235],   lbl: "✓ District D9 South Freight Gate & Caravan-Broker Ward (180 HH / 900 Res · #9 Ysolda & G2)" },
   valley: { vb: [0, 0, 1500, 1420],     lbl: "Full Valley Fortified Site, Hoists, Bridges & Timber Boom POI" },
   hoists: { vb: [440, 115, 645, 660],   lbl: "HOIST-1 (32 m) & HOIST-2 (19 m) Cliff Crane POIs & Summit" },
 };
 
 const MODE_INFO = {
-  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ District D8 100% Complete (8 Assets · 300 HH / 1,500 Res · Organic Streets · Turnkey UE5/Blender Vertical Slice Exported!)" },
+  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ Districts D8 + D9 100% Complete (10 Assets · 480 HH / 2,400 Res · G2 → #9 → #5 → G5 Freight Spine · Full-Stack Linted!)" },
   grades:  { title: "2 · Dark Blueprint Relief & Contour Check", sub: "High-contrast Layer 3 graded site & 10 m contours for evaluating physical asset footprints and slopes" },
   freight: { title: "3 · Mechanical Conveyance POIs (Hoists, Log Boom & Yards)", sub: "HOIST-1 (32 m, 22 t/d) · HOIST-2 (19 m, 6 t/d) · BOOM-1 Log Boom (45 t/d) · Turning Yards & Toll-Bars" },
   winter:  { title: "4 · Winter −15°C Snowmelt & Frozen River Context", sub: "Frozen White River & +4°C Geothermal Snowmelt Halo (steaming winter Market Conduit-Well!)" },
@@ -953,6 +955,75 @@ function drawPlacedAssets(gPlaced) {
   const isWinter = (state.mode === 'winter');
   (D.placed_assets || []).forEach(pa => {
     const px = sx(pa.world_su[0]), py = sy(pa.world_su[1]);
+    if (pa.id === 'WR_D9_01_SouthGateFreightHub_Ysolda' || pa.id === 'WR_D9_02_TeamstersQuarter_ResidentialBlocks') {
+      const inf = pa.infra || {};
+      if (inf.pomerium_south_su) {
+        const gPom = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(inf.pomerium_south_su), fill: 'none', stroke: '#232820', 'stroke-width': 5.8, 'stroke-linecap': 'round' }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_south_su), fill: 'none', stroke: '#cfc4aa', 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: 0.78 }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_south_su), fill: 'none', stroke: '#ffd875', 'stroke-width': 0.75, 'stroke-dasharray': '2.6 1.8' }, gPom);
+        gPom.addEventListener('click', () => inspect('ASSET #09 · POMERIUM-S', 'South/SE Curtain 6.0 m Military Lane', 'Unobstructed 6.0 m Stone Rampart Walk (SW Curtain → G2 → Water-Gate → G3)', 'Links G2 South Freight Gate straight up along the SE Curtain into D8\'s East Pomerium at G3 with zero private encroachment.', '#ffd875'));
+      }
+      if (inf.ave_g2_south) {
+        const ave = inf.ave_g2_south, wSu = ave.width_m / B.m_per_su;
+        const gA = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 2.2).toFixed(1), 'stroke-linecap': 'round' }, gA);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#ebe2cf', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round' }, gA);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#8c7a56', 'stroke-width': 0.8, 'stroke-dasharray': '3.5 2.5' }, gA);
+        gA.addEventListener('click', () => inspect('ASSET #09 · AVE-G2-SOUTH', ave.name, `True Width ${ave.width_m} m · Smooth ${ave.grade_pct}% Granite Climb`, ave.note, '#ffd875'));
+      }
+      (inf.d9_cross_lanes || []).forEach(l => {
+        const wSu = l.w_m / B.m_per_su;
+        el('polyline', { points: ptsStr(l.pts_su), fill: 'none', stroke: '#221e17', 'stroke-width': (wSu + 1.6).toFixed(1), 'stroke-linecap': 'round' }, gPlaced);
+        el('polyline', { points: ptsStr(l.pts_su), fill: 'none', stroke: '#dad0ba', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', opacity: 0.85 }, gPlaced);
+      });
+      if (inf.east_courtyard_su) {
+        el('polygon', { points: ptsStr(inf.east_courtyard_su), fill: 'rgba(214,204,184,0.34)', stroke: '#c9bfa6', 'stroke-width': 0.6, 'stroke-dasharray': '1.8 1.2' }, gPlaced);
+      }
+      if (inf.flume_d9_su) {
+        el('polyline', { points: ptsStr(inf.flume_d9_su), fill: 'none', stroke: '#183645', 'stroke-width': 3.2 }, gPlaced);
+        el('polyline', { points: ptsStr(inf.flume_d9_su), fill: 'none', stroke: '#35d4e8', 'stroke-width': 1.8, 'stroke-dasharray': '3.2 1.4' }, gPlaced);
+      }
+      const shortD9 = {
+        'D9-CUSTOMS': 'CUSTOMS', 'D9-YSOLDA': '#9 YSOLDA', 'D9-BROKERHALL': 'EXCHANGE',
+        'D9-CARAVANSERAI': 'AXLE & OAT', 'D9-OXYARD': 'OX-YARD', 'D9-WAGONSHED': 'WAGON SHED',
+        'D9-COOPER-S': 'COOPER (8)', 'D9-LATRINE': 'LATRINE',
+        'D9-RES-NW1': 'NW-TEAM (26)', 'D9-RES-NW2': 'W-ALLEY (24)', 'D9-RES-SW1': 'SW-POM (22)',
+        'D9-RES-NE1': 'NE-GRAN (24)', 'D9-RES-E1': 'E-POM (24)', 'D9-RES-E2': 'E-CRT (18)', 'D9-RES-SE1': 'SE-PORT (16)'
+      };
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        if (b.kind === 'ox_yard') {
+          el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 1.0, fill: 'rgba(94,99,76,0.58)', stroke: b.stroke_hex, 'stroke-width': 0.85, 'stroke-dasharray': '2.2 1.4' }, g);
+        } else {
+          el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.25 : 0.75 }, g);
+          if (bw >= bd) el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+          else el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        }
+        el('text', { y: 0.9, class: 'asset-lbl', fill: b.named_poi ? '#fff6cc' : '#eef5f8', style: `font-size:${b.named_poi ? '2.35px' : '1.95px'}` }, g).textContent = shortD9[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `DISTRICT D9 · ${b.id}`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Freight Link:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.named_poi ? '#ffd875' : '#9df0be'
+        ));
+      });
+      (inf.fire_party_walls_su || []).forEach(fw => el('line', { x1: sx(fw[0][0]), y1: sy(fw[0][1]), x2: sx(fw[1][0]), y2: sy(fw[1][1]), stroke: '#ff8a65', 'stroke-width': 1.05 }, gPlaced));
+      (inf.standpipes || []).forEach(sp => {
+        const gS = el('g', { class: 'node-click', transform: `translate(${sx(sp.xy[0])},${sy(sp.xy[1])})` }, gPlaced);
+        el('circle', { r: 2.0, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gS);
+        el('text', { y: -2.8, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:1.9px' }, gS).textContent = sp.id;
+        gS.addEventListener('click', () => inspect(`Layer 2 Standpipe · ${sp.id}`, `${sp.id} (District D9)`, `Fed by Castellum C3 (${sp.pressure_bar} bar) · Graded +${sp.z_m} m`, 'Provides frost-free pressurized water & fire suppression across D9 South Freight Gate & Teamsters\' Quarter.', '#7ef4ff'));
+      });
+      (inf.braziers_su || []).forEach(br => {
+        el('circle', { cx: sx(br[0]), cy: sy(br[1]), r: 1.4, fill: 'rgba(255,168,56,0.32)' }, gPlaced);
+        el('circle', { cx: sx(br[0]), cy: sy(br[1]), r: 0.7, fill: '#ffae42', stroke: '#1c1206', 'stroke-width': 0.35 }, gPlaced);
+      });
+      return;
+    }
     if (pa.id === 'WR_MKT_08_D8_Streets_WestStitch_VerticalSlice') {
       const inf = pa.infra || {};
       // Organic Paved Streets & Vennels emerging strictly in real negative spaces (drawn cleanly under buildings!)
@@ -1797,6 +1868,7 @@ function syncUI() {
       <div class="leg-row"><span class="leg-sw" style="background:#5f6c78;border:1.2px solid #9ef4ff"></span> #06 East Curtain Quarter, #7 Barracks, 6 m Pomerium, ASH-1 &amp; 104 HH</div>
       <div class="leg-row"><span class="leg-sw" style="background:#9c7e4c;border:1.2px solid #fff0bd"></span> #07 South Wholesale Terrace, 6.4% Paved AVE-SOUTH, Granary &amp; 84 HH</div>
       <div class="leg-row"><span class="leg-sw" style="background:#ebe2cf;border:1.2px solid #ffae42"></span> #08 Organic Streets, West D7 Stitch (+12 HH = 1,500) &amp; 14 Braziers</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#9c7544;border:1.2px solid #ffe89e"></span> #09–#10 District D9 Complete (G2 Customs, #9 Ysolda, 5.9% Ave &amp; 180 HH)</div>
       <div class="leg-row"><span class="leg-sw" style="background:#d6ccb8;border:1.5px solid #1d1a14"></span> Layer 3 Graded Stone Plazas, Walls, Bridges &amp; Barbican</div>
       <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoist Points (HOIST-1 32m / HOIST-2 19m) &amp; BOOM-1</div>
       <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.85);border:1.4px dashed #7ef4ff"></span> Remaining POIs: Tier A Cyan · <span style="color:#ffe099">B Gold</span> · <span style="color:#ffb4a8">C Coral</span></div>

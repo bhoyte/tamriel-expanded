@@ -282,6 +282,8 @@ def build_layer2() -> dict:
         ("SP-07", "Plains SE Terrace & Courtyard Standpipe", "C3", [545,  85], z_at(545, 85)),
         ("SP-08", "Plains Central Spine Standpipe",   "C3", [385, 115], z_at(385, 115)),
         ("SP-09", "Plains Gate-Ward Standpipe",       "C3", [285, 138], z_at(285, 138)),
+        ("SP-09S", "D9 South Gate Broker Plaza Trough", "C3", [472, -14], z_at(472, -14)),
+        ("SP-09E", "D9 East Teamsters' Courtyard Tap",  "C3", [532,  26], z_at(532,  26)),
         ("SP-10", "Plains SW Quarter Standpipe",      "C3", [340,  40], z_at(340,  40)),
         ("SP-11", "SW Apron & Stables Standpipe",     "C4", [105, -20], z_at(105, -20)),
         ("SP-12", "South Lower Town Fountain",        "C4", [380, -210], z_at(380, -210)),
@@ -411,6 +413,15 @@ def build_layer2() -> dict:
             "invert_start_m": 81.5, "invert_end_m": 75.2,
             "pts": [[426, 206], [462, 200], [478, 182], [485, 140]],
             "role": "Captures Guildhall & Upper Merchant Townhouse roof runoff, Water-Stair splash-drainage & Zenithar fountain overflow cleanly behind RT-2 into SEW-C (2.8–3.3 m underground)."
+        },
+        {
+            "id": "SEW-D9-W", "name": "D9 South Gate & Teamsters' Quarter Lateral Vault",
+            "cross_section": "0.8 m × 1.1 m stone drain beneath PLZ-G2, Ox-Yard & D9 Teamsters' Row",
+            "grade_pct": "2.6% continuous gravity drain into SEW-C",
+            "velocity_ms": 1.15,
+            "invert_start_m": 67.2, "invert_end_m": 46.0,
+            "pts": [[424, 34], [434, -8], [472, -26], [512, -20]],
+            "role": "Captures D9 Teamsters' Hostel wash, ox-yard runoff, G2 Customs yard storm grates & D9 Necessarium latrine flush straight into SEW-C strictly underground."
         },
         {
             "id": "SEW-W", "name": "West Gate-Ward & Smiths' Runoff Trunk",
@@ -1040,7 +1051,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="brand">
       <span class="tag">Layer 2 v2.1 · Water, Sewers &amp; Waste</span>
       <h1>Whiterun · Infrastructure &amp; Script Studio</h1>
-      <span class="sub">32 L/s Spring · 4 Castella · 17 Standpipes · 9 Vaulted Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
+      <span class="sub">32 L/s Spring · 4 Castella · 19 Standpipes · 10 Vaulted Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
     </div>
     <div class="bar-group" id="viewBar">
       <button class="btn active" data-view="valley">Full Watershed</button>
@@ -1061,7 +1072,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="sec-h">Layer 2 Engineering Modes</div>
     <button class="mode-btn active" data-mode="master">
       <div class="m-t">1 · Master Watershed &amp; 4 Circuits</div>
-      <div class="m-d">32 L/s spring, 4 Castella, 17 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
+      <div class="m-d">32 L/s spring, 4 Castella, 19 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
     </button>
     <button class="mode-btn" data-mode="quality">
       <div class="m-t">2 · Water Quality Governance (4-Tier)</div>
@@ -1081,7 +1092,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </button>
     <button class="mode-btn sewer-mode" data-mode="sewers">
       <div class="m-t" style="color:#f5a6e0">6 · Sub-Surface Vaulted Sewers (X-Ray)</div>
-      <div class="m-d">9 vaulted stone trunks/laterals, 4 bedrock drop-manholes (DM-01..04), twice-daily flushing sluices &amp; Honningbrew-safe contour interceptor.</div>
+      <div class="m-d">10 vaulted stone trunks/laterals, 4 bedrock drop-manholes (DM-01..04), twice-daily flushing sluices &amp; Honningbrew-safe contour interceptor.</div>
     </button>
     <button class="mode-btn sewer-mode" data-mode="waste">
       <div class="m-t" style="color:#f5b76e">7 · Municipal Waste &amp; Circular Economy</div>
@@ -1094,7 +1105,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="sec-h">Infrastructure Overlays</div>
     <label class="chk-row"><input type="checkbox" checked data-ov="contours" /> Layer 1 Contours &amp; Bluff Rim</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 17 Standpipes</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 19 Standpipes</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="cascades" /> Open Cascades, Forked Creek &amp; Hydropower</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="sewerNet" /> Sub-Surface Sewer Vaults &amp; Drop-Manholes</label>
     <label class="chk-row"><input type="checkbox" data-ov="wasteNet" /> 5-Stream Waste Facilities &amp; Gong-Farmer Routes</label>
@@ -1695,7 +1706,7 @@ function renderRightPanels() {
   const mh = document.getElementById('rightModeH');
 
   if (state.mode === 'sewers') {
-    mh.textContent = '9 Vaulted Sewer Trunks & Laterals (Verified Gravity)';
+    mh.textContent = '10 Vaulted Sewer Trunks & Laterals (Verified Gravity)';
     mp.innerHTML = SEW.trunks.map(t => `
       <div style="margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #293640">
         <div style="display:flex;justify-content:space-between;font-size:10.8px;font-weight:700;color:#f5a6e0"><span>${t.id} · ${t.name.split(' ')[0]}</span><span>inv ${t.invert_start_m}→${t.invert_end_m}m</span></div>

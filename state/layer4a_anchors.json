@@ -484,7 +484,7 @@
       ],
       "anchor_role": "Royal Citadel Complex: Great Hall, Jarl's Chancery, Royal Barracks, Kitchen Undercroft, C1 15,000 m\u00b3 Siege Cistern & HOIST-1 Cliff Crane.",
       "why": "Immovable summit crown (+183 m). Preserves instant 2-second silhouette while expanding into a full fortress complex.",
-      "z_m": 168.0,
+      "z_m": 159.9,
       "shift_m": 4.6
     },
     {
@@ -503,7 +503,7 @@
       ],
       "anchor_role": "45 m Circular Stone Civic Plaza, Geothermal Root Basin (+4\u00b0C winter halo) & Wind District Urban Firebreak.",
       "why": "Immovable emotional heart of Whiterun\u2014anchors the entire Wind Plateau and Central Water Stair axis.",
-      "z_m": 95.2,
+      "z_m": 102.0,
       "shift_m": 0.0
     },
     {
@@ -522,7 +522,7 @@
       ],
       "anchor_role": "Companions' Martial Compound: Iconic upturned-skyship Mead Hall + fenced training tiltyard, armory, smithy-store & bunkhouses.",
       "why": "Immovable First Era landmark\u2014the oldest structure in Whiterun, predating the city walls themselves.",
-      "z_m": 107.6,
+      "z_m": 112.1,
       "shift_m": 0.0
     },
     {
@@ -541,7 +541,7 @@
       ],
       "anchor_role": "Ancient eagle-carved cliff forge + Underforge cavern, served by rear-cliff HOIST-2 (19 m ore/charcoal crane).",
       "why": "Immovable ancient relic embedded directly into the eastern granite escarpment.",
-      "z_m": 129.3,
+      "z_m": 136.7,
       "shift_m": 0.0
     },
     {
@@ -560,7 +560,7 @@
       ],
       "anchor_role": "4-Stage Western Barbican (7.87 ha \u00b7 568 m gauntlet: Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Courtyard \u2192 Twin Gatehouses).",
       "why": "Immovable iconic entry framing the documentary's opening approach sequence.",
-      "z_m": 67.5,
+      "z_m": 74.6,
       "shift_m": 0.0
     },
     {
@@ -579,7 +579,7 @@
       ],
       "anchor_role": "Grand Stepped Market Square (48\u00d736 m): Covered Cloth & Produce Shambles, Weigh-House, SP-06 Central Well & G2 Freight Receiving Apron.",
       "why": "Immovable economic heart where the Gate-to-Market Boulevard, G2 Freight Spine & Central Water Stair converge.",
-      "z_m": 81.8,
+      "z_m": 78.6,
       "shift_m": 0.0
     },
     {
@@ -598,7 +598,7 @@
       ],
       "anchor_role": "Cathedral-Infirmary Complex: Main Sanctuary, Pilgrims' Hospice, Healers' Wing & Geothermal Medicinal Herb Cloister.",
       "why": "Immovable ecclesiastical anchor facing the Gildergreen Plaza; evolves into Whiterun's 10,000-resident public hospital.",
-      "z_m": 98.9,
+      "z_m": 102.9,
       "shift_m": 0.0
     },
     {
@@ -617,7 +617,7 @@
       ],
       "anchor_role": "Stepped Speakers' Terrace & Public Debate Forum overlooking the Gildergreen water stairs.",
       "why": "Remains overlooking the Gildergreen plaza steps where Heimskr addresses passing crowds.",
-      "z_m": 108.0,
+      "z_m": 104.7,
       "shift_m": 19.7
     },
     {
@@ -636,7 +636,7 @@
       ],
       "anchor_role": "West Watch Garrison, Customs Assay Office & Gate Armoury fronting the Gate Forecourt and Pomerium Military Lane.",
       "why": "Pulled right against the Main Gate forecourt & northern Pomerium lane so 220 watchmen deploy instantly to G1 & the Barbican.",
-      "z_m": 57.1,
+      "z_m": 74.1,
       "shift_m": 19.6
     },
     {
@@ -655,7 +655,7 @@
       ],
       "anchor_role": "Flagship storefront of the entire Ironworkers', Farriers' & Wheelwrights' Row\u2014tapped directly into Layer 2's 1.4 kW Western Forge Canal waterwheels & FL-02 Slag Trap!",
       "why": "Shifted ~28 m west directly onto the rushing 10 L/s Forge Canal bank so Adrianne's bellows & trip-hammers run on real hydropower!",
-      "z_m": 55.3,
+      "z_m": 66.5,
       "shift_m": 34.8
     },
     {
@@ -674,7 +674,7 @@
       ],
       "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
       "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
-      "z_m": 64.7,
+      "z_m": 75.6,
       "shift_m": 39.2
     },
     {
@@ -693,7 +693,7 @@
       ],
       "anchor_role": "Flagship 2-story medieval burgage townhouse anchoring the Plains Artisan-Merchant Street\u2014narrow shop/front door on the street, deep backyard garden & cesspit vault.",
       "why": "Aligned cleanly to the main Gate-to-Market curve so it illustrates real medieval burgage plot density on camera.",
-      "z_m": 67.8,
+      "z_m": 76.0,
       "shift_m": 19.9
     },
     {
@@ -707,13 +707,13 @@
         84.3
       ],
       "xy": [
-        432.0,
-        128.0
+        441.0,
+        134.2
       ],
-      "anchor_role": "Anchors the West Market Covered Stone Arcade\u2014cloth merchants, haberdashers, pawnbrokers & import factors lining Market Square's western portico.",
-      "why": "Pulled 44 m north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!",
-      "z_m": 77.0,
-      "shift_m": 53.0
+      "anchor_role": "Anchors the West Market Covered Stone Arcade\u2014honest 10\u00d710 m double-bay merchant shop amidst cloth merchants, haberdashers & factors lining Market Square's western portico.",
+      "why": "Pulled north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!",
+      "z_m": 78.5,
+      "shift_m": 60.0
     },
     {
       "num": 8,
@@ -726,13 +726,13 @@
         74.1
       ],
       "xy": [
-        508.0,
-        102.0
+        519.0,
+        117.5
       ],
-      "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner\u2014steps from clean potable well SP-06 and south-gate herb deliveries.",
-      "why": "Tightened 28 m north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare.",
+      "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner\u2014honest 10\u00d710 m herb shop & cellar steps from clean potable well SP-06 and south-gate herb deliveries.",
+      "why": "Tightened north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare.",
       "z_m": 80.5,
-      "shift_m": 33.7
+      "shift_m": 54.7
     },
     {
       "num": 6,
@@ -745,13 +745,13 @@
         140.0
       ],
       "xy": [
-        545.0,
-        148.0
+        523.5,
+        152.5
       ],
-      "anchor_role": "Grand Galleria Coaching Inn & Ale-Hall anchoring Market Square East\u2014two-story timber gallery around a wagon courtyard, vaulted beer cellars & minstrel hall.",
+      "anchor_role": "Working 18\u00d716 m Stone-Base Coaching Inn & Ale-Hall anchoring Market Square East\u2014fronting the square with rear MEWS-E wagon courtyard & cellar trapdoor.",
       "why": "Faces directly onto Market Square East while its rear courtyard takes barrel deliveries straight off the G2 Freight Spur!",
-      "z_m": 95.4,
-      "shift_m": 13.2
+      "z_m": 80.5,
+      "shift_m": 37.9
     },
     {
       "num": 7,
@@ -764,13 +764,13 @@
         213.8
       ],
       "xy": [
-        610.1,
-        213.8
+        594.0,
+        200.5
       ],
-      "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the East Escarpment.",
-      "why": "Exact surveyed location locks cleanly onto the Plains-Wind Divider Wall and East Escarpment Ore Lane.",
-      "z_m": 98.0,
-      "shift_m": 0.0
+      "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the 6 m Pomerium Military Lane.",
+      "why": "Pulled cleanly inside the eastern curtain Pomerium clearing to lock the Plains-Wind Divider Wall and East Escarpment Ore Lane.",
+      "z_m": 84.9,
+      "shift_m": 25.1
     },
     {
       "num": 20,
@@ -788,7 +788,7 @@
       ],
       "anchor_role": "Walled Patrician Clan Compound (SE Wind): Main longhall, wool-guild counting rooms, servants' wing, private courtyard & garden facing Battle-Born across Wind Avenue.",
       "why": "Anchors the southern Wind District patrician terraces right between the Gildergreen and the G4 Wind Avenue.",
-      "z_m": 102.2,
+      "z_m": 105.5,
       "shift_m": 28.7
     },
     {
@@ -807,7 +807,7 @@
       ],
       "anchor_role": "Walled Patrician Clan Compound (NW Wind): Fortified stone-base manor, Imperial grain-contract offices, retainers' wing & private stables.",
       "why": "Anchors NW Wind on the high terrace opposite Gray-Mane\u2014physically dramatizing Whiterun's rival aristocratic halves.",
-      "z_m": 120.1,
+      "z_m": 120.3,
       "shift_m": 11.4
     },
     {
@@ -826,7 +826,7 @@
       ],
       "anchor_role": "Anchors the G4 Ramp-Head Merchant-Families' Terrace\u2014directly above West Tier Gate G4 so Carlotta wheels her produce handcart straight down to Market Square!",
       "why": "Lore-engineering synergy: puts the market produce vendor right at the top of the ONLY wheeled Plains-to-Wind ramp!",
-      "z_m": 105.2,
+      "z_m": 106.1,
       "shift_m": 15.3
     },
     {
@@ -845,7 +845,7 @@
       ],
       "anchor_role": "Anchors the Middle Wind Retainers' & Retired-Mercenaries' Row along the stepped cross-terrace lane between Carlotta's and Gray-Mane.",
       "why": "Connects seamlessly onto the new middle Wind District residential contour street.",
-      "z_m": 103.6,
+      "z_m": 105.8,
       "shift_m": 24.1
     },
     {
@@ -864,7 +864,7 @@
       ],
       "anchor_role": "Anchors the Upper Wind Retainers' & Guard-Officers' Terrace between Clan Battle-Born and Temple of Kynareth.",
       "why": "Steps naturally up the +116 m retaining bench (RT-4) facing the Temple cloister.",
-      "z_m": 101.7,
+      "z_m": 105.4,
       "shift_m": 35.7
     },
     {
@@ -883,7 +883,7 @@
       ],
       "anchor_role": "Anchors the small Clerics', Scribes' & Orators' Alley tucked along the east rim of the Gildergreen Plaza right below the Shrine of Talos.",
       "why": "Keeps Heimskr a 30-second walk from his Talos pulpit while framing the eastern plaza edge.",
-      "z_m": 110.6,
+      "z_m": 105.2,
       "shift_m": 13.1
     },
     {
@@ -902,7 +902,7 @@
       ],
       "anchor_role": "REPOSITIONED & EXPANDED: Chapel of Arkay & Rock-Cut Noble Crypts anchored into Layer 1's permanently-shaded North Shadow Cliff (natural cold-trap!), linked via a dedicated Funeral Lane out East Postern G3 to the Extramural Barrow-Field (350\u2013400 burials/yr!).",
       "why": "10,000 people generate ~380 burials/year\u2014far too many for a tiny inner cellar behind the Temple! The N/NW shadow cliff gives natural refrigeration while Postern G3 handles common burials strictly off the potable watershed.",
-      "z_m": 141.4,
+      "z_m": 141.5,
       "shift_m": 63.0
     },
     {
@@ -921,7 +921,7 @@
       ],
       "anchor_role": "RECATEGORIZED: No longer an isolated farmhouse inside the walls\u2014becomes Pelagia's Urban Townhouse & Grain Factor's Counting-House fronting the Market-to-G4 Avenue (paired with his working fields at Pelagia Farm outside!).",
       "why": "Reconciles vanilla lore (Severio owns Pelagia Farm outside yet lives inside Plains) with real medieval landholding\u2014wealthy estate farmers kept urban counting-houses right beside the market!",
-      "z_m": 89.9,
+      "z_m": 80.7,
       "shift_m": 40.5
     },
     {
@@ -935,13 +935,13 @@
         6.2
       ],
       "xy": [
-        498.0,
-        -8.0
+        504.0,
+        -4.0
       ],
-      "anchor_role": "EVOLVED ANCHOR: Anchors the South Freight Gate (G2) Broker & Foreign-Trade Plaza\u2014warehouses, spice/tusk factors & Ysolda's future merchant-house directly overlooking incoming Honningbrew, Riverwood & Khajiit trade drays!",
+      "anchor_role": "EVOLVED ANCHOR: Honest 11\u00d710 m single-bay aspiring broker's townhouse fronting PLZ-G2 South Freight Plaza\u2014steps from Customs Weigh-House, Broker Hall & incoming Khajiit/Honningbrew drays!",
       "why": "Matches Ysolda's exact lore arc (aspiring merchant trading with Khajiit caravans & wholesalers) right next to her canonical south-wall spot\u2014now activated by G2!",
-      "z_m": 69.0,
-      "shift_m": 21.2
+      "z_m": 65.2,
+      "shift_m": 23.3
     },
     {
       "num": 11,
@@ -959,7 +959,7 @@
       ],
       "anchor_role": "Anchors the quiet, sunlit SW Plains Weavers', Spinners' & Elders' Terrace\u2014tucked away from heavy G2 freight roar on the warmest south-facing winter-sun shelf of the entire bluff (Layer 1 solar map!).",
       "why": "Uses Layer 1's 60\u00b0N solar proof: elderly & textile workshops gravitate to the sunniest, wind-sheltered SW terrace overlooking the valley.",
-      "z_m": 65.8,
+      "z_m": 68.6,
       "shift_m": 21.0
     }
   ],
@@ -971,7 +971,7 @@
         107.0,
         -25.0
       ],
-      "z_m": 4.7,
+      "z_m": 7.6,
       "district": "D10",
       "role": "1.4 ha western break-of-bulk depot, coaching inns, horse-traders & designated Khajiit Caravan fairground outside the Western Barbican."
     },
@@ -982,7 +982,7 @@
         465.0,
         -145.0
       ],
-      "z_m": 20.1,
+      "z_m": 22.1,
       "district": "D11",
       "role": "Working suburb straddling Twin-Arch Bridge BR-1 and the G2 Freight Switchback\u2014coopers, wheelwrights, ale-houses, teamsters & pre-dawn gong-farmer yards."
     },
@@ -993,7 +993,7 @@
         108.0,
         -435.0
       ],
-      "z_m": 13.1,
+      "z_m": 20.6,
       "district": "D10",
       "role": "Severio Pelagia's working wheat & cabbage farm on Layer 1's prime flat SW alluvial loam, directly linked to his urban counting-house (#4)."
     },
@@ -1004,7 +1004,7 @@
         781.0,
         -454.0
       ],
-      "z_m": 26.7,
+      "z_m": 34.1,
       "district": "D12",
       "role": "Iconic commercial meadery strictly upstream of all sewers & tanneries, shipping casks north across BR-1 into G2 South Freight Gate."
     },
@@ -1015,7 +1015,7 @@
         695.0,
         -125.0
       ],
-      "z_m": 30.0,
+      "z_m": 37.4,
       "district": "D11",
       "role": "Industrial energy & lumber corridor uniting the SE Windmills, 49 kW White River gristmills & Riverwood Log Catch-Boom (BOOM-1)."
     },
@@ -1026,7 +1026,7 @@
         815.0,
         95.0
       ],
-      "z_m": 41.8,
+      "z_m": 49.3,
       "district": "D12",
       "role": "Common cemetery barrows outside Postern G3 (paired with Hall of the Dead #25) + downwind SE Shambles, Tannery & 3.8 ha NE Compost Windrows."
     }

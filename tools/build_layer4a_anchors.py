@@ -34,7 +34,8 @@ Y0, Y1 = -560, 860
 SPAN_X = X1 - X0
 SPAN_Y = Y1 - Y0
 M_PER_SU = 1.20
-DATUM_SU = 6.2
+DATUM_SU = 0.0  # Unified vertical datum across Layers 1, 2, 3, 4A & 4!
+L3_HM_PNG = ROOT / "pipeline" / "urban" / "ue5-layer3" / "Whiterun_L3_Graded_Heightmap_16bit.png"
 
 
 def su_to_svg(x: float, y: float) -> tuple[float, float]:
@@ -100,7 +101,13 @@ def build_layer4a() -> dict:
     natural_water = build_natural_water_mask(ext_raw, water_crop)
 
     z_nu = np.flipud(ext_smooth)
-    z_m_nu = (z_nu - DATUM_SU) * M_PER_SU
+    if L3_HM_PNG.exists():
+        # Sample Layer 3's graded 16-bit UE5 DEM directly (-20 m..+240 m) for 0.0 m pop-up parity!
+        hm16 = np.array(Image.open(L3_HM_PNG), dtype=np.float32)
+        z_m_nu = -20.0 + (hm16 / 65535.0) * 260.0
+    else:
+        z_m_nu = (z_nu - DATUM_SU) * M_PER_SU
+    z_m_su = np.flipud(z_m_nu)
     water_nu = np.flipud(natural_water)
 
     dz_dy, dz_dx = np.gradient(z_m_nu, M_PER_SU)
@@ -112,7 +119,7 @@ def build_layer4a() -> dict:
     def z_at(x: float, y: float) -> float:
         ix = max(0, min(SPAN_X - 1, int(round(x - X0))))
         iy = max(0, min(SPAN_Y - 1, int(round(y - Y0))))
-        return round(float((ext_smooth[iy, ix] - DATUM_SU) * M_PER_SU), 1)
+        return round(float(z_m_su[iy, ix]), 1)
 
     zn = np.clip((z_m_nu + 10.0) / 225.0, 0.0, 1.0)
     # Warm parchment-stone architectural relief (instant readability!)
@@ -244,21 +251,21 @@ def build_layer4a() -> dict:
          "anchor_role": "Flagship 2-story medieval burgage townhouse anchoring the Plains Artisan-Merchant Street—narrow shop/front door on the street, deep backyard garden & cesspit vault.",
          "why": "Aligned cleanly to the main Gate-to-Market curve so it illustrates real medieval burgage plot density on camera."},
         {"num": 10, "name": "Belethor's General Goods (Market Arcade)", "tier": "B", "kind": "Formal Retail Arcade Anchor", "district": "D8",
-         "vanilla_xy": [438.2, 84.3], "xy": [432.0, 128.0],
-         "anchor_role": "Anchors the West Market Covered Stone Arcade—cloth merchants, haberdashers, pawnbrokers & import factors lining Market Square's western portico.",
-         "why": "Pulled 44 m north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!"},
+         "vanilla_xy": [438.2, 84.3], "xy": [441.0, 134.2],
+         "anchor_role": "Anchors the West Market Covered Stone Arcade—honest 10×10 m double-bay merchant shop amidst cloth merchants, haberdashers & factors lining Market Square's western portico.",
+         "why": "Pulled north directly onto Market Square's west edge so retail fronts the actual plaza rather than floating in a side alley!"},
         {"num": 8, "name": "Arcadia's Cauldron (Apothecaries' Corner)", "tier": "B", "kind": "Formal Specialty Guild Anchor", "district": "D8",
-         "vanilla_xy": [505.1, 74.1], "xy": [508.0, 102.0],
-         "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner—steps from clean potable well SP-06 and south-gate herb deliveries.",
-         "why": "Tightened 28 m north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare."},
+         "vanilla_xy": [505.1, 74.1], "xy": [519.0, 117.5],
+         "anchor_role": "Anchors the SE Market Apothecary, Spice & Chandler Corner—honest 10×10 m herb shop & cellar steps from clean potable well SP-06 and south-gate herb deliveries.",
+         "why": "Tightened north onto the southern Market Square rim to form a cohesive medieval market ring with Belethor's & Bannered Mare."},
         {"num": 6, "name": "The Bannered Mare (Grand Coaching Inn)", "tier": "B", "kind": "Formal Hospitality Complex", "district": "D8",
-         "vanilla_xy": [552.5, 140.0], "xy": [545.0, 148.0],
-         "anchor_role": "Grand Galleria Coaching Inn & Ale-Hall anchoring Market Square East—two-story timber gallery around a wagon courtyard, vaulted beer cellars & minstrel hall.",
+         "vanilla_xy": [552.5, 140.0], "xy": [523.5, 152.5],
+         "anchor_role": "Working 18×16 m Stone-Base Coaching Inn & Ale-Hall anchoring Market Square East—fronting the square with rear MEWS-E wagon courtyard & cellar trapdoor.",
          "why": "Faces directly onto Market Square East while its rear courtyard takes barrel deliveries straight off the G2 Freight Spur!"},
         {"num": 7, "name": "Guard Barracks (East · Gate G6)", "tier": "B", "kind": "Formal Tier-Divider Garrison", "district": "D8",
-         "vanilla_xy": [610.1, 213.8], "xy": [610.1, 213.8],
-         "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the East Escarpment.",
-         "why": "Exact surveyed location locks cleanly onto the Plains-Wind Divider Wall and East Escarpment Ore Lane."},
+         "vanilla_xy": [610.1, 213.8], "xy": [594.0, 200.5],
+         "anchor_role": "Eastern Divider Gatehouse Barracks & Fire-Watch Station locking East Tier Gate G6 between Plains, Jorrvaskr & the 6 m Pomerium Military Lane.",
+         "why": "Pulled cleanly inside the eastern curtain Pomerium clearing to lock the Plains-Wind Divider Wall and East Escarpment Ore Lane."},
         {"num": 20, "name": "House Gray-Mane (Patrician Clan Estate)", "tier": "B", "kind": "Formal Clan Compound Anchor", "district": "D4",
          "vanilla_xy": [405.9, 294.4], "xy": [382.0, 296.0],
          "anchor_role": "Walled Patrician Clan Compound (SE Wind): Main longhall, wool-guild counting rooms, servants' wing, private courtyard & garden facing Battle-Born across Wind Avenue.",
@@ -294,8 +301,8 @@ def build_layer4a() -> dict:
          "anchor_role": "RECATEGORIZED: No longer an isolated farmhouse inside the walls—becomes Pelagia's Urban Townhouse & Grain Factor's Counting-House fronting the Market-to-G4 Avenue (paired with his working fields at Pelagia Farm outside!).",
          "why": "Reconciles vanilla lore (Severio owns Pelagia Farm outside yet lives inside Plains) with real medieval landholding—wealthy estate farmers kept urban counting-houses right beside the market!"},
         {"num": 9, "name": "Ysolda's House (Caravan-Broker's Quarter @ G2)", "tier": "C", "kind": "Evolved Freight-Gate Broker Anchor", "district": "D9",
-         "vanilla_xy": [487.5, 6.2], "xy": [498.0, -8.0],
-         "anchor_role": "EVOLVED ANCHOR: Anchors the South Freight Gate (G2) Broker & Foreign-Trade Plaza—warehouses, spice/tusk factors & Ysolda's future merchant-house directly overlooking incoming Honningbrew, Riverwood & Khajiit trade drays!",
+         "vanilla_xy": [487.5, 6.2], "xy": [504.0, -4.0],
+         "anchor_role": "EVOLVED ANCHOR: Honest 11×10 m single-bay aspiring broker's townhouse fronting PLZ-G2 South Freight Plaza—steps from Customs Weigh-House, Broker Hall & incoming Khajiit/Honningbrew drays!",
          "why": "Matches Ysolda's exact lore arc (aspiring merchant trading with Khajiit caravans & wholesalers) right next to her canonical south-wall spot—now activated by G2!"},
         {"num": 11, "name": "Olava the Feeble's House (SW Sun-Terrace Quarter)", "tier": "C", "kind": "Informal Quiet-Ward Anchor", "district": "D7",
          "vanilla_xy": [338.8, 28.2], "xy": [328.0, 42.0],

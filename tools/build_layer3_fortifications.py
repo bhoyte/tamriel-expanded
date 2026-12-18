@@ -242,6 +242,23 @@ def build_layer3() -> dict:
     graded_z_m[:] = graded_z_m * (1.0 - ms_s * 0.96) + 70.5 * (ms_s * 0.96)
     surface_mat[(ms_m > 0.5) & (~water_nu)] = 1
 
+    # District D9 South Freight Gate & Caravan-Broker Ward 2-Level Benches (Synced to AVE-G2-SOUTH 5.9% ramp!)
+    # D9 North Broker/Teamster Bench (+70.5 m seamlessly continuing below RT-1)
+    d9_north_poly = [[404, 10], [564, 10], [574, 58], [515, 56], [414, 54]]
+    d9n_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d9n_m, [poly_px_nu(d9_north_poly)], 1.0)
+    d9n_s = np.clip(gaussian_filter(d9n_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d9n_s * 0.95) + 70.5 * (d9n_s * 0.95)
+    surface_mat[(d9n_m > 0.5) & (~water_nu)] = 1
+
+    # D9 South Gate Plaza & Broker Quarter Bench (+65.0 m -> keeps SP-09S safely <= 3.43 bar off C3!)
+    d9_south_poly = [[404, -34], [465, -50], [500, -54], [552, -12], [560, 10], [404, 10]]
+    d9s_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d9s_m, [poly_px_nu(d9_south_poly)], 1.0)
+    d9s_s = np.clip(gaussian_filter(d9s_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d9s_s * 0.95) + 65.0 * (d9s_s * 0.95)
+    surface_mat[(d9s_m > 0.5) & (~water_nu)] = 2
+
     # C) North Shadow Cliff Granite Quarry Cut (Where the 215,000 m³ of wall stone was quarried!)
     quarry_poly = [[268, 472], [356, 478], [468, 514], [552, 545], [538, 492], [412, 466], [308, 452]]
     qm = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)

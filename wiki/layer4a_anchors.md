@@ -2,7 +2,7 @@
 
 **December 15, 2026** · [Interactive Layer 4A District Anchors Atlas](../pipeline/urban/Whiterun-Layer4A-District-Anchors.html) · [26-Anchor Spec & Script Cues](../state/layer4a_anchors.json) · [Generator](../tools/build_layer4a_anchors.py)
 
-Breaks out of the **"vanilla diorama scaling trap"**: instead of floating 26 lonely game cottages across an enlarged `44.7 ha` hill and drawing abstract lines over empty dirt, every single one of Whiterun's **26 canonical landmarks (`#1–#26`)** becomes a **Formal Civic/Guild Complex** or **Informal Neighborhood Anchor** placed where Layer 1–3 topography, waterwheels, shadow cliffs, gates, and Elder Scrolls lore actually make sense—and the **organic urban street skeleton** emerges naturally between them!
+Breaks out of the **"vanilla diorama scaling trap"**: instead of floating 26 lonely game cottages across an enlarged `44.7 ha` hill and drawing abstract lines over empty dirt, every single one of Whiterun's **26 canonical landmarks (`#1–#26`)** becomes a **Formal Civic/Guild Complex** or **Informal Neighborhood Anchor** placed where Layer 1–3 topography, waterwheels, shadow cliffs, gates, and Elder Scrolls lore actually make sense—and the **organic urban street skeleton** emerges naturally between them! Synced directly to the unified **`DATUM_SU = 0.0`** vertical datum and **Layer 3's graded 16-bit DEM** (`0.0 m` Z-drift across all `26` anchors & `6` extramural anchors; `0.0 m` XY match on placed landmarks `#5–#10`, verified via `tools/check_layer_coherence.py`).
 
 ## The 3-Tier Anchor Method (All 26 Landmarks Preserved)
 

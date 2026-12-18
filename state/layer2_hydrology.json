@@ -204,6 +204,34 @@
         "role": "Captures Guildhall & Upper Merchant Townhouse roof runoff, Water-Stair splash-drainage & Zenithar fountain overflow cleanly behind RT-2 into SEW-C (2.8\u20133.3 m underground)."
       },
       {
+        "id": "SEW-D9-W",
+        "name": "D9 South Gate & Teamsters' Quarter Lateral Vault",
+        "cross_section": "0.8 m \u00d7 1.1 m stone drain beneath PLZ-G2, Ox-Yard & D9 Teamsters' Row",
+        "grade_pct": "2.6% continuous gravity drain into SEW-C",
+        "velocity_ms": 1.15,
+        "invert_start_m": 67.2,
+        "invert_end_m": 46.0,
+        "pts": [
+          [
+            424,
+            34
+          ],
+          [
+            434,
+            -8
+          ],
+          [
+            472,
+            -26
+          ],
+          [
+            512,
+            -20
+          ]
+        ],
+        "role": "Captures D9 Teamsters' Hostel wash, ox-yard runoff, G2 Customs yard storm grates & D9 Necessarium latrine flush straight into SEW-C strictly underground."
+      },
+      {
         "id": "SEW-W",
         "name": "West Gate-Ward & Smiths' Runoff Trunk",
         "cross_section": "1.1 m \u00d7 1.5 m stone culvert w/ Slag & Grit Chamber",
@@ -934,6 +962,36 @@
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
+      "id": "SP-09S",
+      "name": "D9 South Gate Broker Plaza Trough",
+      "parent": "C3",
+      "xy": [
+        472,
+        -14
+      ],
+      "ground_z_m": 64.9,
+      "head_z_m": 100.0,
+      "static_drop_m": 35.1,
+      "pressure_bar": 3.44,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-09E",
+      "name": "D9 East Teamsters' Courtyard Tap",
+      "parent": "C3",
+      "xy": [
+        532,
+        26
+      ],
+      "ground_z_m": 70.6,
+      "head_z_m": 100.0,
+      "static_drop_m": 29.4,
+      "pressure_bar": 2.88,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
       "id": "SP-10",
       "name": "Plains SW Quarter Standpipe",
       "parent": "C3",
@@ -1313,6 +1371,44 @@
       ],
       "drop_m": 25.2,
       "max_bar": 2.47,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-09S",
+      "from": "C3",
+      "to": "SP-09S",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          472,
+          -14
+        ]
+      ],
+      "drop_m": 35.1,
+      "max_bar": 3.44,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-09E",
+      "from": "C3",
+      "to": "SP-09E",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          532,
+          26
+        ]
+      ],
+      "drop_m": 29.4,
+      "max_bar": 2.88,
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
