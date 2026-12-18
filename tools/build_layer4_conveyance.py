@@ -764,11 +764,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div id="rightInspectorPane">
       <div class="card" id="inspector">
-        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D8 + D9 100% COMPLETE · 10 ASSETS PLACED (2,400 / 2,400 RES)</div>
-        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Grand Market (D8) + South Freight Gate &amp; #9 Ysolda (D9)</div>
+        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D8 + D9 100% COMPLETE · 11 ASSETS PLACED (2,400 / 2,400 RES)</div>
+        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Grand Market (D8) + South Gate (D9) + Civic Life &amp; 5 Seams</div>
         <div style="font-size:10.4px;color:#d2dfe5;line-height:1.4">
-          <b>#01–#08 District D8 (1,500 Res · 100%):</b> Complete Market Core, North Guild Terrace + Water-Stair, East Curtain Quarter (<code>#7</code>) &amp; South Wholesale Terrace.<br/>
-          <b>#09–#10 District D9 (900 Res · 100%):</b> <b>G2</b> Customs &amp; Axle-Scale, <b>#9 Ysolda's</b> modest 1-bay corner house, Factors' Exchange, <b>Axle &amp; Oat</b> Teamsters' Hostel + Ox-Yard, Transshipment Shed, Honningbrew Cooperage, <code>6.5 m</code> <b>AVE-G2-SOUTH (5.9%)</b>, <code>FLUME-D9</code> Water-Gate, <code>6.0 m</code> SE Pomerium, <code>SP-09S/E</code> &amp; <b>180 HH</b>!
+          <b>#01–#08 District D8 (1,500 Res · 100%):</b> Market Core, North Guild Terrace + Water-Stair, East Curtain (<code>#7</code>) &amp; South Wholesale.<br/>
+          <b>#09–#10 District D9 (900 Res · 100%):</b> <code>G2</code> Customs, <b>#9 Ysolda</b>, Exchange, <b>Axle &amp; Oat</b>, Ox-Yard, Cooperage, <code>5.9%</code> Ave, <code>FLUME-D9</code> &amp; <code>180 HH</code>.<br/>
+          <b>#11 Civic Life &amp; 5 Seams:</b> Geothermal <b>Lavoir Wash-House</b>, <code>D9</code> Bakehouse, Gate Farrier, Fuel Depot, <code>MID-G2</code>, Wayfarers' Shrine, <code>2</code> Flume Bridges, <code>6</code> Fire-Hook Racks &amp; seams to <code>D7 / D2 / D3 / D12 / D11</code>!
         </div>
       </div>
       <div class="sec-h" id="rightModeH">Active Conveyance Breakdown</div>
@@ -793,8 +794,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="bot-right">
       <div class="sec-h" style="margin-top:0">Fab Kitbash &amp; UE5 Placement</div>
       <div style="font-size:9.6px;color:#cfdce2;line-height:1.34">
-        • <b>D8 + D9 Complete (#01–#10):</b> <code style="color:#9df7bf">480 HH / 2,400 Res (100%)</code> · <code style="color:#7ef4ff">6 Named POIs (#5–#10)</code><br/>
-        • <b>Freight Spine:</b> <code>G2 → PLZ-G2 (#9) → 5.9% Ave → D8 Granary → 6.4% Ramp → #5 Well</code>!<br/>
+        • <b>D8 + D9 Complete (#01–#11):</b> <code style="color:#9df7bf">480 HH / 2,400 Res · 68 Structs</code> · <code style="color:#7ef4ff">6 Named POIs (#5–#10)</code><br/>
+        • <b>Living-City Completeness:</b> Geothermal Lavoir, <code>D9</code> Bakehouse, Gate Farrier, <code>MID-G2</code>, <code>2</code> Flume Bridges &amp; <code>5</code> Inter-District Seams!<br/>
         • <b>Full-Stack Lint:</b> <code>0</code> cross-layer issues across L1, L2, L3, L4A &amp; L4!
       </div>
     </div>
@@ -955,6 +956,92 @@ function drawPlacedAssets(gPlaced) {
   const isWinter = (state.mode === 'winter');
   (D.placed_assets || []).forEach(pa => {
     const px = sx(pa.world_su[0]), py = sy(pa.world_su[1]);
+    if (pa.id === 'WR_D8D9_CivicLife_And_InterDistrict_Seams') {
+      // 1. Inter-District Paved Seams & Aprons (drawn cleanly beneath structures!)
+      const gSeamUnder = el('g', {});
+      (pa.inter_district_seams || []).forEach(sm => {
+        if (sm.kind === 'paved_lane' || sm.kind === 'paved_ramp') {
+          const wSu = sm.width_m / B.m_per_su;
+          const gS = el('g', { class: 'node-click' }, gSeamUnder);
+          el('polyline', { points: ptsStr(sm.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 2.0).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gS);
+          el('polyline', { points: ptsStr(sm.pts_su), fill: 'none', stroke: sm.kind === 'paved_ramp' ? '#d8c5a0' : '#e2d9c5', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.92 }, gS);
+          el('polyline', { points: ptsStr(sm.pts_su), fill: 'none', stroke: sm.kind === 'paved_ramp' ? '#ff9f43' : '#6ee7b7', 'stroke-width': 0.9, 'stroke-dasharray': '2.4 1.8' }, gS);
+          if (sm.bell_xy) {
+            el('circle', { cx: sx(sm.bell_xy[0]), cy: sy(sm.bell_xy[1]), r: 1.4, fill: '#ffd875', stroke: '#1b160c', 'stroke-width': 0.5 }, gS);
+          }
+          gS.addEventListener('click', () => inspect(`INTER-DISTRICT SEAM · ${sm.id}`, sm.seam, `True Width ${sm.width_m} m`, sm.utility_stub, '#6ee7b7'));
+        } else if (sm.kind === 'apron_feature') {
+          const ax = sx(sm.xy[0]), ay = sy(sm.xy[1]), aw = sm.w_m / B.m_per_su, ad = sm.d_m / B.m_per_su;
+          const gA = el('g', { class: 'node-click', transform: `translate(${ax},${ay})` }, gSeamUnder);
+          el('rect', { x: -aw/2, y: -ad/2, width: aw, height: ad, rx: 3.5, fill: 'rgba(218,210,192,0.78)', stroke: sm.id === 'SEAM-G3' ? '#7ef4ff' : '#ffd875', 'stroke-width': 0.95, 'stroke-dasharray': '2.2 1.4' }, gA);
+          el('text', { y: 0.9, class: 'asset-lbl', fill: '#fff7d6', style: 'font-size:1.85px' }, gA).textContent = sm.id === 'SEAM-G3' ? 'G3 WASH' : 'G2 QUEUE APRON';
+          gA.addEventListener('click', () => inspect(`INTER-DISTRICT SEAM · ${sm.id}`, sm.seam, `${sm.w_m} × ${sm.d_m} m Paved Threshold · Elev +${sm.z_m} m`, sm.utility_stub, '#7ef4ff'));
+        } else if (sm.kind === 'threshold_feature') {
+          const gT = el('g', { class: 'node-click' }, gSeamUnder);
+          const bx = sx(sm.xy[0]), by = sy(sm.xy[1]);
+          [-2.6, 0, 2.6].forEach(dx => el('circle', { cx: bx + dx, cy: by, r: 0.85, fill: '#e8e0cf', stroke: '#1b1812', 'stroke-width': 0.45 }, gT));
+          if (sm.grate_xy) {
+            el('rect', { x: sx(sm.grate_xy[0]) - 2.4, y: sy(sm.grate_xy[1]) - 1.1, width: 4.8, height: 2.2, rx: 0.4, fill: '#2a4654', stroke: '#7ef4ff', 'stroke-width': 0.6 }, gT);
+          }
+          gT.addEventListener('click', () => inspect(`INTER-DISTRICT SEAM · ${sm.id}`, sm.seam, `Elev +${sm.z_m} m · G5 Pedestrian Bollards & RT-2 Cascade Silt-Grate`, sm.utility_stub, '#7ef4ff'));
+        }
+      });
+      gPlaced.insertBefore(gSeamUnder, gPlaced.firstChild);
+
+      // 2. West RT-1 Pedestrian Shortcut Stair (STAIR-D9-W)
+      if (pa.west_stair) {
+        const ws = pa.west_stair, wSu = ws.width_m / B.m_per_su;
+        const gSt = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(ws.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 1.4).toFixed(1) }, gSt);
+        el('polyline', { points: ptsStr(ws.pts_su), fill: 'none', stroke: '#d6ccb8', 'stroke-width': wSu.toFixed(1) }, gSt);
+        drawStairTreads(ws.pts_su, wSu * 0.85, gSt, false);
+        gSt.addEventListener('click', () => inspect('ASSET #11 · STAIR-D9-W', ws.name, `Width ${ws.width_m} m · Elev ${ws.z_start_m} m → ${ws.z_end_m} m`, ws.note, '#e6dcc8'));
+      }
+
+      // 3. Two Physical Arched Granite Flume Bridges (BR-D9-N, BR-D9-S) over FLUME-D9!
+      (pa.bridges || []).forEach(br => {
+        const bx = sx(br.world_su[0]), by = sy(br.world_su[1]), bw = br.w_m / B.m_per_su, bd = br.d_m / B.m_per_su;
+        const gB = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.6, fill: '#e5dcc8', stroke: '#1b1812', 'stroke-width': 0.9 }, gB);
+        el('line', { x1: -bw/2, y1: -bd/2 + 0.5, x2: bw/2, y2: -bd/2 + 0.5, stroke: '#8c7a56', 'stroke-width': 0.9 }, gB);
+        el('line', { x1: -bw/2, y1: bd/2 - 0.5, x2: bw/2, y2: bd/2 - 0.5, stroke: '#8c7a56', 'stroke-width': 0.9 }, gB);
+        gB.addEventListener('click', () => inspect(`ASSET #11 · ${br.id}`, br.name, `${br.w_m} × ${br.d_m} m Arched Granite Bridge · UE5 cm: [${br.ue5_cm.join(', ')}]`, br.note, '#ffd875'));
+      });
+
+      // 4. Six Daily-Life & Utility Structures (Lavoir, Bakehouse, Farrier, Fuel Yard, MID-G2, Shrine)
+      const short11 = {
+        'D9-LAVOIR': 'LAVOIR', 'D9-BAKEHOUSE': 'BAKEHOUSE', 'D9-FARRIER': 'FARRIER',
+        'D9-FUELYARD': 'FUEL YARD', 'D9-MIDDEN': 'MID-G2', 'D9-SHRINE': 'SHRINE'
+      };
+      (pa.structures || []).forEach(s => {
+        const bx = sx(s.world_su[0]), by = sy(s.world_su[1]), bw = s.w_m / B.m_per_su, bd = s.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.7, fill: s.fill_hex, stroke: s.stroke_hex, 'stroke-width': 1.05 }, g);
+        if (s.id === 'D9-LAVOIR') {
+          // Stepped warm-water basins visual cue inside Lavoir!
+          el('rect', { x: -bw*0.32, y: -bd*0.28, width: bw*0.64, height: bd*0.22, rx: 0.3, fill: '#38bdf8', stroke: '#e0f2fe', 'stroke-width': 0.4 }, g);
+          el('rect', { x: -bw*0.32, y: bd*0.04, width: bw*0.64, height: bd*0.22, rx: 0.3, fill: '#0284c7', stroke: '#bae6fd', 'stroke-width': 0.4 }, g);
+        } else {
+          el('line', { x1: -bw/2 + 0.8, y1: 0, x2: bw/2 - 0.8, y2: 0, stroke: s.roof_hex, 'stroke-width': 0.9 }, g);
+        }
+        el('text', { y: 0.85, class: 'asset-lbl', fill: '#fff8e6', style: 'font-size:1.85px' }, g).textContent = short11[s.id] || s.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #11 · ${s.id} (CIVIC UTILITY)`,
+          s.name,
+          `${s.social_tier} · ${s.w_m} × ${s.d_m} × ${s.h_m} m · Elev +${s.z_m} m · UE5 cm: [${s.ue5_cm.join(', ')}]`,
+          `<b>Living-City Function:</b> ${s.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${s.fab_pack}</span>`,
+          s.stroke_hex
+        ));
+      });
+
+      // 5. Six Red-Accented Municipal Fire-Hook & Bucket Stations (FH-01..06) at Standpipes!
+      (pa.fire_stations || []).forEach(fh => {
+        const gF = el('g', { class: 'node-click', transform: `translate(${sx(fh.xy[0])},${sy(fh.xy[1])})` }, gPlaced);
+        el('rect', { x: -1.35, y: -1.35, width: 2.7, height: 2.7, rx: 0.4, fill: '#ef4444', stroke: '#fff5e0', 'stroke-width': 0.55 }, gF);
+        gF.addEventListener('click', () => inspect(`FIRE STATION · ${fh.id}`, fh.lbl, `Paired with Layer 2 ${fh.standpipe} · Elev +${fh.z_m} m`, 'Red-painted timber rack holding 6 m iron thatch-pulling fire hooks, 12 pitched leather buckets & 2 spruce wall-ladders for instant neighborhood fire brigade response.', '#fca5a5'));
+      });
+      return;
+    }
     if (pa.id === 'WR_D9_01_SouthGateFreightHub_Ysolda' || pa.id === 'WR_D9_02_TeamstersQuarter_ResidentialBlocks') {
       const inf = pa.infra || {};
       if (inf.pomerium_south_su) {
@@ -1807,8 +1894,9 @@ function renderRightPanels() {
     const pHtml = (D.placed_assets || []).map(a => {
       const sz = a.footprint_m.podium_dia_m ? `${a.footprint_m.podium_dia_m} m Ø`
         : (a.footprint_m.daily_stall_count ? `${a.footprint_m.daily_stall_count}+${a.footprint_m.loredas_overflow_sockets} stalls`
+        : (a.footprint_m.seams_count ? `${a.footprint_m.structures_count} utils · ${a.footprint_m.seams_count} seams`
         : (a.footprint_m.households_added ? `${a.footprint_m.building_count} blks · ${a.footprint_m.households_added} HH`
-        : (a.footprint_m.building_count ? `${a.footprint_m.building_count} bldgs + 2 mews` : `${a.footprint_m.structure_count} structs`)));
+        : (a.footprint_m.building_count ? `${a.footprint_m.building_count} bldgs + 2 mews` : `${a.footprint_m.structure_count} structs`))));
       return `
       <div style="margin-bottom:5px;padding:5px 7px;background:#16261d;border:1px solid #3c7555;border-radius:5px">
         <div style="display:flex;justify-content:space-between;font-size:10.0px;font-weight:800;color:#7de0a5"><span>✓ ${a.id}</span><span style="color:#ffd875">${sz}</span></div>
@@ -1869,6 +1957,7 @@ function syncUI() {
       <div class="leg-row"><span class="leg-sw" style="background:#9c7e4c;border:1.2px solid #fff0bd"></span> #07 South Wholesale Terrace, 6.4% Paved AVE-SOUTH, Granary &amp; 84 HH</div>
       <div class="leg-row"><span class="leg-sw" style="background:#ebe2cf;border:1.2px solid #ffae42"></span> #08 Organic Streets, West D7 Stitch (+12 HH = 1,500) &amp; 14 Braziers</div>
       <div class="leg-row"><span class="leg-sw" style="background:#9c7544;border:1.2px solid #ffe89e"></span> #09–#10 District D9 Complete (G2 Customs, #9 Ysolda, 5.9% Ave &amp; 180 HH)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#3d7a8c;border:1.2px solid #9ef0ff"></span> #11 Civic Life &amp; 5 Seams (Lavoir, Bakehouse, Farrier, Fuel, Bridges &amp; Fire Racks)</div>
       <div class="leg-row"><span class="leg-sw" style="background:#d6ccb8;border:1.5px solid #1d1a14"></span> Layer 3 Graded Stone Plazas, Walls, Bridges &amp; Barbican</div>
       <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoist Points (HOIST-1 32m / HOIST-2 19m) &amp; BOOM-1</div>
       <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.85);border:1.4px dashed #7ef4ff"></span> Remaining POIs: Tier A Cyan · <span style="color:#ffe099">B Gold</span> · <span style="color:#ffb4a8">C Coral</span></div>
