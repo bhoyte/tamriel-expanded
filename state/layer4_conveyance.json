@@ -3,8 +3,8 @@
   "layer": "Layer 4 \u00b7 Physical Assets & Urban Architecture (Clean POI Canvas \u2014 Ready for Asset #1)",
   "updated": "2026-12-16",
   "headline_metrics": {
-    "placed_physical_assets": 13,
-    "remaining_landmark_pois": 13,
+    "placed_physical_assets": 15,
+    "remaining_landmark_pois": 11,
     "total_planned_network_km": 0.0,
     "primary_carriageway_km": 0.0,
     "collector_and_pomerium_km": 0.0,
@@ -7285,6 +7285,1489 @@
           "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         }
       ]
+    },
+    {
+      "id": "WR_D6_01_MainGate_Barracks_Huntsman_Warmaidens",
+      "name": "D6 West Gate Garrison (#1/#2), Outfitters' Row (#3) & 1.4 kW Smiths' Forge Canal (#13)",
+      "landmark_anchor": "#1 Main Gate \u00b7 #2 Barracks \u00b7 #3 Drunken Huntsman \u00b7 #13 Warmaiden's (District D6)",
+      "district": "D6",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "replaces_poi_nums": [
+        1,
+        2,
+        3,
+        13
+      ],
+      "world_su": [
+        236.0,
+        141.0
+      ],
+      "world_m": [
+        283.2,
+        169.2,
+        75.4
+      ],
+      "ue5_cm": [
+        28320,
+        16920,
+        7540
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "building_count": 19,
+        "households_added": 38
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u2014 On disk 1.13 GB)",
+        "supporting_packs": [
+          "Modular Legendary Forge",
+          "Old Windmills Modular",
+          "Abandoned Temple",
+          "Sewers Modular Kit"
+        ],
+        "assembly_notes": "Places all 4 western Plains landmarks (#1 G1 Gate, #2 West Barracks, #3 Drunken Huntsman, #13 Warmaiden's on 1.4 kW Forge Canal), twin waterwheel mills, Smiths'/Outfitters' Rows, 2 canal bridges, unobstructed YD-G4 court, 360-deg Pomerium lock & Grand Welcome Banner-Arch!"
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_D6_Complete_Ward_Spec.html",
+      "buildings": [
+        {
+          "id": "D6-G1-GATE",
+          "named_poi": 1,
+          "kind": "gatehouse",
+          "name": "#1 City Gates & Western Barbican Inner Portcullis / Customs Hall (G1)",
+          "social_tier": "Immovable Iconic Entry & Civic Threshold (Tier A)",
+          "world_su": [
+            185.2,
+            141.2
+          ],
+          "w_m": 10.0,
+          "d_m": 16.0,
+          "h_m": 13.5,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#5f6870",
+          "stroke_hex": "#7ef4ff",
+          "roof_hex": "#9fb4c4",
+          "role": "Iconic twin stone gatehouse portal opening straight off the Anti-Ant-Man Concentric Barbican into Whiterun's grand flagstone Arrival Forecourt (PLZ-G1-IN)\u2014framing the documentary's awe-struck opening shot!",
+          "fab_pack": "Medieval Fantasy City Kit (twin granite gatehouse towers + iron portcullis + oak customs booth)",
+          "z_m": 75.5,
+          "world_m": [
+            222.2,
+            169.4,
+            75.5
+          ],
+          "ue5_cm": [
+            22224,
+            16944,
+            7550
+          ]
+        },
+        {
+          "id": "D6-BARRACKS",
+          "named_poi": 2,
+          "kind": "barracks",
+          "name": "#2 Main Gate & West Guard Barracks, Armory & Watch Hall",
+          "social_tier": "Formal 220-Guard West Watch Garrison HQ",
+          "world_su": [
+            222.0,
+            188.0
+          ],
+          "w_m": 22.0,
+          "d_m": 14.0,
+          "h_m": 10.8,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#5a6675",
+          "stroke_hex": "#ffd88a",
+          "roof_hex": "#8c9eb0",
+          "role": "Pulled right against Main Gate Forecourt & the northern Pomerium lane: houses the 220-man West Watch garrison, Customs Assay Office, armory racks & muster hall\u2014backed directly by SP-09N & Watch Stables.",
+          "fab_pack": "Medieval Fantasy City Kit (fortified 2-story stone barracks hall + timber watch-gallery + banner poles)",
+          "z_m": 75.4,
+          "world_m": [
+            266.4,
+            225.6,
+            75.4
+          ],
+          "ue5_cm": [
+            26640,
+            22560,
+            7540
+          ]
+        },
+        {
+          "id": "D6-HUNTSMAN",
+          "named_poi": 3,
+          "kind": "landmark_outfitter",
+          "name": "#3 The Drunken Huntsman (Outfitters' Row Flagship & Bow-Shop)",
+          "social_tier": "Honest Working Archery & Hunting Outfitter (4 HH \u00b7 20 Res)",
+          "world_su": [
+            278.0,
+            160.0
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 9.4,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#8c5c42",
+          "stroke_hex": "#ffd88a",
+          "roof_hex": "#c49c3d",
+          "role": "Elrindir's recognizable carved stag-antler shopfront & modest hunters' taproom fronting AVE-GATE-MKT\u2014anchoring the entire Bowyer, Saddler, Furrier & Provisioner Outfitters' Row catching arriving travelers!",
+          "fab_pack": "Medieval Fantasy City Kit (2-story Nordic timber shop-tavern + hanging stag sign + covered entry stoop)",
+          "z_m": 75.4,
+          "world_m": [
+            333.6,
+            192.0,
+            75.4
+          ],
+          "ue5_cm": [
+            33360,
+            19200,
+            7540
+          ]
+        },
+        {
+          "id": "D6-WARMAIDENS",
+          "named_poi": 13,
+          "kind": "landmark_forge",
+          "name": "#13 Warmaiden's (Flagship Smiths' Guild House & Hydropower Forge)",
+          "social_tier": "Iconic Master Smiths' Forge Complex (4 HH \u00b7 20 Res)",
+          "world_su": [
+            232.0,
+            96.0
+          ],
+          "w_m": 16.0,
+          "d_m": 14.0,
+          "h_m": 9.2,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#784c3e",
+          "stroke_hex": "#ffad75",
+          "roof_hex": "#a8703b",
+          "role": "Adrianne & Ulfberth's flagship forge directly tapping Layer 2's 1.4 kW Western Forge Canal (10 L/s): exterior covered stone anvil-porch, water-driven bellows & trip-hammer feed from HYD-FORGE-2, draining into FL-02 Slag Trap!",
+          "fab_pack": "Medieval Fantasy City Kit (stone-base smithy hall + outdoor forge porch) + Modular Legendary Forge (anvils, quench tank & weapon racks)",
+          "z_m": 67.4,
+          "world_m": [
+            278.4,
+            115.2,
+            67.4
+          ],
+          "ue5_cm": [
+            27840,
+            11520,
+            6740
+          ]
+        },
+        {
+          "id": "D6-MILL-UP",
+          "named_poi": null,
+          "kind": "waterwheel",
+          "name": "HYD-FORGE-1 \u00b7 Upper Forge Canal Bellows & Grindstone Wheelhouse (0.7 kW)",
+          "social_tier": "Layer 2 Hydropower Industrial Engine (11 m Overshot Drop)",
+          "world_su": [
+            220.0,
+            215.0
+          ],
+          "w_m": 12.0,
+          "d_m": 10.0,
+          "h_m": 7.6,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#3d6b80",
+          "stroke_hex": "#7ef4ff",
+          "roof_hex": "#6a8e9c",
+          "role": "Straddles the 10 L/s Western Forge Canal where it drops off the Wind District wall: 4.5 m oak overshot waterwheel driving garrison weapon-grindstones & armor-polishing drums.",
+          "fab_pack": "Medieval Fantasy City Kit (stone mill-house + wooden flume) + Old Windmills Modular (timber gearshafts & wheel)",
+          "z_m": 75.5,
+          "world_m": [
+            264.0,
+            258.0,
+            75.5
+          ],
+          "ue5_cm": [
+            26400,
+            25800,
+            7550
+          ]
+        },
+        {
+          "id": "D6-MILL-LOW",
+          "named_poi": null,
+          "kind": "waterwheel",
+          "name": "HYD-FORGE-2 \u00b7 Lower Smiths' Trip-Hammer & Smelter Wheelhouse (0.7 kW)",
+          "social_tier": "Layer 2 Hydropower Industrial Engine (Powers Warmaiden's!)",
+          "world_su": [
+            216.0,
+            108.0
+          ],
+          "w_m": 10.0,
+          "d_m": 10.0,
+          "h_m": 7.2,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#3d6b80",
+          "stroke_hex": "#7ef4ff",
+          "roof_hex": "#6a8e9c",
+          "role": "Harnesses the 8.0 m drop between PAD-D6-NORTH (+75.5 m) and PAD-D6-SOUTH (+67.5 m) right beside #13 Warmaiden's\u2014driving heavy cam-lifted iron trip-hammers & forge bellows!",
+          "fab_pack": "Medieval Fantasy City Kit (stone wheelhouse + timber sluice) + Modular Legendary Forge (trip-hammer cam props)",
+          "z_m": 67.3,
+          "world_m": [
+            259.2,
+            129.6,
+            67.3
+          ],
+          "ue5_cm": [
+            25920,
+            12960,
+            6730
+          ]
+        },
+        {
+          "id": "D6-ARMOURER",
+          "named_poi": null,
+          "kind": "forge_craft",
+          "name": "Master Plate-Armourer, Riveter & Shield-Maker",
+          "social_tier": "Smiths' Guild Specialist Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            252.0,
+            98.0
+          ],
+          "w_m": 15.0,
+          "d_m": 12.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#6e5148",
+          "stroke_hex": "#f5bca6",
+          "roof_hex": "#8a7060",
+          "role": "Directly east of Warmaiden's on Smiths' Row: shapes steel cuirasses, bossed Nordic round-shields & iron portcullis chains for the Whiterun Guard.",
+          "fab_pack": "Medieval Fantasy City Kit (stone-base workshop) + Modular Legendary Forge (hearth & armor stands)",
+          "z_m": 67.5,
+          "world_m": [
+            302.4,
+            117.6,
+            67.5
+          ],
+          "ue5_cm": [
+            30240,
+            11760,
+            6750
+          ]
+        },
+        {
+          "id": "D6-WHEELWRIGHT",
+          "named_poi": null,
+          "kind": "forge_craft",
+          "name": "Heavy Wagon Wheelwright & Hot-Iron Tire-Smithy",
+          "social_tier": "Essential Gate-Ward Transport Trade (4 HH \u00b7 20 Res)",
+          "world_su": [
+            252.0,
+            78.0
+          ],
+          "w_m": 15.0,
+          "d_m": 12.0,
+          "h_m": 8.4,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#785a44",
+          "stroke_hex": "#f0cba8",
+          "roof_hex": "#8c7250",
+          "role": "Shrink-fits glowing iron wheel-tires onto oak wagon rims right inside Main Gate & beside SP-09F quench cistern\u2014keeping Markarth & Wind-ramp drays rolling.",
+          "fab_pack": "Medieval Fantasy City Kit (timber-and-stone wagon workshop + stacked wheel props)",
+          "z_m": 67.6,
+          "world_m": [
+            302.4,
+            93.6,
+            67.6
+          ],
+          "ue5_cm": [
+            30240,
+            9360,
+            6760
+          ]
+        },
+        {
+          "id": "D6-FARRIER",
+          "named_poi": null,
+          "kind": "forge_craft",
+          "name": "Gate-Ward Horse-Shoeing Farrier & Stirrup-Smith",
+          "social_tier": "Ordinary Forge Trade (2 HH \u00b7 10 Res)",
+          "world_su": [
+            232.0,
+            76.0
+          ],
+          "w_m": 14.0,
+          "d_m": 11.0,
+          "h_m": 7.6,
+          "households": 2,
+          "residents": 10,
+          "fill_hex": "#6f5349",
+          "stroke_hex": "#f5bca6",
+          "roof_hex": "#7d685c",
+          "role": "Shoes cavalry mounts from #2 Barracks and arriving couriers' horses right south of Warmaiden's before they climb G4 or cross town.",
+          "fab_pack": "Medieval Fantasy City Kit (stone shoeing-shed + hitching rail + iron anvil)",
+          "z_m": 67.5,
+          "world_m": [
+            278.4,
+            91.2,
+            67.5
+          ],
+          "ue5_cm": [
+            27840,
+            9120,
+            6750
+          ]
+        },
+        {
+          "id": "D6-IRONVAULT",
+          "named_poi": null,
+          "kind": "utility",
+          "name": "Smiths' Guild Charcoal, Pig-Iron Vault & SLAG-D6 Road-Aggregate Bin",
+          "social_tier": "Layer 2 Waste-Loop W5 & Fire-Safe Fuel Reserve",
+          "world_su": [
+            234.0,
+            56.0
+          ],
+          "w_m": 16.0,
+          "d_m": 11.0,
+          "h_m": 6.4,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#595e66",
+          "stroke_hex": "#cbd5e1",
+          "roof_hex": "#6c737d",
+          "role": "Thick stone-vaulted charcoal & smelted iron-ingot store keeping combustible fuel dry & fire-isolated, paired with walled SLAG-D6 bin shipping 3.5 t/d crushed slag out to Layer 2 SLAG-1 road-metalling!",
+          "fab_pack": "Medieval Fantasy City Kit (vaulted rubble-stone warehouse + slag hopper)",
+          "z_m": 67.3,
+          "world_m": [
+            280.8,
+            67.2,
+            67.3
+          ],
+          "ue5_cm": [
+            28080,
+            6720,
+            6730
+          ]
+        },
+        {
+          "id": "D6-BOWYER",
+          "named_poi": null,
+          "kind": "outfitter",
+          "name": "Master Bowyer, Fletcher & Broadhead Arrow-Smith",
+          "social_tier": "Outfitters' Row Guild Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            258.0,
+            160.0
+          ],
+          "w_m": 14.0,
+          "d_m": 11.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#856244",
+          "stroke_hex": "#f2d6a8",
+          "roof_hex": "#a88c42",
+          "role": "Directly west of #3 The Drunken Huntsman: seasons yew & birch bowstaves, fletches goose-feather guard arrows & hangs a painted crossed-arrow guild sign over AVE-GATE-MKT.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story Nordic shop-house + painted trade sign + covered stoop)",
+          "z_m": 75.5,
+          "world_m": [
+            309.6,
+            192.0,
+            75.5
+          ],
+          "ue5_cm": [
+            30960,
+            19200,
+            7550
+          ]
+        },
+        {
+          "id": "D6-SADDLER",
+          "named_poi": null,
+          "kind": "outfitter",
+          "name": "Saddler, Bridle-Maker & Pack-Horse Outfitter",
+          "social_tier": "Outfitters' Row Guild Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            238.0,
+            160.0
+          ],
+          "w_m": 14.0,
+          "d_m": 11.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#8c6548",
+          "stroke_hex": "#f2d6a8",
+          "roof_hex": "#a88c42",
+          "role": "Equips riders entering through G1 with oiled-leather saddles, saddlebags, cavalry tack & brass stirrups.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story shop-house + leather tack display awning)",
+          "z_m": 75.3,
+          "world_m": [
+            285.6,
+            192.0,
+            75.3
+          ],
+          "ue5_cm": [
+            28560,
+            19200,
+            7530
+          ]
+        },
+        {
+          "id": "D6-FURRIER",
+          "named_poi": null,
+          "kind": "outfitter",
+          "name": "Tundra Furrier, Winter-Cloak & Bedroll Outfitter",
+          "social_tier": "Outfitters' Row Guild Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            262.0,
+            128.0
+          ],
+          "w_m": 15.0,
+          "d_m": 11.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#7d6048",
+          "stroke_hex": "#ebd7b0",
+          "roof_hex": "#a88c42",
+          "role": "Lines the south side of AVE-GATE-MKT: sells sheepskin-lined Nordic travel cloaks, mittens & oilskin tent-cloth to travelers braving Whiterun Hold's winds.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story timber shop + fur-display rail)",
+          "z_m": 75.1,
+          "world_m": [
+            314.4,
+            153.6,
+            75.1
+          ],
+          "ue5_cm": [
+            31440,
+            15360,
+            7510
+          ]
+        },
+        {
+          "id": "D6-PROVISIONER",
+          "named_poi": null,
+          "kind": "outfitter",
+          "name": "Caravan Dry-Rations, Hardtack & Lantern-Oil Provisioner",
+          "social_tier": "Outfitters' Row Provisioner (4 HH \u00b7 20 Res)",
+          "world_su": [
+            242.0,
+            128.0
+          ],
+          "w_m": 14.0,
+          "d_m": 11.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#876e47",
+          "stroke_hex": "#f5e1b8",
+          "roof_hex": "#a88c42",
+          "role": "Stocks waxed travel-cheese, salted venison jerky, oatcakes & whale-oil storm lanterns directly inside Main Gate.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story shop + barrel & sack display stoop)",
+          "z_m": 74.7,
+          "world_m": [
+            290.4,
+            153.6,
+            74.7
+          ],
+          "ue5_cm": [
+            29040,
+            15360,
+            7470
+          ]
+        },
+        {
+          "id": "D6-BAKEHOUSE",
+          "named_poi": null,
+          "kind": "bakehouse",
+          "name": "D6 Stone-Vaulted Garrison & Smiths' Communal Bakehouse (~1,000 Loaves/d)",
+          "social_tier": "Licensed Municipal Food Utility (Banal Ovens)",
+          "world_su": [
+            276.0,
+            114.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 8.4,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#9e5a3b",
+          "stroke_hex": "#ffd4a3",
+          "roof_hex": "#946f38",
+          "role": "Supplies dense rye garrison-rations for the 220 West Watch guards & hot bread for Smiths' Row families\u2014backed by SP-09 fire water.",
+          "fab_pack": "Medieval Fantasy City Kit (stone bakehouse + tall brick chimney)",
+          "z_m": 67.6,
+          "world_m": [
+            331.2,
+            136.8,
+            67.6
+          ],
+          "ue5_cm": [
+            33120,
+            13680,
+            6760
+          ]
+        },
+        {
+          "id": "D6-GARR-STAB",
+          "named_poi": null,
+          "kind": "stables",
+          "name": "West Watch Cavalry Stables, Remount Paddock & Harness Barn",
+          "social_tier": "Garrison Logistics Support (Paired w/ #2 Barracks)",
+          "world_su": [
+            200.0,
+            214.0
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 6.8,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#6c5d48",
+          "stroke_hex": "#e8cf9b",
+          "roof_hex": "#85714c",
+          "role": "Houses 24 Whiterun Hold patrol mounts & emergency message couriers right inside the NW curtain Pomerium for instant deployment through G1!",
+          "fab_pack": "Medieval Fantasy City Kit (timber-and-stone stable wing + water trough)",
+          "z_m": 75.5,
+          "world_m": [
+            240.0,
+            256.8,
+            75.5
+          ],
+          "ue5_cm": [
+            24000,
+            25680,
+            7550
+          ]
+        },
+        {
+          "id": "D6-LATRINE",
+          "named_poi": null,
+          "kind": "latrine",
+          "name": "D6 Gate-Ward Public Flushing Latrines, Wash-Trough & ASH-D6 Bin",
+          "social_tier": "Essential Gate-Ward Sanitation Utility (-> SEW-W)",
+          "world_su": [
+            254.0,
+            56.0
+          ],
+          "w_m": 14.0,
+          "d_m": 9.0,
+          "h_m": 4.4,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#546672",
+          "stroke_hex": "#a8e6f5",
+          "roof_hex": "#6e7d87",
+          "role": "Serves Smiths' Row, Forge hands & arriving travelers right over Layer 2 SEW-W trunk (inv ~56 m) with covered wash-basin & dry ash-vault.",
+          "fab_pack": "Medieval Fantasy City Kit (stone latrine + wash roof + ash bunker) + Sewers Modular Kit",
+          "z_m": 67.6,
+          "world_m": [
+            304.8,
+            67.2,
+            67.6
+          ],
+          "ue5_cm": [
+            30480,
+            6720,
+            6760
+          ]
+        },
+        {
+          "id": "D6-SHRINE",
+          "named_poi": null,
+          "kind": "shrine",
+          "name": "Watchmen's Shrine Alcove to Stendarr & Birch Garrison-Court",
+          "social_tier": "Living Nordic Civic Soul & Garrison Memory",
+          "world_su": [
+            244.0,
+            188.0
+          ],
+          "w_m": 8.0,
+          "d_m": 8.0,
+          "h_m": 6.2,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#5f7082",
+          "stroke_hex": "#d9ecff",
+          "roof_hex": "#8da3b8",
+          "role": "Carved granite shrine to Stendarr (patron of lawful watchmen) shaded by golden birch & rowan trees beside #2 Barracks & SP-09N\u2014where guards light candles before night-patrol.",
+          "fab_pack": "Abandoned Temple (carved stone shrine arch + brazier plinth) + Medieval Fantasy City Kit",
+          "z_m": 75.4,
+          "world_m": [
+            292.8,
+            225.6,
+            75.4
+          ],
+          "ue5_cm": [
+            29280,
+            22560,
+            7540
+          ]
+        },
+        {
+          "id": "D6-COURIER",
+          "named_poi": null,
+          "kind": "civic_post",
+          "name": "Whiterun Hold Post, Royal Courier Relay & Gate-Notice House",
+          "social_tier": "Hold Communications Hub (4 HH \u00b7 20 Res)",
+          "world_su": [
+            204.0,
+            164.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#6a647d",
+          "stroke_hex": "#e4dcf5",
+          "roof_hex": "#9b96b8",
+          "role": "Immediately north of PLZ-G1-IN Arrival Forecourt: dispatches hold-wide Jarl decrees, seals merchant letters, posts Skyrim road-condition boards & houses dispatch riders.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story stone-base post house + roofed notice board porch)",
+          "z_m": 75.3,
+          "world_m": [
+            244.8,
+            196.8,
+            75.3
+          ],
+          "ue5_cm": [
+            24480,
+            19680,
+            7530
+          ]
+        }
+      ],
+      "infra": {
+        "ave_gate_g1": {
+          "id": "AVE-GATE-G1",
+          "name": "Main Gate Grand Arrival Boulevard (6.5 m \u00b7 G1 -> Outfitters' Row -> AVE-GATE-MKT)",
+          "width_m": 6.5,
+          "pts_su": [
+            [
+              185.0,
+              141.0
+            ],
+            [
+              208.0,
+              144.0
+            ],
+            [
+              244.0,
+              144.0
+            ],
+            [
+              282.0,
+              145.0
+            ]
+          ],
+          "note": "Iconic 6.5 m granite arrival boulevard sweeping straight through Main Gate G1, across the arched Forge Canal bridge (BR-FORGE-N) & past #3 Drunken Huntsman seamlessly into D7's AVE-GATE-MKT!"
+        },
+        "lane_smiths": {
+          "id": "LANE-SMITHS",
+          "name": "Smiths' & Wheelwrights' Row Spine (5.2 m \u00b7 Warmaiden's -> SW Sun-Terrace)",
+          "width_m": 5.2,
+          "pts_su": [
+            [
+              244.0,
+              144.0
+            ],
+            [
+              242.0,
+              112.0
+            ],
+            [
+              242.0,
+              66.0
+            ],
+            [
+              262.0,
+              44.0
+            ],
+            [
+              286.0,
+              44.0
+            ]
+          ],
+          "note": "Links Main Gate Boulevard past #13 Warmaiden's, Armourer, Farrier & Wheelwright straight east into D7's LANE-SUN-TERRACE!"
+        },
+        "lane_garr_g4": {
+          "id": "LANE-GARR-G4",
+          "name": "West Barracks & YD-G4 Turning-Yard Connector (5.4 m)",
+          "width_m": 5.4,
+          "pts_su": [
+            [
+              228.0,
+              144.0
+            ],
+            [
+              234.0,
+              174.0
+            ],
+            [
+              254.0,
+              200.0
+            ],
+            [
+              265.0,
+              214.0
+            ],
+            [
+              277.0,
+              258.0
+            ]
+          ],
+          "note": "Connects Main Gate Forecourt past #2 West Guard Barracks & Stendarr Court cleanly into the unobstructed YD-G4 4-oxen turning apron and up West Tier Gate G4!"
+        },
+        "pomerium_w_su": [
+          [
+            275.0,
+            18.0
+          ],
+          [
+            234.0,
+            32.0
+          ],
+          [
+            190.0,
+            76.0
+          ],
+          [
+            184.0,
+            112.0
+          ],
+          [
+            188.0,
+            141.0
+          ],
+          [
+            184.0,
+            185.0
+          ],
+          [
+            180.0,
+            230.0
+          ],
+          [
+            202.0,
+            260.0
+          ],
+          [
+            277.0,
+            254.0
+          ]
+        ],
+        "forge_canal_su": [
+          [
+            220.0,
+            262.0
+          ],
+          [
+            220.0,
+            215.0
+          ],
+          [
+            222.0,
+            144.0
+          ],
+          [
+            223.0,
+            105.0
+          ],
+          [
+            226.0,
+            58.0
+          ],
+          [
+            234.0,
+            28.0
+          ]
+        ],
+        "bridges": [
+          {
+            "id": "BR-FORGE-N",
+            "name": "Main Gate Forge-Canal Bridge (AVE-GATE-G1 over CASC-WEST)",
+            "world_su": [
+              222.0,
+              144.0
+            ],
+            "w_m": 8.0,
+            "d_m": 7.5,
+            "z_m": 75.2,
+            "ue5_cm": [
+              26640,
+              17280,
+              7520
+            ],
+            "note": "Heavy dressed-granite arch bridge carrying Whiterun's grand Main Gate entry road directly over the rushing 10 L/s Western Forge Canal\u2014one of Skyrim's most iconic first-5-second views!"
+          },
+          {
+            "id": "BR-FORGE-S",
+            "name": "Smiths' Row South Canal Foot & Cart Bridge",
+            "world_su": [
+              224.0,
+              86.0
+            ],
+            "w_m": 6.0,
+            "d_m": 5.0,
+            "z_m": 67.3,
+            "ue5_cm": [
+              26880,
+              10320,
+              6730
+            ],
+            "note": "Granite cart bridge linking #13 Warmaiden's & Farrier across the Forge Canal tailrace to the West Curtain Smiths'-Hands tenements."
+          }
+        ],
+        "aesthetic_features": {
+          "arrival_plaza": {
+            "id": "PLZ-G1-IN",
+            "name": "Main Gate Grand Arrival Forecourt & Welcome Banner-Arch",
+            "pts_su": [
+              [
+                192.0,
+                134.0
+              ],
+              [
+                218.0,
+                134.0
+              ],
+              [
+                218.0,
+                154.0
+              ],
+              [
+                192.0,
+                154.0
+              ]
+            ],
+            "note": "Monumental flagstone arrival court immediately inside #1 Main Gate: carved Nordic dragon-prow welcome arch flying Whiterun's Golden Horse banners, carved First-Era Arrival Stele & warm iron brazier pedestals."
+          },
+          "garr_court": {
+            "id": "PLZ-GARR",
+            "name": "Stendarr Birch & Rowan Garrison-Court",
+            "pts_su": [
+              [
+                232.0,
+                174.0
+              ],
+              [
+                254.0,
+                174.0
+              ],
+              [
+                254.0,
+                202.0
+              ],
+              [
+                232.0,
+                202.0
+              ]
+            ],
+            "note": "Tree-shaded flagstone muster & rest court uniting #2 West Guard Barracks, Stendarr Shrine & SP-09N cistern."
+          },
+          "trees_su": [
+            {
+              "xy": [
+                212.0,
+                154.0
+              ],
+              "kind": "birch",
+              "r": 3.0
+            },
+            {
+              "xy": [
+                212.0,
+                134.0
+              ],
+              "kind": "rowan",
+              "r": 2.7
+            },
+            {
+              "xy": [
+                235.0,
+                180.0
+              ],
+              "kind": "birch",
+              "r": 2.8
+            },
+            {
+              "xy": [
+                250.0,
+                196.0
+              ],
+              "kind": "rowan",
+              "r": 2.6
+            },
+            {
+              "xy": [
+                244.0,
+                178.0
+              ],
+              "kind": "birch",
+              "r": 2.5
+            },
+            {
+              "xy": [
+                278.0,
+                136.0
+              ],
+              "kind": "birch",
+              "r": 2.8
+            }
+          ],
+          "welcome_arch": {
+            "id": "ARCH-G1-WELCOME",
+            "pts_su": [
+              [
+                206.0,
+                139.0
+              ],
+              [
+                206.0,
+                149.0
+              ]
+            ],
+            "name": "Whiterun Grand Dragon-Prow Welcome Banner-Arch (Inside G1)"
+          }
+        },
+        "standpipes": [
+          {
+            "id": "SP-09",
+            "xy": [
+              285.0,
+              138.0
+            ],
+            "z_m": 75.7,
+            "pressure_bar": 2.38
+          },
+          {
+            "id": "SP-09N",
+            "xy": [
+              238.0,
+              198.0
+            ],
+            "z_m": 75.5,
+            "pressure_bar": 2.4
+          },
+          {
+            "id": "SP-09F",
+            "xy": [
+              250.0,
+              74.0
+            ],
+            "z_m": 67.6,
+            "pressure_bar": 3.18
+          }
+        ],
+        "fire_stations": [
+          {
+            "id": "FH-12",
+            "standpipe": "SP-09",
+            "xy": [
+              282.0,
+              140.5
+            ],
+            "z_m": 75.1,
+            "lbl": "Huntsman & Outfitters' Row Fire-Hook Rack"
+          },
+          {
+            "id": "FH-13",
+            "standpipe": "SP-09N",
+            "xy": [
+              235.0,
+              196.0
+            ],
+            "z_m": 75.4,
+            "lbl": "West Guard Barracks Fire-Hook & Ladder Rack"
+          },
+          {
+            "id": "FH-14",
+            "standpipe": "SP-09F",
+            "xy": [
+              246.5,
+              76.0
+            ],
+            "z_m": 67.6,
+            "lbl": "Warmaiden's & Smiths' Row Fire-Hook Rack"
+          },
+          {
+            "id": "FH-15",
+            "standpipe": "SP-09N",
+            "xy": [
+              196.0,
+              148.0
+            ],
+            "z_m": 75.2,
+            "lbl": "Main Gate G1 Portcullis Fire-Bucket Rack"
+          }
+        ],
+        "braziers_su": [
+          [
+            194.0,
+            138.0
+          ],
+          [
+            194.0,
+            147.0
+          ],
+          [
+            218.0,
+            144.0
+          ],
+          [
+            244.0,
+            144.0
+          ],
+          [
+            274.0,
+            145.0
+          ],
+          [
+            236.0,
+            188.0
+          ],
+          [
+            258.0,
+            206.0
+          ],
+          [
+            242.0,
+            102.0
+          ],
+          [
+            242.0,
+            72.0
+          ],
+          [
+            262.0,
+            44.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WR_D6_02_GateWard_And_SmithsQuarter_Housing",
+      "name": "D6 Gate-Ward & Smiths'-Quarter Burgage Housing (12 Rows \u00b7 152 HH / 760 Res)",
+      "landmark_anchor": "District D6 Full Housing Target (190 HH / 950 Res -> 100% OF ENTIRE PLAINS = 5,500 RES!)",
+      "district": "D6",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "replaces_poi_nums": [],
+      "world_su": [
+        244.0,
+        135.0
+      ],
+      "world_m": [
+        292.8,
+        162.0,
+        75.5
+      ],
+      "ue5_cm": [
+        29280,
+        16200,
+        7550
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "building_count": 12,
+        "households_added": 152
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u2014 On disk 1.13 GB)",
+        "supporting_packs": [
+          "Sewers Modular Kit"
+        ],
+        "assembly_notes": "12 fire-walled 3-story burgage rows around West Barracks, Smiths' Row & SW Water-Gate hitting exact 190 HH / 950 Res (0 overlaps, <65 m water walk) while keeping YD-G4 wide open!"
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_D6_Complete_Ward_Spec.html",
+      "buildings": [
+        {
+          "id": "D6-RES-N1",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "NW Divider Watch-Family Burgage Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Guard Sergeants & Clerks (14 HH \u00b7 70 Res)",
+          "world_su": [
+            238.0,
+            238.0
+          ],
+          "w_m": 26.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
+          "z_m": 75.3,
+          "world_m": [
+            285.6,
+            285.6,
+            75.3
+          ],
+          "ue5_cm": [
+            28560,
+            28560,
+            7530
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#7a6650",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-N2",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "NW Curtain Corner Garrison Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "West Watch & Stable Hands (12 HH \u00b7 60 Res)",
+          "world_su": [
+            206.0,
+            242.0
+          ],
+          "w_m": 22.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
+          "z_m": 75.1,
+          "world_m": [
+            247.2,
+            290.4,
+            75.1
+          ],
+          "ue5_cm": [
+            24720,
+            29040,
+            7510
+          ],
+          "households": 12,
+          "residents": 60,
+          "fill_hex": "#7a6650",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-N4",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SW Water-Gate Smiths'-Guild Row (4 \u00d7 3-Story Townhouses)",
+          "social_tier": "Smelters, Charcoalers & Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            252.0,
+            34.0
+          ],
+          "w_m": 22.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "z_m": 67.4,
+          "world_m": [
+            302.4,
+            40.8,
+            67.4
+          ],
+          "ue5_cm": [
+            30240,
+            4080,
+            6740
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-N5",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "North Canal-Overlook Burgage Row (3 \u00d7 3-Story Flats)",
+          "social_tier": "Millwrights & Grindstone Hands (10 HH \u00b7 50 Res)",
+          "world_su": [
+            242.0,
+            214.0
+          ],
+          "w_m": 16.0,
+          "d_m": 11.5,
+          "h_m": 10.2,
+          "z_m": 75.5,
+          "world_m": [
+            290.4,
+            256.8,
+            75.5
+          ],
+          "ue5_cm": [
+            29040,
+            25680,
+            7550
+          ],
+          "households": 10,
+          "residents": 50,
+          "fill_hex": "#7a6650",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-M1",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "Huntsman North Outfitters' Row (4 \u00d7 3-Story Townhouses)",
+          "social_tier": "Fletchers, Tanners & Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            270.0,
+            188.0
+          ],
+          "w_m": 22.0,
+          "d_m": 12.0,
+          "h_m": 10.4,
+          "z_m": 75.6,
+          "world_m": [
+            324.0,
+            225.6,
+            75.6
+          ],
+          "ue5_cm": [
+            32400,
+            22560,
+            7560
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#7a6650",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-M2",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "West Curtain Watchmen's Flats (3 \u00d7 3-Story Flats)",
+          "social_tier": "Gatehouse Watchmen & Families (10 HH \u00b7 50 Res)",
+          "world_su": [
+            204.0,
+            188.0
+          ],
+          "w_m": 14.0,
+          "d_m": 14.0,
+          "h_m": 10.2,
+          "z_m": 75.5,
+          "world_m": [
+            244.8,
+            225.6,
+            75.5
+          ],
+          "ue5_cm": [
+            24480,
+            22560,
+            7550
+          ],
+          "households": 10,
+          "residents": 50,
+          "fill_hex": "#7a6650",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-M3",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "G1 South Gate-Guard Cottages (3 \u00d7 2.5-Story Townhouses)",
+          "social_tier": "Customs Clerks & Gate Guards (10 HH \u00b7 50 Res)",
+          "world_su": [
+            206.0,
+            122.0
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 9.6,
+          "z_m": 66.2,
+          "world_m": [
+            247.2,
+            146.4,
+            66.2
+          ],
+          "ue5_cm": [
+            24720,
+            14640,
+            6620
+          ],
+          "households": 10,
+          "residents": 50,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-S1",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "East Smiths'-Row Artisan Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Armourers & Apprentices (12 HH \u00b7 60 Res)",
+          "world_su": [
+            276.0,
+            94.0
+          ],
+          "w_m": 16.0,
+          "d_m": 14.0,
+          "h_m": 10.2,
+          "z_m": 67.6,
+          "world_m": [
+            331.2,
+            112.8,
+            67.6
+          ],
+          "ue5_cm": [
+            33120,
+            11280,
+            6760
+          ],
+          "households": 12,
+          "residents": 60,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-S2",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SE Forge-Seam Apprentices' Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Wheelwrights & Smiths' Hands (14 HH \u00b7 70 Res)",
+          "world_su": [
+            276.0,
+            70.0
+          ],
+          "w_m": 16.0,
+          "d_m": 16.0,
+          "h_m": 10.2,
+          "z_m": 67.6,
+          "world_m": [
+            331.2,
+            84.0,
+            67.6
+          ],
+          "ue5_cm": [
+            33120,
+            8400,
+            6760
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-S3",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SW Sun-Seam Wheelwrights' Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Carters, Farriers & Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            274.0,
+            42.0
+          ],
+          "w_m": 18.0,
+          "d_m": 14.0,
+          "h_m": 10.2,
+          "z_m": 67.6,
+          "world_m": [
+            328.8,
+            50.4,
+            67.6
+          ],
+          "ue5_cm": [
+            32880,
+            5040,
+            6760
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-S4",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "West Curtain Smiths'-Hands Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Bellowsmen & Forge Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            210.0,
+            86.0
+          ],
+          "w_m": 14.0,
+          "d_m": 20.0,
+          "h_m": 10.2,
+          "z_m": 66.8,
+          "world_m": [
+            252.0,
+            103.2,
+            66.8
+          ],
+          "ue5_cm": [
+            25200,
+            10320,
+            6680
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        },
+        {
+          "id": "D6-RES-S5",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SW Canal-Bank Forge Cottages (4 \u00d7 3-Story Flats)",
+          "social_tier": "Slag-Carters & Coal-Hands (14 HH \u00b7 70 Res)",
+          "world_su": [
+            204.0,
+            62.0
+          ],
+          "w_m": 16.0,
+          "d_m": 14.0,
+          "h_m": 10.0,
+          "z_m": 66.9,
+          "world_m": [
+            244.8,
+            74.4,
+            66.9
+          ],
+          "ue5_cm": [
+            24480,
+            7440,
+            6690
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#785f4b",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#9c8544",
+          "role": "3-story timber-over-stone burgage row with stone fire party-walls (extra-thick masonry facing Smiths' Row for spark protection!), window flower-boxes & recessed gutters draining to SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story stone-base burgage modules + fire party-walls)"
+        }
+      ]
     }
   ],
   "owned_fab_packs": [
@@ -7483,11 +8966,11 @@
       ],
       "r_m": 15,
       "role": "Paved cobblestone turnaround right below West Tier Gate G4 so Wind-bound drays align cleanly onto the <=7.6% ribbed ramp.",
-      "z_m": 77.1,
+      "z_m": 75.6,
       "ue5_cm": [
         31800,
         25680,
-        7710
+        7560
       ]
     },
     {
@@ -7735,7 +9218,7 @@
       ],
       "anchor_role": "4-Stage Western Barbican (7.87 ha \u00b7 568 m gauntlet: Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Courtyard \u2192 Twin Gatehouses).",
       "why": "Immovable iconic entry framing the documentary's opening approach sequence.",
-      "z_m": 74.6,
+      "z_m": 75.5,
       "shift_m": 0.0
     },
     {
@@ -7811,7 +9294,7 @@
       ],
       "anchor_role": "West Watch Garrison, Customs Assay Office & Gate Armoury fronting the Gate Forecourt and Pomerium Military Lane.",
       "why": "Pulled right against the Main Gate forecourt & northern Pomerium lane so 220 watchmen deploy instantly to G1 & the Barbican.",
-      "z_m": 74.1,
+      "z_m": 75.4,
       "shift_m": 19.6
     },
     {
@@ -7830,7 +9313,7 @@
       ],
       "anchor_role": "Flagship storefront of the entire Ironworkers', Farriers' & Wheelwrights' Row\u2014tapped directly into Layer 2's 1.4 kW Western Forge Canal waterwheels & FL-02 Slag Trap!",
       "why": "Shifted ~28 m west directly onto the rushing 10 L/s Forge Canal bank so Adrianne's bellows & trip-hammers run on real hydropower!",
-      "z_m": 66.5,
+      "z_m": 67.4,
       "shift_m": 34.8
     },
     {
@@ -7844,13 +9327,13 @@
         185.6
       ],
       "xy": [
-        298.0,
-        168.0
+        278.0,
+        160.0
       ],
       "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
-      "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
-      "z_m": 76.9,
-      "shift_m": 39.2
+      "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage inside D6 instead of floating off-street.",
+      "z_m": 75.4,
+      "shift_m": 64.8
     },
     {
       "num": 12,
@@ -8779,11 +10262,11 @@
       "d_m": 12.0,
       "clear_m": 5.2,
       "ue5_cue": "Twin 11 m ashlar gatehouses flanking 5.2 m iron portcullis arch + murder-hole vault + paved flagstone apron.",
-      "z_m": 74.7,
+      "z_m": 75.5,
       "ue5_cm": [
         22224,
         16944,
-        7470
+        7550
       ]
     },
     {

@@ -284,6 +284,23 @@ def build_layer3() -> dict:
     graded_z_m[:] = graded_z_m * (1.0 - d7s_s * 0.94) + 69.0 * (d7s_s * 0.94)
     surface_mat[(d7s_m > 0.5) & (~water_nu)] = 1
 
+    # District D6 West Gate Garrison, Outfitters' Row & Smiths' Forge Canal 2-Level Benches!
+    # D6 North Gate Forecourt, #2 Barracks, #3 Huntsman & YD-G4 Bench (+75.5 m)
+    d6_north_poly = [[182, 128], [280, 128], [280, 250], [198, 256], [178, 224], [180, 178]]
+    d6n_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d6n_m, [poly_px_nu(d6_north_poly)], 1.0)
+    d6n_s = np.clip(gaussian_filter(d6n_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d6n_s * 0.94) + 75.5 * (d6n_s * 0.94)
+    surface_mat[(d6n_m > 0.5) & (~water_nu)] = 1
+
+    # D6 South Smiths' Guild Row & #13 Warmaiden's Bench (+67.5 m -> 8 m overshot wheel head at HYD-FORGE-2!)
+    d6_south_poly = [[188, 72], [234, 30], [278, 22], [282, 124], [188, 124]]
+    d6s_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d6s_m, [poly_px_nu(d6_south_poly)], 1.0)
+    d6s_s = np.clip(gaussian_filter(d6s_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d6s_s * 0.94) + 67.5 * (d6s_s * 0.94)
+    surface_mat[(d6s_m > 0.5) & (~water_nu)] = 1
+
     # C) North Shadow Cliff Granite Quarry Cut (Where the 215,000 m³ of wall stone was quarried!)
     quarry_poly = [[268, 472], [356, 478], [468, 514], [552, 545], [538, 492], [412, 466], [308, 452]]
     qm = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)

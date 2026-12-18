@@ -284,6 +284,8 @@ def build_layer2() -> dict:
         ("SP-08W", "D7 West Gate-Street & Bakehouse Fountain", "C3", [316, 143], z_at(316, 143)),
         ("SP-08N", "D7 North Pelagia & G4 Approach Standpipe", "C3", [365, 192], z_at(365, 192)),
         ("SP-09", "Plains Gate-Ward Standpipe",       "C3", [285, 138], z_at(285, 138)),
+        ("SP-09N", "D6 West Guard Barracks & Garrison Cistern", "C3", [238, 198], z_at(238, 198)),
+        ("SP-09F", "D6 Smiths' Forge Quench & Fire Cistern",    "C3", [250,  74], z_at(250,  74)),
         ("SP-09S", "D9 South Gate Broker Plaza Trough", "C3", [472, -14], z_at(472, -14)),
         ("SP-09E", "D9 East Teamsters' Courtyard Tap",  "C3", [532,  26], z_at(532,  26)),
         ("SP-10", "Plains SW Quarter Standpipe",      "C3", [340,  40], z_at(340,  40)),
@@ -1062,7 +1064,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="brand">
       <span class="tag">Layer 2 v2.1 · Water, Sewers &amp; Waste</span>
       <h1>Whiterun · Infrastructure &amp; Script Studio</h1>
-      <span class="sub">32 L/s Spring · 4 Castella · 21 Standpipes · 11 Vaulted Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
+      <span class="sub">32 L/s Spring · 4 Castella · 23 Standpipes · 11 Vaulted Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
     </div>
     <div class="bar-group" id="viewBar">
       <button class="btn active" data-view="valley">Full Watershed</button>
@@ -1083,7 +1085,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="sec-h">Layer 2 Engineering Modes</div>
     <button class="mode-btn active" data-mode="master">
       <div class="m-t">1 · Master Watershed &amp; 4 Circuits</div>
-      <div class="m-d">32 L/s spring, 4 Castella, 21 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
+      <div class="m-d">32 L/s spring, 4 Castella, 23 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
     </button>
     <button class="mode-btn" data-mode="quality">
       <div class="m-t">2 · Water Quality Governance (4-Tier)</div>
@@ -1116,7 +1118,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="sec-h">Infrastructure Overlays</div>
     <label class="chk-row"><input type="checkbox" checked data-ov="contours" /> Layer 1 Contours &amp; Bluff Rim</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 21 Standpipes</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 23 Standpipes</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="cascades" /> Open Cascades, Forked Creek &amp; Hydropower</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="sewerNet" /> Sub-Surface Sewer Vaults &amp; Drop-Manholes</label>
     <label class="chk-row"><input type="checkbox" data-ov="wasteNet" /> 5-Stream Waste Facilities &amp; Gong-Farmer Routes</label>

@@ -560,7 +560,7 @@
       ],
       "anchor_role": "4-Stage Western Barbican (7.87 ha \u00b7 568 m gauntlet: Tar-Trap \u2192 Wood Bridge \u2192 Drawbridge Moat \u2192 Killing Courtyard \u2192 Twin Gatehouses).",
       "why": "Immovable iconic entry framing the documentary's opening approach sequence.",
-      "z_m": 74.6,
+      "z_m": 75.5,
       "shift_m": 0.0
     },
     {
@@ -636,7 +636,7 @@
       ],
       "anchor_role": "West Watch Garrison, Customs Assay Office & Gate Armoury fronting the Gate Forecourt and Pomerium Military Lane.",
       "why": "Pulled right against the Main Gate forecourt & northern Pomerium lane so 220 watchmen deploy instantly to G1 & the Barbican.",
-      "z_m": 74.1,
+      "z_m": 75.4,
       "shift_m": 19.6
     },
     {
@@ -655,7 +655,7 @@
       ],
       "anchor_role": "Flagship storefront of the entire Ironworkers', Farriers' & Wheelwrights' Row\u2014tapped directly into Layer 2's 1.4 kW Western Forge Canal waterwheels & FL-02 Slag Trap!",
       "why": "Shifted ~28 m west directly onto the rushing 10 L/s Forge Canal bank so Adrianne's bellows & trip-hammers run on real hydropower!",
-      "z_m": 66.5,
+      "z_m": 67.4,
       "shift_m": 34.8
     },
     {
@@ -669,13 +669,13 @@
         185.6
       ],
       "xy": [
-        298.0,
-        168.0
+        278.0,
+        160.0
       ],
       "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
-      "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
-      "z_m": 76.9,
-      "shift_m": 39.2
+      "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage inside D6 instead of floating off-street.",
+      "z_m": 75.4,
+      "shift_m": 64.8
     },
     {
       "num": 12,

@@ -676,7 +676,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div class="bar-group" id="viewBar">
       <button class="btn active" data-view="bluff">Walled City</button>
-      <button class="btn" data-view="market">D7+D8+D9 Plains</button>
+      <button class="btn" data-view="market">Plains 100% (5.5k)</button>
+      <button class="btn" data-view="d6">D6 Gate &amp; Smiths (#1)</button>
       <button class="btn" data-view="d7">D7 Breezehome (#12)</button>
       <button class="btn" data-view="d9">D9 South Gate (#9)</button>
       <button class="btn" data-view="valley">Full Valley &amp; River</button>
@@ -765,12 +766,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div id="rightInspectorPane">
       <div class="card" id="inspector">
-        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D7 + D8 + D9 COMPLETE · 13 ASSETS · 112 BLOCKS (4,550 / 8,000 WALLED)</div>
-        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Plains Artisan (D7) + Grand Market (D8) + South Gate (D9)</div>
+        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ ENTIRE PLAINS DISTRICT 100% COMPLETE · 15 ASSETS · 143 BLOCKS (5,500 RES!)</div>
+        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">D6 Gate &amp; Smiths + D7 Artisan + D8 Market + D9 South Gate</div>
         <div style="font-size:10.4px;color:#d2dfe5;line-height:1.4">
-          <b>#01–#08 D8 (1,500 Res · 24.7%):</b> Market Core (<code>#5/#6/#8/#10</code>), North Guild + Water-Stair, East Curtain (<code>#7</code>) &amp; South Wholesale.<br/>
-          <b>#09–#11 D9 &amp; Civic Life (900 Res · 19.7%):</b> <code>G2</code> Freight Hub, <b>#9 Ysolda</b>, Geothermal Lavoir, Bakehouse, Farrier, Fuel, <code>MID-G2</code> &amp; <code>5</code> Seams.<br/>
-          <b>#12–#13 D7 (2,150 Res · 44 blks · 22.2%):</b> <b>#12 Breezehome</b>, <b>#4 Pelagia</b>, <b>#11 Olava</b>, <code>G4</code> Watch, Mara Chapel, Guild School, 2 Bakehouses, Gate-Street Shops, Birch Pocket-Gardens, Waystone, Tenter-Frames &amp; Sunset Belvedere!
+          <b>#01–#11 D8 + D9 (2,400 Res · 100%):</b> Grand Market (<code>#5/#6/#8/#10/#7</code>), South Freight Gate (<code>#9</code>), Lavoir, Bakehouse, Bridges &amp; <code>5</code> Seams.<br/>
+          <b>#12–#13 D7 (2,150 Res · 44 blks · 100%):</b> <b>#12 Breezehome</b>, <b>#4 Pelagia</b>, <b>#11 Olava</b>, <code>G4</code> Watch, Mara Chapel, Birch Courts &amp; Tenter-Frames.<br/>
+          <b>#14–#15 D6 (950 Res · 31 blks · 100%):</b> <b>#1 Main Gate</b>, <b>#2 West Barracks</b>, <b>#3 Drunken Huntsman</b>, <b>#13 Warmaiden's</b> on <code>1.4 kW</code> Forge Canal, 2 Canal Bridges, Open <code>YD-G4</code> &amp; <b>360° Curtain Pomerium</b>!
         </div>
       </div>
       <div class="sec-h" id="rightModeH">Active Conveyance Breakdown</div>
@@ -795,8 +796,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="bot-right">
       <div class="sec-h" style="margin-top:0">Fab Kitbash &amp; UE5 Placement</div>
       <div style="font-size:9.6px;color:#cfdce2;line-height:1.34">
-        • <b>D7 + D8 + D9 Complete (#01–#13):</b> <code style="color:#9df7bf">910 HH / 4,550 Res · 112 Structs</code> · <code style="color:#7ef4ff">9 Named POIs (#4–#12)</code><br/>
-        • <b>Living Nordic Beauty:</b> Birch &amp; Rowan Pocket-Gardens, Carved Waystone, Banner-Arches, Dyed Tenter-Frames &amp; Sunset Belvedere!<br/>
+        • <b>ENTIRE PLAINS 100% (#01–#15):</b> <code style="color:#9df7bf">1,100 HH / 5,500 Res · 143 Structs</code> · <code style="color:#7ef4ff">All 13 Plains POIs (#1–#13)</code><br/>
+        • <b>360° Military &amp; Hydraulic Lock:</b> <code>G1 → #13 Warmaiden's (1.4 kW Canal) → #12 Breezehome → #5 Well → #9 Ysolda → G2</code>!<br/>
         • <b>Full-Stack Lint:</b> <code>0</code> cross-layer issues across L1, L2, L3, L4A &amp; L4!
       </div>
     </div>
@@ -816,7 +817,8 @@ document.getElementById('kNet').textContent = `${(D.placed_assets || []).length}
 
 const VIEWS = {
   bluff:  { vb: [195, 55, 895, 920],    lbl: "Walled City Physical Assets & Remaining POIs" },
-  market: { vb: [490, 560, 420, 400],   lbl: "✓ Districts D7 + D8 + D9 Complete (910 HH / 4,550 Res · 56.9% of Walled City!)" },
+  market: { vb: [390, 555, 525, 420],   lbl: "✓ ENTIRE PLAINS DISTRICT 100% COMPLETE (D6+D7+D8+D9 · 1,100 HH / 5,500 Res · 143 Blocks!)" },
+  d6:     { vb: [380, 560, 290, 310],   lbl: "✓ District D6 West Gate Garrison & Smiths' Row (#1 G1, #2 Barracks, #3 Huntsman & #13 Warmaiden's · 950 Res)" },
   d7:     { vb: [475, 585, 290, 315],   lbl: "✓ District D7 Plains Artisan & Sun-Terrace Quarter (430 HH / 2,150 Res · #12 Breezehome, #4 Pelagia & #11 Olava)" },
   d9:     { vb: [565, 745, 315, 235],   lbl: "✓ District D9 South Freight Gate & Caravan-Broker Ward (180 HH / 900 Res · #9 Ysolda & G2)" },
   valley: { vb: [0, 0, 1500, 1420],     lbl: "Full Valley Fortified Site, Hoists, Bridges & Timber Boom POI" },
@@ -824,7 +826,7 @@ const VIEWS = {
 };
 
 const MODE_INFO = {
-  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ Districts D7 + D8 + D9 100% Complete (13 Assets · 112 Structs · 910 HH / 4,550 Res · Living Nordic Beauty · Full-Stack Linted!)" },
+  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ ENTIRE PLAINS 100% COMPLETE (D6+D7+D8+D9 · 15 Assets · 143 Blocks · 5,500 Res · All 13 Plains Landmarks #1–#13 · 0 Lint Issues!)" },
   grades:  { title: "2 · Dark Blueprint Relief & Contour Check", sub: "High-contrast Layer 3 graded site & 10 m contours for evaluating physical asset footprints and slopes" },
   freight: { title: "3 · Mechanical Conveyance POIs (Hoists, Log Boom & Yards)", sub: "HOIST-1 (32 m, 22 t/d) · HOIST-2 (19 m, 6 t/d) · BOOM-1 Log Boom (45 t/d) · Turning Yards & Toll-Bars" },
   winter:  { title: "4 · Winter −15°C Snowmelt & Frozen River Context", sub: "Frozen White River & +4°C Geothermal Snowmelt Halo (steaming winter Market Conduit-Well!)" },
@@ -958,6 +960,110 @@ function drawPlacedAssets(gPlaced) {
   const isWinter = (state.mode === 'winter');
   (D.placed_assets || []).forEach(pa => {
     const px = sx(pa.world_su[0]), py = sy(pa.world_su[1]);
+    if (pa.id === 'WR_D6_01_MainGate_Barracks_Huntsman_Warmaidens' || pa.id === 'WR_D6_02_GateWard_And_SmithsQuarter_Housing') {
+      const inf = pa.infra || {};
+      const gUnder = el('g', {});
+      if (inf.pomerium_w_su) {
+        const gPom = el('g', { class: 'node-click' }, gUnder);
+        el('polyline', { points: ptsStr(inf.pomerium_w_su), fill: 'none', stroke: '#232820', 'stroke-width': 5.8, 'stroke-linecap': 'round' }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_w_su), fill: 'none', stroke: '#cfc4aa', 'stroke-width': 4.2, 'stroke-linecap': 'round', opacity: 0.78 }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_w_su), fill: 'none', stroke: '#ffd875', 'stroke-width': 0.75, 'stroke-dasharray': '2.6 1.8' }, gPom);
+        gPom.addEventListener('click', () => inspect('ASSET #14 · POMERIUM-W', 'Western Curtain 6.0 m Military Lane (360° Plains Lock!)', 'Unobstructed 6.0 m Stone Rampart Walk (G4 → NW Curtain → G1 → SW Water-Gate → D7/D9/D8)', 'Completes an unbroken 360-degree Plains military patrol ring linking every gatehouse & curtain bastion!', '#ffd875'));
+      }
+      ['ave_gate_g1', 'lane_smiths', 'lane_garr_g4'].forEach(k => {
+        if (!inf[k]) return;
+        const r = inf[k], wSu = r.width_m / B.m_per_su;
+        const gR = el('g', { class: 'node-click' }, gUnder);
+        el('polyline', { points: ptsStr(r.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 2.0).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gR);
+        el('polyline', { points: ptsStr(r.pts_su), fill: 'none', stroke: k === 'ave_gate_g1' ? '#ebe2cf' : '#dcd2bc', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gR);
+        if (k === 'ave_gate_g1') el('polyline', { points: ptsStr(r.pts_su), fill: 'none', stroke: '#8c7a56', 'stroke-width': 0.8, 'stroke-dasharray': '3.5 2.5' }, gR);
+        gR.addEventListener('click', () => inspect(`DISTRICT D6 · ${r.id}`, r.name, `True Width ${r.width_m} m`, r.note, '#ffd875'));
+      });
+      if (inf.aesthetic_features) {
+        const af = inf.aesthetic_features;
+        [af.arrival_plaza, af.garr_court].forEach(pl => {
+          if (!pl) return;
+          const gP = el('g', { class: 'node-click' }, gUnder);
+          el('polygon', { points: ptsStr(pl.pts_su), fill: 'rgba(232,218,184,0.38)', stroke: '#e8d59e', 'stroke-width': 0.75, 'stroke-dasharray': '2.0 1.3' }, gP);
+          gP.addEventListener('click', () => inspect(`NORDIC CIVIC BEAUTY · ${pl.id}`, pl.name, 'Framed Flagstone Arrival / Garrison Court', pl.note, '#fde68a'));
+        });
+      }
+      if (inf.forge_canal_su) {
+        const gC = el('g', { class: 'node-click' }, gUnder);
+        el('polyline', { points: ptsStr(inf.forge_canal_su), fill: 'none', stroke: '#133142', 'stroke-width': 4.4 }, gC);
+        el('polyline', { points: ptsStr(inf.forge_canal_su), fill: 'none', stroke: '#35d4e8', 'stroke-width': 2.4, 'stroke-dasharray': '3.8 1.6' }, gC);
+        gC.addEventListener('click', () => inspect('LAYER 2 HYDROPOWER · CASC-WEST', '1.4 kW Western Forge Canal (10 L/s)', 'HYD-FORGE-1 (0.7 kW) + HYD-FORGE-2 (0.7 kW) → SW Water-Gate', 'Drives garrison grindstones & #13 Warmaiden\'s bellows and trip-hammers before exiting down the West Fork waterfall.', '#7ef4ff'));
+      }
+      if (gUnder.childNodes.length) gPlaced.insertBefore(gUnder, gPlaced.firstChild);
+
+      // 2 Physical Arched Granite Forge-Canal Bridges (BR-FORGE-N, BR-FORGE-S)
+      (inf.bridges || []).forEach(br => {
+        const bx = sx(br.world_su[0]), by = sy(br.world_su[1]), bw = br.w_m / B.m_per_su, bd = br.d_m / B.m_per_su;
+        const gB = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.6, fill: '#e5dcc8', stroke: '#1b1812', 'stroke-width': 0.9 }, gB);
+        el('line', { x1: -bw/2, y1: -bd/2 + 0.5, x2: bw/2, y2: -bd/2 + 0.5, stroke: '#8c7a56', 'stroke-width': 0.9 }, gB);
+        el('line', { x1: -bw/2, y1: bd/2 - 0.5, x2: bw/2, y2: bd/2 - 0.5, stroke: '#8c7a56', 'stroke-width': 0.9 }, gB);
+        gB.addEventListener('click', () => inspect(`ASSET #14 · ${br.id}`, br.name, `${br.w_m} × ${br.d_m} m Granite Canal Bridge · UE5 cm: [${br.ue5_cm.join(', ')}]`, br.note, '#ffd875'));
+      });
+
+      const shortD6 = {
+        'D6-G1-GATE': '#1 G1 GATE', 'D6-BARRACKS': '#2 WEST BARRACKS', 'D6-HUNTSMAN': '#3 HUNTSMAN',
+        'D6-WARMAIDENS': '#13 WARMAIDEN\'S', 'D6-MILL-UP': 'WHEEL-1', 'D6-MILL-LOW': 'WHEEL-2',
+        'D6-ARMOURER': 'ARMOURER', 'D6-WHEELWRIGHT': 'WHEELS', 'D6-FARRIER': 'FARRIER',
+        'D6-IRONVAULT': 'IRON VAULT', 'D6-BOWYER': 'BOWYER', 'D6-SADDLER': 'SADDLER',
+        'D6-FURRIER': 'FURRIER', 'D6-PROVISIONER': 'RATIONS', 'D6-BAKEHOUSE': 'BAKE D6',
+        'D6-GARR-STAB': 'CAV STABLE', 'D6-LATRINE': 'LATRINE', 'D6-SHRINE': 'STENDARR', 'D6-COURIER': 'COURIER',
+        'D6-RES-N1': 'DN1 (14)', 'D6-RES-N2': 'DN2 (12)', 'D6-RES-N4': 'DN4 (14)', 'D6-RES-N5': 'DN5 (10)',
+        'D6-RES-M1': 'DM1 (14)', 'D6-RES-M2': 'DM2 (10)', 'D6-RES-M3': 'DM3 (10)',
+        'D6-RES-S1': 'DS1 (12)', 'D6-RES-S2': 'DS2 (14)', 'D6-RES-S3': 'DS3 (14)', 'D6-RES-S4': 'DS4 (14)', 'D6-RES-S5': 'DS5 (14)'
+      };
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]), bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.35 : 0.78 }, g);
+        if (b.kind === 'waterwheel') {
+          el('circle', { r: Math.min(bw, bd) * 0.34, fill: 'none', stroke: '#ffd875', 'stroke-width': 0.9 }, g);
+        } else if (bw >= bd) {
+          el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        } else {
+          el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        }
+        el('text', { y: 0.85, class: 'asset-lbl', fill: b.named_poi ? '#fff6cc' : '#eef5f8', style: `font-size:${b.named_poi ? '2.05px' : '1.75px'}` }, g).textContent = shortD6[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `DISTRICT D6 · ${b.id}`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Engineering:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.named_poi ? '#ffd875' : '#9df0be'
+        ));
+      });
+      if (inf.aesthetic_features) {
+        const af = inf.aesthetic_features;
+        (af.trees_su || []).forEach(tr => el('circle', { cx: sx(tr.xy[0]), cy: sy(tr.xy[1]), r: tr.r * 0.95, fill: tr.kind === 'birch' ? '#eab308' : '#e05a47', 'fill-opacity': 0.78, stroke: tr.kind === 'birch' ? '#fef08a' : '#fecaca', 'stroke-width': 0.55 }, gPlaced));
+        if (af.welcome_arch) {
+          const gAr = el('g', { class: 'node-click' }, gPlaced);
+          el('polyline', { points: ptsStr(af.welcome_arch.pts_su), fill: 'none', stroke: '#8a5a2b', 'stroke-width': 2.5 }, gAr);
+          el('polyline', { points: ptsStr(af.welcome_arch.pts_su), fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.1, 'stroke-dasharray': '1.6 1.2' }, gAr);
+          gAr.addEventListener('click', () => inspect('WELCOME BANNER-ARCH · G1', af.welcome_arch.name, 'Main Gate Arrival Threshold', 'Carved dragon-prow oak arch flying Whiterun\'s Golden Horse banners right inside #1 Main Gate!', '#fbbf24'));
+        }
+      }
+      (inf.standpipes || []).forEach(sp => {
+        const gS = el('g', { class: 'node-click', transform: `translate(${sx(sp.xy[0])},${sy(sp.xy[1])})` }, gPlaced);
+        el('circle', { r: 2.0, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gS);
+        el('text', { y: -2.8, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:1.9px' }, gS).textContent = sp.id;
+        gS.addEventListener('click', () => inspect(`Layer 2 Standpipe · ${sp.id}`, `${sp.id} (District D6)`, `Fed by Castellum C3 (${sp.pressure_bar} bar) · Graded +${sp.z_m} m`, 'Provides pressurized water & forge fire protection across District D6.', '#7ef4ff'));
+      });
+      (inf.fire_stations || []).forEach(fh => {
+        const gF = el('g', { class: 'node-click', transform: `translate(${sx(fh.xy[0])},${sy(fh.xy[1])})` }, gPlaced);
+        el('rect', { x: -1.35, y: -1.35, width: 2.7, height: 2.7, rx: 0.4, fill: '#ef4444', stroke: '#fff5e0', 'stroke-width': 0.55 }, gF);
+        gF.addEventListener('click', () => inspect(`FIRE STATION · ${fh.id}`, fh.lbl, `Paired with ${fh.standpipe} · Elev +${fh.z_m} m`, 'Red-painted timber fire-hook, leather-bucket & wall-ladder rack serving Smiths\' Row & Main Gate.', '#fca5a5'));
+      });
+      (inf.braziers_su || []).forEach(br => {
+        el('circle', { cx: sx(br[0]), cy: sy(br[1]), r: 1.4, fill: 'rgba(255,168,56,0.32)' }, gPlaced);
+        el('circle', { cx: sx(br[0]), cy: sy(br[1]), r: 0.7, fill: '#ffae42', stroke: '#1c1206', 'stroke-width': 0.35 }, gPlaced);
+      });
+      return;
+    }
     if (pa.id === 'WR_D7_01_GateStreet_Breezehome_Pelagia_Olava' || pa.id === 'WR_D7_02_PlainsBurgage_And_SunTerrace_Housing') {
       const inf = pa.infra || {};
       const gUnder = el('g', {});
@@ -2089,6 +2195,7 @@ function syncUI() {
       <div class="leg-row"><span class="leg-sw" style="background:#9c7544;border:1.2px solid #ffe89e"></span> #09–#10 District D9 Complete (G2 Customs, #9 Ysolda, 5.9% Ave &amp; 180 HH)</div>
       <div class="leg-row"><span class="leg-sw" style="background:#3d7a8c;border:1.2px solid #9ef0ff"></span> #11 Civic Life &amp; 5 Seams (Lavoir, Bakehouse, Farrier, Fuel, Bridges &amp; Fire Racks)</div>
       <div class="leg-row"><span class="leg-sw" style="background:#8c6d46;border:1.2px solid #ffe89e"></span> #12–#13 District D7 Complete (#12 Breezehome, #4 Pelagia, #11 Olava &amp; 430 HH)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#784c3e;border:1.2px solid #ffad75"></span> #14–#15 District D6 Complete (#1 G1, #2 Barracks, #3 Huntsman, #13 Warmaiden's &amp; 190 HH)</div>
       <div class="leg-row"><span class="leg-sw" style="background:#d6ccb8;border:1.5px solid #1d1a14"></span> Layer 3 Graded Stone Plazas, Walls, Bridges &amp; Barbican</div>
       <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoist Points (HOIST-1 32m / HOIST-2 19m) &amp; BOOM-1</div>
       <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.85);border:1.4px dashed #7ef4ff"></span> Remaining POIs: Tier A Cyan · <span style="color:#ffe099">B Gold</span> · <span style="color:#ffb4a8">C Coral</span></div>

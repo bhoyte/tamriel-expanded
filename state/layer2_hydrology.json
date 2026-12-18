@@ -421,7 +421,7 @@
           255,
           130
         ],
-        "ground_m": 75.0,
+        "ground_m": 75.3,
         "invert_m": 66.5,
         "detail": "Flushes Smiths' Row & Gate-Ward gutters daily; baffled stone grit-pit traps heavy iron slag & horse-shoe scale before it can choke downstream vaults."
       },
@@ -1020,6 +1020,36 @@
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
+      "id": "SP-09N",
+      "name": "D6 West Guard Barracks & Garrison Cistern",
+      "parent": "C3",
+      "xy": [
+        238,
+        198
+      ],
+      "ground_z_m": 75.5,
+      "head_z_m": 100.0,
+      "static_drop_m": 24.5,
+      "pressure_bar": 2.4,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-09F",
+      "name": "D6 Smiths' Forge Quench & Fire Cistern",
+      "parent": "C3",
+      "xy": [
+        250,
+        74
+      ],
+      "ground_z_m": 67.6,
+      "head_z_m": 100.0,
+      "static_drop_m": 32.4,
+      "pressure_bar": 3.18,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
       "id": "SP-09S",
       "name": "D9 South Gate Broker Plaza Trough",
       "parent": "C3",
@@ -1470,6 +1500,44 @@
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
+      "id": "P-C3-SP-09N",
+      "from": "C3",
+      "to": "SP-09N",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          238,
+          198
+        ]
+      ],
+      "drop_m": 24.5,
+      "max_bar": 2.4,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-09F",
+      "from": "C3",
+      "to": "SP-09F",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          250,
+          74
+        ]
+      ],
+      "drop_m": 32.4,
+      "max_bar": 3.18,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
       "id": "P-C3-SP-09S",
       "from": "C3",
       "to": "SP-09S",
@@ -1761,7 +1829,7 @@
         220,
         215
       ],
-      "z_m": 75.1,
+      "z_m": 75.5,
       "flow_m3s": 0.01,
       "head_m": 11.0,
       "eff": 0.65,
@@ -1775,7 +1843,7 @@
         225,
         105
       ],
-      "z_m": 65.4,
+      "z_m": 67.4,
       "flow_m3s": 0.01,
       "head_m": 11.0,
       "eff": 0.65,

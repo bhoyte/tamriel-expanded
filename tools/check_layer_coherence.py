@@ -145,9 +145,9 @@ def main() -> None:
     print(f"    Layer 4A summary: {len(a4a_list)} anchors, {len(L4A.get('extramural_anchors', []))} extramural, {len(L4A.get('districts', []))} wards | {a4a_drifts+ex_drifts} DEM Z-drifts | {l4a_l4_mismatch} L4A<->L4 XY mismatches | {len(placed_poi_map)} landmarks placed")
 
     # [6] LAYER 4 PLACED BUILDINGS (ALL DISTRICTS): Z-COHERENCE, 0 OVERLAPS & WATER WALK!
-    print("\n[6] Layer 4 All Placed Structures (D7 + D8 + D9): Z-Parity, 2D Overlaps & Water Walk:")
+    print("\n[6] Layer 4 All Placed Structures (D6 + D7 + D8 + D9 — ENTIRE PLAINS): Z-Parity, 2D Overlaps & Water Walk:")
     rects: list[tuple[str, str, float, float, float, float, float, float]] = []
-    dist_res = {"D7": 0, "D8": 110, "D9": 0}  # D8 includes 22 HH / 110 res in Asset #04 arcade upper flats
+    dist_res = {"D6": 0, "D7": 0, "D8": 110, "D9": 0}  # D8 includes 22 HH / 110 res in Asset #04 arcade upper flats
     for a in LIB.get("assets", []):
         if not a.get("placed_on_layer4"):
             continue
@@ -190,8 +190,10 @@ def main() -> None:
             if ox > 0.15 and oy > 0.15:
                 overlaps += 1
                 issues.append(("HIGH", f"L4 Overlap {id1}<->{id2}", f"{id1} overlaps {id2} by {ox*M_PER_SU:.2f}m x {oy*M_PER_SU:.2f}m!"))
-    print(f"    Checked {len(rects)} structures (D7 + D8 + D9) | Z-drifts: {z_drifts} | 2D Overlaps: {overlaps} | Max water walk: {max_water_m:.1f} m (<120 m)")
-    print(f"    District Housing Targets: D7 = {dist_res['D7']} / 2150 ({dist_res['D7']/21.5:.1f}%) | D8 = {dist_res['D8']} / 1500 ({dist_res['D8']/15:.1f}%) | D9 = {dist_res['D9']} / 900 ({dist_res['D9']/9:.1f}%)")
+    print(f"    Checked {len(rects)} structures (D6 + D7 + D8 + D9) | Z-drifts: {z_drifts} | 2D Overlaps: {overlaps} | Max water walk: {max_water_m:.1f} m (<120 m)")
+    print(f"    Plains Housing Targets (100%): D6={dist_res['D6']}/950 | D7={dist_res['D7']}/2150 | D8={dist_res['D8']}/1500 | D9={dist_res['D9']}/900 (Total={sum(dist_res.values())}/5500)")
+    if dist_res["D6"] != 950:
+        issues.append(("MED", "D6 Target", f"D6 residents {dist_res['D6']} != 950"))
     if dist_res["D7"] != 2150:
         issues.append(("MED", "D7 Target", f"D7 residents {dist_res['D7']} != 2150"))
     if dist_res["D8"] != 1500:
