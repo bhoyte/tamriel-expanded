@@ -1,31 +1,34 @@
-"""Build Assets #12 & #13 · District D7 (Plains Merchant-Artisan & Sun-Terrace Quarter).
+"""Build Assets #12 & #13 · District D7 (Dense 44-Block Plains Artisan & Sun-Terrace Quarter + Living Nordic Aesthetics).
 
-Completes District D7 to exact 100.0% housing target (430 HH / 2,150 Residents) with
-all 3 canonical landmarks at honest medieval social scale (ZERO magnate bloat!),
-full daily-life amenities baked in from day one, and seamless inter-district stitches
-into D8 (AVE-WEST, SEAM-N-D7), D9 (SEAM-D9-D7, POMERIUM-SW), D4 (G4 Wind Ramp),
-and D6 (Gate-to-Market Boulevard toward #3 Drunken Huntsman & #1 Main Gate):
+Upgrades District D7 from 25 -> 44 zero-overlap blocks (ground coverage 14.9% -> 22.2%,
+living floor area 8.9 -> 13.3 m2/res, exact 430 HH / 2,150 Residents = 100.0%) while
+baking in both missing civic infrastructure AND non-functional Nordic civic beauty, pride,
+and joy of daily life:
 
   - Asset #12 (WR_D7_01_GateStreet_Breezehome_Pelagia_Olava):
-      11 civic, craft, utility & landmark blocks (26 HH / 130 Res):
-        #12 Breezehome (honest 11x10 m 2-story burgage townhouse)
-        #4  Severio Pelagia's Urban Townhouse & Grain Factor's Counting-House
-        #11 Olava the Feeble's Cottage (honest 10x9 m sunlit weavers'-ward home)
-        Parish Chapel of Mara & Dibella (+ Midwife Hearth)
-        D7 Twin-Vault Communal Stone Bakehouse (~1,800 loaves/day)
-        Plains Loom-Weavers' Guildhouse & Cloth-Check
-        Wool-Dyer's Courtyard & Vat-Shed (draining directly into Layer 2 SEW-D7-M)
-        Master Joiner & Cabinetmaker
-        The Sunlit Spindle (Ordinary Neighborhood Alehouse)
-        D7 Sun-Terrace Covered Wash-Trough (paired w/ SP-10)
-        D7 Public Flushing Latrines & ASH-D7 Dry Ash-Bin (-> SEW-W)
-      + Paved AVE-GATE-MKT (6.5 m), AVE-G4-WIND (6.2 m <=7.5%), LANE-SUN-TERRACE (5.0 m),
-        POMERIUM-SW (6.0 m), STAIR-D7-N/S, 3 Fire-Hook Racks (FH-07..09), SP-08/08N/10 & 10 Braziers!
+      20 civic, landmark, Gate-Street shopfront & utility blocks (44 HH / 220 Res):
+        #12 Breezehome · #4 Pelagia Counting-House · #11 Olava's Cottage
+        G4 West Tier Gate Watch-Booth & Axle-Check · Parish Chapel of Mara & Dibella
+        Parish Guild School & Apprentices' Hall · East & West D7 Communal Bakehouses
+        3 Gate-Street Everyday Shop-Houses (Cobbler, Tailor, Daily Grocer)
+        Master Joiner & Dragon-Finial Carver · Neighborhood Herbalist & Soap-Maker
+        Plains Loom-Weavers' Guildhouse · Sunlit Dyed-Cloth Tenter-Frames Yard
+        Wool-Dyer's Courtyard (-> SEW-D7-M) · The Sunlit Spindle Alehouse
+        Sun-Terrace Wash-Trough · Public Latrines & ASH-D7 · West Cordwood Fuel Store
+      + Living Nordic Aesthetics & Civic Beauty:
+        - PLZ-BREEZE: Framed Gate-Street Pocket Plaza w/ Golden Birch trees, Carved First-Era
+          Standing Waystone Monument (solstice ribbons) & Timber Minstrels' Stoop
+        - PLZ-OLAVA: Framed Sun-Terrace Elders' Birch & Rowan Garden w/ curved granite
+          sun-benches & South-Valley Sunset Viewing Belvedere overlooking the White River
+        - 2 Carved Oak Guild Banner-Arches spanning AVE-GATE-MKT w/ dyed wool pennants
+      + Full Infrastructure:
+        - Paved AVE-GATE-MKT (6.5 m), AVE-G4-WIND (6.2 m -> G4), LANE-SUN-TERRACE (5.0 m),
+          RT-3 North Military Fire-Walk (4.5 m), POMERIUM-SW (6.0 m), STAIR-D7-N/S,
+          4 Standpipes (SP-08, SP-08W, SP-08N, SP-10), 5 Fire-Hook Racks (FH-07..11) & 12 Braziers!
 
   - Asset #13 (WR_D7_02_PlainsBurgage_And_SunTerrace_Housing):
-      14 three-story timber-over-stone burgage & sunlit courtyard blocks (404 HH / 2,020 Res)
-      -> Exact District D7 Total = 430 HH / 2,150 Res (100.0%)!
-      -> Combined D7 + D8 + D9 = 910 HH / 4,550 Res (56.9% of 8,000 walled city)!
+      24 properly proportioned 3-story timber-over-stone burgage & sunlit courtyard rows
+      (386 HH / 1,930 Res -> Exact D7 = 430 HH / 2,150 Res · D7+D8+D9 = 910 HH / 4,550 Res!)
 
 Updates state/asset_library.json and generates:
   - pipeline/urban/asset-library/WR_D7_Complete_Ward_Spec.html
@@ -67,139 +70,221 @@ def build_d7() -> None:
     zat = load_l3_zat()
     lib = json.loads(LIB_PATH.read_text(encoding="utf-8"))
 
-    # --- ASSET #12: 3 CANONICAL LANDMARKS + 8 DAILY-LIFE & CRAFT STRUCTURES (26 HH / 130 RES) ---
+    # --- ASSET #12: 20 CIVIC, LANDMARK, SHOPFRONT & UTILITY BLOCKS (44 HH / 220 RES) ---
     d7_core = [
         {
             "id": "D7-BREEZEHOME", "named_poi": 12, "kind": "landmark_burgage",
             "name": "#12 Breezehome (Modest 2-Story Burgage Townhouse)",
             "social_tier": "Honest Middle-Income Burgage Home (2 HH · 10 Res — NOT a Mansion!)",
-            "world_su": [332.0, 118.0], "w_m": 11.0, "d_m": 10.0, "h_m": 8.6,
-            "households": 2, "residents": 10,
+            "world_su": [332.0, 118.0], "w_m": 11.0, "d_m": 10.0, "h_m": 8.6, "households": 2, "residents": 10,
             "fill_hex": "#8c6d46", "stroke_hex": "#ffe89e", "roof_hex": "#c49c3d",
-            "role": "Instantly recognizable steep Nordic gable front facing Gate-to-Market Boulevard (AVE-GATE-MKT), flanked naturally by ordinary merchant & artisan burgage plots—modest working townhouse with small rear herb/firewood court.",
-            "fab_pack": "Medieval Fantasy City Kit (2-story Nordic timber-over-stone burgage house + rear fence & woodstack)",
+            "role": "Steep carved Nordic gable townhouse with flower-boxes & birch-shaded pocket lane just off Gate-to-Market Boulevard, flanking the Mara Chapel Birch Court (PLZ-BREEZE).",
+            "fab_pack": "Medieval Fantasy City Kit (2-story Nordic timber-over-stone burgage house + window flower-boxes + rear woodstack)",
         },
         {
             "id": "D7-PELAGIA", "named_poi": 4, "kind": "landmark_counting_house",
             "name": "#4 Severio Pelagia's Urban Townhouse & Grain Factor's Counting-House",
             "social_tier": "Landed Grain-Estate Factor (4 HH · 20 Res)",
-            "world_su": [388.0, 178.0], "w_m": 15.0, "d_m": 12.0, "h_m": 9.6,
-            "households": 4, "residents": 20,
+            "world_su": [388.0, 178.0], "w_m": 15.0, "d_m": 12.0, "h_m": 9.6, "households": 4, "residents": 20,
             "fill_hex": "#7c6b4d", "stroke_hex": "#ffd88a", "roof_hex": "#b8963e",
-            "role": "Recategorized from an isolated urban farmhouse into Severio's respectable stone-base counting-house & urban residence fronting AVE-G4-WIND right where SEAM-N-D7 arrives from the Merchants' Guildhall—paired with his working cropland outside at EX-3 Pelagia Farm!",
+            "role": "Respectable stone-base urban counting-house & residence fronting AVE-G4-WIND right where SEAM-N-D7 arrives from the Guildhall—paired with his working cropland at EX-3 Pelagia Farm.",
             "fab_pack": "Medieval Fantasy City Kit (2-story stone-base merchant house + walled sample-wagon court)",
         },
         {
             "id": "D7-OLAVA", "named_poi": 11, "kind": "landmark_cottage",
             "name": "#11 Olava the Feeble's House (Sun-Terrace Elders' Cottage)",
             "social_tier": "Humble Working-Elder Cottage (2 HH · 10 Res)",
-            "world_su": [328.0, 42.0], "w_m": 10.0, "d_m": 9.0, "h_m": 7.6,
-            "households": 2, "residents": 10,
+            "world_su": [328.0, 42.0], "w_m": 10.0, "d_m": 9.0, "h_m": 7.6, "households": 2, "residents": 10,
             "fill_hex": "#73634b", "stroke_hex": "#ffb4a8", "roof_hex": "#a88c48",
-            "role": "Anchors the quiet, wind-sheltered SW Sun-Terrace Quarter (+69.0 m, warmest winter-sun exposure on Layer 1's 60°N solar proof!)—15 m from SP-10 standpipe and steps from the Elders' Sun-Garden & Loom-Weavers' lanes.",
-            "fab_pack": "Medieval Fantasy City Kit (1.5-story modest Nordic cottage + stone sun-bench + flower boxes)",
+            "role": "Cozy cottage on Layer 1's sunniest +69.0 m winter shelf—directly facing the Elders' Birch & Rowan Pocket Garden (PLZ-OLAVA), SP-10, and sunlit dyed-wool Tenter-Frames.",
+            "fab_pack": "Medieval Fantasy City Kit (1.5-story Nordic cottage + carved sun-bench + flower beds)",
+        },
+        {
+            "id": "D7-G4WATCH", "named_poi": None, "kind": "watch_post",
+            "name": "G4 West Tier Gate Watch-Booth & Wind-Ramp Axle-Check Post",
+            "social_tier": "Essential Military & Ramp-Toll Control Post (Guards G4!)",
+            "world_su": [292.0, 232.0], "w_m": 13.0, "d_m": 10.0, "h_m": 9.2, "households": 0, "residents": 0,
+            "fill_hex": "#5c6875", "stroke_hex": "#9ef4ff", "roof_hex": "#8ca2b5",
+            "role": "Guards West Tier Gate G4 (the ONLY wheeled ramp into the Wind District!): inspects wagon brake-shoes, enforces uphill right-of-way, rings the G4 watch-bell & anchors the RT-3 military fire-walk.",
+            "fab_pack": "Medieval Fantasy City Kit (fortified stone watch-post + timber overhang + brass bell-cote)",
         },
         {
             "id": "D7-CHAPEL", "named_poi": None, "kind": "chapel",
             "name": "Parish Chapel-of-Ease (Mara & Dibella) & Ward Midwife Hearth",
-            "social_tier": "Neighborhood Civic & Spiritual Amenity (Serves 2,150 Res)",
-            "world_su": [356.0, 120.0], "w_m": 16.0, "d_m": 12.0, "h_m": 11.0,
-            "households": 0, "residents": 0,
+            "social_tier": "Neighborhood Spiritual Heart & Midwife House",
+            "world_su": [352.0, 118.0], "w_m": 15.0, "d_m": 11.0, "h_m": 11.0, "households": 0, "residents": 0,
             "fill_hex": "#5f6e80", "stroke_hex": "#d9ecff", "roof_hex": "#92a9bf",
-            "role": "Small neighborhood parish chapel right beside #12 Breezehome & SP-08: handles daily weddings, hearth-blessings, literacy lessons, and midwife births so families don't climb up to Temple of Kynareth (#15) for everyday parish life.",
-            "fab_pack": "Abandoned Temple (dressed stone chapel nave + bell-cote) + Medieval Fantasy City Kit (timber midwife annex)",
+            "role": "Warm neighborhood stone chapel facing PLZ-BREEZE's Golden Birch Court & Minstrels' Stoop: hosts everyday weddings, midwife births, choir evenings & winter hearth-blessings.",
+            "fab_pack": "Abandoned Temple (carved stone chapel nave + stained-glass lancets + bell-cote) + Medieval Fantasy City Kit",
+        },
+        {
+            "id": "D7-SCHOOL", "named_poi": None, "kind": "school",
+            "name": "Parish Guild School, Tally-House & Apprentices' Hall",
+            "social_tier": "Civic Education & Craft Literacy Amenity",
+            "world_su": [372.0, 118.0], "w_m": 13.0, "d_m": 10.0, "h_m": 8.8, "households": 0, "residents": 0,
+            "fill_hex": "#6a6882", "stroke_hex": "#e4dcf5", "roof_hex": "#9b96b8",
+            "role": "Paired right beside Mara Chapel & SP-08: merchants' and guild artisans' children learn Imperial/Nordic letters, abacus sums, weights & trade tallies on bright south-facing benches.",
+            "fab_pack": "Medieval Fantasy City Kit (2-story stone-trimmed timber hall + wide mullioned study windows)",
         },
         {
             "id": "D7-BAKEHOUSE", "named_poi": None, "kind": "bakehouse",
-            "name": "D7 Twin-Vault Communal Stone Bakehouse (~1,800 Loaves/Day)",
-            "social_tier": "Licensed Municipal Food Utility (Banal Ovens)",
-            "world_su": [380.0, 128.0], "w_m": 14.0, "d_m": 11.0, "h_m": 8.8,
-            "households": 0, "residents": 0,
+            "name": "D7 East Twin-Vault Communal Stone Bakehouse (~1,200 Loaves/Day)",
+            "social_tier": "Licensed Municipal Food Utility (Banal Ovens · East)",
+            "world_su": [390.0, 126.0], "w_m": 14.0, "d_m": 11.0, "h_m": 8.8, "households": 0, "residents": 0,
             "fill_hex": "#9e5a3b", "stroke_hex": "#ffd4a3", "roof_hex": "#946f38",
-            "role": "Stone-vaulted twin-hearth public bread house directly backed by SP-08 (16.7 m) & FH-07 fire-hook station—baking daily rye/barley loaves for D7's 430 timber-tenement households who are legally barred from private baking ovens.",
-            "fab_pack": "Medieval Fantasy City Kit (stone bakehouse + twin brick spark-arrester chimneys + dough counter)",
+            "role": "Backed directly by SP-08 & FH-07: twin stone bread-ovens serving east D7 households who bring stamped family dough-trays each dawn.",
+            "fab_pack": "Medieval Fantasy City Kit (stone bakehouse + twin brick spark-arrester chimneys)",
+        },
+        {
+            "id": "D7-BAKE-W", "named_poi": None, "kind": "bakehouse",
+            "name": "D7 West Gate-Street Bakehouse & Savory Pie-Shop (~950 Loaves/Day)",
+            "social_tier": "Licensed Municipal Food Utility (Banal Ovens · West)",
+            "world_su": [296.0, 133.0], "w_m": 13.0, "d_m": 9.5, "h_m": 8.4, "households": 0, "residents": 0,
+            "fill_hex": "#9e5a3b", "stroke_hex": "#ffd4a3", "roof_hex": "#946f38",
+            "role": "Hugs the south cobbles of AVE-GATE-MKT beside SP-08W & FH-10: fills the west approach with warm hearth-bread & meat-pie aroma for arriving travelers & west D7 families.",
+            "fab_pack": "Medieval Fantasy City Kit (stone-base corner bakehouse + brick chimney + street counter shutter)",
+        },
+        {
+            "id": "D7-SHOP-S1", "named_poi": None, "kind": "shop_row",
+            "name": "Gate-Street Cobbler, Boot-Mender & Harness Shop",
+            "social_tier": "Everyday High-Street Guild Shop (4 HH · 20 Res)",
+            "world_su": [314.0, 133.0], "w_m": 14.0, "d_m": 9.0, "h_m": 8.6, "households": 4, "residents": 20,
+            "fill_hex": "#8c6548", "stroke_hex": "#f0d4a8", "roof_hex": "#a88c42",
+            "role": "Hugs AVE-GATE-MKT with a painted hanging boot-sign & covered 2 m timber stoop—serving everyday footgear repairs right along Whiterun's main promenade.",
+            "fab_pack": "Medieval Fantasy City Kit (narrow 2.5-story shop-house + painted wrought-iron trade sign + awning)",
+        },
+        {
+            "id": "D7-SHOP-S2", "named_poi": None, "kind": "shop_row",
+            "name": "Gate-Street Tailor, Embroiderer & Ribbon-Draper",
+            "social_tier": "Everyday High-Street Guild Shop (4 HH · 20 Res)",
+            "world_su": [332.0, 133.0], "w_m": 14.0, "d_m": 9.0, "h_m": 8.6, "households": 4, "residents": 20,
+            "fill_hex": "#7a5b73", "stroke_hex": "#f2d6eb", "roof_hex": "#a88c42",
+            "role": "Showcases bright Nordic braided trim, winter cloaks & dyed wool bolts woven down on D7's Sun-Terrace—adding lively fabric color directly along AVE-GATE-MKT!",
+            "fab_pack": "Medieval Fantasy City Kit (narrow 2.5-story shop-house + bright cloth display awning)",
+        },
+        {
+            "id": "D7-SHOP-S3", "named_poi": None, "kind": "shop_row",
+            "name": "Gate-Street Daily Grocer, Cheese-Cellar & Pork-Butcher",
+            "social_tier": "Everyday Neighborhood Provisioner (4 HH · 20 Res)",
+            "world_su": [354.0, 133.0], "w_m": 15.0, "d_m": 9.0, "h_m": 8.6, "households": 4, "residents": 20,
+            "fill_hex": "#876e47", "stroke_hex": "#f5e1b8", "roof_hex": "#a88c42",
+            "role": "Everyday corner provisioner selling root vegetables, smoked sausage, salted butter & eggs right on Gate-Street so families don't trek to Market Square for supper.",
+            "fab_pack": "Medieval Fantasy City Kit (2.5-story corner shop + vegetable crate display porch)",
+        },
+        {
+            "id": "D7-JOINER", "named_poi": None, "kind": "craft_dry",
+            "name": "Master Joiner, Woodcarver & Dragon-Finial Workshop",
+            "social_tier": "Artisan Craft & Architectural Carving Shop (4 HH · 20 Res)",
+            "world_su": [354.0, 155.0], "w_m": 15.0, "d_m": 10.5, "h_m": 8.6, "households": 4, "residents": 20,
+            "fill_hex": "#856645", "stroke_hex": "#ebd7b0", "roof_hex": "#a38746",
+            "role": "Carves the iconic Nordic dragon-prow roof finials, knotwork doorposts, shutters & oak benches that give Whiterun its unmistakable artistic pride.",
+            "fab_pack": "Medieval Fantasy City Kit (2-story timber workshop + carved lintel props + wood-shaving porch)",
+        },
+        {
+            "id": "D7-APOTHECARY", "named_poi": None, "kind": "craft_dry",
+            "name": "Neighborhood Herbalist, Candle-Dipper & Perfumed Soap-Maker",
+            "social_tier": "Everyday Household & Aesthetic Trade (4 HH · 20 Res)",
+            "world_su": [336.0, 155.0], "w_m": 13.0, "d_m": 10.0, "h_m": 8.4, "households": 4, "residents": 20,
+            "fill_hex": "#557a68", "stroke_hex": "#b8f2d4", "roof_hex": "#9c8848",
+            "role": "Makes lavender/pine-resin bath soaps, beeswax tapers & dried tundra-flower sachets—the small everyday luxuries medieval townsfolk actually loved buying.",
+            "fab_pack": "Medieval Fantasy City Kit (2-story timber shop + hanging herb bundles + flower-box sill)",
         },
         {
             "id": "D7-WEAVERHALL", "named_poi": None, "kind": "guild_craft",
             "name": "Plains Loom-Weavers' Guildhouse, Cloth-Check & Yarn Store",
             "social_tier": "Working Textile Craft Guild (4 HH · 20 Res)",
-            "world_su": [356.0, 58.0], "w_m": 20.0, "d_m": 12.0, "h_m": 9.4,
-            "households": 4, "residents": 20,
+            "world_su": [356.0, 58.0], "w_m": 20.0, "d_m": 12.0, "h_m": 9.4, "households": 4, "residents": 20,
             "fill_hex": "#6a5f78", "stroke_hex": "#e2d4f5", "roof_hex": "#9c8852",
-            "role": "Anchors D7's sunlit southern textile quarter: long tall north-lit upper loom loft weaving Whiterun tundra wool sourced directly from D8's SW-WOOLSTORE along SEAM-D9-D7!",
-            "fab_pack": "Medieval Fantasy City Kit (2-story wide-window timber workshop hall + exterior wool-bale hoist)",
+            "role": "Tall north-lit upper loom loft weaving Whiterun tundra wool sourced straight from D8's SW-WOOLSTORE along SEAM-D9-D7.",
+            "fab_pack": "Medieval Fantasy City Kit (2-story wide-window workshop hall + wool-bale hoist)",
+        },
+        {
+            "id": "D7-TENTER", "named_poi": None, "kind": "tenter_yard",
+            "name": "Sun-Terrace Wooden Tenter-Frames & Bright Dyed-Cloth Drying Yard",
+            "social_tier": "Iconic Living-Color Craft Yard (Zero-Roof Sunlit Frames!)",
+            "world_su": [330.0, 58.0], "w_m": 16.0, "d_m": 11.0, "h_m": 3.4, "households": 0, "residents": 0,
+            "fill_hex": "#456370", "stroke_hex": "#ffe082", "roof_hex": "#38bdf8",
+            "role": "Rows of timber tenter-frames stretching woad-blue, madder-crimson & Whiterun-gold wool lengths in the southern winter sun—proving visually why Olava's weavers' terrace sits on Layer 1's sunniest slope!",
+            "fab_pack": "Medieval Fantasy City Kit (wooden drying racks + colorful cloth banner strips + cobble yard)",
         },
         {
             "id": "D7-DYER", "named_poi": None, "kind": "craft_wet",
             "name": "Woad & Madder Wool-Dyer's Courtyard & Vat-Shed (-> SEW-D7-M)",
             "social_tier": "Regulated Wet Craft (4 HH · 20 Res)",
-            "world_su": [306.0, 58.0], "w_m": 16.0, "d_m": 12.0, "h_m": 7.2,
-            "households": 4, "residents": 20,
+            "world_su": [305.0, 58.0], "w_m": 16.0, "d_m": 12.0, "h_m": 7.2, "households": 4, "residents": 20,
             "fill_hex": "#4e6d7a", "stroke_hex": "#a8e6f5", "roof_hex": "#7a8c94",
-            "role": "Positioned strictly over Layer 2 vaulted lateral SEW-D7-M (inv 58-73 m -> SEW-W): copper dye-vats color Whiterun Guard gold-ochre & woad-blue cloth while spent dye liquor drains strictly underground—zero stream fouling!",
-            "fab_pack": "Medieval Fantasy City Kit (open timber vat-shed + drying racks) + Sewers Modular Kit (stone floor drain)",
-        },
-        {
-            "id": "D7-JOINER", "named_poi": None, "kind": "craft_dry",
-            "name": "Master Joiner, Woodcarver & Cabinetmaker",
-            "social_tier": "Ordinary Urban Guild Craftsman (4 HH · 20 Res)",
-            "world_su": [354.0, 158.0], "w_m": 14.0, "d_m": 11.0, "h_m": 8.6,
-            "households": 4, "residents": 20,
-            "fill_hex": "#856645", "stroke_hex": "#ebd7b0", "roof_hex": "#a38746",
-            "role": "Fronts the north side of Gate-to-Market Boulevard directly across from #12 Breezehome: turns Riverwood pine & birch into shutters, stall frames, carved dragon-finials & burgage stairs.",
-            "fab_pack": "Medieval Fantasy City Kit (2-story timber shop + covered wood-shaving porch)",
+            "role": "Directly over Layer 2 vaulted lateral SEW-D7-M: colors Whiterun's gold & blue cloth while spent dye liquor drains strictly underground—zero clean-stream fouling.",
+            "fab_pack": "Medieval Fantasy City Kit (open timber vat-shed) + Sewers Modular Kit (stone floor drain)",
         },
         {
             "id": "D7-TAVERN", "named_poi": None, "kind": "tavern",
-            "name": "The Sunlit Spindle (Weavers' & Artisans' Neighborhood Alehouse)",
-            "social_tier": "Local Neighborhood Alehouse (6 HH · 30 Res)",
-            "world_su": [382.0, 44.0], "w_m": 16.0, "d_m": 12.0, "h_m": 9.2,
-            "households": 6, "residents": 30,
+            "name": "The Sunlit Spindle (Weavers' Alehouse & Evening Lute-Hearth)",
+            "social_tier": "Warm Neighborhood Alehouse & Storytelling Room (8 HH · 40 Res)",
+            "world_su": [382.0, 44.0], "w_m": 16.0, "d_m": 12.0, "h_m": 9.2, "households": 8, "residents": 40,
             "fill_hex": "#8c5742", "stroke_hex": "#ffd4a8", "roof_hex": "#a88340",
-            "role": "Modest neighborhood taproom & hot-stew cookshop anchoring the Sun-Terrace seam into D9 (SEAM-D9-D7)—gives D7's weavers and elders a warm local hearth without ever competing with #6 Bannered Mare.",
-            "fab_pack": "Medieval Fantasy City Kit (2-story neighborhood tavern + timber sign-post + bench porch)",
+            "role": "Beloved neighborhood alehouse & hot-stew cookshop with an evening fiddle/lute hearth anchoring the Sun-Terrace seam into D9 (SEAM-D9-D7).",
+            "fab_pack": "Medieval Fantasy City Kit (2-story neighborhood tavern + carved spindle sign + porch benches)",
         },
         {
             "id": "D7-WASH-S", "named_poi": None, "kind": "lavoir",
             "name": "D7 Sun-Terrace Covered Wash-Trough & Linen Drying Yard (SP-10)",
             "social_tier": "Neighborhood Municipal Wash Utility",
-            "world_su": [344.0, 26.0], "w_m": 10.0, "d_m": 8.0, "h_m": 4.8,
-            "households": 0, "residents": 0,
+            "world_su": [344.0, 24.0], "w_m": 10.0, "d_m": 8.0, "h_m": 4.8, "households": 0, "residents": 0,
             "fill_hex": "#3d7a8c", "stroke_hex": "#9ef0ff", "roof_hex": "#6a8e9c",
-            "role": "Dedicated stone scrubbing trough & sunlit linen drying lines fed by SP-10 overflow (17.5 m) and draining into SEW-D7-M—keeps laundry strictly off drinking standpipes across D7!",
+            "role": "Stone scrubbing trough & linen lines fed by SP-10 overflow and draining into SEW-D7-M—keeping laundry strictly off potable standpipes.",
             "fab_pack": "Medieval Fantasy City Kit (open timber roof + stone basins + drying posts)",
         },
         {
             "id": "D7-LATRINE", "named_poi": None, "kind": "latrine",
             "name": "D7 Public Flushing Latrines (Necessarium) & ASH-D7 Dry Ash-Bin",
             "social_tier": "Essential Neighborhood Sanitation & Potash Utility",
-            "world_su": [304.0, 26.0], "w_m": 12.0, "d_m": 7.0, "h_m": 4.4,
-            "households": 0, "residents": 0,
+            "world_su": [308.0, 22.0], "w_m": 11.0, "d_m": 7.0, "h_m": 4.4, "households": 0, "residents": 0,
             "fill_hex": "#546672", "stroke_hex": "#a8e6f5", "roof_hex": "#6e7d87",
-            "role": "Downwind SW corner draining straight into Layer 2 SEW-W/SEW-D7-M vault, paired with roofed dry ash-bin ASH-D7 serving D7's 430 winter hearths.",
-            "fab_pack": "Medieval Fantasy City Kit (stone latrine + roofed ash-bunker) + Sewers Modular Kit (vault outfall)",
+            "role": "Downwind SW corner draining straight into Layer 2 SEW-W/SEW-D7-M vault, paired with roofed dry ash-bin ASH-D7 serving D7's winter hearths.",
+            "fab_pack": "Medieval Fantasy City Kit (stone latrine + ash-bunker) + Sewers Modular Kit",
+        },
+        {
+            "id": "D7-FUEL-W", "named_poi": None, "kind": "fuel_yard",
+            "name": "West D7 Covered Cordwood & Winter Turf-Coal Store",
+            "social_tier": "Neighborhood Winter Heating Reserve",
+            "world_su": [292.0, 22.0], "w_m": 13.0, "d_m": 10.0, "h_m": 5.2, "households": 0, "residents": 0,
+            "fill_hex": "#7d6442", "stroke_hex": "#ebd7b0", "roof_hex": "#856e43",
+            "role": "Local winter firewood & peat/charcoal yard serving D7's west side & bakehouse so families aren't hauling sleds 220 m from G2 in January.",
+            "fab_pack": "Fantasy Forest Village Kit (timber log-shed + stacked birch cordwood) + Medieval Fantasy City Kit",
         },
     ]
 
-    # --- ASSET #13: 14 THREE-STORY BURGAGE & SUN-TERRACE HOUSING BLOCKS (404 HH / 2,020 RES) ---
+    # --- ASSET #13: 24 PROPERLY PROPORTIONED 3-STORY BURGAGE & COURTYARD ROWS (386 HH / 1,930 RES) ---
     d7_housing = [
-        # North Bench (+80.0 m — atop RT-2, framing #4 Pelagia & AVE-G4-WIND!)
-        ("D7-RES-N1", "NW Guild-Edge Burgage Courtyard Row (6 × 3-Story Flats)",     "Merchants' Clerks & Mill Factors (28 HH · 140 Res)", [394.0, 212.0], 28.0, 13.0, 10.6, 28),
-        ("D7-RES-N2", "Upper Pelagia North Terrace Row (7 × 3-Story Townhouses)",     "Artisan Masters & Guild Families (34 HH · 170 Res)", [354.0, 214.0], 34.0, 13.0, 10.6, 34),
-        ("D7-RES-N3", "G4 Ramp-Approach North Terrace Flats (6 × 3-Story Flats)",     "Wind-Gate Porters & Retainers (32 HH · 160 Res)",    [316.0, 218.0], 32.0, 13.0, 10.6, 32),
-        ("D7-RES-N4", "G4 Ramp-Approach South Burgage Row (6 × 3-Story Townhouses)",  "Wainwrights, Carters & Families (30 HH · 150 Res)",  [316.0, 194.0], 32.0, 13.0, 10.4, 30),
-        ("D7-RES-N5", "Pelagia West Artisan Courtyard Row (5 × 3-Story Flats)",       "Grain Clerks, Scribes & Bakers (26 HH · 130 Res)",   [354.0, 182.0], 28.0, 12.0, 10.4, 26),
-        # Mid Gate-Street Commercial & Burgage Bench (+77.0 m — flanking AVE-GATE-MKT & #12 Breezehome!)
-        ("D7-RES-M1", "Gate-Street North-East Shop-House Row (6 × 3-Story Burgage)",  "Cobblers, Tailors & Grocers (32 HH · 160 Res)",      [388.0, 158.0], 32.0, 13.0, 10.4, 32),
-        ("D7-RES-M2", "Gate-Street North-West Shop-House Row (6 × 3-Story Burgage)",  "Saddlers, Bowyers & Shopkeepers (32 HH · 160 Res)",  [318.0, 158.0], 34.0, 13.0, 10.4, 32),
-        ("D7-RES-M3", "Breezehome West Neighbor Burgage Row (5 × 3-Story Townhouses)","Middle-Class Urban Families (28 HH · 140 Res)",       [304.0, 120.0], 26.0, 14.0, 10.2, 28),
-        ("D7-RES-M4", "SP-08 East Mews Courtyard Flats (5 × 3-Story Flats)",          "Market Assistants & Bakers (24 HH · 120 Res)",       [392.0, 102.0], 24.0, 12.0, 10.2, 24),
-        ("D7-RES-M5", "Mid-Plains South Overlook Row (7 × 3-Story Burgage)",          "Weavers, Spinners & Seamstresses (34 HH · 170 Res)", [348.0,  94.0], 38.0, 13.0, 10.2, 34),
-        ("D7-RES-M6", "West Loom-Alley Burgage Flats (5 × 3-Story Flats)",            "Dyers' Hands & Forge Families (26 HH · 130 Res)",    [304.0,  92.0], 28.0, 13.0, 10.2, 26),
-        # South Sun-Terrace Weavers' & Elders' Bench (+69.0 m — framing #11 Olava & SP-10!)
-        ("D7-RES-S1", "SE Wool-Lane Weavers' Courtyard Flats (5 × 3-Story Flats)",    "Wool-Carders & Loom Hands (24 HH · 120 Res)",        [388.0,  72.0], 24.0, 13.0, 10.2, 24),
-        ("D7-RES-S2", "South Curtain Sun-Terrace East Row (6 × 3-Story Flats)",       "Weavers, Spinners & Retirees (28 HH · 140 Res)",     [378.0,  18.0], 32.0, 13.0, 10.2, 28),
-        ("D7-RES-S3", "SW Sun-Terrace Elders' & Spinners' Row (5 × 3-Story Flats)",   "Elders, Lace-Makers & Families (26 HH · 130 Res)",   [328.0,   6.0], 30.0, 12.0, 10.0, 26),
+        # Band A · RT-3 Upper North Divider Terrace (+80.0 m)
+        ("D7-RES-U1",  "RT-3 East Divider Burgage Row (4 × 3-Story Flats)",          "Guild Clerks & Watch Families (16 HH · 80 Res)",      [394.0, 225.0], 26.0, 11.0, 10.4, 16),
+        ("D7-RES-U2",  "RT-3 Mid Divider Burgage Row (5 × 3-Story Townhouses)",      "Artisan Masters & Families (18 HH · 90 Res)",         [360.0, 228.0], 30.0, 11.0, 10.4, 18),
+        ("D7-RES-U3",  "RT-3 West G4-Overlook Terrace Row (4 × 3-Story Flats)",      "Wind-Gate Watch & Carters (16 HH · 80 Res)",          [326.0, 232.0], 28.0, 11.0, 10.4, 16),
+        # Band B · North Pelagia & AVE-G4-WIND Corridor (+80.0 m)
+        ("D7-RES-N1",  "NW Guild-Edge Courtyard Row (4 × 3-Story Flats)",            "Merchants' Clerks & Factors (16 HH · 80 Res)",        [394.0, 211.0], 26.0, 11.5, 10.4, 16),
+        ("D7-RES-N2",  "Upper Pelagia North Burgage Row (5 × 3-Story Townhouses)",   "Grain Factors & Scribes (18 HH · 90 Res)",            [356.0, 213.0], 32.0, 11.5, 10.4, 18),
+        ("D7-RES-N3",  "G4 Ramp North Terrace Flats (5 × 3-Story Flats)",            "Wind-Gate Porters & Retainers (18 HH · 90 Res)",      [316.0, 216.0], 30.0, 11.5, 10.4, 18),
+        ("D7-RES-N4",  "G4 Ramp South Burgage Row (5 × 3-Story Townhouses)",         "Wainwrights, Carters & Families (18 HH · 90 Res)",    [316.0, 193.0], 30.0, 12.0, 10.4, 18),
+        ("D7-RES-N5",  "Pelagia West Artisan Courtyard Row (4 × 3-Story Flats)",     "Mill Clerks, Bakers & Tailors (16 HH · 80 Res)",      [354.0, 182.0], 28.0, 11.5, 10.2, 16),
+        ("D7-RES-N6",  "West G4-Corner Burgage Flats (4 × 3-Story Flats)",           "Gate-Ward Artisans & Families (14 HH · 70 Res)",      [294.0, 186.0], 14.0, 22.0, 10.2, 14),
+        # Band C · Mid Gate-to-Market Boulevard Flanks (+77.0 m)
+        ("D7-RES-M1",  "Gate-Street NE Shop-House Row (5 × 3-Story Burgage)",        "Shopkeepers, Bakers & Clerks (18 HH · 90 Res)",       [388.0, 156.0], 30.0, 12.0, 10.4, 18),
+        ("D7-RES-M2",  "Gate-Street NW Shop-House Row (5 × 3-Story Burgage)",        "Saddlers, Bowyers & Shopkeepers (18 HH · 90 Res)",    [310.0, 156.0], 32.0, 12.0, 10.4, 18),
+        ("D7-RES-M2B", "Mid-North Burgage Garden Back-Row (5 × 3-Story Flats)",      "Joiners, Carvers & Apprentices (18 HH · 90 Res)",     [334.0, 169.0], 34.0, 11.0, 10.2, 18),
+        ("D7-RES-M3",  "Breezehome West Neighbor Row (4 × 3-Story Townhouses)",      "Middle-Class Urban Families (16 HH · 80 Res)",        [304.0, 118.0], 26.0, 12.5, 10.2, 16),
+        ("D7-RES-M4",  "SP-08 East Mews Courtyard Flats (4 × 3-Story Flats)",        "Market Assistants & Bakers (16 HH · 80 Res)",         [392.0, 102.0], 24.0, 12.0, 10.2, 16),
+        ("D7-RES-M5",  "Mid-Plains South Overlook Row (5 × 3-Story Burgage)",        "Weavers, Spinners & Seamstresses (18 HH · 90 Res)",   [348.0,  96.0], 36.0, 12.0, 10.2, 18),
+        ("D7-RES-M6",  "West Loom-Alley Burgage Row (4 × 3-Story Flats)",            "Dyers' Hands & Forge Families (16 HH · 80 Res)",      [304.0,  96.0], 26.0, 12.0, 10.2, 16),
+        # Band D · Mid-South Weavers' Courtyard Belt (+69.0 m)
+        ("D7-RES-W1",  "SE Wool-Lane Weavers' Flats (4 × 3-Story Flats)",            "Wool-Carders & Loom Hands (16 HH · 80 Res)",          [388.0,  76.0], 24.0, 12.0, 10.2, 16),
+        ("D7-RES-W2",  "Weavers' Hall North Courtyard Row (4 × 3-Story Flats)",      "Master Weavers & Families (16 HH · 80 Res)",          [352.0,  77.0], 32.0, 12.0, 10.2, 16),
+        ("D7-RES-W3",  "Dyer's Alley North Artisan Row (4 × 3-Story Flats)",         "Dyers, Fullers & Spinners (16 HH · 80 Res)",          [310.0,  77.0], 28.0, 12.0, 10.2, 16),
+        # Band E · South Sun-Terrace & SW Curtain Quarter (+69.0 m)
+        ("D7-RES-S1",  "East Sun-Terrace Seam Flats (3 × 3-Story Flats)",            "Spindle Inn Staff & Weavers (12 HH · 60 Res)",        [392.0,  58.0], 20.0, 12.0, 10.0, 12),
+        ("D7-RES-S2",  "South Curtain Sun-Terrace East Row (4 × 3-Story Flats)",     "Weavers, Spinners & Retirees (16 HH · 80 Res)",       [378.0,  18.0], 30.0, 12.0, 10.0, 16),
+        ("D7-RES-S3",  "SW Sun-Terrace Elders' Row (4 × 3-Story Flats)",             "Elders, Lace-Makers & Families (14 HH · 70 Res)",     [328.0,   6.0], 28.0, 11.5, 10.0, 14),
+        ("D7-RES-S4",  "SW Forge-Seam Spinners' Corner (3 × 3-Story Flats)",         "Spinners & Blacksmith Families (12 HH · 60 Res)",     [296.0,  39.0], 14.0, 14.0, 10.0, 12),
+        ("D7-RES-S5",  "Sun-Garden South Courtyard Row (4 × 3-Story Flats)",         "Elders & Weavers' Families (14 HH · 70 Res)",         [356.0,  10.0], 16.0, 12.0, 10.0, 14),
     ]
 
     d7_res_list = []
@@ -214,8 +299,8 @@ def build_d7() -> None:
             "households": hh, "residents": hh * 5,
             "fill_hex": "#7f684c" if xy[1] > 100 else "#8a6d48",
             "stroke_hex": "#e8d5b3", "roof_hex": "#a88d42",
-            "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-            "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)",
+            "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+            "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)",
         })
 
     for b in d7_core:
@@ -225,60 +310,99 @@ def build_d7() -> None:
         b["world_m"] = [round(x * M_PER_SU, 1), round(y * M_PER_SU, 1), z]
         b["ue5_cm"] = su_to_ue5_cm(x, y, z)
 
-    # Organic Paved D7 Street Network, Stairs, Pomerium, Fire-Hook Racks & Standpipes
+    # Organic Paved D7 Street Network, RT-3 Fire-Walk, Pocket Gardens, Nordic Beauty & Safety
     d7_infra = {
         "ave_gate_mkt": {
             "id": "AVE-GATE-MKT",
             "name": "Grand Gate-to-Market Boulevard (6.5 m Crowned Granite Spine)",
             "width_m": 6.5,
-            "pts_su": [[282.0, 145.0], [332.0, 143.0], [372.0, 143.0], [414.0, 143.0]],
-            "note": "Primary 6.5 m commercial boulevard linking D6 (#1 Main Gate & #3 Drunken Huntsman) straight past #12 Breezehome, Parish Chapel, Master Joiner & D7 Bakehouse seamlessly into D8's AVE-WEST & #5 Market Square!",
+            "pts_su": [[282.0, 144.0], [332.0, 144.0], [372.0, 144.0], [414.0, 143.0]],
+            "note": "Primary 6.5 m high street tightly framed by Gate-Street shop-houses, painted guild signs & 2 carved oak banner-arches linking D6 (#1/#3) straight into #5 Market Square!",
         },
         "ave_g4_wind": {
             "id": "AVE-G4-WIND",
             "name": "Plains-to-Wind Wheeled Avenue (6.2 m Ribbed Setts · <=7.5% -> G4)",
             "width_m": 6.2,
-            "pts_su": [[392.0, 184.0], [368.0, 198.0], [334.0, 206.0], [295.0, 206.0], [277.0, 258.0]],
-            "note": "Continues SEAM-N-D7 straight past #4 Severio Pelagia's Counting-House & SP-08N through the wide 15.8 m north corridor directly up to West Tier Gate G4 (the ONLY wheeled wagon ramp to the Wind District!).",
+            "pts_su": [[392.0, 184.0], [368.0, 198.0], [334.0, 205.0], [295.0, 205.0], [277.0, 258.0]],
+            "note": "Climbs past #4 Pelagia's Counting-House, SP-08N & G4 Watch-Booth directly up to West Tier Gate G4.",
         },
         "lane_sun_terrace": {
             "id": "LANE-SUN-TERRACE",
-            "name": "Sun-Terrace Weavers' & Elders' Contour Street (5.0 m)",
+            "name": "Sun-Terrace Weavers' & Elders' Promenade (5.0 m)",
             "width_m": 5.0,
-            "pts_su": [[395.0, 6.0], [366.0, 32.0], [340.0, 36.0], [318.0, 36.0], [286.0, 44.0]],
-            "note": "Continues SEAM-D9-D7 straight past The Sunlit Spindle, SP-10, D7-WASH-S & #11 Olava's Cottage across the warmest south-facing shelf of Whiterun into D6's Forge Row!",
+            "pts_su": [[395.0, 6.0], [366.0, 32.0], [340.0, 35.0], [318.0, 35.0], [286.0, 44.0]],
+            "note": "Continues SEAM-D9-D7 past The Sunlit Spindle, Elders' Birch Garden (PLZ-OLAVA), SP-10 & #11 Olava's Cottage west into D6.",
         },
+        "rt3_firewalk_su": [[278.0, 252.0], [335.0, 244.0], [385.0, 236.0], [418.0, 230.0]],
         "d7_cross_lanes": [
-            {"id": "LANE-D7-NS", "w_m": 4.8, "pts_su": [[368.0, 36.0], [368.0, 143.0], [368.0, 198.0]],
-             "name": "D7 Central North-South Cross-Lane (4.8 m · Sun-Terrace -> Gate-Street -> G4)"},
-            {"id": "LANE-D7-W", "w_m": 4.5, "pts_su": [[324.0, 36.0], [324.0, 143.0]],
-             "name": "Breezehome & Dyer West Vennel (4.5 m)"},
+            {"id": "LANE-D7-NS", "w_m": 4.8, "pts_su": [[368.0, 35.0], [368.0, 144.0], [368.0, 198.0]], "name": "D7 Central North-South Cross-Lane (4.8 m)"},
+            {"id": "LANE-D7-W",  "w_m": 4.5, "pts_su": [[324.0, 35.0], [324.0, 144.0]], "name": "Breezehome & Tenter-Yard West Vennel (4.5 m)"},
+            {"id": "LANE-D7-WEAVE", "w_m": 4.4, "pts_su": [[292.0, 68.0], [352.0, 68.0], [396.0, 68.0]], "name": "Weavers' & Dyers' Mid-Terrace Lane (4.4 m)"},
         ],
         "pomerium_sw_su": [[402.0, -28.0], [355.0, -16.0], [308.0, -4.0], [275.0, 18.0]],
         "stairs": [
-            {"id": "STAIR-D7-S", "name": "Breezehome-to-Sun-Terrace Stone Stair (4.2 m)", "width_m": 4.2, "pts_su": [[342.0, 100.0], [342.0, 112.0]]},
-            {"id": "STAIR-D7-N", "name": "Gate-Street-to-Pelagia RT-2 Stair (4.2 m)", "width_m": 4.2, "pts_su": [[368.0, 166.0], [368.0, 178.0]]},
+            {"id": "STAIR-D7-S", "name": "Breezehome-to-Sun-Terrace Stone Stair (4.2 m)", "width_m": 4.2, "pts_su": [[338.0, 102.0], [338.0, 112.0]]},
+            {"id": "STAIR-D7-N", "name": "Gate-Street-to-Pelagia RT-2 Stair (4.2 m)", "width_m": 4.2, "pts_su": [[368.0, 164.0], [368.0, 176.0]]},
         ],
+        # --- LIVING NORDIC AESTHETICS, TREES, MONUMENTS & JOY OF LIFE ---
+        "aesthetic_features": {
+            "pocket_plazas": [
+                {"id": "PLZ-BREEZE", "name": "Mara Chapel Birch Court & Minstrels' Stoop",
+                 "pts_su": [[338.0, 104.0], [380.0, 104.0], [380.0, 125.0], [338.0, 125.0]],
+                 "note": "Framed flagstone neighborhood square beside #12 Breezehome, Mara Chapel & Guild School: golden birch trees, curved stone benches & a carved oak Minstrels' Stoop for solstice songs and evening storytelling."},
+                {"id": "PLZ-OLAVA", "name": "Olava's Sun-Terrace Elders' Birch & Rowan Garden",
+                 "pts_su": [[318.0, 31.0], [356.0, 31.0], [356.0, 49.0], [318.0, 49.0]],
+                 "note": "Wind-sheltered sunlit pocket-garden with golden birch & red-berry rowan trees, frost-hardy flowerbeds, curved granite sun-benches & SP-10 fountain right outside #11 Olava's front door!"},
+            ],
+            "trees_su": [
+                # Golden Birch & Rowan trees framing PLZ-BREEZE, PLZ-OLAVA & AVE-GATE-MKT!
+                {"xy": [341.0, 111.0], "kind": "birch", "r": 3.0},
+                {"xy": [362.0, 108.0], "kind": "rowan", "r": 2.6},
+                {"xy": [377.0, 110.0], "kind": "birch", "r": 2.8},
+                {"xy": [321.0,  46.0], "kind": "rowan", "r": 2.8},
+                {"xy": [336.0,  46.0], "kind": "birch", "r": 3.2},
+                {"xy": [350.0,  42.0], "kind": "birch", "r": 2.8},
+                {"xy": [362.0,  22.0], "kind": "rowan", "r": 2.5},
+                {"xy": [376.0, 182.0], "kind": "birch", "r": 2.7},
+            ],
+            "waystone": {
+                "id": "MON-GATE-STONE", "xy": [368.0, 139.0], "z_m": zat(368.0, 139.0),
+                "name": "First-Era Carved Nordic Waystone & Solstice Ribbon Pillar",
+                "note": "Weathered carved granite waystone marking the ancient mid-Plains crossroads where Whiterun residents tie colorful solstice ribbons and meet neighbors—pure cultural memory, zero utility needed!",
+            },
+            "belvedere": {
+                "id": "BELV-SUN", "xy": [346.0, -7.0], "w_m": 16.0, "d_m": 6.0, "z_m": zat(346.0, -7.0),
+                "name": "Sun-Terrace South-Valley Sunset Viewing Belvedere",
+                "note": "Low carved granite parapet with oak benches along the SW curtain overlook where residents stroll at dusk to watch the White River valley & Throat of the World.",
+            },
+            "banner_arches": [
+                {"id": "ARCH-GATE-W", "pts_su": [[306.0, 140.0], [306.0, 148.0]], "name": "West Gate-Street Carved Oak Guild Banner-Arch"},
+                {"id": "ARCH-GATE-E", "pts_su": [[398.0, 139.0], [398.0, 147.0]], "name": "Market-Approach Carved Oak Guild Banner-Arch"},
+            ],
+        },
         "standpipes": [
             {"id": "SP-08",  "xy": [385.0, 115.0], "z_m": zat(385.0, 115.0), "pressure_bar": round((100.0 - zat(385.0, 115.0)) / 10.197, 2)},
+            {"id": "SP-08W", "xy": [316.0, 143.0], "z_m": zat(316.0, 143.0), "pressure_bar": round((100.0 - zat(316.0, 143.0)) / 10.197, 2)},
             {"id": "SP-08N", "xy": [365.0, 192.0], "z_m": zat(365.0, 192.0), "pressure_bar": round((100.0 - zat(365.0, 192.0)) / 10.197, 2)},
             {"id": "SP-10",  "xy": [340.0,  40.0], "z_m": zat(340.0,  40.0), "pressure_bar": round((100.0 - zat(340.0,  40.0)) / 10.197, 2)},
         ],
         "fire_stations": [
-            {"id": "FH-07", "standpipe": "SP-08",  "xy": [382.0, 118.0], "z_m": zat(382.0, 118.0), "lbl": "D7 Gate-Street & Bakehouse Fire-Hook Rack"},
+            {"id": "FH-07", "standpipe": "SP-08",  "xy": [382.0, 118.0], "z_m": zat(382.0, 118.0), "lbl": "D7 East Bakehouse & School Fire-Hook Rack"},
             {"id": "FH-08", "standpipe": "SP-08N", "xy": [362.0, 194.5], "z_m": zat(362.0, 194.5), "lbl": "D7 Pelagia & G4 Ramp Fire-Hook Rack"},
             {"id": "FH-09", "standpipe": "SP-10",  "xy": [336.5,  38.0], "z_m": zat(336.5,  38.0), "lbl": "D7 Sun-Terrace & Weavers' Fire-Hook Rack"},
+            {"id": "FH-10", "standpipe": "SP-08W", "xy": [312.5, 141.5], "z_m": zat(312.5, 141.5), "lbl": "D7 West Gate-Street & Bakehouse Fire-Hook Rack"},
+            {"id": "FH-11", "standpipe": "SP-08N", "xy": [298.0, 227.0], "z_m": zat(298.0, 227.0), "lbl": "G4 Watch-Booth & RT-3 Fire-Hook Rack"},
         ],
         "braziers_su": [
-            [295.0, 143.0], [332.0, 138.0], [368.0, 143.0], [402.0, 143.0],
-            [388.0, 186.0], [352.0, 204.0], [302.0, 206.0],
-            [368.0,  44.0], [336.0,  42.0], [302.0,  42.0],
+            [295.0, 144.0], [322.0, 144.0], [352.0, 144.0], [384.0, 144.0], [404.0, 143.0],
+            [388.0, 186.0], [352.0, 204.0], [302.0, 205.0], [292.0, 224.0],
+            [368.0,  42.0], [334.0,  36.0], [300.0,  44.0],
         ],
     }
 
     asset_12 = {
         "id": "WR_D7_01_GateStreet_Breezehome_Pelagia_Olava",
-        "name": "D7 Gate-Street Core, #12 Breezehome, #4 Pelagia, #11 Olava & Daily Utilities",
+        "name": "D7 Gate-Street Core, #12 Breezehome, #4 Pelagia, #11 Olava, Civic Utilities & Nordic Beauty",
         "landmark_anchor": "#12 Breezehome · #4 Pelagia · #11 Olava (District D7)",
         "district": "D7",
         "status": "placed_on_layer4",
@@ -291,8 +415,8 @@ def build_d7() -> None:
         "footprint_m": {"building_count": len(d7_core), "households_added": sum(b["households"] for b in d7_core)},
         "fab_kitbash_recipe": {
             "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN — On disk 1.13 GB)",
-            "supporting_packs": ["Abandoned Temple", "Sewers Modular Kit"],
-            "assembly_notes": "Honest medieval scale for #12 Breezehome (11x10 m), #4 Pelagia Counting-House (15x12 m) & #11 Olava's cottage (10x9 m), backed by Parish Chapel, D7 Twin Bakehouse, Loom-Weavers' Guildhouse, Dyer Yard (-> SEW-D7-M), Wash-Trough, Latrines, AVE-GATE-MKT, AVE-G4-WIND & POMERIUM-SW.",
+            "supporting_packs": ["Abandoned Temple", "Sewers Modular Kit", "Fantasy Forest Village Kit"],
+            "assembly_notes": "20 civic, craft, Gate-Street shopfront & utility blocks + living Nordic aesthetics (Golden Birch & Rowan pocket-gardens, Carved Waystone, Minstrels' Stoop, Sunset Belvedere, 2 Oak Banner-Arches & Dyed-Cloth Tenter-Frames) + G4 Watch-Booth & RT-3 fire-walk.",
         },
         "preview_sheet": "pipeline/urban/asset-library/WR_D7_Complete_Ward_Spec.html",
         "buildings": d7_core,
@@ -301,8 +425,8 @@ def build_d7() -> None:
 
     asset_13 = {
         "id": "WR_D7_02_PlainsBurgage_And_SunTerrace_Housing",
-        "name": "D7 Plains Burgage & Sun-Terrace Residential Blocks (404 HH / 2,020 Res)",
-        "landmark_anchor": "District D7 Full Housing Target (430 HH / 2,150 Res · 100%)",
+        "name": "D7 Dense Burgage & Sun-Terrace Residential Blocks (24 Rows · 386 HH / 1,930 Res)",
+        "landmark_anchor": "District D7 Full Housing Target (430 HH / 2,150 Res · 22.2% Coverage · 13.3 m2/Res)",
         "district": "D7",
         "status": "placed_on_layer4",
         "placed_on_layer4": True,
@@ -315,7 +439,7 @@ def build_d7() -> None:
         "fab_kitbash_recipe": {
             "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN — On disk 1.13 GB)",
             "supporting_packs": ["Sewers Modular Kit"],
-            "assembly_notes": "14 three-story timber-over-stone burgage & sunlit courtyard blocks across PAD-D7-NORTH (+80 m), PAD-D7-MID (+77 m) & PAD-D7-SOUTH (+69 m) hitting exact 430 HH / 2,150 Res with <67 m max walk to water!",
+            "assembly_notes": "24 properly proportioned 3-story timber-over-stone burgage & sunlit courtyard rows filling all 5 voids to 22.2% coverage and 13.3 m2/res with 0 overlaps & <55 m water walk!",
         },
         "preview_sheet": "pipeline/urban/asset-library/WR_D7_Complete_Ward_Spec.html",
         "buildings": d7_res_list,
@@ -327,115 +451,106 @@ def build_d7() -> None:
     LIB_PATH.write_text(json.dumps(lib, indent=2), encoding="utf-8")
 
     tot_hh = sum(b["households"] for b in d7_core + d7_res_list)
-    print(f"Updated {LIB_PATH} -> Added Assets #12 & #13 ({len(d7_core)+len(d7_res_list)} D7 blocks | {tot_hh} HH / {tot_hh*5} Res)")
+    print(f"Updated {LIB_PATH} -> Upgraded D7 Assets #12 & #13 ({len(d7_core)+len(d7_res_list)} D7 blocks | {tot_hh} HH / {tot_hh*5} Res)")
 
-    # --- 16:9 ARCHITECTURAL SPEC SHEET FOR DISTRICT D7 ---
+    # --- 16:9 ARCHITECTURAL SPEC SHEET FOR DENSE + BEAUTIFUL DISTRICT D7 ---
     def sx_s(x: float) -> float:
-        return 30 + (x - 270.0) * 4.7
+        return 28 + (x - 270.0) * 4.7
 
     def sy_s(y: float) -> float:
-        return 355 - (y + 30.0) * 1.28
-
-    rects_svg = []
-    for b in d7_core + d7_res_list:
-        bx, by = sx_s(b["world_su"][0]), sy_s(b["world_su"][1])
-        bw, bd = (b["w_m"] / M_PER_SU) * 4.7, (b["d_m"] / M_PER_SU) * 1.28
-        sw = 2.0 if b.get("named_poi") else 1.0
-        lbl = f"#{b['named_poi']} " + b["id"].replace("D7-", "") if b.get("named_poi") else b["id"].replace("D7-", "")
-        rects_svg.append(
-            f"<rect x='{bx-bw/2:.1f}' y='{by-bd/2:.1f}' width='{bw:.1f}' height='{bd:.1f}' rx='2' fill='{b['fill_hex']}' stroke='{b['stroke_hex']}' stroke-width='{sw}'/>"
-            f"<text x='{bx:.1f}' y='{by+3:.1f}' text-anchor='middle' fill='#fff' font-size='8' font-weight='700'>{lbl}</text>"
-        )
+        return 355 - (y + 30.0) * 1.24
 
     def poly_s(pts: list[list[float]]) -> str:
         return " ".join(f"{sx_s(p[0]):.1f},{sy_s(p[1]):.1f}" for p in pts)
 
+    rects_svg = []
+    for b in d7_core + d7_res_list:
+        bx, by = sx_s(b["world_su"][0]), sy_s(b["world_su"][1])
+        bw, bd = (b["w_m"] / M_PER_SU) * 4.7, (b["d_m"] / M_PER_SU) * 1.24
+        sw = 2.0 if b.get("named_poi") else 0.9
+        lbl = f"#{b['named_poi']}" if b.get("named_poi") else b["id"].replace("D7-RES-", "").replace("D7-", "")
+        rects_svg.append(
+            f"<rect x='{bx-bw/2:.1f}' y='{by-bd/2:.1f}' width='{bw:.1f}' height='{bd:.1f}' rx='2' fill='{b['fill_hex']}' stroke='{b['stroke_hex']}' stroke-width='{sw}'/>"
+            f"<text x='{bx:.1f}' y='{by+2.5:.1f}' text-anchor='middle' fill='#fff' font-size='7.2' font-weight='700'>{lbl}</text>"
+        )
+    trees_svg = "".join(
+        f"<circle cx='{sx_s(t['xy'][0]):.1f}' cy='{sy_s(t['xy'][1]):.1f}' r='{t['r']*2.1:.1f}' fill='{'#eab308' if t['kind']=='birch' else '#ef4444'}' fill-opacity='0.72' stroke='#fef08a' stroke-width='1'/>"
+        for t in d7_infra["aesthetic_features"]["trees_su"]
+    )
+    plazas_svg = "".join(
+        f"<polygon points='{poly_s(pl['pts_su'])}' fill='rgba(232,218,184,0.22)' stroke='#fde68a' stroke-dasharray='3 2'/>"
+        for pl in d7_infra["aesthetic_features"]["pocket_plazas"]
+    )
+
+    featured_rows = d7_core[:12]
     rows_html = "\n".join(
         f"<tr><td style='color:#9ef0ff;font-weight:700'>{b['id']}</td>"
         f"<td style='color:#fff;font-weight:600'>{b['name']}</td>"
         f"<td style='color:#ffd48a'>{b['social_tier']}</td>"
         f"<td style='color:#a8f5d6;font-family:monospace'>{b['w_m']:.0f}×{b['d_m']:.0f}×{b['h_m']:.1f}</td>"
-        f"<td style='color:#93c5fd;font-family:monospace'>{b['ue5_cm']}</td>"
         f"<td style='color:#cbd5e1'>{b['role']}</td></tr>"
-        for b in d7_core
+        for b in featured_rows
     )
 
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/>
-<title>District D7 · Plains Merchant-Artisan &amp; Sun-Terrace Quarter (#12, #4, #11)</title>
+<title>District D7 Upgraded · 44 Blocks (22.2% Coverage) + Living Nordic Aesthetics</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:#0b1118;color:#e6edf6;font-family:'Segoe UI',system-ui,sans-serif;width:1600px;height:960px;overflow:hidden;padding:16px 22px}}
-.hdr{{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b3c52;padding-bottom:9px;margin-bottom:11px}}
-.hdr h1{{font-size:20px;color:#fff}}
+body{{background:#0b1118;color:#e6edf6;font-family:'Segoe UI',system-ui,sans-serif;width:1600px;height:960px;overflow:hidden;padding:15px 22px}}
+.hdr{{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b3c52;padding-bottom:8px;margin-bottom:10px}}
+.hdr h1{{font-size:19.5px;color:#fff}}
 .hdr h1 span{{color:#fbbf24;margin-right:8px}}
-.badge{{background:#12382b;border:1px solid #34d399;color:#a7f3d0;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:700}}
-.grid{{display:grid;grid-template-columns:1.08fr 0.92fr;gap:14px;height:410px;margin-bottom:11px}}
+.badge{{background:#12382b;border:1px solid #34d399;color:#a7f3d0;padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:700}}
+.grid{{display:grid;grid-template-columns:1.08fr 0.92fr;gap:14px;height:405px;margin-bottom:10px}}
 .panel{{background:#111924;border:1px solid #26364a;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column}}
-.ptitle{{font-size:12.5px;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;justify-content:space-between}}
-.ptitle span{{color:#94a3b8;font-weight:500;text-transform:none;font-size:11px}}
-.tbl-wrap{{background:#111924;border:1px solid #26364a;border-radius:10px;padding:9px 14px;height:455px}}
-table{{width:100%;border-collapse:collapse;font-size:10.3px}}
-th{{text-align:left;color:#94a3b8;font-size:9.5px;text-transform:uppercase;border-bottom:1px solid #2a3a4f;padding:5px 7px}}
-td{{padding:5.2px 7px;border-bottom:1px solid #1b2736;vertical-align:top;line-height:1.28}}
+.ptitle{{font-size:12px;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;justify-content:space-between}}
+.ptitle span{{color:#94a3b8;font-weight:500;text-transform:none;font-size:10.5px}}
+.aest-grid{{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}}
+.acard{{background:#0d1520;border:1px solid #283c54;border-left:3px solid #f59e0b;border-radius:6px;padding:8px 10px}}
+.at{{font-size:11.5px;font-weight:700;color:#fde68a;margin-bottom:3px}}
+.ad{{font-size:10.4px;color:#cbd5e1;line-height:1.34}}
+.tbl-wrap{{background:#111924;border:1px solid #26364a;border-radius:10px;padding:8px 14px;height:465px}}
+table{{width:100%;border-collapse:collapse;font-size:10px}}
+th{{text-align:left;color:#94a3b8;font-size:9.3px;text-transform:uppercase;border-bottom:1px solid #2a3a4f;padding:4.5px 6px}}
+td{{padding:4.5px 6px;border-bottom:1px solid #1b2736;vertical-align:top;line-height:1.25}}
 </style></head><body>
 <div class="hdr">
-  <h1><span>DISTRICT D7 · ASSETS #12 &amp; #13</span>Plains Merchant-Artisan &amp; Sun-Terrace Quarter — #12 Breezehome, #4 Pelagia, #11 Olava &amp; 430 HH (2,150 Res)</h1>
-  <div class="badge">✓ D7 100% COMPLETE · 430 HH / 2,150 RES · D7+D8+D9 = 4,550 RES (56.9% WALLED CITY!)</div>
+  <h1><span>DISTRICT D7 UPGRADED · 44 BLOCKS</span>True Burgage Density (22.2% · 13.3 m²/Res), Civic Completeness &amp; Living Nordic Beauty</h1>
+  <div class="badge">✓ 44 BLOCKS · 430 HH / 2,150 RES · 0 OVERLAPS · SP-08W ADDED · BIRCH COURTS, WAYSTONE &amp; TENTER-FRAMES</div>
 </div>
 <div class="grid">
   <div class="panel">
-    <div class="ptitle">1 · Complete District D7 Floorplan (25 Blocks · 3 Graded Benches)<span>AVE-GATE-MKT (6.5 m) · AVE-G4-WIND (6.2 m) · Sun-Terrace · POMERIUM-SW · SP-08/08N/10</span></div>
+    <div class="ptitle">1 · Upgraded 44-Block D7 Floorplan (Zero Empty Voids!)<span>Coverage 14.9% → 22.2% · Gold/Red Dots = Golden Birch &amp; Rowan Pocket Gardens</span></div>
     <svg viewBox="0 0 760 365" style="width:100%;height:100%;background:#0a1018;border-radius:8px;border:1px solid #1e2d40">
-      <polyline points="{poly_s(d7_infra['pomerium_sw_su'])}" fill="none" stroke="#9e9278" stroke-width="8" stroke-linecap="round"/>
-      <polyline points="{poly_s(d7_infra['ave_gate_mkt']['pts_su'])}" fill="none" stroke="#e5dcc8" stroke-width="11" stroke-linecap="round"/>
-      <polyline points="{poly_s(d7_infra['ave_g4_wind']['pts_su'])}" fill="none" stroke="#d8c8a8" stroke-width="9" stroke-linecap="round"/>
-      <polyline points="{poly_s(d7_infra['lane_sun_terrace']['pts_su'])}" fill="none" stroke="#cfc4ac" stroke-width="7" stroke-linecap="round"/>
-      {''.join(f"<polyline points='{poly_s(l['pts_su'])}' fill='none' stroke='#bfb49c' stroke-width='6'/>" for l in d7_infra['d7_cross_lanes'])}
+      <polyline points="{poly_s(d7_infra['pomerium_sw_su'])}" fill="none" stroke="#9e9278" stroke-width="7"/>
+      <polyline points="{poly_s(d7_infra['rt3_firewalk_su'])}" fill="none" stroke="#a88746" stroke-width="6"/>
+      <polyline points="{poly_s(d7_infra['ave_gate_mkt']['pts_su'])}" fill="none" stroke="#e5dcc8" stroke-width="10"/>
+      <polyline points="{poly_s(d7_infra['ave_g4_wind']['pts_su'])}" fill="none" stroke="#d8c8a8" stroke-width="8"/>
+      <polyline points="{poly_s(d7_infra['lane_sun_terrace']['pts_su'])}" fill="none" stroke="#cfc4ac" stroke-width="7"/>
+      {''.join(f"<polyline points='{poly_s(l['pts_su'])}' fill='none' stroke='#bfb49c' stroke-width='5.5'/>" for l in d7_infra['d7_cross_lanes'])}
+      {plazas_svg}
       {''.join(rects_svg)}
-      {''.join(f"<circle cx='{sx_s(sp['xy'][0]):.1f}' cy='{sy_s(sp['xy'][1]):.1f}' r='5' fill='#38bdf8' stroke='#fff' stroke-width='1.5'/><text x='{sx_s(sp['xy'][0]):.1f}' y='{sy_s(sp['xy'][1])-8:.1f}' text-anchor='middle' fill='#7dd3fc' font-size='8' font-weight='800'>{sp['id']}</text>" for sp in d7_infra['standpipes'])}
+      {trees_svg}
+      {''.join(f"<circle cx='{sx_s(sp['xy'][0]):.1f}' cy='{sy_s(sp['xy'][1]):.1f}' r='4.5' fill='#38bdf8' stroke='#fff' stroke-width='1.4'/>" for sp in d7_infra['standpipes'])}
     </svg>
   </div>
   <div class="panel">
-    <div class="ptitle">2 · S → N Stepped Elevation Cutaway (+69 m → +77 m → +80 m)<span>Sun-Terrace (#11 Olava) → Gate-Street (#12 Breezehome) → Pelagia (#4) &amp; G4 Ramp</span></div>
-    <svg viewBox="0 0 680 365" style="width:100%;height:100%;background:#0a1018;border-radius:8px;border:1px solid #1e2d40">
-      <text x="340" y="24" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">THREE GRADED LAYER 3 BENCHES · 66.6 m MAX WATER WALK · SEW-D7-M STRICTLY UNDERGROUND</text>
-      <!-- Terrain stepped profile -->
-      <polygon points="20,255 230,255 255,195 465,195 490,155 660,155 660,340 20,340" fill="#232d38" stroke="#64748b" stroke-width="2"/>
-      <!-- South Sun-Terrace (+69.0 m) -->
-      <rect x="42" y="210" width="66" height="45" fill="#73634b" stroke="#ffb4a8" stroke-width="2"/>
-      <polygon points="36,210 75,186 114,210" fill="#a88c48"/>
-      <text x="75" y="236" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">#11 OLAVA</text>
-      <circle cx="132" cy="245" r="6" fill="#38bdf8" stroke="#fff"/>
-      <text x="132" y="234" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="700">SP-10 (3.0b)</text>
-      <rect x="158" y="205" width="66" height="50" fill="#6a5f78" stroke="#e2d4f5" stroke-width="1.5"/>
-      <text x="191" y="234" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">WEAVERS</text>
-      <text x="125" y="274" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-weight="700">PAD-D7-SOUTH (+69.0 m · Sunlit Shelf)</text>
-      <!-- Mid Gate-Street (+77.0 m) -->
-      <rect x="274" y="142" width="76" height="53" fill="#8c6d46" stroke="#ffe89e" stroke-width="2"/>
-      <polygon points="268,142 312,112 356,142" fill="#c49c3d"/>
-      <text x="312" y="172" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">#12 BREEZEHOME</text>
-      <rect x="372" y="138" width="76" height="57" fill="#5f6e80" stroke="#d9ecff" stroke-width="1.5"/>
-      <text x="410" y="170" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">CHAPEL / BAKE</text>
-      <text x="360" y="213" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">PAD-D7-MID (+77.0 m · AVE-GATE-MKT)</text>
-      <!-- North Pelagia / G4 Bench (+80.0 m) -->
-      <rect x="515" y="100" width="96" height="55" fill="#7c6b4d" stroke="#ffd88a" stroke-width="2"/>
-      <polygon points="508,100 563,70 618,100" fill="#b8963e"/>
-      <text x="563" y="131" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">#4 PELAGIA</text>
-      <text x="575" y="173" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="700">PAD-D7-NORTH (+80 m → G4)</text>
-      <!-- Subsurface SEW-D7-M -->
-      <line x1="590" y1="225" x2="65" y2="302" stroke="#f472b6" stroke-width="3.5" stroke-dasharray="8 4"/>
-      <text x="340" y="294" text-anchor="middle" fill="#f9a8d4" font-size="9.5" font-weight="700">L2 SEW-D7-M (inv 73.5 → 58.0 m · 2.4%) → SEW-W (STRICTLY UNDERGROUND)</text>
-      <rect x="35" y="314" width="610" height="36" rx="5" fill="#0f1b28" stroke="#34d399"/>
-      <text x="340" y="330" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">D7 AUDIT: 430 HH / 2,150 RES (100%) · 25 BLOCKS · 0 OVERLAPS · 66.6 m MAX WATER WALK</text>
-      <text x="340" y="344" text-anchor="middle" fill="#cbd5e1" font-size="9">Snaps seamlessly into D8 (AVE-WEST &amp; SEAM-N-D7), D9 (SEAM-D9-D7 &amp; POMERIUM-SW), D4 (G4) &amp; D6 (Main Gate)!</text>
-    </svg>
+    <div class="ptitle">2 · Living Nordic Aesthetics &amp; Joy of Daily Life (Non-Functional Beauty!)<span>Citywide Principle: People Build Pride, Color, Music &amp; Memory—Not Just Logistics</span></div>
+    <div class="aest-grid">
+      <div class="acard"><div class="at">Birch &amp; Rowan Pocket Gardens (PLZ-BREEZE &amp; PLZ-OLAVA)</div><div class="ad">Golden birch &amp; red-berry rowan trees planted in framed flagstone courts beside #12 Breezehome/Mara Chapel &amp; #11 Olava's cottage—giving shade, autumn gold &amp; curved granite sun-benches.</div></div>
+      <div class="acard"><div class="at">First-Era Waystone &amp; Timber Minstrels' Stoop</div><div class="ad">Carved standing stone at the Gate-Street crossroads where townsfolk tie solstice ribbons, paired with a carved oak Minstrels' Stoop in Mara Court for evening fiddles &amp; winter stories.</div></div>
+      <div class="acard"><div class="at">Carved Oak Guild Banner-Arches &amp; Painted Signs</div><div class="ad">Two carved dragon-knotwork timber arches fly Whiterun gold &amp; woad pennants across AVE-GATE-MKT above tight high-street shops (Cobbler, Tailor, Grocer, Herbalist, Joiner) with flower-boxes.</div></div>
+      <div class="acard"><div class="at">Sun-Terrace Dyed-Cloth Tenter-Frames &amp; Sunset Belvedere</div><div class="ad">Bright blue, crimson &amp; ochre wool lengths billow in the southern breeze beside the Dyer &amp; Weavers' Hall, while a granite SW parapet belvedere lets neighbors watch sunset over the White River.</div></div>
+      <div class="acard" style="border-left-color:#34d399"><div class="at" style="color:#a7f3d0">Density &amp; Livability Proof (D7 Audit)</div><div class="ad">44 blocks (up from 25) lift ground coverage from <b>14.9% → 22.2%</b> and living area from <b>8.9 → 13.3 m²/res</b>—matching D8's texture seamlessly with exact 430 HH / 2,150 Res!</div></div>
+      <div class="acard" style="border-left-color:#38bdf8"><div class="at" style="color:#7dd3fc">New Infrastructure Closed (G4, School, Bake-W, SP-08W)</div><div class="ad">Added G4 Watch-Booth &amp; Axle-Check, Parish Guild School, West Bakehouse, West Cordwood Store, RT-3 4.5 m Fire-Walk, 5 Fire-Hook Racks &amp; Layer 2 SP-08W (&lt;55 m max water walk!).</div></div>
+    </div>
   </div>
 </div>
 <div class="tbl-wrap">
-  <div class="ptitle">3 · Asset #12 Core Civic, Landmark &amp; Craft Manifest (11 Blocks · Paired w/ 14 Housing Rows in Asset #13 = 430 HH / 2,150 Res)<span>100% Owned Fab Packs · UE5 cm</span></div>
+  <div class="ptitle">3 · Key Civic, Landmark &amp; High-Street Structures in Upgraded D7 (20 Asset #12 Blocks + 24 Burgage Rows in Asset #13 = 44 Blocks)<span>0 Overlaps · 0 Z-Drifts</span></div>
   <table>
-    <thead><tr><th style="width:105px">ID</th><th style="width:265px">STRUCTURE / LANDMARK</th><th style="width:215px">SOCIAL SCALE &amp; RESIDENTS</th><th style="width:86px">DIMS (M)</th><th style="width:138px">UE5 CM</th><th>URBAN &amp; LOGISTICS ROLE</th></tr></thead>
+    <thead><tr><th style="width:105px">ID</th><th style="width:270px">STRUCTURE / LANDMARK</th><th style="width:225px">CIVIC / SOCIAL SCALE</th><th style="width:82px">DIMS (M)</th><th>LIVING-CITY &amp; AESTHETIC ROLE</th></tr></thead>
     <tbody>{rows_html}</tbody>
   </table>
 </div>

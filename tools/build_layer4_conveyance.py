@@ -765,12 +765,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div id="rightInspectorPane">
       <div class="card" id="inspector">
-        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D7 + D8 + D9 COMPLETE · 13 ASSETS PLACED (4,550 / 8,000 WALLED)</div>
+        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D7 + D8 + D9 COMPLETE · 13 ASSETS · 112 BLOCKS (4,550 / 8,000 WALLED)</div>
         <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Plains Artisan (D7) + Grand Market (D8) + South Gate (D9)</div>
         <div style="font-size:10.4px;color:#d2dfe5;line-height:1.4">
-          <b>#01–#08 D8 (1,500 Res · 100%):</b> Market Core (<code>#5/#6/#8/#10</code>), North Guild + Water-Stair, East Curtain (<code>#7</code>) &amp; South Wholesale.<br/>
-          <b>#09–#11 D9 &amp; Civic Life (900 Res · 100%):</b> <code>G2</code> Freight Hub, <b>#9 Ysolda</b>, Geothermal Lavoir, Bakehouse, Farrier, Fuel, <code>MID-G2</code> &amp; <code>5</code> Seams.<br/>
-          <b>#12–#13 D7 (2,150 Res · 100%):</b> <b>#12 Breezehome</b>, <b>#4 Pelagia</b>, <b>#11 Olava</b>, Mara Chapel, Bakehouse, Weavers' Guild, Dyer (<code>→ SEW-D7-M</code>), <code>AVE-GATE-MKT</code>, <code>AVE-G4-WIND</code>, <code>POMERIUM-SW</code> &amp; <code>430 HH</code>!
+          <b>#01–#08 D8 (1,500 Res · 24.7%):</b> Market Core (<code>#5/#6/#8/#10</code>), North Guild + Water-Stair, East Curtain (<code>#7</code>) &amp; South Wholesale.<br/>
+          <b>#09–#11 D9 &amp; Civic Life (900 Res · 19.7%):</b> <code>G2</code> Freight Hub, <b>#9 Ysolda</b>, Geothermal Lavoir, Bakehouse, Farrier, Fuel, <code>MID-G2</code> &amp; <code>5</code> Seams.<br/>
+          <b>#12–#13 D7 (2,150 Res · 44 blks · 22.2%):</b> <b>#12 Breezehome</b>, <b>#4 Pelagia</b>, <b>#11 Olava</b>, <code>G4</code> Watch, Mara Chapel, Guild School, 2 Bakehouses, Gate-Street Shops, Birch Pocket-Gardens, Waystone, Tenter-Frames &amp; Sunset Belvedere!
         </div>
       </div>
       <div class="sec-h" id="rightModeH">Active Conveyance Breakdown</div>
@@ -795,8 +795,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="bot-right">
       <div class="sec-h" style="margin-top:0">Fab Kitbash &amp; UE5 Placement</div>
       <div style="font-size:9.6px;color:#cfdce2;line-height:1.34">
-        • <b>D7 + D8 + D9 Complete (#01–#13):</b> <code style="color:#9df7bf">910 HH / 4,550 Res · 93 Structs</code> · <code style="color:#7ef4ff">9 Named POIs (#4–#12)</code><br/>
-        • <b>Plains Connectivity:</b> Continuous <code>G1/D6 → #12 Breezehome → #5 Market → G2/#9 Ysolda</code> + <code>G4</code> Wind Ramp + <code>SW–SE</code> Pomerium!<br/>
+        • <b>D7 + D8 + D9 Complete (#01–#13):</b> <code style="color:#9df7bf">910 HH / 4,550 Res · 112 Structs</code> · <code style="color:#7ef4ff">9 Named POIs (#4–#12)</code><br/>
+        • <b>Living Nordic Beauty:</b> Birch &amp; Rowan Pocket-Gardens, Carved Waystone, Banner-Arches, Dyed Tenter-Frames &amp; Sunset Belvedere!<br/>
         • <b>Full-Stack Lint:</b> <code>0</code> cross-layer issues across L1, L2, L3, L4A &amp; L4!
       </div>
     </div>
@@ -824,7 +824,7 @@ const VIEWS = {
 };
 
 const MODE_INFO = {
-  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ Districts D7 + D8 + D9 100% Complete (13 Assets · 93 Structs · 910 HH / 4,550 Res · 9 Landmarks #4–#12 · Full-Stack Linted!)" },
+  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ Districts D7 + D8 + D9 100% Complete (13 Assets · 112 Structs · 910 HH / 4,550 Res · Living Nordic Beauty · Full-Stack Linted!)" },
   grades:  { title: "2 · Dark Blueprint Relief & Contour Check", sub: "High-contrast Layer 3 graded site & 10 m contours for evaluating physical asset footprints and slopes" },
   freight: { title: "3 · Mechanical Conveyance POIs (Hoists, Log Boom & Yards)", sub: "HOIST-1 (32 m, 22 t/d) · HOIST-2 (19 m, 6 t/d) · BOOM-1 Log Boom (45 t/d) · Turning Yards & Toll-Bars" },
   winter:  { title: "4 · Winter −15°C Snowmelt & Frozen River Context", sub: "Frozen White River & +4°C Geothermal Snowmelt Halo (steaming winter Market Conduit-Well!)" },
@@ -982,6 +982,25 @@ function drawPlacedAssets(gPlaced) {
         el('polyline', { points: ptsStr(l.pts_su), fill: 'none', stroke: '#221e17', 'stroke-width': (wSu + 1.5).toFixed(1), 'stroke-linecap': 'round' }, gUnder);
         el('polyline', { points: ptsStr(l.pts_su), fill: 'none', stroke: '#dad0ba', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', opacity: 0.86 }, gUnder);
       });
+      if (inf.rt3_firewalk_su) {
+        el('polyline', { points: ptsStr(inf.rt3_firewalk_su), fill: 'none', stroke: '#232018', 'stroke-width': 4.8, 'stroke-linecap': 'round' }, gUnder);
+        el('polyline', { points: ptsStr(inf.rt3_firewalk_su), fill: 'none', stroke: '#cfc4aa', 'stroke-width': 3.4, 'stroke-linecap': 'round', opacity: 0.78 }, gUnder);
+      }
+      if (inf.aesthetic_features) {
+        const af = inf.aesthetic_features;
+        (af.pocket_plazas || []).forEach(pl => {
+          const gP = el('g', { class: 'node-click' }, gUnder);
+          el('polygon', { points: ptsStr(pl.pts_su), fill: 'rgba(232,218,184,0.34)', stroke: '#e8d59e', 'stroke-width': 0.7, 'stroke-dasharray': '2.0 1.3' }, gP);
+          gP.addEventListener('click', () => inspect(`NORDIC CIVIC BEAUTY · ${pl.id}`, pl.name, 'Framed Flagstone Pocket-Garden & Gathering Court', pl.note, '#fde68a'));
+        });
+        if (af.belvedere) {
+          const bv = af.belvedere, bx = sx(bv.xy[0]), by = sy(bv.xy[1]), bw = bv.w_m / B.m_per_su, bd = bv.d_m / B.m_per_su;
+          const gBv = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gUnder);
+          el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 1.5, fill: 'rgba(220,208,182,0.82)', stroke: '#ffd875', 'stroke-width': 0.9 }, gBv);
+          el('text', { y: 0.8, class: 'asset-lbl', fill: '#fff8dc', style: 'font-size:1.6px' }, gBv).textContent = 'SUNSET BELVEDERE';
+          gBv.addEventListener('click', () => inspect(`NORDIC CIVIC BEAUTY · ${bv.id}`, bv.name, `Elev +${bv.z_m} m · White River Valley Overlook`, bv.note, '#fde68a'));
+        }
+      }
       if (gUnder.childNodes.length) gPlaced.insertBefore(gUnder, gPlaced.firstChild);
 
       (inf.stairs || []).forEach(st => {
@@ -995,28 +1014,61 @@ function drawPlacedAssets(gPlaced) {
 
       const shortD7 = {
         'D7-BREEZEHOME': '#12 BREEZEHOME', 'D7-PELAGIA': '#4 PELAGIA', 'D7-OLAVA': '#11 OLAVA',
-        'D7-CHAPEL': 'MARA CHAPEL', 'D7-BAKEHOUSE': 'BAKEHOUSE', 'D7-WEAVERHALL': 'WEAVERS',
-        'D7-DYER': 'DYER YARD', 'D7-JOINER': 'JOINER', 'D7-TAVERN': 'SPINDLE INN',
-        'D7-WASH-S': 'WASH', 'D7-LATRINE': 'LATRINE',
-        'D7-RES-N1': 'N1 (28)', 'D7-RES-N2': 'N2 (34)', 'D7-RES-N3': 'N3 (32)', 'D7-RES-N4': 'N4 (30)', 'D7-RES-N5': 'N5 (26)',
-        'D7-RES-M1': 'M1 (32)', 'D7-RES-M2': 'M2 (32)', 'D7-RES-M3': 'M3 (28)', 'D7-RES-M4': 'M4 (24)', 'D7-RES-M5': 'M5 (34)', 'D7-RES-M6': 'M6 (26)',
-        'D7-RES-S1': 'S1 (24)', 'D7-RES-S2': 'S2 (28)', 'D7-RES-S3': 'S3 (26)'
+        'D7-G4WATCH': 'G4 WATCH', 'D7-CHAPEL': 'MARA CHAPEL', 'D7-SCHOOL': 'SCHOOL',
+        'D7-BAKEHOUSE': 'BAKE E', 'D7-BAKE-W': 'BAKE W', 'D7-SHOP-S1': 'COBBLER', 'D7-SHOP-S2': 'TAILOR',
+        'D7-SHOP-S3': 'GROCER', 'D7-JOINER': 'JOINER', 'D7-APOTHECARY': 'HERBALIST',
+        'D7-WEAVERHALL': 'WEAVERS', 'D7-TENTER': 'TENTER-FRAMES', 'D7-DYER': 'DYER YARD',
+        'D7-TAVERN': 'SPINDLE INN', 'D7-WASH-S': 'WASH', 'D7-LATRINE': 'LATRINE', 'D7-FUEL-W': 'FUEL W',
+        'D7-RES-U1': 'U1 (16)', 'D7-RES-U2': 'U2 (18)', 'D7-RES-U3': 'U3 (16)',
+        'D7-RES-N1': 'N1 (16)', 'D7-RES-N2': 'N2 (18)', 'D7-RES-N3': 'N3 (18)', 'D7-RES-N4': 'N4 (18)', 'D7-RES-N5': 'N5 (16)', 'D7-RES-N6': 'N6 (14)',
+        'D7-RES-M1': 'M1 (18)', 'D7-RES-M2': 'M2 (18)', 'D7-RES-M2B': 'M2B (18)', 'D7-RES-M3': 'M3 (16)', 'D7-RES-M4': 'M4 (16)', 'D7-RES-M5': 'M5 (18)', 'D7-RES-M6': 'M6 (16)',
+        'D7-RES-W1': 'W1 (16)', 'D7-RES-W2': 'W2 (16)', 'D7-RES-W3': 'W3 (16)',
+        'D7-RES-S1': 'S1 (12)', 'D7-RES-S2': 'S2 (16)', 'D7-RES-S3': 'S3 (14)', 'D7-RES-S4': 'S4 (12)', 'D7-RES-S5': 'S5 (14)'
       };
       (pa.buildings || []).forEach(b => {
         const bx = sx(b.world_su[0]), by = sy(b.world_su[1]), bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
         const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
-        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.35 : 0.78 }, g);
-        if (bw >= bd) el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
-        else el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
-        el('text', { y: 0.85, class: 'asset-lbl', fill: b.named_poi ? '#fff6cc' : '#eef5f8', style: `font-size:${b.named_poi ? '2.15px' : '1.9px'}` }, g).textContent = shortD7[b.id] || b.id;
+        if (b.kind === 'tenter_yard') {
+          el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.8, fill: 'rgba(69,99,112,0.52)', stroke: '#ffe082', 'stroke-width': 0.8, 'stroke-dasharray': '2.0 1.2' }, g);
+          // Colorful dyed wool tenter-frame strips (woad blue, crimson, Whiterun gold!)
+          [-bd*0.26, 0, bd*0.26].forEach((ry, idx) => {
+            el('line', { x1: -bw*0.38, y1: ry, x2: bw*0.38, y2: ry, stroke: ['#38bdf8', '#f87171', '#fbbf24'][idx], 'stroke-width': 1.15 }, g);
+          });
+        } else {
+          el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.35 : 0.75 }, g);
+          if (bw >= bd) el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+          else el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        }
+        el('text', { y: 0.85, class: 'asset-lbl', fill: b.named_poi ? '#fff6cc' : '#eef5f8', style: `font-size:${b.named_poi ? '2.05px' : '1.75px'}` }, g).textContent = shortD7[b.id] || b.id;
         g.addEventListener('click', () => inspect(
           `DISTRICT D7 · ${b.id}`,
           b.name,
           `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
-          `<b>Role &amp; Connectivity:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          `<b>Role &amp; Living-City Design:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
           b.named_poi ? '#ffd875' : '#9df0be'
         ));
       });
+      if (inf.aesthetic_features) {
+        const af = inf.aesthetic_features;
+        // Golden Birch & Red-Berry Rowan Trees in pocket-gardens!
+        (af.trees_su || []).forEach(tr => {
+          const tx = sx(tr.xy[0]), ty = sy(tr.xy[1]);
+          el('circle', { cx: tx, cy: ty, r: tr.r * 0.95, fill: tr.kind === 'birch' ? '#eab308' : '#e05a47', 'fill-opacity': 0.78, stroke: tr.kind === 'birch' ? '#fef08a' : '#fecaca', 'stroke-width': 0.55 }, gPlaced);
+        });
+        // Carved First-Era Standing Waystone Monument
+        if (af.waystone) {
+          const ws = af.waystone, gW = el('g', { class: 'node-click', transform: `translate(${sx(ws.xy[0])},${sy(ws.xy[1])})` }, gPlaced);
+          el('polygon', { points: '0,-2.4 2.1,0 0,2.4 -2.1,0', fill: '#fde68a', stroke: '#1c1810', 'stroke-width': 0.6 }, gW);
+          gW.addEventListener('click', () => inspect(`NORDIC HERITAGE · ${ws.id}`, ws.name, `Elev +${ws.z_m} m · Gate-Street Crossroads`, ws.note, '#fde68a'));
+        }
+        // Carved Oak Guild Banner-Arches spanning AVE-GATE-MKT!
+        (af.banner_arches || []).forEach(ar => {
+          const gAr = el('g', { class: 'node-click' }, gPlaced);
+          el('polyline', { points: ptsStr(ar.pts_su), fill: 'none', stroke: '#8a5a2b', 'stroke-width': 2.2 }, gAr);
+          el('polyline', { points: ptsStr(ar.pts_su), fill: 'none', stroke: '#fbbf24', 'stroke-width': 0.95, 'stroke-dasharray': '1.6 1.2' }, gAr);
+          gAr.addEventListener('click', () => inspect(`GUILD BANNER-ARCH · ${ar.id}`, ar.name, 'Spans AVE-GATE-MKT (6.5 m)', 'Carved Nordic dragon-knotwork timber arch hung with dyed gold & woad guild pennants welcoming travelers toward Market Square.', '#fbbf24'));
+        });
+      }
       (inf.standpipes || []).forEach(sp => {
         const gS = el('g', { class: 'node-click', transform: `translate(${sx(sp.xy[0])},${sy(sp.xy[1])})` }, gPlaced);
         el('circle', { r: 2.0, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gS);

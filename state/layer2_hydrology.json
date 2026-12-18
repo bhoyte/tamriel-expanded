@@ -975,6 +975,21 @@
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
+      "id": "SP-08W",
+      "name": "D7 West Gate-Street & Bakehouse Fountain",
+      "parent": "C3",
+      "xy": [
+        316,
+        143
+      ],
+      "ground_z_m": 76.9,
+      "head_z_m": 100.0,
+      "static_drop_m": 23.1,
+      "pressure_bar": 2.27,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
       "id": "SP-08N",
       "name": "D7 North Pelagia & G4 Approach Standpipe",
       "parent": "C3",
@@ -1395,6 +1410,25 @@
       ],
       "drop_m": 23.0,
       "max_bar": 2.26,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-08W",
+      "from": "C3",
+      "to": "SP-08W",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          316,
+          143
+        ]
+      ],
+      "drop_m": 23.1,
+      "max_bar": 2.27,
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {

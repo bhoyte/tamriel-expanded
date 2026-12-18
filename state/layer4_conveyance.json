@@ -5285,7 +5285,7 @@
     },
     {
       "id": "WR_D7_01_GateStreet_Breezehome_Pelagia_Olava",
-      "name": "D7 Gate-Street Core, #12 Breezehome, #4 Pelagia, #11 Olava & Daily Utilities",
+      "name": "D7 Gate-Street Core, #12 Breezehome, #4 Pelagia, #11 Olava, Civic Utilities & Nordic Beauty",
       "landmark_anchor": "#12 Breezehome \u00b7 #4 Pelagia \u00b7 #11 Olava (District D7)",
       "district": "D7",
       "status": "placed_on_layer4",
@@ -5311,16 +5311,17 @@
       ],
       "rot_deg": 0.0,
       "footprint_m": {
-        "building_count": 11,
-        "households_added": 26
+        "building_count": 20,
+        "households_added": 44
       },
       "fab_kitbash_recipe": {
         "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u2014 On disk 1.13 GB)",
         "supporting_packs": [
           "Abandoned Temple",
-          "Sewers Modular Kit"
+          "Sewers Modular Kit",
+          "Fantasy Forest Village Kit"
         ],
-        "assembly_notes": "Honest medieval scale for #12 Breezehome (11x10 m), #4 Pelagia Counting-House (15x12 m) & #11 Olava's cottage (10x9 m), backed by Parish Chapel, D7 Twin Bakehouse, Loom-Weavers' Guildhouse, Dyer Yard (-> SEW-D7-M), Wash-Trough, Latrines, AVE-GATE-MKT, AVE-G4-WIND & POMERIUM-SW."
+        "assembly_notes": "20 civic, craft, Gate-Street shopfront & utility blocks + living Nordic aesthetics (Golden Birch & Rowan pocket-gardens, Carved Waystone, Minstrels' Stoop, Sunset Belvedere, 2 Oak Banner-Arches & Dyed-Cloth Tenter-Frames) + G4 Watch-Booth & RT-3 fire-walk."
       },
       "preview_sheet": "pipeline/urban/asset-library/WR_D7_Complete_Ward_Spec.html",
       "buildings": [
@@ -5342,8 +5343,8 @@
           "fill_hex": "#8c6d46",
           "stroke_hex": "#ffe89e",
           "roof_hex": "#c49c3d",
-          "role": "Instantly recognizable steep Nordic gable front facing Gate-to-Market Boulevard (AVE-GATE-MKT), flanked naturally by ordinary merchant & artisan burgage plots\u2014modest working townhouse with small rear herb/firewood court.",
-          "fab_pack": "Medieval Fantasy City Kit (2-story Nordic timber-over-stone burgage house + rear fence & woodstack)",
+          "role": "Steep carved Nordic gable townhouse with flower-boxes & birch-shaded pocket lane just off Gate-to-Market Boulevard, flanking the Mara Chapel Birch Court (PLZ-BREEZE).",
+          "fab_pack": "Medieval Fantasy City Kit (2-story Nordic timber-over-stone burgage house + window flower-boxes + rear woodstack)",
           "z_m": 76.9,
           "world_m": [
             398.4,
@@ -5374,7 +5375,7 @@
           "fill_hex": "#7c6b4d",
           "stroke_hex": "#ffd88a",
           "roof_hex": "#b8963e",
-          "role": "Recategorized from an isolated urban farmhouse into Severio's respectable stone-base counting-house & urban residence fronting AVE-G4-WIND right where SEAM-N-D7 arrives from the Merchants' Guildhall\u2014paired with his working cropland outside at EX-3 Pelagia Farm!",
+          "role": "Respectable stone-base urban counting-house & residence fronting AVE-G4-WIND right where SEAM-N-D7 arrives from the Guildhall\u2014paired with his working cropland at EX-3 Pelagia Farm.",
           "fab_pack": "Medieval Fantasy City Kit (2-story stone-base merchant house + walled sample-wagon court)",
           "z_m": 79.6,
           "world_m": [
@@ -5406,8 +5407,8 @@
           "fill_hex": "#73634b",
           "stroke_hex": "#ffb4a8",
           "roof_hex": "#a88c48",
-          "role": "Anchors the quiet, wind-sheltered SW Sun-Terrace Quarter (+69.0 m, warmest winter-sun exposure on Layer 1's 60\u00b0N solar proof!)\u201415 m from SP-10 standpipe and steps from the Elders' Sun-Garden & Loom-Weavers' lanes.",
-          "fab_pack": "Medieval Fantasy City Kit (1.5-story modest Nordic cottage + stone sun-bench + flower boxes)",
+          "role": "Cozy cottage on Layer 1's sunniest +69.0 m winter shelf\u2014directly facing the Elders' Birch & Rowan Pocket Garden (PLZ-OLAVA), SP-10, and sunlit dyed-wool Tenter-Frames.",
+          "fab_pack": "Medieval Fantasy City Kit (1.5-story Nordic cottage + carved sun-bench + flower beds)",
           "z_m": 69.0,
           "world_m": [
             393.6,
@@ -5421,34 +5422,98 @@
           ]
         },
         {
+          "id": "D7-G4WATCH",
+          "named_poi": null,
+          "kind": "watch_post",
+          "name": "G4 West Tier Gate Watch-Booth & Wind-Ramp Axle-Check Post",
+          "social_tier": "Essential Military & Ramp-Toll Control Post (Guards G4!)",
+          "world_su": [
+            292.0,
+            232.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 9.2,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#5c6875",
+          "stroke_hex": "#9ef4ff",
+          "roof_hex": "#8ca2b5",
+          "role": "Guards West Tier Gate G4 (the ONLY wheeled ramp into the Wind District!): inspects wagon brake-shoes, enforces uphill right-of-way, rings the G4 watch-bell & anchors the RT-3 military fire-walk.",
+          "fab_pack": "Medieval Fantasy City Kit (fortified stone watch-post + timber overhang + brass bell-cote)",
+          "z_m": 79.9,
+          "world_m": [
+            350.4,
+            278.4,
+            79.9
+          ],
+          "ue5_cm": [
+            35040,
+            27840,
+            7990
+          ]
+        },
+        {
           "id": "D7-CHAPEL",
           "named_poi": null,
           "kind": "chapel",
           "name": "Parish Chapel-of-Ease (Mara & Dibella) & Ward Midwife Hearth",
-          "social_tier": "Neighborhood Civic & Spiritual Amenity (Serves 2,150 Res)",
+          "social_tier": "Neighborhood Spiritual Heart & Midwife House",
           "world_su": [
-            356.0,
-            120.0
+            352.0,
+            118.0
           ],
-          "w_m": 16.0,
-          "d_m": 12.0,
+          "w_m": 15.0,
+          "d_m": 11.0,
           "h_m": 11.0,
           "households": 0,
           "residents": 0,
           "fill_hex": "#5f6e80",
           "stroke_hex": "#d9ecff",
           "roof_hex": "#92a9bf",
-          "role": "Small neighborhood parish chapel right beside #12 Breezehome & SP-08: handles daily weddings, hearth-blessings, literacy lessons, and midwife births so families don't climb up to Temple of Kynareth (#15) for everyday parish life.",
-          "fab_pack": "Abandoned Temple (dressed stone chapel nave + bell-cote) + Medieval Fantasy City Kit (timber midwife annex)",
+          "role": "Warm neighborhood stone chapel facing PLZ-BREEZE's Golden Birch Court & Minstrels' Stoop: hosts everyday weddings, midwife births, choir evenings & winter hearth-blessings.",
+          "fab_pack": "Abandoned Temple (carved stone chapel nave + stained-glass lancets + bell-cote) + Medieval Fantasy City Kit",
+          "z_m": 77.1,
+          "world_m": [
+            422.4,
+            141.6,
+            77.1
+          ],
+          "ue5_cm": [
+            42240,
+            14160,
+            7710
+          ]
+        },
+        {
+          "id": "D7-SCHOOL",
+          "named_poi": null,
+          "kind": "school",
+          "name": "Parish Guild School, Tally-House & Apprentices' Hall",
+          "social_tier": "Civic Education & Craft Literacy Amenity",
+          "world_su": [
+            372.0,
+            118.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 8.8,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#6a6882",
+          "stroke_hex": "#e4dcf5",
+          "roof_hex": "#9b96b8",
+          "role": "Paired right beside Mara Chapel & SP-08: merchants' and guild artisans' children learn Imperial/Nordic letters, abacus sums, weights & trade tallies on bright south-facing benches.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story stone-trimmed timber hall + wide mullioned study windows)",
           "z_m": 77.0,
           "world_m": [
-            427.2,
-            144.0,
+            446.4,
+            141.6,
             77.0
           ],
           "ue5_cm": [
-            42720,
-            14400,
+            44640,
+            14160,
             7700
           ]
         },
@@ -5456,11 +5521,11 @@
           "id": "D7-BAKEHOUSE",
           "named_poi": null,
           "kind": "bakehouse",
-          "name": "D7 Twin-Vault Communal Stone Bakehouse (~1,800 Loaves/Day)",
-          "social_tier": "Licensed Municipal Food Utility (Banal Ovens)",
+          "name": "D7 East Twin-Vault Communal Stone Bakehouse (~1,200 Loaves/Day)",
+          "social_tier": "Licensed Municipal Food Utility (Banal Ovens \u00b7 East)",
           "world_su": [
-            380.0,
-            128.0
+            390.0,
+            126.0
           ],
           "w_m": 14.0,
           "d_m": 11.0,
@@ -5470,18 +5535,210 @@
           "fill_hex": "#9e5a3b",
           "stroke_hex": "#ffd4a3",
           "roof_hex": "#946f38",
-          "role": "Stone-vaulted twin-hearth public bread house directly backed by SP-08 (16.7 m) & FH-07 fire-hook station\u2014baking daily rye/barley loaves for D7's 430 timber-tenement households who are legally barred from private baking ovens.",
-          "fab_pack": "Medieval Fantasy City Kit (stone bakehouse + twin brick spark-arrester chimneys + dough counter)",
+          "role": "Backed directly by SP-08 & FH-07: twin stone bread-ovens serving east D7 households who bring stamped family dough-trays each dawn.",
+          "fab_pack": "Medieval Fantasy City Kit (stone bakehouse + twin brick spark-arrester chimneys)",
           "z_m": 77.0,
           "world_m": [
-            456.0,
-            153.6,
+            468.0,
+            151.2,
             77.0
           ],
           "ue5_cm": [
-            45600,
-            15360,
+            46800,
+            15120,
             7700
+          ]
+        },
+        {
+          "id": "D7-BAKE-W",
+          "named_poi": null,
+          "kind": "bakehouse",
+          "name": "D7 West Gate-Street Bakehouse & Savory Pie-Shop (~950 Loaves/Day)",
+          "social_tier": "Licensed Municipal Food Utility (Banal Ovens \u00b7 West)",
+          "world_su": [
+            296.0,
+            133.0
+          ],
+          "w_m": 13.0,
+          "d_m": 9.5,
+          "h_m": 8.4,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#9e5a3b",
+          "stroke_hex": "#ffd4a3",
+          "roof_hex": "#946f38",
+          "role": "Hugs the south cobbles of AVE-GATE-MKT beside SP-08W & FH-10: fills the west approach with warm hearth-bread & meat-pie aroma for arriving travelers & west D7 families.",
+          "fab_pack": "Medieval Fantasy City Kit (stone-base corner bakehouse + brick chimney + street counter shutter)",
+          "z_m": 76.9,
+          "world_m": [
+            355.2,
+            159.6,
+            76.9
+          ],
+          "ue5_cm": [
+            35520,
+            15960,
+            7690
+          ]
+        },
+        {
+          "id": "D7-SHOP-S1",
+          "named_poi": null,
+          "kind": "shop_row",
+          "name": "Gate-Street Cobbler, Boot-Mender & Harness Shop",
+          "social_tier": "Everyday High-Street Guild Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            314.0,
+            133.0
+          ],
+          "w_m": 14.0,
+          "d_m": 9.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#8c6548",
+          "stroke_hex": "#f0d4a8",
+          "roof_hex": "#a88c42",
+          "role": "Hugs AVE-GATE-MKT with a painted hanging boot-sign & covered 2 m timber stoop\u2014serving everyday footgear repairs right along Whiterun's main promenade.",
+          "fab_pack": "Medieval Fantasy City Kit (narrow 2.5-story shop-house + painted wrought-iron trade sign + awning)",
+          "z_m": 76.9,
+          "world_m": [
+            376.8,
+            159.6,
+            76.9
+          ],
+          "ue5_cm": [
+            37680,
+            15960,
+            7690
+          ]
+        },
+        {
+          "id": "D7-SHOP-S2",
+          "named_poi": null,
+          "kind": "shop_row",
+          "name": "Gate-Street Tailor, Embroiderer & Ribbon-Draper",
+          "social_tier": "Everyday High-Street Guild Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            332.0,
+            133.0
+          ],
+          "w_m": 14.0,
+          "d_m": 9.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#7a5b73",
+          "stroke_hex": "#f2d6eb",
+          "roof_hex": "#a88c42",
+          "role": "Showcases bright Nordic braided trim, winter cloaks & dyed wool bolts woven down on D7's Sun-Terrace\u2014adding lively fabric color directly along AVE-GATE-MKT!",
+          "fab_pack": "Medieval Fantasy City Kit (narrow 2.5-story shop-house + bright cloth display awning)",
+          "z_m": 76.9,
+          "world_m": [
+            398.4,
+            159.6,
+            76.9
+          ],
+          "ue5_cm": [
+            39840,
+            15960,
+            7690
+          ]
+        },
+        {
+          "id": "D7-SHOP-S3",
+          "named_poi": null,
+          "kind": "shop_row",
+          "name": "Gate-Street Daily Grocer, Cheese-Cellar & Pork-Butcher",
+          "social_tier": "Everyday Neighborhood Provisioner (4 HH \u00b7 20 Res)",
+          "world_su": [
+            354.0,
+            133.0
+          ],
+          "w_m": 15.0,
+          "d_m": 9.0,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#876e47",
+          "stroke_hex": "#f5e1b8",
+          "roof_hex": "#a88c42",
+          "role": "Everyday corner provisioner selling root vegetables, smoked sausage, salted butter & eggs right on Gate-Street so families don't trek to Market Square for supper.",
+          "fab_pack": "Medieval Fantasy City Kit (2.5-story corner shop + vegetable crate display porch)",
+          "z_m": 77.0,
+          "world_m": [
+            424.8,
+            159.6,
+            77.0
+          ],
+          "ue5_cm": [
+            42480,
+            15960,
+            7700
+          ]
+        },
+        {
+          "id": "D7-JOINER",
+          "named_poi": null,
+          "kind": "craft_dry",
+          "name": "Master Joiner, Woodcarver & Dragon-Finial Workshop",
+          "social_tier": "Artisan Craft & Architectural Carving Shop (4 HH \u00b7 20 Res)",
+          "world_su": [
+            354.0,
+            155.0
+          ],
+          "w_m": 15.0,
+          "d_m": 10.5,
+          "h_m": 8.6,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#856645",
+          "stroke_hex": "#ebd7b0",
+          "roof_hex": "#a38746",
+          "role": "Carves the iconic Nordic dragon-prow roof finials, knotwork doorposts, shutters & oak benches that give Whiterun its unmistakable artistic pride.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story timber workshop + carved lintel props + wood-shaving porch)",
+          "z_m": 77.1,
+          "world_m": [
+            424.8,
+            186.0,
+            77.1
+          ],
+          "ue5_cm": [
+            42480,
+            18600,
+            7710
+          ]
+        },
+        {
+          "id": "D7-APOTHECARY",
+          "named_poi": null,
+          "kind": "craft_dry",
+          "name": "Neighborhood Herbalist, Candle-Dipper & Perfumed Soap-Maker",
+          "social_tier": "Everyday Household & Aesthetic Trade (4 HH \u00b7 20 Res)",
+          "world_su": [
+            336.0,
+            155.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 8.4,
+          "households": 4,
+          "residents": 20,
+          "fill_hex": "#557a68",
+          "stroke_hex": "#b8f2d4",
+          "roof_hex": "#9c8848",
+          "role": "Makes lavender/pine-resin bath soaps, beeswax tapers & dried tundra-flower sachets\u2014the small everyday luxuries medieval townsfolk actually loved buying.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story timber shop + hanging herb bundles + flower-box sill)",
+          "z_m": 77.1,
+          "world_m": [
+            403.2,
+            186.0,
+            77.1
+          ],
+          "ue5_cm": [
+            40320,
+            18600,
+            7710
           ]
         },
         {
@@ -5502,8 +5759,8 @@
           "fill_hex": "#6a5f78",
           "stroke_hex": "#e2d4f5",
           "roof_hex": "#9c8852",
-          "role": "Anchors D7's sunlit southern textile quarter: long tall north-lit upper loom loft weaving Whiterun tundra wool sourced directly from D8's SW-WOOLSTORE along SEAM-D9-D7!",
-          "fab_pack": "Medieval Fantasy City Kit (2-story wide-window timber workshop hall + exterior wool-bale hoist)",
+          "role": "Tall north-lit upper loom loft weaving Whiterun tundra wool sourced straight from D8's SW-WOOLSTORE along SEAM-D9-D7.",
+          "fab_pack": "Medieval Fantasy City Kit (2-story wide-window workshop hall + wool-bale hoist)",
           "z_m": 69.0,
           "world_m": [
             427.2,
@@ -5517,13 +5774,45 @@
           ]
         },
         {
+          "id": "D7-TENTER",
+          "named_poi": null,
+          "kind": "tenter_yard",
+          "name": "Sun-Terrace Wooden Tenter-Frames & Bright Dyed-Cloth Drying Yard",
+          "social_tier": "Iconic Living-Color Craft Yard (Zero-Roof Sunlit Frames!)",
+          "world_su": [
+            330.0,
+            58.0
+          ],
+          "w_m": 16.0,
+          "d_m": 11.0,
+          "h_m": 3.4,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#456370",
+          "stroke_hex": "#ffe082",
+          "roof_hex": "#38bdf8",
+          "role": "Rows of timber tenter-frames stretching woad-blue, madder-crimson & Whiterun-gold wool lengths in the southern winter sun\u2014proving visually why Olava's weavers' terrace sits on Layer 1's sunniest slope!",
+          "fab_pack": "Medieval Fantasy City Kit (wooden drying racks + colorful cloth banner strips + cobble yard)",
+          "z_m": 69.0,
+          "world_m": [
+            396.0,
+            69.6,
+            69.0
+          ],
+          "ue5_cm": [
+            39600,
+            6960,
+            6900
+          ]
+        },
+        {
           "id": "D7-DYER",
           "named_poi": null,
           "kind": "craft_wet",
           "name": "Woad & Madder Wool-Dyer's Courtyard & Vat-Shed (-> SEW-D7-M)",
           "social_tier": "Regulated Wet Craft (4 HH \u00b7 20 Res)",
           "world_su": [
-            306.0,
+            305.0,
             58.0
           ],
           "w_m": 16.0,
@@ -5534,58 +5823,26 @@
           "fill_hex": "#4e6d7a",
           "stroke_hex": "#a8e6f5",
           "roof_hex": "#7a8c94",
-          "role": "Positioned strictly over Layer 2 vaulted lateral SEW-D7-M (inv 58-73 m -> SEW-W): copper dye-vats color Whiterun Guard gold-ochre & woad-blue cloth while spent dye liquor drains strictly underground\u2014zero stream fouling!",
-          "fab_pack": "Medieval Fantasy City Kit (open timber vat-shed + drying racks) + Sewers Modular Kit (stone floor drain)",
+          "role": "Directly over Layer 2 vaulted lateral SEW-D7-M: colors Whiterun's gold & blue cloth while spent dye liquor drains strictly underground\u2014zero clean-stream fouling.",
+          "fab_pack": "Medieval Fantasy City Kit (open timber vat-shed) + Sewers Modular Kit (stone floor drain)",
           "z_m": 69.0,
           "world_m": [
-            367.2,
+            366.0,
             69.6,
             69.0
           ],
           "ue5_cm": [
-            36720,
+            36600,
             6960,
             6900
-          ]
-        },
-        {
-          "id": "D7-JOINER",
-          "named_poi": null,
-          "kind": "craft_dry",
-          "name": "Master Joiner, Woodcarver & Cabinetmaker",
-          "social_tier": "Ordinary Urban Guild Craftsman (4 HH \u00b7 20 Res)",
-          "world_su": [
-            354.0,
-            158.0
-          ],
-          "w_m": 14.0,
-          "d_m": 11.0,
-          "h_m": 8.6,
-          "households": 4,
-          "residents": 20,
-          "fill_hex": "#856645",
-          "stroke_hex": "#ebd7b0",
-          "roof_hex": "#a38746",
-          "role": "Fronts the north side of Gate-to-Market Boulevard directly across from #12 Breezehome: turns Riverwood pine & birch into shutters, stall frames, carved dragon-finials & burgage stairs.",
-          "fab_pack": "Medieval Fantasy City Kit (2-story timber shop + covered wood-shaving porch)",
-          "z_m": 77.1,
-          "world_m": [
-            424.8,
-            189.6,
-            77.1
-          ],
-          "ue5_cm": [
-            42480,
-            18960,
-            7710
           ]
         },
         {
           "id": "D7-TAVERN",
           "named_poi": null,
           "kind": "tavern",
-          "name": "The Sunlit Spindle (Weavers' & Artisans' Neighborhood Alehouse)",
-          "social_tier": "Local Neighborhood Alehouse (6 HH \u00b7 30 Res)",
+          "name": "The Sunlit Spindle (Weavers' Alehouse & Evening Lute-Hearth)",
+          "social_tier": "Warm Neighborhood Alehouse & Storytelling Room (8 HH \u00b7 40 Res)",
           "world_su": [
             382.0,
             44.0
@@ -5593,13 +5850,13 @@
           "w_m": 16.0,
           "d_m": 12.0,
           "h_m": 9.2,
-          "households": 6,
-          "residents": 30,
+          "households": 8,
+          "residents": 40,
           "fill_hex": "#8c5742",
           "stroke_hex": "#ffd4a8",
           "roof_hex": "#a88340",
-          "role": "Modest neighborhood taproom & hot-stew cookshop anchoring the Sun-Terrace seam into D9 (SEAM-D9-D7)\u2014gives D7's weavers and elders a warm local hearth without ever competing with #6 Bannered Mare.",
-          "fab_pack": "Medieval Fantasy City Kit (2-story neighborhood tavern + timber sign-post + bench porch)",
+          "role": "Beloved neighborhood alehouse & hot-stew cookshop with an evening fiddle/lute hearth anchoring the Sun-Terrace seam into D9 (SEAM-D9-D7).",
+          "fab_pack": "Medieval Fantasy City Kit (2-story neighborhood tavern + carved spindle sign + porch benches)",
           "z_m": 69.0,
           "world_m": [
             458.4,
@@ -5620,7 +5877,7 @@
           "social_tier": "Neighborhood Municipal Wash Utility",
           "world_su": [
             344.0,
-            26.0
+            24.0
           ],
           "w_m": 10.0,
           "d_m": 8.0,
@@ -5630,17 +5887,17 @@
           "fill_hex": "#3d7a8c",
           "stroke_hex": "#9ef0ff",
           "roof_hex": "#6a8e9c",
-          "role": "Dedicated stone scrubbing trough & sunlit linen drying lines fed by SP-10 overflow (17.5 m) and draining into SEW-D7-M\u2014keeps laundry strictly off drinking standpipes across D7!",
+          "role": "Stone scrubbing trough & linen lines fed by SP-10 overflow and draining into SEW-D7-M\u2014keeping laundry strictly off potable standpipes.",
           "fab_pack": "Medieval Fantasy City Kit (open timber roof + stone basins + drying posts)",
           "z_m": 69.0,
           "world_m": [
             412.8,
-            31.2,
+            28.8,
             69.0
           ],
           "ue5_cm": [
             41280,
-            3120,
+            2880,
             6900
           ]
         },
@@ -5651,10 +5908,10 @@
           "name": "D7 Public Flushing Latrines (Necessarium) & ASH-D7 Dry Ash-Bin",
           "social_tier": "Essential Neighborhood Sanitation & Potash Utility",
           "world_su": [
-            304.0,
-            26.0
+            308.0,
+            22.0
           ],
-          "w_m": 12.0,
+          "w_m": 11.0,
           "d_m": 7.0,
           "h_m": 4.4,
           "households": 0,
@@ -5662,17 +5919,49 @@
           "fill_hex": "#546672",
           "stroke_hex": "#a8e6f5",
           "roof_hex": "#6e7d87",
-          "role": "Downwind SW corner draining straight into Layer 2 SEW-W/SEW-D7-M vault, paired with roofed dry ash-bin ASH-D7 serving D7's 430 winter hearths.",
-          "fab_pack": "Medieval Fantasy City Kit (stone latrine + roofed ash-bunker) + Sewers Modular Kit (vault outfall)",
+          "role": "Downwind SW corner draining straight into Layer 2 SEW-W/SEW-D7-M vault, paired with roofed dry ash-bin ASH-D7 serving D7's winter hearths.",
+          "fab_pack": "Medieval Fantasy City Kit (stone latrine + ash-bunker) + Sewers Modular Kit",
           "z_m": 68.9,
           "world_m": [
-            364.8,
-            31.2,
+            369.6,
+            26.4,
             68.9
           ],
           "ue5_cm": [
-            36480,
-            3120,
+            36960,
+            2640,
+            6890
+          ]
+        },
+        {
+          "id": "D7-FUEL-W",
+          "named_poi": null,
+          "kind": "fuel_yard",
+          "name": "West D7 Covered Cordwood & Winter Turf-Coal Store",
+          "social_tier": "Neighborhood Winter Heating Reserve",
+          "world_su": [
+            292.0,
+            22.0
+          ],
+          "w_m": 13.0,
+          "d_m": 10.0,
+          "h_m": 5.2,
+          "households": 0,
+          "residents": 0,
+          "fill_hex": "#7d6442",
+          "stroke_hex": "#ebd7b0",
+          "roof_hex": "#856e43",
+          "role": "Local winter firewood & peat/charcoal yard serving D7's west side & bakehouse so families aren't hauling sleds 220 m from G2 in January.",
+          "fab_pack": "Fantasy Forest Village Kit (timber log-shed + stacked birch cordwood) + Medieval Fantasy City Kit",
+          "z_m": 68.9,
+          "world_m": [
+            350.4,
+            26.4,
+            68.9
+          ],
+          "ue5_cm": [
+            35040,
+            2640,
             6890
           ]
         }
@@ -5685,22 +5974,22 @@
           "pts_su": [
             [
               282.0,
-              145.0
+              144.0
             ],
             [
               332.0,
-              143.0
+              144.0
             ],
             [
               372.0,
-              143.0
+              144.0
             ],
             [
               414.0,
               143.0
             ]
           ],
-          "note": "Primary 6.5 m commercial boulevard linking D6 (#1 Main Gate & #3 Drunken Huntsman) straight past #12 Breezehome, Parish Chapel, Master Joiner & D7 Bakehouse seamlessly into D8's AVE-WEST & #5 Market Square!"
+          "note": "Primary 6.5 m high street tightly framed by Gate-Street shop-houses, painted guild signs & 2 carved oak banner-arches linking D6 (#1/#3) straight into #5 Market Square!"
         },
         "ave_g4_wind": {
           "id": "AVE-G4-WIND",
@@ -5717,22 +6006,22 @@
             ],
             [
               334.0,
-              206.0
+              205.0
             ],
             [
               295.0,
-              206.0
+              205.0
             ],
             [
               277.0,
               258.0
             ]
           ],
-          "note": "Continues SEAM-N-D7 straight past #4 Severio Pelagia's Counting-House & SP-08N through the wide 15.8 m north corridor directly up to West Tier Gate G4 (the ONLY wheeled wagon ramp to the Wind District!)."
+          "note": "Climbs past #4 Pelagia's Counting-House, SP-08N & G4 Watch-Booth directly up to West Tier Gate G4."
         },
         "lane_sun_terrace": {
           "id": "LANE-SUN-TERRACE",
-          "name": "Sun-Terrace Weavers' & Elders' Contour Street (5.0 m)",
+          "name": "Sun-Terrace Weavers' & Elders' Promenade (5.0 m)",
           "width_m": 5.0,
           "pts_su": [
             [
@@ -5745,19 +6034,37 @@
             ],
             [
               340.0,
-              36.0
+              35.0
             ],
             [
               318.0,
-              36.0
+              35.0
             ],
             [
               286.0,
               44.0
             ]
           ],
-          "note": "Continues SEAM-D9-D7 straight past The Sunlit Spindle, SP-10, D7-WASH-S & #11 Olava's Cottage across the warmest south-facing shelf of Whiterun into D6's Forge Row!"
+          "note": "Continues SEAM-D9-D7 past The Sunlit Spindle, Elders' Birch Garden (PLZ-OLAVA), SP-10 & #11 Olava's Cottage west into D6."
         },
+        "rt3_firewalk_su": [
+          [
+            278.0,
+            252.0
+          ],
+          [
+            335.0,
+            244.0
+          ],
+          [
+            385.0,
+            236.0
+          ],
+          [
+            418.0,
+            230.0
+          ]
+        ],
         "d7_cross_lanes": [
           {
             "id": "LANE-D7-NS",
@@ -5765,18 +6072,18 @@
             "pts_su": [
               [
                 368.0,
-                36.0
+                35.0
               ],
               [
                 368.0,
-                143.0
+                144.0
               ],
               [
                 368.0,
                 198.0
               ]
             ],
-            "name": "D7 Central North-South Cross-Lane (4.8 m \u00b7 Sun-Terrace -> Gate-Street -> G4)"
+            "name": "D7 Central North-South Cross-Lane (4.8 m)"
           },
           {
             "id": "LANE-D7-W",
@@ -5784,14 +6091,33 @@
             "pts_su": [
               [
                 324.0,
-                36.0
+                35.0
               ],
               [
                 324.0,
-                143.0
+                144.0
               ]
             ],
-            "name": "Breezehome & Dyer West Vennel (4.5 m)"
+            "name": "Breezehome & Tenter-Yard West Vennel (4.5 m)"
+          },
+          {
+            "id": "LANE-D7-WEAVE",
+            "w_m": 4.4,
+            "pts_su": [
+              [
+                292.0,
+                68.0
+              ],
+              [
+                352.0,
+                68.0
+              ],
+              [
+                396.0,
+                68.0
+              ]
+            ],
+            "name": "Weavers' & Dyers' Mid-Terrace Lane (4.4 m)"
           }
         ],
         "pomerium_sw_su": [
@@ -5819,11 +6145,11 @@
             "width_m": 4.2,
             "pts_su": [
               [
-                342.0,
-                100.0
+                338.0,
+                102.0
               ],
               [
-                342.0,
+                338.0,
                 112.0
               ]
             ]
@@ -5835,15 +6161,183 @@
             "pts_su": [
               [
                 368.0,
-                166.0
+                164.0
               ],
               [
                 368.0,
-                178.0
+                176.0
               ]
             ]
           }
         ],
+        "aesthetic_features": {
+          "pocket_plazas": [
+            {
+              "id": "PLZ-BREEZE",
+              "name": "Mara Chapel Birch Court & Minstrels' Stoop",
+              "pts_su": [
+                [
+                  338.0,
+                  104.0
+                ],
+                [
+                  380.0,
+                  104.0
+                ],
+                [
+                  380.0,
+                  125.0
+                ],
+                [
+                  338.0,
+                  125.0
+                ]
+              ],
+              "note": "Framed flagstone neighborhood square beside #12 Breezehome, Mara Chapel & Guild School: golden birch trees, curved stone benches & a carved oak Minstrels' Stoop for solstice songs and evening storytelling."
+            },
+            {
+              "id": "PLZ-OLAVA",
+              "name": "Olava's Sun-Terrace Elders' Birch & Rowan Garden",
+              "pts_su": [
+                [
+                  318.0,
+                  31.0
+                ],
+                [
+                  356.0,
+                  31.0
+                ],
+                [
+                  356.0,
+                  49.0
+                ],
+                [
+                  318.0,
+                  49.0
+                ]
+              ],
+              "note": "Wind-sheltered sunlit pocket-garden with golden birch & red-berry rowan trees, frost-hardy flowerbeds, curved granite sun-benches & SP-10 fountain right outside #11 Olava's front door!"
+            }
+          ],
+          "trees_su": [
+            {
+              "xy": [
+                341.0,
+                111.0
+              ],
+              "kind": "birch",
+              "r": 3.0
+            },
+            {
+              "xy": [
+                362.0,
+                108.0
+              ],
+              "kind": "rowan",
+              "r": 2.6
+            },
+            {
+              "xy": [
+                377.0,
+                110.0
+              ],
+              "kind": "birch",
+              "r": 2.8
+            },
+            {
+              "xy": [
+                321.0,
+                46.0
+              ],
+              "kind": "rowan",
+              "r": 2.8
+            },
+            {
+              "xy": [
+                336.0,
+                46.0
+              ],
+              "kind": "birch",
+              "r": 3.2
+            },
+            {
+              "xy": [
+                350.0,
+                42.0
+              ],
+              "kind": "birch",
+              "r": 2.8
+            },
+            {
+              "xy": [
+                362.0,
+                22.0
+              ],
+              "kind": "rowan",
+              "r": 2.5
+            },
+            {
+              "xy": [
+                376.0,
+                182.0
+              ],
+              "kind": "birch",
+              "r": 2.7
+            }
+          ],
+          "waystone": {
+            "id": "MON-GATE-STONE",
+            "xy": [
+              368.0,
+              139.0
+            ],
+            "z_m": 77.0,
+            "name": "First-Era Carved Nordic Waystone & Solstice Ribbon Pillar",
+            "note": "Weathered carved granite waystone marking the ancient mid-Plains crossroads where Whiterun residents tie colorful solstice ribbons and meet neighbors\u2014pure cultural memory, zero utility needed!"
+          },
+          "belvedere": {
+            "id": "BELV-SUN",
+            "xy": [
+              346.0,
+              -7.0
+            ],
+            "w_m": 16.0,
+            "d_m": 6.0,
+            "z_m": 69.1,
+            "name": "Sun-Terrace South-Valley Sunset Viewing Belvedere",
+            "note": "Low carved granite parapet with oak benches along the SW curtain overlook where residents stroll at dusk to watch the White River valley & Throat of the World."
+          },
+          "banner_arches": [
+            {
+              "id": "ARCH-GATE-W",
+              "pts_su": [
+                [
+                  306.0,
+                  140.0
+                ],
+                [
+                  306.0,
+                  148.0
+                ]
+              ],
+              "name": "West Gate-Street Carved Oak Guild Banner-Arch"
+            },
+            {
+              "id": "ARCH-GATE-E",
+              "pts_su": [
+                [
+                  398.0,
+                  139.0
+                ],
+                [
+                  398.0,
+                  147.0
+                ]
+              ],
+              "name": "Market-Approach Carved Oak Guild Banner-Arch"
+            }
+          ]
+        },
         "standpipes": [
           {
             "id": "SP-08",
@@ -5853,6 +6347,15 @@
             ],
             "z_m": 77.0,
             "pressure_bar": 2.26
+          },
+          {
+            "id": "SP-08W",
+            "xy": [
+              316.0,
+              143.0
+            ],
+            "z_m": 76.9,
+            "pressure_bar": 2.27
           },
           {
             "id": "SP-08N",
@@ -5882,7 +6385,7 @@
               118.0
             ],
             "z_m": 77.0,
-            "lbl": "D7 Gate-Street & Bakehouse Fire-Hook Rack"
+            "lbl": "D7 East Bakehouse & School Fire-Hook Rack"
           },
           {
             "id": "FH-08",
@@ -5903,23 +6406,47 @@
             ],
             "z_m": 69.0,
             "lbl": "D7 Sun-Terrace & Weavers' Fire-Hook Rack"
+          },
+          {
+            "id": "FH-10",
+            "standpipe": "SP-08W",
+            "xy": [
+              312.5,
+              141.5
+            ],
+            "z_m": 76.9,
+            "lbl": "D7 West Gate-Street & Bakehouse Fire-Hook Rack"
+          },
+          {
+            "id": "FH-11",
+            "standpipe": "SP-08N",
+            "xy": [
+              298.0,
+              227.0
+            ],
+            "z_m": 79.9,
+            "lbl": "G4 Watch-Booth & RT-3 Fire-Hook Rack"
           }
         ],
         "braziers_su": [
           [
             295.0,
-            143.0
+            144.0
           ],
           [
-            332.0,
-            138.0
+            322.0,
+            144.0
           ],
           [
-            368.0,
-            143.0
+            352.0,
+            144.0
           ],
           [
-            402.0,
+            384.0,
+            144.0
+          ],
+          [
+            404.0,
             143.0
           ],
           [
@@ -5932,27 +6459,31 @@
           ],
           [
             302.0,
-            206.0
+            205.0
+          ],
+          [
+            292.0,
+            224.0
           ],
           [
             368.0,
+            42.0
+          ],
+          [
+            334.0,
+            36.0
+          ],
+          [
+            300.0,
             44.0
-          ],
-          [
-            336.0,
-            42.0
-          ],
-          [
-            302.0,
-            42.0
           ]
         ]
       }
     },
     {
       "id": "WR_D7_02_PlainsBurgage_And_SunTerrace_Housing",
-      "name": "D7 Plains Burgage & Sun-Terrace Residential Blocks (404 HH / 2,020 Res)",
-      "landmark_anchor": "District D7 Full Housing Target (430 HH / 2,150 Res \u00b7 100%)",
+      "name": "D7 Dense Burgage & Sun-Terrace Residential Blocks (24 Rows \u00b7 386 HH / 1,930 Res)",
+      "landmark_anchor": "District D7 Full Housing Target (430 HH / 2,150 Res \u00b7 22.2% Coverage \u00b7 13.3 m2/Res)",
       "district": "D7",
       "status": "placed_on_layer4",
       "placed_on_layer4": true,
@@ -5973,159 +6504,255 @@
       ],
       "rot_deg": 0.0,
       "footprint_m": {
-        "building_count": 14,
-        "households_added": 404
+        "building_count": 24,
+        "households_added": 386
       },
       "fab_kitbash_recipe": {
         "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u2014 On disk 1.13 GB)",
         "supporting_packs": [
           "Sewers Modular Kit"
         ],
-        "assembly_notes": "14 three-story timber-over-stone burgage & sunlit courtyard blocks across PAD-D7-NORTH (+80 m), PAD-D7-MID (+77 m) & PAD-D7-SOUTH (+69 m) hitting exact 430 HH / 2,150 Res with <67 m max walk to water!"
+        "assembly_notes": "24 properly proportioned 3-story timber-over-stone burgage & sunlit courtyard rows filling all 5 voids to 22.2% coverage and 13.3 m2/res with 0 overlaps & <55 m water walk!"
       },
       "preview_sheet": "pipeline/urban/asset-library/WR_D7_Complete_Ward_Spec.html",
       "buildings": [
         {
+          "id": "D7-RES-U1",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "RT-3 East Divider Burgage Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Guild Clerks & Watch Families (16 HH \u00b7 80 Res)",
+          "world_su": [
+            394.0,
+            225.0
+          ],
+          "w_m": 26.0,
+          "d_m": 11.0,
+          "h_m": 10.4,
+          "z_m": 80.3,
+          "world_m": [
+            472.8,
+            270.0,
+            80.3
+          ],
+          "ue5_cm": [
+            47280,
+            27000,
+            8030
+          ],
+          "households": 16,
+          "residents": 80,
+          "fill_hex": "#7f684c",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-U2",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "RT-3 Mid Divider Burgage Row (5 \u00d7 3-Story Townhouses)",
+          "social_tier": "Artisan Masters & Families (18 HH \u00b7 90 Res)",
+          "world_su": [
+            360.0,
+            228.0
+          ],
+          "w_m": 30.0,
+          "d_m": 11.0,
+          "h_m": 10.4,
+          "z_m": 80.1,
+          "world_m": [
+            432.0,
+            273.6,
+            80.1
+          ],
+          "ue5_cm": [
+            43200,
+            27360,
+            8010
+          ],
+          "households": 18,
+          "residents": 90,
+          "fill_hex": "#7f684c",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-U3",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "RT-3 West G4-Overlook Terrace Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Wind-Gate Watch & Carters (16 HH \u00b7 80 Res)",
+          "world_su": [
+            326.0,
+            232.0
+          ],
+          "w_m": 28.0,
+          "d_m": 11.0,
+          "h_m": 10.4,
+          "z_m": 80.0,
+          "world_m": [
+            391.2,
+            278.4,
+            80.0
+          ],
+          "ue5_cm": [
+            39120,
+            27840,
+            8000
+          ],
+          "households": 16,
+          "residents": 80,
+          "fill_hex": "#7f684c",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
           "id": "D7-RES-N1",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "NW Guild-Edge Burgage Courtyard Row (6 \u00d7 3-Story Flats)",
-          "social_tier": "Merchants' Clerks & Mill Factors (28 HH \u00b7 140 Res)",
+          "name": "NW Guild-Edge Courtyard Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Merchants' Clerks & Factors (16 HH \u00b7 80 Res)",
           "world_su": [
             394.0,
-            212.0
+            211.0
           ],
-          "w_m": 28.0,
-          "d_m": 13.0,
-          "h_m": 10.6,
+          "w_m": 26.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
           "z_m": 80.0,
           "world_m": [
             472.8,
-            254.4,
+            253.2,
             80.0
           ],
           "ue5_cm": [
             47280,
-            25440,
+            25320,
             8000
           ],
-          "households": 28,
-          "residents": 140,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-N2",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Upper Pelagia North Terrace Row (7 \u00d7 3-Story Townhouses)",
-          "social_tier": "Artisan Masters & Guild Families (34 HH \u00b7 170 Res)",
+          "name": "Upper Pelagia North Burgage Row (5 \u00d7 3-Story Townhouses)",
+          "social_tier": "Grain Factors & Scribes (18 HH \u00b7 90 Res)",
           "world_su": [
-            354.0,
-            214.0
+            356.0,
+            213.0
           ],
-          "w_m": 34.0,
-          "d_m": 13.0,
-          "h_m": 10.6,
+          "w_m": 32.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
           "z_m": 79.9,
           "world_m": [
-            424.8,
-            256.8,
+            427.2,
+            255.6,
             79.9
           ],
           "ue5_cm": [
-            42480,
-            25680,
+            42720,
+            25560,
             7990
           ],
-          "households": 34,
-          "residents": 170,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-N3",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "G4 Ramp-Approach North Terrace Flats (6 \u00d7 3-Story Flats)",
-          "social_tier": "Wind-Gate Porters & Retainers (32 HH \u00b7 160 Res)",
+          "name": "G4 Ramp North Terrace Flats (5 \u00d7 3-Story Flats)",
+          "social_tier": "Wind-Gate Porters & Retainers (18 HH \u00b7 90 Res)",
           "world_su": [
             316.0,
-            218.0
+            216.0
           ],
-          "w_m": 32.0,
-          "d_m": 13.0,
-          "h_m": 10.6,
+          "w_m": 30.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
           "z_m": 80.0,
           "world_m": [
             379.2,
-            261.6,
+            259.2,
             80.0
           ],
           "ue5_cm": [
             37920,
-            26160,
+            25920,
             8000
           ],
-          "households": 32,
-          "residents": 160,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-N4",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "G4 Ramp-Approach South Burgage Row (6 \u00d7 3-Story Townhouses)",
-          "social_tier": "Wainwrights, Carters & Families (30 HH \u00b7 150 Res)",
+          "name": "G4 Ramp South Burgage Row (5 \u00d7 3-Story Townhouses)",
+          "social_tier": "Wainwrights, Carters & Families (18 HH \u00b7 90 Res)",
           "world_su": [
             316.0,
-            194.0
+            193.0
           ],
-          "w_m": 32.0,
-          "d_m": 13.0,
+          "w_m": 30.0,
+          "d_m": 12.0,
           "h_m": 10.4,
           "z_m": 80.0,
           "world_m": [
             379.2,
-            232.8,
+            231.6,
             80.0
           ],
           "ue5_cm": [
             37920,
-            23280,
+            23160,
             8000
           ],
-          "households": 30,
-          "residents": 150,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-N5",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Pelagia West Artisan Courtyard Row (5 \u00d7 3-Story Flats)",
-          "social_tier": "Grain Clerks, Scribes & Bakers (26 HH \u00b7 130 Res)",
+          "name": "Pelagia West Artisan Courtyard Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Mill Clerks, Bakers & Tailors (16 HH \u00b7 80 Res)",
           "world_su": [
             354.0,
             182.0
           ],
           "w_m": 28.0,
-          "d_m": 12.0,
-          "h_m": 10.4,
+          "d_m": 11.5,
+          "h_m": 10.2,
           "z_m": 80.0,
           "world_m": [
             424.8,
@@ -6137,116 +6764,180 @@
             21840,
             8000
           ],
-          "households": 26,
-          "residents": 130,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-N6",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "West G4-Corner Burgage Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Gate-Ward Artisans & Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            294.0,
+            186.0
+          ],
+          "w_m": 14.0,
+          "d_m": 22.0,
+          "h_m": 10.2,
+          "z_m": 79.8,
+          "world_m": [
+            352.8,
+            223.2,
+            79.8
+          ],
+          "ue5_cm": [
+            35280,
+            22320,
+            7980
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#7f684c",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M1",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Gate-Street North-East Shop-House Row (6 \u00d7 3-Story Burgage)",
-          "social_tier": "Cobblers, Tailors & Grocers (32 HH \u00b7 160 Res)",
+          "name": "Gate-Street NE Shop-House Row (5 \u00d7 3-Story Burgage)",
+          "social_tier": "Shopkeepers, Bakers & Clerks (18 HH \u00b7 90 Res)",
           "world_su": [
             388.0,
-            158.0
+            156.0
           ],
-          "w_m": 32.0,
-          "d_m": 13.0,
+          "w_m": 30.0,
+          "d_m": 12.0,
           "h_m": 10.4,
-          "z_m": 77.1,
+          "z_m": 77.2,
           "world_m": [
             465.6,
-            189.6,
-            77.1
+            187.2,
+            77.2
           ],
           "ue5_cm": [
             46560,
-            18960,
-            7710
+            18720,
+            7720
           ],
-          "households": 32,
-          "residents": 160,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M2",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Gate-Street North-West Shop-House Row (6 \u00d7 3-Story Burgage)",
-          "social_tier": "Saddlers, Bowyers & Shopkeepers (32 HH \u00b7 160 Res)",
+          "name": "Gate-Street NW Shop-House Row (5 \u00d7 3-Story Burgage)",
+          "social_tier": "Saddlers, Bowyers & Shopkeepers (18 HH \u00b7 90 Res)",
           "world_su": [
-            318.0,
-            158.0
+            310.0,
+            156.0
           ],
-          "w_m": 34.0,
-          "d_m": 13.0,
+          "w_m": 32.0,
+          "d_m": 12.0,
           "h_m": 10.4,
           "z_m": 76.9,
           "world_m": [
-            381.6,
-            189.6,
+            372.0,
+            187.2,
             76.9
           ],
           "ue5_cm": [
-            38160,
-            18960,
+            37200,
+            18720,
             7690
           ],
-          "households": 32,
-          "residents": 160,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-M2B",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "Mid-North Burgage Garden Back-Row (5 \u00d7 3-Story Flats)",
+          "social_tier": "Joiners, Carvers & Apprentices (18 HH \u00b7 90 Res)",
+          "world_su": [
+            334.0,
+            169.0
+          ],
+          "w_m": 34.0,
+          "d_m": 11.0,
+          "h_m": 10.2,
+          "z_m": 77.2,
+          "world_m": [
+            400.8,
+            202.8,
+            77.2
+          ],
+          "ue5_cm": [
+            40080,
+            20280,
+            7720
+          ],
+          "households": 18,
+          "residents": 90,
+          "fill_hex": "#7f684c",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M3",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Breezehome West Neighbor Burgage Row (5 \u00d7 3-Story Townhouses)",
-          "social_tier": "Middle-Class Urban Families (28 HH \u00b7 140 Res)",
+          "name": "Breezehome West Neighbor Row (4 \u00d7 3-Story Townhouses)",
+          "social_tier": "Middle-Class Urban Families (16 HH \u00b7 80 Res)",
           "world_su": [
             304.0,
-            120.0
+            118.0
           ],
           "w_m": 26.0,
-          "d_m": 14.0,
+          "d_m": 12.5,
           "h_m": 10.2,
-          "z_m": 76.9,
+          "z_m": 76.8,
           "world_m": [
             364.8,
-            144.0,
-            76.9
+            141.6,
+            76.8
           ],
           "ue5_cm": [
             36480,
-            14400,
-            7690
+            14160,
+            7680
           ],
-          "households": 28,
-          "residents": 140,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M4",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "SP-08 East Mews Courtyard Flats (5 \u00d7 3-Story Flats)",
-          "social_tier": "Market Assistants & Bakers (24 HH \u00b7 120 Res)",
+          "name": "SP-08 East Mews Courtyard Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Market Assistants & Bakers (16 HH \u00b7 80 Res)",
           "world_su": [
             392.0,
             102.0
@@ -6265,123 +6956,219 @@
             12240,
             7690
           ],
-          "households": 24,
-          "residents": 120,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#7f684c",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M5",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "Mid-Plains South Overlook Row (7 \u00d7 3-Story Burgage)",
-          "social_tier": "Weavers, Spinners & Seamstresses (34 HH \u00b7 170 Res)",
+          "name": "Mid-Plains South Overlook Row (5 \u00d7 3-Story Burgage)",
+          "social_tier": "Weavers, Spinners & Seamstresses (18 HH \u00b7 90 Res)",
           "world_su": [
             348.0,
-            94.0
+            96.0
           ],
-          "w_m": 38.0,
-          "d_m": 13.0,
+          "w_m": 36.0,
+          "d_m": 12.0,
           "h_m": 10.2,
-          "z_m": 69.0,
+          "z_m": 69.1,
           "world_m": [
             417.6,
-            112.8,
-            69.0
+            115.2,
+            69.1
           ],
           "ue5_cm": [
             41760,
-            11280,
-            6900
+            11520,
+            6910
           ],
-          "households": 34,
-          "residents": 170,
+          "households": 18,
+          "residents": 90,
           "fill_hex": "#8a6d48",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-M6",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "West Loom-Alley Burgage Flats (5 \u00d7 3-Story Flats)",
-          "social_tier": "Dyers' Hands & Forge Families (26 HH \u00b7 130 Res)",
+          "name": "West Loom-Alley Burgage Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Dyers' Hands & Forge Families (16 HH \u00b7 80 Res)",
           "world_su": [
             304.0,
-            92.0
+            96.0
           ],
-          "w_m": 28.0,
-          "d_m": 13.0,
+          "w_m": 26.0,
+          "d_m": 12.0,
           "h_m": 10.2,
-          "z_m": 69.0,
+          "z_m": 69.1,
           "world_m": [
             364.8,
-            110.4,
-            69.0
+            115.2,
+            69.1
           ],
           "ue5_cm": [
             36480,
-            11040,
-            6900
+            11520,
+            6910
           ],
-          "households": 26,
-          "residents": 130,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#8a6d48",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-W1",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SE Wool-Lane Weavers' Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Wool-Carders & Loom Hands (16 HH \u00b7 80 Res)",
+          "world_su": [
+            388.0,
+            76.0
+          ],
+          "w_m": 24.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "z_m": 69.1,
+          "world_m": [
+            465.6,
+            91.2,
+            69.1
+          ],
+          "ue5_cm": [
+            46560,
+            9120,
+            6910
+          ],
+          "households": 16,
+          "residents": 80,
+          "fill_hex": "#8a6d48",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-W2",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "Weavers' Hall North Courtyard Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Master Weavers & Families (16 HH \u00b7 80 Res)",
+          "world_su": [
+            352.0,
+            77.0
+          ],
+          "w_m": 32.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "z_m": 69.0,
+          "world_m": [
+            422.4,
+            92.4,
+            69.0
+          ],
+          "ue5_cm": [
+            42240,
+            9240,
+            6900
+          ],
+          "households": 16,
+          "residents": 80,
+          "fill_hex": "#8a6d48",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-W3",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "Dyer's Alley North Artisan Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Dyers, Fullers & Spinners (16 HH \u00b7 80 Res)",
+          "world_su": [
+            310.0,
+            77.0
+          ],
+          "w_m": 28.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "z_m": 69.0,
+          "world_m": [
+            372.0,
+            92.4,
+            69.0
+          ],
+          "ue5_cm": [
+            37200,
+            9240,
+            6900
+          ],
+          "households": 16,
+          "residents": 80,
+          "fill_hex": "#8a6d48",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-S1",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "SE Wool-Lane Weavers' Courtyard Flats (5 \u00d7 3-Story Flats)",
-          "social_tier": "Wool-Carders & Loom Hands (24 HH \u00b7 120 Res)",
+          "name": "East Sun-Terrace Seam Flats (3 \u00d7 3-Story Flats)",
+          "social_tier": "Spindle Inn Staff & Weavers (12 HH \u00b7 60 Res)",
           "world_su": [
-            388.0,
-            72.0
+            392.0,
+            58.0
           ],
-          "w_m": 24.0,
-          "d_m": 13.0,
-          "h_m": 10.2,
+          "w_m": 20.0,
+          "d_m": 12.0,
+          "h_m": 10.0,
           "z_m": 69.0,
           "world_m": [
-            465.6,
-            86.4,
+            470.4,
+            69.6,
             69.0
           ],
           "ue5_cm": [
-            46560,
-            8640,
+            47040,
+            6960,
             6900
           ],
-          "households": 24,
-          "residents": 120,
+          "households": 12,
+          "residents": 60,
           "fill_hex": "#8a6d48",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-S2",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "South Curtain Sun-Terrace East Row (6 \u00d7 3-Story Flats)",
-          "social_tier": "Weavers, Spinners & Retirees (28 HH \u00b7 140 Res)",
+          "name": "South Curtain Sun-Terrace East Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Weavers, Spinners & Retirees (16 HH \u00b7 80 Res)",
           "world_su": [
             378.0,
             18.0
           ],
-          "w_m": 32.0,
-          "d_m": 13.0,
-          "h_m": 10.2,
+          "w_m": 30.0,
+          "d_m": 12.0,
+          "h_m": 10.0,
           "z_m": 69.0,
           "world_m": [
             453.6,
@@ -6393,26 +7180,26 @@
             2160,
             6900
           ],
-          "households": 28,
-          "residents": 140,
+          "households": 16,
+          "residents": 80,
           "fill_hex": "#8a6d48",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         },
         {
           "id": "D7-RES-S3",
           "named_poi": null,
           "kind": "residential_block",
-          "name": "SW Sun-Terrace Elders' & Spinners' Row (5 \u00d7 3-Story Flats)",
-          "social_tier": "Elders, Lace-Makers & Families (26 HH \u00b7 130 Res)",
+          "name": "SW Sun-Terrace Elders' Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Elders, Lace-Makers & Families (14 HH \u00b7 70 Res)",
           "world_su": [
             328.0,
             6.0
           ],
-          "w_m": 30.0,
-          "d_m": 12.0,
+          "w_m": 28.0,
+          "d_m": 11.5,
           "h_m": 10.0,
           "z_m": 68.8,
           "world_m": [
@@ -6425,13 +7212,77 @@
             720,
             6880
           ],
-          "households": 26,
-          "residents": 130,
+          "households": 14,
+          "residents": 70,
           "fill_hex": "#8a6d48",
           "stroke_hex": "#e8d5b3",
           "roof_hex": "#a88d42",
-          "role": "3-story timber-over-stone medieval burgage/courtyard row divided by stone fire party-walls with recessed stone rain gutters draining to Layer 2 SEW-D7-M/SEW-W and <67 m walk to pressurized standpipes.",
-          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls)"
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-S4",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "SW Forge-Seam Spinners' Corner (3 \u00d7 3-Story Flats)",
+          "social_tier": "Spinners & Blacksmith Families (12 HH \u00b7 60 Res)",
+          "world_su": [
+            296.0,
+            39.0
+          ],
+          "w_m": 14.0,
+          "d_m": 14.0,
+          "h_m": 10.0,
+          "z_m": 69.0,
+          "world_m": [
+            355.2,
+            46.8,
+            69.0
+          ],
+          "ue5_cm": [
+            35520,
+            4680,
+            6900
+          ],
+          "households": 12,
+          "residents": 60,
+          "fill_hex": "#8a6d48",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
+        },
+        {
+          "id": "D7-RES-S5",
+          "named_poi": null,
+          "kind": "residential_block",
+          "name": "Sun-Garden South Courtyard Row (4 \u00d7 3-Story Flats)",
+          "social_tier": "Elders & Weavers' Families (14 HH \u00b7 70 Res)",
+          "world_su": [
+            356.0,
+            10.0
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 10.0,
+          "z_m": 69.0,
+          "world_m": [
+            427.2,
+            12.0,
+            69.0
+          ],
+          "ue5_cm": [
+            42720,
+            1200,
+            6900
+          ],
+          "households": 14,
+          "residents": 70,
+          "fill_hex": "#8a6d48",
+          "stroke_hex": "#e8d5b3",
+          "roof_hex": "#a88d42",
+          "role": "Properly proportioned 3-story timber-over-stone burgage row (~13.3 m2/resident ward avg) with stone fire party-walls, carved timber eaves, window flower-boxes & recessed gutters draining to Layer 2 SEW-D7-M/SEW-W.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story timber-over-stone burgage modules + stone fire party-walls + flower-boxes)"
         }
       ]
     }

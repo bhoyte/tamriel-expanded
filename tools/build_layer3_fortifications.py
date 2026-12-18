@@ -260,8 +260,8 @@ def build_layer3() -> dict:
     surface_mat[(d9s_m > 0.5) & (~water_nu)] = 2
 
     # District D7 Plains Merchant-Artisan & Sun-Terrace Quarter 3-Level Benches (Strictly west of D8/D9!)
-    # D7 North Guild & #4 Pelagia Counting-House Bench (+80.0 m atop RT-2 -> G4 approach)
-    d7_north_poly = [[282, 178], [408, 178], [408, 224], [282, 234]]
+    # D7 North Guild & #4 Pelagia Counting-House Bench (+80.0 m atop RT-2 -> RT-3 divider & G4!)
+    d7_north_poly = [[278, 178], [408, 178], [408, 232], [278, 250]]
     d7n_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
     cv2.fillPoly(d7n_m, [poly_px_nu(d7_north_poly)], 1.0)
     d7n_s = np.clip(gaussian_filter(d7n_m, sigma=2.5) * 1.15, 0.0, 1.0)
