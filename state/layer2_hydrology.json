@@ -232,6 +232,34 @@
         "role": "Captures D9 Teamsters' Hostel wash, ox-yard runoff, G2 Customs yard storm grates & D9 Necessarium latrine flush straight into SEW-C strictly underground."
       },
       {
+        "id": "SEW-D7-M",
+        "name": "D7 Gate-Street, Dyer & Sun-Terrace Lateral Vault",
+        "cross_section": "0.8 m \u00d7 1.1 m stone drain beneath #12 Breezehome Ave, Dyer Yard & #11 Olava Terrace",
+        "grade_pct": "2.4% continuous gravity drain into SEW-W",
+        "velocity_ms": 1.14,
+        "invert_start_m": 73.5,
+        "invert_end_m": 58.0,
+        "pts": [
+          [
+            385,
+            165
+          ],
+          [
+            345,
+            125
+          ],
+          [
+            328,
+            65
+          ],
+          [
+            265,
+            55
+          ]
+        ],
+        "role": "Captures D7 Bakehouse, Dyer's Courtyard vat rinse, Gate-Street storm grates & D7 Public Latrine flush cleanly 3.5\u20139.0 m underground straight into SEW-W."
+      },
+      {
         "id": "SEW-W",
         "name": "West Gate-Ward & Smiths' Runoff Trunk",
         "cross_section": "1.1 m \u00d7 1.5 m stone culvert w/ Slag & Grit Chamber",
@@ -939,10 +967,25 @@
         385,
         115
       ],
-      "ground_z_m": 77.5,
+      "ground_z_m": 77.0,
       "head_z_m": 100.0,
-      "static_drop_m": 22.5,
-      "pressure_bar": 2.21,
+      "static_drop_m": 23.0,
+      "pressure_bar": 2.26,
+      "walk_radius_m": 120,
+      "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "SP-08N",
+      "name": "D7 North Pelagia & G4 Approach Standpipe",
+      "parent": "C3",
+      "xy": [
+        365,
+        192
+      ],
+      "ground_z_m": 79.9,
+      "head_z_m": 100.0,
+      "static_drop_m": 20.1,
+      "pressure_bar": 1.97,
       "walk_radius_m": 120,
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
@@ -954,10 +997,10 @@
         285,
         138
       ],
-      "ground_z_m": 74.8,
+      "ground_z_m": 75.8,
       "head_z_m": 100.0,
-      "static_drop_m": 25.2,
-      "pressure_bar": 2.47,
+      "static_drop_m": 24.2,
+      "pressure_bar": 2.37,
       "walk_radius_m": 120,
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
@@ -999,10 +1042,10 @@
         340,
         40
       ],
-      "ground_z_m": 68.9,
+      "ground_z_m": 69.0,
       "head_z_m": 100.0,
-      "static_drop_m": 31.1,
-      "pressure_bar": 3.05,
+      "static_drop_m": 31.0,
+      "pressure_bar": 3.04,
       "walk_radius_m": 120,
       "pipe_material": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
@@ -1350,8 +1393,27 @@
           115
         ]
       ],
-      "drop_m": 22.5,
-      "max_bar": 2.21,
+      "drop_m": 23.0,
+      "max_bar": 2.26,
+      "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
+    },
+    {
+      "id": "P-C3-SP-08N",
+      "from": "C3",
+      "to": "SP-08N",
+      "kind": "potable_main",
+      "pts": [
+        [
+          485,
+          258
+        ],
+        [
+          365,
+          192
+        ]
+      ],
+      "drop_m": 20.1,
+      "max_bar": 1.97,
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
@@ -1369,8 +1431,8 @@
           138
         ]
       ],
-      "drop_m": 25.2,
-      "max_bar": 2.47,
+      "drop_m": 24.2,
+      "max_bar": 2.37,
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {
@@ -1426,8 +1488,8 @@
           40
         ]
       ],
-      "drop_m": 31.1,
-      "max_bar": 3.05,
+      "drop_m": 31.0,
+      "max_bar": 3.04,
       "spec": "Iron-hooped bored larch (\u22643.5 bar rated)"
     },
     {

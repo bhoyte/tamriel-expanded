@@ -674,7 +674,7 @@
       ],
       "anchor_role": "Anchors the Gate-to-Market Outfitter Row\u2014flanked by bowyers, fletchers, saddle-makers & furriers catching arriving travelers right inside Main Gate.",
       "why": "Snapped directly onto the primary Gate-to-Market Avenue frontage instead of floating off-street.",
-      "z_m": 75.6,
+      "z_m": 76.9,
       "shift_m": 39.2
     },
     {
@@ -693,7 +693,7 @@
       ],
       "anchor_role": "Flagship 2-story medieval burgage townhouse anchoring the Plains Artisan-Merchant Street\u2014narrow shop/front door on the street, deep backyard garden & cesspit vault.",
       "why": "Aligned cleanly to the main Gate-to-Market curve so it illustrates real medieval burgage plot density on camera.",
-      "z_m": 76.0,
+      "z_m": 76.9,
       "shift_m": 19.9
     },
     {
@@ -921,7 +921,7 @@
       ],
       "anchor_role": "RECATEGORIZED: No longer an isolated farmhouse inside the walls\u2014becomes Pelagia's Urban Townhouse & Grain Factor's Counting-House fronting the Market-to-G4 Avenue (paired with his working fields at Pelagia Farm outside!).",
       "why": "Reconciles vanilla lore (Severio owns Pelagia Farm outside yet lives inside Plains) with real medieval landholding\u2014wealthy estate farmers kept urban counting-houses right beside the market!",
-      "z_m": 80.7,
+      "z_m": 79.6,
       "shift_m": 40.5
     },
     {
@@ -959,7 +959,7 @@
       ],
       "anchor_role": "Anchors the quiet, sunlit SW Plains Weavers', Spinners' & Elders' Terrace\u2014tucked away from heavy G2 freight roar on the warmest south-facing winter-sun shelf of the entire bluff (Layer 1 solar map!).",
       "why": "Uses Layer 1's 60\u00b0N solar proof: elderly & textile workshops gravitate to the sunniest, wind-sheltered SW terrace overlooking the valley.",
-      "z_m": 68.6,
+      "z_m": 69.0,
       "shift_m": 21.0
     }
   ],

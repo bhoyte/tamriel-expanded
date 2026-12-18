@@ -251,13 +251,38 @@ def build_layer3() -> dict:
     graded_z_m[:] = graded_z_m * (1.0 - d9n_s * 0.95) + 70.5 * (d9n_s * 0.95)
     surface_mat[(d9n_m > 0.5) & (~water_nu)] = 1
 
-    # D9 South Gate Plaza & Broker Quarter Bench (+65.0 m -> keeps SP-09S safely <= 3.43 bar off C3!)
+    # D9 South Gate Plaza & Broker Quarter Bench (+65.0 m -> keeps SP-09S safely <= 3.44 bar off C3!)
     d9_south_poly = [[404, -34], [465, -50], [500, -54], [552, -12], [560, 10], [404, 10]]
     d9s_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
     cv2.fillPoly(d9s_m, [poly_px_nu(d9_south_poly)], 1.0)
     d9s_s = np.clip(gaussian_filter(d9s_m, sigma=2.5) * 1.15, 0.0, 1.0)
     graded_z_m[:] = graded_z_m * (1.0 - d9s_s * 0.95) + 65.0 * (d9s_s * 0.95)
     surface_mat[(d9s_m > 0.5) & (~water_nu)] = 2
+
+    # District D7 Plains Merchant-Artisan & Sun-Terrace Quarter 3-Level Benches (Strictly west of D8/D9!)
+    # D7 North Guild & #4 Pelagia Counting-House Bench (+80.0 m atop RT-2 -> G4 approach)
+    d7_north_poly = [[282, 178], [408, 178], [408, 224], [282, 234]]
+    d7n_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d7n_m, [poly_px_nu(d7_north_poly)], 1.0)
+    d7n_s = np.clip(gaussian_filter(d7n_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d7n_s * 0.94) + 80.0 * (d7n_s * 0.94)
+    surface_mat[(d7n_m > 0.5) & (~water_nu)] = 1
+
+    # D7 Mid Gate-to-Market Commercial & #12 Breezehome Bench (+77.0 m stitching flush into D8 W-STITCH!)
+    d7_mid_poly = [[286, 102], [408, 102], [408, 176], [286, 176]]
+    d7m_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d7m_m, [poly_px_nu(d7_mid_poly)], 1.0)
+    d7m_s = np.clip(gaussian_filter(d7m_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d7m_s * 0.94) + 77.0 * (d7m_s * 0.94)
+    surface_mat[(d7m_m > 0.5) & (~water_nu)] = 1
+
+    # D7 South Sun-Terrace Weavers' & #11 Olava Quarter Bench (+69.0 m -> keeps SP-10 safely ~3.04 bar!)
+    d7_south_poly = [[284, -4], [398, -24], [403, 98], [284, 98]]
+    d7s_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(d7s_m, [poly_px_nu(d7_south_poly)], 1.0)
+    d7s_s = np.clip(gaussian_filter(d7s_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - d7s_s * 0.94) + 69.0 * (d7s_s * 0.94)
+    surface_mat[(d7s_m > 0.5) & (~water_nu)] = 1
 
     # C) North Shadow Cliff Granite Quarry Cut (Where the 215,000 m³ of wall stone was quarried!)
     quarry_poly = [[268, 472], [356, 478], [468, 514], [552, 545], [538, 492], [412, 466], [308, 452]]

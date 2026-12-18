@@ -3,22 +3,22 @@
   "layer": "Layer 3 v4.1 \u00b7 Graded Site, Anti-Ant-Man Barbican, Illustrated Fortifications & UE5 Kit",
   "updated": "2026-12-15",
   "earthwork_metrics": {
-    "total_rock_and_earth_cut_m3": 3333400,
-    "total_retained_fill_m3": 490833,
-    "net_quarried_stone_surplus_m3": 2842567,
+    "total_rock_and_earth_cut_m3": 3335905,
+    "total_retained_fill_m3": 513899,
+    "net_quarried_stone_surplus_m3": 2822005,
     "raw_gentle_area_in_walls_ha": 18.8,
-    "graded_gentle_area_in_walls_ha": 30.7,
-    "buildable_gain_pct": 63.3
+    "graded_gentle_area_in_walls_ha": 30.8,
+    "buildable_gain_pct": 63.8
   },
   "headline_metrics": {
     "stone_curtain_perimeter_m": 2897.3,
     "retaining_terrace_walls_m": 2397.9,
     "outer_palisade_ditch_m": 2198.3,
     "raw_gentle_area_in_walls_ha": 18.8,
-    "graded_gentle_area_in_walls_ha": 30.7,
-    "buildable_gain_pct": 63.3,
-    "total_cut_m3": 3333400,
-    "total_fill_m3": 490833,
+    "graded_gentle_area_in_walls_ha": 30.8,
+    "buildable_gain_pct": 63.8,
+    "total_cut_m3": 3335905,
+    "total_fill_m3": 513899,
     "illustrated_structures_count": 27,
     "ue5_exports": [
       "pipeline/urban/ue5-layer3/Whiterun_L3_Graded_Heightmap_16bit.png",
