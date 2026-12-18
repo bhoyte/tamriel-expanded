@@ -46,7 +46,7 @@ Y0, Y1 = -560, 860   # 1420 su = 1704 m at 1.20 m/su
 SPAN_X = X1 - X0
 SPAN_Y = Y1 - Y0
 M_PER_SU = 1.20
-DATUM_SU = 6.2
+DATUM_SU = 0.0  # Unified with Layer 1 & Layer 2 (0.0 m valley baseline — ZERO vertical datum drift!)
 
 
 def su_to_svg(x: float, y: float) -> tuple[float, float]:
@@ -176,8 +176,8 @@ def build_layer3() -> dict:
         # D3 Companions' Jorrvaskr Spur Bench (+112 m)
         {"id": "PAD-J1", "name": "Jorrvaskr Martial Spur Plinth (D3)", "target_z_m": 112.0, "mat": 1,
          "pts": [[594, 238], [728, 268], [762, 342], [752, 405], [604, 396]]},
-        # D1 Cloud Citadel Forecourt & C1 Cistern Plinth (+156 m)
-        {"id": "PAD-C1", "name": "Cloud Citadel Forecourt & Cistern Plinth (D1)", "target_z_m": 158.0, "mat": 2,
+        # D1 Cloud Citadel Forecourt & C1 Cistern Plinth (+158 m)
+        {"id": "PAD-C1", "name": "Cloud Citadel Forecourt & Cistern Plinth (D1)", "target_z_m": 156.0, "mat": 2,
          "pts": [[584, 570], [678, 502], [756, 540], [774, 650], [696, 742], [604, 706]]},
         # D10 Stables Caravanserai & Transshipment Yard Graded Pad (+6.5 m)
         {"id": "PAD-EX1", "name": "Stables Transshipment & Khajiit Apron (D10)", "target_z_m": 6.5, "mat": 1,
@@ -206,6 +206,41 @@ def build_layer3() -> dict:
         ps = gaussian_filter(pm, sigma=3)
         graded_z_m[:] = graded_z_m * (1.0 - ps * 0.90) + pl["z_m"] * (ps * 0.90)
         surface_mat[(pm > 0.5) & (~water_nu)] = 2
+
+    # B2) Vertical-Slice Market Precinct Stepped Benches (Brought into Spec for Asset #03 & #04 Arcades!)
+    # Central + West Arcade Bench: gentle 1.5% south-sloping washdown terrace (+79.2 m @ RT-2 -> +77.6 m @ YD-MKT)
+    mkt_core_poly = [[418, 84], [509, 84], [509, 178], [418, 178]]
+    mc_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(mc_m, [poly_px_nu(mkt_core_poly)], 1.0)
+    mc_s = np.clip(gaussian_filter(mc_m, sigma=2.5) * 1.15, 0.0, 1.0)
+    y_grid_su = Y1 - np.arange(SPAN_Y, dtype=np.float32)[:, None]
+    mkt_slope_z = 77.6 + np.clip((y_grid_su - 84.0) / 94.0, 0.0, 1.0) * 1.6  # exact 1.5% S washdown slope!
+    graded_z_m[:] = graded_z_m * (1.0 - mc_s * 0.96) + mkt_slope_z * (mc_s * 0.96)
+    surface_mat[(mc_m > 0.5) & (~water_nu)] = 2
+
+    # East Market Arcade, Bannered Mare & East Curtain Quarter Continuous Bench (+80.6 m — smooth to Pomerium & G3!)
+    mkt_east_poly = [[509, 106], [540, 78], [588, 86], [612, 160], [608, 182], [509, 178]]
+    me_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(me_m, [poly_px_nu(mkt_east_poly)], 1.0)
+    me_s = np.clip(gaussian_filter(me_m, sigma=2.0) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - me_s * 0.96) + 80.6 * (me_s * 0.96)
+    surface_mat[(me_m > 0.5) & (~water_nu)] = 1
+
+    # North Upper-Market Guild Shelf & #7 East Guard Barracks Terrace (+84.5 m atop shifted RT-2 -> G5 & G6!)
+    mkt_north_poly = [[414, 179], [622, 184], [612, 214], [484, 220], [414, 232]]
+    mn_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(mn_m, [poly_px_nu(mkt_north_poly)], 1.0)
+    mn_s = np.clip(gaussian_filter(mn_m, sigma=2.0) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - mn_s * 0.96) + 84.5 * (mn_s * 0.96)
+    surface_mat[(mn_m > 0.5) & (~water_nu)] = 1
+
+    # South Wholesale & Freight Terrace Bench (+70.5 m between YD-MKT drop & realigned RT-1 -> D9/G2!)
+    mkt_south_poly = [[414, 54], [516, 56], [562, 70], [546, 82], [414, 83]]
+    ms_m = np.zeros((SPAN_Y, SPAN_X), dtype=np.float32)
+    cv2.fillPoly(ms_m, [poly_px_nu(mkt_south_poly)], 1.0)
+    ms_s = np.clip(gaussian_filter(ms_m, sigma=2.0) * 1.15, 0.0, 1.0)
+    graded_z_m[:] = graded_z_m * (1.0 - ms_s * 0.96) + 70.5 * (ms_s * 0.96)
+    surface_mat[(ms_m > 0.5) & (~water_nu)] = 1
 
     # C) North Shadow Cliff Granite Quarry Cut (Where the 215,000 m³ of wall stone was quarried!)
     quarry_poly = [[268, 472], [356, 478], [468, 514], [552, 545], [538, 492], [412, 466], [308, 452]]
@@ -395,12 +430,12 @@ def build_layer3() -> dict:
 
     # 6 Buttressed Battered Stone Retaining Walls (with rhythmic buttress coordinates for SVG & UE5!)
     terraces = [
-        {"id": "RT-1", "name": "Lower Plains Battered Retaining Wall", "bench_z_m": 67.5, "wall_h_m": 5.5, "buttress_spacing_m": 18,
-         "pts": [[205, 85], [310, 40], [455, 18], [555, 58], [575, 128]],
-         "ue5_cue": "SM_WR_RetainingWall_6m (batter 1:6, stone weep-holes @ 4 m OC, buttress piers @ 18 m OC)."},
-        {"id": "RT-2", "name": "Upper Plains & Market Scarp Wall", "bench_z_m": 76.5, "wall_h_m": 4.8, "buttress_spacing_m": 16,
-         "pts": [[215, 172], [335, 152], [475, 142], [585, 162]],
-         "ue5_cue": "SM_WR_RetainingWall_5m + stepped stone stairs into Grand Market Plaza (#5)."},
+        {"id": "RT-1", "name": "South Market / Lower Plains Battered Retaining Wall", "bench_z_m": 69.0, "wall_h_m": 5.5, "buttress_spacing_m": 18,
+         "pts": [[205, 85], [310, 48], [415, 54], [515, 56], [585, 76]],
+         "ue5_cue": "SM_WR_RetainingWall_6m (batter 1:6, stone weep-holes @ 4 m OC, buttress piers @ 18 m OC) cleanly aligned along D8/D9 South Wholesale drop!"},
+        {"id": "RT-2", "name": "North Market Cold-Cellar Scarp Wall (+78.5 → +84.5 m)", "bench_z_m": 84.5, "wall_h_m": 6.0, "buttress_spacing_m": 16,
+         "pts": [[215, 184], [335, 178], [442, 178], [516, 178], [592, 182]],
+         "ue5_cue": "SM_WR_RetainingWall_6m supporting the +84.5 m North Guild Terrace & housing 6 arched stone Cold-Cellars, Sawdust Ice-Vaults & Fire-Engine Bays flanking the 12.8 m G5 Water-Stair!"},
         {"id": "RT-3", "name": "Plains–Wind Master Tier Wall & Firebreak", "bench_z_m": 102.0, "wall_h_m": 9.0, "buttress_spacing_m": 18,
          "pts": plains_wind_divider_pts,
          "ue5_cue": "SM_WR_DividerWall_9m: dual retaining scarp + 2.8 m crenellated curtain wall + Arch G5 Water Stair portal."},

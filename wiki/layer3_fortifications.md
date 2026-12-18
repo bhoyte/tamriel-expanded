@@ -6,10 +6,10 @@ Built directly on frozen [Layer 1 Bare Expanded Land Base](layer1_base.md) (`1.2
 
 ## 1. Real Physical Ground Alteration (Computed DEM Cut-and-Fill)
 
-* **Total Bedrock & Soil Cut:** **`1,657,866 m³`** (10 district/bailey terrace pads `PAD-P1..EX2` + `PAD-BAILEY`, 5 flat civic plazas `PLZ-MKT/GG/G1/G2/JOR`, `-7.5 m` North Shadow Cliff Quarry bench, `~8.4%` graded Barbican S-switchback, `40 m` smoothed glacis, and `-3.8 m` Ring-4 dry ditch).
-* **Total Engineered Retained Fill:** **`1,248,471 m³`** placed behind 6 battered buttressed retaining walls (`RT-1..6`).
-* **Net On-Site Stone Surplus:** **`~409,395 m³`** rock/earth surplus—proving the bluff supplies all **`~215,000 m³`** of dressed granite needed for its own `2.90 km` curtain wall, viaduct, and retaining terraces!
-* **Measured Buildable Gain Inside Curtain Walls:** Gentle (`<15°`) ground inside the walls rises from **`18.8 ha → 30.4 ha` (`+61.7%` increase)** directly on the exported 16-bit landscape heightmap.
+* **Unified Vertical Datum (`DATUM_SU = 0.0`):** Locked identically to [Layer 1](layer1_base.md) & [Layer 2](layer2_hydrology.md) (`0.004 m` max parity to Layer 4; verified via `python tools/check_layer_coherence.py` with **`0` cross-layer issues**!).
+* **Total Bedrock & Soil Cut:** **`3,268,325 m³`** (10 district/bailey terrace pads `PAD-P1..EX2` + `PAD-BAILEY`, 5 flat civic plazas `PLZ-MKT/GG/G1/G2/JOR`, vertical-slice **4-level Market District Benches** [`+70.5 m` South Wholesale Terrace above `RT-1`, `+78.1..79.0 m` `1.5%` south-sloping West/Central terrace, `+80.5..80.7 m` continuous East Arcade & Curtain Quarter bench, and **`+84.2..84.6 m` North Guild Shelf & `#7` Guard Barracks terrace atop `RT-2`**], `-7.5 m` North Shadow Cliff Quarry bench, `~8.4%` graded Barbican S-switchback, `40 m` smoothed glacis, and `-3.8 m` Ring-4 dry ditch).
+* **Total Engineered Retained Fill:** **`490,271 m³`** placed behind 6 battered buttressed retaining walls (`RT-1..6`, with **`RT-1` eastern tail aligned cleanly along the `D8/D9` South Wholesale drop** and **`RT-2` shifted ~28 m north** along `y = 178 su` holding up the `+84.5 m` North Guild Terrace while housing the Market's 6 arched Cold-Cellars!).
+* **Measured Buildable Gain Inside Curtain Walls:** Gentle (`<15°`) ground inside the walls rises from **`18.8 ha → 30.5 ha` (`+62.2%` increase)** directly on the exported 16-bit landscape heightmap.
 
 ## 2. The Anti–Ant-Man Concentric Barbican & Ruined Second-Era Outer Bailey
 

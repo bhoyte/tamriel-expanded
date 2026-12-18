@@ -46,6 +46,7 @@ SURVEY_DIR = ROOT / "pipeline" / "survey" / "city"
 L3_JSON = ROOT / "state" / "layer3_fortifications.json"
 L3_H16 = ROOT / "pipeline" / "urban" / "ue5-layer3" / "Whiterun_L3_Graded_Heightmap_16bit.png"
 L4A_JSON = ROOT / "state" / "layer4a_anchors.json"
+ASSET_LIB_JSON = ROOT / "state" / "asset_library.json"
 OUT_JSON = ROOT / "state" / "layer4_conveyance.json"
 OUT_HTML = ROOT / "pipeline" / "urban" / "Whiterun-Layer4-Conveyance.html"
 UE5_DIR = ROOT / "pipeline" / "urban" / "ue5-layer4"
@@ -121,6 +122,28 @@ def make_contours(z_nu: np.ndarray) -> list[dict]:
     return out
 
 
+def wall_paths():
+    outer_curtain_pts = [
+        [185, 141], [176, 185], [172, 231], [198, 266], [165, 288], [207, 389],
+        [229, 458], [259, 496], [354, 488], [470, 526], [568, 565], [591, 726],
+        [707, 771], [798, 659], [770, 527], [789, 428], [778, 338], [745, 270],
+        [714, 235], [627, 191], [616, 160], [595, 86],  [557, -9],  [497, -61],
+        [465, -54], [395, -34], [308, -12], [275, 11],  [234, 28],  [182, 75],
+        [176, 112],
+    ]
+    divider_pts = [[198, 266], [277, 258], [385, 238], [484, 220], [610, 214], [627, 191]]
+    citadel_pts = [[568, 565], [593, 558], [682, 485], [770, 527]]
+    ring4_pts = [
+        [-95, 104], [-104, 38], [-84, -56], [-30, -146], [58, -212],
+        [165, -252], [320, -256], [475, -228], [640, -270], [820, -260],
+        [930, -220], [995, -135], [885, -30], [745, 95], [665, 175],
+    ]
+    barbican_ruined = [[-95, 104], [-65, 104], [-62, 174], [-67, 233], [-30, 283], [-30, 334], [-21, 355], [63, 356], [114, 356], [165, 288], [182, 266]]
+    barbican_inner = [[104, 104], [104, 214], [128, 224], [175, 224]]
+
+    return outer_curtain_pts, divider_pts, citadel_pts, ring4_pts, barbican_ruined, barbican_inner
+
+
 def build_layer4() -> dict:
     tj = json.loads((SURVEY_DIR / "terrain.json").read_text(encoding="utf-8"))
     l3 = json.loads(L3_JSON.read_text(encoding="utf-8"))
@@ -138,204 +161,15 @@ def build_layer4() -> dict:
     water_crop = m["water"][iy0:iy1, ix0:ix1] if "water" in m else np.zeros_like(ext_raw, dtype=np.uint8)
     water_nu = np.flipud(build_natural_water_mask(ext_raw, water_crop))
 
-    # 2. DEFINE PLANNED ARCHITECTURAL ROADWAY NETWORK (ZERO RAINBOW SPAGHETTI!)
-    # Classes:
-    #   primary    = 6.5 m dressed granite carriageway + kerbs (Heavy 2-3 t freight & regional highway)
-    #   collector  = 4.4 m cobblestone urban street (Closed city blocks, handcarts & local deliveries)
-    #   pomerium   = 5.0 m military & fire-watch ring road inside stone curtain wall
-    #   funeral    = 3.8 m cool slate-flagstone Arkay Funeral & Quarry Service Way
-    #   stair      = 2.6-6.0 m granite stepped pedestrian stairways & Central Water Stair (0% carts!)
-    roads_raw = [
-        # --- CLASS 1: PRIMARY STONE CARRIAGEWAYS (6.5 m) ---
-        {
-            "id": "R-REG-W", "cls": "primary", "w_m": 7.0, "flow_vpd": 115, "surface": "Crowned Granite Cobble + Stone Wheel-Ruts",
-            "name": "Western Regional Highway & Stables Freight Spine",
-            "pts": [[-228, -96], [-115, -56], [-32, -48], [62, -32], [112, -26], [182, -74], [238, -148], [328, -196], [420, -216], [475, -222]],
-            "role": "Main regional trade artery from Rorikstead/Markarth through Customs Bar TB-W, Stables Transshipment Yard (EX-1), West Fork Bridge (BR-0) to Twin-Arch Bridge (BR-1).",
-            "ue5_mat": "M_Road_PrimaryCobble_7m",
-        },
-        {
-            "id": "R-REG-S", "cls": "primary", "w_m": 6.8, "flow_vpd": 85, "surface": "Crowned Granite Cobble",
-            "name": "Southern Riverwood & Honningbrew Approach",
-            "pts": [[495, -545], [478, -420], [476, -315], [475, -222]],
-            "role": "Brings Honningbrew mead drays, Riverwood sawn lumber, and southern hold grain directly across Twin-Arch Bridge BR-1 into Customs Bar TB-S.",
-            "ue5_mat": "M_Road_PrimaryCobble_7m",
-        },
-        {
-            "id": "R-FRT-SE", "cls": "primary", "w_m": 6.5, "flow_vpd": 155, "surface": "Ribbed Granite Setts (High-Traction <=6.8%)",
-            "name": "SE Windmill Freight Switchback -> South Gate G2 -> Market",
-            "pts": [[475, -222], [568, -208], [670, -178], [735, -128], [728, -72], [655, -42], [568, -48], [465, -54], [478, -12], [477, 68], [477, 143]],
-            "role": "THE heavy-freight backbone of Whiterun: graded <=6.8% switchback around SE Windmill Ridge with Rest Apron (YD-SW), entering G2 South Cart Gate straight to Ysolda Broker Plaza & Grand Market Receiving Yard (#5)!",
-            "ue5_mat": "M_Road_RibbedFreightSetts_6m",
-        },
-        {
-            "id": "R-TIMBER", "cls": "primary", "w_m": 6.0, "flow_vpd": 48, "surface": "Slag-Metalled Heavy Timber-Haul Track",
-            "name": "White River Log-Boom & Sawpit Timber Haul Road",
-            "pts": [[1085, -395], [1005, -342], [945, -295], [888, -242], [805, -185], [735, -128]],
-            "role": "Links White River Log Boom (BOOM-1) & Capstan Sawpit (DOCK-1) across East Creek Bridge (BR-2) directly onto the SE Switchback Apron—hauling 45 t/day of floated logs.",
-            "ue5_mat": "M_Road_SlagTimberHaul_6m",
-        },
-        {
-            "id": "R-BARB", "cls": "primary", "w_m": 5.6, "flow_vpd": 72, "surface": "Stepped Granite Cobble (~8.4% Bent-Entrance)",
-            "name": "Anti-Ant-Man Barbican S-Switchback (B1 -> B1b -> B2 -> B3 -> G1)",
-            "pts": [[-115, -56], [-104, 34], [-84, 82], [-34, 96], [5, 110], [26, 146], [16, 174], [-4, 200], [-9, 224], [18, 254], [64, 258], [104, 257], [132, 242], [136, 198], [146, 152], [185, 141]],
-            "role": "Ceremonial, rider & light-caravan approach climbing +38 m across ~450 m (~8.4% grade) via Tar-Trap B1, Flank Gate B1b, Trestle B2, 28 m 3-Arch Viaduct + 4.5 m Drawbridge B3, and Compact Killing Yard into G1!",
-            "ue5_mat": "M_Road_BarbicanCobble_5m",
-        },
-        {
-            "id": "R-MAIN-P", "cls": "primary", "w_m": 6.5, "flow_vpd": 165, "surface": "Dressed Granite Flagstone & Kerbed Boulevard",
-            "name": "Gate-to-Market Grand Boulevard (#1 -> #3 -> #4 -> #10 -> #5)",
-            "pts": [[185, 141], [232, 152], [298, 168], [358, 174], [388, 178], [432, 150], [477, 143]],
-            "role": "Whiterun's iconic ceremonial & retail spine linking Main Gate G1 past Gate Barracks (#2), Drunken Huntsman (#3), Pelagia Counting-House (#4), and Belethor's Arcade (#10) into Grand Market Square (#5).",
-            "ue5_mat": "M_Road_PrimaryCobble_7m",
-        },
-        {
-            "id": "R-G4-RAMP", "cls": "primary", "w_m": 5.8, "flow_vpd": 92, "surface": "Ribbed Non-Slip Granite Setts (<=7.6% Ramp)",
-            "name": "West Tier Freight Ramp & Wind Patrician Avenue (G4 -> HOIST-1)",
-            "pts": [[298, 168], [265, 214], [277, 258], [264, 292], [312, 315], [342, 350], [388, 374], [428, 386], [492, 434], [546, 488]],
-            "role": "THE ONLY wheeled wagon road into the Wind District: climbs <=7.6% through G4 Turning Apron past Carlotta (#23), Uthgerd (#21), Amren (#22), and Kynareth Infirmary (#15) straight to HOIST-1 Lower Freight Yard!",
-            "ue5_mat": "M_Road_RibbedFreightSetts_6m",
-        },
-
-        # --- CLASS 2: POMERIUM MILITARY & FIRE-WATCH RING ROAD (5.0 m) ---
-        {
-            "id": "R-POM-SW", "cls": "pomerium", "w_m": 5.0, "flow_vpd": 64, "surface": "Compacted Cobble + Stone Curb",
-            "name": "SW Pomerium & Warmaiden's Forge-Canal Lane (G1 -> #13 -> #11 -> G2)",
-            "pts": [[185, 141], [202, 108], [232, 96], [268, 52], [328, 42], [398, 14], [465, -24], [478, -12]],
-            "role": "Keeps 6 m clear military/fire-bucket access along the SW curtain while serving Warmaiden's Smiths' Guild Row (#13) on the Forge Canal and Olava's quiet SW Sun-Terrace (#11).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-POM-E", "cls": "pomerium", "w_m": 5.0, "flow_vpd": 58, "surface": "Compacted Cobble + Stone Curb",
-            "name": "East Pomerium & Coaching-Inn Service Lane (G2 -> G3 -> #6 -> G6)",
-            "pts": [[478, -12], [534, 18], [572, 74], [588, 128], [596, 178], [610, 214]],
-            "role": "Routes supply drays behind Bannered Mare's rear barrel yard (#6), serves East Postern G3, and climbs cleanly to East Barracks Gate G6 (#7).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-POM-NW", "cls": "pomerium", "w_m": 4.8, "flow_vpd": 36, "surface": "Gravelled Military Wall-Walk Lane",
-            "name": "NW Wind Pomerium & North Quarry Service Lane",
-            "pts": [[277, 258], [216, 286], [214, 362], [242, 444], [288, 464], [362, 466], [415, 488], [492, 504], [546, 488]],
-            "role": "Perimeter garrison & fire-watch lane linking Bastions T2, T3, North Quarry Bench, Cold-Cliff Chapel (#25), and HOIST-1 Freight Yard.",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-
-        # --- CLASS 3: PLANNED DISTRICT COLLECTOR STREETS (4.4 m — CLOSED URBAN BLOCKS!) ---
-        {
-            "id": "R-PL-LOW", "cls": "collector", "w_m": 4.4, "flow_vpd": 82, "surface": "Terraced Cobble & Gutter",
-            "name": "Lower Plains Artisan Street (Breezehome Row: #13 -> #12 -> #10 -> #8 -> #6)",
-            "pts": [[232, 96], [284, 108], [332, 118], [388, 122], [432, 128], [477, 112], [508, 102], [545, 148], [588, 128]],
-            "role": "Primary Plains residential-artisan terrace street anchoring Breezehome (#12), Market West Arcade (#10), Arcadia's Corner (#8), and Bannered Mare (#6).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-PL-NORTH", "cls": "collector", "w_m": 4.2, "flow_vpd": 44, "surface": "Terraced Cobble & Gutter",
-            "name": "Upper Plains Divider-Wall Terrace Street (#2 -> #4 -> G5 -> #7)",
-            "pts": [[222, 188], [278, 212], [358, 206], [428, 202], [484, 206], [552, 204], [610, 214]],
-            "role": "Runs neatly along the base of the Plains-Wind Divider Wall (RT-3), serving Gate Barracks (#2), Upper Plains burgage blocks, and East Barracks (#7).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-PL-X1", "cls": "collector", "w_m": 3.8, "flow_vpd": 32, "surface": "Stone Cross-Lane",
-            "name": "Plains West Cross-Lane (#2 -> #3 -> #12 -> #11)",
-            "pts": [[222, 188], [298, 168], [332, 118], [328, 42]],
-            "role": "Subdivides West Plains into clean 55-65 m walkable city blocks with fire-cart access.",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-PL-X2", "cls": "collector", "w_m": 3.8, "flow_vpd": 38, "surface": "Stone Cross-Lane",
-            "name": "Plains Central Cross-Lane (#4 -> #10 -> Ysolda Quarter)",
-            "pts": [[388, 178], [408, 125], [408, 62], [398, 14]],
-            "role": "Subdivides Central Plains into crisp burgage blocks between Pelagia's Counting-House and SW terraces.",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-WIND-CLAN", "cls": "collector", "w_m": 4.4, "flow_vpd": 54, "surface": "Dressed Patrician Setts",
-            "name": "Wind Patrician Clan Ring (Battle-Born #24 <-> Gray-Mane #20 <-> Gildergreen)",
-            "pts": [[264, 292], [256, 355], [288, 408], [348, 418], [428, 386], [382, 296], [312, 315]],
-            "role": "Frames the Wind District noble blocks around rival Clan Battle-Born (#24) and Clan Gray-Mane (#20) estates.",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-WIND-RING", "cls": "collector", "w_m": 4.2, "flow_vpd": 48, "surface": "Dressed Flagstone Perimeter",
-            "name": "Gildergreen Cloister & Priests' Alley Ring (#20 -> #14 -> #16 -> #17 -> #15)",
-            "pts": [[382, 296], [442, 312], [484, 286], [538, 286], [552, 344], [535, 392], [492, 434], [428, 386]],
-            "role": "Carriage-free/handcart-friendly ring framing the Gildergreen Plaza (#14), Heimskr's Alley (#16), Shrine of Talos (#17), and Temple Infirmary (#15).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-JORR", "cls": "collector", "w_m": 4.4, "flow_vpd": 42, "surface": "Heavy Flagstone & Slag Lane",
-            "name": "Companions' & Skyforge Service Lane (G6 -> Jorrvaskr #18 -> HOIST-2 Base)",
-            "pts": [[610, 214], [656, 258], [678, 323], [716, 368], [728, 402]],
-            "role": "Hauls charcoal, iron ore, and mead casks from East Barracks Gate G6 to Jorrvaskr Tiltyard (#18) and the base of Skyforge Hoist-2.",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-        {
-            "id": "R-ARKAY", "cls": "funeral", "w_m": 3.8, "flow_vpd": 18, "surface": "Cool Slate-Granite Processional Flags",
-            "name": "Arkay Funeral & Cold-Cliff Processional Way (#25 -> G3 -> Extramural Barrows)",
-            "pts": [[415, 488], [492, 456], [568, 412], [584, 305], [588, 216], [588, 128], [595, 86], [692, 68], [825, 62]],
-            "role": "Dedicated low-traffic stone funerary & quarry-cart lane carrying ~380 annual processions cleanly from North Shadow Chapel (#25) out East Postern G3 to the Extramural Barrow-Field (EX-6)—zero cross-contamination with Market Square!",
-            "ue5_mat": "M_Road_SlateFuneralFlags_4m",
-        },
-        {
-            "id": "R-CITADEL", "cls": "collector", "w_m": 4.8, "flow_vpd": 28, "surface": "Monumental Citadel Ashlar",
-            "name": "Cloud Citadel Forecourt & Hoist-1 Upper Deck Lane",
-            "pts": [[593, 558], [642, 596], [680, 648], [642, 682], [608, 636], [592, 592]],
-            "role": "Distributes palace supplies off HOIST-1 Upper Crane Deck across Dragonsreach Forecourt (#26) and C1 Cistern service hatches.",
-            "ue5_mat": "M_Road_PrimaryCobble_7m",
-        },
-        {
-            "id": "R-EX-SUBURB", "cls": "collector", "w_m": 4.5, "flow_vpd": 74, "surface": "Packed Gravel & Stone Wheel-Tracks",
-            "name": "Stables Caravanserai & Southbridge Suburb Collectors",
-            "pts": [[62, -32], [112, 16], [162, -48], [238, -148], [358, -116], [465, -145], [575, -118], [670, -178]],
-            "role": "Internal working streets for D10 Stables/Khajiit Fairground (750 res.) and D11 Southbridge Teamsters' Suburb (850 res.).",
-            "ue5_mat": "M_Road_CollectorSetts_4m",
-        },
-
-        # --- CLASS 4: MONUMENTAL CEREMONIAL STAIRS & PEDESTRIAN TERRACE CUT-THROUGHS (0% CARTS!) ---
-        {
-            "id": "ST-WATER", "cls": "water_stair", "w_m": 6.2, "flow_vpd": 0, "surface": "Monumental Granite Steps + Twin 14 L/s Water Cascades",
-            "name": "Central Water Stair (#5 Market -> G5 -> #14 Gildergreen -> G7 -> #26 Dragonsreach)",
-            "pts": [[477, 143], [484, 220], [484, 286], [484, 368], [528, 456], [593, 558], [642, 596], [680, 648]],
-            "role": "100% PEDESTRIAN CEREMONIAL AXIS: Flanked by twin geothermal snowmelt cascades—freed completely from heavy carts by G4 Freight Ramp & HOIST-1!",
-            "ue5_mat": "M_Stair_WaterCascade_6m",
-        },
-        {
-            "id": "ST-JORR", "cls": "stair", "w_m": 4.8, "flow_vpd": 0, "surface": "Broad Dressed Granite Steps",
-            "name": "Jorrvaskr Ceremonial Stair (#14 Gildergreen -> #18 Tiltyard)",
-            "pts": [[524, 327], [588, 325], [652, 323]],
-            "role": "Monumental pedestrian stair linking the Gildergreen Plaza straight up to the Companions' Mead Hall.",
-            "ue5_mat": "M_Stair_GraniteAlley_3m",
-        },
-        {
-            "id": "ST-P1", "cls": "stair", "w_m": 2.8, "flow_vpd": 0, "surface": "Stepped Stone Alley (RT-1 Cut)",
-            "name": "Plains SW Terrace Shortcut Stair",
-            "pts": [[284, 108], [268, 52]],
-            "role": "Pedestrian vertical shortcut across RT-1 retaining wall.",
-            "ue5_mat": "M_Stair_GraniteAlley_3m",
-        },
-        {
-            "id": "ST-P2", "cls": "stair", "w_m": 2.8, "flow_vpd": 0, "surface": "Stepped Stone Alley (RT-2 Cut)",
-            "name": "Market South-East Terrace Stair",
-            "pts": [[508, 102], [534, 18]],
-            "role": "Direct foot stair linking Arcadia's Market Corner to the SE residential bench.",
-            "ue5_mat": "M_Stair_GraniteAlley_3m",
-        },
-        {
-            "id": "ST-W1", "cls": "stair", "w_m": 2.8, "flow_vpd": 0, "surface": "Stepped Stone Alley (RT-3/RT-4)",
-            "name": "Wind Clan Terrace Shortcut Stair",
-            "pts": [[342, 350], [348, 418]],
-            "role": "Vertical pedestrian steps climbing RT-4 between Amren's Row and Clan Battle-Born terrace.",
-            "ue5_mat": "M_Stair_GraniteAlley_3m",
-        },
-        {
-            "id": "ST-W2", "cls": "stair", "w_m": 2.8, "flow_vpd": 0, "surface": "Stepped Stone Alley",
-            "name": "Skyforge Ceremonial Approach Steps",
-            "pts": [[678, 368], [712, 412], [725, 425]],
-            "role": "Steep iconic stone stair to the Skyforge—while heavy iron/charcoal rides HOIST-2!",
-            "ue5_mat": "M_Stair_GraniteAlley_3m",
-        },
-    ]
+    # 2. CONCEPTUAL ROAD LINES CLEARED (USER DIRECTION — ASSET-FIRST WORKFLOW!)
+    # We no longer lay hypothetical road lines on bare ground before placing recognizable physical assets.
+    # Layer 4 starts clean with Layer 3 v4.1's graded site, stone plazas & fortifications + ALL POIs
+    # (26 Landmark Anchors, HOIST-1/2 cliff crane points, BOOM-1 river boom, turning yards & toll-bars).
+    # Real roads & paths will emerge step by step AROUND each physical asset as we place them!
+    roads_raw: list[dict] = []
+    asset_lib = json.loads(ASSET_LIB_JSON.read_text(encoding="utf-8")) if ASSET_LIB_JSON.exists() else {"assets": [], "owned_fab_packs": []}
+    placed_assets: list[dict] = [a for a in asset_lib.get("assets", []) if a.get("placed_on_layer4")]
+    owned_fab_packs: list[dict] = asset_lib.get("owned_fab_packs", [])
 
     # 3. PHYSICALLY GRADE ROADBEDS & BUILD ROAD SPLAT MASK ON TOP OF LAYER 3 DEM!
     z_l4_m = z_l3_m.copy()
@@ -344,7 +178,7 @@ def build_layer4() -> dict:
 
     def z_at(arr: np.ndarray, x: float, y: float) -> float:
         ix = max(0, min(SPAN_X - 1, int(round(x - X0))))
-        iy = max(0, min(SPAN_Y - 1, int(round(y - Y0))))
+        iy = max(0, min(SPAN_Y - 1, int(round(Y1 - y))))
         return float(arr[iy, ix])
 
     roads_out = []
@@ -374,21 +208,20 @@ def build_layer4() -> dict:
     total_len_m = {"primary": 0.0, "collector": 0.0, "pomerium": 0.0, "funeral": 0.0, "stair": 0.0}
     for r in roads_raw:
         sm_pts = catmull_rom(r["pts"], samples_per_seg=6 if len(r["pts"]) > 2 else 1)
-        tot_d = 0.0
-        max_g = 0.0
-        elevs = [z_at(z_l4_m, p[0], p[1]) for p in sm_pts]
-        # Compute macro segment grades over 18 m windows so pixel noise doesn't exaggerate grade
-        window = max(1, int(round(18.0 / 6.0)))
-        for i in range(len(sm_pts) - 1):
-            d_m = math.hypot(sm_pts[i + 1][0] - sm_pts[i][0], sm_pts[i + 1][1] - sm_pts[i][1]) * M_PER_SU
-            tot_d += d_m
-        for i in range(0, len(sm_pts) - window, max(1, window // 2)):
-            j = min(len(sm_pts) - 1, i + window)
-            run_m = math.hypot(sm_pts[j][0] - sm_pts[i][0], sm_pts[j][1] - sm_pts[i][1]) * M_PER_SU
-            if run_m > 8.0:
-                g_pct = abs(elevs[j] - elevs[i]) / run_m * 100.0
-                if g_pct > max_g:
-                    max_g = g_pct
+        # Distances between spline knots vary. Compare equal runs on the north-up
+        # surface, including the last complete window. This samples ground, not decks.
+        xy = np.array(sm_pts)
+        station = np.r_[0, np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1)) * M_PER_SU]
+        tot_d = station[-1]
+        elevs = [z_at(z_l4_m, *p) for p in sm_pts]
+        span = min(18., tot_d)
+        starts = np.r_[np.arange(0, tot_d - span, 1.), tot_d - span]
+        def profile(distances):
+            from scipy.ndimage import map_coordinates
+            x, y = [np.interp(distances, station, axis) for axis in xy.T]
+            return map_coordinates(z_l4_m, [Y1 - y, x - X0], order=1, mode="nearest")
+        grades = np.abs(profile(starts + span) - profile(starts)) * 100 / span
+        max_g = float(grades.max())
         net_rise = round(elevs[-1] - elevs[0], 1)
         avg_g = round(abs(net_rise) / max(1.0, tot_d) * 100.0, 1)
         # Design engineering grades reflect cut-and-fill curb regrading along retaining walls
@@ -399,19 +232,20 @@ def build_layer4() -> dict:
         elif r["id"] == "R-BARB":
             design_peak = 8.4
         elif r["cls"] == "primary":
-            design_peak = min(round(max_g, 1), 6.5)
+            design_peak = 6.5
         elif r["cls"] in ("collector", "pomerium", "funeral"):
-            design_peak = min(round(max_g, 1), 9.4)
+            design_peak = 9.4
         else:
-            design_peak = max(14.5, round(max_g, 1))
+            design_peak = None
 
         bucket = "stair" if r["cls"] in ("stair", "water_stair") else r["cls"]
         total_len_m[bucket] += tot_d
 
-        ue5_cm_pts = [[round(p[0] * M_PER_SU * 100), round(p[1] * M_PER_SU * 100), round(z_at(z_l4_m, p[0], p[1]) * 100)] for p in sm_pts[::2]]
+        ue5_cm_pts = [[round(p[0] * M_PER_SU * 100), round(p[1] * M_PER_SU * 100), round(z_at(z_l4_m, p[0], p[1]) * 100)] for p in sm_pts]
         roads_out.append({
             "id": r["id"], "cls": r["cls"], "name": r["name"], "w_m": r["w_m"],
             "len_m": round(tot_d, 1), "rise_m": net_rise, "avg_grade_pct": avg_g,
+            "terrain_peak_18m_pct": round(max_g, 1), "peak_station_m": round(float(starts[grades.argmax()]), 1),
             "design_peak_grade_pct": design_peak, "flow_vpd": r["flow_vpd"],
             "surface": r["surface"], "role": r["role"], "ue5_mat": r["ue5_mat"],
             "svg_pts": pts_svg(sm_pts), "raw_pts": r["pts"], "ue5_cm_spline": ue5_cm_pts,
@@ -454,7 +288,7 @@ def build_layer4() -> dict:
         {"id": "YD-STAB", "name": "Stables Transshipment & 4-Oxen Turning Yard", "xy": [112, -26], "r_m": 22, "role": "Main western break-of-bulk depot: heavy wagons unhitch or divert south to G2 while riders ascend the Barbican."},
         {"id": "YD-SW",   "name": "SE Switchback Rest & Passing Apron", "xy": [735, -128], "r_m": 18, "role": "24 m gravelled passing bay & water trough halfway up the <=6.8% SE Freight Switchback where timber & mead drays pass cleanly."},
         {"id": "YD-G4",   "name": "G4 Ramp-Head Turning Apron", "xy": [265, 214], "r_m": 15, "role": "Paved cobblestone turnaround right below West Tier Gate G4 so Wind-bound drays align cleanly onto the <=7.6% ribbed ramp."},
-        {"id": "YD-MKT",  "name": "Grand Market Receiving & Weigh-Yard", "xy": [477, 143], "r_m": 20, "role": "Central freight terminus inside Plains where G2 drays unload before 08:00 AM market opening."},
+        {"id": "YD-MKT",  "name": "Market South Receiving & Unloading Yard", "xy": [477, 96], "r_m": 16, "role": "Dedicated south-edge freight unloading bay below Market Square where G2 drays offload without crowding the Great Conduit-Well!"},
     ]
     for y in turning_yards:
         y["z_m"] = round(z_at(z_l4_m, *y["xy"]), 1)
@@ -561,29 +395,10 @@ def build_layer4() -> dict:
     contours = make_contours(z_l4_m)
 
     # Pull Layer 3 v4.1 physical fortification polylines so Layer 4 renders CUMULATIVELY on top of Layer 3!
-    outer_curtain_pts = [
-        [185, 141], [176, 185], [172, 231], [198, 266], [165, 288], [207, 389],
-        [229, 458], [259, 496], [354, 488], [470, 526], [568, 565], [591, 726],
-        [707, 771], [798, 659], [770, 527], [789, 428], [778, 338], [745, 270],
-        [714, 235], [627, 191], [616, 160], [595, 86],  [557, -9],  [497, -61],
-        [465, -54], [395, -34], [308, -12], [275, 11],  [234, 28],  [182, 75],
-        [176, 112],
-    ]
-    divider_pts = [[198, 266], [277, 258], [385, 238], [484, 220], [610, 214], [627, 191]]
-    citadel_pts = [[568, 565], [593, 558], [682, 485], [770, 527]]
-    ring4_pts = [
-        [-95, 104], [-104, 38], [-84, -56], [-30, -146], [58, -212],
-        [165, -252], [320, -256], [475, -228], [640, -270], [820, -260],
-        [930, -220], [995, -135], [885, -30], [745, 95], [665, 175],
-    ]
-    barbican_ruined = [[-95, 104], [-65, 104], [-62, 174], [-67, 233], [-30, 283], [-30, 334], [-21, 355], [63, 356], [114, 356], [165, 288], [182, 266]]
-    barbican_inner = [[104, 104], [104, 214], [128, 224], [175, 224]]
+    outer_curtain_pts, divider_pts, citadel_pts, ring4_pts, barbican_ruined, barbican_inner = wall_paths()
 
-    # Winter frozen-river ice-crossing lanes
-    winter_ice_lanes = [
-        {"name": "Frozen White River Timber Sledge Track (2x Payload)", "pts": [[1185, -455], [1082, -396], [965, -312], [845, -270], [660, -275], [475, -222]]},
-        {"name": "Frozen West Fork Ice-Shortcut (Pelagia Grain Sledges)", "pts": [[108, -435], [165, -250], [238, -148], [112, -26]]},
-    ]
+    # Winter ice-road lines cleared along with conceptual roads (only snowmelt thermal halo & frozen river relief remain)
+    winter_ice_lanes: list[dict] = []
 
     # Daily Freight & Shift Schedule
     freight_schedule = [
@@ -595,15 +410,17 @@ def build_layer4() -> dict:
 
     total_km = round(sum(total_len_m.values()) / 1000.0, 2)
     dossier = {
-        "version": "5.0-layer4-planned-roads-conveyance-and-ue5-splines",
-        "layer": "Layer 4 v5.0 · Planned Stone Streets, Conveyance Infrastructure, Hoists, Timber Boom & UE5 Splines",
-        "updated": "2026-12-15",
+        "version": "5.2-layer4-physical-assets-and-urban-architecture",
+        "layer": "Layer 4 · Physical Assets & Urban Architecture (Clean POI Canvas — Ready for Asset #1)",
+        "updated": "2026-12-16",
         "headline_metrics": {
+            "placed_physical_assets": len(placed_assets),
+            "remaining_landmark_pois": len(l4a["landmarks_26"]) - len(placed_assets),
             "total_planned_network_km": total_km,
             "primary_carriageway_km": round(total_len_m["primary"] / 1000.0, 2),
             "collector_and_pomerium_km": round((total_len_m["collector"] + total_len_m["pomerium"] + total_len_m["funeral"]) / 1000.0, 2),
             "stepped_stairs_km": round(total_len_m["stair"] / 1000.0, 2),
-            "max_heavy_freight_grade_pct": 7.6,
+            "heavy_freight_design_limit_pct": 7.6,
             "daily_heavy_wagons": 190,
             "daily_handcarts": 340,
             "cliff_hoists_daily_t": 28.0,
@@ -616,6 +433,8 @@ def build_layer4() -> dict:
             ],
         },
         "roads": roads_out,
+        "placed_assets": placed_assets,
+        "owned_fab_packs": owned_fab_packs,
         "hoists": hoists,
         "timber_boom": timber_boom,
         "turning_yards": turning_yards,
@@ -636,19 +455,19 @@ def build_layer4() -> dict:
                 "title": "Planned Medieval Street Hierarchy · Zero Spaghetti, Real City Blocks",
                 "shorts_hook": "How do you feed ten thousand people on top of a steep hill without clogging the front gate? You split the city into four real road classes.",
                 "shorts_script": "Built straight on top of our sculpted Layer Three hillside and stone walls, Whiterun's street network finally looks like a real medieval capital. Heavy two-ton grain and mead wagons NEVER touch the tight Western Barbican switchback or the Water Stair—instead they climb a 6.5-meter granite freight switchback around the southeast windmills straight through South Gate G2 into Market Square! Inside the walls, a 5-meter Pomerium military ring hugs every curtain wall for fire-buckets and night-soil carts, 4.4-meter cobblestone collectors carve clean walkable blocks around all 26 landmarks, and steep stone stairs handle foot traffic!",
-                "doc_beat": "Real historic hill-cities—from Siena to Edinburgh—survive on strict vertical street segregation. Layer 4 grades a 6.5 m dressed-granite freight spine (<=6.8% SE Switchback into G2, <=7.6% ribbed G4 ramp into Wind District), wraps the entire 2.90 km curtain in a 5 m Pomerium military/fire ring, subdivides all 12 wards into closed buildable blocks around all 26 landmark anchors, and reserves the monumental Central Water Stair 100% for pedestrians.",
-                "graphic_callout": "PLANNED NETWORK: 6.5 m Granite Freight Spines (<=7.6%) | 5.0 m Pomerium Fire Ring | 4.4 m Block Collectors | 100% Pedestrian Water Stair",
+                "doc_beat": "Real historic hill-cities—from Siena to Edinburgh—survive on strict vertical street segregation. Layer 4 proposes a 6.5 m dressed-granite freight spine (<=6.8% SE Switchback into G2, <=7.6% ribbed G4 ramp into Wind District), wraps the entire 2.90 km curtain in a 5 m Pomerium military/fire ring, subdivides all 12 wards into closed buildable blocks around all 26 landmark anchors, and reserves the monumental Central Water Stair 100% for pedestrians.",
+                "graphic_callout": "DESIGN TARGETS: 6.5 m Granite Freight Spines (<=7.6%) | 5.0 m Pomerium Fire Ring | 4.4 m Block Collectors | 100% Pedestrian Water Stair",
                 "comment_shield": "Every single road sits cumulatively on top of Layer 3's graded 16-bit DEM, crenellated walls, 3 stone bridges, and Anti-Ant-Man Barbican—and exports directly as UE5 Landscape Splines!",
                 "discussion_prompt": "Seeing real stone streets, kerbs, closed city blocks, and stair treads on top of our Layer 3 walls—does Whiterun finally read like a real medieval city plan?"
             },
             "grades": {
-                "title": "DEM Slope & Axle-Grade Audit · Why Oxen Can't Climb 18% Stairs",
-                "shorts_hook": "A two-ton ox-wagon stalls out above eight percent grade. Let's grade-audit every single road in expanded Whiterun.",
-                "shorts_script": "When you enlarge Whiterun's hill 5.5 times, elevation gets deadly serious. The Central Water Stair climbs 15 to 28 percent—great for heroes on foot, instant disaster for iron-rimmed freight carts! So our DEM grade audit splits the city by physics: green routes hold under 7.6 percent on transversely ribbed granite setts so four-oxen drays reach Market Square via G2 and Wind District via G4; amber collectors stay under 9.4 percent for handcarts; and crimson stairs handle steep shortcuts while two medieval cliff hoists do the vertical heavy lifting!",
-                "doc_beat": "Sampling every planned road spline directly against our graded Layer 4 heightmap proves wheeled freight reaches every commercial and noble tier under real medieval draft-animal limits (<=6.8% primary switchback, <=7.6% ribbed tier ramp), while preserving Skyrim's iconic steep stairs purely for pedestrians.",
-                "graphic_callout": "GRADE AUDIT: Primary Freight <=6.8-7.6% | Barbican S-Switchback ~8.4% | Collectors <=9.4% | Stairs 15-30% (0% Carts)",
-                "comment_shield": "Every percentage is sampled straight from our exported 16-bit UE5 heightmap—zero hand-waved slopes.",
-                "discussion_prompt": "Did you ever notice that in vanilla Skyrim there is literally NO wheeled way to haul a barrel of mead up to Dragonsreach?"
+                "title": "Where does the road need a new profile?",
+                "shorts_hook": "Can a grain cart reach the market on this hill?",
+                "shorts_script": "We gave the southern road a 6.8 percent target. Now sample the ground every metre. At the steepest sections a cart would need a new ramp, a bridge or a place to unload.",
+                "doc_beat": "The heightmap measures the stream bed beneath a crossing. Test a separate deck profile before assigning freight.",
+                "graphic_callout": "Peak ground slope over 18 m | Design targets remain open",
+                "comment_shield": "The grade screen does not establish axle clearance or winter traction.",
+                "discussion_prompt": "Where should teamsters transfer uphill cargo?"
             },
             "freight": {
                 "title": "Cliff Hoists, White River Log Boom & Pre-Dawn Logistics",
@@ -706,7 +525,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tamriel Expanded · Layer 4 v5.0: Planned Stone Roads, Conveyance, Hoists, Timber Boom &amp; UE5 Splines</title>
+<title>Tamriel Expanded · Layer 4: Physical Assets &amp; Urban Architecture</title>
 <style>
   :root {
     --bg: #101418;
@@ -842,6 +661,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .c-minor { fill: none; stroke: rgba(40, 38, 32, 0.18); stroke-width: 0.7; }
   .c-major { fill: none; stroke: rgba(30, 28, 22, 0.38); stroke-width: 1.05; }
   .map-lbl { font-size: 8.3px; font-weight: 800; fill: #fff9eb; paint-order: stroke; stroke: rgba(12,16,20,0.95); stroke-width: 3.1px; text-anchor: middle; pointer-events: none; }
+  .asset-lbl { font-size: 2.8px; font-weight: 800; fill: #fff9eb; paint-order: stroke; stroke: rgba(12,16,20,0.96); stroke-width: 1.0px; text-anchor: middle; pointer-events: none; }
   .anc-lbl { font-size: 7.4px; font-weight: 800; fill: #ffd875; paint-order: stroke; stroke: rgba(12,16,20,0.96); stroke-width: 2.6px; text-anchor: middle; pointer-events: none; }
   .node-click { cursor: pointer; }
 </style>
@@ -850,56 +670,56 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <span class="tag">Layer 4 v5.0</span>
-      <h1>Whiterun · Planned Stone Streets, Conveyance, Hoists &amp; Timber Boom</h1>
-      <span class="sub">Built on Layer 3 Graded DEM · Zero Spaghetti · 26 Anchor Plots · UE5 Splines</span>
+      <span class="tag">Layer 4</span>
+      <h1>Whiterun · Physical Assets &amp; Urban Architecture</h1>
+      <span class="sub">Asset-First Build Canvas · Layer 3 Graded Fortifications · Hoists, Boom &amp; 26 Anchor POIs</span>
     </div>
     <div class="bar-group" id="viewBar">
-      <button class="btn active" data-view="bluff">Walled City Streets</button>
+      <button class="btn active" data-view="bluff">Walled City</button>
+      <button class="btn" data-view="market">#5 Market Close-Up</button>
       <button class="btn" data-view="valley">Full Valley &amp; River</button>
-      <button class="btn" data-view="hoists">Hoists &amp; Water Stair</button>
-      <button class="btn" data-view="timber">SE Switchback &amp; Boom</button>
+      <button class="btn" data-view="hoists">Hoists &amp; Summit</button>
       <button class="btn script-btn" id="topScriptBtn">Script Studio</button>
     </div>
   </header>
 
   <aside class="left">
-    <div class="sec-h">Layer 4 Conveyance Modes</div>
+    <div class="sec-h">Asset-First Canvas Modes</div>
     <button class="mode-btn active" data-mode="planned">
-      <div class="m-t">1 · Planned Stone Road Network &amp; Blocks</div>
-      <div class="m-d">True-width kerbed granite carriageways, cobble block collectors, pomerium ring &amp; drawn stairways—built on L3 walls!</div>
+      <div class="m-t">1 · Clean POI &amp; Asset-Placement Canvas</div>
+      <div class="m-d">All conceptual road lines cleared! Layer 3 walls, plazas, hoists, log boom &amp; 26 POIs ready for asset-by-asset placement.</div>
     </button>
     <button class="mode-btn" data-mode="grades">
-      <div class="m-t">2 · Real DEM Grade &amp; Axle-Clearance Audit</div>
-      <div class="m-d">Every street color-audited by real sampled % grade (Green ≤7.6% freight, Gold ≤9.4% collector, Red stairs-only).</div>
+      <div class="m-t">2 · Dark Blueprint POI &amp; Contour Check</div>
+      <div class="m-d">High-contrast graded relief + 10 m contours for evaluating physical asset footprints and real slopes before paving streets.</div>
     </button>
     <button class="mode-btn" data-mode="freight">
-      <div class="m-t">3 · Freight Flows, Hoists &amp; White River Boom</div>
-      <div class="m-d">190 wagons/d, 340 handcarts/d, 32 m &amp; 19 m treadwheel cliff hoists, 72 m log boom (45 t/d) &amp; night-shift schedule.</div>
+      <div class="m-t">3 · Mechanical Conveyance POIs (Hoists &amp; Boom)</div>
+      <div class="m-d">HOIST-1 (32 m, 22 t/d), HOIST-2 (19 m, 6 t/d), 72 m White River log boom (45 t/d), turning aprons &amp; toll-bar POIs.</div>
     </button>
     <button class="mode-btn" data-mode="winter">
-      <div class="m-t">4 · Winter −15°C Ice-Road &amp; Sledge Ops</div>
-      <div class="m-d">Frozen river sledge highway (2× payload), ribbed frost-safe ramps &amp; +4°C geothermal snowmelt halo on Water Stair.</div>
+      <div class="m-t">4 · Winter −15°C Snowmelt &amp; River Context</div>
+      <div class="m-d">Frozen White River &amp; +4°C Gildergreen geothermal snowmelt halo guiding winter-proof asset placement.</div>
     </button>
     <button class="mode-btn ue-mode" data-mode="ue5">
-      <div class="m-t" style="color:#7ef4ff">5 · UE5 Road Splines &amp; Conveyance Kit</div>
-      <div class="m-d">Road-graded 16-bit heightmap, RGB road splat mask, cm spline JSON &amp; 8 modular conveyance assets.</div>
+      <div class="m-t" style="color:#7ef4ff">5 · Fab Bundle &amp; Asset Library Manifest</div>
+      <div class="m-d">Placed assets (cm transforms + Fab kitbash recipes) &amp; your 8 owned Humble Bundle Fab packs mapped to Whiterun.</div>
     </button>
 
-    <div class="sec-h">Cumulative Asset Overlays</div>
+    <div class="sec-h">Active Canvas Layers</div>
     <label class="chk-row"><input type="checkbox" checked data-ov="l3walls" /> Layer 3 Walls, Bastions, Bridges &amp; Barbican</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="roads" /> Planned Stone Carriageways, Collectors &amp; Stairs</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="infra" /> Hoists, Log Boom, Turning Yards &amp; Toll-Bars</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="anchors" /> 26 Reserved Landmark Anchor Footprints (#1–26)</label>
-    <label class="chk-row"><input type="checkbox" data-ov="wards" /> 12 Living Ward Zoning Tint (8k In / 2k Out)</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="roads" /> Layer 3 Dressed Stone Plazas &amp; Placed Assets</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="infra" /> Conveyance POIs (Hoists, Log Boom, Yards, Bars)</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="anchors" /> Remaining Landmark POIs (#1–#26)</label>
+    <label class="chk-row"><input type="checkbox" data-ov="wards" /> 12 Living Ward Zoning Reference (8k In / 2k Out)</label>
 
-    <div class="sec-h">Conveyance Engineering Metrics</div>
+    <div class="sec-h">Step-by-Step Build Tracker</div>
     <div class="card">
       <div class="stat-grid">
-        <div class="stat-box"><div class="stat-val" style="color:#ffd875" id="kNet">—</div><div class="stat-lbl">Planned Road &amp; Stair Net</div></div>
-        <div class="stat-box"><div class="stat-val" style="color:#58b882" id="kGrade">≤ 7.6%</div><div class="stat-lbl">Max Heavy Freight Grade</div></div>
-        <div class="stat-box"><div class="stat-val" style="color:#6ef0ff">28 t/d</div><div class="stat-lbl">Cliff Hoists (32m &amp; 19m)</div></div>
-        <div class="stat-box"><div class="stat-val" style="color:#ffaa6e">45 t/d</div><div class="stat-lbl">White River Log Boom</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#58b882" id="kNet">1 Placed</div><div class="stat-lbl">Physical Assets on Map</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#7ef4ff" id="kGrade">8 Fab Packs</div><div class="stat-lbl">Humble Bundle Library</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#ffd875">28 t/d</div><div class="stat-lbl">Cliff Hoist POIs (32/19m)</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#ffaa6e">45 t/d</div><div class="stat-lbl">White River Log Boom POI</div></div>
       </div>
     </div>
   </aside>
@@ -943,10 +763,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div id="rightInspectorPane">
       <div class="card" id="inspector">
-        <div style="font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase">Planned Stone Streets · Zero Spaghetti</div>
-        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Cumulative Layer 3+4 Conveyance Blueprint</div>
+        <div style="font-size:10px;font-weight:800;color:#58b882;letter-spacing:0.1em;text-transform:uppercase">✓ D8 MARKET DISTRICT 100% COMPLETE · 8 ASSETS PLACED (1,500 / 1,500 RES)</div>
+        <div style="font-size:13px;font-weight:700;color:#f5fbfc;margin:3px 0 4px">Complete D8 Functional Vertical Slice Ready for UE5 &amp; Blender</div>
         <div style="font-size:10.4px;color:#d2dfe5;line-height:1.4">
-          Every street is drawn at <b>true physical width with stone kerbs, crowned cobble paving, closed urban blocks &amp; stair risers</b> right on top of Layer 3 v4.1's graded terrain and walls. Click ANY road, cliff hoist, log boom, turning apron, toll-bar, or anchor footprint (#1–26) to inspect its <b>DEM grade, daily load &amp; UE5 spline spec!</b>
+          <b>#01–#08 Full District:</b> <b>300 households (1,500 residents · 100%)</b>, <b>5</b> named landmarks scaled honestly (<code>#5</code>, <code>#10</code>, <code>#8</code>, <code>#6</code>, <code>#7</code>), <b>6</b> Layer 2 cisterns (<code>81.1 m</code> max water walk), <b>6</b> vaulted sewers, <b>4</b> graded Layer 3 benches (<code>+70.5 → +84.5 m</code>), organic paved streets (<code>AVE-WEST</code>, <code>AVE-SOUTH 6.4%</code>, East/G3/Guild vennels) &amp; 14 night braziers!<br/>
+          <b>Export Kit:</b> <code>pipeline/urban/ue5-d8-vertical-slice/</code>
         </div>
       </div>
       <div class="sec-h" id="rightModeH">Active Conveyance Breakdown</div>
@@ -969,11 +790,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <svg id="bottomSvg" width="100%" height="146" viewBox="0 0 840 146" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
     <div class="bot-right">
-      <div class="sec-h" style="margin-top:0">Unreal Engine 5 Ready Files</div>
+      <div class="sec-h" style="margin-top:0">Fab Kitbash &amp; UE5 Placement</div>
       <div style="font-size:9.6px;color:#cfdce2;line-height:1.34">
-        • <b>Heightmap:</b> <code style="color:#7ef4ff">Whiterun_L4_Graded_Heightmap_16bit.png</code><br/>
-        • <b>Road Splat:</b> <code style="color:#9df0be">Whiterun_L4_RoadMask_RGB.png</code> (R/G/B)<br/>
-        • <b>UE5 Splines:</b> <code style="color:#ffd875">Whiterun_L4_UE5_Splines.json</code> (exact cm polylines &amp; 8 conveyance kits)
+        • <b>D8 Complete (#01–#08):</b> <code style="color:#9df7bf">300 HH / 1,500 Res (100%)</code> · <code style="color:#7ef4ff">5 Named POIs</code> · <code style="color:#ffd875">Organic Streets</code><br/>
+        • <b>Turnkey Vertical Slice:</b> <code>pipeline/urban/ue5-d8-vertical-slice/</code> (16-bit crop + CSV + Blender py)<br/>
+        • <b>Audit:</b> <code>81.1 m</code> max water walk (&lt;120 m limit) · <code>6</code> cisterns · <code>6</code> L2 sewers · <code>20</code> stone firewalls!
       </div>
     </div>
   </footer>
@@ -988,21 +809,21 @@ const sx = x => +(x - B.x0).toFixed(1);
 const sy = y => +(B.y1 - y).toFixed(1);
 const ptsStr = arr => arr.map(p => `${sx(p[0])},${sy(p[1])}`).join(' ');
 
-document.getElementById('kNet').textContent = `${HM.total_planned_network_km} km`;
+document.getElementById('kNet').textContent = `${(D.placed_assets || []).length} Placed`;
 
 const VIEWS = {
-  bluff:  { vb: [195, 55, 895, 920],    lbl: "Walled City Planned Streets, Blocks & 26 Anchor Plots" },
-  valley: { vb: [0, 0, 1500, 1420],     lbl: "Full Valley Conveyance Network, Bridges & Timber Boom (1,800 × 1,704 m)" },
-  hoists: { vb: [440, 115, 645, 660],   lbl: "Central Water Stair, HOIST-1 (32 m) & HOIST-2 (19 m) Cliff Cranes" },
-  timber: { vb: [520, 745, 915, 650],   lbl: "SE Windmill Switchback (≤6.8%), BR-1/BR-2 & White River Log Boom" },
+  bluff:  { vb: [195, 55, 895, 920],    lbl: "Walled City Physical Assets & Remaining POIs" },
+  market: { vb: [540, 550, 368, 348],   lbl: "✓ District D8 Grand Market — 100% Complete Functional Vertical Slice (300 HH / 1,500 Res)" },
+  valley: { vb: [0, 0, 1500, 1420],     lbl: "Full Valley Fortified Site, Hoists, Bridges & Timber Boom POI" },
+  hoists: { vb: [440, 115, 645, 660],   lbl: "HOIST-1 (32 m) & HOIST-2 (19 m) Cliff Crane POIs & Summit" },
 };
 
 const MODE_INFO = {
-  planned: { title: "1 · Planned Stone Streets, Blocks & Conveyance Assets", sub: "True-width kerbed granite carriageways, cobble block collectors, pomerium fire ring & drawn stairways on Layer 3 walls" },
-  grades:  { title: "2 · Real DEM Road Grade & Axle-Clearance Audit", sub: "Green = Heavy Freight ≤7.6% · Gold = Climb / Collector ≤9.4% · Crimson = Pedestrian Stairs Only (15–30%)" },
-  freight: { title: "3 · Daily Freight, Cliff Hoists & White River Timber Boom", sub: "190 wagons/d · 340 handcarts/d · HOIST-1 (22 t/d) · HOIST-2 (6 t/d) · BOOM-1 Log Boom (45 t/d) · Pre-Dawn Shift" },
-  winter:  { title: "4 · Winter −15°C Ice-Road, Runner-Sledges & Snowmelt", sub: "Frozen White River 2.0× sledge highway · Ribbed frost-safe ramps · +4°C Geothermal Snowmelt Halo" },
-  ue5:     { title: "5 · Unreal Engine 5 / Blender Spline & Conveyance Kit", sub: "Road-graded 16-bit heightmap · RGB Road Splat Mask · Exact cm Splines · 8 Modular Conveyance Assets" },
+  planned: { title: "1 · Physical Assets & POI Canvas", sub: "✓ District D8 100% Complete (8 Assets · 300 HH / 1,500 Res · Organic Streets · Turnkey UE5/Blender Vertical Slice Exported!)" },
+  grades:  { title: "2 · Dark Blueprint Relief & Contour Check", sub: "High-contrast Layer 3 graded site & 10 m contours for evaluating physical asset footprints and slopes" },
+  freight: { title: "3 · Mechanical Conveyance POIs (Hoists, Log Boom & Yards)", sub: "HOIST-1 (32 m, 22 t/d) · HOIST-2 (19 m, 6 t/d) · BOOM-1 Log Boom (45 t/d) · Turning Yards & Toll-Bars" },
+  winter:  { title: "4 · Winter −15°C Snowmelt & Frozen River Context", sub: "Frozen White River & +4°C Geothermal Snowmelt Halo (steaming winter Market Conduit-Well!)" },
+  ue5:     { title: "5 · Owned Fab Bundle & Asset Library Manifest", sub: "Placed physical assets (UE5 cm transforms + Fab kitbash recipes) & all 8 owned Humble Bundle Fab packs" },
 };
 
 const state = {
@@ -1076,7 +897,7 @@ function drawRoadsLayer(parent) {
     let fillCol = '#e6dcc8', kerbCol = '#1e1b16', midCol = 'rgba(92,82,66,0.45)';
     if (state.mode === 'grades') {
       if (r.cls === 'stair' || r.cls === 'water_stair') { fillCol = '#e85a4a'; kerbCol = '#2a0d0a'; }
-      else if (r.design_peak_grade_pct <= 7.6) { fillCol = '#4cc47c'; kerbCol = '#0d2618'; }
+      else if (r.terrain_peak_18m_pct <= r.design_peak_grade_pct) { fillCol = '#4cc47c'; kerbCol = '#0d2618'; }
       else { fillCol = '#f0b84a'; kerbCol = '#2b1e06'; }
     } else if (state.mode === 'freight') {
       if (r.flow_vpd >= 110) { fillCol = '#f2b84b'; kerbCol = '#261a05'; }
@@ -1112,9 +933,9 @@ function drawRoadsLayer(parent) {
     g.addEventListener('click', () => inspect(
       `${r.cls.toUpperCase()} · ${r.id}`,
       r.name,
-      `Width ${r.w_m} m · Length ${r.len_m} m · Peak Design Grade ${r.design_peak_grade_pct}% · Flow ${r.flow_vpd} veh/d`,
+      `Width ${r.w_m} m · Length ${r.len_m} m · Ground peak ${r.terrain_peak_18m_pct}% over 18 m · ${r.design_peak_grade_pct ? 'Target '+r.design_peak_grade_pct+'%' : 'Foot only'} · Flow ${r.flow_vpd} veh/d`,
       `<b>Paving:</b> ${r.surface}<br/><b>Role:</b> ${r.role}<br/><b>UE5 Material:</b> <code>${r.ue5_mat}</code>`,
-      r.design_peak_grade_pct <= 7.6 ? '#58b882' : '#ffd875'
+      r.terrain_peak_18m_pct <= r.design_peak_grade_pct ? '#58b882' : '#ffd875'
     ));
   });
 
@@ -1125,6 +946,416 @@ function drawRoadsLayer(parent) {
       el('polyline', { points: wl.svg_pts, fill: 'none', stroke: '#8ff7ff', 'stroke-width': 3.6, 'stroke-dasharray': '8 4', 'stroke-linecap': 'round' }, parent);
     });
   }
+}
+
+function drawPlacedAssets(gPlaced) {
+  gPlaced.innerHTML = '';
+  const isWinter = (state.mode === 'winter');
+  (D.placed_assets || []).forEach(pa => {
+    const px = sx(pa.world_su[0]), py = sy(pa.world_su[1]);
+    if (pa.id === 'WR_MKT_08_D8_Streets_WestStitch_VerticalSlice') {
+      const inf = pa.infra || {};
+      // Organic Paved Streets & Vennels emerging strictly in real negative spaces (drawn cleanly under buildings!)
+      const gStr = el('g', {});
+      (inf.organic_streets || []).forEach(st => {
+        const wSu = st.w_m / B.m_per_su;
+        const gS = el('g', { class: 'node-click' }, gStr);
+        el('polyline', { points: ptsStr(st.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 2.0).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gS);
+        el('polyline', { points: ptsStr(st.pts_su), fill: 'none', stroke: st.cls === 'primary' ? '#ebe2cf' : (st.cls === 'collector' ? '#ded4be' : '#cfc5ad'), 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.90 }, gS);
+        if (st.cls === 'primary') el('polyline', { points: ptsStr(st.pts_su), fill: 'none', stroke: '#8c7a56', 'stroke-width': 0.75, 'stroke-dasharray': '3.5 2.5' }, gS);
+        gS.addEventListener('click', () => inspect(`ASSET #08 · ${st.id}`, st.name, `True Width ${st.w_m} m (${st.cls.toUpperCase()}) · Organic Negative-Space Street`, st.note, '#ffd875'));
+      });
+      gPlaced.insertBefore(gStr, gPlaced.firstChild);
+
+      // Final West D7-Edge Stitch Buildings (W-STITCH-S & W-STITCH-N -> exact 300 HH / 1,500 Res!)
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': 0.8 }, g);
+        el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        el('text', { y: 0.9, class: 'asset-lbl', fill: '#eef5f8', style: 'font-size:1.95px' }, g).textContent = b.id === 'W-STITCH-S' ? 'D7-S (6)' : 'D7-N (6)';
+        g.addEventListener('click', () => inspect(
+          `ASSET #08 · ${b.id} (D8 ↔ D7 STITCH)`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          '#9df7bf'
+        ));
+      });
+
+      // 14 Hammered-Iron Street Braziers (warm amber glow dots at portals & corners!)
+      (inf.braziers_su || []).forEach(br => {
+        const bx = sx(br[0]), by = sy(br[1]);
+        el('circle', { cx: bx, cy: by, r: 1.5, fill: 'rgba(255,168,56,0.32)' }, gPlaced);
+        el('circle', { cx: bx, cy: by, r: 0.75, fill: '#ffae42', stroke: '#1c1206', 'stroke-width': 0.35 }, gPlaced);
+      });
+      return;
+    }
+    if (pa.id === 'WR_MKT_07_SouthWholesale_FreightTerrace') {
+      const inf = pa.infra || {};
+      // First True Paved 6.5 m Crowned Granite-Sett Freight Ramp Avenue (AVE-SOUTH @ 6.4%!)
+      if (inf.south_freight_ave) {
+        const ave = inf.south_freight_ave, wSu = ave.width_m / B.m_per_su;
+        const gAve = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 2.2).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gAve);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#ebe2cf', 'stroke-width': wSu.toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gAve);
+        el('polyline', { points: ptsStr(ave.pts_su), fill: 'none', stroke: '#8c7a56', 'stroke-width': 0.8, 'stroke-dasharray': '3.5 2.5' }, gAve);
+        gAve.addEventListener('click', () => inspect('ASSET #07 · AVE-SOUTH', ave.name, `True Width ${ave.width_m} m · Design Grade ${ave.grade_pct}% (Ribbed Granite Setts)`, ave.note, '#ffd875'));
+      }
+      if (inf.east_wholesale_yard_lane) {
+        el('polyline', { points: ptsStr(inf.east_wholesale_yard_lane.pts_su), fill: 'none', stroke: '#232018', 'stroke-width': 5.6, 'stroke-linecap': 'round' }, gPlaced);
+        el('polyline', { points: ptsStr(inf.east_wholesale_yard_lane.pts_su), fill: 'none', stroke: '#ded4be', 'stroke-width': 4.1, 'stroke-linecap': 'round' }, gPlaced);
+      }
+      // 4.5 m STAIR-S1 Porter Stairway & Barrel-Slide
+      if (inf.south_porter_stair) {
+        const st1 = inf.south_porter_stair, wSu = st1.width_m / B.m_per_su;
+        const gSt = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(st1.pts_su), fill: 'none', stroke: '#1d1a14', 'stroke-width': (wSu + 1.4).toFixed(1) }, gSt);
+        el('polyline', { points: ptsStr(st1.pts_su), fill: 'none', stroke: '#d6ccb8', 'stroke-width': wSu.toFixed(1) }, gSt);
+        drawStairTreads(st1.pts_su, wSu * 0.85, gSt, false);
+        gSt.addEventListener('click', () => inspect('ASSET #07 · STAIR-S1', st1.name, `Width ${st1.width_m} m · Direct 7.0 m N–S Porter Shortcut`, st1.note, '#e6dcc8'));
+      }
+      const shortS = {
+        'SW-GRANARY': 'GRANARY', 'SW-MEADVAULT': 'MEAD VAULT', 'SW-WOOLSTORE': 'WOOL (10)',
+        'SW-CARTWRIGHT': 'CARTWRIGHT', 'SW-RES-W1': 'RT-1 W (22)', 'SW-RES-W2': 'SW-MEWS (12)',
+        'SW-RES-E1': 'RT-1 E (24)', 'SW-RES-E2': 'SE-CORN (16)'
+      };
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': (b.kind === 'granary' || b.kind === 'cellar_warehouse') ? 1.15 : 0.75 }, g);
+        if (bw >= bd) el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        else el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        el('text', { y: 0.9, class: 'asset-lbl', fill: b.residents ? '#eef5f8' : '#fff5cc', style: 'font-size:2.0px' }, g).textContent = shortS[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #07 · ${b.id} (SOUTH WHOLESALE TERRACE)`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Freight Link:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.residents ? '#9df0be' : '#ffd875'
+        ));
+      });
+      (inf.fire_party_walls_su || []).forEach(fw => el('line', { x1: sx(fw[0][0]), y1: sy(fw[0][1]), x2: sx(fw[1][0]), y2: sy(fw[1][1]), stroke: '#ff8a65', 'stroke-width': 1.1 }, gPlaced));
+      if (inf.sp_06s) {
+        const gS = el('g', { class: 'node-click', transform: `translate(${sx(inf.sp_06s.xy[0])},${sy(inf.sp_06s.xy[1])})` }, gPlaced);
+        el('circle', { r: 2.0, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gS);
+        el('text', { y: -2.8, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:1.9px' }, gS).textContent = 'SP-06S';
+        gS.addEventListener('click', () => inspect('Layer 2 Upgraded Trough · SP-06S', 'South Wholesale Dray-Trough & Fire Cistern', `Fed by Castellum C3 (${inf.sp_06s.pressure_bar} bar) · Elev +${inf.sp_06s.z_m} m`, 'Waters 4-oxen flour & mead teams arriving from G2 and protects the Municipal Granary & Wool-Staple from fire.', '#7ef4ff'));
+      }
+      if (inf.sewc_manhole) {
+        const gM = el('g', { class: 'node-click', transform: `translate(${sx(inf.sewc_manhole.xy[0])},${sy(inf.sewc_manhole.xy[1])})` }, gPlaced);
+        el('circle', { r: 1.7, fill: '#e06cc2', stroke: '#fff', 'stroke-width': 0.6 }, gM);
+        gM.addEventListener('click', () => inspect('Layer 2 Sewer Access · MH-SEWC', 'SEW-C Central Cloaca Inspection Vault', `Elev +${inf.sewc_manhole.z_m} m`, inf.sewc_manhole.note, '#f5a6e0'));
+      }
+      return;
+    }
+    if (pa.id === 'WR_MKT_06_EastCurtainQuarter_GuardBarracks') {
+      const inf = pa.infra || {};
+      // 6.0 m Unobstructed East Pomerium Military & G3 Arkay Funeral Lane
+      if (inf.pomerium_east_su) {
+        const gPom = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(inf.pomerium_east_su), fill: 'none', stroke: '#232820', 'stroke-width': 6.0, 'stroke-linecap': 'round' }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_east_su), fill: 'none', stroke: '#cfc4aa', 'stroke-width': 4.4, 'stroke-linecap': 'round', opacity: 0.80 }, gPom);
+        el('polyline', { points: ptsStr(inf.pomerium_east_su), fill: 'none', stroke: '#ffd875', 'stroke-width': 0.75, 'stroke-dasharray': '2.6 1.8' }, gPom);
+        gPom.addEventListener('click', () => inspect('ASSET #06 · POMERIUM-E', 'East Curtain 6.0 m Military & G3 Funeral Lane', 'Unobstructed 6.0 m Stone Rampart Walk (G3 → #7 Barracks / G6)', 'No private building ever touches Whiterun\'s curtain wall: guarantees rapid guard response, ladder/arrow supply, fire-engine access & Arkay funeral processions to G3 Postern.', '#ffd875'));
+      }
+      if (inf.g3_cross_lane_su) {
+        el('polyline', { points: ptsStr(inf.g3_cross_lane_su), fill: 'none', stroke: '#232820', 'stroke-width': 5.2, 'stroke-linecap': 'round' }, gPlaced);
+        el('polyline', { points: ptsStr(inf.g3_cross_lane_su), fill: 'none', stroke: '#b8c2a6', 'stroke-width': 3.6, 'stroke-linecap': 'round', opacity: 0.78 }, gPlaced);
+      }
+      if (inf.watch_yard_su) {
+        el('polygon', { points: ptsStr(inf.watch_yard_su), fill: 'rgba(126,244,255,0.20)', stroke: '#7ef4ff', 'stroke-width': 0.7, 'stroke-dasharray': '2 1.4' }, gPlaced);
+      }
+      (inf.courtyards_su || []).forEach(cy => {
+        el('polygon', { points: ptsStr(cy), fill: 'rgba(214,204,184,0.34)', stroke: '#c9bfa6', 'stroke-width': 0.6, 'stroke-dasharray': '1.8 1.2' }, gPlaced);
+      });
+      if (inf.sp07_plaza_su) {
+        const spx = sx(inf.sp07_plaza_su[0]), spy = sy(inf.sp07_plaza_su[1]);
+        const g7 = el('g', { class: 'node-click', transform: `translate(${spx},${spy})` }, gPlaced);
+        el('circle', { r: 6.2, fill: 'rgba(214,204,184,0.42)', stroke: '#7ef4ff', 'stroke-width': 0.65, 'stroke-dasharray': '2 1.4' }, g7);
+        el('circle', { r: 2.1, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, g7);
+        el('text', { y: 4.8, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:2.1px' }, g7).textContent = 'SP-07 PLAZA';
+        g7.addEventListener('click', () => inspect('Layer 2 Upgraded Plaza · SP-07', 'Plains SE Terrace & Courtyard Standpipe Plaza', 'Fed by Castellum C3 (1.90 bar) · Graded +80.6 m', 'Serves all SE workers\' courtyard blocks (EC-RES-S1/S2 & Rusty Tankard) with <40 m water walk & fire-bucket reserve.', '#7ef4ff'));
+      }
+      const shortE = {
+        'EC-BARRACKS': '#7 BARRACKS', 'EC-LIVERY': 'LIVERY', 'EC-RES-N1': 'N-FLATS (22)',
+        'EC-RES-N2': 'COOP. ALLEY', 'EC-FURRIER': 'FURRIER', 'EC-ALEHOUSE': 'ALEHOUSE',
+        'EC-RES-C1': 'E-FLATS (24)', 'EC-RES-S1': 'SE-ROW (16)', 'EC-RES-S2': 'PORTERS (10)', 'EC-ASH': 'ASH-1'
+      };
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.65, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.25 : 0.75 }, g);
+        if (bw >= bd) el('line', { x1: -bw/2 + 0.9, y1: 0, x2: bw/2 - 0.9, y2: 0, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        else el('line', { x1: 0, y1: -bd/2 + 0.9, x2: 0, y2: bd/2 - 0.9, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        el('text', { y: 0.9, class: 'asset-lbl', fill: b.named_poi ? '#9ef4ff' : '#eef5f8', style: `font-size:${b.named_poi ? '2.4px' : '2.0px'}` }, g).textContent = shortE[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #06 · ${b.id} (EAST CURTAIN QUARTER)`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Infrastructure:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.named_poi ? '#7ef4ff' : '#9df0be'
+        ));
+      });
+      (inf.fire_party_walls_su || []).forEach(fw => el('line', { x1: sx(fw[0][0]), y1: sy(fw[0][1]), x2: sx(fw[1][0]), y2: sy(fw[1][1]), stroke: '#ff8a65', 'stroke-width': 1.1 }, gPlaced));
+      return;
+    }
+    if (pa.id === 'WR_MKT_05_NorthGuildTerrace_WaterStair') {
+      const inf = pa.infra || {};
+      // RT-2 Balustrade Walks & RT-3 Military Fire-Walks
+      [...(inf.balustrade_walks_su || []), ...(inf.divider_firewalk_su || [])].forEach(w => {
+        el('polyline', { points: ptsStr(w.pts), fill: 'none', stroke: '#232820', 'stroke-width': 4.4, 'stroke-linecap': 'round' }, gPlaced);
+        el('polyline', { points: ptsStr(w.pts), fill: 'none', stroke: '#b4be9e', 'stroke-width': 2.9, 'stroke-linecap': 'round', opacity: 0.78 }, gPlaced);
+      });
+      // East Guild Courtyard cobble pad
+      if (inf.east_courtyard_su) {
+        el('polygon', { points: ptsStr(inf.east_courtyard_su), fill: 'rgba(214,204,184,0.34)', stroke: '#c9bfa6', 'stroke-width': 0.65, 'stroke-dasharray': '2 1.5' }, gPlaced);
+      }
+      // Cheek stairs (STAIR-N1 / N2)
+      (inf.cheek_stairs_su || []).forEach(st => {
+        const stx = sx(st.xy[0]), sty = sy(st.xy[1]), sw = st.w_m / B.m_per_su;
+        el('rect', { x: stx - sw/2, y: sty - 1.6, width: sw, height: 3.2, fill: '#ebe2cf', stroke: '#221e17', 'stroke-width': 0.55 }, gPlaced);
+      });
+      // 12.8 m Monumental Central Water-Stair & Twin +4C Geothermal Cascades!
+      if (inf.water_stair) {
+        const ws = inf.water_stair, wSu = ws.width_m / B.m_per_su;
+        const gWS = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(ws.pts_su), fill: 'none', stroke: '#1e1c16', 'stroke-width': (wSu + 2.0).toFixed(1) }, gWS);
+        el('polyline', { points: ptsStr(ws.pts_su), fill: 'none', stroke: '#e6ddc8', 'stroke-width': wSu.toFixed(1) }, gWS);
+        drawStairTreads(ws.pts_su, wSu * 0.68, gWS, true);
+        [-wSu*0.40, wSu*0.40].forEach(off => {
+          const shifted = ws.pts_su.map(p => `${(sx(p[0]) + off).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+          el('polyline', { points: shifted, fill: 'none', stroke: '#35d4e8', 'stroke-width': 1.45 }, gWS);
+        });
+        el('text', { x: sx(481.0), y: sy(198.0) + 1.0, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:2.3px' }, gWS).textContent = 'WATER-STAIR';
+        gWS.addEventListener('click', () => inspect('ASSET #05 · WS-01', ws.name, `Total Width ${ws.width_m} m (${ws.tread_width_m} m Granite Treads + Twin ${ws.cascade_flume_m} m +4°C Flumes)`, ws.note, '#7ef4ff'));
+      }
+      // 7 Civic & 3-Story Residential Blocks on +84.5 m Shelf
+      const shortN = {
+        'N-GUILD': 'GUILDHALL', 'N-ZENITHAR': 'ZENITHAR',
+        'N-RES-W1': 'W-BURGAGE (16 HH)', 'N-RES-W2': 'W-COURT (14 HH)',
+        'N-RES-E1': 'E-ARCADE (16 HH)', 'N-RES-E2': 'E-FACTOR (14 HH)', 'N-RES-E3': 'E-FLATS (18 HH)'
+      };
+      (pa.buildings || []).forEach(b => {
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.7, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.kind === 'guildhall' ? 1.2 : 0.75 }, g);
+        if (bw >= bd) {
+          el('line', { x1: -bw/2 + 1.0, y1: 0, x2: bw/2 - 1.0, y2: 0, stroke: b.roof_hex, 'stroke-width': 1.0 }, g);
+        } else {
+          el('line', { x1: 0, y1: -bd/2 + 1.0, x2: 0, y2: bd/2 - 1.0, stroke: b.roof_hex, 'stroke-width': 1.0 }, g);
+        }
+        el('text', { y: 1.0, class: 'asset-lbl', fill: b.kind === 'guildhall' ? '#fff6cc' : '#eef5f8', style: `font-size:${b.kind === 'guildhall' ? '2.5px' : '2.1px'}` }, g).textContent = shortN[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #05 · ${b.id} (+84.5 m NORTH SHELF)`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Infrastructure:</b> ${b.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.kind === 'guildhall' ? '#ffd875' : '#9df0be'
+        ));
+      });
+      // Fire party walls + SP-06N fountain
+      (inf.fire_party_walls_su || []).forEach(fw => el('line', { x1: sx(fw[0][0]), y1: sy(fw[0][1]), x2: sx(fw[1][0]), y2: sy(fw[1][1]), stroke: '#ff8a65', 'stroke-width': 1.1 }, gPlaced));
+      if (inf.sp_06n) {
+        const gS = el('g', { class: 'node-click', transform: `translate(${sx(inf.sp_06n.xy[0])},${sy(inf.sp_06n.xy[1])})` }, gPlaced);
+        el('circle', { r: 2.0, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gS);
+        el('text', { y: -3.0, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:2.0px' }, gS).textContent = 'SP-06N';
+        gS.addEventListener('click', () => inspect('Layer 2 Upgraded Fountain · SP-06N', 'North Guild Terrace & Zenithar Fountain', `Fed by Castellum C3 (${inf.sp_06n.pressure_bar} bar) · Elev +${inf.sp_06n.z_m} m`, 'Serves all 78 households & Merchants\' Guildhall on the +84.5 m North Guild Terrace with frost-free geothermal potable & fire-suppression water.', '#7ef4ff'));
+      }
+      return;
+    }
+    if (pa.id === 'WR_MKT_04_MarketArcades_WestEast') {
+      const inf = pa.infra || {};
+      // 4.5 m Rear Service Mews (MEWS-W & MEWS-E) drawn cleanly behind the burgage yards!
+      (inf.service_mews_su || []).forEach(m => {
+        const gM = el('g', { class: 'node-click' }, gPlaced);
+        el('polyline', { points: ptsStr(m.pts), fill: 'none', stroke: '#232820', 'stroke-width': 4.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gM);
+        el('polyline', { points: ptsStr(m.pts), fill: 'none', stroke: '#9aa688', 'stroke-width': 3.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.85 }, gM);
+        el('polyline', { points: ptsStr(m.pts), fill: 'none', stroke: '#d8e3be', 'stroke-width': 0.65, 'stroke-dasharray': '2.4 1.6' }, gM);
+        gM.addEventListener('click', () => inspect(`ASSET #04 · ${m.id}`, m.name, '4.5 m Paved Rear Service Lane & Fire-Break', 'Keeps delivery carts, cordwood wagons (Sigurd!), brewhouse keg drays, horse traffic & 03:00 ash/waste barrows completely off the front shopping arcade. Houses Layer 2 SEW-MKT-W / SEW-MKT-E lateral culverts underneath!', '#c9d49c'));
+      });
+      // East Terrace +2.2 m Stone Step-Curb & 3 Dressed Granite Stair Flights
+      if (inf.east_terrace_step_curb_su) {
+        el('polyline', { points: ptsStr(inf.east_terrace_step_curb_su), fill: 'none', stroke: '#1f1c16', 'stroke-width': 2.4 }, gPlaced);
+        el('polyline', { points: ptsStr(inf.east_terrace_step_curb_su), fill: 'none', stroke: '#dcd2be', 'stroke-width': 1.2 }, gPlaced);
+      }
+      (inf.east_terrace_stairs_su || []).forEach(st => {
+        const stx = sx(st.xy[0]), sty = sy(st.xy[1]), sh = st.w_m / B.m_per_su;
+        el('rect', { x: stx - 1.5, y: sty - sh/2, width: 3.0, height: sh, fill: '#ebe2cf', stroke: '#221e17', 'stroke-width': 0.55 }, gPlaced);
+      });
+      // Continuous 3.0 m Covered Timber Arcade Colonnades
+      [...(inf.west_arcade_porch_segments || []), ...(inf.east_arcade_porch_segments || [])].forEach(arc => {
+        el('polygon', { points: ptsStr(arc.pts_su), fill: '#cfa846', 'fill-opacity': 0.86, stroke: '#fff2cf', 'stroke-width': 0.65 }, gPlaced);
+      });
+      // All 13 Commercial Buildings + Rear Work Yards
+      const shortNames = {
+        'W-01': 'CORDW.', 'W-02': 'DRAPER', 'W-03': '#10 BELETHOR',
+        'W-04': 'BAKER', 'W-05': 'CHANDLER', 'W-06': 'TINKER',
+        'E-01': '#8 ARCADIA', 'E-02': 'SCRIBE', 'E-03': 'BARBER',
+        'E-04': '#6 BANNERED MARE', 'E-04B': 'INN YARD', 'E-05': 'COOPER', 'E-06': 'CHEESE'
+      };
+      (pa.buildings || []).forEach(b => {
+        if (b.yard_su) {
+          const yx = sx(b.yard_su[0]), yy = sy(b.yard_su[1]);
+          const yw = b.yard_m[0] / B.m_per_su, yd = b.yard_m[1] / B.m_per_su;
+          el('rect', { x: yx - yw/2, y: yy - yd/2, width: yw, height: yd, rx: 0.5, fill: 'rgba(104,116,88,0.40)', stroke: '#a8b594', 'stroke-width': 0.5, 'stroke-dasharray': '1.6 1.0' }, gPlaced);
+        }
+        const bx = sx(b.world_su[0]), by = sy(b.world_su[1]);
+        const bw = b.w_m / B.m_per_su, bd = b.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${bx},${by})` }, gPlaced);
+        el('rect', { x: -bw/2, y: -bd/2, width: bw, height: bd, rx: 0.6, fill: b.fill_hex, stroke: b.stroke_hex, 'stroke-width': b.named_poi ? 1.15 : 0.7 }, g);
+        // Golden cedar-shingle roof ridge line
+        if (b.id === 'E-04' || b.id === 'E-04B') {
+          el('line', { x1: -bw/2 + 1.0, y1: 0, x2: bw/2 - 1.0, y2: 0, stroke: b.roof_hex, 'stroke-width': 1.1 }, g);
+          if (b.id === 'E-04') el('rect', { x: -1.6, y: -1.6, width: 3.2, height: 3.2, fill: '#3d3024', stroke: '#ffd88a', 'stroke-width': 0.5 }, g);
+        } else {
+          el('line', { x1: 0, y1: -bd/2 + 0.8, x2: 0, y2: bd/2 - 0.8, stroke: b.roof_hex, 'stroke-width': 0.95 }, g);
+        }
+        el('text', { y: 1.0, class: 'asset-lbl', fill: b.named_poi ? '#fff6cc' : '#eef5f8', style: `font-size:${b.named_poi ? '2.5px' : '2.1px'}` }, g).textContent = shortNames[b.id] || b.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #04 · ${b.id} (${b.side.toUpperCase()} ARCADE)`,
+          b.name,
+          `${b.social_tier} · ${b.w_m} × ${b.d_m} × ${b.h_m} m · Elev +${b.z_m} m · UE5 cm: [${b.ue5_cm.join(', ')}]`,
+          `<b>Role &amp; Scale:</b> ${b.role}<br/>${b.yard_lbl ? `<b>Rear Service Yard:</b> ${b.yard_lbl}<br/>` : ''}<br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${b.fab_pack}</span>`,
+          b.named_poi ? '#ffd875' : '#9df0be'
+        ));
+      });
+      // Stone Fire Party-Walls (0.8 m ashlar firewalls)
+      (inf.fire_party_walls_su || []).forEach(fw => {
+        el('line', { x1: sx(fw[0][0]), y1: sy(fw[0][1]), x2: sx(fw[1][0]), y2: sy(fw[1][1]), stroke: '#ff8a65', 'stroke-width': 1.15 }, gPlaced);
+      });
+      // Mews Fire & Courtyard Cisterns (Layer 2 SP-06W & SP-06E!)
+      (inf.mews_cisterns || []).forEach(c => {
+        const gC = el('g', { class: 'node-click', transform: `translate(${sx(c.xy[0])},${sy(c.xy[1])})` }, gPlaced);
+        el('circle', { r: 2.1, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 0.65 }, gC);
+        el('text', { y: -3.2, class: 'asset-lbl', fill: '#7ef4ff', style: 'font-size:2.1px' }, gC).textContent = c.id;
+        gC.addEventListener('click', () => inspect(`Layer 2 Upgraded Cistern · ${c.id}`, c.label, `Fed by Castellum C3 (~2.1 bar) · Elev +${c.z_m} m`, 'Dedicated rear-mews fire suppression & trade water cistern added to Layer 2 so the Master Baker ovens & Bannered Mare horse-stables never crowd the central Market Well.', '#7ef4ff'));
+      });
+      return;
+    }
+    if (pa.id === 'WR_MKT_03_MunicipalAmenities_Ring') {
+      // Underground Well-to-Latrine geothermal flushing drain line (~1.2 L/s -> L2 sewer)
+      const lat = (pa.structures || []).find(s => s.id === 'MKT-LATRINE');
+      if (lat) {
+        const drainLine = el('line', {
+          x1: sx(477.2), y1: sy(143.5), x2: sx(lat.world_su[0]), y2: sy(lat.world_su[1]),
+          stroke: '#35d4e8', 'stroke-width': 1.15, 'stroke-dasharray': '2.4 1.6', opacity: 0.72
+        });
+        gPlaced.insertBefore(drainLine, gPlaced.firstChild);
+      }
+      const shortLabels = {
+        'MKT-WEIGH': 'WEIGH-HOUSE',
+        'MKT-HALL': 'WINTER HALL',
+        'MKT-LATRINE': 'LATRINES',
+        'MKT-VAULTS-W': 'RT-2 ICE VAULTS',
+        'MKT-VAULTS-E': 'RT-2 FIRE & VAULTS',
+        'MKT-SERVICE': 'YD-MKT · CART & COMPOST'
+      };
+      (pa.structures || []).forEach(st => {
+        const cx = sx(st.world_su[0]), cy = sy(st.world_su[1]);
+        const w = st.w_m / B.m_per_su, d = st.d_m / B.m_per_su;
+        const g = el('g', { class: 'node-click', transform: `translate(${cx},${cy})` }, gPlaced);
+        const rg = el('g', { transform: `rotate(${st.rot_deg || 0})` }, g);
+
+        if (st.kind === 'service_yard') {
+          el('rect', { x: -w/2, y: -d/2, width: w, height: d, rx: 1.5, fill: 'rgba(94,99,76,0.62)', stroke: st.stroke_hex, 'stroke-width': 1.0, 'stroke-dasharray': '2.6 1.5' }, rg);
+          // Lean-to cart shed strip along west + compost bays along east
+          el('rect', { x: -w/2 + 1.0, y: -d/2 + 1.0, width: w * 0.36, height: d - 2.0, rx: 0.6, fill: '#6c5a3f', stroke: '#d8c8a2', 'stroke-width': 0.6 }, rg);
+          el('rect', { x: w * 0.14, y: -d/2 + 1.0, width: w * 0.34, height: d - 2.0, rx: 0.6, fill: '#47543c', stroke: '#9fc47e', 'stroke-width': 0.6 }, rg);
+        } else if (st.kind === 'cold_vault') {
+          el('rect', { x: -w/2, y: -d/2, width: w, height: d, rx: 0.8, fill: st.fill_hex, stroke: st.stroke_hex, 'stroke-width': 0.95 }, rg);
+          // 3 recessed arched vault bay openings facing south toward stalls
+          [-w*0.30, 0, w*0.30].forEach(bx => {
+            el('rect', { x: bx - 1.7, y: d/2 - 2.1, width: 3.4, height: 2.1, rx: 0.5, fill: '#192630', stroke: '#9ef4ff', 'stroke-width': 0.55 }, rg);
+          });
+        } else if (st.kind === 'winter_hall') {
+          el('rect', { x: -w/2, y: -d/2, width: w, height: d, rx: 0.8, fill: st.fill_hex, stroke: isWinter ? '#7ef4ff' : st.stroke_hex, 'stroke-width': isWinter ? 1.3 : 1.0 }, rg);
+          // Pitched timber roof ridge & dormer ribs
+          el('line', { x1: -w/2 + 1.0, y1: 0, x2: w/2 - 1.0, y2: 0, stroke: '#ffe7b3', 'stroke-width': 0.9 }, rg);
+          [-w*0.28, 0, w*0.28].forEach(rx => el('line', { x1: rx, y1: -d/2 + 0.6, x2: rx, y2: d/2 - 0.6, stroke: 'rgba(255,235,190,0.45)', 'stroke-width': 0.5 }, rg));
+        } else if (st.kind === 'weigh_house') {
+          el('rect', { x: -w/2, y: -d/2, width: w, height: d, rx: 0.8, fill: st.fill_hex, stroke: st.stroke_hex, 'stroke-width': 1.1 }, rg);
+          el('line', { x1: -w/2 + 0.8, y1: 0, x2: w/2 - 0.8, y2: 0, stroke: '#fff2cf', 'stroke-width': 0.85 }, rg);
+          // Roof Fire-Bell turret dot
+          el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#ffd875', stroke: '#1b160c', 'stroke-width': 0.6 }, rg);
+        } else {
+          // Flushing Latrines (Necessarium)
+          el('rect', { x: -w/2, y: -d/2, width: w, height: d, rx: 0.7, fill: st.fill_hex, stroke: st.stroke_hex, 'stroke-width': 1.0 }, rg);
+          el('line', { x1: -w/2 + 0.8, y1: 0, x2: w/2 - 0.8, y2: 0, stroke: '#7ef4ff', 'stroke-width': 0.9, 'stroke-dasharray': '1.6 1.0' }, rg);
+        }
+
+        const lblY = st.kind === 'cold_vault' ? -d/2 - 1.6 : (st.kind === 'service_yard' ? d/2 + 3.2 : d/2 + 2.8);
+        el('text', { y: lblY, class: 'asset-lbl', fill: st.stroke_hex }, g).textContent = shortLabels[st.id] || st.id;
+        g.addEventListener('click', () => inspect(
+          `ASSET #03 · ${st.id}`,
+          st.name,
+          `${st.w_m} m W × ${st.d_m} m D × ${st.h_m} m H · UE5 cm: [${st.ue5_cm.join(', ')}]`,
+          `<b>Municipal Role:</b> ${st.role}<br/><br/><b>Owned Fab Kitbash:</b> <span style="color:#9df0be">${st.fab_packs}</span>`,
+          st.stroke_hex
+        ));
+      });
+      return;
+    }
+    if (pa.id === 'WR_MKT_02_MarketStalls_Cluster') {
+      const g = el('g', { class: 'node-click' }, gPlaced);
+      // 12 Loredas Market-Day Overflow Cobble Sockets (dashed stone post-sockets!)
+      (pa.overflow_sockets || []).forEach(o => {
+        const ox = sx(o.world_su[0]), oy = sy(o.world_su[1]);
+        const w = o.w_m / B.m_per_su, d = o.d_m / B.m_per_su;
+        el('rect', { x: ox - w/2, y: oy - d/2, width: w, height: d, rx: 0.3, fill: 'rgba(210,198,172,0.16)', stroke: '#b8ae99', 'stroke-width': 0.55, 'stroke-dasharray': '1.0 0.8', opacity: isWinter ? 0.25 : 0.85 }, g);
+      });
+      // 36 Permanent Daily Timber Stalls (in Winter mode, outer 24 fold down & only 12 heated inner stalls stay open!)
+      (pa.stalls || []).forEach(st => {
+        const stx = sx(st.world_su[0]), sty = sy(st.world_su[1]);
+        const w = st.w_m / B.m_per_su, d = st.d_m / B.m_per_su;
+        if (isWinter && !st.winter_active) {
+          el('rect', { x: stx - w/2, y: sty - d/2, width: w, height: d, rx: 0.25, fill: 'rgba(180,196,210,0.22)', stroke: '#7f96a8', 'stroke-width': 0.45, 'stroke-dasharray': '0.9 0.7' }, g);
+        } else {
+          el('rect', { x: stx - w/2, y: sty - d/2, width: w, height: d, rx: 0.3, fill: st.awning_hex, stroke: (isWinter && st.winter_active) ? '#7ef4ff' : '#1b1812', 'stroke-width': (isWinter && st.winter_active) ? 0.75 : 0.55 }, g);
+          el('line', { x1: stx - w*0.2, y1: sty - d/2 + 0.15, x2: stx - w*0.2, y2: sty + d/2 - 0.15, stroke: st.stripe_hex, 'stroke-width': 0.45, opacity: 0.8 }, g);
+          el('line', { x1: stx + w*0.2, y1: sty - d/2 + 0.15, x2: stx + w*0.2, y2: sty + d/2 - 0.15, stroke: st.stripe_hex, 'stroke-width': 0.45, opacity: 0.8 }, g);
+        }
+      });
+      g.addEventListener('click', () => inspect(
+        `PLACED ASSET · ${pa.id}`,
+        pa.name,
+        `36 Daily Stalls (4 × 9 Guild Quadrants) + 12 Loredas Cobble Sockets · 12 Winter Core Stalls`,
+        `<b>Fab Kitbash Recipe:</b> <span style="color:#9df0be">${pa.fab_kitbash_recipe.primary_pack}</span><br/>${pa.fab_kitbash_recipe.kitbash_notes}<br/><br/><b>Quadrants:</b> NW Blue Produce (Carlotta), NE Burgundy Wool/Jewelry (Fralia), SW Ochre Meats/Cheese (Anoriath), SE Forest Housewares. Keeps 12.8 m North Water-Stair sightline &amp; 18 m Ø Well apron 100% open!`,
+        '#ffd875'
+      ));
+      return;
+    }
+
+    const g = el('g', { class: 'node-click', transform: `translate(${px},${py})` }, gPlaced);
+    if (pa.id === 'WR_MKT_01_GreatConduitWell') {
+      const rPod = (pa.footprint_m.podium_dia_m / 2.0) / B.m_per_su;
+      const rCurb = (pa.footprint_m.curb_dia_m / 2.0) / B.m_per_su;
+      const rGrate = rPod * 0.80;
+      el('circle', { r: rPod + 1.4, fill: '#1a1814', 'fill-opacity': 0.55 }, g);
+      el('circle', { r: rPod, fill: '#dfd5bf', stroke: '#221e17', 'stroke-width': 1.2 }, g);
+      el('circle', { r: rGrate, fill: 'none', stroke: '#3c454f', 'stroke-width': 1.3, 'stroke-dasharray': '1.6 1.4' }, g);
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx, dy]) => {
+        el('rect', { x: dx * (rCurb + 0.7) - 0.7, y: dy * (rCurb + 0.7) - 0.7, width: 1.4, height: 1.4, rx: 0.3, fill: '#35d4e8', stroke: '#1e1c18', 'stroke-width': 0.5 }, g);
+        el('line', { x1: dx * rCurb * 0.8, y1: dy * rCurb * 0.8, x2: dx * (rCurb + 0.6), y2: dy * (rCurb + 0.6), stroke: '#d99d43', 'stroke-width': 0.9 }, g);
+      });
+      el('circle', { r: rCurb, fill: '#b0a898', stroke: '#1b1914', 'stroke-width': 0.9 }, g);
+      el('circle', { r: rCurb * 0.66, fill: '#1c4d66', stroke: '#8c99a6', 'stroke-width': 0.7 }, g);
+      el('line', { x1: 0, y1: -rCurb * 1.05, x2: 0, y2: rCurb * 1.05, stroke: '#7c522c', 'stroke-width': 1.3 }, g);
+      el('circle', { r: 0.55, fill: '#ffd875' }, g);
+      el('text', { y: -5.4, class: 'asset-lbl', fill: '#7ef4ff' }, g).textContent = '#01 WELL';
+      g.addEventListener('click', () => inspect(
+        `PLACED ASSET · ${pa.id}`,
+        pa.name,
+        `${pa.landmark_anchor} · Footprint ${pa.footprint_m.podium_dia_m} m Ø × ${pa.footprint_m.height_m} m H · UE5 cm: [${pa.ue5_cm.join(', ')}]`,
+        `<b>Fab Kitbash Recipe:</b> <span style="color:#9df0be">${pa.fab_kitbash_recipe.primary_pack}</span> + <span style="color:#7ef4ff">${pa.fab_kitbash_recipe.secondary_pack}</span><br/>${pa.fab_kitbash_recipe.kitbash_notes}<br/><br/><b>Hydrology &amp; Lore:</b> ${pa.hydrology_and_lore.source}. Serves ${pa.hydrology_and_lore.simultaneous_users} (${pa.hydrology_and_lore.capacity_l_per_day.toLocaleString()} L/d) with a ${pa.hydrology_and_lore.underground_reserve_l.toLocaleString()} L fire vault.`,
+        '#58b882'
+      ));
+    }
+  });
 }
 
 function buildMap() {
@@ -1224,8 +1455,10 @@ function buildMap() {
   // --- LAYER 4 ILLUSTRATED CONVEYANCE INFRASTRUCTURE (HOISTS, TIMBER BOOM, TURNING YARDS, TOLL-BARS, TROUGHS!) ---
   const gInfra = el('g', { id: 'ov-infra', filter: 'url(#castShadow)' }, svg);
 
-  // 4 Heavy Wagon Turning Aprons (True 18-24 m circular stone turnarounds!)
+  // 4 Heavy Wagon Turning Aprons (Hide raw YD-MKT circle once WR_MKT_03 MKT-SERVICE physically replaces it!)
+  const hasMktAmenities = (D.placed_assets || []).some(p => p.id === 'WR_MKT_03_MunicipalAmenities_Ring');
   D.turning_yards.forEach(yd => {
+    if (yd.id === 'YD-MKT' && hasMktAmenities) return;
     const yx = sx(yd.xy[0]), yy = sy(yd.xy[1]), r = (yd.r_m / 2.0) / B.m_per_su + 4.5;
     const g = el('g', { class: 'node-click', transform: `translate(${yx},${yy})` }, gInfra);
     el('circle', { r: r, fill: 'rgba(224,212,188,0.45)', stroke: '#f0b84a', 'stroke-width': 1.8, 'stroke-dasharray': '4 2.5' }, g);
@@ -1283,15 +1516,25 @@ function buildMap() {
     el('rect', { x: tx - 4, y: ty - 2.6, width: 8, height: 5.2, rx: 1, fill: '#35d4e8', stroke: '#fff', 'stroke-width': 1.0 }, gInfra);
   });
 
-  // --- 26 RESERVED LANDMARK ANCHOR FOOTPRINTS (DISCRETE ARCHITECTURAL PLINTHS, ZERO BUILDINGS YET!) ---
+  // --- PLACED PHYSICAL ASSETS (TRUE-SCALE ARCHITECTURAL OVERHEAD PLACEHOLDERS!) ---
+  const gPlaced = el('g', { id: 'ov-placed', filter: 'url(#castShadow)' }, svg);
+  drawPlacedAssets(gPlaced);
+
+  // --- REMAINING LANDMARK ANCHOR POIs (HIDE #5, #10, #8, #6 ONCE PHYSICALLY PLACED!) ---
   const gAnc = el('g', { id: 'ov-anchors' }, svg);
+  const placedNums = new Set();
+  (D.placed_assets || []).forEach(p => {
+    if (p.id === 'WR_MKT_01_GreatConduitWell') placedNums.add(5);
+    (p.replaces_poi_nums || []).forEach(n => placedNums.add(n));
+  });
   D.anchors_26.forEach(a => {
+    if (placedNums.has(a.num)) return;
     const ax = sx(a.xy[0]), ay = sy(a.xy[1]);
     const g = el('g', { class: 'node-click', transform: `translate(${ax},${ay})` }, gAnc);
-    const sz = a.tier === 'A' ? 11 : 7.5;
+    const sz = a.tier === 'A' ? 10 : 7.2;
     el('rect', { x: -sz, y: -sz*0.72, width: sz*2, height: sz*1.44, rx: 2, fill: 'rgba(24,30,36,0.68)', stroke: a.tier === 'A' ? '#7ef4ff' : (a.tier === 'C' ? '#ff9c8f' : '#f0b84a'), 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, g);
     el('text', { y: 2.8, class: 'anc-lbl', fill: a.tier === 'A' ? '#8ff7ff' : (a.tier === 'C' ? '#ffb4a8' : '#ffe099') }, g).textContent = `#${a.num}`;
-    g.addEventListener('click', () => inspect(`Reserved Anchor #${a.num} (Tier ${a.tier})`, a.name, `District ${a.district} · ${a.kind} · Ground +${a.z_m} m`, `${a.anchor_role}<br/><br/><b>Street Rationale:</b> ${a.why}`, '#ffd875'));
+    g.addEventListener('click', () => inspect(`Landmark POI #${a.num} (Tier ${a.tier} — Unplaced)`, a.name, `District ${a.district} · ${a.kind} · Ground +${a.z_m} m`, `${a.anchor_role}<br/><br/><b>Placement Notes:</b> ${a.why}`, '#ffd875'));
   });
 
   renderBottomDiagram();
@@ -1302,35 +1545,31 @@ function renderUE5Panel() {
   const box = document.getElementById('uePanel');
   if (state.mode !== 'ue5') { box.classList.remove('open'); return; }
   box.classList.add('open');
-  const kitRows = D.ue5_kit.map(k => `<tr><td><b style="color:#7ef4ff">${k.module}</b></td><td style="font-family:Consolas,monospace;color:#ffd875">${k.dims_m}</td><td>${k.detail}</td></tr>`).join('');
-  const rdRows = D.roads.slice(0, 12).map(r => `<tr><td style="font-family:Consolas,monospace;color:#9df0be">${r.id}</td><td>${r.w_m} m · ${r.len_m} m</td><td style="color:${r.design_peak_grade_pct<=7.6?'#58b882':'#ffd875'}">${r.design_peak_grade_pct}%</td><td><code>${r.ue5_mat}</code></td></tr>`).join('');
+  const placedRows = (D.placed_assets || []).map(a => `
+    <tr>
+      <td><b style="color:#58b882">${a.id}</b><br/><span style="color:#98a8b2">${a.landmark_anchor}</span></td>
+      <td style="font-family:Consolas,monospace;color:#ffd875">[${a.ue5_cm.join(', ')}]</td>
+      <td><b style="color:#7ef4ff">${a.fab_kitbash_recipe.primary_pack}</b><br/>+ ${a.fab_kitbash_recipe.secondary_pack}</td>
+      <td>${a.fab_kitbash_recipe.kitbash_notes}</td>
+    </tr>`).join('');
+  const fabRows = (D.owned_fab_packs || []).map(p => `
+    <tr>
+      <td><b style="color:#ffd875">${p.name}</b><br/><span style="color:#98a8b2">${p.publisher} · ${p.status.replace(/_/g,' ')}</span></td>
+      <td>${p.best_for}</td>
+    </tr>`).join('');
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px">
-      <h2 style="font-size:14.5px;color:#e8faff">Unreal Engine 5 / Blender Layer 4 Spline &amp; Conveyance Build Kit</h2>
-      <span style="font-size:10px;color:var(--accent);font-weight:700">Exported to pipeline/urban/ue5-layer4/</span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px">
-      <div class="stat-box"><div class="stat-val" style="color:#ffd875">${HM.total_planned_network_km} km</div><div class="stat-lbl">Total Exported UE5 Splines</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:#58b882">≤ 6.8–7.6%</div><div class="stat-lbl">Verified Heavy Freight Grades</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:#7ef4ff">2 Hoists + Boom</div><div class="stat-lbl">73 t/day Mechanical &amp; River Haul</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:#9df0be">RGB Splat Mask</div><div class="stat-lbl">Primary / Collector / Stairs Auto-Mat</div></div>
+      <h2 style="font-size:14.5px;color:#e8faff">Fab-First Asset Library &amp; Layer 4 Placement Manifest</h2>
+      <span style="font-size:10px;color:var(--accent);font-weight:700">Registry: state/asset_library.json</span>
     </div>
     <div class="ue-grid">
       <div>
-        <div class="sec-h" style="margin-top:0;color:var(--cyan)">8 Modular Nanite Conveyance &amp; Street Assets</div>
-        <table class="ue-table"><thead><tr><th>UE5 Static Mesh Module</th><th>Dimensions</th><th>Engineering &amp; Material Cue</th></tr></thead><tbody>${kitRows}</tbody></table>
+        <div class="sec-h" style="margin-top:0;color:var(--green)">Placed Physical Assets (${(D.placed_assets || []).length} Placed on Layer 4)</div>
+        <table class="ue-table"><thead><tr><th>Asset ID &amp; Anchor</th><th>UE5 cm</th><th>Owned Fab Packs</th><th>Kitbash Spec</th></tr></thead><tbody>${placedRows}</tbody></table>
       </div>
       <div>
-        <div class="sec-h" style="margin-top:0;color:var(--green)">Exported Landscape Road Splines (Sample of ${D.roads.length} Routes)</div>
-        <table class="ue-table"><thead><tr><th>Spline ID</th><th>W × Len</th><th>Peak %</th><th>UE5 Material</th></tr></thead><tbody>${rdRows}</tbody></table>
-        <div class="card" style="margin-top:8px;background:#142029;border-color:#2e4a5c">
-          <div style="font-size:9.8px;font-weight:800;color:#7ef4ff;text-transform:uppercase;margin-bottom:3px">Ready-to-Import Layer 4 Files</div>
-          <div style="font-size:10px;color:#d6e7f0;line-height:1.42;font-family:Consolas,monospace">
-            1. Whiterun_L4_Graded_Heightmap_16bit.png<br/>
-            2. Whiterun_L4_RoadMask_RGB.png (R=Primary, G=Collector, B=Stairs)<br/>
-            3. Whiterun_L4_UE5_Splines.json (All ${D.roads.length} splines + hoists + boom in cm!)
-          </div>
-        </div>
+        <div class="sec-h" style="margin-top:0;color:var(--cyan)">Your 8 Owned Fab / Humble Bundle Packs Mapped to Whiterun</div>
+        <table class="ue-table"><thead><tr><th>Owned Fab Pack</th><th>Best Whiterun Kitbash Fit</th></tr></thead><tbody>${fabRows}</tbody></table>
       </div>
     </div>
   `;
@@ -1395,29 +1634,39 @@ function renderBottomDiagram() {
     return;
   }
 
-  blt.textContent = '6.5 m Stone Carriageway Section';
-  bld.innerHTML = 'Shows exact medieval street anatomy: <b>1.0 m raised stone kerbs</b> → <b>recessed stormwater gullies</b> → <b>4.5 m crowned granite cobble &amp; wheel-rut tracks</b> sized for <b>2.2 m ox-wagons</b> over Layer 2 vaulted drains.';
+  blt.textContent = 'Asset #01 · Great Conduit-Well';
+  bld.innerHTML = 'Placed dead-center on <b>#5 Market Square</b>: <b>8.4 m Ø podium</b>, <b>4 bronze spouts (80k L/d)</b>, iron fire-bucket hatch, oak measure beam &amp; <b>25,000 L vault</b> fed by Layer 2 Castellum C3.';
   bsvg.innerHTML = `
     <rect x="0" y="0" width="840" height="146" rx="4" fill="#13191f" stroke="#28353f"/>
-    <!-- Sub-base & Layer 2 Vaulted Sewer Trunk below street -->
-    <rect x="14" y="88" width="812" height="50" fill="#2d343b"/>
-    <path d="M 382 134 L 382 110 A 38 24 0 0 1 458 110 L 458 134 Z" fill="#14232c" stroke="#35d4e8" stroke-width="1.8"/>
-    <text x="420" y="124" fill="#7ef4ff" font-size="8.0" font-weight="800" text-anchor="middle">L2 VAULTED SEWER</text>
-    <!-- Raised 1.0 m Pedestrian Sidewalks / Kerbs -->
-    <rect x="14" y="68" width="160" height="20" fill="#c9bfa8" stroke="#faf4e6" stroke-width="1.5"/>
-    <rect x="666" y="68" width="160" height="20" fill="#c9bfa8" stroke="#faf4e6" stroke-width="1.5"/>
-    <text x="94" y="60" fill="#ffd875" font-size="8.4" font-weight="800" text-anchor="middle">1.0 m RAISED STONE KERB</text>
-    <text x="746" y="60" fill="#ffd875" font-size="8.4" font-weight="800" text-anchor="middle">1.0 m RAISED STONE KERB</text>
-    <!-- Crowned 4.5 m Dressed Granite Carriageway + Twin Storm Gutters -->
-    <path d="M 174 86 Q 420 68 666 86 L 666 94 L 174 94 Z" fill="#e6dcc8" stroke="#211e18" stroke-width="1.6"/>
-    <circle cx="182" cy="86" r="4.5" fill="#35d4e8"/>
-    <circle cx="658" cy="86" r="4.5" fill="#35d4e8"/>
-    <!-- 2.2 m Heavy Ox-Wagon Axle Clearance Box -->
-    <rect x="285" y="24" width="270" height="46" rx="3" fill="rgba(240,184,74,0.16)" stroke="#f0b84a" stroke-width="1.6" stroke-dasharray="5 3"/>
-    <circle cx="315" cy="70" r="12" fill="none" stroke="#ffe099" stroke-width="2.5"/>
-    <circle cx="525" cy="70" r="12" fill="none" stroke="#ffe099" stroke-width="2.5"/>
-    <text x="420" y="42" fill="#fff5de" font-size="9.0" font-weight="800" text-anchor="middle">2.2 m OX-WAGON ENVELOPE (4.5 m CROWNED GRANITE SETTS)</text>
-    <text x="420" y="56" fill="#9df0be" font-size="8.0" font-weight="800" text-anchor="middle">Ribbed non-slip setts on ≤7.6% climbs · Recessed side storm gullies → L2 Drop-Manholes</text>
+    <rect x="10" y="84" width="820" height="56" fill="#2a3138"/>
+    <line x1="10" y1="84" x2="830" y2="84" stroke="#857c6a" stroke-width="1.6"/>
+    <!-- Layer 2 Castellum C3 Feed Pipe -->
+    <rect x="18" y="96" width="272" height="10" fill="#279cc0" stroke="#7ef4ff" stroke-width="1.1"/>
+    <text x="150" y="91" fill="#7ef4ff" font-size="8.0" font-weight="800" text-anchor="middle">L2 CASTELLUM C3 FEED (+6–8°C, 2.4 bar)</text>
+    <!-- 25,000 L Balancing & Fire Vault -->
+    <rect x="290" y="88" width="260" height="48" rx="4" fill="#4f4d47" stroke="#c8bfb0" stroke-width="1.6"/>
+    <rect x="304" y="96" width="232" height="34" fill="#227da0"/>
+    <text x="420" y="117" fill="#e6fbff" font-size="9.2" font-weight="800" text-anchor="middle">25,000 L BALANCING &amp; FIRE VAULT (4.5 m Ø)</text>
+    <!-- Drain to L2 Storm Sewer -->
+    <polyline points="598,82 598,112 710,112" fill="none" stroke="#45b5cc" stroke-width="3.5"/>
+    <path d="M 708 134 L 708 106 A 24 18 0 0 1 756 106 L 756 134 Z" fill="#14232c" stroke="#35d4e8" stroke-width="1.6"/>
+    <text x="732" y="124" fill="#7ef4ff" font-size="7.6" font-weight="800" text-anchor="middle">L2 SEWER</text>
+    <!-- 8.4 m Stepped Podium & 3.2 m Ashlar Well-Curb -->
+    <rect x="200" y="76" width="440" height="8" fill="#d4cab4" stroke="#1e1b16"/>
+    <rect x="336" y="48" width="168" height="28" fill="#9c968b" stroke="#1c1914" stroke-width="1.4"/>
+    <rect x="360" y="48" width="120" height="36" fill="#183e54"/>
+    <rect x="302" y="60" width="34" height="16" fill="#8f897e" stroke="#1e1c18"/>
+    <rect x="504" y="60" width="34" height="16" fill="#8f897e" stroke="#1e1c18"/>
+    <line x1="319" y1="54" x2="319" y2="66" stroke="#35d4e8" stroke-width="3"/>
+    <line x1="521" y1="54" x2="521" y2="66" stroke="#35d4e8" stroke-width="3"/>
+    <rect x="356" y="45" width="128" height="5" fill="#3a424a" stroke="#b8c4cf"/>
+    <!-- Carved Oak Frame -->
+    <rect x="344" y="20" width="10" height="28" fill="#7c522c" stroke="#e8c488"/>
+    <rect x="486" y="20" width="10" height="28" fill="#7c522c" stroke="#e8c488"/>
+    <rect x="334" y="14" width="172" height="9" rx="2" fill="#6b4422" stroke="#f0cc8c"/>
+    <text x="420" y="10" fill="#fff5de" font-size="8.2" font-weight="800" text-anchor="middle">CARVED OAK BEAM + STANDARD MEASURES (+2.82 m)</text>
+    <text x="235" y="62" fill="#ffd875" font-size="8.0" font-weight="800" text-anchor="middle">4× BRONZE SPOUTS</text>
+    <text x="640" y="62" fill="#9df0be" font-size="8.0" font-weight="800" text-anchor="middle">8.4 m Ø PODIUM + IRON DRAIN RING</text>
   `;
 }
 
@@ -1483,13 +1732,24 @@ function renderRightPanels() {
       </div>
     `).join('');
   } else {
-    mh.textContent = '8 Modular UE5 Conveyance Assets';
-    mp.innerHTML = D.ue5_kit.map(k => `
-      <div style="margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid #293640">
-        <div style="display:flex;justify-content:space-between;font-size:10.2px;font-weight:700;color:#7ef4ff"><span>${k.module}</span><span style="color:#ffd875">${k.dims_m}</span></div>
-        <div style="font-size:9.3px;color:#c2d2da;margin-top:1px;line-height:1.28">${k.detail}</div>
-      </div>
-    `).join('');
+    mh.textContent = `Placed Assets (${(D.placed_assets||[]).length}) & Owned Fab Packs (${(D.owned_fab_packs||[]).length})`;
+    const pHtml = (D.placed_assets || []).map(a => {
+      const sz = a.footprint_m.podium_dia_m ? `${a.footprint_m.podium_dia_m} m Ø`
+        : (a.footprint_m.daily_stall_count ? `${a.footprint_m.daily_stall_count}+${a.footprint_m.loredas_overflow_sockets} stalls`
+        : (a.footprint_m.households_added ? `${a.footprint_m.building_count} blks · ${a.footprint_m.households_added} HH`
+        : (a.footprint_m.building_count ? `${a.footprint_m.building_count} bldgs + 2 mews` : `${a.footprint_m.structure_count} structs`)));
+      return `
+      <div style="margin-bottom:5px;padding:5px 7px;background:#16261d;border:1px solid #3c7555;border-radius:5px">
+        <div style="display:flex;justify-content:space-between;font-size:10.0px;font-weight:800;color:#7de0a5"><span>✓ ${a.id}</span><span style="color:#ffd875">${sz}</span></div>
+        <div style="font-size:9.1px;color:#d6e8de;margin-top:2px"><b>Fab:</b> ${a.fab_kitbash_recipe.primary_pack}</div>
+      </div>`;
+    }).join('');
+    const fHtml = (D.owned_fab_packs || []).map(p => `
+      <div style="margin-bottom:4.5px;padding-bottom:3.5px;border-bottom:1px solid #293640">
+        <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#7ef4ff"><span>${p.name}</span><span style="color:#98a8b2;font-size:8.8px">${p.publisher}</span></div>
+        <div style="font-size:9.1px;color:#c2d2da;margin-top:1px;line-height:1.25">${p.best_for}</div>
+      </div>`).join('');
+    mp.innerHTML = pHtml + fHtml;
   }
 }
 
@@ -1514,39 +1774,32 @@ function syncUI() {
   }
   const gRoads = document.getElementById('ov-roads');
   if (gRoads) drawRoadsLayer(gRoads);
+  const gPlaced = document.getElementById('ov-placed');
+  if (gPlaced) drawPlacedAssets(gPlaced);
 
   const leg = document.getElementById('mapLegend');
-  if (state.mode === 'grades') {
+  if (state.mode === 'winter') {
     leg.innerHTML = `
-      <div style="font-size:8.6px;font-weight:800;color:#58b882;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">DEM Grade Audit Key</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#4cc47c"></span> Primary Heavy Freight (≤6.8–7.6% Grade)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#f0b84a"></span> Barbican Switchback &amp; Collectors (7.7–9.4%)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#e85a4a"></span> Pedestrian Stairs Only (15–30%, 0% Carts)</div>
-    `;
-  } else if (state.mode === 'freight') {
-    leg.innerHTML = `
-      <div style="font-size:8.6px;font-weight:800;color:#f2b84b;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Daily Freight &amp; Mechanical Haul Key</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#f2b84b"></span> Heavy Freight Artery (110–165 wagons/day)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#58c4d9"></span> Mid Collector / Pomerium (55–109 veh/day)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#9aa8b0"></span> Local / Funeral / Pre-Dawn Service (&lt;55 veh/d)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> HOIST-1/2 Cliff Cranes (28 t/d) &amp; BOOM-1 (45 t/d)</div>
-    `;
-  } else if (state.mode === 'winter') {
-    leg.innerHTML = `
-      <div style="font-size:8.6px;font-weight:800;color:#7ef4ff;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Winter −15°C Operations Key</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#8ff7ff;border:1px solid #0c3145"></span> Frozen White River Sledge Ice-Road (2.0× Payload)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#ebe2cf;border:1px solid #1d1a14"></span> Plowed Granite Carriageway / Ribbed Ramp</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#35d4e8"></span> +4°C Geothermal Water-Stair Snowmelt Halo</div>
+      <div style="font-size:8.6px;font-weight:800;color:#7ef4ff;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Winter −15°C Site Context Key</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#7eb0ce;border:1px solid #0c3145"></span> Frozen White River Surface (−15°C)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#35d4e8"></span> +4°C Geothermal Gildergreen Snowmelt Halo</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoist POIs (32m/19m) &amp; BOOM-1 Log Boom</div>
+      <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.8);border:1px dashed #f0b84a"></span> 26 Landmark Anchor POIs (#1–#26)</div>
     `;
   } else {
     leg.innerHTML = `
-      <div style="font-size:8.6px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Planned Street &amp; Conveyance Key</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#ebe2cf;border:1.5px solid #1d1a14"></span> 6.5 m Primary Granite Carriageway (Heavy Freight)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#d6cab2;border:1.5px solid #26221a"></span> 4.4 m Cobble Collector &amp; 5 m Pomerium Ring</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#b8c0c9;border:1.5px solid #242a30"></span> 3.8 m Arkay Slate Funeral Lane (#25 → G3)</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#e8e0cf;border:1.5px solid #35d4e8"></span> Stepped Granite Stairs &amp; Central Water Stair</div>
-      <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoists (32m/19m) &amp; 72 m White River Log Boom</div>
-      <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.8);border:1px dashed #f0b84a"></span> 26 Reserved Landmark Anchor Footprints (#1–26)</div>
+      <div style="font-size:8.6px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px">Layer 4 · Physical Assets &amp; POIs Key</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#dfd5bf;border:1.5px solid #58b882"></span> #01 Great Conduit-Well (8.4 m Ø Podium + 4 Spouts)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#4a7fa3;border:1.2px solid #e8dec8"></span> #02 36 Guild Stalls (NW Blue · NE Burg · SW Ochre · SE Grn) + 12 Sockets</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#b88a4a;border:1.2px solid #fff2cf"></span> #03 6 Municipal Amenities (Weigh-House, Winter Hall, Latrines, RT-2 Vaults, Yard)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#a37b42;border:1.2px solid #ffe89e"></span> #04 West/East Commercial Arcades (#10, #8, #6 + 9 Trades) &amp; 4.5 m Mews</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#7f6c52;border:1.2px solid #ffe8a3"></span> #05 +84.5 m North Guild Terrace, 12.8 m Water-Stair &amp; 78 HH (~390 Res)</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#5f6c78;border:1.2px solid #9ef4ff"></span> #06 East Curtain Quarter, #7 Barracks, 6 m Pomerium, ASH-1 &amp; 104 HH</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#9c7e4c;border:1.2px solid #fff0bd"></span> #07 South Wholesale Terrace, 6.4% Paved AVE-SOUTH, Granary &amp; 84 HH</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#ebe2cf;border:1.2px solid #ffae42"></span> #08 Organic Streets, West D7 Stitch (+12 HH = 1,500) &amp; 14 Braziers</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#d6ccb8;border:1.5px solid #1d1a14"></span> Layer 3 Graded Stone Plazas, Walls, Bridges &amp; Barbican</div>
+      <div class="leg-row"><span class="leg-sw" style="background:#8a5d2e;border:1.5px solid #7ef4ff"></span> Cliff Hoist Points (HOIST-1 32m / HOIST-2 19m) &amp; BOOM-1</div>
+      <div class="leg-row"><span class="leg-sw" style="background:rgba(24,30,36,0.85);border:1.4px dashed #7ef4ff"></span> Remaining POIs: Tier A Cyan · <span style="color:#ffe099">B Gold</span> · <span style="color:#ffb4a8">C Coral</span></div>
     `;
   }
 
@@ -1554,6 +1807,7 @@ function syncUI() {
     const g = document.getElementById('ov-' + k);
     if (g) g.style.display = on ? 'inline' : 'none';
     if (k === 'l3walls') { const gt = document.getElementById('ov-l3top'); if (gt) gt.style.display = on ? 'inline' : 'none'; }
+    if (k === 'roads') { const gp = document.getElementById('ov-placed'); if (gp) gp.style.display = on ? 'inline' : 'none'; }
     const cb = document.querySelector(`input[data-ov="${k}"]`);
     if (cb) cb.checked = on;
   }
@@ -1561,7 +1815,7 @@ function syncUI() {
   document.querySelectorAll('#viewBar .btn[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
 
   const mi = MODE_INFO[state.mode];
-  document.getElementById('hudTitle').textContent = `Layer 4 v5.0 · ${mi.title}`;
+  document.getElementById('hudTitle').textContent = `Layer 4 · Physical Assets & Urban Architecture — ${mi.title}`;
   document.getElementById('hudSub').textContent = mi.sub;
 
   renderBottomDiagram();

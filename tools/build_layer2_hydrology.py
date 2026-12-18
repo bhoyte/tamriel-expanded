@@ -147,7 +147,17 @@ def build_layer2() -> dict:
     ext_raw = t["exterior"][iy0:iy1, ix0:ix1].astype(np.float32)
     ext_smooth = gaussian_filter(ext_raw, sigma=2.2)
 
+    l3_h16_path = ROOT / "pipeline" / "urban" / "ue5-layer3" / "Whiterun_L3_Graded_Heightmap_16bit.png"
+    z_l3_m = None
+    if l3_h16_path.exists():
+        h16 = np.array(Image.open(l3_h16_path), dtype=np.float32)
+        z_l3_m = -20.0 + (h16 / 65535.0) * 260.0
+
     def z_at(x: float, y: float) -> float:
+        if z_l3_m is not None:
+            ix = int(np.clip(round(x - X0), 0, z_l3_m.shape[1] - 1))
+            iy = int(np.clip(round(Y1 - y), 0, z_l3_m.shape[0] - 1))
+            return round(float(z_l3_m[iy, ix]), 1)
         ix = int(np.clip(round(x - X0), 0, SPAN_X - 1))
         iy = int(np.clip(round(y - Y0), 0, SPAN_Y - 1))
         return round(float(ext_smooth[iy, ix] * M_PER_SU), 1)
@@ -234,9 +244,9 @@ def build_layer2() -> dict:
     castella = [
         {
             "id": "C1", "name": "C1 · Summit Artesian Head-Tank & Siege Vault",
-            "xy": [590, 545], "ground_z_m": z_at(590, 545), "head_z_m": 158.0,
+            "xy": [590, 545], "ground_z_m": z_at(590, 545), "head_z_m": 166.0,
             "volume_m3": 15000, "inflow_lps": 32.0, "temp_c": 12.0,
-            "role": "Twin open settling basins above vaulted rock-cut siege cisterns (30-day reserve for 10,000 + livestock). Feeds Summit kitchens & drops 32 m to C2 via baffled rock drop-shaft."
+            "role": "Twin open settling basins fed directly at Summit Springhead (+166 m) above vaulted rock-cut siege cisterns (30-day reserve for 10,000 + livestock). Feeds Summit Forecourt (0.93 bar) & drops 40 m to C2 via baffled rock drop-shaft."
         },
         {
             "id": "C2", "name": "C2 · Upper Wind Relay & Healing Castellum",
@@ -259,13 +269,17 @@ def build_layer2() -> dict:
     ]
 
     standpipes_raw = [
-        ("SP-01", "Summit Court & Kitchen Fountain",  "C1", [655, 625], 150.0),
+        ("SP-01", "Summit Court & Kitchen Fountain",  "C1", [625, 588], z_at(625, 588)),
         ("SP-02", "Healing Sanctuary Cistern",        "C2", [425, 385], z_at(425, 385)),
         ("SP-03", "Wind West Terrace Fountain",       "C2", [310, 365], z_at(310, 365)),
         ("SP-04", "Wind East Ridge Fountain",         "C2", [615, 310], z_at(615, 310)),
         ("SP-05", "Wind Central Plaza Tap",           "C2", [415, 295], z_at(415, 295)),
         ("SP-06", "Plains Market Wellhead",           "C3", [477, 144], z_at(477, 144)),
-        ("SP-07", "Plains SE Terrace Standpipe",      "C3", [545,  85], z_at(545,  85)),
+        ("SP-06W", "West Market Mews & Baker's Fire Cistern", "C3", [424, 152], z_at(424, 152)),
+        ("SP-06E", "East Bannered Mare Courtyard Cistern",    "C3", [544, 155], z_at(544, 155)),
+        ("SP-06N", "North Guild Terrace & Zenithar Fountain", "C3", [462, 200], z_at(462, 200)),
+        ("SP-06S", "South Wholesale Dray-Trough & Fire Cistern", "C3", [468, 67], z_at(468, 67)),
+        ("SP-07", "Plains SE Terrace & Courtyard Standpipe", "C3", [545,  85], z_at(545, 85)),
         ("SP-08", "Plains Central Spine Standpipe",   "C3", [385, 115], z_at(385, 115)),
         ("SP-09", "Plains Gate-Ward Standpipe",       "C3", [285, 138], z_at(285, 138)),
         ("SP-10", "Plains SW Quarter Standpipe",      "C3", [340,  40], z_at(340,  40)),
@@ -356,27 +370,54 @@ def build_layer2() -> dict:
         {
             "id": "SEW-N", "name": "Wind District Vaulted Collector",
             "cross_section": "1.0 m × 1.4 m pointed-arch stone vault",
-            "grade_pct": "2.4% (with DM-01 21 m baffled cascade shaft)",
+            "grade_pct": "2.4% (with DM-01 25 m baffled cascade shaft)",
             "velocity_ms": 1.15,
-            "invert_start_m": 111.5, "invert_end_m": 82.0,
+            "invert_start_m": 111.5, "invert_end_m": 75.2,
             "pts": [[345, 385], [415, 355], [465, 240], [485, 140]],
-            "role": "Captures Healing Sanctuary bathhouse effluent & Wind District household wash drains strictly underground, dropping through bedrock Drop-Manhole DM-01 into the Central Market Cloaca—zero contact with the clean Gildergreen basin."
+            "role": "Captures Healing Sanctuary bathhouse effluent & Wind District household wash drains strictly underground, dropping through bedrock Drop-Manhole DM-01 into the Central Market Cloaca (3.3 m below Market cobbles)—zero contact with the clean Gildergreen basin."
         },
         {
             "id": "SEW-C", "name": "Central Market & Shambles Flushing Cloaca",
             "cross_section": "1.4 m × 1.8 m ovoid dressed-stone barrel vault w/ cunette invert",
-            "grade_pct": "2.8% + DM-02 4-Stage 46 m Bluff Cascade Shaft",
+            "grade_pct": "2.8% + DM-02 4-Stage 44 m Bluff Cascade Shaft",
             "velocity_ms": 1.35,
-            "invert_start_m": 82.0, "invert_end_m": 20.0,
+            "invert_start_m": 75.2, "invert_end_m": 18.0,
             "pts": [[485, 140], [498, 65], [512, -20], [545, -110], [575, -170]],
-            "role": "Primary urban sewer trunk beneath the market plaza & provisions apron. Automatically flushed twice daily (05:30 & 21:00) by opening Bronze Sluice FL-01 (14 L/s scour wave), plunging down 4-stage bedrock Drop-Shaft DM-02 at the south cliff."
+            "role": "Primary urban sewer trunk 3.3 m beneath the graded +78.5 m Market Plaza & provisions apron. Automatically flushed twice daily (05:30 & 21:00) by opening Bronze Sluice FL-01 (14 L/s scour wave), plunging down 4-stage bedrock Drop-Shaft DM-02 at the south cliff."
+        },
+        {
+            "id": "SEW-MKT-W", "name": "West Market Arcade & Baker's Mews Lateral Vault",
+            "cross_section": "0.7 m × 1.0 m stone gutter-culvert beneath West Arcade drip-line & MEWS-W",
+            "grade_pct": "2.1% continuous gravity drain into SEW-C",
+            "velocity_ms": 1.05,
+            "invert_start_m": 76.2, "invert_end_m": 67.2,
+            "pts": [[426, 172], [434, 144], [434, 112], [478, 86], [492, 72]],
+            "role": "Captures ~920 m² of West Arcade shingle-roof snowmelt, Master Baker wash-troughs & West Rear Mews runoff—dropping cleanly 3.3 m beneath the +70.5 m South Wholesale Terrace into SEW-C."
+        },
+        {
+            "id": "SEW-MKT-E", "name": "East Arcade, Bannered Mare & Latrine Lateral Vault",
+            "cross_section": "0.8 m × 1.1 m stone flushing culvert beneath East Terrace, MEWS-E & SE Latrines",
+            "grade_pct": "2.4% continuous gravity drain (flushed by 1.2 L/s Well overflow)",
+            "velocity_ms": 1.15,
+            "invert_start_m": 77.6, "invert_end_m": 67.2,
+            "pts": [[544, 170], [544, 144], [512, 118], [500, 115], [496, 86], [492, 72]],
+            "role": "Captures ~950 m² of East Arcade & Bannered Mare roof snowmelt, inn brewhouse/kitchen wash, Arcadia's alchemical sink & the SE Public Latrine flushing stream straight into SEW-C (3.3 m underground)."
+        },
+        {
+            "id": "SEW-MKT-N", "name": "North Guild Terrace & Water-Stair Lateral Vault",
+            "cross_section": "0.7 m × 1.0 m stone drain beneath the +84.5 m Upper Market Shelf",
+            "grade_pct": "2.6% stepped drop behind RT-2 into SEW-C",
+            "velocity_ms": 1.12,
+            "invert_start_m": 81.5, "invert_end_m": 75.2,
+            "pts": [[426, 206], [462, 200], [478, 182], [485, 140]],
+            "role": "Captures Guildhall & Upper Merchant Townhouse roof runoff, Water-Stair splash-drainage & Zenithar fountain overflow cleanly behind RT-2 into SEW-C (2.8–3.3 m underground)."
         },
         {
             "id": "SEW-W", "name": "West Gate-Ward & Smiths' Runoff Trunk",
             "cross_section": "1.1 m × 1.5 m stone culvert w/ Slag & Grit Chamber",
             "grade_pct": "2.5% + DM-03 34 m SW Bluff Drop-Shaft",
             "velocity_ms": 1.20,
-            "invert_start_m": 66.5, "invert_end_m": 20.0,
+            "invert_start_m": 66.5, "invert_end_m": 18.0,
             "pts": [[255, 130], [265, 55], [295, -25], [370, -115], [475, -155], [575, -170]],
             "role": "Drains horse-yard wash, forge quench overflow, and SW burgage storm gutters through a baffled iron-slag & grit settling chamber before dropping to join the Contour Interceptor."
         },
@@ -385,31 +426,40 @@ def build_layer2() -> dict:
             "cross_section": "1.0 m × 1.4 m vaulted stone drain",
             "grade_pct": "3.1% + DM-04 30 m East Escarpment Drop-Shaft",
             "velocity_ms": 1.25,
-            "invert_start_m": 92.5, "invert_end_m": 17.5,
+            "invert_start_m": 77.4, "invert_end_m": 17.5,
             "pts": [[585, 155], [605, 65], [635, -35], [675, -155], [725, -215]],
-            "role": "Carries tavern kitchen wash, cooperage rinse, and eastern storm runoff down DM-04 directly into the Contour Interceptor at MH-02."
+            "role": "Carries tavern kitchen wash, cooperage rinse, and eastern storm runoff 3.2 m beneath the +80.6 m East Curtain Quarter down DM-04 directly into the Contour Interceptor at MH-02."
+        },
+        {
+            "id": "SEW-MKT-EC", "name": "East Curtain Quarter & #7 Barracks Lateral Vault",
+            "cross_section": "0.7 m × 1.0 m stone drain beneath East Curtain workers' courtyards & Barracks",
+            "grade_pct": "2.4% continuous gravity drain into SEW-E",
+            "velocity_ms": 1.12,
+            "invert_start_m": 81.6, "invert_end_m": 74.5,
+            "pts": [[594, 196], [580, 155], [574, 118], [585, 86], [605, 65]],
+            "role": "Captures #7 East Guard Barracks washhouse, East Livery Stable runoff, Porters' Alehouse & workers' courtyard storm grates cleanly into SEW-E (3.0+ m underground)."
         },
         {
             "id": "SEW-INT", "name": "Honningbrew-Protection Contour Interceptor Vault",
-            "cross_section": "1.6 m × 2.0 m dressed-stone trunk (2.5–10 m buried overburden)",
-            "grade_pct": "1.47% continuous self-cleansing gravity grade (625 m)",
-            "velocity_ms": 1.15,
-            "invert_start_m": 20.0, "invert_end_m": 10.8,
+            "cross_section": "1.6 m × 2.0 m dressed-stone trunk (4.5–10 m buried overburden)",
+            "grade_pct": "1.15% continuous self-cleansing gravity grade (625 m)",
+            "velocity_ms": 1.10,
+            "invert_start_m": 18.0, "invert_end_m": 10.8,
             "pts": [[575, -170], [645, -195], [725, -215], [815, -210], [905, -195], [990, -165], [1055, -110]],
-            "role": "Whiterun's civil-engineering crown jewel: intercepts all 4 bluff trunks along a 1.47% rock-cut contour vault NORTH of Whiterun Creek, preventing a single drop of greywater from touching Whiterun Creek or Honningbrew Meadery, daylights at +10.8 m into Downstream Reed Lagoons."
+            "role": "Whiterun's civil-engineering crown jewel: intercepts all bluff trunks along a 1.15% rock-cut contour vault NORTH of Whiterun Creek, preventing a single drop of greywater from touching Whiterun Creek or Honningbrew Meadery, daylights at +10.8 m into Downstream Reed Lagoons."
         },
     ]
 
     sewer_nodes = [
-        {"id": "FL-01", "kind": "flush_sluice", "name": "Market Bronze Flushing Sluice (05:30 & 21:00)", "xy": [485, 140], "ground_m": z_at(485, 140), "invert_m": 82.0,
-         "detail": "Diverts a 14 L/s 15-minute surge wave from the Central Cascade directly down SEW-C twice daily to scour butcher blood, grit, and grease cleanly to the reed lagoons."},
+        {"id": "FL-01", "kind": "flush_sluice", "name": "Market Bronze Flushing Sluice (05:30 & 21:00)", "xy": [485, 140], "ground_m": z_at(485, 140), "invert_m": 75.2,
+         "detail": "Diverts a 14 L/s 15-minute surge wave from the Central Cascade directly down SEW-C (3.3 m beneath +78.5 m Market cobbles) twice daily to scour butcher blood, grit, and grease cleanly to the reed lagoons."},
         {"id": "FL-02", "kind": "flush_sluice", "name": "West Canal Flushing Gate & Slag Trap", "xy": [255, 130], "ground_m": z_at(255, 130), "invert_m": 66.5,
          "detail": "Flushes Smiths' Row & Gate-Ward gutters daily; baffled stone grit-pit traps heavy iron slag & horse-shoe scale before it can choke downstream vaults."},
-        {"id": "DM-01", "kind": "drop_manhole", "name": "Drop-Manhole DM-01 (Wind→Plains · 21 m Baffle)", "xy": [465, 240], "ground_m": z_at(465, 240), "invert_m": 82.6,
+        {"id": "DM-01", "kind": "drop_manhole", "name": "Drop-Manhole DM-01 (Wind→Plains · 25 m Baffle)", "xy": [465, 240], "ground_m": z_at(465, 240), "invert_m": 82.6,
          "detail": "Two-stage rock-cut baffle drop-shaft kills supercritical velocity between the Wind plateau and Plains sewer trunk."},
-        {"id": "DM-02", "kind": "drop_manhole", "name": "Drop-Manhole DM-02 (South Cliff · 46 m 4-Stage Shaft)", "xy": [545, -110], "ground_m": z_at(545, -110), "invert_m": 22.0,
-         "detail": "Four stacked stone cascade chambers (11.5 m per drop) dissipate massive cliff-face kinetic energy so rushing storm surges cannot rip mortar out of the lower interceptor."},
-        {"id": "DM-03", "kind": "drop_manhole", "name": "Drop-Manhole DM-03 (SW Escarpment · 34 m Drop)", "xy": [370, -115], "ground_m": z_at(370, -115), "invert_m": 24.5,
+        {"id": "DM-02", "kind": "drop_manhole", "name": "Drop-Manhole DM-02 (South Cliff · 44 m 4-Stage Shaft)", "xy": [545, -110], "ground_m": z_at(545, -110), "invert_m": 17.2,
+         "detail": "Four stacked stone cascade chambers dissipate massive cliff-face kinetic energy so rushing storm surges cannot rip mortar out of the lower interceptor."},
+        {"id": "DM-03", "kind": "drop_manhole", "name": "Drop-Manhole DM-03 (SW Escarpment · 34 m Drop)", "xy": [370, -115], "ground_m": z_at(370, -115), "invert_m": 19.5,
          "detail": "Stepped stone cascade shaft transitioning SEW-W down the SW bluff skirt with an iron security portcullis grate."},
         {"id": "DM-04", "kind": "drop_manhole", "name": "Drop-Manhole DM-04 (East Terrace · 30 m Drop)", "xy": [635, -35], "ground_m": z_at(635, -35), "invert_m": 29.0,
          "detail": "Steps east tavern & kitchen drains cleanly down the eastern cliff shoulder to meet SEW-INT."},
@@ -990,7 +1040,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="brand">
       <span class="tag">Layer 2 v2.1 · Water, Sewers &amp; Waste</span>
       <h1>Whiterun · Infrastructure &amp; Script Studio</h1>
-      <span class="sub">32 L/s Spring · 4 Castella · 5 Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
+      <span class="sub">32 L/s Spring · 4 Castella · 17 Standpipes · 9 Vaulted Sewers · 41 t/d Waste · 1× vs. 5.54× Scale Lab</span>
     </div>
     <div class="bar-group" id="viewBar">
       <button class="btn active" data-view="valley">Full Watershed</button>
@@ -1011,7 +1061,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="sec-h">Layer 2 Engineering Modes</div>
     <button class="mode-btn active" data-mode="master">
       <div class="m-t">1 · Master Watershed &amp; 4 Circuits</div>
-      <div class="m-d">32 L/s spring, 4 Castella, 13 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
+      <div class="m-d">32 L/s spring, 4 Castella, 17 standpipes, twin cascades &amp; 49.1 kW Mill-Leat.</div>
     </button>
     <button class="mode-btn" data-mode="quality">
       <div class="m-t">2 · Water Quality Governance (4-Tier)</div>
@@ -1031,7 +1081,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </button>
     <button class="mode-btn sewer-mode" data-mode="sewers">
       <div class="m-t" style="color:#f5a6e0">6 · Sub-Surface Vaulted Sewers (X-Ray)</div>
-      <div class="m-d">5 stone trunks, 4 bedrock drop-manholes (DM-01..04), twice-daily flushing sluices &amp; Honningbrew-safe contour interceptor.</div>
+      <div class="m-d">9 vaulted stone trunks/laterals, 4 bedrock drop-manholes (DM-01..04), twice-daily flushing sluices &amp; Honningbrew-safe contour interceptor.</div>
     </button>
     <button class="mode-btn sewer-mode" data-mode="waste">
       <div class="m-t" style="color:#f5b76e">7 · Municipal Waste &amp; Circular Economy</div>
@@ -1044,7 +1094,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="sec-h">Infrastructure Overlays</div>
     <label class="chk-row"><input type="checkbox" checked data-ov="contours" /> Layer 1 Contours &amp; Bluff Rim</label>
-    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 13 Standpipes</label>
+    <label class="chk-row"><input type="checkbox" checked data-ov="potable" /> Sealed Potable Mains &amp; 17 Standpipes</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="cascades" /> Open Cascades, Forked Creek &amp; Hydropower</label>
     <label class="chk-row"><input type="checkbox" checked data-ov="sewerNet" /> Sub-Surface Sewer Vaults &amp; Drop-Manholes</label>
     <label class="chk-row"><input type="checkbox" data-ov="wasteNet" /> 5-Stream Waste Facilities &amp; Gong-Farmer Routes</label>
@@ -1645,7 +1695,7 @@ function renderRightPanels() {
   const mh = document.getElementById('rightModeH');
 
   if (state.mode === 'sewers') {
-    mh.textContent = '5 Vaulted Sewer Trunks (Verified Gravity)';
+    mh.textContent = '9 Vaulted Sewer Trunks & Laterals (Verified Gravity)';
     mp.innerHTML = SEW.trunks.map(t => `
       <div style="margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #293640">
         <div style="display:flex;justify-content:space-between;font-size:10.8px;font-weight:700;color:#f5a6e0"><span>${t.id} · ${t.name.split(' ')[0]}</span><span>inv ${t.invert_start_m}→${t.invert_end_m}m</span></div>

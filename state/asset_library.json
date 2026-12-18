@@ -1,0 +1,4011 @@
+{
+  "version": "1.1-whiterun-asset-library-fab-first",
+  "updated": "2026-12-17",
+  "workflow_rule": "Fab-First Kitbashing: map every architectural asset to owned Fab/Humble Bundle packs first; only model custom hero geometry where no pack fits. Keep overhead placeholders lightweight and true-scale on Layer 4.",
+  "owned_fab_packs": [
+    {
+      "id": "FAB_LAYA_CITY",
+      "name": "Medieval Fantasy City Kit",
+      "publisher": "LAYA DESIGN",
+      "status": "on_disk_1.13GB",
+      "best_for": "Plains & Wind District townhouses, #5 Market Square cobbles & striped stalls, #10 Belethor Arcade, #8 Arcadia, #6 Bannered Mare courtyard wings, #12 Breezehome Row, barrels/crates/awnings."
+    },
+    {
+      "id": "FAB_LAYA_SEWERS",
+      "name": "Sewers Modular Kit",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "Layer 2 vaulted stone sewers, Drop-Manholes (DM-01..04), Great Conduit-Well 25,000 L underground balancing vault & iron grates, Dragonsreach C1 cistern (and future Riften!)."
+    },
+    {
+      "id": "FAB_LAYA_WINDMILLS",
+      "name": "Old Windmills Modular",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "SE Windmill Ridge grain mills, Pelagia & Battle-Born farmstead mills."
+    },
+    {
+      "id": "FAB_LAYA_TEMPLE",
+      "name": "Abandoned Temple",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "Temple of Kynareth (#15) columned sanctuary & cloister, North Cold-Cliff Chapel of Arkay (#25)."
+    },
+    {
+      "id": "FAB_MACBRY_FORGE",
+      "name": "Modular Legendary Forge",
+      "publisher": "Macbry",
+      "status": "in_library",
+      "best_for": "Skyforge & Underforge (#19) monumental stonework/hearths, Warmaiden's (#13) industrial forge accents."
+    },
+    {
+      "id": "FAB_LAYA_RUINS",
+      "name": "Fantasy Ruins",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "2E Ruined Outer Bailey crumbling stone wall stubs, collapsed towers & mossy foundations."
+    },
+    {
+      "id": "FAB_LAYA_FOREST",
+      "name": "Fantasy Forest Village Kit",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "Extramural D10 Stables & D11 Southbridge timber-and-thatch cottages, DOCK-1 White River sawpit sheds & timber hoardings."
+    },
+    {
+      "id": "FAB_LAYA_CAVE",
+      "name": "Medieval Fantasy Cave Camp",
+      "publisher": "LAYA DESIGN",
+      "status": "in_library",
+      "best_for": "Underforge cavern interior, North Cliff Quarry extraction face & mining camps."
+    }
+  ],
+  "assets": [
+    {
+      "id": "WR_MKT_01_GreatConduitWell",
+      "name": "The Great Conduit-Well of Whiterun (SP-06)",
+      "landmark_anchor": "#5 \u00b7 Grand Market Square (Centerpiece)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        477.2,
+        143.5
+      ],
+      "world_m": [
+        572.6,
+        172.2,
+        78.5
+      ],
+      "ue5_cm": [
+        57260,
+        17220,
+        7850
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "circle",
+        "podium_dia_m": 8.4,
+        "curb_dia_m": 3.2,
+        "vault_dia_m": 4.5,
+        "height_m": 2.82
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN)",
+        "secondary_pack": "Sewers Modular Kit (LAYA DESIGN)",
+        "kitbash_notes": "Use Medieval Fantasy City Kit circular cobble/stone well plinth & oak posts/beams as base; pair with Sewers Modular Kit iron floor grate (central fire-bucket hatch + 0.35 m perimeter drain ring) and subterranean vaulted stone chamber (25,000 L vault); add 4 bronze spout nozzles & 4 curved stone troughs around the 3.2 m drum."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_01_GreatConduitWell_Preview.html",
+      "hydrology_and_lore": {
+        "source": "Layer 2 Castellum C3 (+102 m Gildergreen) gravity-fed pressurized conduit (~2.4 bar, +6-8C geothermal water)",
+        "capacity_l_per_day": 80000,
+        "simultaneous_users": "4-6 people filling buckets in 10 seconds at 4 bronze horse-head spouts",
+        "underground_reserve_l": 25000,
+        "fire_fighting_role": "Central barred iron grate unlocks to dip 40 L leather fire-buckets directly from the 25,000 L balancing vault",
+        "winter_behavior": "Continuous +6-8C geothermal flow prevents freeze-up at -15C, creating a steaming winter market beacon",
+        "cultural_meaning": "Preserves the First-Era Founding Well ('the Market Stone') where trade oaths are sworn + carries the Jarl's bronze standard bushel & weight measures"
+      }
+    },
+    {
+      "id": "WR_MKT_02_MarketStalls_Cluster",
+      "name": "Grand Market Open-Air Stalls (36 Daily + 12 Loredas Pitches)",
+      "landmark_anchor": "#5 \u00b7 Grand Market Square (4 Guild Quadrants)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        477.2,
+        143.5
+      ],
+      "world_m": [
+        572.6,
+        172.2,
+        76.5
+      ],
+      "ue5_cm": [
+        57264,
+        17220,
+        7650
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "quadrant_cluster",
+        "daily_stall_count": 36,
+        "loredas_overflow_sockets": 12,
+        "winter_heated_core_count": 12,
+        "single_stall_m": [
+          3.2,
+          2.2,
+          2.7
+        ],
+        "outer_daily_span_m": [
+          33.6,
+          34.6
+        ],
+        "outer_peak_span_m": [
+          33.6,
+          43.4
+        ],
+        "well_clear_apron_dia_m": 18.0,
+        "north_sightline_corridor_m": 12.8,
+        "east_west_corridor_m": 11.0,
+        "customer_aisle_m": 3.6,
+        "rear_service_alley_m": 1.6
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "None (100% covered by owned Fab pack!)",
+        "kitbash_notes": "Spawn 2-3 wooden market stall prefabs from Medieval Fantasy City Kit (3.2 x 2.2 x 2.7 m) with barrels, crates, grain sacks & wicker baskets; apply 4 cloth awning Material Instances (Whiterun Blue NW, Burgundy NE, Ochre SW, Forest Linen SE); recess 12 outer square stone post-sockets in the cobbles for Loredas farm overflow."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_02_MarketStalls_Spec.html",
+      "quadrants": [
+        {
+          "id": "Q-NW",
+          "name": "NW \u00b7 Produce, Bread & Herbs (Carlotta's Row)",
+          "sx": -1,
+          "sy": 1,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue",
+          "logic": "Wind-sheltered leeward of #10 Belethor's Arcade, sunlit SSE face, steps from West/G4 approach."
+        },
+        {
+          "id": "Q-NE",
+          "name": "NE \u00b7 Fine Wool, Jewelry & Imports (Fralia's Row)",
+          "sx": 1,
+          "sy": 1,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream",
+          "logic": "Greets Wind District nobles stepping down G5 Water Stair & guests exiting #6 Bannered Mare."
+        },
+        {
+          "id": "Q-SW",
+          "name": "SW \u00b7 Dressed Meats, Venison, Fish & Cheese (Anoriath's Row)",
+          "sx": -1,
+          "sy": -1,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust",
+          "logic": "Closest to YD-MKT unloading bay & storm-drain washdown slope; downwind of cloth & inn benches."
+        },
+        {
+          "id": "Q-SE",
+          "name": "SE \u00b7 Pottery, Leather, Baskets & Ironware",
+          "sx": 1,
+          "sy": -1,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen",
+          "logic": "Downwind durable household-goods quadrant linking #8 Arcadia's Corner to #6 Bannered Mare."
+        }
+      ],
+      "stalls": [
+        {
+          "id": "Q-NW-R1C1",
+          "quadrant": "Q-NW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": 6.6,
+          "world_su": [
+            470.53,
+            149.0
+          ],
+          "ue5_cm": [
+            56464,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R1C2",
+          "quadrant": "Q-NW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": 6.6,
+          "world_su": [
+            467.53,
+            149.0
+          ],
+          "ue5_cm": [
+            56104,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R1C3",
+          "quadrant": "Q-NW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": 6.6,
+          "world_su": [
+            464.53,
+            149.0
+          ],
+          "ue5_cm": [
+            55744,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R2C1",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": 10.4,
+          "world_su": [
+            470.53,
+            152.17
+          ],
+          "ue5_cm": [
+            56464,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R2C2",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": 10.4,
+          "world_su": [
+            467.53,
+            152.17
+          ],
+          "ue5_cm": [
+            56104,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R2C3",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": 10.4,
+          "world_su": [
+            464.53,
+            152.17
+          ],
+          "ue5_cm": [
+            55744,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R3C1",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": 16.2,
+          "world_su": [
+            470.53,
+            157.0
+          ],
+          "ue5_cm": [
+            56464,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R3C2",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": 16.2,
+          "world_su": [
+            467.53,
+            157.0
+          ],
+          "ue5_cm": [
+            56104,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NW-R3C3",
+          "quadrant": "Q-NW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": 16.2,
+          "world_su": [
+            464.53,
+            157.0
+          ],
+          "ue5_cm": [
+            55744,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#4a7fa3",
+          "stripe_hex": "#e8dec8",
+          "fab_tint": "MI_StallAwning_WhiterunBlue"
+        },
+        {
+          "id": "Q-NE-R1C1",
+          "quadrant": "Q-NE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": 6.6,
+          "world_su": [
+            483.87,
+            149.0
+          ],
+          "ue5_cm": [
+            58064,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R1C2",
+          "quadrant": "Q-NE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": 6.6,
+          "world_su": [
+            486.87,
+            149.0
+          ],
+          "ue5_cm": [
+            58424,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R1C3",
+          "quadrant": "Q-NE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": 6.6,
+          "world_su": [
+            489.87,
+            149.0
+          ],
+          "ue5_cm": [
+            58784,
+            17880,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R2C1",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": 10.4,
+          "world_su": [
+            483.87,
+            152.17
+          ],
+          "ue5_cm": [
+            58064,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R2C2",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": 10.4,
+          "world_su": [
+            486.87,
+            152.17
+          ],
+          "ue5_cm": [
+            58424,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R2C3",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": 10.4,
+          "world_su": [
+            489.87,
+            152.17
+          ],
+          "ue5_cm": [
+            58784,
+            18260,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R3C1",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": 16.2,
+          "world_su": [
+            483.87,
+            157.0
+          ],
+          "ue5_cm": [
+            58064,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R3C2",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": 16.2,
+          "world_su": [
+            486.87,
+            157.0
+          ],
+          "ue5_cm": [
+            58424,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-NE-R3C3",
+          "quadrant": "Q-NE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": 16.2,
+          "world_su": [
+            489.87,
+            157.0
+          ],
+          "ue5_cm": [
+            58784,
+            18840,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#9c4242",
+          "stripe_hex": "#eadcc4",
+          "fab_tint": "MI_StallAwning_BurgundyCream"
+        },
+        {
+          "id": "Q-SW-R1C1",
+          "quadrant": "Q-SW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": -6.6,
+          "world_su": [
+            470.53,
+            138.0
+          ],
+          "ue5_cm": [
+            56464,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R1C2",
+          "quadrant": "Q-SW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": -6.6,
+          "world_su": [
+            467.53,
+            138.0
+          ],
+          "ue5_cm": [
+            56104,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R1C3",
+          "quadrant": "Q-SW",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": -6.6,
+          "world_su": [
+            464.53,
+            138.0
+          ],
+          "ue5_cm": [
+            55744,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R2C1",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": -10.4,
+          "world_su": [
+            470.53,
+            134.83
+          ],
+          "ue5_cm": [
+            56464,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R2C2",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": -10.4,
+          "world_su": [
+            467.53,
+            134.83
+          ],
+          "ue5_cm": [
+            56104,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R2C3",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": -10.4,
+          "world_su": [
+            464.53,
+            134.83
+          ],
+          "ue5_cm": [
+            55744,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R3C1",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -8.0,
+          "dy_m": -16.2,
+          "world_su": [
+            470.53,
+            130.0
+          ],
+          "ue5_cm": [
+            56464,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R3C2",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -11.6,
+          "dy_m": -16.2,
+          "world_su": [
+            467.53,
+            130.0
+          ],
+          "ue5_cm": [
+            56104,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SW-R3C3",
+          "quadrant": "Q-SW",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": -15.2,
+          "dy_m": -16.2,
+          "world_su": [
+            464.53,
+            130.0
+          ],
+          "ue5_cm": [
+            55744,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#b86b35",
+          "stripe_hex": "#e3cfa8",
+          "fab_tint": "MI_StallAwning_OchreRust"
+        },
+        {
+          "id": "Q-SE-R1C1",
+          "quadrant": "Q-SE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": -6.6,
+          "world_su": [
+            483.87,
+            138.0
+          ],
+          "ue5_cm": [
+            58064,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R1C2",
+          "quadrant": "Q-SE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": -6.6,
+          "world_su": [
+            486.87,
+            138.0
+          ],
+          "ue5_cm": [
+            58424,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R1C3",
+          "quadrant": "Q-SE",
+          "winter_active": true,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": -6.6,
+          "world_su": [
+            489.87,
+            138.0
+          ],
+          "ue5_cm": [
+            58784,
+            16560,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R2C1",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": -10.4,
+          "world_su": [
+            483.87,
+            134.83
+          ],
+          "ue5_cm": [
+            58064,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R2C2",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": -10.4,
+          "world_su": [
+            486.87,
+            134.83
+          ],
+          "ue5_cm": [
+            58424,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R2C3",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": -10.4,
+          "world_su": [
+            489.87,
+            134.83
+          ],
+          "ue5_cm": [
+            58784,
+            16180,
+            7650
+          ],
+          "rot_deg": 180.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R3C1",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 8.0,
+          "dy_m": -16.2,
+          "world_su": [
+            483.87,
+            130.0
+          ],
+          "ue5_cm": [
+            58064,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R3C2",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 11.6,
+          "dy_m": -16.2,
+          "world_su": [
+            486.87,
+            130.0
+          ],
+          "ue5_cm": [
+            58424,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        },
+        {
+          "id": "Q-SE-R3C3",
+          "quadrant": "Q-SE",
+          "winter_active": false,
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "h_m": 2.7,
+          "dx_m": 15.2,
+          "dy_m": -16.2,
+          "world_su": [
+            489.87,
+            130.0
+          ],
+          "ue5_cm": [
+            58784,
+            15600,
+            7650
+          ],
+          "rot_deg": 0.0,
+          "awning_hex": "#547858",
+          "stripe_hex": "#dfd5be",
+          "fab_tint": "MI_StallAwning_ForestLinen"
+        }
+      ],
+      "overflow_sockets": [
+        {
+          "id": "Q-NW-OVF1",
+          "quadrant": "Q-NW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -8.0,
+          "dy_m": 20.6,
+          "world_su": [
+            470.53,
+            160.67
+          ],
+          "ue5_cm": [
+            56464,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-NW-OVF2",
+          "quadrant": "Q-NW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -11.6,
+          "dy_m": 20.6,
+          "world_su": [
+            467.53,
+            160.67
+          ],
+          "ue5_cm": [
+            56104,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-NW-OVF3",
+          "quadrant": "Q-NW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -15.2,
+          "dy_m": 20.6,
+          "world_su": [
+            464.53,
+            160.67
+          ],
+          "ue5_cm": [
+            55744,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-NE-OVF1",
+          "quadrant": "Q-NE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 8.0,
+          "dy_m": 20.6,
+          "world_su": [
+            483.87,
+            160.67
+          ],
+          "ue5_cm": [
+            58064,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-NE-OVF2",
+          "quadrant": "Q-NE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 11.6,
+          "dy_m": 20.6,
+          "world_su": [
+            486.87,
+            160.67
+          ],
+          "ue5_cm": [
+            58424,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-NE-OVF3",
+          "quadrant": "Q-NE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 15.2,
+          "dy_m": 20.6,
+          "world_su": [
+            489.87,
+            160.67
+          ],
+          "ue5_cm": [
+            58784,
+            19280,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SW-OVF1",
+          "quadrant": "Q-SW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -8.0,
+          "dy_m": -20.6,
+          "world_su": [
+            470.53,
+            126.33
+          ],
+          "ue5_cm": [
+            56464,
+            15160,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SW-OVF2",
+          "quadrant": "Q-SW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -11.6,
+          "dy_m": -20.6,
+          "world_su": [
+            467.53,
+            126.33
+          ],
+          "ue5_cm": [
+            56104,
+            15160,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SW-OVF3",
+          "quadrant": "Q-SW",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": -15.2,
+          "dy_m": -20.6,
+          "world_su": [
+            464.53,
+            126.33
+          ],
+          "ue5_cm": [
+            55744,
+            15160,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SE-OVF1",
+          "quadrant": "Q-SE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 8.0,
+          "dy_m": -20.6,
+          "world_su": [
+            483.87,
+            126.33
+          ],
+          "ue5_cm": [
+            58064,
+            15160,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SE-OVF2",
+          "quadrant": "Q-SE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 11.6,
+          "dy_m": -20.6,
+          "world_su": [
+            486.87,
+            126.33
+          ],
+          "ue5_cm": [
+            58424,
+            15160,
+            7650
+          ]
+        },
+        {
+          "id": "Q-SE-OVF3",
+          "quadrant": "Q-SE",
+          "w_m": 3.2,
+          "d_m": 2.2,
+          "dx_m": 15.2,
+          "dy_m": -20.6,
+          "world_su": [
+            489.87,
+            126.33
+          ],
+          "ue5_cm": [
+            58784,
+            15160,
+            7650
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WR_MKT_04_MarketArcades_WestEast",
+      "name": "West & East Market-Edge Commercial Arcades (12 Burgage Plots, Bannered Mare & Service Mews)",
+      "landmark_anchor": "#5 Market Flanks (Places #10 Belethor, #8 Arcadia & #6 Bannered Mare inside real burgage rows!)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "replaces_poi_nums": [
+        10,
+        8,
+        6
+      ],
+      "world_su": [
+        477.2,
+        143.5
+      ],
+      "world_m": [
+        572.6,
+        172.2,
+        78.4
+      ],
+      "ue5_cm": [
+        57264,
+        17220,
+        7840
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "west_east_commercial_arcades",
+        "building_count": 13,
+        "arcade_porch_depth_m": 3.0,
+        "service_mews_width_m": 4.5,
+        "east_terrace_step_m": 2.2,
+        "roof_catchment_m2": 1870,
+        "layer2_upgrades": [
+          "SP-06W",
+          "SP-06E",
+          "SEW-MKT-W",
+          "SEW-MKT-E"
+        ],
+        "layer3_upgrades": [
+          "PAD-MKT-CORE (1.5% washdown bench)",
+          "PAD-MKT-EAST (+80.6 m stepped terrace)"
+        ]
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit (LAYA DESIGN \u00b7 In library)",
+        "kitbash_notes": "Assemble 12 burgage timber-framed shop modules & Bannered Mare hall/stable courtyard from Medieval Fantasy City Kit with golden scalloped shingle Material Instance, continuous 3.0 m timber arcade colonnade beams, 0.8 m stone fire party-walls, stone terrace steps & Sewers Modular Kit lateral drip-grates/cistern vaults."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_04_MarketArcades_Spec.html",
+      "buildings": [
+        {
+          "id": "W-01",
+          "side": "west",
+          "named_poi": null,
+          "name": "Cordwainer, Bootmaker & Harness Saddler",
+          "social_tier": "Ordinary Guild Craftsman (1-Bay Burgage)",
+          "world_su": [
+            441.0,
+            117.0
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.4,
+          "z_m": 78.4,
+          "fill_hex": "#7f6348",
+          "stroke_hex": "#e8d8b8",
+          "roof_hex": "#a88d42",
+          "yard_su": [
+            432.5,
+            117.0
+          ],
+          "yard_m": [
+            6.5,
+            8.6
+          ],
+          "yard_lbl": "Leather-curing shed",
+          "role": "Repairs caravan harnesses, market pack-straps & winter boots right across from the Covered Winter Market Hall. Rear shed opens onto MEWS-W.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay timber burgage + golden shingle roof + 3 m front arcade module)",
+          "world_m": [
+            529.2,
+            140.4,
+            78.4
+          ],
+          "ue5_cm": [
+            52920,
+            14040,
+            7840
+          ]
+        },
+        {
+          "id": "W-02",
+          "side": "west",
+          "named_poi": null,
+          "name": "Draper, Tundra Wool-Clothier & Linen-Weaver",
+          "social_tier": "Ordinary Guild Merchant (1-Bay Burgage)",
+          "world_su": [
+            441.0,
+            125.4
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.6,
+          "z_m": 78.4,
+          "fill_hex": "#855b4b",
+          "stroke_hex": "#e8d8b8",
+          "roof_hex": "#a88d42",
+          "yard_su": [
+            432.5,
+            125.4
+          ],
+          "yard_m": [
+            6.5,
+            8.6
+          ],
+          "yard_lbl": "Wool drying frames",
+          "role": "Sells heavy Whiterun tundra woolens, cloaks & stall sailcloth; shares a 0.8 m stone fire party-wall with Belethor's to the north.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay half-timbered shop + cloth bolt props + covered porch)",
+          "world_m": [
+            529.2,
+            150.5,
+            78.4
+          ],
+          "ue5_cm": [
+            52920,
+            15048,
+            7840
+          ]
+        },
+        {
+          "id": "W-03",
+          "side": "west",
+          "named_poi": 10,
+          "name": "#10 Belethor's General Goods (Pawn & General Trader)",
+          "social_tier": "Mid-Tier Single-Merchant Trader (NOT a Magnate!)",
+          "world_su": [
+            441.0,
+            134.2
+          ],
+          "w_m": 12.0,
+          "d_m": 10.6,
+          "h_m": 8.8,
+          "z_m": 78.4,
+          "fill_hex": "#a37b42",
+          "stroke_hex": "#ffe89e",
+          "roof_hex": "#cfa846",
+          "yard_su": [
+            432.5,
+            134.2
+          ],
+          "yard_m": [
+            6.5,
+            9.2
+          ],
+          "yard_lbl": "Sigurd's firewood yard",
+          "role": "Iconic 4-dormer golden-shingle facade, 3.0 m covered timber arcade w/ dragon-knotwork brackets, whitewashed triple-lancet frieze & iron street brazier. Scaled honestly to a 1-man + 1-assistant (Sigurd) pawn/general shop on the West Gate corner!",
+          "fab_pack": "Medieval Fantasy City Kit (4-dormer hero burgage variant + wooden crates/barrels + chopping block yard)",
+          "world_m": [
+            529.2,
+            161.0,
+            78.4
+          ],
+          "ue5_cm": [
+            52920,
+            16104,
+            7840
+          ]
+        },
+        {
+          "id": "W-04",
+          "side": "west",
+          "named_poi": null,
+          "name": "Master Baker & Communal Bread-Oven House",
+          "social_tier": "Essential Civic Craft Utility (10k-City Anchor)",
+          "world_su": [
+            440.5,
+            150.4
+          ],
+          "w_m": 13.2,
+          "d_m": 11.5,
+          "h_m": 9.4,
+          "z_m": 78.4,
+          "fill_hex": "#96583e",
+          "stroke_hex": "#ffd4a8",
+          "roof_hex": "#997d3b",
+          "yard_su": [
+            431.5,
+            150.4
+          ],
+          "yard_m": [
+            7.0,
+            10.0
+          ],
+          "yard_lbl": "Cordwood & ash vault (SP-06W)",
+          "role": "Thick stone masonry rear oven-bank & tall spark-arrester chimney baking ~1,200 loaves/day (plus communal dough-baking for households). Directly backed by Layer 2 SP-06W Baker's Fire Cistern on MEWS-W!",
+          "fab_pack": "Medieval Fantasy City Kit (stone-base bakehouse + tall stone chimney stack) + Sewers Modular Kit (ash/drain pit)",
+          "world_m": [
+            528.6,
+            180.5,
+            78.4
+          ],
+          "ue5_cm": [
+            52860,
+            18048,
+            7840
+          ]
+        },
+        {
+          "id": "W-05",
+          "side": "west",
+          "named_poi": null,
+          "name": "Tallow-Chandler, Oil-Press & Rope-Maker",
+          "social_tier": "Ordinary Guild Craftsman (1-Bay Burgage)",
+          "world_su": [
+            441.0,
+            159.8
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.4,
+          "z_m": 78.4,
+          "fill_hex": "#7c6b4d",
+          "stroke_hex": "#e8d8b8",
+          "roof_hex": "#a88d42",
+          "yard_su": [
+            432.5,
+            159.8
+          ],
+          "yard_m": [
+            6.5,
+            8.6
+          ],
+          "yard_lbl": "Wax-dipping shed",
+          "role": "Produces beeswax & tallow candles, lantern oil, and hemp cordage for market stalls and Dragonsreach/Skyforge cliff hoists.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay timber shop + covered arcade + rear lean-to)",
+          "world_m": [
+            529.2,
+            191.8,
+            78.4
+          ],
+          "ue5_cm": [
+            52920,
+            19176,
+            7840
+          ]
+        },
+        {
+          "id": "W-06",
+          "side": "west",
+          "named_poi": null,
+          "name": "Tinker, Pewterer & Brass Scale-Maker",
+          "social_tier": "Ordinary Guild Craftsman (1-Bay Burgage)",
+          "world_su": [
+            441.0,
+            168.4
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.4,
+          "z_m": 78.4,
+          "fill_hex": "#6c727a",
+          "stroke_hex": "#dce6ee",
+          "roof_hex": "#9c8544",
+          "yard_su": [
+            432.5,
+            168.4
+          ],
+          "yard_m": [
+            6.5,
+            8.6
+          ],
+          "yard_lbl": "Small charcoal brazing hearth",
+          "role": "Maintains calibrated brass balance-weights for the Weigh-House, repairs copper kettles & sells hinges/lanterns right beside the NW RT-2 Cold-Cellars.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay timber burgage + metalware stall props)",
+          "world_m": [
+            529.2,
+            202.1,
+            78.4
+          ],
+          "ue5_cm": [
+            52920,
+            20208,
+            7840
+          ]
+        },
+        {
+          "id": "E-01",
+          "side": "east",
+          "named_poi": 8,
+          "name": "#8 Arcadia's Cauldron (Master Apothecary & Herbalist)",
+          "social_tier": "Respectable Self-Employed Master Specialist (Modest 1-Bay)",
+          "world_su": [
+            519.0,
+            117.5
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.6,
+          "z_m": 80.6,
+          "fill_hex": "#4e7c6d",
+          "stroke_hex": "#a8f5d6",
+          "roof_hex": "#cfa846",
+          "yard_su": [
+            529.0,
+            117.5
+          ],
+          "yard_m": [
+            9.5,
+            9.2
+          ],
+          "yard_lbl": "Walled herb garden & rain cistern",
+          "role": "Iconic central dragon-finial cross-gable, golden wood shingles, 3.0 m covered arcade & stone steps overlooking SE Market. Honest single-bay shop w/ walled rear drying-herb garden & rainwater barrel tied into SEW-MKT-E!",
+          "fab_pack": "Medieval Fantasy City Kit (central cross-gable hero shop + stone garden wall + herb crates/vials)",
+          "world_m": [
+            622.8,
+            141.0,
+            80.6
+          ],
+          "ue5_cm": [
+            62280,
+            14100,
+            8060
+          ]
+        },
+        {
+          "id": "E-02",
+          "side": "east",
+          "named_poi": null,
+          "name": "Guild Scribe, Moneychanger & Wax-Sealer",
+          "social_tier": "Literate Commercial Clerk (1-Bay Burgage)",
+          "world_su": [
+            519.0,
+            125.8
+          ],
+          "w_m": 12.0,
+          "d_m": 9.2,
+          "h_m": 8.5,
+          "z_m": 80.6,
+          "fill_hex": "#6c647d",
+          "stroke_hex": "#e4dcf5",
+          "roof_hex": "#a88d42",
+          "yard_su": [
+            529.0,
+            125.8
+          ],
+          "yard_m": [
+            9.5,
+            8.6
+          ],
+          "yard_lbl": "Secure archive courtyard",
+          "role": "Directly opposite the Weigh-House & Well: notarizes grain/wool contracts, assays foreign Imperial/Nordic coin & stamps merchant tallies.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay timber burgage + barred shuttered counting window)",
+          "world_m": [
+            622.8,
+            151.0,
+            80.6
+          ],
+          "ue5_cm": [
+            62280,
+            15096,
+            8060
+          ]
+        },
+        {
+          "id": "E-03",
+          "side": "east",
+          "named_poi": null,
+          "name": "Barber-Surgeon & Warm-Water Bathhouse Annex",
+          "social_tier": "Ordinary Urban Service Trade (1-Bay Burgage)",
+          "world_su": [
+            519.0,
+            134.2
+          ],
+          "w_m": 12.0,
+          "d_m": 9.6,
+          "h_m": 8.5,
+          "z_m": 80.6,
+          "fill_hex": "#5c7482",
+          "stroke_hex": "#d4ecf7",
+          "roof_hex": "#a88d42",
+          "yard_su": [
+            529.0,
+            134.2
+          ],
+          "yard_m": [
+            9.5,
+            8.6
+          ],
+          "yard_lbl": "Boiler & greywater trap",
+          "role": "Natural neighbor to Arcadia's Cauldron: uses Whiterun's warm artesian supply for shaves, dentistry & wooden-tub washes draining directly to SEW-MKT-E.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay shop + chimney flue + water barrels)",
+          "world_m": [
+            622.8,
+            161.0,
+            80.6
+          ],
+          "ue5_cm": [
+            62280,
+            16104,
+            8060
+          ]
+        },
+        {
+          "id": "E-04",
+          "side": "east",
+          "named_poi": 6,
+          "name": "#6 The Bannered Mare (Working Market Coaching Inn & Taproom)",
+          "social_tier": "Multi-Room Hospitality Anchor (Working Inn, NOT a Palace)",
+          "world_su": [
+            523.5,
+            152.5
+          ],
+          "w_m": 22.8,
+          "d_m": 14.4,
+          "h_m": 10.6,
+          "z_m": 80.6,
+          "fill_hex": "#9c553b",
+          "stroke_hex": "#ffd88a",
+          "roof_hex": "#c49c3d",
+          "yard_su": null,
+          "yard_m": null,
+          "yard_lbl": null,
+          "role": "Hulda's flagship coaching & market inn overlooking #5 from the +2.2 m East Terrace: iconic central firepit taproom + 8-10 upstairs trader guest chambers sized for a 10,000-resident crossroads\u2014large because it's an inn, not a palace!",
+          "fab_pack": "Medieval Fantasy City Kit (2-story tavern hall + central ridge smoke-louvre + covered timber entry porch)",
+          "world_m": [
+            628.2,
+            183.0,
+            80.6
+          ],
+          "ue5_cm": [
+            62820,
+            18300,
+            8060
+          ]
+        },
+        {
+          "id": "E-04B",
+          "side": "east",
+          "named_poi": 6,
+          "name": "Bannered Mare Rear Coaching Courtyard, Brewhouse & 6-Stall Stable",
+          "social_tier": "Inn Back-of-House Logistics Wing (Serviced off MEWS-E)",
+          "world_su": [
+            542.5,
+            152.5
+          ],
+          "w_m": 16.8,
+          "d_m": 14.4,
+          "h_m": 6.4,
+          "z_m": 80.6,
+          "fill_hex": "#755a3e",
+          "stroke_hex": "#e8cf9b",
+          "roof_hex": "#8c743c",
+          "yard_su": null,
+          "yard_m": null,
+          "yard_lbl": null,
+          "role": "Cobbled enclosed rear inn yard w/ Layer 2 SP-06E Water Cistern, ale-brewing copper, kitchen scullery & 6 guest horse-stalls opening straight onto MEWS-E so keg wagons & horses never cross Market Square!",
+          "fab_pack": "Medieval Fantasy City Kit (L-wing timber stable/brewhouse + stone courtyard gate + watering trough)",
+          "world_m": [
+            651.0,
+            183.0,
+            80.6
+          ],
+          "ue5_cm": [
+            65100,
+            18300,
+            8060
+          ]
+        },
+        {
+          "id": "E-05",
+          "side": "east",
+          "named_poi": null,
+          "name": "Cooper, Cask-Maker & Oak-Stave Workshop",
+          "social_tier": "Ordinary Guild Craftsman (1-Bay Burgage)",
+          "world_su": [
+            520.0,
+            167.5
+          ],
+          "w_m": 13.2,
+          "d_m": 10.2,
+          "h_m": 8.4,
+          "z_m": 80.6,
+          "fill_hex": "#7d6245",
+          "stroke_hex": "#e8d8b8",
+          "roof_hex": "#a88d42",
+          "yard_su": null,
+          "yard_m": null,
+          "yard_lbl": null,
+          "role": "Builds and hoops oak mead & ale barrels right between the Bannered Mare brewhouse and the NE RT-2 Wine Vaults.",
+          "fab_pack": "Medieval Fantasy City Kit (workshop burgage + stacked oak barrel props)",
+          "world_m": [
+            624.0,
+            201.0,
+            80.6
+          ],
+          "ue5_cm": [
+            62400,
+            20100,
+            8060
+          ]
+        },
+        {
+          "id": "E-06",
+          "side": "east",
+          "named_poi": null,
+          "name": "Cheesemonger, Smoked-Fish Factor & Salt-Store",
+          "social_tier": "Ordinary Provision Merchant (1-Bay Burgage)",
+          "world_su": [
+            535.0,
+            167.5
+          ],
+          "w_m": 13.2,
+          "d_m": 10.2,
+          "h_m": 8.4,
+          "z_m": 80.6,
+          "fill_hex": "#827248",
+          "stroke_hex": "#e8d8b8",
+          "roof_hex": "#a88d42",
+          "yard_su": null,
+          "yard_m": null,
+          "yard_lbl": null,
+          "role": "Cures and stores hard tundra wheels, smoked slaughterfish & bulk salt right beside the Cooper and MEWS-E freight lane.",
+          "fab_pack": "Medieval Fantasy City Kit (1-bay provision warehouse + cellar hatch + timber awning)",
+          "world_m": [
+            642.0,
+            201.0,
+            80.6
+          ],
+          "ue5_cm": [
+            64200,
+            20100,
+            8060
+          ]
+        }
+      ],
+      "infra": {
+        "west_arcade_porch_segments": [
+          {
+            "id": "ARC-W-S",
+            "pts_su": [
+              [
+                446.0,
+                113.0
+              ],
+              [
+                448.5,
+                113.0
+              ],
+              [
+                448.5,
+                138.6
+              ],
+              [
+                446.0,
+                138.6
+              ]
+            ],
+            "label": "3.0 m Covered West Arcade (South)"
+          },
+          {
+            "id": "ARC-W-N",
+            "pts_su": [
+              [
+                446.0,
+                145.6
+              ],
+              [
+                448.5,
+                145.6
+              ],
+              [
+                448.5,
+                172.4
+              ],
+              [
+                446.0,
+                172.4
+              ]
+            ],
+            "label": "3.0 m Covered West Arcade (North)"
+          }
+        ],
+        "east_arcade_porch_segments": [
+          {
+            "id": "ARC-E-S",
+            "pts_su": [
+              [
+                511.5,
+                113.5
+              ],
+              [
+                514.0,
+                113.5
+              ],
+              [
+                514.0,
+                138.2
+              ],
+              [
+                511.5,
+                138.2
+              ]
+            ],
+            "label": "3.0 m Covered East Arcade (South)"
+          },
+          {
+            "id": "ARC-E-N",
+            "pts_su": [
+              [
+                511.5,
+                146.5
+              ],
+              [
+                514.0,
+                146.5
+              ],
+              [
+                514.0,
+                171.8
+              ],
+              [
+                511.5,
+                171.8
+              ]
+            ],
+            "label": "3.0 m Covered East Arcade (Bannered Mare Porch)"
+          }
+        ],
+        "east_terrace_step_curb_su": [
+          [
+            509.5,
+            110.0
+          ],
+          [
+            509.5,
+            174.0
+          ]
+        ],
+        "east_terrace_stairs_su": [
+          {
+            "id": "STAIR-E1",
+            "xy": [
+              509.5,
+              122.0
+            ],
+            "w_m": 4.2,
+            "note": "12 granite steps to Arcadia & Scribe"
+          },
+          {
+            "id": "STAIR-E2",
+            "xy": [
+              509.5,
+              141.5
+            ],
+            "w_m": 6.8,
+            "note": "Main East Approach granite stair (+2.2 m)"
+          },
+          {
+            "id": "STAIR-E3",
+            "xy": [
+              509.5,
+              155.0
+            ],
+            "w_m": 4.8,
+            "note": "Bannered Mare front porch steps"
+          }
+        ],
+        "service_mews_su": [
+          {
+            "id": "MEWS-W",
+            "name": "West Rear Service Mews (4.5 m Fire-Break & Delivery Lane)",
+            "pts": [
+              [
+                425.0,
+                174.0
+              ],
+              [
+                425.0,
+                142.0
+              ],
+              [
+                425.0,
+                110.0
+              ],
+              [
+                448.0,
+                96.0
+              ],
+              [
+                463.0,
+                96.0
+              ]
+            ]
+          },
+          {
+            "id": "MEWS-E",
+            "name": "East Rear Service Mews (4.5 m Inn/Brewhouse/Herb Lane)",
+            "pts": [
+              [
+                553.0,
+                173.0
+              ],
+              [
+                553.0,
+                142.0
+              ],
+              [
+                538.0,
+                110.0
+              ],
+              [
+                510.0,
+                96.0
+              ],
+              [
+                492.0,
+                96.0
+              ]
+            ]
+          }
+        ],
+        "fire_party_walls_su": [
+          [
+            [
+              435.8,
+              129.6
+            ],
+            [
+              446.2,
+              129.6
+            ]
+          ],
+          [
+            [
+              434.8,
+              155.5
+            ],
+            [
+              446.2,
+              155.5
+            ]
+          ],
+          [
+            [
+              513.8,
+              121.8
+            ],
+            [
+              524.2,
+              121.8
+            ]
+          ],
+          [
+            [
+              513.8,
+              161.0
+            ],
+            [
+              549.5,
+              161.0
+            ]
+          ]
+        ],
+        "mews_cisterns": [
+          {
+            "id": "SP-06W",
+            "xy": [
+              424.0,
+              152.0
+            ],
+            "z_m": 78.5,
+            "label": "SP-06W Baker Fire Cistern"
+          },
+          {
+            "id": "SP-06E",
+            "xy": [
+              544.0,
+              155.0
+            ],
+            "z_m": 80.6,
+            "label": "SP-06E Inn Yard Cistern"
+          }
+        ]
+      }
+    },
+    {
+      "id": "WR_MKT_05_NorthGuildTerrace_WaterStair",
+      "name": "North Upper-Market Guild Terrace & Central Water-Stair (Guildhall, Zenithar Shrine & 78 Households)",
+      "landmark_anchor": "D8 North Shelf (+84.5 m atop shifted RT-2 \u2192 Arch G5 Water-Stair)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        481.0,
+        198.0
+      ],
+      "world_m": [
+        577.2,
+        237.6,
+        84.5
+      ],
+      "ue5_cm": [
+        57720,
+        23760,
+        8450
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "north_guild_terrace",
+        "building_count": 7,
+        "households_added": 78,
+        "residents_added": 390,
+        "water_stair_width_m": 12.8,
+        "terrace_z_m": 84.5,
+        "layer2_upgrades": [
+          "SP-06N (1.52 bar)",
+          "SEW-MKT-N"
+        ],
+        "layer3_upgrades": [
+          "PAD-MKT-NORTH (+84.5 m shelf)",
+          "RT-1 east tail realigned along D8/D9"
+        ]
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Abandoned Temple + Sewers Modular Kit (LAYA DESIGN)",
+        "kitbash_notes": "Kitbash 3-story timber-over-stone burgage townhouse rows & Merchants' Guildhall from Medieval Fantasy City Kit; use Abandoned Temple stone arches/steps for Zenithar Shrine & 12.8 m Water-Stair cascade parapets; tie drainage into Sewers Modular Kit SEW-MKT-N."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_05_NorthGuildTerrace_Spec.html",
+      "buildings": [
+        {
+          "id": "N-GUILD",
+          "side": "west_civic",
+          "kind": "guildhall",
+          "name": "Whiterun Merchants' Guildhall & Assize Chamber",
+          "social_tier": "Civic Guild Seat (Modest Timber-Over-Stone Hall \u2014 NOT a Palace)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            454.0,
+            206.0
+          ],
+          "w_m": 20.0,
+          "d_m": 14.0,
+          "h_m": 11.4,
+          "z_m": 84.5,
+          "fill_hex": "#7f6c52",
+          "stroke_hex": "#ffe8a3",
+          "roof_hex": "#c49c3d",
+          "role": "Stone ground-floor arcaded loggia for market charters, brass weight standards & stall-lease ledgers; upper timber assembly hall where wool, grain & caravan guilds settle trade disputes overlooking the Water-Stair.",
+          "fab_pack": "Medieval Fantasy City Kit (civic stone-base timber hall + pitched shingle roof) + Abandoned Temple (carved stone entry columns)",
+          "world_m": [
+            544.8,
+            247.2,
+            84.5
+          ],
+          "ue5_cm": [
+            54480,
+            24720,
+            8450
+          ]
+        },
+        {
+          "id": "N-ZENITHAR",
+          "side": "center_civic",
+          "kind": "shrine",
+          "name": "Shrine Alcove to Zenithar & SP-06N Trade Fountain",
+          "social_tier": "Public Wayside Trade Shrine + Layer 2 Neighborhood Fountain (1.52 bar)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            468.5,
+            199.0
+          ],
+          "w_m": 7.5,
+          "d_m": 7.5,
+          "h_m": 5.4,
+          "z_m": 84.5,
+          "fill_hex": "#5c7a82",
+          "stroke_hex": "#9ef4ff",
+          "roof_hex": "#8a99a4",
+          "role": "Open-fronted carved granite anvil-shrine to Zenithar (patron of honest labor & commerce) paired with Layer 2 SP-06N standpipe right beside the mid-terrace Water-Stair landing.",
+          "fab_pack": "Abandoned Temple (carved stone niche/arch) + Medieval Fantasy City Kit (stone fountain basin & lanterns)",
+          "world_m": [
+            562.2,
+            238.8,
+            84.5
+          ],
+          "ue5_cm": [
+            56220,
+            23880,
+            8450
+          ]
+        },
+        {
+          "id": "N-RES-W1",
+          "side": "west_res",
+          "kind": "townhouse_row",
+          "name": "Upper-Market South-Overlook Burgage Row (4 \u00d7 3-Story Townhouses)",
+          "social_tier": "Established Merchant & Master-Craftsman Dwellings (16 Households \u00b7 ~80 Res)",
+          "households": 16,
+          "residents": 80,
+          "world_su": [
+            442.0,
+            188.0
+          ],
+          "w_m": 36.0,
+          "d_m": 11.5,
+          "h_m": 10.6,
+          "z_m": 84.5,
+          "fill_hex": "#82644a",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a88d42",
+          "role": "Perches cleanly atop shifted RT-2's stone balustrade overlooking #5 Market Square: ground-floor dry-goods counting-rooms & workshops under 2 stories of sunlit south-facing timber flats, divided by 2 stone fire party-walls.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story burgage townhouses + stone fire party-walls + dormer windows)",
+          "world_m": [
+            530.4,
+            225.6,
+            84.5
+          ],
+          "ue5_cm": [
+            53040,
+            22560,
+            8450
+          ]
+        },
+        {
+          "id": "N-RES-W2",
+          "side": "west_res",
+          "kind": "courtyard_tenement",
+          "name": "West Guild-Court Tenement & Neighborhood Oven Block (3 \u00d7 3-Story Flats)",
+          "social_tier": "Guild Clerks, Porters & Apprentice Families (14 Households \u00b7 ~70 Res)",
+          "households": 14,
+          "residents": 70,
+          "world_su": [
+            427.5,
+            209.5
+          ],
+          "w_m": 16.0,
+          "d_m": 20.0,
+          "h_m": 10.6,
+          "z_m": 84.5,
+          "fill_hex": "#755d47",
+          "stroke_hex": "#e2d0b0",
+          "roof_hex": "#99803c",
+          "role": "Frames the west side of the Merchants' Guildhall forecourt; shares an internal cobbled courtyard with a small communal oven, laundry lines & stone-lined cesspit serviced off West Cheek-Stair.",
+          "fab_pack": "Medieval Fantasy City Kit (L-plan 3-story timber tenement + stone chimney & courtyard wall)",
+          "world_m": [
+            513.0,
+            251.4,
+            84.5
+          ],
+          "ue5_cm": [
+            51300,
+            25140,
+            8450
+          ]
+        },
+        {
+          "id": "N-RES-E1",
+          "side": "east_res",
+          "kind": "townhouse_row",
+          "name": "Water-Stair East Arcade Row (4 \u00d7 3-Story Burgage Townhouses)",
+          "social_tier": "Upper-Market Shopkeepers & Caravan Factors (16 Households \u00b7 ~80 Res)",
+          "households": 16,
+          "residents": 80,
+          "world_su": [
+            513.5,
+            189.0
+          ],
+          "w_m": 34.0,
+          "d_m": 11.5,
+          "h_m": 10.6,
+          "z_m": 84.5,
+          "fill_hex": "#876749",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a88d42",
+          "role": "Flanks the east edge of the Central Water-Stair above RT-2's Fire & Wine Vaults with a 2.5 m timber gallery overlooking the Bannered Mare roofscape; ground-floor spice/wine counters below 2 residential floors.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story burgage modules + overhanging timber gallery)",
+          "world_m": [
+            616.2,
+            226.8,
+            84.5
+          ],
+          "ue5_cm": [
+            61620,
+            22680,
+            8450
+          ]
+        },
+        {
+          "id": "N-RES-E2",
+          "side": "east_res",
+          "kind": "townhouse_row",
+          "name": "East Factor & Furrier Burgage Row (4 \u00d7 3-Story Townhouses)",
+          "social_tier": "Cloth Factors, Furriers & Inn Suppliers (14 Households \u00b7 ~70 Res)",
+          "households": 14,
+          "residents": 70,
+          "world_su": [
+            552.0,
+            189.5
+          ],
+          "w_m": 32.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
+          "z_m": 84.5,
+          "fill_hex": "#7d6148",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#a38840",
+          "role": "Separated from N-RES-E1 by a 4.0 m stepped pedestrian fire-vennel descending to the Bannered Mare & Cooperage; connects straight east into the East Curtain Quarter.",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story timber burgage modules + stone plinths)",
+          "world_m": [
+            662.4,
+            227.4,
+            84.5
+          ],
+          "ue5_cm": [
+            66240,
+            22740,
+            8450
+          ]
+        },
+        {
+          "id": "N-RES-E3",
+          "side": "east_res",
+          "kind": "courtyard_tenement",
+          "name": "Divider-Wall North Courtyard Flats (5 \u00d7 3-Story Mixed Tenements)",
+          "social_tier": "Stallkeepers, Guardsmen's Families & Tradesmen (18 Households \u00b7 ~90 Res)",
+          "households": 18,
+          "residents": 90,
+          "world_su": [
+            532.0,
+            206.5
+          ],
+          "w_m": 54.0,
+          "d_m": 10.8,
+          "h_m": 10.6,
+          "z_m": 84.5,
+          "fill_hex": "#735c49",
+          "stroke_hex": "#e2d0b0",
+          "roof_hex": "#967e3d",
+          "role": "Backs onto the mandatory 4.5 m RT-3 Divider-Wall military fire-walk, enclosing a sunny 8.5 m cobbled East Guild Courtyard (with shared cistern, dry-ash bin & cesspit access) between N-RES-E1/E2 and N-RES-E3.",
+          "fab_pack": "Medieval Fantasy City Kit (5 modular 3-story flats + 2 stone fire party-walls + courtyard paving)",
+          "world_m": [
+            638.4,
+            247.8,
+            84.5
+          ],
+          "ue5_cm": [
+            63840,
+            24780,
+            8450
+          ]
+        }
+      ],
+      "infra": {
+        "water_stair": {
+          "id": "WS-01",
+          "name": "Central Monumental Water-Stair & Twin +4\u00b0C Geothermal Cascades",
+          "width_m": 12.8,
+          "tread_width_m": 7.6,
+          "cascade_flume_m": 1.4,
+          "pts_su": [
+            [
+              477.5,
+              173.5
+            ],
+            [
+              481.0,
+              198.0
+            ],
+            [
+              484.4,
+              220.0
+            ]
+          ],
+          "note": "7.6 m wide dressed granite ceremonial stair flanked by twin 1.4 m stepped +4\u00b0C geothermal cascade flumes (14 L/s snowmelt!) climbing from #5 Market (+78.5 m) across the +84.5 m Guild Terrace landing directly through Arch G5 toward #14 Gildergreen."
+        },
+        "balustrade_walks_su": [
+          {
+            "id": "WALK-RT2-W",
+            "pts": [
+              [
+                424.0,
+                180.8
+              ],
+              [
+                472.5,
+                180.8
+              ]
+            ],
+            "name": "West RT-2 Parapet Overlook Walk (4.0 m)"
+          },
+          {
+            "id": "WALK-RT2-E",
+            "pts": [
+              [
+                487.5,
+                180.8
+              ],
+              [
+                566.0,
+                182.2
+              ]
+            ],
+            "name": "East RT-2 Parapet Overlook Walk (4.0 m)"
+          }
+        ],
+        "divider_firewalk_su": [
+          {
+            "id": "WALK-RT3-W",
+            "pts": [
+              [
+                418.0,
+                226.5
+              ],
+              [
+                476.0,
+                217.0
+              ]
+            ],
+            "name": "West RT-3 Military Fire-Walk (4.5 m)"
+          },
+          {
+            "id": "WALK-RT3-E",
+            "pts": [
+              [
+                492.0,
+                215.5
+              ],
+              [
+                588.0,
+                211.5
+              ]
+            ],
+            "name": "East RT-3 Military Fire-Walk to #7 Barracks (4.5 m)"
+          }
+        ],
+        "cheek_stairs_su": [
+          {
+            "id": "STAIR-N1",
+            "xy": [
+              424.5,
+              178.5
+            ],
+            "w_m": 4.2,
+            "note": "West stone cheek-stair (+6.0 m) linking MEWS-W to +84.5 m Guild Terrace"
+          },
+          {
+            "id": "STAIR-N2",
+            "xy": [
+              566.0,
+              181.5
+            ],
+            "w_m": 4.2,
+            "note": "East stone cheek-stair (+4.0 m) linking MEWS-E to +84.5 m Guild Terrace"
+          },
+          {
+            "id": "VENNEL-NE",
+            "xy": [
+              533.0,
+              189.2
+            ],
+            "w_m": 4.0,
+            "note": "4.0 m stepped pedestrian fire-vennel between N-RES-E1 & N-RES-E2"
+          }
+        ],
+        "fire_party_walls_su": [
+          [
+            [
+              435.0,
+              183.0
+            ],
+            [
+              435.0,
+              193.0
+            ]
+          ],
+          [
+            [
+              449.0,
+              183.0
+            ],
+            [
+              449.0,
+              193.0
+            ]
+          ],
+          [
+            [
+              513.5,
+              184.0
+            ],
+            [
+              513.5,
+              194.0
+            ]
+          ],
+          [
+            [
+              552.0,
+              184.5
+            ],
+            [
+              552.0,
+              194.5
+            ]
+          ],
+          [
+            [
+              523.0,
+              201.8
+            ],
+            [
+              523.0,
+              211.2
+            ]
+          ],
+          [
+            [
+              541.0,
+              201.8
+            ],
+            [
+              541.0,
+              211.2
+            ]
+          ]
+        ],
+        "east_courtyard_su": [
+          [
+            498.0,
+            195.0
+          ],
+          [
+            565.0,
+            195.0
+          ],
+          [
+            565.0,
+            201.2
+          ],
+          [
+            498.0,
+            201.2
+          ]
+        ],
+        "sp_06n": {
+          "id": "SP-06N",
+          "xy": [
+            462.0,
+            200.0
+          ],
+          "z_m": 84.5,
+          "pressure_bar": 1.52
+        }
+      }
+    },
+    {
+      "id": "WR_MKT_06_EastCurtainQuarter_GuardBarracks",
+      "name": "East Curtain Quarter, G3 Pomerium & #7 Guard Barracks (10 Blocks \u00b7 104 Households \u00b7 ~520 Res)",
+      "landmark_anchor": "D8 East Wedge (MEWS-E \u2192 East Curtain Wall \u00b7 Places #7 East Guard Barracks @ G6!)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "replaces_poi_nums": [
+        7
+      ],
+      "world_su": [
+        576.0,
+        140.0
+      ],
+      "world_m": [
+        691.2,
+        168.0,
+        80.6
+      ],
+      "ue5_cm": [
+        69120,
+        16800,
+        8060
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "east_curtain_quarter",
+        "building_count": 10,
+        "households_added": 104,
+        "residents_added": 520,
+        "pomerium_width_m": 6.0,
+        "layer2_upgrades": [
+          "SP-07 upgraded to +80.6 m (1.90 bar)",
+          "SEW-MKT-EC lateral drain"
+        ],
+        "layer3_upgrades": [
+          "PAD-MKT-EAST-QTR (+80.6 m continuous bench)",
+          "PAD-MKT-NORTH extended to #7 @ G6 (+84.5 m)"
+        ]
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit + Fantasy Forest Village Kit (LAYA DESIGN)",
+        "kitbash_notes": "Kitbash #7 East Guard Barracks, 3-story workers' courtyard flats, Rusty Tankard alehouse & Furrier loft from Medieval Fantasy City Kit; add timber overflow livery stalls from Fantasy Forest Village Kit & stone ASH-1 Dry Ash-House vault from Sewers Modular Kit."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_06_EastCurtainQuarter_Spec.html",
+      "buildings": [
+        {
+          "id": "EC-BARRACKS",
+          "side": "ne_military",
+          "kind": "barracks",
+          "named_poi": 7,
+          "name": "#7 East Guard Barracks, Armory & Lockup (at Arch G6)",
+          "social_tier": "Civic Military Garrison (32-Guard Market & East Wall Watch)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            594.0,
+            200.5
+          ],
+          "w_m": 22.0,
+          "d_m": 12.0,
+          "h_m": 10.6,
+          "z_m": 84.5,
+          "fill_hex": "#5f6c78",
+          "stroke_hex": "#9ef4ff",
+          "roof_hex": "#7f8f9c",
+          "role": "Ground-floor dressed-stone guardroom, market-thief lockup cells & spear/bow armory beneath a 32-man bunkhouse guarding Arch G6, East Curtain Wall, and Market Square. Directly fronts the +84.5 m Muster Courtyard & RT-3 Fire-Walk!",
+          "fab_pack": "Medieval Fantasy City Kit (stone-clad barracks hall + timber upper barracks + weapon racks)",
+          "world_m": [
+            712.8,
+            240.6,
+            84.5
+          ],
+          "ue5_cm": [
+            71280,
+            24060,
+            8450
+          ]
+        },
+        {
+          "id": "EC-LIVERY",
+          "side": "ne_trade",
+          "kind": "livery",
+          "named_poi": null,
+          "name": "East Market Overflow Livery Stable & Pack-Mule Yard",
+          "social_tier": "Working Caravan Support Depot (Off MEWS-E)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            568.5,
+            154.0
+          ],
+          "w_m": 16.0,
+          "d_m": 15.0,
+          "h_m": 6.8,
+          "z_m": 80.6,
+          "fill_hex": "#735a3d",
+          "stroke_hex": "#e8cfa0",
+          "roof_hex": "#8c723e",
+          "role": "Handles overflow caravan mounts & pack-mules beyond #6 Bannered Mare's 6-stall inn yard. Opens strictly onto MEWS-E so manure & draft animals stay off Market cobbles; manure swept daily to Layer 2 MID-1!",
+          "fab_pack": "Medieval Fantasy City Kit + Fantasy Forest Village Kit (timber stalls, hayloft & hitching yard)",
+          "world_m": [
+            682.2,
+            184.8,
+            80.6
+          ],
+          "ue5_cm": [
+            68220,
+            18480,
+            8060
+          ]
+        },
+        {
+          "id": "EC-RES-N1",
+          "side": "ne_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "East Curtain Watch-Lane Tenements (5 \u00d7 3-Story Flats)",
+          "social_tier": "Hostlers, Inn Staff, Watch Families & Porters (22 Households \u00b7 ~110 Res)",
+          "households": 22,
+          "residents": 110,
+          "world_su": [
+            590.5,
+            162.0
+          ],
+          "w_m": 14.5,
+          "d_m": 30.0,
+          "h_m": 10.6,
+          "z_m": 80.6,
+          "fill_hex": "#785e47",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#9c823e",
+          "role": "Backs cleanly onto the 6.0 m East Pomerium military lane (keeping East Curtain 100% clear for defenders!), divided by 2 stone fire party-walls with shared inner laundry/cesspit courtyard.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story timber-over-stone tenements + stone fire party-walls)",
+          "world_m": [
+            708.6,
+            194.4,
+            80.6
+          ],
+          "ue5_cm": [
+            70860,
+            19440,
+            8060
+          ]
+        },
+        {
+          "id": "EC-RES-N2",
+          "side": "ne_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "Cooper's Alley North Burgage Block (3 \u00d7 3-Story Flats)",
+          "social_tier": "Cooperage Journeymen & Market Stallhands (12 Households \u00b7 ~60 Res)",
+          "households": 12,
+          "residents": 60,
+          "world_su": [
+            568.5,
+            169.5
+          ],
+          "w_m": 16.0,
+          "d_m": 12.0,
+          "h_m": 10.4,
+          "z_m": 80.6,
+          "fill_hex": "#80644a",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Anchors the north end of MEWS-E right beside the East Cheek-Stair (STAIR-N2) up to the +84.5 m Guild Terrace & #7 Barracks.",
+          "fab_pack": "Medieval Fantasy City Kit (3 joined 3-story burgage flats + timber eaves)",
+          "world_m": [
+            682.2,
+            203.4,
+            80.6
+          ],
+          "ue5_cm": [
+            68220,
+            20340,
+            8060
+          ]
+        },
+        {
+          "id": "EC-FURRIER",
+          "side": "ce_trade",
+          "kind": "workshop_flats",
+          "named_poi": null,
+          "name": "Furrier, Pelt-Stretcher & Winter-Cloak Loft (+ 10 Flats)",
+          "social_tier": "Clean Dry Fur/Leather Craft + Workers' Flats (10 Households \u00b7 ~50 Res)",
+          "households": 10,
+          "residents": 50,
+          "world_su": [
+            565.5,
+            128.5
+          ],
+          "w_m": 15.0,
+          "d_m": 14.0,
+          "h_m": 10.2,
+          "z_m": 80.6,
+          "fill_hex": "#7a5c52",
+          "stroke_hex": "#e8d0c4",
+          "roof_hex": "#9c8042",
+          "role": "Finishes cured wolf/elk pelts into lined Nordic winter cloaks (wet odorous tanning stays strictly outside walls at Layer 2 SHAM-1!); two upper floors house seamstresses & craft families.",
+          "fab_pack": "Medieval Fantasy City Kit (2.5-story craft hall + hanging pelt rack props)",
+          "world_m": [
+            678.6,
+            154.2,
+            80.6
+          ],
+          "ue5_cm": [
+            67860,
+            15420,
+            8060
+          ]
+        },
+        {
+          "id": "EC-ALEHOUSE",
+          "side": "ce_trade",
+          "kind": "alehouse",
+          "named_poi": null,
+          "name": "The Rusty Tankard (Porters' Alehouse, Cookshop & Lodging)",
+          "social_tier": "Working-Class Neighborhood Taproom (10 Lodging Households \u00b7 ~50 Res)",
+          "households": 10,
+          "residents": 50,
+          "world_su": [
+            565.5,
+            113.0
+          ],
+          "w_m": 15.0,
+          "d_m": 14.0,
+          "h_m": 9.8,
+          "z_m": 80.6,
+          "fill_hex": "#8c5742",
+          "stroke_hex": "#ffd4ad",
+          "roof_hex": "#a8823c",
+          "role": "Modest blue-collar neighborhood alehouse & hot-pie cookshop (contrast to #6 Bannered Mare's traveler coaching inn!) serving cheap stew & small-beer to stallkeepers, porters & night-watchmen, w/ upstairs lodgings.",
+          "fab_pack": "Medieval Fantasy City Kit (compact timber tavern + side alley bench & keg stack)",
+          "world_m": [
+            678.6,
+            135.6,
+            80.6
+          ],
+          "ue5_cm": [
+            67860,
+            13560,
+            8060
+          ]
+        },
+        {
+          "id": "EC-RES-C1",
+          "side": "ce_res",
+          "kind": "courtyard_tenement",
+          "named_poi": null,
+          "name": "East Pomerium Workers' Courtyard Flats (6 \u00d7 3-Story Flats)",
+          "social_tier": "Stallkeepers, Bakers' Hands & Laundry Families (24 Households \u00b7 ~120 Res)",
+          "households": 24,
+          "residents": 120,
+          "world_su": [
+            584.0,
+            120.5
+          ],
+          "w_m": 13.0,
+          "d_m": 33.0,
+          "h_m": 10.6,
+          "z_m": 80.6,
+          "fill_hex": "#755c47",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#99803c",
+          "role": "Encloses an internal 7.5 m cobbled courtyard with EC-FURRIER & EC-ALEHOUSE (shared clotheslines, ash bin & stone cesspit) while preserving the clear 6.0 m Pomerium military lane along East Curtain.",
+          "fab_pack": "Medieval Fantasy City Kit (6 modular 3-story courtyard flats + 2 stone fire party-walls)",
+          "world_m": [
+            700.8,
+            144.6,
+            80.6
+          ],
+          "ue5_cm": [
+            70080,
+            14460,
+            8060
+          ]
+        },
+        {
+          "id": "EC-RES-S1",
+          "side": "se_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "SP-07 Standpipe South-East Courtyard Row (5 \u00d7 3-Story Flats)",
+          "social_tier": "South-Market Porters & Teamster Families (16 Households \u00b7 ~80 Res)",
+          "households": 16,
+          "residents": 80,
+          "world_su": [
+            561.5,
+            92.5
+          ],
+          "w_m": 26.0,
+          "d_m": 12.5,
+          "h_m": 10.4,
+          "z_m": 80.6,
+          "fill_hex": "#826549",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Faces the sunny SP-07 Neighborhood Standpipe Plaza (1.90 bar) just north of realigned RT-1, giving SE residents a <40 m walk for water and quick access to G3 & YD-MKT.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story burgage townhouses + front stone steps)",
+          "world_m": [
+            673.8,
+            111.0,
+            80.6
+          ],
+          "ue5_cm": [
+            67380,
+            11100,
+            8060
+          ]
+        },
+        {
+          "id": "EC-RES-S2",
+          "side": "se_res",
+          "kind": "townhouse_row",
+          "named_poi": null,
+          "name": "Mews-South Porters' Burgage Row (3 \u00d7 3-Story Flats)",
+          "social_tier": "Carters, Sweepers & Market Helpers (10 Households \u00b7 ~50 Res)",
+          "households": 10,
+          "residents": 50,
+          "world_su": [
+            526.0,
+            91.5
+          ],
+          "w_m": 18.0,
+          "d_m": 12.0,
+          "h_m": 10.2,
+          "z_m": 80.6,
+          "fill_hex": "#7a6048",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#9c823e",
+          "role": "Cleanly bridges the gap between YD-MKT Service Yard (west), Arcadia's herb garden (north) and SP-07 Standpipe Plaza (east) above realigned RT-1.",
+          "fab_pack": "Medieval Fantasy City Kit (3 joined 3-story timber townhouses + stone plinths)",
+          "world_m": [
+            631.2,
+            109.8,
+            80.6
+          ],
+          "ue5_cm": [
+            63120,
+            10980,
+            8060
+          ]
+        },
+        {
+          "id": "EC-ASH",
+          "side": "se_utility",
+          "kind": "utility",
+          "named_poi": null,
+          "name": "ASH-1 \u00b7 Covered Municipal Dry Ash-House & Potash Vault",
+          "social_tier": "Layer 2 Circular-Waste Municipal Utility (W3 \u00b7 4.2 t/d Wood Ash)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            578.0,
+            91.5
+          ],
+          "w_m": 8.5,
+          "d_m": 7.5,
+          "h_m": 4.5,
+          "z_m": 80.6,
+          "fill_hex": "#5c6366",
+          "stroke_hex": "#d4dee3",
+          "roof_hex": "#727b80",
+          "role": "Fire-proof stone-roofed vault right inside G3 East Postern: morning sweepers store dry hearth ash strictly out of the rain for potash soap-boilers, wool fullers & winter cobble grit!",
+          "fab_pack": "Sewers Modular Kit (stone vault shell & iron loading shutter) + Medieval Fantasy City Kit",
+          "world_m": [
+            693.6,
+            109.8,
+            80.6
+          ],
+          "ue5_cm": [
+            69360,
+            10980,
+            8060
+          ]
+        }
+      ],
+      "infra": {
+        "pomerium_east_su": [
+          [
+            588.0,
+            88.0
+          ],
+          [
+            599.0,
+            125.0
+          ],
+          [
+            608.0,
+            160.0
+          ],
+          [
+            614.0,
+            188.0
+          ],
+          [
+            608.0,
+            208.0
+          ]
+        ],
+        "g3_cross_lane_su": [
+          [
+            514.0,
+            141.5
+          ],
+          [
+            553.0,
+            141.5
+          ],
+          [
+            603.0,
+            141.5
+          ]
+        ],
+        "watch_yard_su": [
+          [
+            584.0,
+            184.5
+          ],
+          [
+            606.0,
+            184.5
+          ],
+          [
+            606.0,
+            193.5
+          ],
+          [
+            584.0,
+            193.5
+          ]
+        ],
+        "sp07_plaza_su": [
+          545.0,
+          85.0
+        ],
+        "courtyards_su": [
+          [
+            [
+              575.5,
+              148.5
+            ],
+            [
+              583.5,
+              148.5
+            ],
+            [
+              583.5,
+              174.0
+            ],
+            [
+              575.5,
+              174.0
+            ]
+          ],
+          [
+            [
+              572.5,
+              107.0
+            ],
+            [
+              578.0,
+              107.0
+            ],
+            [
+              578.0,
+              134.0
+            ],
+            [
+              572.5,
+              134.0
+            ]
+          ]
+        ],
+        "fire_party_walls_su": [
+          [
+            [
+              584.2,
+              157.0
+            ],
+            [
+              596.8,
+              157.0
+            ]
+          ],
+          [
+            [
+              584.2,
+              167.0
+            ],
+            [
+              596.8,
+              167.0
+            ]
+          ],
+          [
+            [
+              578.4,
+              115.0
+            ],
+            [
+              589.6,
+              115.0
+            ]
+          ],
+          [
+            [
+              578.4,
+              126.0
+            ],
+            [
+              589.6,
+              126.0
+            ]
+          ],
+          [
+            [
+              561.5,
+              87.0
+            ],
+            [
+              561.5,
+              98.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WR_MKT_03_MunicipalAmenities_Ring",
+      "name": "Grand Market Municipal Infrastructure Ring (6 Core City Amenities)",
+      "landmark_anchor": "#5 \u00b7 Grand Market Square (North & South Civic Edges)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        477.2,
+        143.5
+      ],
+      "world_m": [
+        572.6,
+        172.2,
+        78.5
+      ],
+      "ue5_cm": [
+        57264,
+        17220,
+        7850
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "municipal_ring",
+        "structure_count": 6,
+        "indoor_winter_stalls": 20,
+        "cold_cellar_vault_bays": 6,
+        "terrace_washdown_slope_pct": 1.5,
+        "layer3_rt2_shifted_north_m": 28.0
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit (LAYA DESIGN \u00b7 In library)",
+        "kitbash_notes": "Kitbash Weigh-House, Winter Market Hall, Latrine shell & YD-MKT lean-to sheds from Medieval Fantasy City Kit; recess 6 Sewers Modular Kit stone barrel vaults & iron gates into shifted Layer 3 RT-2 scarp + wire flushing drain channel from Well overflow to SE Latrines & L2 storm sewer."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_03_MunicipalAmenities_Spec.html",
+      "structures": [
+        {
+          "id": "MKT-WEIGH",
+          "name": "Municipal Weigh-House, Toll-Vault, Watch Booth & Fire-Bell",
+          "kind": "weigh_house",
+          "world_su": [
+            484.0,
+            114.5
+          ],
+          "w_m": 14.0,
+          "d_m": 10.0,
+          "h_m": 9.5,
+          "rot_deg": 0.0,
+          "fill_hex": "#b88a4a",
+          "stroke_hex": "#fff2cf",
+          "fab_packs": "Medieval Fantasy City Kit (stone arch ground floor + timber upper ledger office + bell turret)",
+          "role": "Flanks the 7.7 m South Supply Portal between YD-MKT and the 36 stalls so 100% of incoming handcarts pass calibrated Jarl's beam-scales & stallage tax booth. Roof turret carries Market Fire-Bell; ground flank holds 4-6 guard Watch Booth & pillory.",
+          "world_m": [
+            580.8,
+            137.4,
+            78.1
+          ],
+          "ue5_cm": [
+            58080,
+            13740,
+            7810
+          ]
+        },
+        {
+          "id": "MKT-HALL",
+          "name": "Covered Winter Market Hall / Shambles (18\u201322 Indoor Stalls + Awning Loft)",
+          "kind": "winter_hall",
+          "world_su": [
+            461.0,
+            114.5
+          ],
+          "w_m": 26.0,
+          "d_m": 13.0,
+          "h_m": 8.5,
+          "rot_deg": 0.0,
+          "fill_hex": "#8c6442",
+          "stroke_hex": "#f2d8a8",
+          "fab_packs": "Medieval Fantasy City Kit (open-arched timber market hall + pitched shingle roof + removable oak shutters)",
+          "role": "Houses the 24 winter-displaced stallkeepers during Whiterun's 5-month -15C winter (18-22 indoor stalls w/ central charcoal braziers & stone washdown floor). Upper loft stores folded sailcloth awnings & trestle boards overnight!",
+          "world_m": [
+            553.2,
+            137.4,
+            78.2
+          ],
+          "ue5_cm": [
+            55320,
+            13740,
+            7820
+          ]
+        },
+        {
+          "id": "MKT-LATRINE",
+          "name": "Public Flushing Latrines (Necessarium \u00b7 Well-Overflow Flushed)",
+          "kind": "latrine",
+          "world_su": [
+            500.5,
+            115.5
+          ],
+          "w_m": 10.0,
+          "d_m": 6.0,
+          "h_m": 4.2,
+          "rot_deg": 0.0,
+          "fill_hex": "#527a8a",
+          "stroke_hex": "#9ef4ff",
+          "fab_packs": "Medieval Fantasy City Kit (stone shell) + Sewers Modular Kit (vaulted flushing channel & iron grates)",
+          "role": "Serves 2,000-5,000 daily/Market-Day visitors on the SE downwind edge (clear of #8 Arcadia's lot)\u2014continuously flushed by the Great Conduit-Well's ~1.2 L/s overflow straight into Layer 2's vaulted storm/sewer trunk; gong-farmers service its vault at 03:00 AM.",
+          "world_m": [
+            600.6,
+            138.6,
+            78.2
+          ],
+          "ue5_cm": [
+            60060,
+            13860,
+            7820
+          ]
+        },
+        {
+          "id": "MKT-VAULTS-W",
+          "name": "RT-2 West Arched Cold-Cellars & Sawdust Ice-Vaults (3 Vault Bays)",
+          "kind": "cold_vault",
+          "world_su": [
+            459.5,
+            174.5
+          ],
+          "w_m": 21.0,
+          "d_m": 7.5,
+          "h_m": 4.8,
+          "rot_deg": 0.0,
+          "fill_hex": "#6a7582",
+          "stroke_hex": "#d6e6f2",
+          "fab_packs": "Sewers Modular Kit (stone barrel vaults & iron cellar gates) recessed into Layer 3 RT-2 battered ashlar scarp",
+          "role": "Carved straight into shifted Layer 3 RT-2 north scarp: stores winter-cut White River ice blocks packed in Riverwood sawdust for summer meat/fish/cheese preservation + overnight locked merchant storage!",
+          "world_m": [
+            551.4,
+            209.4,
+            79.0
+          ],
+          "ue5_cm": [
+            55140,
+            20940,
+            7900
+          ]
+        },
+        {
+          "id": "MKT-VAULTS-E",
+          "name": "RT-2 East Arched Cold-Cellars & Municipal Fire-Engine Vault (3 Vault Bays)",
+          "kind": "cold_vault",
+          "world_su": [
+            495.5,
+            174.5
+          ],
+          "w_m": 21.0,
+          "d_m": 7.5,
+          "h_m": 4.8,
+          "rot_deg": 0.0,
+          "fill_hex": "#6a7582",
+          "stroke_hex": "#d6e6f2",
+          "fab_packs": "Sewers Modular Kit (stone barrel vaults & iron gates) recessed into Layer 3 RT-2 battered ashlar scarp",
+          "role": "Balances the 12.8 m G5 Water-Stair opening on the east\u2014houses 2 dry wine/spice vaults plus the Municipal Fire-Engine Vault (leather fire-buckets, thatch-hooks & oak ladders 25 m from the Well's 25,000 L fire-hatch!).",
+          "world_m": [
+            594.6,
+            209.4,
+            79.1
+          ],
+          "ue5_cm": [
+            59460,
+            20940,
+            7910
+          ]
+        },
+        {
+          "id": "MKT-SERVICE",
+          "name": "YD-MKT Handcart Park, Mule Hitching-Rail & 03:00 Compost Compound",
+          "kind": "service_yard",
+          "world_su": [
+            477.2,
+            95.5
+          ],
+          "w_m": 34.0,
+          "d_m": 15.0,
+          "h_m": 3.2,
+          "rot_deg": 0.0,
+          "fill_hex": "#5e634c",
+          "stroke_hex": "#c9d49c",
+          "fab_packs": "Medieval Fantasy City Kit (timber lean-to cart shed, hitching rails, wooden skips & stone trough)",
+          "role": "Back-of-house logistics apron behind the Weigh-House & Winter Hall: parks 40-60 merchant pushcarts off the cobbles, keeps draft mules & manure strictly south of the food stalls, and stages wheeled organic waste skips for 03:00 AM haul out G2.",
+          "world_m": [
+            572.6,
+            114.6,
+            77.9
+          ],
+          "ue5_cm": [
+            57264,
+            11460,
+            7790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WR_MKT_07_SouthWholesale_FreightTerrace",
+      "name": "South Wholesale Terrace, 6.4% Paved Freight Avenue & Granaries (8 Blocks \u00b7 84 HH \u00b7 ~420 Res)",
+      "landmark_anchor": "D8 South Wholesale Belt (+70.5 m between YD-MKT & realigned RT-1 \u2192 D9 / G2)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        478.0,
+        69.0
+      ],
+      "world_m": [
+        573.6,
+        82.8,
+        70.5
+      ],
+      "ue5_cm": [
+        57360,
+        8280,
+        7050
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "south_wholesale_terrace",
+        "building_count": 8,
+        "households_added": 84,
+        "residents_added": 420,
+        "freight_ave_width_m": 6.5,
+        "freight_ave_grade_pct": 6.4,
+        "layer2_upgrades": [
+          "SP-06S Ox-Trough & Fire Cistern (2.89 bar)",
+          "MH-SEWC inspection vault"
+        ],
+        "layer3_upgrades": [
+          "PAD-MKT-SOUTH (+70.5 m Wholesale Terrace bench above RT-1)"
+        ]
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit (LAYA DESIGN \u00b7 stone barrel-vaults & manhole grates)",
+        "kitbash_notes": "Kitbash Municipal Granary, Wool-Staple, Cartwright bay & 3-story over-storage RT-1 rows from Medieval Fantasy City Kit; use Sewers Modular Kit granite barrel vaults for the +9C Bonded Mead Cellar & SEW-C inspection shaft."
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_07_SouthWholesale_Spec.html",
+      "buildings": [
+        {
+          "id": "SW-GRANARY",
+          "side": "west_wholesale",
+          "kind": "granary",
+          "name": "Whiterun Municipal Bulk Grain & Flour Granary",
+          "social_tier": "Civic Food-Security Warehouse (Receives 7\u201310 t/d Mill-Leat Flour)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            444.0,
+            74.0
+          ],
+          "w_m": 24.0,
+          "d_m": 13.0,
+          "h_m": 10.6,
+          "z_m": 70.5,
+          "fill_hex": "#9c7e4c",
+          "stroke_hex": "#fff0bd",
+          "roof_hex": "#b89642",
+          "role": "Elevated damp-proof stone piers with rat-baffle ledges holding bulk wheat, barley & milled flour hauled up from Layer 2's 49.1 kW White River Mill-Leat. Upper gable sack-hoist opens straight onto AVE-SOUTH to feed W-04 Master Baker & Market stalls!",
+          "fab_pack": "Medieval Fantasy City Kit (2-story stone-pier warehouse + gable sack-hoist beam + grain sacks)",
+          "world_m": [
+            532.8,
+            88.8,
+            70.5
+          ],
+          "ue5_cm": [
+            53280,
+            8880,
+            7050
+          ]
+        },
+        {
+          "id": "SW-MEADVAULT",
+          "side": "east_wholesale",
+          "kind": "cellar_warehouse",
+          "name": "Bonded Mead, Ale & Cider Cellar-Warehouse",
+          "social_tier": "Excise-Bonded Bulk Beverage Depot (Honningbrew & Riverwood Casks)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            495.5,
+            76.0
+          ],
+          "w_m": 22.0,
+          "d_m": 12.5,
+          "h_m": 9.8,
+          "z_m": 70.5,
+          "fill_hex": "#756558",
+          "stroke_hex": "#e8d8c5",
+          "roof_hex": "#967d46",
+          "role": "Thick-walled granite vaulted ground floor (+9\u00b0C year-round!) receiving oak mead barrels hauled up through G2 from Honningbrew Meadery; includes a stone barrel-parbuckle ramp & excise-clerk's loft upstairs.",
+          "fab_pack": "Sewers Modular Kit (granite barrel-vault cellar arches) + Medieval Fantasy City Kit (timber upper loft & casks)",
+          "world_m": [
+            594.6,
+            91.2,
+            70.5
+          ],
+          "ue5_cm": [
+            59460,
+            9120,
+            7050
+          ]
+        },
+        {
+          "id": "SW-WOOLSTORE",
+          "side": "east_wholesale",
+          "kind": "warehouse_flats",
+          "name": "Whiterun Tundra Wool-Staple & Bale-Warehouse (+ 10 Flats)",
+          "social_tier": "Export Wool-Weighing Depot + Clerks' Flats (10 Households \u00b7 ~50 Res)",
+          "households": 10,
+          "residents": 50,
+          "world_su": [
+            521.5,
+            76.8
+          ],
+          "w_m": 21.0,
+          "d_m": 12.0,
+          "h_m": 10.6,
+          "z_m": 70.5,
+          "fill_hex": "#7c6d56",
+          "stroke_hex": "#ece0c8",
+          "roof_hex": "#a38842",
+          "role": "Grades, weighs & presses raw Whiterun Hold tundra fleece into export wool-packs bound for Solitude & Cyrodiil; 2 upper timber stories house staple-clerks & wool-sorters' families.",
+          "fab_pack": "Medieval Fantasy City Kit (3-story warehouse-over-cellar + timber bale-crane dormer)",
+          "world_m": [
+            625.8,
+            92.2,
+            70.5
+          ],
+          "ue5_cm": [
+            62580,
+            9216,
+            7050
+          ]
+        },
+        {
+          "id": "SW-CARTWRIGHT",
+          "side": "west_wholesale",
+          "kind": "cartwright",
+          "name": "Cartwright, Wheelwright & Handcart-Rental Depot",
+          "social_tier": "Essential Freight Logistics Workshop (On AVE-SOUTH Ramp Bend)",
+          "households": 0,
+          "residents": 0,
+          "world_su": [
+            422.5,
+            64.5
+          ],
+          "w_m": 13.0,
+          "d_m": 15.0,
+          "h_m": 8.4,
+          "z_m": 70.5,
+          "fill_hex": "#856242",
+          "stroke_hex": "#ffd49e",
+          "roof_hex": "#9c7c3e",
+          "role": "Positioned directly on the 6.4% Freight Ramp bend: repairs iron-shod wagon wheels & broken axles after the G2 climb, and rents standardized 0.9 m two-wheeled pushcarts to farmers parking wagons in D9!",
+          "fab_pack": "Medieval Fantasy City Kit (open-bay timber workshop + cart/wheel props & iron tire rack)",
+          "world_m": [
+            507.0,
+            77.4,
+            70.5
+          ],
+          "ue5_cm": [
+            50700,
+            7740,
+            7050
+          ]
+        },
+        {
+          "id": "SW-RES-W1",
+          "side": "west_res",
+          "kind": "over_storage_row",
+          "name": "West RT-1 Teamsters' & Mill-Factors' Row (5 \u00d7 3-Story Flats)",
+          "social_tier": "Teamsters, Granary Porters & Factors (22 Households \u00b7 ~110 Res)",
+          "households": 22,
+          "residents": 110,
+          "world_su": [
+            450.0,
+            59.5
+          ],
+          "w_m": 36.0,
+          "d_m": 11.5,
+          "h_m": 10.6,
+          "z_m": 70.5,
+          "fill_hex": "#7d6048",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#9c823e",
+          "role": "Perches cleanly atop realigned RT-1 overlooking D9 & the southern valley: ground-floor bulk fodder/sack lockups beneath 2 sunlit stories of timber flats, divided by 2 stone fire party-walls.",
+          "fab_pack": "Medieval Fantasy City Kit (5 joined 3-story over-storage townhouses + stone fire party-walls)",
+          "world_m": [
+            540.0,
+            71.4,
+            70.5
+          ],
+          "ue5_cm": [
+            54000,
+            7140,
+            7050
+          ]
+        },
+        {
+          "id": "SW-RES-W2",
+          "side": "west_res",
+          "kind": "townhouse_row",
+          "name": "SW Mews-Corner Burgage Flats (3 \u00d7 3-Story Townhouses)",
+          "social_tier": "West-Market Apprentices & Draymen (12 Households \u00b7 ~60 Res)",
+          "households": 12,
+          "residents": 60,
+          "world_su": [
+            423.5,
+            86.5
+          ],
+          "w_m": 15.0,
+          "d_m": 12.0,
+          "h_m": 10.4,
+          "z_m": 77.6,
+          "fill_hex": "#80634a",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Anchors the SW corner between MEWS-W, the top of AVE-SOUTH Freight Ramp & YD-MKT (+77.6 m), neatly closing the western transition toward D7 Breezehome Ward.",
+          "fab_pack": "Medieval Fantasy City Kit (3 joined 3-story timber townhouses + stone plinths)",
+          "world_m": [
+            508.2,
+            103.8,
+            77.6
+          ],
+          "ue5_cm": [
+            50820,
+            10380,
+            7760
+          ]
+        },
+        {
+          "id": "SW-RES-E1",
+          "side": "east_res",
+          "kind": "over_storage_row",
+          "name": "SE RT-1 Overlook Over-Cellar Tenements (6 \u00d7 3-Story Flats)",
+          "social_tier": "Cellarmen, Excise Clerks & Brewers' Haulers (24 Households \u00b7 ~120 Res)",
+          "households": 24,
+          "residents": 120,
+          "world_su": [
+            502.5,
+            61.5
+          ],
+          "w_m": 40.0,
+          "d_m": 11.5,
+          "h_m": 10.6,
+          "z_m": 70.5,
+          "fill_hex": "#785d47",
+          "stroke_hex": "#e8d6b6",
+          "roof_hex": "#99803c",
+          "role": "Faces the South Wholesale Freight Courtyard across from the Bonded Mead Vault & Wool-Staple, with 2 stone fire party-walls & south-facing balconies overlooking D9 (#9 Ysolda's Quarter).",
+          "fab_pack": "Medieval Fantasy City Kit (6 joined 3-story over-cellar tenements + stone fire party-walls)",
+          "world_m": [
+            603.0,
+            73.8,
+            70.5
+          ],
+          "ue5_cm": [
+            60300,
+            7380,
+            7050
+          ]
+        },
+        {
+          "id": "SW-RES-E2",
+          "side": "east_res",
+          "kind": "townhouse_row",
+          "name": "East RT-1 Corner Burgage Flats (4 \u00d7 3-Story Flats)",
+          "social_tier": "Wool-Packers, Coopers' Hands & SE Families (16 Households \u00b7 ~80 Res)",
+          "households": 16,
+          "residents": 80,
+          "world_su": [
+            541.5,
+            66.0
+          ],
+          "w_m": 18.0,
+          "d_m": 11.5,
+          "h_m": 10.4,
+          "z_m": 70.5,
+          "fill_hex": "#7f6249",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Tucks cleanly inside realigned RT-1's south-east turn just below SP-07 Standpipe Plaza, completing D8's southern residential rim!",
+          "fab_pack": "Medieval Fantasy City Kit (4 joined 3-story timber flats + stepped stone base)",
+          "world_m": [
+            649.8,
+            79.2,
+            70.5
+          ],
+          "ue5_cm": [
+            64980,
+            7920,
+            7050
+          ]
+        }
+      ],
+      "infra": {
+        "south_freight_ave": {
+          "id": "AVE-SOUTH",
+          "name": "South Market Paved Freight Ramp Avenue (6.5 m Crowned Granite Setts \u00b7 6.4% Grade)",
+          "width_m": 6.5,
+          "grade_pct": 6.4,
+          "pts_su": [
+            [
+              477.0,
+              44.0
+            ],
+            [
+              477.0,
+              67.5
+            ],
+            [
+              456.0,
+              67.5
+            ],
+            [
+              434.0,
+              68.5
+            ],
+            [
+              431.0,
+              80.5
+            ],
+            [
+              446.0,
+              88.5
+            ],
+            [
+              477.0,
+              89.0
+            ]
+          ],
+          "note": "First true physical heavy-wagon avenue emerging organically between real buildings! Climbs +7.0 m from the +70.5 m Wholesale Terrace up to +77.5 m YD-MKT over ~110 m (6.4% transversely ribbed granite setts) so 2-ton grain & Honningbrew mead drays never stall!"
+        },
+        "east_wholesale_yard_lane": {
+          "id": "LANE-WHOL-E",
+          "pts_su": [
+            [
+              477.0,
+              67.5
+            ],
+            [
+              526.0,
+              69.5
+            ],
+            [
+              534.0,
+              79.0
+            ]
+          ],
+          "name": "East Wholesale Loading Courtyard (Mead Vault & Wool-Staple Apron)"
+        },
+        "south_porter_stair": {
+          "id": "STAIR-S1",
+          "name": "South Market 4.5 m Porter Stairway & Stone Barrel-Slide",
+          "width_m": 4.5,
+          "pts_su": [
+            [
+              477.2,
+              87.5
+            ],
+            [
+              477.2,
+              68.0
+            ]
+          ],
+          "note": "Direct 20-second N-S pedestrian & porter stair shortcut dropping 7.0 m straight from YD-MKT down to the Wholesale Courtyard beside a recessed oak-lined stone barrel-slide!"
+        },
+        "sp_06s": {
+          "id": "SP-06S",
+          "xy": [
+            468.0,
+            67.0
+          ],
+          "z_m": 70.5,
+          "pressure_bar": 2.89
+        },
+        "sewc_manhole": {
+          "id": "MH-SEWC",
+          "xy": [
+            498.0,
+            68.0
+          ],
+          "z_m": 70.5,
+          "note": "SEW-C 1.4\u00d71.8 m vaulted cloaca inspection & FL-01 scour-check manhole beneath East Wholesale Yard"
+        },
+        "fire_party_walls_su": [
+          [
+            [
+              444.0,
+              54.5
+            ],
+            [
+              444.0,
+              64.5
+            ]
+          ],
+          [
+            [
+              456.0,
+              54.5
+            ],
+            [
+              456.0,
+              64.5
+            ]
+          ],
+          [
+            [
+              495.5,
+              56.5
+            ],
+            [
+              495.5,
+              66.5
+            ]
+          ],
+          [
+            [
+              509.5,
+              56.5
+            ],
+            [
+              509.5,
+              66.5
+            ]
+          ],
+          [
+            [
+              539.5,
+              62.3
+            ],
+            [
+              539.5,
+              72.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "WR_MKT_08_D8_Streets_WestStitch_VerticalSlice",
+      "name": "D8 Completion: Organic Street Paving, West D7 Stitch (+12 HH) & Vertical-Slice Kit",
+      "landmark_anchor": "D8 Full District Stitch (Closes D8 @ 300 HH / 1,500 Res \u00b7 100%!)",
+      "district": "D8",
+      "status": "placed_on_layer4",
+      "placed_on_layer4": true,
+      "world_su": [
+        416.5,
+        142.0
+      ],
+      "world_m": [
+        499.8,
+        170.4,
+        78.4
+      ],
+      "ue5_cm": [
+        49980,
+        17040,
+        7840
+      ],
+      "rot_deg": 0.0,
+      "footprint_m": {
+        "shape": "d8_organic_streets_and_west_stitch",
+        "building_count": 2,
+        "households_added": 12,
+        "residents_added": 60,
+        "organic_streets_count": 4,
+        "braziers_count": 14,
+        "d8_total_households": 300,
+        "d8_total_residents": 1500,
+        "vertical_slice_export_dir": "pipeline/urban/ue5-d8-vertical-slice"
+      },
+      "fab_kitbash_recipe": {
+        "primary_pack": "Medieval Fantasy City Kit (LAYA DESIGN \u00b7 On disk 1.13 GB)",
+        "secondary_pack": "Sewers Modular Kit + Abandoned Temple + Fantasy Forest Village Kit",
+        "kitbash_notes": "Import Whiterun_D8_Heightmap_16bit_Cropped.png & Whiterun_D8_AllAssets_UE5_Transforms.csv (98 actors) into UE5 DataTable or run Whiterun_D8_Blender_Blockout_Importer.py for instant 1:1 true-scale D8 massing!"
+      },
+      "preview_sheet": "pipeline/urban/asset-library/WR_MKT_08_D8_Audit_VerticalSlice.html",
+      "buildings": [
+        {
+          "id": "W-STITCH-S",
+          "side": "west_stitch",
+          "kind": "townhouse_row",
+          "name": "West Gate Avenue South Corner Burgage Row (3 \u00d7 2.5-Story Flats)",
+          "social_tier": "Harness-Repairers & Weavers' Loft (6 Households \u00b7 ~30 Res)",
+          "households": 6,
+          "residents": 30,
+          "world_su": [
+            416.5,
+            126.5
+          ],
+          "w_m": 11.0,
+          "d_m": 26.0,
+          "h_m": 9.8,
+          "z_m": 77.7,
+          "fill_hex": "#7f634a",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#a38840",
+          "role": "Frames the south flank of paved 6.5 m AVE-WEST just west of MEWS-W, stitching D8 cleanly into D7 Breezehome Ward (#12) with ground-floor loom/harness shops under 6 family flats.",
+          "fab_pack": "Medieval Fantasy City Kit (3 joined 2.5-story corner burgage townhouses)",
+          "world_m": [
+            499.8,
+            151.8,
+            77.7
+          ],
+          "ue5_cm": [
+            49980,
+            15180,
+            7770
+          ]
+        },
+        {
+          "id": "W-STITCH-N",
+          "side": "west_stitch",
+          "kind": "townhouse_row",
+          "name": "West Gate Avenue North Corner Burgage Row (3 \u00d7 2.5-Story Flats)",
+          "social_tier": "Sack-Makers & Bakers' Apprentices (6 Households \u00b7 ~30 Res)",
+          "households": 6,
+          "residents": 30,
+          "world_su": [
+            416.5,
+            159.5
+          ],
+          "w_m": 11.0,
+          "d_m": 26.0,
+          "h_m": 9.8,
+          "z_m": 79.9,
+          "fill_hex": "#7a6049",
+          "stroke_hex": "#ecdab8",
+          "roof_hex": "#9c823e",
+          "role": "Frames the north flank of AVE-WEST across MEWS-W from the Master Baker & SP-06W Fire Cistern, stepping smoothly west toward #4 Severio Pelagia's Grain Counting-House.",
+          "fab_pack": "Medieval Fantasy City Kit (3 joined 2.5-story corner burgage townhouses)",
+          "world_m": [
+            499.8,
+            191.4,
+            79.9
+          ],
+          "ue5_cm": [
+            49980,
+            19140,
+            7990
+          ]
+        }
+      ],
+      "infra": {
+        "organic_streets": [
+          {
+            "id": "AVE-WEST",
+            "cls": "primary",
+            "w_m": 6.5,
+            "name": "West Market-to-Gate Avenue (6.5 m Crowned Granite Setts)",
+            "pts_su": [
+              [
+                452.0,
+                142.0
+              ],
+              [
+                425.0,
+                142.0
+              ],
+              [
+                404.0,
+                142.0
+              ]
+            ],
+            "note": "Primary E-W cobbled carriageway exiting #5 Market between #10 Belethor & Master Baker straight west toward #12 Breezehome & Main Gate G1."
+          },
+          {
+            "id": "LANE-EAST-APPROACH",
+            "cls": "collector",
+            "w_m": 6.0,
+            "name": "East Market Terrace & G3 Approach Lane (6.0 m Stepped Granite)",
+            "pts_su": [
+              [
+                495.0,
+                141.5
+              ],
+              [
+                514.0,
+                141.5
+              ],
+              [
+                553.0,
+                141.5
+              ],
+              [
+                603.0,
+                141.5
+              ]
+            ],
+            "note": "Climbs the 12-riser granite stair between #6 Bannered Mare & Barber-Surgeon across MEWS-E directly to the 6.0 m East Pomerium."
+          },
+          {
+            "id": "VENNEL-G3-SP07",
+            "cls": "vennel",
+            "w_m": 4.2,
+            "name": "SE Standpipe & G3 Postern Alley (4.2 m Cobble Vennel)",
+            "pts_su": [
+              [
+                492.0,
+                96.0
+              ],
+              [
+                514.0,
+                96.0
+              ],
+              [
+                545.0,
+                85.0
+              ],
+              [
+                588.0,
+                88.0
+              ]
+            ],
+            "note": "Connects YD-MKT Service Yard through SP-07 Standpipe Plaza past ASH-1 Dry Ash-House out to G3 East Postern."
+          },
+          {
+            "id": "VENNEL-NORTH-GUILD",
+            "cls": "vennel",
+            "w_m": 4.0,
+            "name": "North Guild Terrace Promenade (4.0 m Upper Walk \u2192 #7 Barracks)",
+            "pts_su": [
+              [
+                436.0,
+                198.0
+              ],
+              [
+                468.0,
+                198.0
+              ],
+              [
+                496.0,
+                198.0
+              ],
+              [
+                566.0,
+                198.0
+              ],
+              [
+                588.0,
+                190.0
+              ]
+            ],
+            "note": "Continuous +84.5 m civic walk linking West Guild Court, Merchants' Guildhall, Zenithar Shrine, Central Water-Stair Landing & East Guild Courtyard straight to #7 Barracks."
+          }
+        ],
+        "braziers_su": [
+          [
+            449.5,
+            139.0
+          ],
+          [
+            449.5,
+            145.0
+          ],
+          [
+            510.5,
+            139.0
+          ],
+          [
+            510.5,
+            145.0
+          ],
+          [
+            473.5,
+            174.5
+          ],
+          [
+            481.5,
+            174.5
+          ],
+          [
+            474.0,
+            118.5
+          ],
+          [
+            480.5,
+            118.5
+          ],
+          [
+            467.0,
+            198.5
+          ],
+          [
+            493.5,
+            198.5
+          ],
+          [
+            545.0,
+            89.0
+          ],
+          [
+            472.0,
+            67.5
+          ],
+          [
+            585.0,
+            190.0
+          ],
+          [
+            425.0,
+            142.0
+          ]
+        ],
+        "notice_boards_su": [
+          {
+            "id": "NB-01",
+            "xy": [
+              472.0,
+              143.5
+            ],
+            "lbl": "Market Well Proclamation Post"
+          },
+          {
+            "id": "NB-02",
+            "xy": [
+              464.5,
+              204.0
+            ],
+            "lbl": "Guildhall Assize & Charter Board"
+          },
+          {
+            "id": "NB-03",
+            "xy": [
+              548.5,
+              86.5
+            ],
+            "lbl": "SP-07 East Watch Notice Board"
+          }
+        ]
+      },
+      "audit": {
+        "district_id": "D8",
+        "district_name": "Grand Market Core & Coaching Inn Quarter",
+        "status": "100% COMPLETE \u2014 VERTICAL SLICE EXPORTED",
+        "placed_asset_groups": 8,
+        "total_architectural_structures": 47,
+        "total_export_actors_incl_stalls": 101,
+        "households_housed": 300,
+        "residents_housed": 1500,
+        "residents_target": 1500,
+        "target_attainment_pct": 100.0,
+        "max_walk_to_potable_water_m": 81.1,
+        "water_walk_limit_m": 120.0,
+        "water_audit_pass": true,
+        "standpipes_serving_d8": 6,
+        "sewer_vaults_serving_d8": [
+          "SEW-C",
+          "SEW-E",
+          "SEW-MKT-W",
+          "SEW-MKT-E",
+          "SEW-MKT-N",
+          "SEW-MKT-EC"
+        ],
+        "pomerium_east_width_m": 6.0,
+        "rt3_firewalk_width_m": 4.5,
+        "service_mews_width_m": 4.5,
+        "stone_fire_party_walls_count": 20,
+        "max_l3_footprint_dz_m": 7.27,
+        "terrace_levels_m": [
+          70.5,
+          78.4,
+          80.6,
+          84.5
+        ],
+        "named_landmarks_placed_honestly": [
+          "#5 Market Well/Square",
+          "#10 Belethor's",
+          "#8 Arcadia's",
+          "#6 Bannered Mare",
+          "#7 East Guard Barracks"
+        ]
+      }
+    }
+  ]
+}

@@ -1,16 +1,167 @@
 {
   "version": 1,
   "study": "whiterun-approach",
+  "terrain_plan": {
+    "date": "2026-12-16",
+    "status": "current_terrain_trial",
+    "notes": "wiki/terrain_city.md",
+    "source": "tools/city/compile_city.py",
+    "metres_per_su": 1.4,
+    "scale_trials": [
+      1.15,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.45
+    ],
+    "capacity_slots": [
+      1097,
+      1127
+    ],
+    "occupied": [
+      1040,
+      960
+    ],
+    "residents": [
+      5200,
+      4800
+    ],
+    "order": [
+      "inside",
+      "outside"
+    ],
+    "people_per_home": 5,
+    "residents_at_95pct": 10560,
+    "walk_max_m": {
+      "water": 129.0,
+      "oven": 234.4,
+      "collection": 229.9
+    },
+    "household_supply_l_per_day": 300000,
+    "covered_reservoirs": 53,
+    "pressure_breaks": 19,
+    "peak_static_head_m": 25.977,
+    "buildings_over_12m_ground_delta": 0,
+    "limitations": [
+      "Floor area and assigned households only",
+      "Test slope stability, spans, cart turns, water yield, pipe flows, disposal and food throughput before detailed design"
+    ],
+    "schema": "WR/3.0",
+    "former_sites": {
+      "landmarks": 8,
+      "services": 21,
+      "housing": 176,
+      "households": 460
+    },
+    "max_centre_delta_m": 4.94,
+    "max_support_m": 8.35,
+    "max_cut_m": 7.59,
+    "grade_limits": {
+      "cart": 0.08,
+      "lane": 0.12,
+      "pack": 0.19,
+      "steps": 0.57,
+      "bridge": 0.045
+    }
+  },
+  "registered_plan": {
+    "date": "2026-12-16",
+    "status": "prior_register_comparison",
+    "notes": "wiki/whiterun_city.md",
+    "source": "tools/city/compile_city.py",
+    "metres_per_su": 1.15,
+    "scale_trials": [
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.2,
+      1.25
+    ],
+    "capacity_slots": [
+      1437,
+      776
+    ],
+    "occupied": [
+      1360,
+      640
+    ],
+    "residents": [
+      6800,
+      3200
+    ],
+    "order": [
+      "inside",
+      "outside"
+    ],
+    "people_per_home": 5,
+    "residents_at_95pct": 10510,
+    "walk_max_m": {
+      "water": 127.8,
+      "oven": 382.6,
+      "collection": 355.7
+    },
+    "household_supply_l_per_day": 300000,
+    "covered_reservoirs": 39,
+    "pressure_breaks": 12,
+    "peak_static_head_m": 25.774,
+    "buildings_over_12m_ground_delta": 205,
+    "limitations": "Plan and level checks only. Validate retaining sections, usable interiors, turning, pressure and flow, structural widths, frost, fire separation, catchments, harvest and final disposal."
+  },
+  "relief_test": {
+    "source": "pipeline/urban/whiterun-atlas/layout.json",
+    "status": "floor_area_screen_only",
+    "target": [
+      8000,
+      2000
+    ],
+    "screen_inside_outside": [
+      6275,
+      4240
+    ],
+    "trial_inside_outside": [
+      6135,
+      3865
+    ],
+    "ordinary_roofs_by_storeys": [
+      76,
+      624,
+      267
+    ],
+    "gross_m2": 208389,
+    "net_fraction": 0.78,
+    "share_mixed": 0.62,
+    "share_other": 0.8,
+    "net_household_m2": 50,
+    "vacancy": 0.05,
+    "people_per_occupied_household": 5,
+    "capacity_verified": false,
+    "route_access_verified": false,
+    "open": [
+      "Rear court access and buildable sections",
+      "Deck profiles and winter transfer at G2",
+      "Hydraulic levels and outfall",
+      "Crop yields and supply catchment"
+    ]
+  },
   "masterplan_2d": {
-    "version": "4.5.0-planned-stone-roads-conveyance-and-ue5-splines",
-    "date": "2026-12-15",
-    "status": "layer_3_v4_1_locked_layer_4_v5_0_planned_roads_and_ue5_splines_in_review",
+    "version": "4.6.0-d8-market-district-100pct-complete-vertical-slice-exported",
+    "date": "2026-12-17",
+    "status": "layer_4_d8_market_district_100pct_complete_300hh_1500res_vertical_slice_ready",
+    "viewer": "pipeline/urban/Whiterun-Layer4-Conveyance.html",
+    "notes": "wiki/layer4_conveyance.md",
+    "asset_library": "state/asset_library.json",
     "layer_3_ue5_export_dir": "pipeline/urban/ue5-layer3",
     "layer_4_ue5_export_dir": "pipeline/urban/ue5-layer4",
-    "layer_4_total_network_km": 12.09,
-    "layer_3_earthworks_cut_m3": 1657890,
-    "layer_3_earthworks_fill_m3": 1263404,
-    "layer_3_gentle_area_in_walls_ha": [18.8, 30.4],
+    "d8_vertical_slice_export_dir": "pipeline/urban/ue5-d8-vertical-slice",
+    "layer_4_placed_physical_assets": 8,
+    "layer_4_total_network_km": 0.0,
+    "cross_layer_coherence_issues": 0,
+    "unified_vertical_datum_su": 0.0,
+    "layer_3_earthworks_cut_m3": 3268325,
+    "layer_3_earthworks_fill_m3": 490271,
+    "layer_3_gentle_area_in_walls_ha": [18.8, 30.5],
     "layer_4a_anchors_spec": "state/layer4a_anchors.json",
     "layer_4a_anchors_viewer": "pipeline/urban/Whiterun-Layer4A-District-Anchors.html",
     "layer_4a_anchors_notes": "wiki/layer4a_anchors.md",
@@ -33,7 +184,8 @@
     "bluff_core_ha": 46.9,
     "valley_study_window_ha": 306.7,
     "layers_completed": [1, 2, 3, 4],
-    "layers_queued": [5, 6, 7, 8],
+    "layers_illustrated_for_review": [5, 6, 7, 8],
+    "layers_pending_validation": [5, 6, 7, 8],
     "earlier_v01_spec": "state/masterplan.json",
     "earlier_v01_viewer": "pipeline/urban/Whiterun-Masterplan.html",
     "capacity_verified": false
@@ -245,7 +397,8 @@
     "redesign": "Keep ordinary doors, steps, fittings and construction units human-sized. Fit additional uses and infrastructure to the resulting space.",
     "data": "pipeline/survey/recognition/human-scale.json",
     "example_world_multiplier": 3,
-    "adopted_multiplier": null,
+    "adopted_multiplier": 6.466666667,
+    "scope": "WR/3.0 working trial, anchored on 2.10 m / 9.70 SU. Original observations unchanged.",
     "capacity_verified": false,
     "people_visible": false
   },
