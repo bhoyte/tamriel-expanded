@@ -28,6 +28,14 @@
 | **14** | **`WR_D6_01_MainGate_Barracks_Huntsman_Warmaidens`** | `D6` West Gate & Smiths' Canal (`#1`, `#2`, `#3`, `#13`) | **19 Garrison, Landmark, Hydropower Forge & Outfitter Blocks (`38` HH · `190` Res) + 360° Plains Pomerium Lock:** **`#1` Main Gate `G1`**, **`#2` West Guard Barracks** (220 guards), **`#3` The Drunken Huntsman** (Outfitters' Row w/ Bowyer, Saddler, Furrier, Provisioner), **`#13` Warmaiden's** on Layer 2's **`1.4 kW` Western Forge Canal** (`HYD-FORGE-1/2` twin waterwheel mills, Armourer, Wheelwright, Farrier, Charcoal/Iron Vault & `SLAG-D6` bin), Cavalry Stables, Courier Post, `D6` Bakehouse, Latrine, Stendarr Birch-Court, **2 Granite Canal Bridges (`BR-FORGE-N/S`)**, unobstructed **`YD-G4`** turning yard, **Grand Welcome Dragon-Prow Banner-Arch**, `SP-09/09N/09F`, `FH-12..15` & `10` braziers! | `Medieval Fantasy City Kit` + `Modular Legendary Forge` + `Old Windmills Modular` + `Abandoned Temple` + `Sewers Modular Kit` |
 | **15** | **`WR_D6_02_GateWard_And_SmithsQuarter_Housing`** | `D6` 2 Graded Benches (`+75.5 / +67.5 m`) | **12 Fire-Walled 3-Story Burgage & Garrison-Family Rows (`152` HH · `760` Res → Exact `D6 = 190` HH / `950` Res · ENTIRE PLAINS `D6+D7+D8+D9 = 1,100` HH / `5,500` Res = `100.0%` · `143` Structures · `0` Overlaps · `0` Lint Issues!):** Completes the entire lower walled city! | `Medieval Fantasy City Kit` + `Sewers Modular Kit` |
 
+## Plains Asset Dictionary & UE5 Packed Level Actor Library (`33` Archetypes · `143` Buildings + `36` Stalls)
+
+* **Interactive 3D Browser:** `pipeline/urban/Whiterun-Asset-Dictionary.html` (all `33` whole-building Blender 5.3 studio renders embedded offline, filterable by Tier/Mod Level/Search with click-to-open BOM drawer & `localStorage` approval gate).
+* **Exact Fab Bill-of-Materials:** [state/asset_dictionary.json](../state/asset_dictionary.json) — bound to **literal `.uasset` mesh names** scanned from `Medieval Fantasy City Kit` (`Medieval_Town_kit`), plus secondary owned packs.
+* **5 Shared Whiterun Material Overrides (`MI_WR_*`):** `MI_WR_TundraGranite`, `MI_WR_SilverOak`, `MI_WR_NordicCedarRoof` (silences Tier-1 background roofs), `MI_WR_GoldShingle_Hero` (reserved for Tier-2/3 landmarks & civic anchors), and `MI_WR_Cloth_Palette` (gold/woad-blue/burgundy/pine-green).
+* **7 Small Reusable Custom Nordic Blender Trims (`TRIM_WR_*`):** `DragonProwFinial`, `4DormerCap`, `ConduitWellCurb`, `WaterStairFlume`, `OvershotWheel`, `LavoirBasin`, and `SignBracket_Kit` (`~95%` Fab coverage).
+* **1-Click UE5 Spawn CSV:** `pipeline/urban/ue5-plains-pla/Whiterun_Plains_PLA_Instances.csv` (`143` `PLA_WR_*` transform rows in UE5 `cm`).
+
 ## Rebuild & Lint Locally
 
 ```powershell
@@ -47,4 +55,7 @@ python tools/build_asset_12_d7_plains_artisan_ward.py
 python tools/build_asset_14_d6_gate_smiths_ward.py
 python tools/build_layer4_conveyance.py
 python tools/check_layer_coherence.py
+python tools/build_asset_dictionary.py
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --python tools/render_asset_dictionary_blender.py
+python tools/build_asset_dictionary_html.py
 ```
