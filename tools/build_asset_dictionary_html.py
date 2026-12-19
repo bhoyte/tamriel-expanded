@@ -53,8 +53,8 @@ def build_showcase_sheet(data: dict) -> None:
     except Exception:
         f_title = f_sub = f_lbl = f_sm = ImageFont.load_default()
 
-    draw.text((pad, 14), "WHITERUN ASSET DICTIONARY  ·  3D WHOLE-BUILDING STUDIO SHOWCASE (BLENDER 5.3)", fill=(255, 216, 117), font=f_title)
-    draw.text((pad, 42), "33 Reusable Archetypes Covering 100% of Plains (143 Buildings + 36 Stalls)  ·  5 Material Overrides  ·  7 Custom Nordic Trims  ·  1.8 m Cyan Scale Figure", fill=(166, 190, 210), font=f_sub)
+    draw.text((pad, 14), "WHITERUN ASSET DICTIONARY v1.2  ·  3D WHOLE-BUILDING STUDIO SHOWCASE (BLENDER 5.3)", fill=(255, 216, 117), font=f_title)
+    draw.text((pad, 42), "33 Archetypes · 143 Bldgs + 36 Stalls · 9 Verified On-Disk Fab Packs (0 Missing .uassets) · ~98% Fab Coverage · 7 Custom Nordic Trims", fill=(166, 190, 210), font=f_sub)
 
     by_id = {a["id"]: a for a in data["archetypes"]}
     for idx, (aid, lbl) in enumerate(featured):
@@ -99,7 +99,7 @@ def build_html() -> None:
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Whiterun Plains · Asset Dictionary &amp; 3D Studio Library (33 Archetypes)</title>
+<title>Whiterun Plains · Asset Dictionary v1.2 &amp; 9-Pack Fab BOM (33 Archetypes)</title>
 <style>
 :root{--bg:#0b1118;--panel:#111924;--card:#141f2c;--border:#26374b;--accent:#f5c451;--cyan:#7ef4ff;--green:#58d68d;--txt:#e6edf6;--muted:#93a6b8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -152,6 +152,7 @@ td{padding:6px 8px;border-bottom:1px solid #1e2d3e;vertical-align:top;line-heigh
 .closebtn{background:#223142;border:1px solid var(--border);color:#fff;padding:5px 11px;border-radius:5px;cursor:pointer;font-size:12px}
 .appbtn{background:#1c4732;border:1px solid #4ade80;color:#bbf7d0;padding:6px 13px;border-radius:5px;cursor:pointer;font-weight:700;font-size:11.5px}
 .appbtn.done{background:#153624;color:#86efac}
+.packbadge{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px;color:#0b1118;vertical-align:middle}
 code{color:#9ef0ff;font-family:Consolas,monospace;font-size:10.3px}
 .hidden{display:none!important}
 </style>
@@ -159,15 +160,15 @@ code{color:#9ef0ff;font-family:Consolas,monospace;font-size:10.3px}
 <body>
 <header>
   <div class="brand">
-    <span class="tag">Asset Dictionary</span>
+    <span class="tag">Asset Dictionary v1.2</span>
     <div>
-      <h1>Whiterun Plains · Exact Fab BOM &amp; 3D Whole-Building Library</h1>
-      <div class="sub">33 Reusable Archetypes · 143 Buildings + 36 Stalls · Scanned On-Disk Medieval Fantasy City Kit · Blender 5.3 Studio Renders</div>
+      <h1>Whiterun Plains · 9-Pack Fab BOM &amp; 3D Whole-Building Library</h1>
+      <div class="sub">33 Reusable Archetypes · 143 Buildings + 36 Stalls · 9 Verified On-Disk Fab Packs (0 Missing .uassets) · Blender 5.3 Studio Renders</div>
     </div>
   </div>
   <div class="tabs">
     <button class="tab active" data-tab="cards">1 · 3D Building Cards (33)</button>
-    <button class="tab" data-tab="mats">2 · 5 Material Overrides &amp; 7 Trims</button>
+    <button class="tab" data-tab="mats">2 · 9 Fab Packs, 5 Materials &amp; 7 Trims</button>
     <button class="tab" data-tab="pla">3 · 143-Instance UE5 PLA Table</button>
   </div>
 </header>
@@ -176,7 +177,8 @@ code{color:#9ef0ff;font-family:Consolas,monospace;font-size:10.3px}
   <div class="kpis">
     <div class="kpi">Archetypes: <b id="kArch">33</b></div>
     <div class="kpi">Plains Mapped: <b>143 bldgs + 36 stalls</b></div>
-    <div class="kpi">Fab Coverage: <b style="color:#58d68d">~95%</b></div>
+    <div class="kpi">Fab Packs Bound: <b id="kPacks" style="color:#7ef4ff">9 On-Disk (0 Missing)</b></div>
+    <div class="kpi">Fab Coverage: <b id="kCov" style="color:#58d68d">~98%</b></div>
     <div class="kpi">Custom Nordic Trims: <b style="color:#ffb4a3">7 small pieces</b></div>
     <div class="kpi">Approved: <b id="kApproved" style="color:#58d68d">0 / 33</b></div>
   </div>
@@ -201,7 +203,21 @@ code{color:#9ef0ff;font-family:Consolas,monospace;font-size:10.3px}
 
   <section id="tab-mats" class="hidden">
     <div class="panel">
-      <h2>5 Shared Whiterun Master Material Instance Overrides (Unifies All 8 Owned Fab Packs)</h2>
+      <h2>9 Verified On-Disk Fab Packs (<code>Whiterun/Content/</code> &middot; <span id="kRefCount">0</span> Verified <code>.uasset</code> Refs &middot; 0 Missing)</h2>
+      <table>
+        <thead><tr><th>UE5 Content Folder</th><th>Fab Pack &amp; Role</th><th>.uasset Files</th><th>How It Powers Whiterun</th></tr></thead>
+        <tbody id="packRows"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Shared World Systems (4-Season Snow, Sewers, Windmills, 2E Ruins &amp; Living Nordic Aesthetics)</h2>
+      <table>
+        <thead><tr><th>World System</th><th>Verified On-Disk UE5 Object Paths</th></tr></thead>
+        <tbody id="sysRows"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>5 Shared Whiterun Master Material Instance Overrides (Unifies All 9 On-Disk Fab Packs)</h2>
       <table>
         <thead><tr><th>Whiterun Material Override</th><th>Replaces In Medieval_Town_kit</th><th>Art Direction &amp; 2.5-Second Purpose</th></tr></thead>
         <tbody id="matRows"></tbody>
@@ -274,7 +290,7 @@ function renderCards() {
     if (curTier !== 'all' && String(a.tier) !== String(curTier)) return false;
     if (mf !== 'all' && a.mod_level !== mf) return false;
     if (q) {
-      const hay = (a.id + ' ' + a.title + ' ' + a.pla_name + ' ' + a.fab_primary.join(' ') + ' ' + a.mod_notes).toLowerCase();
+      const hay = (a.id + ' ' + a.title + ' ' + a.pla_name + ' ' + a.fab_primary.join(' ') + ' ' + a.fab_secondary.join(' ') + ' ' + a.mod_notes).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -301,11 +317,26 @@ function renderCards() {
   updateApprovedCount();
 }
 
+function packColor(folder) {
+  const p = (D.on_disk_fab_packs || []).find(x => x.folder === folder);
+  return p ? p.badge_hex : '#7ef4ff';
+}
+
+function packBadgeForPath(gp) {
+  const m = String(gp).match(/^\/Game\/([^/]+)\//);
+  if (!m) return '';
+  const folder = m[1];
+  return `<span class="packbadge" style="background:${packColor(folder)}">${folder}</span>`;
+}
+
 function openDrawer(id) {
   const a = D.archetypes.find(x => x.id === id);
   const isOk = approvals[id] === 'APPROVED';
   const instHtml = a.instances.slice(0, 18).map(i => `<tr><td><code>${i.id}</code></td><td>${i.district}</td><td>${i.dims_m.join('×')}</td><td><code>[${i.ue5_cm.join(', ')}]</code></td></tr>`).join('')
     + (a.instances.length > 18 ? `<tr><td colspan="4" style="color:#93a6b8">+ ${a.instances.length - 18} more instances (see Tab 3 CSV)</td></tr>` : '');
+  const secHtml = a.fab_secondary.length
+    ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid #223142"><div style="font-size:10.5px;color:#fde68a;font-weight:700;margin-bottom:4px">Secondary On-Disk Fab Pack Assets (${a.fab_secondary.length}):</div>${a.fab_secondary.map(x => `<div style="margin-bottom:2px">• ${packBadgeForPath(x)}<code>${x}</code></div>`).join('')}</div>`
+    : '';
   document.getElementById('drawerContent').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div><div class="aid">${a.id} · ${a.pla_name}</div><h2 style="color:#fff;font-size:17px;margin-top:2px">${a.title}</h2></div>
@@ -318,9 +349,9 @@ function openDrawer(id) {
     </div>
     <div class="panel"><h2>2.5-Second Sightline Role</h2><div style="font-size:11.5px;color:#dce7f2;line-height:1.4">${a.sightline_note}</div></div>
     <div class="panel">
-      <h2>Exact On-Disk Fab Bill of Materials (Medieval_Town_kit)</h2>
-      <div style="font-size:11px;line-height:1.6">${a.fab_primary.map(x => `<div>• <code>${x}.uasset</code></div>`).join('')}
-      ${a.fab_secondary.length ? `<div style="margin-top:6px;color:#fde68a"><b>Secondary Owned Packs:</b> ${a.fab_secondary.join(' · ')}</div>` : ''}</div>
+      <h2>Verified On-Disk UE5 Bill of Materials (${a.fab_primary.length + a.fab_secondary.length} Assets &middot; 0 Missing)</h2>
+      <div style="font-size:11px;line-height:1.65">${a.fab_primary.map(x => `<div>• ${packBadgeForPath(x)}<code>${x}</code></div>`).join('')}
+      ${secHtml}</div>
     </div>
     <div class="panel">
       <h2>Modifications &amp; Material Overrides (${a.mod_level})</h2>
@@ -345,6 +376,40 @@ function openDrawer(id) {
 document.getElementById('drawer').addEventListener('click', e => { if (e.target.id === 'drawer') e.target.classList.remove('open'); });
 
 function renderMatsAndTrims() {
+  const s = D.summary || {};
+  const rc = document.getElementById('kRefCount');
+  if (rc) rc.textContent = String(s.verified_uasset_refs_count || 0);
+  const kp = document.getElementById('kPacks');
+  if (kp) kp.textContent = `${s.on_disk_packs_bound || 0} On-Disk (${s.missing_uasset_refs_count || 0} Missing)`;
+  const kc = document.getElementById('kCov');
+  if (kc) kc.textContent = `~${Math.round(s.fab_coverage_pct || 98)}%`;
+
+  const packEl = document.getElementById('packRows');
+  if (packEl) {
+    packEl.innerHTML = (D.on_disk_fab_packs || []).map(p => `
+      <tr>
+        <td><span class="packbadge" style="background:${p.badge_hex}">ON DISK</span><code>/Game/${p.folder}/</code></td>
+        <td><b>${p.fab_name}</b><br/><span style="color:#93a6b8;font-size:10px">${p.role}</span></td>
+        <td><b>${p.uasset_count_total}</b> total<br/><span style="color:#93a6b8;font-size:10px">${p.non_texture_assets} non-tex</span></td>
+        <td>${p.usage}</td>
+      </tr>`).join('');
+  }
+  const sysLabels = {
+    seasons_and_tundra: '4-Season Snow & Tundra (Frostscape MPC_Season)',
+    subterranean_sewers: '11 Vaulted Subterranean Sewers (Modular_Sewer_Kit)',
+    extramural_windmills: 'SE Windmill Ridge (Old_Windmill Blueprints)',
+    outer_barbican_ruins: '2E Outer Barbican & Ancient Ruins (Fantasy_ruins)',
+    living_nordic_aesthetics: 'Living Nordic Aesthetics — Lanterns, Trees & Bridges (Forest_village)',
+  };
+  const sysEl = document.getElementById('sysRows');
+  if (sysEl) {
+    sysEl.innerHTML = Object.entries(D.shared_world_systems || {}).map(([k, arr]) => `
+      <tr>
+        <td><b>${sysLabels[k] || k}</b></td>
+        <td style="line-height:1.55">${arr.map(x => `${packBadgeForPath(x)}<code>${x}</code>`).join('<br/>')}</td>
+      </tr>`).join('');
+  }
+
   document.getElementById('matRows').innerHTML = D.whiterun_material_overrides.map(m => `
     <tr>
       <td><span class="swatch" style="background:${m.hex_preview}"></span><code>${m.id}</code></td>

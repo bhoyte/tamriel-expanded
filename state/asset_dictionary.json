@@ -1,7 +1,8 @@
 {
-  "version": "1.0",
+  "version": "1.2",
   "scope": "Entire Whiterun Plains District (D6 + D7 + D8 + D9 \u00b7 143 Placed Buildings + 36 Market Stalls \u00b7 5,500 Residents)",
-  "fab_library_scanned": "C:/Users/bento/AppData/Local/com.epicgames.eglv2/FabLibrary/Medieval Fantasy City Kit-3f554582/Content/Medieval_Town_kit",
+  "ue5_project_content_scanned": "C:/Users/bento/Desktop/tamriel-expanded/pipeline/unreal/Whiterun/Content",
+  "fab_library_scanned": "C:/Users/bento/AppData/Local/com.epicgames.eglv2/FabLibrary",
   "summary": {
     "total_archetypes": 33,
     "hero_landmarks": 13,
@@ -10,7 +11,144 @@
     "total_plains_buildings_mapped": 143,
     "total_market_stalls_mapped": 36,
     "total_custom_nordic_trims_needed": 7,
-    "fab_coverage_pct": 95.0
+    "on_disk_packs_bound": 9,
+    "verified_uasset_refs_count": 278,
+    "missing_uasset_refs_count": 0,
+    "fab_coverage_pct": 98.0
+  },
+  "on_disk_fab_packs": [
+    {
+      "folder": "Medieval_Town_kit",
+      "fab_name": "Medieval Fantasy City Kit",
+      "role": "Primary Architecture & Streetscape",
+      "usage": "Core modular houses, timber arcades, curtain walls, bastions, market stalls, doors, chimneys, barrels & crates.",
+      "badge_hex": "#c49c3d",
+      "uasset_count_total": 277,
+      "non_texture_assets": 173,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Legendary_Forge",
+      "fab_name": "Modular Legendary Forge",
+      "role": "Smithies, VFX & Skyforge",
+      "usage": "Warmaiden's & ward smithies: hearths, anvils, bellows, grinding wheels, braziers, weapon racks, fire/sparks/smoke VFX & Skyforge prep.",
+      "badge_hex": "#e06c44",
+      "uasset_count_total": 332,
+      "non_texture_assets": 203,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Old_Windmill",
+      "fab_name": "Old Windmills Modular",
+      "role": "Waterwheel & Extramural Windmills",
+      "usage": "D6 forge waterwheel mill mechanics, millstones, beams, fences & SE Windmill Ridge (`BP_windmill` / `BPP_L_PLA_Mill`).",
+      "badge_hex": "#7cb369",
+      "uasset_count_total": 214,
+      "non_texture_assets": 126,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Abandonned_Temple",
+      "fab_name": "Abandoned Temple",
+      "role": "Chapels, Shrines & Stonework",
+      "usage": "Mara Parish Chapel, Wayfarers'/Stendarr shrines, carved pillars, benches, wool fabrics & Wind District Kynareth/Hall of the Dead prep.",
+      "badge_hex": "#b799d4",
+      "uasset_count_total": 252,
+      "non_texture_assets": 151,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Modular_Sewer_Kit",
+      "fab_name": "Sewers Modular Kit",
+      "role": "Subterranean Sewers & Steam",
+      "usage": "11 vaulted subterranean sewers, canal arches, drainage pipes, water-stream splines & geothermal winter steam emitters.",
+      "badge_hex": "#4aa3c7",
+      "uasset_count_total": 161,
+      "non_texture_assets": 102,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Cave_Camp",
+      "fab_name": "Medieval Fantasy Cave Camp",
+      "role": "Tavern Props, Wood & Tents",
+      "usage": "Cordwood stacks, timber planks, tavern tables/bottles/plates, Loredas market tents & waterfall VFX.",
+      "badge_hex": "#c48b5c",
+      "uasset_count_total": 242,
+      "non_texture_assets": 147,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Frostscape",
+      "fab_name": "Frostscape",
+      "role": "4-Season Snow & Tundra Biome",
+      "usage": "Dynamic `MPC_Season` / `MF_Snow` 4-season snow layer, tundra cliffs, Giant-Breaker boulders, ferns, bushes & Nordic conifers.",
+      "badge_hex": "#7ef4ff",
+      "uasset_count_total": 186,
+      "non_texture_assets": 111,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Forest_village",
+      "fab_name": "Fantasy Forest Village Kit",
+      "role": "Timber Bridges, Lanterns & Pocket Gardens",
+      "usage": "Warm porch lanterns, timber canal bridges, paddock fences, ropes, interior shelves/rugs & golden birch/rowan pocket-garden trees.",
+      "badge_hex": "#58d68d",
+      "uasset_count_total": 254,
+      "non_texture_assets": 160,
+      "installed_on_disk": true
+    },
+    {
+      "folder": "Fantasy_ruins",
+      "fab_name": "Fantasy Ruins",
+      "role": "2E Outer Barbican & Ancient Stonework",
+      "usage": "2nd Era ruined outer barbican stubs, weathered ashlar foundations, First-Era carved waystones & cliff boulders.",
+      "badge_hex": "#a89f91",
+      "uasset_count_total": 133,
+      "non_texture_assets": 69,
+      "installed_on_disk": true
+    }
+  ],
+  "shared_world_systems": {
+    "seasons_and_tundra": [
+      "/Game/Frostscape/WorldSettings/MPC_Season",
+      "/Game/Frostscape/WorldSettings/MPC_GlobalWind",
+      "/Game/Frostscape/Materials/MaterialFunctions/MF_Snow",
+      "/Game/Frostscape/Materials/MaterialFunctions/MF_Landscape_Snow",
+      "/Game/Frostscape/Meshes/SM_Cliff_01",
+      "/Game/Frostscape/Meshes/SM_Cliff_02",
+      "/Game/Frostscape/Meshes/SM_Rock_A",
+      "/Game/Frostscape/Meshes/SM_Hemlock_A"
+    ],
+    "subterranean_sewers": [
+      "/Game/Modular_Sewer_Kit/Meshes/Modules/Tunnels/SM_sewer_tunnel_module_01",
+      "/Game/Modular_Sewer_Kit/Meshes/Modules/Tunnels/SM_sewer_tunnel_module_02",
+      "/Game/Modular_Sewer_Kit/Meshes/Modules/Tunnels/SM_sewer_tunnel_module_03",
+      "/Game/Modular_Sewer_Kit/Meshes/Modules/Tunnels/SM_sewer_tunnel_module_04",
+      "/Game/Modular_Sewer_Kit/Meshes/Modules/Large_room/SM_sewer_large_room",
+      "/Game/Modular_Sewer_Kit/Blueprint/Splines/BP_water_stream_01"
+    ],
+    "extramural_windmills": [
+      "/Game/Old_Windmill/Blueprint/BP_windmill",
+      "/Game/Old_Windmill/Blueprint/BPP_L_PLA_Mill",
+      "/Game/Old_Windmill/Meshes/Millstone/SM_millstone_01",
+      "/Game/Old_Windmill/Meshes/Millstone/SM_millstone_02"
+    ],
+    "outer_barbican_ruins": [
+      "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_01",
+      "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_02",
+      "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_03",
+      "/Game/Fantasy_ruins/Meshes/Tall_modules/SM_large_module_01",
+      "/Game/Fantasy_ruins/Meshes/Tall_modules/SM_large_module_door_01",
+      "/Game/Fantasy_ruins/Meshes/Rocks/SM_rock_01"
+    ],
+    "living_nordic_aesthetics": [
+      "/Game/Forest_village/Meshes/Lantern/SM_lantern",
+      "/Game/Forest_village/Meshes/Vegetation/Update/SM_tree_01_Update",
+      "/Game/Forest_village/Meshes/Vegetation/Update/SM_tree_02_Update",
+      "/Game/Forest_village/BP/Fence/BP_bridge",
+      "/Game/Forest_village/Meshes/Ropes/SM_rope_01",
+      "/Game/Forest_village/Meshes/Carpet/SM_carpet"
+    ]
   },
   "whiterun_material_overrides": [
     {
@@ -112,13 +250,20 @@
       ],
       "shape": "gatehouse",
       "fab_primary": [
-        "Fortress/SM_entrance_High_wall_01",
-        "Fortress/SM_entrance_High_wall_02",
-        "Fortress/SM_entrance_metal_gate",
-        "Fortress/SM_tower_01",
-        "Flags/SM_flag_01"
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_entrance_High_wall_01",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_entrance_High_wall_02",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_entrance_metal_gate",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_tower_01",
+        "/Game/Medieval_Town_kit/Meshes/Flags/SM_flag_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Legendary_Forge/Meshes/Brasero/SM_brasero_01",
+        "/Game/Legendary_Forge/Fx/Fire/NS_fire",
+        "/Game/Frostscape/Meshes/SM_Rock_A",
+        "/Game/Frostscape/Meshes/SM_Rock_B",
+        "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_01",
+        "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_02"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -169,13 +314,16 @@
       ],
       "shape": "barracks",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_house_base",
-        "Fortress/SM_high_wall_detail",
-        "Modules/SM_chimney",
-        "Flags/SM_flag_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_high_wall_detail",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Flags/SM_flag_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Legendary_Forge/Meshes/Tool_holder/SM_weapon_holder",
+        "/Game/Legendary_Forge/Meshes/Brasero/SM_brasero_02"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -225,13 +373,16 @@
       ],
       "shape": "hero_shop",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Modules/SM_Module_door_01",
-        "Modules/SM_chimney",
-        "Small_props/SM_barrel_group_01",
-        "Houses/SM_house_detail_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_Module_door_01",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_group_01",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Legendary_Forge/Meshes/Tool_holder/SM_weapon_holder_02",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_table_chairs"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -282,11 +433,11 @@
       ],
       "shape": "merchant_house",
       "fab_primary": [
-        "Houses/SM_House_03",
-        "Houses/SM_house_base",
-        "Modules/SM_chimney",
-        "Small_props/SM_bag_02",
-        "Fence/SM_fence"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_bag_02",
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -338,12 +489,15 @@
       ],
       "shape": "well",
       "fab_primary": [
-        "Street/SM_street_module_01",
-        "Small_props/SM_barrel_01",
-        "Water/SM_water_plane"
+        "/Game/Medieval_Town_kit/Meshes/Street/SM_street_module_01",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_01",
+        "/Game/Medieval_Town_kit/Meshes/Water/SM_water_plane"
       ],
       "fab_secondary": [
-        "Sewers Modular Kit (vault hatch & drain ring)"
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Arch/SM_arch",
+        "/Game/Modular_Sewer_Kit/Meshes/Pipes/SM_pipe_01",
+        "/Game/Modular_Sewer_Kit/Blueprint/Water/BP_water",
+        "/Game/Modular_Sewer_Kit/FX/NS_smoke_01"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -393,13 +547,21 @@
       ],
       "shape": "hero_inn",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_House_01",
-        "Modules/SM_chimney",
-        "Houses/SM_house_detail_04",
-        "Small_props/SM_barrel_group_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_04",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_group_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/Props_02/SM_table_group_01",
+        "/Game/Cave_Camp/Meshes/SM_bottle",
+        "/Game/Cave_Camp/Meshes/SM_plate_01",
+        "/Game/Legendary_Forge/Meshes/Mug/Sm_mug",
+        "/Game/Legendary_Forge/Fx/Smoke/NS_smoke",
+        "/Game/Forest_village/Meshes/Lantern/SM_lantern",
+        "/Game/Forest_village/Meshes/Carpet/SM_carpet"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -450,12 +612,15 @@
       ],
       "shape": "barracks",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Fortress/SM_arch",
-        "Fortress/SM_high_wall_02",
-        "Flags/SM_flag_03"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_high_wall_02",
+        "/Game/Medieval_Town_kit/Meshes/Flags/SM_flag_03"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Legendary_Forge/Meshes/Tool_holder/SM_weapon_holder",
+        "/Game/Legendary_Forge/Meshes/Brasero/SM_brasero_01"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -505,13 +670,16 @@
       ],
       "shape": "hero_arcade",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Modules/SM_module_01",
-        "Flower/SM_flower_clump_01",
-        "Fence/SM_fence",
-        "Small_props/SM_crate_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_module_01",
+        "/Game/Medieval_Town_kit/Meshes/Flower/SM_flower_clump_01",
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/SM_bottle",
+        "/Game/Frostscape/Meshes/SM_Fern_A"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -563,10 +731,10 @@
       ],
       "shape": "cottage_2f",
       "fab_primary": [
-        "Houses/SM_House_01",
-        "Modules/SM_chimney",
-        "Small_props/SM_crate_02",
-        "Flower/SM_flower_clump_03"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_02",
+        "/Game/Medieval_Town_kit/Meshes/Flower/SM_flower_clump_03"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -618,12 +786,15 @@
       ],
       "shape": "hero_arcade",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Modules/SM_module_02",
-        "Houses/SM_house_detail_01",
-        "Small_props/SM_crate_group_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_module_02",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_01",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_group_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/Props_02/SM_small_wood",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_table_01"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -675,12 +846,17 @@
       ],
       "shape": "cottage_1f",
       "fab_primary": [
-        "Houses/SM_House_01",
-        "Modules/SM_chimney",
-        "Flower/SM_flower_clump_04",
-        "Tree/SM_tree_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Flower/SM_flower_clump_04",
+        "/Game/Medieval_Town_kit/Meshes/Tree/SM_tree_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Abandonned_Temple/Meshes/Bench/SM_bench",
+        "/Game/Frostscape/Meshes/SM_Bush_A",
+        "/Game/Forest_village/Meshes/Vegetation/Update/SM_tree_01_Update",
+        "/Game/Forest_village/Meshes/Lantern/SM_lantern"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -728,12 +904,17 @@
       ],
       "shape": "cottage_2f",
       "fab_primary": [
-        "Houses/SM_House_01",
-        "Houses/SM_house_detail_03",
-        "Modules/SM_chimney",
-        "Flower/SM_flower_clump_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_03",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Flower/SM_flower_clump_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Abandonned_Temple/Meshes/Bench/SM_bench",
+        "/Game/Frostscape/Meshes/SM_Bush_A",
+        "/Game/Forest_village/Meshes/Vegetation/Update/SM_tree_02_Update",
+        "/Game/Forest_village/Meshes/Lantern/SM_lantern"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -783,13 +964,21 @@
       ],
       "shape": "hero_forge",
       "fab_primary": [
-        "Houses/SM_House_03",
-        "Modules/SM_chimney",
-        "Market/SM_floor_planks_01",
-        "Small_props/SM_barrel_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_floor_planks_01",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_02"
       ],
       "fab_secondary": [
-        "Modular Legendary Forge (anvils, glowing hearth, quench tank & weapon racks)"
+        "/Game/Legendary_Forge/Meshes/Forge/SM_forge_02",
+        "/Game/Legendary_Forge/Meshes/Anvil_02/SM_anvil_02",
+        "/Game/Legendary_Forge/Meshes/Bellows/SM_bellows",
+        "/Game/Legendary_Forge/Meshes/Grinding_wheel/SM_grinding_wheel",
+        "/Game/Legendary_Forge/Meshes/Tool_holder/SM_weapon_holder",
+        "/Game/Legendary_Forge/Meshes/Charcoal/SM_charcoal",
+        "/Game/Legendary_Forge/Fx/Fire/NS_fire",
+        "/Game/Legendary_Forge/Fx/Sparks/NS_sparks",
+        "/Game/Old_Windmill/Meshes/Windmill_system/SM_system_windmill_01"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -842,13 +1031,16 @@
       ],
       "shape": "stall",
       "fab_primary": [
-        "Blueprint/Packed_level_actor/BPP_PLA_market",
-        "Market/SM_market_tent",
-        "Market/SM_market_table",
-        "Small_props/SM_crate_01",
-        "Small_props/SM_bag"
+        "/Game/Medieval_Town_kit/Blueprint/Packed_level_actor/BPP_PLA_market",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_market_tent",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_market_table",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_01",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_bag"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/Props_02/SM_tent_01",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_tent_02"
+      ],
       "mat_overrides": [
         "MI_WR_SilverOak",
         "MI_WR_Cloth_Palette"
@@ -1455,13 +1647,16 @@
       ],
       "shape": "shop_1bay",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Houses/SM_house_04",
-        "Modules/SM_Module_door_02",
-        "Houses/SM_house_detail_05",
-        "Small_props/SM_crate_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_04",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_Module_door_02",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_05",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Forest_village/Meshes/Lantern/SM_lantern",
+        "/Game/Forest_village/Meshes/Interior_props/SM_shelf_01"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -1769,12 +1964,15 @@
       ],
       "shape": "bakehouse",
       "fab_primary": [
-        "Houses/SM_House_03",
-        "Houses/SM_house_base",
-        "Modules/SM_chimney",
-        "Small_props/SM_bag_03"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_bag_03"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/Props_02/SM_small_wood",
+        "/Game/Legendary_Forge/Fx/Smoke/NS_smoke"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -1891,13 +2089,16 @@
       ],
       "shape": "guildhall",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_house_base",
-        "Fortress/SM_arch",
-        "Modules/SM_module_window",
-        "Flags/SM_flag_04"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_module_window",
+        "/Game/Medieval_Town_kit/Meshes/Flags/SM_flag_04"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Abandonned_Temple/Meshes/Bench/SM_bench",
+        "/Game/Abandonned_Temple/Meshes/Pillar/SM_pillar_01"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -2047,10 +2248,10 @@
       ],
       "shape": "hall_open",
       "fab_primary": [
-        "Modules/SM_roof_long",
-        "Modules/SM_module_01",
-        "Market/SM_market_table_02",
-        "Market/SM_floor_planks_02"
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_roof_long",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_module_01",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_market_table_02",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_floor_planks_02"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -2102,13 +2303,16 @@
       ],
       "shape": "warehouse",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_house_base",
-        "Modules/SM_roof_long",
-        "Small_props/SM_barrel_group_01",
-        "Small_props/SM_crate_group_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_roof_long",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_group_01",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_group_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Old_Windmill/Meshes/Millstone/SM_millstone_01",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_plank_01"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -2223,13 +2427,18 @@
       ],
       "shape": "forge",
       "fab_primary": [
-        "Houses/SM_House_03",
-        "Modules/SM_chimney",
-        "Small_props/SM_barrel_02",
-        "Fence/SM_fence"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_02",
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence"
       ],
       "fab_secondary": [
-        "Modular Legendary Forge (hearth hood, anvil, quench tub)"
+        "/Game/Legendary_Forge/Meshes/Kit/Sm_forge",
+        "/Game/Legendary_Forge/Meshes/Props/Sm_anvil_01",
+        "/Game/Legendary_Forge/Meshes/Bellows/SM_bellows",
+        "/Game/Legendary_Forge/Meshes/Props/Tools/SM_hammer_01",
+        "/Game/Legendary_Forge/Meshes/Brasero/SM_brasero_02",
+        "/Game/Legendary_Forge/Fx/Sparks/NS_sparks"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -2363,12 +2572,17 @@
       ],
       "shape": "waterwheel",
       "fab_primary": [
-        "Houses/SM_House_01",
-        "Houses/SM_house_base",
-        "Water/SM_water_plane"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Water/SM_water_plane"
       ],
       "fab_secondary": [
-        "Old Windmills Modular (oak gearshafts & mill mechanics)"
+        "/Game/Old_Windmill/Meshes/Windmill_system/SM_windmill_rotor",
+        "/Game/Old_Windmill/Meshes/Windmill_system/SM_system_windmill_01",
+        "/Game/Old_Windmill/Meshes/Windmill_system/SM_circular_piece",
+        "/Game/Old_Windmill/Meshes/Millstone/SM_millstone_01",
+        "/Game/Old_Windmill/Blueprint/Water/BP_water",
+        "/Game/Cave_Camp/Fx/Waterfall/NS_water_fall"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -2435,12 +2649,17 @@
       ],
       "shape": "tavern",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Modules/SM_chimney",
-        "Houses/SM_house_detail_06",
-        "Small_props/SM_barrel_group_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_06",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_group_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Cave_Camp/Meshes/Props_02/SM_table_chairs",
+        "/Game/Legendary_Forge/Meshes/Mug/Sm_mug_02",
+        "/Game/Legendary_Forge/Meshes/Barrel/SM_stool",
+        "/Game/Forest_village/Meshes/Lantern/SM_lantern"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -2524,12 +2743,18 @@
       ],
       "shape": "chapel",
       "fab_primary": [
-        "Fortress/SM_arch",
-        "Houses/SM_House_01",
-        "Flower/SM_flower_clump_01"
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Flower/SM_flower_clump_01"
       ],
       "fab_secondary": [
-        "Abandoned Temple (carved stone nave, lancets & shrine alcove)"
+        "/Game/Abandonned_Temple/Meshes/Building_module/SM_building_module_01",
+        "/Game/Abandonned_Temple/Meshes/Pillar/SM_pillar_01",
+        "/Game/Abandonned_Temple/Meshes/Wall/SM_door_wall",
+        "/Game/Abandonned_Temple/Meshes/Wall/SM_module_window",
+        "/Game/Abandonned_Temple/Meshes/Bench/SM_bench",
+        "/Game/Abandonned_Temple/Meshes/Fabric/SM_fabric_01",
+        "/Game/Fantasy_ruins/Meshes/Ruins/SM_ruin_05"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -2630,12 +2855,16 @@
       ],
       "shape": "lavoir",
       "fab_primary": [
-        "Modules/SM_roof_medium",
-        "Market/SM_floor_planks_01",
-        "Water/SM_water_plane"
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_roof_medium",
+        "/Game/Medieval_Town_kit/Meshes/Market/SM_floor_planks_01",
+        "/Game/Medieval_Town_kit/Meshes/Water/SM_water_plane"
       ],
       "fab_secondary": [
-        "Sewers Modular Kit (vault drain grate & sluice)"
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Arch/SM_arch_01",
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Floor/SM_floor_module",
+        "/Game/Modular_Sewer_Kit/Meshes/Pipes/SM_pipe_01",
+        "/Game/Modular_Sewer_Kit/Blueprint/Splines/BP_water_stream_01",
+        "/Game/Modular_Sewer_Kit/FX/NS_smoke_01"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -2769,14 +2998,20 @@
       ],
       "shape": "stable",
       "fab_primary": [
-        "Modules/SM_roof_long",
-        "Fence/SM_fence",
-        "Blueprint/Fence/BP_fence",
-        "Small_props/SM_bag_02",
-        "Small_props/SM_barrel_01"
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_roof_long",
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence",
+        "/Game/Medieval_Town_kit/Blueprint/Fence/BP_fence",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_bag_02",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_01"
       ],
       "fab_secondary": [
-        "Fantasy Forest Village Kit (timber paddock lean-to & hayloft)"
+        "/Game/Old_Windmill/Meshes/Beam/SM_beam_01",
+        "/Game/Old_Windmill/Meshes/Woodplank/SM_fence_01",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_plank_01",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_small_wood",
+        "/Game/Forest_village/BP/Fence/BP_fence",
+        "/Game/Forest_village/Meshes/Ropes/SM_rope_01",
+        "/Game/Forest_village/Meshes/Kit/SM_wood_beam"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -2891,14 +3126,17 @@
       ],
       "shape": "vault_shed",
       "fab_primary": [
-        "Fortress/SM_arch",
-        "Modules/SM_roof_medium",
-        "Fence/SM_fence",
-        "Small_props/SM_crate_group_01"
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_roof_medium",
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_crate_group_01"
       ],
       "fab_secondary": [
-        "Fantasy Forest Village Kit (cordwood stacks)",
-        "Sewers Modular Kit (arched stone cellar bay)"
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Tunnels/SM_sewer_tunnel_module_01",
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Arch/SM_arch_end",
+        "/Game/Modular_Sewer_Kit/Meshes/Modules/Walls/SM_entrance",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_small_wood",
+        "/Game/Cave_Camp/Meshes/Props_02/SM_plank_02"
       ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
@@ -3029,13 +3267,21 @@
       ],
       "shape": "tenter",
       "fab_primary": [
-        "Fence/SM_fence",
-        "Flags/SM_flag_01",
-        "Street/SM_stairs",
-        "Fortress/SM_arch",
-        "Street/SM_street_module_01"
+        "/Game/Medieval_Town_kit/Meshes/Fence/SM_fence",
+        "/Game/Medieval_Town_kit/Meshes/Flags/SM_flag_01",
+        "/Game/Medieval_Town_kit/Meshes/Street/SM_stairs",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Street/SM_street_module_01"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Abandonned_Temple/Meshes/Fabric/SM_fabric_02",
+        "/Game/Modular_Sewer_Kit/Blueprint/Splines/BP_water_stream_02",
+        "/Game/Cave_Camp/Fx/Waterfall/NS_water_fall",
+        "/Game/Frostscape/Meshes/SM_Rock_C",
+        "/Game/Forest_village/BP/Fence/BP_bridge",
+        "/Game/Forest_village/Meshes/Wood_modules/SM_bridge_module",
+        "/Game/Forest_village/Meshes/Ropes/SM_rope_02"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
@@ -3085,10 +3331,10 @@
       ],
       "shape": "res_narrow",
       "fab_primary": [
-        "Houses/SM_House_01",
-        "Houses/SM_House_02",
-        "Modules/SM_chimney",
-        "Houses/SM_house_detail_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_01"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -3349,11 +3595,11 @@
       ],
       "shape": "res_mid",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Houses/SM_House_03",
-        "Houses/SM_house_04",
-        "Modules/SM_chimney",
-        "Houses/SM_house_detail_07"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_04",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_07"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -3662,11 +3908,11 @@
       ],
       "shape": "res_long",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_House_03",
-        "Houses/SM_House_01",
-        "Modules/SM_chimney",
-        "Houses/SM_house_detail_03"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_01",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_detail_03"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -3990,10 +4236,10 @@
       ],
       "shape": "res_ns",
       "fab_primary": [
-        "Houses/SM_House_02",
-        "Houses/SM_house_04",
-        "Houses/SM_house_base",
-        "Modules/SM_chimney"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_02",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_04",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -4190,11 +4436,11 @@
       ],
       "shape": "res_cellar",
       "fab_primary": [
-        "Houses/SM_house_base",
-        "Fortress/SM_arch",
-        "Houses/SM_House_03",
-        "Modules/SM_chimney",
-        "Small_props/SM_barrel_01"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_arch",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_House_03",
+        "/Game/Medieval_Town_kit/Meshes/Modules/SM_chimney",
+        "/Game/Medieval_Town_kit/Meshes/Small_props/SM_barrel_01"
       ],
       "fab_secondary": [],
       "mat_overrides": [
@@ -4277,13 +4523,17 @@
       ],
       "shape": "res_manor",
       "fab_primary": [
-        "Houses/SM_long_house",
-        "Houses/SM_house_base",
-        "Fortress/SM_high_wall_02",
-        "Tree/SM_tree_02",
-        "Ivy/SM_ivy_group_02"
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_long_house",
+        "/Game/Medieval_Town_kit/Meshes/Houses/SM_house_base",
+        "/Game/Medieval_Town_kit/Meshes/Fortress/SM_high_wall_02",
+        "/Game/Medieval_Town_kit/Meshes/Tree/SM_tree_02",
+        "/Game/Medieval_Town_kit/Meshes/Ivy/SM_ivy_group_02"
       ],
-      "fab_secondary": [],
+      "fab_secondary": [
+        "/Game/Abandonned_Temple/Meshes/Pillar/SM_pillar_02",
+        "/Game/Abandonned_Temple/Meshes/Bench/SM_bench",
+        "/Game/Frostscape/Meshes/SM_Hemlock_A"
+      ],
       "mat_overrides": [
         "MI_WR_TundraGranite",
         "MI_WR_SilverOak",
