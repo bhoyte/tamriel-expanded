@@ -4,6 +4,12 @@
 **Branch / Repo:** `main` (`https://github.com/bhoyte/tamriel-expanded`)  
 **Scope:** Standalone handoff for the **Whiterun L1 → L2 → L3 → 4A → L4 + Plains Asset Dictionary v1.2** workstream. *(Do **not** edit the parallel study's `HANDOFF.md` or its uncommitted files — see [Git Guardrails](#5-critical-git-guardrail-parallel-study-files) below.)*
 
+**Current revision · M1.1** — [Open the engineering map](pipeline/urban/Whiterun-Engineering.html) · [Method and limits](wiki/engineering.md) · [Results](state/engineering_status.json)
+
+Start with the South freight trip, then compare West at B3. The proposed deck is 48.9 m above the ravine floor at the crossing. Resolve the span and test the southern cart turn by the granary before accepting either route for production. Keep the Unreal R04 exterior blockout for comparison. Its ground, buildings and cameras have not been restaged.
+
+Run `python tools/build_engineering.py` to publish after an intentional design change. Run `python tools/check_layer_coherence.py` and `python tools/test_engineering.py` to verify. Treat the older layer viewers as source records. Use M1.1 for combined geometry and the associated measurements.
+
 ---
 
 ## 1. Project Thesis & Non-Negotiable Rules
@@ -36,19 +42,19 @@ All layers share **one locked coordinate system**:
   ```powershell
   python tools\check_layer_coherence.py
   ```
-  Current verified baseline: **`TOTAL FULL-STACK LINT ISSUES FOUND: 0`**.
+  Require both zero legacy issues and a verified M1.1 rebuild. A nonzero exit code blocks publication.
 
 ---
 
-## 3. Completed State Snapshot (2026-12-19)
+## 3. Source snapshot before M1.1 (2026-12-19)
 
-### A. Entire Plains District (`D6 + D7 + D8 + D9`) — `100.0%` Complete
+### A. Plains District (`D6 + D7 + D8 + D9`) · placement register
 - **Placed Layer-4 Assets:** `15` placed assets, **`143` zero-overlap buildings + `36` daily market stalls** (+ 12 Loredas overflow).
-- **Population Capacity:** **`1,100` HH / `5,500` residents** (`68.8%` of walled city target).
+- **Population allocation:** **`1,100` households / `5,500` residents**. Capacity is unverified. Of these, 110 people have yet to be assigned to a doorway.
 - **Landmarks Synced (`0.0 m` L4A parity):** All **`13` Plains landmarks `#1–#13`** placed cleanly (`#1` G1 Main Gate, `#2` West Barracks, `#3` Drunken Huntsman, `#4` Pelagia, `#5` Great Conduit-Well, `#6` Bannered Mare, `#7` East Barracks, `#8` Arcadia's Cauldron, `#9` Ysolda's, `#10` Belethor's, `#11` Olava's, `#12` Breezehome, `#13` Warmaiden's).
 - **Water, Sewers & Earthworks:**
-  - `23` standpipes (`0.66–3.44 bar`, `93.1 m` max walk).
-  - `11` vaulted subterranean sewers (strictly underground) + `9` sewer nodes.
+  - `23` standpipes (legacy endpoint estimates, `93.1 m` maximum radial distance).
+  - `11` sewer alignments and `9` historical nodes. Use the revised invert and shaft schedule for sections.
   - Layer 3 DEM: `Cut = 3,363,573 m³ | Fill = 575,572 m³ | Gentle in walls: 18.8 → 31.5 ha (+67.6%)`.
 - **Wards Breakdown:**
   - `D8` Grand Market (`300` HH / `1,500` res, `ue5-d8-vertical-slice/`) — commit `9a3fb2b`
@@ -120,7 +126,13 @@ There are **unrelated uncommitted parallel-study files** in the working tree (`H
 
 ---
 
-## 6. Prioritized Next Steps
+## 6. Plains review · December 19, 2026
+
+Open the [studio gallery and terrain exceptions](pipeline/urban/ue5-plains-pla/Plains.html) and the [Unreal review guide](wiki/plains_review.md). The first two milestones below have reached a verified exterior blockout. The 33 packed kits, four cloth variations and 179 placements reopen in the separate Plains map. The earlier gate episode stays paused.
+
+R04 flagged 39 sites by corners. The full M1.1 surface survey adds D6-RES-S4. Review the 40 proposed treatments, especially **D6-RES-S5**, before accepting the geometry. Check the stall bases and WS-01 flume in the next scene revision. Gate and Market recognizability, finishes and occupancy remain open.
+
+### Original milestone list
 
 1. **Generate the 7 Custom Nordic Trims (`TRIM_WR_*`) in Blender 5.3:**
    Sculpt high-poly Nanite-ready `.fbx` meshes (`TRIM_WR_DragonProwFinial`, `TRIM_WR_4DormerCap`, `TRIM_WR_ConduitWellCurb`, `TRIM_WR_WaterStairFlume`, `TRIM_WR_OvershotWheel`, `TRIM_WR_LavoirBasin`, `TRIM_WR_SignBracket_Kit`) into `pipeline/urban/ue5-plains-pla/trims/` (keep local in `pipeline/`, git-ignored).
@@ -135,3 +147,19 @@ There are **unrelated uncommitted parallel-study files** in the working tree (`H
    - **Cloud District:** `D1–D2` (Dragonsreach `#26`).
    - **Extramural:** `D10–D12` (Stables, Pelagia/Battle-Born/Chillfurrow farms, Honningbrew Meadery, SE Windmill Ridge using `Old_Windmill/Blueprint/BP_windmill` & `BPP_L_PLA_Mill`).
    - Re-run `python tools\check_layer_coherence.py` after every ward and require **`0` issues**.
+
+---
+
+## 7. Review Verdict & R05 Photoreal Roadmap (2026-12-19)
+
+- **Kept:**
+  - `M1.1` civil-engineering solvers (`SEW-W` daylight reroute into `SEW-C`, `BR-1 → G2` passing bay at `931.3 m / 6.8%`, `14 → 0` street-building conflicts, `40` stepped foundation/undercroft schedules, honest `B3` `48.9 m` ravine flag).
+  - `state/districts.json` decoupling (eliminates circular `L3 ↔ 4A` dependency; `L2`/`L4A` now fail loudly if L3 heightmap is missing).
+  - UE 5.9 headless PLA & season automation pipeline (`R04` baseline preserved: `33` native PLAs, `4` persistent stall cloth variants, `179` placements, `Frostscape` `MPC_Season` presets).
+  - Base geometry of 4 trims: `TRIM_WR_OvershotWheel`, `TRIM_WR_ConduitWellCurb`, `TRIM_WR_WaterStairFlume`, and `TRIM_WR_LavoirBasin`.
+- **Must Replace in `R05` (Photorealism Pass):**
+  1. Replace flat-color `M_WR_Season` material overrides in `tools/ue5_spawn_plains_pla.py` with real PBR Material Instances inheriting from `Medieval_Town_kit/Materials/Master/M_Master_kit_detail` + `Frostscape` `MF_Snow` so 4K stone/wood/shingle detail survives.
+  2. Eliminate non-uniform X/Y/Z box stretching and `/Engine/BasicShapes/Cube` in `tools/plains_kit.py` (tile modular bays at uniform `1.0` scale; replace cubes with `SM_market_table` & `Old_Windmill` beams).
+  3. Treat `TRIM_WR_DragonProwFinial`, `TRIM_WR_4DormerCap`, and `TRIM_WR_SignBracket_Kit` as greybox placeholders only until replaced with sculpted/textured photoreal assets.
+  4. Feed `M1.1`'s `UE5_Engineering_cm.json` stepped foundations + leveled market stall pad + true UE5 Landscape into `R05`, and capture real lit viewport frames (not `-NullRHI` only).
+- **Cleaned:** Removed local scratch/superseded artifacts (`diagnostics/`, `plains-audit/`, `R03.json`, `Plains_Trims.blend1`, `Content/WR_Plains/R03/`, `Content/__ExternalActors__/WR_Plains/R03/`, and `Content/__ExternalActors__/WR_Plains_Dev/`).

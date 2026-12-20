@@ -148,19 +148,14 @@ def build_layer2() -> dict:
     ext_smooth = gaussian_filter(ext_raw, sigma=2.2)
 
     l3_h16_path = ROOT / "pipeline" / "urban" / "ue5-layer3" / "Whiterun_L3_Graded_Heightmap_16bit.png"
-    z_l3_m = None
-    if l3_h16_path.exists():
-        h16 = np.array(Image.open(l3_h16_path), dtype=np.float32)
-        z_l3_m = -20.0 + (h16 / 65535.0) * 260.0
+    # Fail on missing L3. Switching the design datum silently invalidates downstream profiles.
+    h16 = np.array(Image.open(l3_h16_path), dtype=np.float32)
+    z_l3_m = -20.0 + (h16 / 65535.0) * 260.0
 
     def z_at(x: float, y: float) -> float:
-        if z_l3_m is not None:
-            ix = int(np.clip(round(x - X0), 0, z_l3_m.shape[1] - 1))
-            iy = int(np.clip(round(Y1 - y), 0, z_l3_m.shape[0] - 1))
-            return round(float(z_l3_m[iy, ix]), 1)
-        ix = int(np.clip(round(x - X0), 0, SPAN_X - 1))
-        iy = int(np.clip(round(y - Y0), 0, SPAN_Y - 1))
-        return round(float(ext_smooth[iy, ix] * M_PER_SU), 1)
+        ix = int(np.clip(round(x - X0), 0, z_l3_m.shape[1] - 1))
+        iy = int(np.clip(round(Y1 - y), 0, z_l3_m.shape[0] - 1))
+        return round(float(z_l3_m[iy, ix]), 1)
 
     # Pixel-identical Layer 1 natural waterway mask (White River 50-68 m + Forked Creek + West Creek)
     water_full = np.isfinite(m["water"][iy0:iy1, ix0:ix1]).astype(np.uint8)

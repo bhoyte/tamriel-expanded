@@ -1,5 +1,9 @@
 # Layer 4 · Physical Assets & Urban Architecture (Fab-First Step-by-Step Build)
 
+**Current engineering proposal** · [M1.1 map](../pipeline/urban/Whiterun-Engineering.html) · [How to reproduce and interpret it](engineering.md). This page records the earlier placement study. Use the combined proposal for street lengths, foundation treatments, water access and profiles.
+
+**December 19, 2026** · [Plains studio gallery and site map](../pipeline/urban/ue5-plains-pla/Plains.html) · [Unreal review and build checks](plains_review.md). The 2D placement count is complete. The four-corner terrain screen flags 39 sites for foundation review. Photographic acceptance and interior capacity remain open.
+
 **December 16, 2026** · [Interactive Layer 4 Workbench](../pipeline/urban/Whiterun-Layer4-Conveyance.html) · [Asset Library & Owned Fab Packs](../state/asset_library.json) · [Layer 4 Manifest](../state/layer4_conveyance.json) · [Generator](../tools/build_layer4_conveyance.py)
 
 ## Placed Physical Assets (`15` Placed · **ENTIRE PLAINS DISTRICT `D6 + D7 + D8 + D9` `100%` Complete** · `143` Structures · `1,100` HH / `5,500` Res (`68.8%` of Walled City!) · All `13` Plains Landmarks `#1–#13` · `0` Lint Issues)

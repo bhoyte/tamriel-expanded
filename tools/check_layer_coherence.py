@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -37,7 +39,7 @@ def z3_at(x: float, y: float) -> float:
     return float(Z3[iy, ix])
 
 
-def main() -> None:
+def main() -> int:
     issues: list[tuple[str, str, str]] = []
 
     print("=" * 80)
@@ -69,7 +71,7 @@ def main() -> None:
     # [3] LAYER 2 VAULTED SEWER TRUNKS & LATERALS vs LAYER 3 GRADED GROUND
     sew_trunks = L2["subsurface_sewer_system"]["trunks"]
     sew_nodes = L2["subsurface_sewer_system"]["nodes"]
-    print(f"\n[3] Layer 2 Vaulted Sewers ({len(sew_trunks)}) vs Layer 3 Graded Ground (>= 1.2 m cover):")
+    print(f"\n[3] Layer 2 Vaulted Sewers ({len(sew_trunks)}) vs Layer 3 Graded Ground (legacy endpoint invert depth >= 1.2 m):")
     for sw in sew_trunks:
         p0, p1 = sw["pts"][0], sw["pts"][-1]
         g0, g1 = z3_at(*p0), z3_at(*p1)
@@ -78,9 +80,9 @@ def main() -> None:
         st1 = "OK" if cov1 >= 1.2 else f"FAIL({cov1:+.1f}m)"
         print(f"    {sw['id']:<10} start g3={g0:5.1f}m inv={sw['invert_start_m']:5.1f}m [{st0}] | end g3={g1:5.1f}m inv={sw['invert_end_m']:5.1f}m [{st1}]")
         if cov0 < 1.2:
-            issues.append(("HIGH", f"L2 Sewer {sw['id']}", f"{sw['id']} start cover {cov0:+.1f}m (<1.2m)"))
+            issues.append(("HIGH", f"L2 Sewer {sw['id']}", f"{sw['id']} start depth {cov0:+.1f}m (<1.2m)"))
         if cov1 < 1.2:
-            issues.append(("HIGH", f"L2 Sewer {sw['id']}", f"{sw['id']} end cover {cov1:+.1f}m (<1.2m)"))
+            issues.append(("HIGH", f"L2 Sewer {sw['id']}", f"{sw['id']} end depth {cov1:+.1f}m (<1.2m)"))
 
     # [4] LAYER 2 SEWER NODES vs LAYER 3 GROUND
     print(f"\n[4] Layer 2 Sewer Nodes ({len(sew_nodes)}) vs Layer 3 Graded Ground:")
@@ -145,7 +147,7 @@ def main() -> None:
     print(f"    Layer 4A summary: {len(a4a_list)} anchors, {len(L4A.get('extramural_anchors', []))} extramural, {len(L4A.get('districts', []))} wards | {a4a_drifts+ex_drifts} DEM Z-drifts | {l4a_l4_mismatch} L4A<->L4 XY mismatches | {len(placed_poi_map)} landmarks placed")
 
     # [6] LAYER 4 PLACED BUILDINGS (ALL DISTRICTS): Z-COHERENCE, 0 OVERLAPS & WATER WALK!
-    print("\n[6] Layer 4 All Placed Structures (D6 + D7 + D8 + D9 — ENTIRE PLAINS): Z-Parity, 2D Overlaps & Water Walk:")
+    print("\n[6] Layer 4 All Placed Structures (D6 + D7 + D8 + D9 — ENTIRE PLAINS): Z-Parity, 2D Overlaps & Radial proximity:")
     rects: list[tuple[str, str, float, float, float, float, float, float]] = []
     dist_res = {"D6": 0, "D7": 0, "D8": 110, "D9": 0}  # D8 includes 22 HH / 110 res in Asset #04 arcade upper flats
     for a in LIB.get("assets", []):
@@ -178,7 +180,7 @@ def main() -> None:
         dmin = min(math.hypot(cx - sx_, cy - sy_) * M_PER_SU for _, sx_, sy_ in all_sps)
         max_water_m = max(max_water_m, dmin)
         if dmin > 120.0:
-            issues.append(("HIGH", f"Water Walk {bid}", f"{bid} nearest standpipe is {dmin:.1f}m (>120m limit!)"))
+            issues.append(("HIGH", f"Radial proximity {bid}", f"{bid} nearest standpipe is {dmin:.1f}m (>120m limit!)"))
 
     overlaps = 0
     for i in range(len(rects)):
@@ -190,8 +192,8 @@ def main() -> None:
             if ox > 0.15 and oy > 0.15:
                 overlaps += 1
                 issues.append(("HIGH", f"L4 Overlap {id1}<->{id2}", f"{id1} overlaps {id2} by {ox*M_PER_SU:.2f}m x {oy*M_PER_SU:.2f}m!"))
-    print(f"    Checked {len(rects)} structures (D6 + D7 + D8 + D9) | Z-drifts: {z_drifts} | 2D Overlaps: {overlaps} | Max water walk: {max_water_m:.1f} m (<120 m)")
-    print(f"    Plains Housing Targets (100%): D6={dist_res['D6']}/950 | D7={dist_res['D7']}/2150 | D8={dist_res['D8']}/1500 | D9={dist_res['D9']}/900 (Total={sum(dist_res.values())}/5500)")
+    print(f"    Checked {len(rects)} structures (D6 + D7 + D8 + D9) | Z-drifts: {z_drifts} | 2D Overlaps: {overlaps} | Max radial distance: {max_water_m:.1f} m (<120 m)")
+    print(f"    Plains allocations including pooled households: D6={dist_res['D6']}/950 | D7={dist_res['D7']}/2150 | D8={dist_res['D8']}/1500 | D9={dist_res['D9']}/900 (Total={sum(dist_res.values())}/5500)")
     if dist_res["D6"] != 950:
         issues.append(("MED", "D6 Target", f"D6 residents {dist_res['D6']} != 950"))
     if dist_res["D7"] != 2150:
@@ -216,11 +218,16 @@ def main() -> None:
     print(f"    Terraces RT-1..6 synced | L2 counts: {sp_cnt} standpipes, {sw_cnt} vaulted sewers")
 
     print("\n" + "=" * 80)
-    print(f"TOTAL FULL-STACK LINT ISSUES FOUND: {len(issues)}")
+    print(f"LEGACY LAYER LINT ISSUES FOUND: {len(issues)}")
     for sev, area, msg in issues:
         print(f"  [{sev:<4}] {area:<24} -> {msg}")
     print("=" * 80)
 
+    if issues:
+        return 1
+    sys.stdout.flush()
+    return subprocess.call([sys.executable, str(ROOT / "tools/build_engineering.py"), "--check"])
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,454 @@
+[
+  {
+    "id": "D1",
+    "name": "Cloud Royal Citadel",
+    "ring": "R1",
+    "color": "#e86452",
+    "pop_target": 250,
+    "pts": [
+      [
+        568,
+        565
+      ],
+      [
+        591,
+        726
+      ],
+      [
+        707,
+        771
+      ],
+      [
+        798,
+        659
+      ],
+      [
+        770,
+        527
+      ],
+      [
+        682,
+        485
+      ],
+      [
+        593,
+        558
+      ]
+    ],
+    "role": "Jarl's court, chancery, royal garrison, C1 15,000 m³ siege cistern & Dragonsreach Hoist-1 undercroft."
+  },
+  {
+    "id": "D2",
+    "name": "Sacred Gildergreen & Temple Quarter",
+    "ring": "R2",
+    "color": "#e07aa8",
+    "pop_target": 350,
+    "pts": [
+      [
+        390,
+        255
+      ],
+      [
+        385,
+        435
+      ],
+      [
+        560,
+        495
+      ],
+      [
+        585,
+        235
+      ],
+      [
+        484,
+        220
+      ]
+    ],
+    "role": "Heart of Wind District anchored by the 45 m Gildergreen geothermal plaza (#14), Cathedral-Infirmary of Kynareth (#15), Shrine of Talos (#17) & Priests' Alley (#16)."
+  },
+  {
+    "id": "D3",
+    "name": "Companions' Martial & Skyforge Spur",
+    "ring": "R2",
+    "color": "#d98245",
+    "pop_target": 300,
+    "pts": [
+      [
+        585,
+        235
+      ],
+      [
+        560,
+        495
+      ],
+      [
+        682,
+        485
+      ],
+      [
+        770,
+        527
+      ],
+      [
+        789,
+        428
+      ],
+      [
+        778,
+        338
+      ],
+      [
+        745,
+        270
+      ],
+      [
+        714,
+        235
+      ],
+      [
+        627,
+        191
+      ]
+    ],
+    "role": "Eastern basalt cliff spur anchored by Jorrvaskr Mead Hall & tiltyard (#18) + Skyforge/Underforge (#19) supplied by HOIST-2."
+  },
+  {
+    "id": "D4",
+    "name": "Wind Patrician & Clan Estates Quarter",
+    "ring": "R2",
+    "color": "#dfa946",
+    "pop_target": 1550,
+    "pts": [
+      [
+        198,
+        266
+      ],
+      [
+        165,
+        288
+      ],
+      [
+        207,
+        389
+      ],
+      [
+        229,
+        458
+      ],
+      [
+        385,
+        435
+      ],
+      [
+        390,
+        255
+      ],
+      [
+        277,
+        258
+      ]
+    ],
+    "role": "Elevated south-tilted residential terraces anchored by rival walled Clan Estates (Battle-Born #24 NW vs. Gray-Mane #20 SE), ramp-head families (#23) & veterans (#21/#22)."
+  },
+  {
+    "id": "D5",
+    "name": "North Shadow Crypts & Chapel of Arkay",
+    "ring": "R2",
+    "color": "#948cc4",
+    "pop_target": 50,
+    "pts": [
+      [
+        229,
+        458
+      ],
+      [
+        259,
+        496
+      ],
+      [
+        354,
+        488
+      ],
+      [
+        470,
+        526
+      ],
+      [
+        560,
+        495
+      ],
+      [
+        385,
+        435
+      ]
+    ],
+    "role": "REPOSITIONED ANCHOR (#25): Uses Layer 1's permanently-shaded northern cold-trap cliff for the Chapel of Arkay & noble crypts, linked via Funeral Lane out Postern G3 to extramural barrows!"
+  },
+  {
+    "id": "D6",
+    "name": "West Gate Garrison & Smiths' Forge Row",
+    "ring": "R3",
+    "color": "#7b9eb8",
+    "pop_target": 950,
+    "pts": [
+      [
+        185,
+        141
+      ],
+      [
+        176,
+        185
+      ],
+      [
+        172,
+        231
+      ],
+      [
+        198,
+        266
+      ],
+      [
+        277,
+        258
+      ],
+      [
+        295,
+        145
+      ],
+      [
+        275,
+        11
+      ],
+      [
+        234,
+        28
+      ],
+      [
+        182,
+        75
+      ],
+      [
+        176,
+        112
+      ]
+    ],
+    "role": "Anchored by Gate Barracks (#2), Drunken Huntsman Outfitter Row (#3) & Warmaiden's Smiths' Guild (#13) powered directly by Layer 2's 1.4 kW Western Forge Canal waterwheels!"
+  },
+  {
+    "id": "D7",
+    "name": "Plains Merchant-Artisan & Sun-Terrace Ward",
+    "ring": "R3",
+    "color": "#58b882",
+    "pop_target": 2150,
+    "pts": [
+      [
+        277,
+        258
+      ],
+      [
+        415,
+        232
+      ],
+      [
+        415,
+        105
+      ],
+      [
+        395,
+        -34
+      ],
+      [
+        308,
+        -12
+      ],
+      [
+        275,
+        11
+      ],
+      [
+        295,
+        145
+      ]
+    ],
+    "role": "Warmest south-facing winter-sun terraces on the bluff—anchored by Breezehome Burgage Row (#12), Pelagia's Grain Counting-House (#4), and Olava's quiet SW Weavers'/Elders' Terrace (#11)."
+  },
+  {
+    "id": "D8",
+    "name": "Grand Market Core & Coaching Inn Quarter",
+    "ring": "R3",
+    "color": "#f0c251",
+    "pop_target": 1500,
+    "pts": [
+      [
+        415,
+        232
+      ],
+      [
+        484,
+        220
+      ],
+      [
+        610,
+        214
+      ],
+      [
+        627,
+        191
+      ],
+      [
+        616,
+        160
+      ],
+      [
+        595,
+        86
+      ],
+      [
+        555,
+        55
+      ],
+      [
+        415,
+        55
+      ]
+    ],
+    "role": "Commercial heart anchored tightly around Market Square (#5): Belethor's Covered Arcade (#10 West), Arcadia's Apothecary Corner (#8 South), Bannered Mare Coaching Inn (#6 East) & East Barracks (#7)."
+  },
+  {
+    "id": "D9",
+    "name": "South Freight Gate & Caravan-Broker Ward",
+    "ring": "R3",
+    "color": "#e88a54",
+    "pop_target": 900,
+    "pts": [
+      [
+        415,
+        55
+      ],
+      [
+        555,
+        55
+      ],
+      [
+        595,
+        86
+      ],
+      [
+        557,
+        -9
+      ],
+      [
+        497,
+        -61
+      ],
+      [
+        465,
+        -54
+      ],
+      [
+        395,
+        -34
+      ]
+    ],
+    "role": "EVOLVED ANCHOR (#9 Ysolda): Directly inside South Freight Gate G2—warehouses, granaries, cart-brokers, and Ysolda's Caravan-Broker Corner managing Honningbrew, Riverwood & Khajiit trade!"
+  },
+  {
+    "id": "D10",
+    "name": "Stables, Caravanserai & Khajiit Fairground",
+    "ring": "R4",
+    "color": "#90b072",
+    "pop_target": 750,
+    "pts": [
+      [
+        -50,
+        -90
+      ],
+      [
+        215,
+        -135
+      ],
+      [
+        220,
+        45
+      ],
+      [
+        50,
+        75
+      ],
+      [
+        -60,
+        45
+      ]
+    ],
+    "role": "Extramural western break-of-bulk hub (EX-1): Whiterun Stables, Imperial coaching inns, wainwrights, horse-traders & the Khajiit Caravan trading meadow outside the Barbican."
+  },
+  {
+    "id": "D11",
+    "name": "Southbridge Teamsters' & Timber Suburb",
+    "ring": "R4",
+    "color": "#68a89a",
+    "pop_target": 850,
+    "pts": [
+      [
+        245,
+        -155
+      ],
+      [
+        760,
+        -185
+      ],
+      [
+        780,
+        -45
+      ],
+      [
+        575,
+        -55
+      ],
+      [
+        465,
+        -75
+      ],
+      [
+        260,
+        -45
+      ]
+    ],
+    "role": "Lower-town working suburb between South Freight Gate G2, Twin-Arch Bridge BR-1 & SE Windmill Ridge—coopers, grain mills, lumber yards, teamsters & pre-dawn gong-farmer stables."
+  },
+  {
+    "id": "D12",
+    "name": "Extramural Barrows, Downstream Shambles & Mill Valley",
+    "ring": "R4",
+    "color": "#8e829e",
+    "pop_target": 400,
+    "pts": [
+      [
+        665,
+        45
+      ],
+      [
+        1085,
+        -45
+      ],
+      [
+        1110,
+        -485
+      ],
+      [
+        780,
+        -485
+      ],
+      [
+        755,
+        -210
+      ],
+      [
+        800,
+        195
+      ]
+    ],
+    "role": "East valley & downstream corridor: Extramural Barrow-Field outside Postern G3, Honningbrew Meadery (protected upstream!), 49 kW Mill-Leat, White River Timber Boom, and downstream Shambles/Compost."
+  }
+]

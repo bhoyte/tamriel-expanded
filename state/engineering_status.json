@@ -1,0 +1,121 @@
+{
+  "revision": "M1.1",
+  "status": "geometry proposal",
+  "scenario": {
+    "season": "autumn",
+    "vehicle_width_m": 2.2,
+    "vehicle_length_m": 5.5,
+    "payload_kg": 800,
+    "service_window": "06:00–10:00",
+    "direction": "single file"
+  },
+  "streets": {
+    "routes": 31,
+    "unique_m": 5447.08809233,
+    "nodes": 761,
+    "edges": 771,
+    "components": 1,
+    "body_clearance_m": {
+      "West": 2.96,
+      "South": 0.49375439
+    },
+    "baseline_conflicts": 14,
+    "building_conflicts": 0,
+    "approaches": {
+      "AVE-SOUTH": {
+        "length_m": 148.40867241,
+        "rise_m": 7.1,
+        "max_pct": 7.6
+      },
+      "AVE-WEST": {
+        "length_m": 57.6,
+        "rise_m": -0.3944939,
+        "max_pct": 7.6
+      },
+      "AVE-G2-SOUTH": {
+        "length_m": 119.24527212,
+        "rise_m": 8.9,
+        "max_pct": 7.6
+      },
+      "AVE-GATE-MKT": {
+        "length_m": 146.4749269,
+        "rise_m": 2.40586474,
+        "max_pct": 7.6
+      },
+      "AVE-GATE-G1": {
+        "length_m": 116.36554371,
+        "rise_m": 0.21280226,
+        "max_pct": 3.1224435
+      },
+      "CO-1": {
+        "length_m": 1146.77684011,
+        "rise_m": 67.9,
+        "max_pct": 8.4
+      },
+      "AV-2": {
+        "length_m": 931.34117353,
+        "rise_m": 56.4,
+        "max_pct": 6.8
+      }
+    }
+  },
+  "sites": {
+    "scheduled": 179,
+    "graded": 40,
+    "undercrofts": 9,
+    "assigned": 5390,
+    "unassigned": 110,
+    "doors": 87,
+    "max_walk_m": 82.36593631,
+    "stair_routes": 49
+  },
+  "water": {
+    "standpipes": 23,
+    "max_static_bar": 3.3754385,
+    "drains": 11,
+    "min_crown_cover_m": 1.2,
+    "drop_shafts": 29,
+    "max_shaft_m": 13.7386309,
+    "seasons_lps": {
+      "summer": {
+        "source": 28.0,
+        "consumed": 5.5787037,
+        "central": 12.4212963,
+        "west": 10.0,
+        "moat_from_west": 4.0,
+        "residual": 0.0
+      },
+      "autumn": {
+        "source": 32.0,
+        "consumed": 5.5787037,
+        "central": 14.0,
+        "west": 10.0,
+        "moat_from_west": 4.0,
+        "residual": 2.4212963
+      },
+      "winter": {
+        "source": 30.0,
+        "consumed": 5.5787037,
+        "central": 14.0,
+        "west": 10.0,
+        "moat_from_west": 4.0,
+        "residual": 0.4212963
+      },
+      "spring": {
+        "source": 38.0,
+        "consumed": 5.5787037,
+        "central": 14.0,
+        "west": 10.0,
+        "moat_from_west": 4.0,
+        "residual": 8.4212963
+      }
+    }
+  },
+  "open_reviews": [
+    "B3 ravine span and abutments",
+    "Turning envelopes, traffic, ramp retaining and cut volumes",
+    "Undercrofts and stepped access",
+    "Dynamic pressure, vented transfers and outfall tailwater",
+    "Occupancy, two tier A offsets and camera approval"
+  ]
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiterun • The approach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121b1e;color:#eff1e5;font:15px/1.5 "Segoe UI",sans-serif;--gold:#f4ca82;--blue:#85dfdf;--line:#384548;--dim:#aebfbf}
+main{width:100%;max-width:1540px;padding:28px 4vw;margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.15}h1{font-size:clamp(32px,4vw,57px);letter-spacing:-1px}h2{font-size:28px}
+small,.eyebrow{color:var(--gold);text-transform:uppercase;font:600 11px/1.5 "Segoe UI",sans-serif;letter-spacing:2.2px}
+p{margin:12px 0;color:#c8d4d2}button,select{cursor:pointer;font:inherit;color:inherit;background:#202e31;border:1px solid #425558;padding:8px 14px;border-radius:4px}
+button:hover,select:hover{border-color:var(--gold)}.on{background:#f1cd8e;color:#152021;border-color:#f1cd8e}
+nav{justify-content:start;margin:24px 0 14px;gap:6px}nav button{font-weight:600}#fit{margin-left:auto}
+article{display:grid;grid-template-columns:minmax(0,1fr) 325px;border:1px solid var(--line);background:#192428}
+aside{padding:20px;display:flex;flex-direction:column;gap:13px}aside p{margin:0}
+#map{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+figure{margin:0;min-height:465px;position:relative;background:#253537;overflow:hidden}
+svg{display:block;width:100%;font:13px "Segoe UI",sans-serif}
+#zoom,#scale,#north{position:absolute;background:#132024dd;padding:6px 12px;border-radius:3px}
+#north{top:14px;left:14px;font:18px Georgia}#zoom{top:14px;right:14px;padding:0}#zoom button{font-size:18px;width:40px;padding:4px}
+#scale{bottom:14px;left:14px;font-size:12px;text-align:center}#bar{border:solid #eee;border-width:0 1px 2px;height:5px}
+#facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+#facts b{display:block;font:25px Georgia;color:var(--gold)}#facts span,footer,.key{font-size:13px;color:var(--dim)}
+select{width:100%;min-width:0}#key{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;display:flex;flex-wrap:wrap;gap:12px}
+i{display:inline-block;width:12px;height:4px;margin-right:5px;vertical-align:middle}
+section{padding:19px 22px;background:#172225;border:1px solid var(--line);border-top:0}
+#section{margin-top:10px}footer{margin:17px 0}a{color:var(--blue)}details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;color:var(--gold)}
+@media(max-width:830px){main{padding:18px 3vw}article{display:flex;flex-direction:column}figure{min-height:350px}aside{padding:16px}#facts{grid-template-columns:repeat(2,1fr)}section{padding:14px}nav button{padding:7px 9px;font-size:14px}#fit{margin-left:0}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Tamriel Expanded &nbsp; / &nbsp; Whiterun &nbsp; • &nbsp; M1.1</div><h1>The approach to Whiterun</h1></div><small>Engineering proposal<br>1 survey unit = 1.2 m</small></header>
+<nav id="tabs"></nav>
+<article><figure><svg id="map" aria-label="Engineering plan, north up" preserveAspectRatio="xMidYMid meet"><image x="-240" y="-860" width="1500" height="1420" href="data:image/png;base64,__RELIEF__"/><g id="marks"></g></svg>
+<div id="north">↑ N</div><div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div><div id="scale"><span id="units"></span><div id="bar"></div></div></figure>
+<aside><small id="tag"></small><h2 id="title"></h2><select id="pick" aria-label="Choose feature"></select><div id="facts"></div><p id="note"></p><div class="key" id="key"></div></aside></article>
+<section><div class="row"><strong id="name"></strong><div id="legend" class="key"></div></div><svg id="section"></svg><div id="caption" class="key"></div></section>
+<details><summary>Scope and unresolved decisions</summary><p id="open"></p>
+<p>The 10,000-person premise is a scenario. The Plains register assigns 5,390 residents to sites and pools another 110. Door tests cover the assigned sites only. The R04 terrain underlies the design. The profiles show proposed levels, with no changes to the Unreal scene.</p></details>
+<footer><span>Drag to pan • Scroll to zoom • Choose a feature to frame it</span><span><a href="whiterun-engineering/plan.json">Survey &amp; proposal</a> &nbsp; / &nbsp; <a href="whiterun-engineering/UE5_Engineering_cm.json">UE5 geometry</a></span></footer>
+</main>
+<script>
+const d=__DATA__,statusM=__STATUS__,r=d.streets,by=id=>document.getElementById(id),map=by('map'),pick=by('pick')
+const gold='#ffd086',blue='#78ece4',red='#ff947c',cream='#fff8e6',dim='#afbfba',ink='#1b2a2d'
+const fmt=(x,n=1)=>x.toFixed(n),entries=Object.entries,pts=p=>p.map(a=>a[0]+','+(-a[1])).join(' ')
+const line=(p,c,w=2)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" points="'+pts(p)+'"/>'
+const dot=([x,y],c,s=3)=>'<circle cx="'+x+'" cy="'+(-y)+'" r="'+s+'" fill="'+c+'" stroke="'+ink+'" stroke-width=".8"/>'
+const label=([x,y],s,size)=>'<text x="'+x+'" y="'+(-y)+'" font-size="'+size+'" fill="'+cream+'" stroke="#182427" stroke-width="'+size*.3+'" paint-order="stroke">'+s+'</text>'
+const key=items=>items.map(([c,s])=>'<span><i style="background:'+c+'"></i>'+s+'</span>').join(' &nbsp; ')
+const tabs=['Freight','Streets','Foundations','Water walks','Sewers','Supply']
+let mode=0,view,drag
+by('tabs').innerHTML=tabs.map((k,i)=>'<button onclick="choose('+i+')">'+k+'</button>').join('')+'<button id="fit" onclick="frame(r.nodes,45)">All streets</button><button onclick="draw()">Fit view</button>'
+by('open').textContent=statusM.open_reviews.join(' • ')
+function choose(i){
+ mode=i
+ Array.from(by('tabs').children).forEach((b,j)=>b.classList.toggle('on',i===j))
+ let options=[['South','West'],Object.keys(r.routes),Object.keys(d.pads).filter(k=>d.pads[k].cells.length).sort((a,b)=>range(b)-range(a)),Object.keys(d.walks).sort((a,b)=>d.walks[b].walk_m-d.walks[a].walk_m),['SEW-W',...Object.keys(d.sewers).filter(k=>k!='SEW-W')],[...Object.keys(d.water.mains).sort((a,b)=>d.water.mains[b].max_bar-d.water.mains[a].max_bar),...Object.keys(d.water.transfers)]][i]
+ pick.innerHTML=options.map(k=>'<option>'+k+'</option>').join('')
+ draw()
+}
+const range=k=>d.pads[k].high-d.pads[k].low
+pick.onchange=()=>draw()
+function camera(){
+ map.setAttribute('viewBox',view.join(' '))
+ const scale=Math.min(map.clientWidth/view[2],map.clientHeight/view[3])/1.2
+ const m=[1,2,5,10,25,50,100,200,500].filter(x=>x*scale<120).pop()||1
+ by('units').textContent=m+' m';by('bar').style.width=m*scale+'px'
+}
+function frame(p,margin){
+ let xs=p.map(a=>a[0]),ys=p.map(a=>-a[1]),x=Math.min(...xs),y=Math.min(...ys)
+ view=[x-margin,y-margin,Math.max(...xs)-x+2*margin,Math.max(...ys)-y+2*margin];camera()
+}
+function zoom(f,u=.5,v=.5){if(view[2]*f<15||view[2]*f>1800)return
+ view=[view[0]+view[2]*(1-f)*u,view[1]+view[3]*(1-f)*v,view[2]*f,view[3]*f];camera()}
+by('plus').onclick=()=>zoom(.68);by('minus').onclick=()=>zoom(1.45)
+map.onwheel=e=>{e.preventDefault();let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());zoom(e.deltaY<0?.81:1.23,(p.x-view[0])/view[2],(p.y-view[1])/view[3])}
+map.onpointerdown=e=>{drag=[e.clientX,e.clientY];map.setPointerCapture(e.pointerId)}
+map.onpointermove=e=>{if(!drag)return;let s=map.getScreenCTM().a;view[0]-=(e.clientX-drag[0])/s;view[1]-=(e.clientY-drag[1])/s;drag=[e.clientX,e.clientY];camera()}
+map.onpointerup=map.onpointercancel=()=>drag=null
+function profile(series,lines){
+ const W=Math.max(300,by('section').clientWidth),H=188,D=series.at(-1)[0]||1
+ const values=series.flatMap(a=>a.slice(1)),lo=Math.floor(Math.min(...values)),hi=Math.ceil(Math.max(...values))+1
+ const X=x=>49+(W-73)*x/D,Y=y=>14+(hi-y)/(hi-lo)*(H-48)
+ let svg=''
+ for(let i=0;i<=3;i++){
+  let y=lo+(hi-lo)*i/3
+  svg+='<path d="M49 '+Y(y)+'H'+(W-23)+'" stroke="#384548"/><text x="1" y="'+(Y(y)+4)+'" fill="'+dim+'">'+fmt(y,0)+' m</text>'
+ }
+ for(let i=0;i<lines.length;i++)svg+=line(series.map(a=>[X(a[0]),-Y(a[i+1])]),lines[i][0],i?2.5:1.6)
+ for(let i=0;i<=4;i++)svg+='<text x="'+X(D*i/4)+'" y="178" text-anchor="middle" fill="'+dim+'">'+fmt(D*i/4,0)+' m</text>'
+ by('section').setAttribute('viewBox','0 0 '+W+' '+H);by('section').innerHTML=svg;by('legend').innerHTML=key(lines)
+}
+function draw(){
+ const k=pick.value,route=r.routes[k],pad=d.pads[k],walk=d.walks[k],drain=d.sewers[k],main=d.water.mains[k],flume=d.water.transfers[k]
+ let marks='',p,facts,note,title,section,cap,lines,legend=[],extras=[],margin=30,colour=gold
+ for(let [id,s] of entries(d.pads)){
+  let [[x,y],[X,Y]]=s.bounds
+  const fill=id==='MKT-SERVICE'?'none':mode===2&&s.cells.length?range(id)>4?red:gold:'#253236'
+  marks+='<rect x="'+x+'" y="'+(-Y)+'" width="'+(X-x)+'" height="'+(Y-y)+'" stroke="'+(id===k?cream:'#b7ad93')+'" stroke-width="'+(id===k?1.4:.45)+'" fill="'+fill+'"/>'
+ }
+ if(mode<4)for(let e of r.edges)marks+=line([r.nodes[e.a],r.nodes[e.b]],'#b4b2a1',e.width_m/1.2)
+ if(mode===0){
+  const south=k==='South',a=r.routes[south?'AV-2':'CO-1']
+  p=r.trips[k].map(i=>r.nodes[i]);margin=56
+  marks+='<g stroke-dasharray="6 4">'+line(d.previous[south?'AV-2':'CO-1'],red,1.8)+'</g>'
+  title=south?'River to market':'Stables to west arcade'
+  facts=[[fmt(a.length_m,0)+' m','Approach to gate'],[fmt(a.max_pct)+'%','Steepest approach'],[fmt(a.rise_m)+' m','Gate rise'],[fmt(Math.min(...r.edges.filter(e=>e.routes.some(n=>(south?['AV-2','AVE-G2-SOUTH','AVE-SOUTH']:['CO-1','AVE-GATE-G1','AVE-GATE-MKT','AVE-WEST']).includes(n))).map(e=>e.width_m)))+' m','Narrowest section']]
+  note=south?'The climb swings east to a new passing bay. Inside G2 the cart skirts the granary to reach a 14 m radius receiving court. The team still needs room to turn.':'B3 crosses the ravine on a level deck at 57.5 m. Its centre sits 48.9 m above ground. The final span and abutments need structural review.'
+  const labels=south?[[475,-222,'BR-1'],[810,-135,'Passing bay'],[464.6,-53.7,'G2'],[477,96,'Receiving court']]:[[107,-25,'Stables'],[5,110,'B1'],[104,257,'B3'],[185,141,'G1'],[452,142,'Arcade']]
+  for(let [x,y,t] of labels)extras.push(dot([x,y],cream,5)+label([x+8,y+9],t,13))
+  section='Full trip to delivery point';cap=d.scenario.payload_kg+' kg payload • '+d.scenario.vehicle_width_m+' × '+d.scenario.vehicle_length_m+' m cart • '+d.scenario.service_window+' • '+fmt(r.body_clearance_m[k],2)+' m minimum body clearance to buildings under a pivot test. Steering and team length remain open.'
+  legend=[[gold,'Cart trip'],[red,'Earlier 4A'],[dim,'Streets']]
+ }else if(mode===1){
+  p=route.nodes.map(i=>r.nodes[i]);margin=60
+  title='A connected street plan'
+  facts=[[statusM.streets.routes,'Named alignments'],[fmt(r.length_m/1000,2)+' km','Unique length'],[r.prior_conflicts.length+' → '+statusM.streets.building_conflicts,'Building conflicts'],[fmt(route.width_m)+' m','Selected width']]
+  if(d.previous[k])marks+=line(d.previous[k],red,2)
+  for(let i of route.nodes)if(r.edges.filter(e=>e.a===i||e.b===i).length>2)extras.push(dot(r.nodes[i],cream,2))
+  note='The graph counts shared segments once. Width checks use the building envelopes, with G1 treated as an opening and the service yard cleared.'
+  section=k+' • '+route.mode;cap='Maximum grade '+fmt(route.max_pct)+'% • White points mark junctions. Foot routes can include stairs.'
+  legend=[[gold,'Proposed'],[red,'Prior trace'],[dim,'Network']]
+ }else if(mode===2){
+  let [[x,y],[X,Y]]=pad.bounds
+  p=[[x,y],[X,Y]];margin=23
+  title=pad.kind[0].toUpperCase()+pad.kind.slice(1)
+  facts=[[fmt(range(k),2)+' m','Ground relief'],[fmt(pad.floor)+' m','Floor level'],[fmt(pad.cut_m)+' m','Peak cut'],[fmt(pad.support_m)+' m','Peak support']]
+  note='All '+statusM.sites.graded+' sites above 0.5 m of relief have a support layout. '+statusM.sites.undercrofts+' require split undercrofts. Bearing and retaining walls remain design studies.'
+  for(let [a,b,c,e] of pad.cells)marks+=line([[a,b],[a,e],[c,e],[c,b],[a,b]],ink,.18)
+  section=k+' • West to east, centre row'
+  let y0=(y+Y)/2
+  let cells=pad.cells.filter(c=>c[1]<=y0&&c[3]>y0)
+  let series=cells.flatMap(([a,b,c,e,z,h])=>[a,c].map(v=>[(v-x)*1.2,h,z,pad.floor]))
+  profile(series,[[dim,'Cell high point'],[blue,'Support base'],[gold,'Floor']])
+  cap='Each band represents one bearing cell. The high point is the maximum across the cell, including terrain triangle intersections.'
+  legend=[[red,'Over 4 m'],[gold,'Other graded sites']]
+ }else if(mode===3){
+  p=walk.points;colour=blue;margin=32
+  for(let m of Object.values(d.water.mains))extras.push(dot(m.points.at(-1),blue,1.8))
+  extras.push(dot(p[0],cream,1.4)+label([p[0][0]+2,p[0][1]+2],'Door',3),label([p.at(-1)[0]+3,p.at(-1)[1]+2],walk.tap,3))
+  title='Door to fountain';facts=[[fmt(walk.walk_m)+' m','Route length'],[walk.tap,'Destination'],[statusM.sites.doors,'Residential doors'],[fmt(statusM.sites.max_walk_m)+' m','Longest route']]
+  note='Walks follow the proposed street surface and public easements around buildings. '+statusM.sites.stair_routes+' paths include sections over 12%. These need stair details.'
+  section=k+' • '+(walk.stairs?'Stepped access':'Walking access');cap='Distance includes vertical travel from the proposed threshold. Access rights and accessibility remain unverified.'
+  legend=[[blue,'Walking route'],[cream,'Door']]
+ }else if(mode===4){
+  p=drain.profile;title='Gravity drainage'
+  for(let t of Object.values(d.sewers))marks+=line(t.profile,'#be9e73',2)
+  for(let a of drain.shafts)extras.push(dot(a,red,3))
+  facts=[[fmt(Math.min(...p.map(a=>a[4]-a[2]-drain.crown_m)),2)+' m','Minimum cover'],[drain.shafts.length,'Drop shafts'],[fmt(p[0][2])+' m','Inlet invert'],[fmt(p.at(-1)[2])+' m','Outlet invert']]
+  note='The west collector stays on the shelf to meet the central drain. All eleven runs discharge through one interceptor. Drop shafts and the tailwater level need review.'
+  section=k+' • Flow direction →';cap='Cover is measured above the vault shell. The clearance line allows for road cuts, foundations and pressure mains.'
+  legend=[[gold,'Selected sewer'],[red,'Drop shaft']]
+ }else if(flume){
+  p=flume.points;title='Vented transfer';colour=blue
+  let gap=p.map(a=>a[2]-a[3])
+  facts=[[flume.source+' → '+flume.destination,'Tank pair'],[flume.drop_m+' m','Head difference'],[fmt(Math.max(...gap))+' m','High point above ground'],[fmt(-Math.min(...gap))+' m','Deepest cutting']]
+  extras.push(dot(p[0],cream,3),dot(p.at(-1),blue,3))
+  note='This gravity line links open tank levels. Steep sections require baffled drops. Supports, channel dimensions and maintenance access remain open.'
+  section=k+' • Water surface';cap='The water level falls in the direction of flow. This profile is separate from the closed standpipe branches.'
+  legend=[[blue,'Vented transfer'],[cream,'Source']]
+ }else{
+  p=main.points;title='Static water head';colour=blue
+  for(let m of Object.values(d.water.mains))marks+=line(m.points,'#589b9d',1.5)
+  extras.push(dot(p[0],cream,3),dot(p.at(-1),blue,3))
+  facts=[[main.parent,'Source'],[fmt(main.max_bar,2)+' bar','Peak static'],[fmt(main.outlet_bar,2)+' bar','Standpipe'],[fmt(main.deepest_m)+' m','Maximum depth']]
+  note='C4 moves to the slope at a 34 m water level. The summer budget reduces the central cascade to '+fmt(d.flows.summer.central,2)+' L/s. Moat water comes from the western branch.'
+  section=k+' • Supply line';cap='Static screening only. Friction, peak demand, air release and the three vented transfers still need testing.'
+  legend=[[blue,'Selected branch'],[cream,'Head tank']]
+ }
+ if(mode!==2){
+  marks+=line(p,ink,mode===3?1.6:5)+line(p,colour,mode===3?.9:3)
+  let t=0,series=p.map((a,i)=>{
+   if(i)t+=1.2*Math.hypot(a[0]-p[i-1][0],a[1]-p[i-1][1])
+   return [t,...(mode===4?[a[3],a[4],a[2]+drain.crown_m,a[2]]:flume?[a[3],a[2]]:mode===5?[a[3],d.water.tanks[main.parent].head,a[2]]:mode===3?[a[2]]:[a[3],a[2]])]
+  })
+  lines=mode===4?[[dim,'Ground'],[red,'Clearance'],[cream,'Vault top'],[gold,'Invert']]:flume?[[dim,'Ground'],[blue,'Water level']]:mode===5?[[dim,'Ground'],[gold,'Head'],[blue,'Pipe']]:mode===3?[[blue,'Walk level']]:[[dim,'R04 ground'],[gold,'Proposed level']]
+  profile(series,lines)
+ }
+ by('marks').innerHTML=marks+extras.join('');frame(p,margin)
+ by('tag').textContent='0'+(mode+1)+' / '+tabs[mode];by('title').textContent=title;by('note').textContent=note
+ by('facts').innerHTML=facts.map(([v,t])=>'<div><b>'+v+'</b><span>'+t+'</span></div>').join('')
+ by('key').innerHTML=key(legend);by('name').textContent=section;by('caption').textContent=cap
+}
+window.onresize=draw;choose(0)
+</script></body></html>

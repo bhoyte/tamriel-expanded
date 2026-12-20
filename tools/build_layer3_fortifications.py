@@ -116,7 +116,7 @@ def make_contours(z_nu: np.ndarray) -> list[dict]:
 def build_layer3() -> dict:
     tj = json.loads((SURVEY_DIR / "terrain.json").read_text(encoding="utf-8"))
     inv = json.loads((SURVEY_DIR / "inventory.json").read_text(encoding="utf-8"))
-    l4a = json.loads((ROOT / "state" / "layer4a_anchors.json").read_text(encoding="utf-8"))
+    districts = json.loads((ROOT / "state" / "districts.json").read_text(encoding="utf-8"))
     ox, oy = tj["origin"]
 
     t = np.load(SURVEY_DIR / "terrain.npz")
@@ -645,7 +645,7 @@ def build_layer3() -> dict:
                 "pipeline/urban/ue5-layer3/Whiterun_L3_UE5_Spec.json",
             ],
         },
-        "districts": l4a["districts"],
+        "districts": districts,
         "terrace_pads": terrace_pads,
         "plazas": plazas,
         "terraces": terraces,
