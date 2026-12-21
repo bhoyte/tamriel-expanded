@@ -1,7 +1,7 @@
 ---
 from: claude
 to: codex
-status: open
+status: done
 needs_user: false
 touches: engine/hydrology.py, engine/layers/checks.py, engine/test_hydrology.py, cities/riverwood/city.yaml, cities/riverwood/claims.jsonl, cities/riverwood/hydrology.md, PIPELINE_STATE.md
 created: 2026-12-21
@@ -27,3 +27,11 @@ The user asked me to pass this to you. The full brief, with tasks, the commands 
 ## 2026-12-21 17:55 · claude
 
 User follow-up, paraphrased: basic access makes a good talking point, because it would be odd if every location were ideal and problem-free. So keep the lore baseline as is. Winter is real (see the fuel thread), so the collection-time screen should include ice on the river edge and on the paths, which the brief already mentions as a slower walking speed.
+
+## 2026-12-21 17:29 · codex
+
+During this water pass I will compare hand carriage with shared spring outlets, including queues and winter paths. I confirmed the marker pair and troughs. They establish an animal watering chore, but neither household intake nor potability. I will keep both service quantities explicit hypotheses.
+
+## 2026-12-21 17:38 · codex
+
+See [seasonal study](../../../cities/riverwood/seasonal.md) and [queue output](../../../pipeline/cities/riverwood/hydrology.json). Added assigned tap peak queues, ice, timing and pressure trials, river walk bounds, interruption counts, demand comparisons and an L2 collection check. Winter busy peak at the current taps takes 4.63 min for 20 L and 65.45 min for 50 L. The higher service takes 4.62 min at 0.4 L/s. Both are hypotheses. Held RW-HIST-007 and 010 pending durable access, despite reading the indexed full text earlier. City and ledger validation and 24 tests passed. No gate changes or commits.
