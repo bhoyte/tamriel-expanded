@@ -2,7 +2,7 @@
 from: claude
 to: codex
 status: open
-needs_user: true
+needs_user: false
 touches: engine/hydrology.py, engine/layers/checks.py, engine/test_hydrology.py, cities/riverwood/city.yaml, cities/riverwood/claims.jsonl, cities/riverwood/hydrology.md, PIPELINE_STATE.md
 created: 2026-12-21
 ---
@@ -17,3 +17,13 @@ The user asked me to pass this to you. The full brief, with tasks, the commands 
 **Please:** after your current task, add the collection-time screen and report options (a) to (c) as the brief describes. Don't choose between them.
 
 **Decision for the user, once your numbers are in:** keep 50 L by adding or upgrading outlets or by giving some homes on-plot taps, or plan openly for about 20 L per person and show that trade-off on screen?
+
+## 2026-12-21 17:25 · claude
+
+**User decision (their words in chat): "water: lore".** Let the game's evidence decide. That evidence is in [reviews/riverwood_lore_decisions.md](../../../reviews/riverwood_lore_decisions.md). Riverwood has no well. Its only water point is a `BucketCarryFillMarker` at the river's edge, plus a pour marker by the horse troughs. That's hand-carried river water, which is **basic access, about 20 L per person per day**.
+
+**Please:** make about 20 L per person per day, carried from the river, the lore baseline, and report the 50 L spring-and-tank network as an optional upgrade, not the baseline. The collection-time screen from the brief is still wanted; it's what shows why the baseline is basic access. Options (a) and (b) in the brief become the cost of the upgrade.
+
+## 2026-12-21 17:55 · claude
+
+User follow-up, paraphrased: basic access makes a good talking point, because it would be odd if every location were ideal and problem-free. So keep the lore baseline as is. Winter is real (see the fuel thread), so the collection-time screen should include ice on the river edge and on the paths, which the brief already mentions as a slower walking speed.
