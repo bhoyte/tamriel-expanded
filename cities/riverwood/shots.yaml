@@ -1,0 +1,63 @@
+# Shot-list-first scope for Riverwood Episode 1 (60-90 s proof segment).
+# Build ONLY what these cameras can see until approved!
+
+episode: "EP01 - Why Riverwood Actually Works (60-90 s Reboot Pilot)"
+aspect_ratios: ["16:9", "9:16"]
+target_fps: 24
+
+shots:
+  - id: RW_S01_ValleyReveal
+    duration_s: 12
+    purpose: "Instant 0.5-second nostalgia establishing shot from the southern hillside road."
+    camera_subject: "Full Riverwood valley bend, White River, timber palisade, mountains & smoke plumes."
+    required_assets: ["UE5 Landscape + Gaea masks", "NordicVillage mountains", "UltraDynamicSky", "Frostscape pines"]
+    seasons: ["autumn", "winter"]
+    approved: false
+
+  - id: RW_S02_SouthGateArrival
+    duration_s: 10
+    purpose: "Explain why a timber palisade & 3.8 m wagon gate fits a frontier sawmill hamlet."
+    camera_subject: "South Timber Gate looking north down the dirt/plank main road."
+    required_assets: ["NordicVillage DefensiveWall & gate", "WheelCart", "RopeLantern"]
+    seasons: ["autumn"]
+    approved: false
+
+  - id: RW_S03_AlvorsForge
+    duration_s: 12
+    purpose: "Show Alvor's open-air forge placed near road & water for timber-wagon repair and quenching."
+    camera_subject: "Alvor's smithy porch, glowing hearth, anvil, quench tub & charcoal stack."
+    required_assets: ["NordicVillage cabin", "Legendary_Forge hearth/anvil/VFX", "firewood stacks"]
+    seasons: ["autumn"]
+    approved: false
+
+  - id: RW_S04_SleepingGiantCrossroad
+    duration_s: 10
+    purpose: "Inn + Trader anchoring the main crossroad stop between Helgen and Whiterun."
+    camera_subject: "Sleeping Giant Inn porch across from Riverwood Trader with lanterns & trade signs."
+    required_assets: ["NordicVillage longhouse & shop", "barrels/crates/benches", "hanging signs"]
+    seasons: ["autumn", "winter"]
+    approved: false
+
+  - id: RW_S05_SawmillHydropower
+    duration_s: 14
+    purpose: "Engineering centerpiece: White River current driving Gerdur's vertical sawmill wheel."
+    camera_subject: "Low riverside angle on waterwheel, log flume, sawn lumber stacks & river foam."
+    required_assets: ["Old_Windmill wheel/mechanics", "NordicVillage lumber/planks", "water plane/foam"]
+    seasons: ["autumn"]
+    approved: false
+
+  - id: RW_S06_BridgeAndTrade
+    duration_s: 10
+    purpose: "4.5 m timber bridge bottleneck explaining wagon weight, width & winter ice traffic."
+    camera_subject: "White River bridge deck looking toward Whiterun valley road."
+    required_assets: ["NordicVillage bridge/timber", "boulders", "cart props"]
+    seasons: ["autumn", "winter"]
+    approved: false
+
+  - id: RW_S07_WinterWrap
+    duration_s: 10
+    purpose: "Seasonal transformation: 1-slider snow buildup proving cold-climate firewood & hearth math."
+    camera_subject: "Match-move from RW_S01_ValleyReveal dissolving autumn -> winter snow + chimney smoke."
+    required_assets: ["UltraDynamicSky snow", "Frostscape MF_Snow", "Niagara smoke"]
+    seasons: ["winter"]
+    approved: false

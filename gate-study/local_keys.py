@@ -5,7 +5,11 @@ import sys
 import tempfile
 
 STORE = Path(__file__).resolve().parent / ".local-keys"
-SERVICES = {"HF_KEY": "Higgsfield", "ELEVENLABS_API_KEY": "ElevenLabs"}
+SERVICES = {
+    "HF_KEY": "Higgsfield",
+    "ELEVENLABS_API_KEY": "ElevenLabs",
+    "PERPLEXITY_API_KEY": "Perplexity",
+}
 
 
 def target(name):
@@ -93,9 +97,9 @@ def window():
         fields[name].grid(row=row+1, column=0, sticky="ew", ipady=4)
         ttk.Button(box, text="Forget", command=lambda n=name: remove(n)).grid(row=row+1,column=1,padx=(12,0))
     note = ttk.Label(box, text="Windows encryption • Local storage only • No API calls")
-    note.grid(row=6, columnspan=2, sticky="w", pady=(20,12))
-    ttk.Button(box, text="Save keys", command=submit).grid(row=7,column=0,sticky="w")
-    ttk.Button(box, text="Close", command=app.destroy).grid(row=7,column=1,sticky="e")
+    note.grid(row=len(SERVICES) * 2 + 2, columnspan=2, sticky="w", pady=(20, 12))
+    ttk.Button(box, text="Save keys", command=submit).grid(row=len(SERVICES) * 2 + 3, column=0, sticky="w")
+    ttk.Button(box, text="Close", command=app.destroy).grid(row=len(SERVICES) * 2 + 3, column=1, sticky="e")
     refresh()
     fields["HF_KEY"].focus_set()
     return app
