@@ -24,9 +24,9 @@ The approved terrain was not changed.
 
 ## Not evidence
 
-- **The river is far bigger than its catchment.** About 1.7 km² drains to the surveyed intake ([seasonal study](seasonal.md)), enough for only a small stream. The river is about 35 m wide here, which is about 13 m at the game's own size. The mismatch exists at both sizes, because the valley was enlarged by the same factor. Do not use this surface to judge mill power or supply.
-- Flow direction, speed, ripples and foam are for the camera. Flow follows the wet channel, but its speed is set by eye.
-- The ragged lips and the depth of the falling sheet are assumed.
+- **The river needs more land than the map draws.** About 1.7 km² drains to the surveyed intake, enough for only a small stream. [Why the river is so big](river.md) reads the map as a compressed drawing of a larger country, with about 470 km² feeding the river. That is a reconstruction, so do not use this surface alone to judge mill power or supply.
+- Flow direction follows the wet channel. Its speed carries 40 m³/s, the high spring water in [river.md](river.md). Speeds on the falls, ripples and foam are for the camera.
+- The ragged lips are assumed. The 45 cm falling sheet matches 40 m³/s over the upper lip. Average flow would be 11 to 19 cm deep, with more rock showing.
 
 ## Known limits
 

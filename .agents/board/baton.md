@@ -8,7 +8,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** The user approved the Layer 1 terrain on 22 December 2026. The visible water is built and waiting for approval of its look. See `cities/riverwood/water.md`.
+**Task:** The user approved the Layer 1 terrain on 22 December 2026. The visible water is built and waiting for approval of its look. See `cities/riverwood/water.md`. The large river is explained in `cities/riverwood/river.md`.
 
 **Uncommitted files:** none from the lead. Older Whiterun, `wiki/` and `state/` edits in the folder belong to a parallel study. Leave them alone.
 

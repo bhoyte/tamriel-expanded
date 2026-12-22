@@ -2,6 +2,8 @@
 
 **Working reconstruction · 74 residents · Layer 2 remains proposed**
 
+This study reads the enlarged game map literally, with 1.7 km² feeding the river. Keep it as the cautious case. [Why the river is so big](river.md) gives the lore-scale case, with a larger catchment and steadier flow. The spring results here are unaffected.
+
 The [woodland and production review](woodland.md) adds three smaller Swedish catchments. Their daily timing gives about 41–45 four-hour shifts annually. Use those for the main timber trial and retain the Maine series below as a wetter comparison.
 
 [Seasonal map](../../pipeline/cities/riverwood/seasonal.png) · [Full results](../../pipeline/cities/riverwood/seasonal.json) · [Queue and route tests](../../pipeline/cities/riverwood/hydrology.json) · [Earlier feasibility study](hydrology.md)

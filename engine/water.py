@@ -1,8 +1,9 @@
 """Riverwood's visible water surface, for Unreal.
 
 Pools stand at the game's own water levels. Falls sit where the game places its
-waterfall effects and follow the finished ground. Flow direction, speed and foam
-are for the camera. They are not a hydraulic result.
+waterfall effects and follow the finished ground. Speeds carry the river flow
+from `engine.hinterland` through the wet channel. Foam and ripples are for the
+camera, and none of this is a flood model.
 """
 
 from __future__ import annotations
@@ -189,14 +190,17 @@ def dress(s, cfg, g):
     v, head = flow(depth, river, source, sink)
     speed = np.hypot(*v)
     unit = v / np.maximum(speed, 1e-12)
-    speed *= cfg["pool_speed_m_s"] / np.median(speed[river])
+    # Scale the unit flow to the calculated river flow.
+    gate = np.where(river, np.abs(v[0]) * depth, 0)[:, 2].sum() * step
+    speed *= cfg["flow_m3s"] / gate
+    s.plot["pool_speed"] = [float(q) for q in np.percentile(speed[river & ~p["steep"]], [10, 50, 90])]
     # Falls and the side stream run straight down the surface.
     z = np.where(p["wet"], p["surface"], p["ground"])
     dz = np.stack(np.gradient(gaussian_filter(z, 1.0), step)[::-1])
     grade = np.hypot(*dz)
     down = p["steep"] | p["creek"]
     unit = np.where(down, -dz / np.maximum(grade, 1e-6), unit)
-    speed = np.where(down, 2 + 4 * np.clip(grade, 0, 1), np.clip(speed, 0.15, 2.5))
+    speed = np.where(down, 2 + 4 * np.clip(grade, 0, 1), np.clip(speed, 0.05, 2.5))
     for k in (0, 1):
         soft = gaussian_filter(unit[k] * p["wet"], 1.5) / np.maximum(gaussian_filter(p["wet"].astype(float), 1.5), 1e-6)
         unit[k] = soft
@@ -318,6 +322,8 @@ def check(s, cfg, g):
         ground_below_pool_not_river_m2=float(((p["level"] > p["ground"]) & ~p["wet"] & ~p["steep"]).sum() * g["step"] ** 2),
         head_range=[float(drop.min()), float(drop.max())],
         rapids_markers=p["rapids"],
+        flow_m3s=cfg["flow_m3s"],
+        pool_speed_p10_p50_p90_m_s=p["pool_speed"],
     )
 
 

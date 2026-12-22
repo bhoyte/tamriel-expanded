@@ -774,6 +774,22 @@ woodland:
     c6: [1.10, 2015, 2020]
     c9: [2.88, 2008, 2014]
 
+# Lore sets the river's size. This is the land needed to feed it. The village and valley stay at 2.75x.
+# Use this scale only for the catchment, lake and river flow. Local springs keep their surveyed areas.
+hinterland:
+  lake_level_xy_gu: [1800, -57000]     # Pool above the upper fall, level with the lake
+  sill_east_m: 130
+  river_width_m: 35                    # Mill arm at the wheel. Narrow reaches measure 33 to 39 m
+  pool_width_m: 53                     # Median of the whole river, held wide by the rock lips
+  section_m2: 166                      # Both arms at the island
+  sill_width_m: 77                     # Upper fall, which holds the lake and upper pool
+  village_sill_width_m: 74             # Lower fall, which holds the village pool
+  game_clock: 20                       # Skyrim.esm TimeScale
+  width_curve: {coefficient: 7.67, exponent: 0.52, standard_error: [-0.275, 0.379]}   # Dudley 2004, table 6, feet and square miles
+  journeys:                            # An Explorer's Guide to Skyrim. Hours and winding are our reading of its words
+    Helgen to the Guardian Stones: {hours: [3, 5], speed_km_h: [4.0, 6.4], straight_game_m: 260, winding: 1.5}
+    Whiterun to the Ritual Stone: {hours: [2, 4], speed_km_h: [4.0, 6.4], straight_game_m: 350, winding: 1.5}
+
 # Visible water. Levels come from the game. Speeds and depths of falling water are for the camera.
 water_surface:
   falls:                               # Lips read from the terrain at the game's waterfall markers. x east, y south, metres
@@ -793,7 +809,7 @@ water_surface:
     depth_m: 0.35
   pool_m: [657, 1451]                  # Beside the mill wheel
   levels_at_m: {upper: [60, 1870], middle: [200, 1745], mill arm: [650, 1450], bridge: [790, 1300], lower: [1000, 1000]}
-  pool_speed_m_s: 0.6
+  flow_m3s: 40                         # High spring water, see river.md. The falling sheet matches it
   foam_reach_m: 14
   rapid_radius_m: 7
   unreal:

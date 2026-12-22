@@ -25,11 +25,12 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 59 historical or engineering comparisons and 29 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 15 game-data entries, one dialogue entry, two lore entries, 61 historical or engineering comparisons and 30 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · proposed, waiting for the user to approve the look
 
 - [Water notes](cities/riverwood/water.md) · [Falls](pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](pipeline/cities/riverwood/water/L2_village.png). Pools match the game's levels, with three falls, a side stream and the upstream lake. Run `python -m engine.water riverwood`, then `python -m engine.unreal_water riverwood`.
+- [Why the river is so big](cities/riverwood/river.md). Run `python -m engine.hinterland riverwood`. A 35 m river needs about 470 km² of land. Journeys in the game's own books allow it. Use that scale only for the catchment, lake and river flow. Timber, labour and money budgets still use the literal 1.7 km² map.
 - The Layer 2 gate also needs seasonal supply, flood, mill drive, water quality and crossing evidence. Approving the look does not close it.
 
 ### Base terrain (Layer 1) · approved by the user on 22 December 2026
