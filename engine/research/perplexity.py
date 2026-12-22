@@ -120,7 +120,8 @@ def main() -> int:
         return 1
 
     text, citations = query_perplexity(args.ask, model=args.model)
-    verified = bool(citations)
+    # A citation is a lead until someone checks the source against the claim.
+    verified = False
     append_claim(
         claims_path,
         claim_id=args.claim_id,

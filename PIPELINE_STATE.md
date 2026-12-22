@@ -8,7 +8,7 @@
 
 ## 1. Active Pivot: Riverwood Reboot (Episode 1)
 
-- **Target:** Modest, shippable, broadcast-quality **Riverwood** (~`480` residents / `96` HH, `2.5×` linear uniform `1:1:1` enlargement, strict Anti-Ant-Man human-scale doors/bridges, 1 river, 1 sawmill, 1 bridge, 1 timber palisade).
+- **Working target** is **74 residents across 18 occupied premises** in Riverwood. Retain the 14 named town members and add 12 homes. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
 - **Goal:** Prove the reusable, multi-game **Jarvis MCP pipeline** end-to-end (Skyrim.esm → Perplexity claims ledger → Gaea 3 CLI → UE 5.9 Landscape + live MCP → DaVinci Resolve Free `.fcpxml`) on a tight **60–90 s Episode 1 segment (`7` shots)** before scaling back up.
 - **Runbook Skill:** `.agents/skills/city-doc-pipeline/SKILL.md` (read before making changes!).
 
@@ -16,37 +16,72 @@
 
 ## 2. Live Status Snapshot (2026-12-21)
 
-### A. Reusable Engine & Riverwood Spec — DONE & VALIDATED (`0` errors)
+### A. Reusable Engine & Riverwood Spec — base survey verified, Layer 1 proposed
 - `engine/schema.py` — `city.yaml` validator, `claims.jsonl` Tier 1–4 citation audit, 3-part Layer Gate (`data_ok` + `check_ok` + lit UE `look_frame` before `approved_by_user`).
-- `engine/layers/checks.py` — enlargement (`1:1:1` + Anti-Ant-Man caps), rational placement (zero non-uniform stretch, zero 2D overlap, undercroft relief flags), infrastructure (4-season water balance, pressure ceiling, full-polyline drainage cover, cart grade/turning radius, annual firewood cords).
-- `engine/adapters/skyrim.py` — reusable `Skyrim.esm` extractor (`worldspace` + `cell_range` → 16-bit north-up heightmap PNG, `metadata.json`, `refs.json` under `pipeline/cities/<slug>/base/`). `Skyrim.esm` **confirmed present** on disk.
+- `engine/layers/checks.py` checks population arithmetic, human scale, available placement inputs and infrastructure assumptions. L2 requires the gross water budget including visitors, horses, workshop and losses, seasonal supply, referenced hydraulic reviews and a separate fuel balance. These remain open.
+- `engine/adapters/skyrim.py` decoded 100 compressed LAND tiles with 180 matching edges and 6,435 placed references, including 304 persistent references. All bases resolved. See the [local terrain survey](pipeline/cities/riverwood/terrain_review.png) and [measurements](pipeline/cities/riverwood/base/metadata.json).
 - `engine/research/perplexity.py` — citation-backed Perplexity researcher → `cities/<slug>/claims.jsonl` (uses `PERPLEXITY_API_KEY` via `gate-study/local_keys.py`, never prints/commits keys) + offline `--validate`.
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
-- `cities/riverwood/shots.yaml` — `7` hero shots (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` — `4` starter claims (`tier2: 2`, `tier3: 1`, `tier4: 1`; zero fabricated citations).
+- `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
+- `cities/riverwood/claims.jsonl` contains 13 game-data entries, one dialogue entry, 44 historical or engineering comparisons and 18 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+
+### Seasonal labour and suppliers · proposed
+
+- [Working calendar and research](cities/riverwood/livelihood.md) · [local chart](pipeline/cities/riverwood/livelihood.png) · [monthly accounts](pipeline/cities/riverwood/livelihood.json). Run `python -m engine.livelihood riverwood`. Keep 74 as an upper trial. Across six C6 replays the busy inn needs 3,353 outside paid days and the seasonal hiring trial supplies 1,628–1,641. Six more months offering 16 days per worker just clear ordinary costs. The margin disappears with quieter traffic, poorer crops or higher local demands.
+- The expanded 2,142-cell survey gives 20.26 ha around five possible suppliers against a trial 344 ha for crops and hay before dairy pasture. Test a wider buying network. Pelagia's 138 m loaded climb needs at least 1.84 km of horizontal run. A missed final autumn order exhausts oats first. Reserve 4.56 additional tonnes for this contingency, taking peak imported storage to about 27.12 t in the busy case. No verified route, warehouse, employer or supply commitment.
+
+### Food and freight · proposed
+
+- [Study and sources](cities/riverwood/food.md) · [local map](pipeline/cities/riverwood/food.png) · [budgets](pipeline/cities/riverwood/food.json). Run `python -m engine.food riverwood` after the woodland prerequisites. About 0.31 ha of possible gardens cover less than 1% of dietary energy under the test. Wheat alone needs 49 ha sown. Do not assign the nearby farms' output to Riverwood.
+- With 74 residents, visitors and fodder, the working case needs 43.04 t of imports on 105 loads and 4,694 paid days outside against 3,970 available. The 20-worker contract with a busy inn and separate horse fees clears the ordinary bill narrowly. It fails with less traffic, higher energy needs or a poor harvest. No reliable lumber income. Reserve space for up to 22.56 t of imported stock in that ordinary contract trial. Show inbound freight at the bridge in shot 6.
+
+### Woodland, fuel and saw production · proposed
+
+- [Woodland study](cities/riverwood/woodland.md) · [local map](pipeline/cities/riverwood/woodland.png) · [annual ledgers](pipeline/cities/riverwood/woodland.json). Regenerate with `python -m engine.woodland riverwood`. The extended 1,394-cell survey preserves the original terrain. The adapter separates the persistent world container at (0, 0) from its landscape tile.
+- The 85.7 ha working selection supplies an estimated 312 m³/year against 383 m³ local demand. The 141.6 ha wider selection can cover that demand at the stated growth and recovery. About 108 effective hectares would support the mean improved cutting case. Do not set verified fuel supply from a proximity map.
+- The original Krycklan records in Claude’s support review were replayed independently. Prefer 41–45 mean four-hour shifts for production tests, retaining the wetter Maine case. The wider district, hand-hewing and faster feed **and** handling allow two selling years in six, 11.22 m³ total, starting with an empty board reserve in the C6 trial. No dependable exports during expansion. Check routes, forest rights, stocking, forge demand and actual handling times before commitment.
+
+### Catchment, supply and seasonal operations · proposed
+
+- [Seasonal study](cities/riverwood/seasonal.md) · [local map](pipeline/cities/riverwood/seasonal.png) · [daily model summary](pipeline/cities/riverwood/seasonal.json). Run `python -m engine.seasonal riverwood` with the base master and cached USGS record. The survey uses Skyrim.esm alone, before update and DLC overrides. Regional routing uses 405 cells. The four inconsistent regional seam samples did not affect intake area in the high and low trials.
+- Retain bucket carriage as the game reference. Compare 20 L/person/day for people with 50 L in the full service test. The protected spring pair, gravity lines, 12 m³ tank and three draw points are hypotheses. The busy winter peak takes 4.63 minutes at 20 L and 65.45 minutes at 50 L. The latter falls to 4.62 minutes with 0.4 L/s taps. A combined drought and fast-drainage trial interrupts even the smaller service on 34 days.
+- Test a controlled upper pool, 603 m north flume and bucket wheel before showing powered operation. The Maine analogue gives 89 four-hour shifts per year on average. No approved spring, reservoir, diversion, winter calendar or production capacity. See the later woodland study for the smaller stream comparisons.
+
+### Hydrology and infrastructure feasibility · Layer 2 proposed
+
+- [Review and original sources](cities/riverwood/hydrology.md) · [local map](pipeline/cities/riverwood/hydrology.png) · [results](pipeline/cities/riverwood/hydrology.json). Regenerate with `python -m engine.hydrology riverwood`. No approved works or new Unreal placement.
+- Retain 74 for testing. The full service busy day needs 7,035 L gross, or a continuous target of 0.082 L/s rounded up. Three trial outlets give a longest boundary walk of 61 m. No safe seasonal source has been identified.
+- Preserve both arms. At the upstream waterfall markers the raw water planes disconnect. A trial 9.19 m fall over 25.2 m reconnects them without changing LAND. Re-anchor the human-scale mill and wheel together around the paddles. Neither current nor diverted flow is established. Check the eastern handcart link and protect the forge and island access against high water. The main bridge passes the trial clearance at +2 m and fails at +3 m. Road grades need up to 3 m of fill. Flood, scour, loads, drainage, waste and winter operation remain unresolved.
+
+### Survey coverage and reuse
+
+The survey spans inclusive Tamriel cells X `[-1, 8]`, Y `[-17, -8]`. This is a terrain context window. Derive the buildable area separately. The original 5×5 crop missed 13 required references. Shifting it north still missed five on the southern approach. The selected survey covers the Helgen fork, Guardian Stones bend, valley road, three gates, forge, inn, trader, mill, wheel, bridge, both banks and road beyond. All 20 reference IDs and base names matched. Conservative bounds leave at least 1.52 cells of clearance, including 2.20 cells for the bridge.
+
+- Rebuild with `python engine/adapters/skyrim.py cities/riverwood/city.yaml`, run `python engine/validate_city.py riverwood` and redraw with `python -m engine.terrain_review riverwood`. Run `python -m unittest engine.test_skyrim` for synthetic regression tests. For other Skyrim surveys configure the world, inclusive ranges, landmark IDs and margins in that city's YAML.
+- Local outputs live in `pipeline/cities/riverwood/base/`. Use north-up `height_gu.npy` for native measurements and `heightmap_16bit.png` for interchange. The 321×321 samples span 320 intervals per side. The NW vertex is at game XY (−4096, −28672). Each column adds 128 to X and each row subtracts 128 from Y. Recover elevation as `z_min_game_units + pixel * (z_max_game_units - z_min_game_units) / 65535`. A separate scalar decode matched all 108,900 source samples including borders. Maximum PNG error was below 0.148 game units.
+- `cells.json` records cell and LAND IDs and raw XCLW values, including sentinels. Review shading approximates water using local elevations. `refs.json` gives object origins, scales, rotations, bounds and enable flags. Road origins do not establish a graded centreline. Keep native data intact and use a separate working grid for design. The recalibrated survey is 1,344 m wide with 4.2 m between samples. Do not infer fine drainage, foundation levels, water yield or mill power from this resolution.
+- Run `python -m engine.calibrate riverwood` to reproduce the local plot study. The 182 m gate separation is about 8% smaller than before. The 2.50 ha core is a trial boundary. No parcel layout or production layer has been approved.
 
 ### B. Local Toolchain & Live MCP Status
 | Tool | Exact Path / Endpoint | Status (2026-12-21) |
 | --- | --- | --- |
-| **Unreal 5.9 (`Riverwood`)** | `C:\Users\bento\Documents\Unreal Projects\Riverwood\Riverwood.uproject` | **MCP LIVE** (`http://localhost:8000/mcp`, `list_toolsets` verified!). **Installed packs:** `NordicVillage`, `Legendary_Forge`, `Old_Windmill`, `Frostscape`. **Still to add from Fab:** `UltraDynamicSky` (user already owns it in Whiterun project). |
-| **Blender 5.3.1 (`mcp-for-blender`)** | `localhost:9876` (`BLENDER_MCP_SAFE_MODE=1`) | **Disconnected / addon outdated** (expected protocol 23). Fix: run `uvx mcp-for-blender install-addon`, restart/re-enable addon in Blender, click Start MCP Server. |
+| **Unreal 5.9 (`Riverwood`)** | `C:\Users\bento\Documents\Unreal Projects\Riverwood\Riverwood.uproject` | Eight packs installed. MCP confirmed 197 entries in `/Game/Runic_Forest` including five stone meshes for optional dressing, sky and weather Blueprints, `Scene_Banquet` props and 157 entries in `/Game/Lumber_Mill`. Check the [mill pack](https://fab.com/s/9c53438d01d8) for scale, wheel and saw compatibility before RW_S05. |
+| **Blender 5.3.1 (`mcp-for-blender`)** | `localhost:9876` (`BLENDER_MCP_SAFE_MODE=1`) | User reports Blender running. Check MCP status before use. |
 | **Gaea 3.0.0.3000** | `C:\Program Files\QuadSpinner\Gaea 3\Gaea.Swarm.exe` | Headless CLI verified. |
 | **DaVinci Resolve Free 21.2** | `C:\Program Files\Blackmagic Design\DaVinci Resolve\Resolve.exe` | Free edition disables external MCP scripting → deliver `.fcpxml` timelines + rendered clips + audio stems for 2-click import. |
-| **API Keys (`gate-study/local_keys.py`)** | Windows DPAPI in git-ignored `gate-study/.local-keys/` | `Higgsfield: Saved locally` · `ElevenLabs: Saved locally` · **`Perplexity: Empty`** (user to paste via `Setup-API-Keys.cmd`). Never print/log/commit keys. No paid generation without explicit user OK. |
+| **API Keys (`gate-study/local_keys.py`)** | Windows DPAPI | Four Perplexity Sonar Pro responses each for calibration, hydrology, seasonal modelling and woodland. Never print, log or commit keys. No paid generation without explicit user approval. |
 
 ---
 
 ## 3. Exact Next Steps for Next Agent
 
 1. **Pre-flight checks (no spend):**
-   - Run `python engine/validate_city.py riverwood` and `python gate-study/local_keys.py --status`.
-   - Confirm whether user has added `PERPLEXITY_API_KEY` and `UltraDynamicSky` into `Riverwood`.
-   - If using Blender, run `uvx mcp-for-blender install-addon` first.
-2. **Research Pass (once `PERPLEXITY_API_KEY` is saved):**
-   - Use `engine/research/perplexity.py riverwood --ask "..." --id ... --tier ...` to populate & verify `RW-LORE-001` (Riverwood economy/buildings), `RW-LORE-002` (named vanilla NPC census), and `RW-HIST-001` (historical cold-climate firewood cords/household/yr).
+   - City and offline claims validation passed on 2026-12-21. No lots exist yet. All five layers remain proposed.
+2. **Research and scale pass completed for the working scenario.**
+   - Trace a loaded route to the bridge from the northern farm belt. Check grades, turns, river crossings, traction, staging and travel time. Compare staged occupation against the labour and purchasing power of each smaller household mix. Test grain and dairy surpluses, credit, paid work and inn traffic. The door proxy, protected supply, saw drive, bridge and mill access still need physical checks. Perplexity results remain leads until the original sources have been checked.
 3. **Layer 1 (`L1_base_terrain`):**
-   - Run `python engine/adapters/skyrim.py cities/riverwood/city.yaml` (verify `cell_range_x: [3, 7]`, `cell_range_y: [-16, -12]` actually centers Riverwood in `refs.json` — adjust in `city.yaml` if offset!).
+   - Test sightlines from the southern approach. Preserve the mill island, both channels, bridge landings and approach bends during terrain work. Recheck landmark registration after resampling.
    - Run erosion + river/road/rock splat masks via **Gaea 3 CLI** (`Gaea.Swarm.exe`).
    - Import real **UE5 Landscape** + **`UltraDynamicSky`** into `Riverwood` via live **Unreal MCP** (`localhost:8000/mcp`).
    - Capture a **lit viewport frame** via `SceneCaptureToolset` and show the user before marking `L1_base_terrain` `approved_by_user`.

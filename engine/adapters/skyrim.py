@@ -1,17 +1,16 @@
-"""Reusable Skyrim SE terrain & reference adapter driven by city.yaml.
+"""Local Skyrim SE exterior survey. Keep all derived data under pipeline/."""
 
-Reads Skyrim.esm directly on the user's machine (never uploads or commits game files).
-Outputs a normalized 16-bit heightmap PNG + metadata JSON + reference placements JSON
-under pipeline/cities/<slug>/base/.
-"""
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import mmap
 import struct
 import sys
+import zlib
 from pathlib import Path
-from typing import Any
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
@@ -20,157 +19,383 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ESM = Path(
     r"C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\Skyrim.esm"
 )
-GAME_UNITS_TO_M_VANILLA = 1.0 / 70.0  # ~70 Skyrim units per metre (community convention)
-
 sys.path.insert(0, str(ROOT))
 from engine.schema import load_yaml  # noqa: E402
 
+CELL = 4096
+STEP = 128
+QUADS = CELL // STEP
+COMPRESSED = 0x40000
+DELETED = 0x20
+BASE_TYPES = set(
+    b"STAT TREE DOOR MSTT ACTI TACT FLOR SCOL FURN CONT LIGH GRAS MISC ALCH BOOK WEAP "
+    b"ARMO AMMO INGR SOUN SNDR HAZD EXPL IDLM ARMA PROJ KEYM LTEX TXST WATR ASPC APPA SLGM".split()
+)
 
-def _read_records(buf: mmap.mmap, start: int, end: int, parent_world: int = 0, parent_cell: int = 0):
+
+def _read_records(buf, start, end, parent_world=0, parent_cell=0):
+    """Walk headers only. World and cell IDs come from nested GRUP labels."""
     pos = start
-    while pos + 24 <= end:
-        tag = buf[pos : pos + 4]
-        size = struct.unpack_from("<I", buf, pos + 4)[0]
+    while pos < end:
+        if end - pos < 24:
+            raise ValueError(f"Truncated record header at {pos}")
+        tag, size, flags, fid = struct.unpack_from("<4sIII", buf, pos)
+        payload = pos + 24
+        stop = pos + size if tag == b"GRUP" else payload + size
+        if not payload <= stop <= end:
+            raise ValueError(f"Invalid {tag!r} size at {pos}")
         if tag == b"GRUP":
-            gtype = struct.unpack_from("<I", buf, pos + 12)[0]
-            label = buf[pos + 8 : pos + 12]
-            nw, nc = parent_world, parent_cell
-            if gtype == 1:
-                nw = struct.unpack_from("<I", label, 0)[0]
-            elif gtype in (6, 8, 9):
-                nc = struct.unpack_from("<I", label, 0)[0]
-            yield from _read_records(buf, pos + 24, pos + size, nw, nc)
-            pos += size
-            continue
-        flags, form_id = struct.unpack_from("<II", buf, pos + 8)
-        raw = buf[pos + 24 : pos + 24 + size]
-        pos += 24 + size
-        if tag in (b"WRLD", b"CELL", b"LAND", b"REFR", b"STAT", b"TREE", b"DOOR"):
-            yield tag, form_id, parent_world, parent_cell, raw, flags
+            # For groups, the flags and form ID slots hold the label and type.
+            if fid != 0 or buf[pos + 8 : pos + 12] in BASE_TYPES | {b"WRLD"}:
+                world = flags if fid == 1 else parent_world
+                cell = flags if fid in (6, 8, 9, 10) else parent_cell
+                yield from _read_records(buf, payload, stop, world, cell)
+        elif not flags & DELETED:
+            yield tag, fid, parent_world, parent_cell, payload, stop, flags
+        pos = stop
 
 
-def _fields(raw: bytes):
+def _payload(buf, start, end, flags):
+    raw = buf[start:end]
+    if not flags & COMPRESSED:
+        return raw
+    if len(raw) < 4:
+        raise ValueError(f"Truncated compression header at {start}")
+    expected = int.from_bytes(raw[:4], "little")
+    try:
+        raw = zlib.decompress(raw[4:])
+    except zlib.error as exc:
+        raise ValueError(f"Invalid compressed record at {start}") from exc
+    if len(raw) != expected:
+        raise ValueError(f"Decoded size mismatch at {start}: {len(raw)} != {expected}")
+    return raw
+
+
+def _fields(raw):
     pos = 0
-    end = len(raw)
-    ext_len = 0
-    while pos + 6 <= end:
-        ftag = raw[pos : pos + 4]
-        flen = struct.unpack_from("<H", raw, pos + 4)[0]
+    while pos < len(raw):
+        if pos + 6 > len(raw):
+            raise ValueError("Truncated field header")
+        tag, size = struct.unpack_from("<4sH", raw, pos)
         pos += 6
-        if ftag == b"XXXX":
-            ext_len = struct.unpack_from("<I", raw, pos)[0]
-            pos += flen
+        if tag == b"XXXX":
+            if size != 4 or pos + 10 > len(raw):
+                raise ValueError("Invalid extended field size")
+            size, tag = struct.unpack_from("<I4s", raw, pos)
+            pos += 10
+        if pos + size > len(raw):
+            raise ValueError(f"Truncated {tag!r} field")
+        yield tag, raw[pos : pos + size]
+        pos += size
+
+
+def _text(fields, key=b"EDID"):
+    return fields.get(key, b"").rstrip(b"\0").decode(errors="replace")
+
+
+def _heights(v):
+    if len(v) != 4 + 33 * 33 + 3:
+        raise ValueError(f"Expected 1096 VHGT bytes, got {len(v)}")
+    # First column accumulates northward. Each row then accumulates eastward.
+    delta = (
+        np.frombuffer(v, np.int8, 33 * 33, offset=4).reshape(33, 33).astype(np.float64)
+    )
+    delta[:, 0] = delta[:, 0].cumsum() + struct.unpack_from("<f", v)[0]
+    h = delta.cumsum(axis=1) * 8
+    if not np.isfinite(h).all():
+        raise ValueError("Non-finite VHGT height")
+    return h
+
+
+def _ranges(terrain):
+    for key in ("cell_range_x", "cell_range_y"):
+        lo, hi = terrain[key]
+        if type(lo) is not int or type(hi) is not int or hi < lo:
+            raise ValueError(f"Expected inclusive integer limits for {key}")
+        yield range(lo, hi + 1)
+
+
+def _stitch(tiles, xs, ys):
+    missing = sorted({(x, y) for x in xs for y in ys} - tiles.keys())
+    if missing:
+        raise ValueError(f"Missing LAND tiles: {missing}")
+    grid = np.full((len(ys) * QUADS + 1, len(xs) * QUADS + 1), np.nan)
+    for x in xs:
+        for y in ys:
+            i, j = (y - ys.start) * QUADS, (x - xs.start) * QUADS
+            block = grid[i : i + 33, j : j + 33]
+            tile = tiles[x, y]
+            overlap = np.isfinite(block)
+            if not np.array_equal(block[overlap], tile[overlap]):
+                raise ValueError(f"LAND seam mismatch at {(x, y)}")
+            block[:] = tile
+    if not np.isfinite(grid).all():
+        raise ValueError("Incomplete elevation grid")
+    return np.flipud(grid).copy()
+
+
+def _reference(d, fid, flags, xs, ys):
+    x, y, z, *rot = struct.unpack("<6f", d[b"DATA"])
+    coord = (math.floor(x / CELL), math.floor(y / CELL))
+    if coord[0] not in xs or coord[1] not in ys:
+        return None
+    scale = struct.unpack("<f", d[b"XSCL"])[0] if b"XSCL" in d else 1.0
+    if not all(map(math.isfinite, (x, y, z, *rot, scale))):
+        raise ValueError(f"Non-finite reference {fid:08X}")
+    base = struct.unpack("<I", d[b"NAME"])[0]
+    return dict(
+        form_id=f"{fid:08X}",
+        base_id=f"{base:08X}",
+        ref_name=_text(d),
+        cell=coord,
+        game_xyz=[x, y, z],
+        rot_rad=rot,
+        scale=scale,
+        disabled=bool(flags & 0x800),
+        persistent=bool(flags & 0x400),
+        enable_parent=b"XESP" in d,
+    )
+
+
+def _survey(buf, terrain, *, regional_tiles=False, regional_refs=False):
+    xs, ys = _ranges(terrain)
+    world_name = terrain["worldspace"]
+    world = None
+    bases, cells, tiles = {}, {}, {}
+    refs = []
+    for tag, fid, w, c, start, end, flags in _read_records(buf, 0, len(buf)):
+        if tag in BASE_TYPES:
+            if not regional_tiles or regional_refs:
+                bases[fid] = tag, start, end, flags
             continue
-        if ext_len:
-            flen = ext_len
-            ext_len = 0
-        yield ftag, raw[pos : pos + flen]
-        pos += flen
+        if tag == b"WRLD":
+            if _text(dict(_fields(_payload(buf, start, end, flags)))) == world_name:
+                if world is not None:
+                    raise ValueError(f"Ambiguous worldspace {world_name}")
+                world = fid
+            continue
+        if w != world or tag not in (b"CELL", b"LAND", b"REFR"):
+            continue
+        if (tag == b"LAND" and c not in cells) or (regional_tiles and not regional_refs and tag == b"REFR"):
+            continue
+        d = dict(_fields(_payload(buf, start, end, flags)))
+        # Tamriel's persistent reference container also carries XCLC (0, 0).
+        # It has no LAND. Keep its children in the independent REFR pass.
+        if tag == b"CELL" and b"XCLC" in d and not flags & 0x400:
+            x, y = struct.unpack_from("<ii", d[b"XCLC"])
+            if x in xs and y in ys:
+                cell = dict(cell=[x, y], name=_text(d), form_id=f"{fid:08X}")
+                if b"XCLW" in d:
+                    level = struct.unpack("<f", d[b"XCLW"])[0]
+                    # Preserve raw cell data, including sentinel values. This is
+                    # not a channel boundary, water depth or flow measurement.
+                    if math.isfinite(level):
+                        cell["xclw_raw_gu"] = level
+                cells[fid] = cell
+        elif tag == b"LAND":
+            coord = tuple(cells[c]["cell"])
+            if coord in tiles or b"VHGT" not in d:
+                raise ValueError(f"Duplicate or invalid LAND at {coord}")
+            tiles[coord] = _heights(d[b"VHGT"])
+            cells[c].update(land_id=f"{fid:08X}", compressed=bool(flags & COMPRESSED))
+        elif tag == b"REFR" and b"DATA" in d and b"NAME" in d:
+            # Persistent references can be stored in a world-level cell.
+            ref = _reference(d, fid, flags, xs, ys)
+            if ref is not None:
+                refs.append(ref)
+    if world is None:
+        raise ValueError(f"Unknown worldspace {world_name}")
+    if len(cells) != len(tiles):
+        raise ValueError("Exterior cell missing LAND or duplicate coordinates")
+    if regional_tiles:
+        if len(tiles) != len(xs) * len(ys):
+            raise ValueError("Incomplete regional survey")
+        if not regional_refs:
+            return tiles, list(cells.values())
+    grid = tiles if regional_tiles else _stitch(tiles, xs, ys)
+    resolved = {}
+    for ref in refs:
+        key = int(ref["base_id"], 16)
+        if key not in resolved:
+            info = dict(name="", model="", kind="UNKNOWN")
+            if key in bases:
+                tag, start, end, flags = bases[key]
+                d = dict(_fields(_payload(buf, start, end, flags)))
+                info.update(
+                    name=_text(d),
+                    model=_text(d, b"MODL").replace("\\", "/").lower(),
+                    kind=tag.decode(),
+                )
+                if len(d.get(b"OBND", b"")) == 12:
+                    info["bounds_gu"] = struct.unpack("<6h", d[b"OBND"])
+            resolved[key] = info
+        ref.update(resolved[key])
+    return grid, refs, list(cells.values())
+
+
+def _coverage(terrain, refs):
+    xs, ys = _ranges(terrain)
+    margin = float(terrain.get("min_margin_cells", 0))
+    if not math.isfinite(margin) or margin < 0:
+        raise ValueError("Invalid terrain.min_margin_cells")
+    by_id = {r["form_id"]: r for r in refs}
+    if len(by_id) != len(refs):
+        raise ValueError("Duplicate REFR form ID")
+    checked = {}
+    for anchor in terrain.get("required_refs", []):
+        fid = anchor["id"]
+        ref = by_id.get(fid)
+        if (
+            fid in checked
+            or ref is None
+            or ref["name"] != anchor["base"]
+            or ref["disabled"]
+        ):
+            raise ValueError(
+                f"Missing, disabled, duplicate or mismatched landmark: {anchor}"
+            )
+        x, y, _ = ref["game_xyz"]
+        distance = min(
+            x / CELL - xs.start,
+            xs.stop - x / CELL,
+            y / CELL - ys.start,
+            ys.stop - y / CELL,
+        )
+        # A sphere enclosing all OBND corners covers every possible rotation.
+        clearance = distance
+        if terrain.get("check_object_bounds"):
+            if not ref.get("bounds_gu"):
+                raise ValueError(f"Missing object bounds for {anchor['label']}")
+            bounds = np.array(ref["bounds_gu"]).reshape(2, 3)
+            radius = math.hypot(*np.abs(bounds).max(axis=0)) * abs(ref["scale"])
+            clearance -= radius / CELL
+        if clearance < margin:
+            raise ValueError(
+                f"{anchor['label']} has only {clearance:.3f} cells of margin"
+            )
+        checked[fid] = dict(
+            label=anchor["label"],
+            base=ref["name"],
+            cell=ref["cell"],
+            margin_cells=distance,
+            clearance_cells=clearance,
+            game_xyz=ref["game_xyz"],
+        )
+    return checked
+
+
+def _digest(file):
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+def validate_base(out, spec):
+    """Check stored survey integrity and binding to the current city spec."""
+    terrain = spec["terrain"]
+    meta = json.loads((out / "metadata.json").read_text(encoding="utf-8"))
+    xs, ys = _ranges(terrain)
+    expected = dict(
+        city=spec["meta"]["slug"],
+        worldspace=terrain["worldspace"],
+        cell_range_x=terrain["cell_range_x"],
+        cell_range_y=terrain["cell_range_y"],
+        game_units_per_m=float(terrain.get("game_units_per_m", 70)),
+        linear_scale_multiplier=float(spec["enlargement"]["linear_scale_multiplier"]),
+        grid_shape_yx=[len(ys) * QUADS + 1, len(xs) * QUADS + 1],
+        tiles_extracted=len(xs) * len(ys),
+        origin_nw_game_xy=[xs.start * CELL, ys.stop * CELL],
+        pixel_step_game_xy=[STEP, -STEP],
+    )
+    for key, value in expected.items():
+        if meta.get(key) != value:
+            raise ValueError(f"Stale or invalid terrain metadata: {key}")
+    for name in ("height_gu.npy", "heightmap_16bit.png", "refs.json", "cells.json"):
+        if _digest(out / name) != meta["sha256"][name]:
+            raise ValueError(f"Survey file changed: {name}")
+    refs = json.loads((out / "refs.json").read_text(encoding="utf-8"))
+    if len(refs) != meta["refs_count"] or _coverage(terrain, refs) != meta["landmarks"]:
+        raise ValueError("Stored landmarks do not match current specification")
+    return meta
 
 
 def extract_city_base(city_yaml: Path, esm_path: Path = DEFAULT_ESM) -> Path:
     spec = load_yaml(city_yaml)
     slug = spec["meta"]["slug"]
-    terr = spec["terrain"]
-    world_name = terr["worldspace"]
-    cx0, cx1 = terr["cell_range_x"]
-    cy0, cy1 = terr["cell_range_y"]
-    scale_mult = float(spec["enlargement"]["linear_scale_multiplier"])
-
-    if not esm_path.exists():
-        raise FileNotFoundError(f"Skyrim.esm not found at {esm_path}")
-
-    out_dir = ROOT / "pipeline" / "cities" / slug / "base"
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    wanted_cells = {(x, y) for x in range(cx0, cx1 + 1) for y in range(cy0, cy1 + 1)}
-    bases: dict[int, tuple[str, str]] = {}
-    cells: dict[int, tuple[int, int]] = {}
-    world_ids: set[int] = set()
-    tiles: dict[tuple[int, int], np.ndarray] = {}
-    refs: list[dict[str, Any]] = []
-
-    with esm_path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        for tag, form_id, w, c, raw, flags in _read_records(data, 0, len(data)):
-            if flags & 0x20:  # deleted
-                continue
-            d = dict(_fields(raw))
-            if tag == b"WRLD":
-                edid = d.get(b"EDID", b"").rstrip(b"\x00").decode(errors="replace")
-                if edid == world_name:
-                    world_ids.add(form_id)
-            elif tag in (b"STAT", b"TREE", b"DOOR"):
-                edid = d.get(b"EDID", b"").rstrip(b"\x00").decode(errors="replace")
-                modl = d.get(b"MODL", b"").rstrip(b"\x00").decode(errors="replace").replace("\\", "/").lower()
-                bases[form_id] = (edid, modl)
-            elif tag == b"CELL" and w in world_ids and b"XCLC" in d:
-                ij = struct.unpack_from("<ii", d[b"XCLC"])
-                if ij in wanted_cells:
-                    cells[form_id] = ij
-            elif tag == b"LAND" and c in cells and b"VHGT" in d:
-                v = d[b"VHGT"]
-                arr = np.frombuffer(v[4:1093], dtype=np.int8).reshape(33, 33).astype(np.float32)
-                arr[:, 0] = arr[:, 0].cumsum() + struct.unpack_from("<f", v)[0]
-                tiles[cells[c]] = arr.cumsum(axis=1) * 8.0
-            elif tag == b"REFR" and c in cells and b"DATA" in d:
-                base_id = int.from_bytes(d.get(b"NAME", b"\x00\x00\x00\x00"), "little")
-                if base_id not in bases:
-                    continue
-                edid, modl = bases[base_id]
-                pos_rot = struct.unpack("<6f", d[b"DATA"])
-                refs.append(
-                    {
-                        "form_id": f"{form_id:08X}",
-                        "cell": list(cells[c]),
-                        "name": edid,
-                        "model": modl,
-                        "game_xyz": [round(pos_rot[0], 2), round(pos_rot[1], 2), round(pos_rot[2], 2)],
-                        "rot_rad": [round(pos_rot[3], 4), round(pos_rot[4], 4), round(pos_rot[5], 4)],
-                        "disabled": bool(flags & 0x800),
-                    }
-                )
-
-    if not tiles:
-        raise RuntimeError(f"No LAND tiles found for {world_name} in cells X={cx0}..{cx1}, Y={cy0}..{cy1}")
-
-    nx, ny = (cx1 - cx0 + 1) * 32 + 1, (cy1 - cy0 + 1) * 32 + 1
-    grid = np.full((ny, nx), np.nan, dtype=np.float32)
-    for (cx, cy), tile in tiles.items():
-        ox, oy = (cx - cx0) * 32, (cy - cy0) * 32
-        grid[oy : oy + 33, ox : ox + 33] = tile
-
-    valid = np.isfinite(grid)
-    zmin_gu, zmax_gu = float(grid[valid].min()), float(grid[valid].max())
-    zspan_gu = max(zmax_gu - zmin_gu, 1.0)
-    grid_filled = np.where(valid, grid, zmin_gu)
-    # Flip Y so PNG is north-up for Gaea 3 / UE5 Landscape
-    h16 = np.clip((np.flipud(grid_filled) - zmin_gu) / zspan_gu * 65535.0, 0, 65535).astype(np.uint16)
-    Image.fromarray(h16, mode="I;16").save(out_dir / "heightmap_16bit.png")
-
-    cell_m_vanilla = 4096.0 * GAME_UNITS_TO_M_VANILLA
-    meta = {
-        "city": slug,
-        "worldspace": world_name,
-        "cell_range_x": [cx0, cx1],
-        "cell_range_y": [cy0, cy1],
-        "tiles_extracted": len(tiles),
-        "grid_shape_yx": list(grid.shape),
-        "vanilla_cell_size_m": round(cell_m_vanilla, 3),
-        "linear_scale_multiplier": scale_mult,
-        "expanded_width_m": round((cx1 - cx0 + 1) * cell_m_vanilla * scale_mult, 2),
-        "expanded_height_m": round((cy1 - cy0 + 1) * cell_m_vanilla * scale_mult, 2),
-        "z_min_game_units": round(zmin_gu, 2),
-        "z_max_game_units": round(zmax_gu, 2),
-        "z_span_expanded_m": round(zspan_gu * GAME_UNITS_TO_M_VANILLA * scale_mult, 2),
-        "refs_count": len(refs),
-    }
-    (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    (out_dir / "refs.json").write_text(json.dumps(refs, indent=2), encoding="utf-8")
-    return out_dir
+    terrain = spec["terrain"]
+    xs, ys = _ranges(terrain)
+    multiplier = float(spec["enlargement"]["linear_scale_multiplier"])
+    units = float(terrain.get("game_units_per_m", 70))
+    if not (
+        math.isfinite(multiplier)
+        and math.isfinite(units)
+        and multiplier > 0
+        and units > 0
+        and spec["enlargement"]["uniform_xyz_scale"] is True
+    ):
+        raise ValueError("Need a positive, uniform XYZ scale")
+    with (
+        esm_path.open("rb") as f,
+        mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as buf,
+    ):
+        grid, refs, cells = _survey(buf, terrain)
+    landmarks = _coverage(terrain, refs)
+    zmin, zmax = float(grid.min()), float(grid.max())
+    span = zmax - zmin
+    h16 = np.rint((grid - zmin) * (65535 / (span or 1))).astype(np.uint16)
+    meta = dict(
+        city=slug,
+        worldspace=terrain["worldspace"],
+        source=esm_path.name,
+        cell_range_x=terrain["cell_range_x"],
+        cell_range_y=terrain["cell_range_y"],
+        tiles_extracted=len(xs) * len(ys),
+        shared_edges_checked=2 * len(xs) * len(ys) - len(xs) - len(ys),
+        grid_shape_yx=list(grid.shape),
+        origin_nw_game_xy=[xs.start * CELL, ys.stop * CELL],
+        pixel_step_game_xy=[STEP, -STEP],
+        game_units_per_m=units,
+        vanilla_cell_size_m=CELL / units,
+        linear_scale_multiplier=multiplier,
+        expanded_width_m=len(xs) * CELL * multiplier / units,
+        expanded_height_m=len(ys) * CELL * multiplier / units,
+        z_min_game_units=zmin,
+        z_max_game_units=zmax,
+        z_span_expanded_m=span * multiplier / units,
+        refs_count=len(refs),
+        unknown_bases=sum(r["kind"] == "UNKNOWN" for r in refs),
+        landmarks=landmarks,
+    )
+    out = ROOT / "pipeline" / "cities" / slug / "base"
+    out.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out) as tmp:
+        stage = Path(tmp)
+        np.save(stage / "height_gu.npy", grid)
+        png = stage / "heightmap_16bit.png"
+        Image.fromarray(h16).save(png)
+        with Image.open(png) as image:
+            decoded = np.array(image, dtype=float) * span / 65535 + zmin
+        error = float(np.max(np.abs(decoded - grid)))
+        if error > span / 131070 + 1e-8:
+            raise ValueError("PNG quantization exceeds half a level")
+        meta["png_max_error_gu"] = error
+        for name, data in (("refs", refs), ("cells", cells)):
+            (stage / f"{name}.json").write_text(
+                json.dumps(data, allow_nan=False, indent=2 if name != "refs" else None)
+                + "\n",
+                encoding="utf-8",
+            )
+        meta["sha256"] = {file.name: _digest(file) for file in sorted(stage.iterdir())}
+        (stage / "metadata.json").write_text(
+            json.dumps(meta, allow_nan=False, indent=2) + "\n", encoding="utf-8"
+        )
+        validate_base(stage, spec)
+        for file in sorted(stage.iterdir(), key=lambda p: p.name == "metadata.json"):
+            file.replace(out / file.name)
+    return out
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        raise SystemExit("Usage: python engine/adapters/skyrim.py cities/<slug>/city.yaml")
-    out = extract_city_base(Path(sys.argv[1]))
-    print(f"Extracted Skyrim base to {out}")
+    if len(sys.argv) != 2:
+        raise SystemExit(
+            "Usage: python engine/adapters/skyrim.py cities/<slug>/city.yaml"
+        )
+    print("Extracted Skyrim base to", extract_city_base(Path(sys.argv[1])))

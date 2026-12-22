@@ -13,6 +13,12 @@ def check_enlargement(spec: dict[str, Any]) -> list[str]:
     pph = enl.get("people_per_household", 5)
     if pop <= 0 or hh <= 0:
         issues.append("Enlargement: target_population and target_households must be > 0")
+    elif "people_per_new_household" in enl:
+        additional = sum(enl["new_home_roles"].values())
+        existing = len(spec["calibration"]["premises"])
+        expected = enl["vanilla_approx_residents"] + additional * enl["people_per_new_household"]
+        if hh != existing + additional or pop != expected:
+            issues.append("Enlargement: occupied premises or population disagree with the household scenario")
     elif abs(hh * pph - pop) > pph:
         issues.append(f"Enlargement: households*pph ({hh}*{pph}={hh*pph}) != target_population ({pop})")
 
@@ -24,20 +30,81 @@ def check_enlargement(spec: dict[str, Any]) -> list[str]:
     return issues
 
 
-def check_infrastructure(spec: dict[str, Any]) -> list[str]:
+def water_demand(spec):
+    w = spec["infrastructure"]["water"]
+    population = spec["enlargement"]["target_population"]
+    litres = w["demand_l_per_person_day"]
+    loss = w["losses_fraction"]
+    if not 0 <= loss < 1:
+        raise ValueError("Loss fraction must be in [0,1)")
+    result = {}
+    dist = w["distribution"]
+    for name, cfg in w["provision"].items():
+        counts = (cfg["guests"], cfg["horses"], cfg["litres_per_horse"], cfg["workshop_l_day"])
+        if litres <= 0 or min(counts) < 0 or not all(math.isfinite(x) for x in counts):
+            raise ValueError("Invalid provision quantities")
+        people = (population + cfg["guests"]) * litres
+        animals = cfg["horses"] * cfg["litres_per_horse"]
+        delivered = people + animals + cfg["workshop_l_day"]
+        gross = delivered / (1 - loss)
+        threshold = gross / 86400
+        result[name] = dict(
+            domestic_l_day=population * litres,
+            delivered_l_day=delivered,
+            gross_l_day=gross,
+            min_source_lps=threshold,
+            storage_hours=24 * w["tank"]["usable_m3"] * 1000 / gross,
+            outlet_hours=delivered / (3600 * dist["per_outlet_lps"] * dist["outlets"]),
+            resident_capacity=[
+                max(0, math.floor((q * 86400 * (1 - loss) - (delivered - population * litres)) / litres))
+                for q in w["source_trials_lps"]
+            ],
+            balances_l_day=[q * 86400 - gross for q in w["source_trials_lps"]],
+        )
+    return result
+
+
+def check_infrastructure(spec: dict[str, Any], access=None) -> list[str]:
     issues: list[str] = []
     enl = spec.get("enlargement", {})
     infra = spec.get("infrastructure", {})
     pop = enl.get("target_population", 0)
 
-    # Water supply vs demand across all 4 seasons
+    # Keep unknown supply explicit until a resource check is requested.
+    gate = spec.get("gates", {}).get("L2_water_and_resources", {})
+    require_supply = gate.get("check_ok") or gate.get("status", "proposed") != "proposed"
     water = infra.get("water", {})
     l_per_person = water.get("demand_l_per_person_day", 50.0)
+    if require_supply and "collection" in water and l_per_person >= 50:
+        if access is None or not access["within_limit"] or not all(
+            case["shared"]["collection_ok"] for case in access["collection"]["busy"].values()
+        ):
+            issues.append("Water collection: intermediate trial needs a passing walk and peak collection time in all seasons")
     demand_lps = (pop * l_per_person) / 86400.0
+    if "provision" in water:
+        try:
+            demand_lps = max(x["min_source_lps"] for x in water_demand(spec).values())
+            if not math.isfinite(demand_lps) or demand_lps <= 0:
+                raise ValueError("Demand must be positive and finite")
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            issues.append(f"Invalid water demand scenario: {exc}")
+    if require_supply and "hydrology" in spec:
+        evidence = spec["hydrology"].get("evidence", {})
+        for key in ("seasonal_flow_and_flood", "mill_drive_and_access", "crossing_scour_and_loads",
+                    "safe_source_and_delivery", "drainage_and_waste"):
+            if not isinstance(evidence.get(key), str) or not evidence[key].strip():
+                issues.append(f"Hydrology review missing evidence for {key}")
+    if require_supply and not {"spring", "summer", "autumn", "winter"}.issubset(water.get("seasonal_source_lps", {})):
+        issues.append("Water supply needs four seasonal estimates before resource approval")
     for season, source_lps in water.get("seasonal_source_lps", {}).items():
-        if source_lps < demand_lps:
+        if source_lps is None:
+            if require_supply:
+                issues.append(f"Water supply unknown in {season}")
+        elif not isinstance(source_lps, (int, float)) or not math.isfinite(source_lps):
+            issues.append(f"Water supply invalid in {season}")
+        elif source_lps < demand_lps:
             issues.append(
-                f"Water deficit in {season}: source {source_lps:.2f} L/s < demand {demand_lps:.2f} L/s"
+                f"Water deficit in {season}: source {source_lps:.5f} L/s < demand {demand_lps:.5f} L/s"
             )
     if water.get("max_static_pressure_bar", 0) > 4.0:
         issues.append(
@@ -55,7 +122,9 @@ def check_infrastructure(spec: dict[str, Any]) -> list[str]:
         issues.append(
             f"Freight: max_cart_grade_pct={freight['max_cart_grade_pct']}% exceeds horse-cart safety (9%)"
         )
-    if freight.get("turning_radius_m", 0) < 5.5:
+    if "turning_radius_m" not in freight:
+        issues.append("Freight: missing turning_radius_m")
+    elif freight["turning_radius_m"] < 5.5:
         issues.append(
             f"Freight: turning_radius_m={freight['turning_radius_m']} m too tight for loaded wagon"
         )
@@ -63,6 +132,13 @@ def check_infrastructure(spec: dict[str, Any]) -> list[str]:
     # Fuel / firewood budget (cold climate sanity)
     fuel = infra.get("fuel", {})
     hh = enl.get("target_households", 0)
+    if "comparison_solid_m3_per_household_year" in fuel:
+        supply = fuel.get("annual_supply_solid_m3")
+        demand = fuel.get("design_solid_m3_per_household_year")
+        if require_supply and (supply is None or demand is None):
+            issues.append("Fuel requires independent design demand and woodland supply before resource approval")
+        if supply is not None and demand is not None and supply < hh * demand:
+            issues.append("Fuel deficit in annual solid wood volume")
     cords_per_hh_yr = fuel.get("cords_per_household_year", 0)
     supply_cords_yr = fuel.get("annual_supply_cords", 0)
     if cords_per_hh_yr > 0 and supply_cords_yr < hh * cords_per_hh_yr:

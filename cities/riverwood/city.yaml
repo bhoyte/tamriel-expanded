@@ -15,18 +15,55 @@ meta:
 # 1. ENLARGEMENT STRATEGY (Anti-Ant-Man Rule baked in)
 # Grow the settlement by adding plots, log stacks, yards & terraces — NEVER by making doors/bridges giant.
 enlargement:
-  linear_scale_multiplier: 2.5        # Modest village growth (vs 5.543x for walled Whiterun)
+  linear_scale_multiplier: 2.75       # Relative to the door-calibrated baseline, not 70 GU/m
   uniform_xyz_scale: true             # Strict 1:1:1 terrain proportionality
-  vanilla_approx_residents: 14        # Named residents in Skyrim SE (to verify via Tier 1/2 claim)
-  target_population: 480              # Plausible working timber-mill & bridge hamlet
-  target_households: 96
-  people_per_household: 5
-  density_target_m2_per_resident: 35  # Open forested river-valley hamlet (not dense walled town)
+  vanilla_approx_residents: 14        # TownRiverwoodFaction, including Embry
+  target_population: 74              # 14 retained plus 12 additional homes at five each
+  target_households: 18              # Six existing occupied premises plus 12 homes
+  people_per_new_household: 5        # Sensitivity 4 to 6. No backfilling existing homes.
+  new_home_roles:                    # Mixed livelihoods, not full-time jobs
+    woodland_and_hauling: 4
+    mill_yard_and_carpentry: 2
+    cart_repair_and_stabling: 1
+    food_gardens_fishing_and_preservation: 3
+    inn_trade_and_other_services: 2
   human_scale_caps_m:
     door_height_m: 2.1
     gate_arch_width_m: 3.8            # Single loaded timber wagon + foot clearance
     bridge_deck_width_m: 4.5          # Single-file heavy wagon with passing refuges at banks
     retaining_wall_tier_max_m: 3.5    # Timber crib / drystone terrace cap before stepping
+
+# Local survey references for the settlement screen. Bounds are game objects.
+# Values in metres below are design allowances. See calibration.md for sources.
+calibration:
+  door_base: FarmhouseLDoor01
+  doors: ["00070E69", "0001CBB0", "00013424", "00013423", "00013420", "0001341F", "00012DFE"]
+  premises: ["00018FE2", "00012DF6", "0002D763", "00034EC1", "0001C5AA", "00019053"]
+  perimeter: ["0004D7DC", "0004D7E1", "000538A6", "000538A9", "0002A750", "0002A748", "00012E7F"]
+  road_chains:
+    - ["0004D7DC", "0001CD83", "0001CD89", "0001CD88", "0001CD8B", "0002A748"]
+    - ["0001CD88", "0001CD85", "00018126", "000538A6"]
+  bridge: "00022469"
+  water_reference: "0004F743"
+  min_height_over_water_m: 1.0
+  max_ground_grade_pct: 15
+  road_shoulder_m: 1.0
+  premises_buffer_m: 2
+  plot_m: [12, 18]
+  cottage_pad_m: [7, 10]
+  max_pad_relief_m: 1.5
+  max_plot_centre_to_street_m: 35
+  approach_stones: ["000E7BDD", "000E7BDC", "000E7BD6"]
+  commons_fraction: 0.35
+  scales: [1.0, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.5, 4.0]
+  former_case: {scale: 2.5, units: 70, households: 96}
+  sensitivity:
+    compact: {plot_m: [10, 16]}
+    generous: {plot_m: [14, 20]}
+    low_relief: {max_pad_relief_m: 0.5}
+    shorter_access: {max_plot_centre_to_street_m: 25}
+    cautious: {max_ground_grade_pct: 12, max_plot_centre_to_street_m: 25}
+    constrained: {plot_m: [14, 20], max_ground_grade_pct: 12, max_plot_centre_to_street_m: 25}
 
 # 2. RATIONAL ARCHITECTURAL PLACEMENT
 architecture:
@@ -56,38 +93,462 @@ architecture:
 # 3. INFRASTRUCTURE RESOURCE MODEL
 infrastructure:
   water:
-    source_name: "White River + valley hillside spring"
-    demand_l_per_person_day: 50.0     # Domestic + forge/sawmill allowance
-    seasonal_source_lps:              # White River minimum conservative diversion share
-      spring: 45.0
-      summer: 22.0
-      autumn: 30.0
-      winter: 26.0
+    source_name: "Test paired protected hillside springs above a covered tank. No spring or safe yield verified."
+    demand_l_per_person_day: 50.0     # WHO intermediate service comparison
+    seasonal_source_lps: {}           # No measured safe supply in the terrain survey
     max_static_pressure_bar: 2.5
     max_walk_to_water_m: 90.0
+    collection:
+      fill_marker: "000AAA10"
+      basic_l_person_day: 20
+      hydration_l_person_day: 5.3
+      # Workload allocation for the six retained properties, including one floating resident at the inn.
+      existing_loads: [3, 3, 3, 1, 2, 2]
+      guest_index: 2
+      container_l: 20
+      peak_share: 0.50
+      peak_hours: 1
+      max_collection_min: 5
+      # Trial outward and loaded speeds in m/s, plus handling time at an open bank.
+      speeds: {clear: [1.1, 0.9], ice: [0.8, 0.6]}
+      river_service_s: {clear: 30, ice: 60}
+      trial_rates_lps: [0.3, 0.4, 0.5, 0.6, 0.8, 1.0]
+    # Quantities below are trials, never measured supply. People counts exclude visitors.
+    provision:
+      normal: {guests: 10, horses: 8, litres_per_horse: 60, workshop_l_day: 300}
+      busy: {guests: 20, horses: 12, litres_per_horse: 65, workshop_l_day: 500}
+    losses_fraction: 0.15
+    source_trials_lps: [0, 0.05, 0.07, 0.09, 0.12]
+    tank:
+      site_xy_gu: [22400, -49250]
+      usable_m3: 12
+      min_level_m: 17
+      max_level_m: 19
+    distribution:
+      outlets: 3
+      trial_tap_min_elevation_m: 4
+      off_street_band_m: [28, 30]
+      candidate_spacing_m: 9
+      per_outlet_lps: 0.2
+      outlet_height_m: 1
+      pipe_bore_mm: 50
+      friction_factor: 0.04
+      allowance_length_m: 300
+      minor_loss_m: 1
   drainage:
-    strategy: "Open stone-lined street swales + timber culverts downhill to White River"
+    strategy: "Separate clean runoff from waste. Check swale grades, sediment storage and outfall backwater before routing."
     min_crown_cover_m: 1.2            # For any buried road culvert
     no_daylight_break_rule: true      # Check full polyline, never endpoints only
   freight:
-    primary_cargo: "Sawn pine/spruce lumber, firewood cords, iron ingots, grain from Whiterun"
+    primary_cargo: "Inbound grain, preserved foods, fodder and iron. Outbound boards only after local reserves."
     max_cart_grade_pct: 7.5
     turning_radius_m: 6.5             # Loaded 5.5 m ox/horse timber dray
     road_width_primary_m: 4.8
   fuel:
-    cords_per_household_year: 6.0     # Cold Skyrim winter heating
-    annual_supply_cords: 900          # Supported directly by Riverwood lumber mill & surrounding pine valley
+    comparison_solid_m3_per_household_year: 14.82  # SOU 1924:42, table 6, comparison only
+    design_solid_m3_per_household_year: 14.82  # Working trial including cooking
+    annual_supply_solid_m3: null     # No field inventory or verified cutting rights
   waste:
-    strategy: "Compost middens on downhill garden edge + dry forge ash collection + riverbank wash-deck downstream of drinking intake"
+    strategy: "Keep waste, animal access and forge residue out of source protection areas and flood paths. Separate troughs and washing from drinking points."
   food_and_economy:
-    exports: ["Sawn timber", "Charcoal & firewood", "River fish"]
-    imports: ["Grain/flour (Whiterun/Pelagia)", "Iron ore (Embershard/Falkreath)"]
+    exports: ["Sawn timber if surplus"]
+    untested_trade: ["River fish"]
+    imports: ["Wheat, peas, preserved dairy, salt and fodder from northern markets (trial)", "Bought iron for repair"]
 
-# 4. TERRAIN EXTRACTION (Skyrim SE adapter — update cell_range after first extract verification)
+provisioning:
+  land:
+    marker_radius_m: 250
+    windmill_radius_m: 600
+    local_radius_m: 650
+    core_m: 180
+    road_reach_m: 300
+    structure_buffer_m: 45
+    pine_buffer_m: 12
+    works_buffer_m: 12
+    garden_grade_pct: 20
+    grain_grade_pct: 12
+    garden_min_ha: 0.025
+    field_min_ha: 0.25
+    planted_share: 0.70
+    vegetable_kg_ha: 8000
+    wheat_gross_kg_ha: 515
+    seed_kg_ha: 130
+    cropped_share: 0.666667
+  diet:
+    kcal: 2500
+    # Daily edible grams, kcal, protein g and fat g per 100 g (CoFID 2021)
+    basket:
+      peas: [75, 303, 21.6, 2.4]
+      butter: [40, 744, 0.6, 82.2]
+      cheese: [45, 416, 25.4, 34.9]
+      potato: [50, 82, 1.9, 0.1]
+      leek: [50, 23, 1.5, 0.2]
+      cabbage: [50, 24, 1.2, 0.1]
+      wheat: [null, 327, 11.6, 2.0]  # Wholemeal to balance
+    meal_recovery: 0.90
+    retained: 0.90
+    vegetable_retained: 0.75
+    salt_g_day: 8     # Includes preservation
+    brew_grain_g_day: 15
+  traffic:
+    # Guest-days per day, ordered as open road then closed to bulk carts
+    guests: [4, 1]
+    visiting_horses_per_guest: 0.5
+    resident_horses: 2
+    resident_oats_hay_kg: [2.5, 7]
+    visitor_oats_hay_kg: [5.44, 6.35]
+    bulk_closed_days: 120
+    buffer_days: 30
+    lots: 7
+    payload_kg: 540
+    hay_payload_kg: 250
+    wheat_bulk_kg_m3: 680
+    meal_bulk_kg_m3: 550
+    hay_bulk_kg_m3: 100
+    paid_miles: 10
+    pence_per_wheat_quarter_mile: 0.317
+    minimum_farm_days_per_load: 2
+    wheat_quarter_lb: 424
+    oats_quarter_lb: 288
+    peas_bushel_kg: 26
+  trade:
+    # Clark workbook, main data sheet. Medians of numeric observations in original units.
+    # Wheat, peas and oats s/bu, hay s/ton, salt d/cwt, dairy and iron d/lb, labour d/day
+    prices:
+      early: {wheat: 0.606008, peas: 0.525648, butter: 1.076814, cheese: 0.592110, salt: 7.995734, oats: 0.246127, hay: 4.457981, iron: 1.127089, farm: 1.469233, craft: 3.152713}
+      late: {wheat: 0.698180, peas: 0.543170, butter: 1.127882, cheese: 0.551057, salt: 15.891723, oats: 0.276686, hay: 4.654981, iron: 1.835497, farm: 3.056032, craft: 4.562117}
+    iron_kg: 250
+    guest_pence: 1.5     # Meals and bed, no separate horse receipts assumed
+    outside_repair_days: 60
+    board_net_craft_days_m3: 10
+    labour_equivalents: 40
+    working_days: 220
+    local_days: 3800     # Includes forge, resident team and inn overhead, before grinding and guest service
+    hours_per_day: 8
+    guest_hours: 0.5
+    visitor_horse_hours: 0.5
+    quern_kg_hour: 2
+    milling_premium: 0.15
+    external_retained: 0.90
+    external_craft_share: 0.25
+    trial_crew: 18
+    days_per_worker: 180
+    gauge: c6
+    timing: observed_timing
+    production: hewn
+  tests:
+    early: {period: early}
+    residents_only: {road: {guests: [0, 0]}}
+    hard_work: {kcal: 2800}
+    light: {kcal: 2100}
+    short_haul: {road: {paid_miles: 2}}
+    bad_road: {road: {payload_kg: 360, hay_payload_kg: 170, paid_miles: 20}}
+    lean: {harvest: 0.5, crop_price: 1.5}
+    busy: {road: {guests: [10, 2]}}
+    high_trade: {road: {guests: [10, 2]}, tariff: 2, stable: 2}
+    high_trade_lean: {road: {guests: [10, 2]}, tariff: 2, stable: 2, harvest: 0.5, crop_price: 1.5}
+    high_trade_early: {road: {guests: [10, 2]}, tariff: 2, stable: 2, period: early}
+    contract: {road: {guests: [10, 2]}, tariff: 2, stable: 2, crew: 20}
+    contract_lean: {road: {guests: [10, 2]}, tariff: 2, stable: 2, crew: 20, harvest: 0.5, crop_price: 1.5}
+    contract_quiet: {tariff: 2, stable: 2, crew: 20}
+    contract_heavy: {road: {guests: [10, 2]}, tariff: 2, stable: 2, crew: 20, kcal: 2800}
+    slow_quern: {quern: 0.5}
+    fast_quern: {quern: 4}
+    bought_meal: {milled: true}
+    paid_stable: {stable: 2}
+    service: {tariff: 2, stable: 2, milled: true}
+    service_lean: {tariff: 2, stable: 2, milled: true, harvest: 0.5, crop_price: 1.5}
+
+livelihood:
+  region:
+    cell_range_x: [-30, 20]
+    cell_range_y: [-28, 13]
+  # Windmill pivots or, where absent, the named exterior cell centre.
+  suppliers:
+    Pelagia: [PelagiaFarmExterior, "0010A961"]
+    Chillfurrow: [ChillfurrowFarmExterior, "0010A95C"]
+    Battle-Born: [BattleBornFarmExterior, "0010B162"]
+    Loreius: [LoreiusFarmExterior, null]
+    Rorikstead: [RoriksteadExterior01, null]
+  produce:
+    wheat_gross_sold: 0.3333333333
+    oats_gross_kg_ha: 530
+    oats_seed_kg_ha: 230
+    oats_gross_sold: 0.25
+    pulse_net_hl_ha: 5.61
+    bushel_l: 35.239
+    pulse_net_sold: 0.30
+    hay_kg_ha: 1500
+    hay_sold: 0.40
+    vegetable_sold: 0.50
+    # Peterborough 1307–08, total pounds and share sold
+    cows: 247
+    butter: [3290, 0.379]
+    cheese: [16342, 0.509]
+    alternate_dairy_g: {butter: 15, cheese: 90}
+  calendar:
+    # January to December. A common year with an April 1 grain account opening.
+    open_day: 04-01
+    new_crop_day: 09-01
+    workdays: [18, 16, 18, 18, 19, 19, 20, 21, 20, 19, 16, 16]
+    # Retained premises, then the five mixed new-home roles in enlargement.
+    equivalents: [10, 8, 5, 2, 8, 7]
+    home_hours_per_premise_day: 2.666667
+    home_high_hours: 3.5
+    resident_team_hours_day: 4
+    inn_and_store_hours_day: 8
+    harvest_worker_days_m3: 0.30
+    splitting_handling_days_m3: 0.60
+    harvest_horse_days_m3: 0.20
+    winter_wood_pct: [25, 22, 20, 0, 0, 0, 0, 0, 0, 0, 8, 25]
+    mill_crew: 2
+    kiln_and_hewing_days: [10, 10, 15, 18, 16, 10, 5, 3, 3, 10, 10, 10]
+    garden_preserving_days: [0, 0, 4, 12, 16, 11, 10, 12, 20, 12, 3, 0]
+    works_days: [7, 7, 14, 26, 37, 34, 31, 21, 18, 24, 19, 12]
+    handling_hours_load: 2
+    forest_hire_days: [12, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 12]
+    harvest_hire_days: [0, 0, 0, 0, 0, 0, 0, 18, 18, 0, 0, 0]
+    high_stable_d: 4
+    lost_lot: 7
+    additional_months: [4, 5, 6, 7, 10, 11]
+  tests:
+    ordinary: {food: base}
+    forest_only: {food: contract, work: forest}
+    seasonal: {food: contract}
+    road: {food: contract, work: road}
+    flexible: {food: contract, work: all_year}
+    ceiling: {food: contract, ceiling: true}
+    ceiling_road: {food: contract, ceiling: true, work: road}
+    lean: {food: contract_lean}
+    care: {food: contract, care: true}
+    fewer: {food: contract, workers: 34}
+    dairy: {food: contract, dairy: true}
+    dairy_road: {food: contract, dairy: true, work: road}
+    dairy_lean: {food: contract_lean, dairy: true, work: road}
+    dairy_quiet: {food: contract_quiet, dairy: true, work: road}
+    add15: {food: contract, additional_days: 15}
+    add16: {food: contract, additional_days: 16}
+    add16_quiet: {food: contract_quiet, additional_days: 16}
+    add16_lean: {food: contract_lean, additional_days: 16}
+    add16_care: {food: contract, additional_days: 16, care: true}
+    add16_farm: {food: contract, additional_days: 16, farm_only: true}
+    add16_heavy: {food: contract_heavy, additional_days: 16}
+    add16_dairy: {food: contract, additional_days: 16, dairy: true}
+
+# Conditional hydraulic scenarios. Metres above the local river datum unless specified.
+hydrology:
+  evidence:
+    seasonal_flow_and_flood: null
+    mill_drive_and_access: null
+    crossing_scour_and_loads: null
+    safe_source_and_delivery: null
+    drainage_and_waste: null
+  review_windows_gu:
+    reach: [3700, 30000, -54800, -36100]
+    supply: [17700, 26800, -50300, -43600]
+  stages_m: [-1.0, -0.5, 0, 1, 2, 3, 4]
+  river:
+    # Test a continuous cascade across the XCLW seam, without changing LAND.
+    cascade:
+      effects: ["000A0084", "0001CCC9"]
+      start_xy_gu: [7936, -52224]
+      end_xy_gu: [8704, -52224]
+      half_width_m: 34
+    upstream_xy_gu: [12000, -50000]
+    downstream_xy_gu: [28000, -36500]
+    bypass_xy_gu: [18000, -43000]
+    main_section_station_m: -85
+    island_section_station_m: -40
+    reference_cells: [[0, -15], [1, -13], [4, -11], [5, -10], [7, -8]]
+  mill:
+    wheel: "000A1FF8"
+    building: "0004F743"
+    # Rest-pose measurements of SawWaterWheel03:19 relative to the wheel pivot
+    rim_x_gu: [388.1, 512.1]
+    rim_z_gu: [-416.2, 95.8]
+    shift_toward_island_m: 4.5
+    comparison_shaft_kw: 2.24        # Leonard's Mills, approx. 3 mechanical hp
+    stream_cp: 0.25                  # Assumed capture fraction
+    speeds_m_s: [0.5, 1, 1.5, 2, 2.5, 3]
+    wheel_efficiencies: [0.35, 0.5, 0.65]
+    wheel_flows_m3s: [0.05, 0.10, 0.15]
+    access:
+      east: ["0004D7B4", "000C052C", "000C052D", "000C052E", "0004D7C9"]
+      south: ["0004D7DC", "000C0529", "000C0528", "000C052A", "000C052B"]
+    race:
+      # Compare candidate centrelines, ending over the paddle plane.
+      banks_xy_gu:
+        north: [[7100,-52600],[8250,-51200],[9670,-50450],[10100,-50000],[10700,-49300],[11600,-48100],[11800,-46600],[12000,-45800],[13100,-45500],[13700,-44600],[14300,-43600],[15000,-43500],[15700,-43300],[17000,-44050],[17900,-44000],[19200,-44650],[19565,-44580],[19610,-44422]]
+        south: [[7800,-52800],[9000,-52500],[10700,-52200],[11500,-51600],[12000,-50100],[13100,-49000],[13500,-47600],[14700,-47000],[16300,-46600],[18000,-45300],[18900,-45000],[19200,-44650],[19565,-44580],[19610,-44422]]
+      intake_loss_m: 0.20
+      delivery_level_m: 5.80
+      width_m: 0.45
+      flow_depth_m: 0.35
+      manning_n: 0.018
+      tall_support_m: 5.0
+  bridge:
+    opening_m: 84
+    spans: 6
+    pier_width_m: 0.8
+    deck_level_m: 4.5
+    structural_depth_m: 1.2
+    trial_clearance_m: 1.0
+    blockage_fractions: [0, 0.25, 0.5]
+    approaches:
+      village:
+        markers: ["0002C69A", "00027008", "00027009", "0002A748"]
+        tangent_xy: [-0.735, -0.678]
+        handles_m: [54, 20]
+        dip_m: 1.3
+      far:
+        markers: ["0001814B", "0002700C", "0002B8E4"]
+        tangent_xy: [0.2, 0.98]
+        handles_m: [17, 14]
+        dip_m: 0
+
+# Analogue years and speculative operating choices. Never copy these trial rates to seasonal_source_lps.
+seasonal:
+  region:
+    cell_range_x: [-15, 11]
+    cell_range_y: [-22, -8]
+    outlet_xy_gu: [7100, -52600]
+    section_half_width_m: 67
+    lake_xy_gu: [-32768, -57344]
+  groundwater:
+    sites_xy_gu:
+      south: [23680, -50048]
+      east: [25856, -47872]
+    monthly_fraction: [0.04, 0.04, 0.26, 0.24, 0.10, 0.04, 0, 0.01, 0.01, 0.14, 0.07, 0.05]
+    annual_mm: 190
+    usable_fraction: 0.12
+    recession_days: 120
+    dry_mm: 125
+    drought_mm: 60
+    fast_days: 45
+    larger_tanks_m3: [18, 20]
+    pipe_bore_mm: 40
+    line_test_lps: 0.12
+    terminal_loss_m: 0.5
+  gauge:
+    id: "01055000"
+    area_sq_mi: 96.9
+    start: "1929-10-01"
+    end: "2000-09-30"
+    file: "swift.dat"
+  operation:
+    race: north
+    smoothing_days: 14
+    ice_last_day: "03-15"
+    ice_first_day: "12-18"
+    high_flow_quantile: 0.95
+    hands_off_lps: 10
+    max_share: 0.25
+    drawdown_m: 0.18
+    wheel_lps: 100
+    diversion_lps: 110
+    efficiency: 0.5
+    shift_hours: 4
+
+# Annual mature-village trials. No measured local inventory or timber entitlement.
+woodland:
+  region:
+    cell_range_x: [-20, 20]
+    cell_range_y: [-28, 5]
+  access:
+    radius_m: 2000
+    core_clear_m: 210
+    water_buffer_m: 30
+    source_buffer_m: 25
+    structure_buffer_m: 75
+    road_buffer_m: 10
+    minimum_patch_ha: 0.25
+    slope_smoothing_m: 6.3
+    # Percent grade, distance to pine marker, distance to road marker
+    screens:
+      strict: [25, 35, 250]
+      working: [35, 45, 500]
+      wider: [45, 65, 500]
+  forest:
+    increment_m3sk_ha_year: 5.9  # SLU table 3.31a, county 17, 2016–24 mean
+    increment_trials: [2, 4, 5.9, 7.2]
+    delivered_share: 0.70       # retention, mortality, extraction losses combined
+    wood_fraction: 0.88         # convert gross stems to a common wood-only budget
+    saw_grade_share: 0.30
+    rotation_years: 80
+    stock_years: 1
+    stack_height_m: 1.5
+    solid_kg_m3: 488
+    stacked_kg_m3: 315
+  demand:
+    cold_household_m3: 21.30
+    normal_person_fuel_m3: 3.44
+    normal_person_total_m3: 4.55
+    extra_inn_households: 1
+    forge_days: 180
+    charcoal_kg_day: 12
+    wood_per_charcoal_kg: 6
+    sawlog_share_nonfuel: 0.40
+    hewn_share_of_household_boards: 0.25
+    hewn_conversion: 0.55
+    # Infrastructure renewal beyond ordinary household timber
+    trough_wall_m: 0.04
+    trough_side_m: 0.50
+    bridge_plank_m: 0.075
+    replacement_years: 20
+    structure_multiplier: 2.0
+    new_build_board_m3_per_home: 3
+    build_years: 10
+  saw:
+    log_diameter_m: 0.32
+    log_length_m: 3.6
+    finished_board_m: [3.4, 0.21, 0.032]
+    boards_per_log: 6
+    kerf_m: 0.005
+    feed_m_min: 0.3048
+    fast_feed_m_min: 0.6096
+    cutting_share: 0.65
+    usable_offcut_share_of_log: 0.25
+    export_grade_share: 0.85
+    board_reserve_m3: 12          # Separate from household fuel stacks
+    cart_payload_m3: 0.75
+  gauges:
+    c5: [0.65, 2015, 2020]
+    c6: [1.10, 2015, 2020]
+    c9: [2.88, 2008, 2014]
+
+# 4. TERRAIN EXTRACTION. The survey includes context beyond the proposed settlement.
 terrain:
   worldspace: "Tamriel"
-  cell_range_x: [3, 7]                # Riverwood valley neighborhood in Tamriel worldspace
-  cell_range_y: [-16, -12]
+  cell_range_x: [-1, 8]              # Inclusive Tamriel cells, west to east
+  cell_range_y: [-17, -8]            # Helgen fork through the road beyond the bridge
+  game_units_per_m: 83.80952380952381 # 176 GU door bounds / 2.10 m. Project convention.
+  min_margin_cells: 1                # Buffer outside each required object's bounds
+  check_object_bounds: true
+  review_detail_xy: [5.25, -10.2]    # Map centre, in fractional cells
+  review_detail_width: 3.8
+  # Vanilla Skyrim.esm placed references, checked by form ID and base editor ID.
+  # Road pieces locate the corridor. Their pivots are not surveyed road grades.
+  required_refs:
+    - {label: Helgen crossroads, id: "000ABEDA", base: RoadSignRiverwood01R}
+    - {label: Descent, id: "000A0085", base: RoadCurveLong45LRamp02}
+    - {label: Guardian Stones bend, id: "000A00BF", base: RoadChunkL03}
+    - {label: Riverside turn, id: "000A00C9", base: RoadCurve90R01}
+    - {label: Lower road, id: "000A011B", base: RoadChunkL03}
+    - {label: Southern rise, id: "000A00B5", base: RoadStraight02}
+    - {label: Approach bend, id: "000949CA", base: RoadCurve90R01}
+    - {label: Gate approach, id: "0002B8FC", base: RoadStraight01}
+    - {label: South gate, id: "0004D7DC", base: WalkwayCWallGate01}
+    - {label: East gate, id: "000538A6", base: WalkwayCWallGate01}
+    - {label: Forge, id: "000D6987", base: CraftingBlackSmithForge}
+    - {label: Trader door, id: "0001341F", base: FarmhouseLDoor01}
+    - {label: Inn sign, id: "0010F9A0", base: SignRiverwoodSleepingGiantInn01}
+    - {label: Sawmill, id: "0004F743", base: FarmLumbermill01}
+    - {label: Waterwheel, id: "000A1FF8", base: FarmLumbermill01WaterWheel01}
+    - {label: North gate, id: "0002A748", base: WalkwayCWallGate01}
+    - {label: Near bank road, id: "00027008", base: RoadCurve90R01}
+    - {label: Bridge, id: "00022469", base: Bridge01}
+    - {label: Far bank junction, id: "0003AFA1", base: RoadSignWhiterun01}
+    - {label: North road, id: "0002700D", base: RoadStraight02}
   gaea_cli: "C:/Program Files/QuadSpinner/Gaea 3/Gaea.Swarm.exe"
   use_ue_landscape: true              # Real UE5 Landscape (never bare smooth static mesh)
   preserve_fab_pbr: true              # Zero flat-color untextured material overrides
@@ -97,10 +558,13 @@ assets:
   installed_packs:
     - "NordicVillage"                 # Befour Studios (buildings, palisades, mountains, decals, Niagara)
     - "Legendary_Forge"               # Alvor's forge, anvils, bellows, fire/sparks
-    - "Old_Windmill"                  # Sawmill waterwheel & timber mechanisms
+    - "Lumber_Mill"                   # Sawmill layout and timber parts. Check fit and mechanism in UE.
+    - "Old_Windmill"                  # Optional mechanical parts if needed
     - "Frostscape"                    # Nordic pines, rocks & 4-season snow MPC
+    - "UltraDynamicSky"               # Sky and weather Blueprints for the valley and winter shots
+    - "Scene_Banquet"                 # Medieval Banquet food and tableware, optional wooden furniture
+    - "Runic_Forest"                  # Optional stones and vegetation near the Guardian Stones bend
   pending_to_add_from_fab:
-    - "UltraDynamicSky"               # Owned — add from Fab into Riverwood for sky/clouds/weather
     - "Quixel Megascans (on-demand)"  # Pull only specific rocks/cobbles/bark as needed
 
 # 6. THREE-PART LAYER GATES (data + check + lit UE5 MCP look_frame required for approval)

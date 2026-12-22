@@ -33,11 +33,37 @@ def validate(city_slug: str) -> int:
     errors.extend(spec_errs)
     spec = load_yaml(city_yaml)
 
+    base = lots_json.parent / "base"
+    if base.exists() or spec.get("gates", {}).get("L1_base_terrain", {}).get("data_ok"):
+        try:
+            from engine.adapters.skyrim import validate_base
+
+            meta = validate_base(base, spec)
+            print(f"Terrain: {meta['tiles_extracted']} tiles, {meta['shared_edges_checked']} shared edges, "
+                  f"{len(meta['landmarks'])} required landmarks, {meta['unknown_bases']} unresolved bases")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f"Terrain survey: {exc}")
+    else:
+        print("Terrain: no local survey yet")
+
     enl_errs = check_enlargement(spec)
     errors.extend(enl_errs)
 
-    infra_errs = check_infrastructure(spec)
+    access = None
+    if "collection" in spec.get("infrastructure", {}).get("water", {}) and base.exists():
+        from engine.hydrology import Survey, distribution
+        try:
+            access = distribution(Survey(spec, base))
+            peak = access["collection"]["busy"]["ice"]["shared"]
+            print(f"Winter collection trial: {peak['worst_min']:.1f} min at busy peak, passes={peak['collection_ok']}")
+        except (KeyError, ValueError, TypeError, OSError) as exc:
+            errors.append(f"Collection screen: {exc}")
+    infra_errs = check_infrastructure(spec, access)
     errors.extend(infra_errs)
+    if "hydrology" in spec:
+        pending = [k for k, v in spec["hydrology"].get("evidence", {}).items() if not v]
+        if pending:
+            print("Hydrology pending (proposal only): " + ", ".join(pending))
 
     claim_errs, claim_counts = validate_claims(claims_jsonl)
     errors.extend(claim_errs)
