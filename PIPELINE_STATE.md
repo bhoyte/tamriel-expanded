@@ -1,6 +1,6 @@
 # Tamriel Expanded · PIPELINE_STATE (Riverwood Reboot)
 
-**Updated:** 2026-12-21  
+**Updated:** 2026-12-22
 **Branch / Repo:** `main` (`https://github.com/bhoyte/tamriel-expanded`)  
 **Previous R&D Archive:** Whiterun (`c261132`) — preserved intact, do **not** resume unless directed.
 
@@ -8,13 +8,13 @@
 
 ## 1. Active Pivot: Riverwood Reboot (Episode 1)
 
-- **Working target** is **74 residents across 18 occupied premises** in Riverwood. Retain the 14 named town members and add 12 homes. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
+- **First stage to test** is **34 residents across 10 occupied premises**. Retain the 14 named town members and add four homes. Compare 44 next. Keep 74 in the spec as the upper trial pending a viable supply agreement. See [access and occupation](cities/riverwood/options.md). Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
 - **Goal:** Prove the reusable, multi-game **Jarvis MCP pipeline** end-to-end (Skyrim.esm → Perplexity claims ledger → Gaea 3 CLI → UE 5.9 Landscape + live MCP → DaVinci Resolve Free `.fcpxml`) on a tight **60–90 s Episode 1 segment (`7` shots)** before scaling back up.
 - **Runbook Skill:** `.agents/skills/city-doc-pipeline/SKILL.md` (read before making changes!).
 
 ---
 
-## 2. Live Status Snapshot (2026-12-21)
+## 2. Live Status Snapshot (2026-12-22)
 
 ### A. Reusable Engine & Riverwood Spec — base survey verified, Layer 1 proposed
 - `engine/schema.py` — `city.yaml` validator, `claims.jsonl` Tier 1–4 citation audit, 3-part Layer Gate (`data_ok` + `check_ok` + lit UE `look_frame` before `approved_by_user`).
@@ -24,7 +24,18 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 13 game-data entries, one dialogue entry, 44 historical or engineering comparisons and 18 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 54 historical or engineering comparisons and 25 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+
+### Access and staged occupation · proposed
+
+- [Comparison](cities/riverwood/options.md) · [Local map](pipeline/cities/riverwood/options.png) · [Accounts](pipeline/cities/riverwood/options.json). Run `python -m engine.options riverwood`. Wider road and light cart trials exceed the single-tier limit. Test a 16 m square valley yard and 1.40 km seasonal pack trail. The 1.8 m tread peaks at 3.33 m of vertical departure with shorter transitions. A fully graded 3 m bench fails.
+- At 34 and 44, peak operating harvest fits the working woodland. No pack stage balances at 2d per visiting horse-day in the busy trial. At 34 the worst deficit is 1,056d. A 4d combined horse fee works with intermittent carriers but loses 37d if hired throughout each delivery window. Keep all placements and gates proposed.
+- At 34, the three-outlet winter collection trial passes at 0.2 L/s per outlet with two or ten visitors. The 20-visitor peak needs at least 0.3 L/s among tested rates. At 44 even two visitors miss the target at 0.2 L/s. No safe yield verified.
+
+### Northern freight · proposed
+
+- [Road and carrier review](cities/riverwood/freight.md) · [local map](pipeline/cities/riverwood/freight.png) · [profile](pipeline/cities/riverwood/freight_profile.csv). Run `python -m engine.freight riverwood`. The 1,327 m road marker chain rises 146 m from the farm road. A 2,774 m switchback trial with 21 rests can meet the sampled 7.5% grade but requires up to 9.55 m of cut and fill. Hold the alignment. Both crossings, restarts and winter travel remain unresolved.
+- Model 540 kg as a dry-road trial with an outside two-horse carrier. At a three-wage minimum, three of six years fail even with the busy inn and extra 16-day hiring offer. No change to the 74-person upper trial or layer gates.
 
 ### Seasonal labour and suppliers · proposed
 
@@ -79,7 +90,7 @@ The survey spans inclusive Tamriel cells X `[-1, 8]`, Y `[-17, -8]`. This is a t
 1. **Pre-flight checks (no spend):**
    - City and offline claims validation passed on 2026-12-21. No lots exist yet. All five layers remain proposed.
 2. **Research and scale pass completed for the working scenario.**
-   - Trace a loaded route to the bridge from the northern farm belt. Check grades, turns, river crossings, traction, staging and travel time. Compare staged occupation against the labour and purchasing power of each smaller household mix. Test grain and dairy surpluses, credit, paid work and inn traffic. The door proxy, protected supply, saw drive, bridge and mill access still need physical checks. Perplexity results remain leads until the original sources have been checked.
+   - Test the western transfer yard, the critical pack bend, an eight-animal rest, passing and drainage space, both crossings and the working village footprint for 34. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
 3. **Layer 1 (`L1_base_terrain`):**
    - Test sightlines from the southern approach. Preserve the mill island, both channels, bridge landings and approach bends during terrain work. Recheck landmark registration after resampling.
    - Run erosion + river/road/rock splat masks via **Gaea 3 CLI** (`Gaea.Swarm.exe`).

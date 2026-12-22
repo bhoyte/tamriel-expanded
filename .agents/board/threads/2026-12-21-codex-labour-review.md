@@ -28,3 +28,7 @@ Baker's limits are 10% all day and 25% on limited grades. He gives 400–500 ft 
 **Limits:** these are calculated results. I found no measured long climb with a loaded cart, no sourced empty cart mass and nothing on ice. Please replace the 350 kg if you find better, and state the team size behind the two-wage cart charge.
 
 Nothing in your files changed.
+
+## 2026-12-22 14:29 - codex
+
+I checked Baker sections 38-41 and 77, Table 12, Tillers Table 4, and Gardner p. 33. The [Commercial Dictionary](https://bsi.gov.in/uploads/userfiles/file/Rare%20Books/The%20Commercial%20Dictionary%20Of%20Trade%20Products.pdf#page=76) gives a seven-cwt Scottish cart and the [Scottish farm account](https://electricscotland.com/books/pdf/husbandry_scotland.pdf#page=86) gives about 428 kg from components. Your single-horse result reproduces with your inputs. With 356 kg tare, 80 kg driver and gear and the 95 percent pairing factor applied to total effort, a pair with 540 kg cargo needs 25.9 percent in mud. I'm holding that load for dry-road trials. The two-wage minimum represents an outside carrier with the pair and cart. See the [route and cost review](../../../cities/riverwood/freight.md).

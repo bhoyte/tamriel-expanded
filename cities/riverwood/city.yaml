@@ -259,6 +259,202 @@ provisioning:
     service: {tariff: 2, stable: 2, milled: true}
     service_lean: {tariff: 2, stable: 2, milled: true, harvest: 0.5, crop_price: 1.5}
 
+northern_freight:
+  feeders: [Pelagia, Chillfurrow, Battle-Born]
+  river_link_m: [[1126, -473], [1134, -393]]
+  north_link_m: [[1149, -326], [1165, -282], [1176, -239]]
+  pivot_tolerance_m: 1.5
+  # East and north in metres from Tamriel world zero at the trial scale.
+  # Endpoints snap to the outer bridge approach and a road marker above Pelagia.
+  seed_scale: 2.75
+  controls_m:
+    - [777.4, -1220.4]
+    - [809, -1193]
+    - [853, -1176]
+    - [888, -1148]
+    - [909, -1100]
+    - [915, -1064]
+    - [896, -1005]
+    - [842, -987]
+    - [792, -959]
+    - [695, -941]
+    - [665, -931]
+    - [668, -919]
+    - [711, -919]
+    - [836, -947]
+    - [901, -940]
+    - [923, -925]
+    - [913, -910]
+    - [827, -909]
+    - [730, -890]
+    - [654, -880]
+    - [629, -870]
+    - [635, -857]
+    - [691, -856]
+    - [755, -840]
+    - [828, -839]
+    - [915, -832]
+    - [944, -820]
+    - [940, -796]
+    - [910, -779]
+    - [858, -798]
+    - [778, -808]
+    - [735, -818]
+    - [696, -816]
+    - [715, -800]
+    - [774, -778]
+    - [831, -742]
+    - [934, -702]
+    - [1000, -701]
+    - [1051, -693]
+    - [1059, -675]
+    - [1030, -665]
+    - [954, -659]
+    - [857, -649]
+    - [780, -629]
+    - [767, -588]
+    - [723, -531]
+    - [690, -489]
+  road_pivots_m:
+    - [777, -1220]
+    - [809, -1193]
+    - [853, -1176]
+    - [888, -1148]
+    - [909, -1100]
+    - [917, -1060]
+    - [920, -1032]
+    - [834, -905]
+    - [868, -839]
+    - [922, -781]
+    - [1005, -728]
+    - [1067, -687]
+    - [1096, -664]
+    - [1121, -621]
+    - [1125, -598]
+    - [1120, -556]
+    - [1073, -550]
+    - [1011, -546]
+    - [959, -550]
+    - [902, -546]
+    - [820, -519]
+    - [757, -498]
+    - [715, -489]
+    - [690, -489]
+  gentler_pct: 5
+  water_offset_m: 12
+  building_offset_m: 14
+  node_m: 7
+  fit_grade: 0.062
+  fit_turn_chord: 0.34
+  station_m: 2
+  rest_interval_m: 130
+  rest_length_m: 14
+  rest_grade_pct: 0.5
+  grade_change_pct_m: 0.8
+  team:
+    horses: 2
+    horse_kg: 500
+    pair_efficiency: 0.95
+    tare_kg: [356, 428, 500]  # Scottish comparisons and a heavier trial
+    driver_gear_kg: 80
+    surface: {hard: 0.04, ordinary: 0.05, dry_steel: 0.067, mud: 0.10, sticky: 0.117}
+    short_effort: 0.25
+    sustained_effort: 0.10
+    start_multiplier: 5
+    loaded_kmh: 2.4
+    return_kmh: 4
+    pause_min: 5
+    turnaround_min: 60
+    charge_days: [2, 3, 4]
+
+access_options:
+  # Counts in new_home_roles order. Keep every occupied premise and named member.
+  stages:
+    - [1, 1, 0, 1, 1]
+    - [2, 1, 1, 1, 1]
+    - [3, 1, 1, 2, 1]
+    - [3, 2, 1, 2, 2]
+    - [4, 2, 1, 3, 2]
+  yard:
+    road_m: [864, -533.5]
+    south_m: 20
+    size_m: [16, 16]
+    access_grade_pct: 7
+  # Starting lines reuse the first N northern_freight controls, then add bends.
+  routes:
+    contour:
+      keep: 9
+      fit_grade: 0.066
+      bends_m:
+        - [643, -939]
+        - [590, -907]
+        - [590, -888]
+        - [664, -898]
+        - [836, -947]
+        - [901, -940]
+        - [923, -925]
+        - [913, -910]
+        - [827, -909]
+        - [730, -890]
+        - [603, -873]
+        - [529, -849]
+        - [544, -833]
+        - [651, -839]
+        - [755, -840]
+        - [828, -839]
+        - [915, -832]
+        - [944, -820]
+        - [940, -796]
+        - [910, -779]
+        - [858, -798]
+        - [778, -808]
+        - [671, -819]
+        - [588, -803]
+        - [625, -785]
+        - [774, -778]
+        - [807, -740]
+        - [948, -703]
+        - [1040, -712]
+        - [1085, -695]
+        - [1070, -667]
+        - [1024, -665]
+        - [958, -663]
+        - [855, -643]
+        - [780, -629]
+        - [767, -588]
+        - [723, -531]
+    cart:
+      keep: 17
+      width_m: 3.2
+      grade_pct: 10
+      fit_grade: 0.08
+      bends_m: [[800,-906],[724,-875],[699,-847],[765,-816],[840,-777],[921,-749],[1020,-710],[1044,-680],[1006,-649],[908,-646],[850,-631],[804,-600],[802,-567]]
+      carrier: {animals: 2, handlers: 1, dense_kg: 360, hay_kg: 170}
+    pack:
+      keep: 9
+      width_m: 1.8
+      grade_pct: 15
+      gentle_pct: 13
+      station_m: 0.5
+      grade_change_pct_m: 1.2
+      fit_grade: 0.13
+      fit_turn_chord: 0.56
+      rest_interval_m: 215
+      bends_m: [[690,-931],[685,-908],[747,-893],[829,-869],[932,-816],[926,-786],[866,-780],[772,-770],[756,-745],[796,-712],[889,-693],[870,-651],[820,-615],[820,-584]]
+      carrier: {animals: 8, handlers: 2, dense_kg: 680, hay_kg: 320}
+  envelope:
+    vehicle_length_m: 5.5
+    vehicle_width_m: 2.2
+    pack_clear_m: 3
+  operations:
+    loading_crew: 2
+    working_days_per_order: 20
+    max_rounds_day: 2
+    minimum_farm_days_per_load: 3
+    extra_hire_days: 16
+    reduced_workers_share: 0.85
+    intermediate_guests: [7, 1]
+
 livelihood:
   region:
     cell_range_x: [-30, 20]

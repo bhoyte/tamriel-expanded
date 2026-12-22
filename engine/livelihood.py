@@ -238,6 +238,11 @@ def allocate(
     visits = guests * p["traffic"]["visiting_horses_per_guest"]
     mouths = MONTH * spec["enlargement"]["target_population"] + guests
     loads = np.array(ship["orders"]) * row["lot"]["loads"]
+    if "monthly_arrivals" in ship:
+        actual = np.asarray(ship["monthly_arrivals"])
+        if actual.shape != loads.shape or actual.sum() != loads.sum() or (actual < 0).any():
+            raise ValueError("Arrival calendar changed total loads")
+        loads = actual
     forge = spec["woodland"]["demand"]["forge_days"]
     local = dict(
         home=MONTH
