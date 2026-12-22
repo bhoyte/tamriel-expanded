@@ -62,7 +62,7 @@ Rain intensity, 50% runoff, drain roughness and the earth speed limit are trial 
 - **Lead animals in two groups of four.** Rest areas of 14 m keep the peak cut or fill at 3.33 m, under the 3.5 m limit. Resting all eight together needs 28 m, which raises it to 4.87 m and puts 168 m of trail over the limit.
 - **The rests are short.** The Equestrian Design Guidebook suggests level stretches of at least 30 m for packstock. The 14 m rests are a compromise for this hillside.
 - **708 m of trail has a low edge still inside a cut.** This is why so many drains must cross the tread.
-- **Objects in the way.** The 3 m cleared strip touches 75 placed objects: 43 trees and plants, and 32 rock or cliff pieces. The rocks and cliffs matter most and need checking by eye in the editor.
+- **Objects in the way.** The 3 m cleared strip touches 75 placed objects: 43 trees and plants, and 32 rock or cliff pieces. The rocks and cliffs matter most. A [later check](terrain.md) found about 940 m of the trail inside their outer boxes, so the route may need to move.
 - **The 16 m yard fits** its hay, goods, unloading, lane and tie areas without overlap. It peaks at 2.92 m of cut or fill, and touches two rock piles, a thicket and a cliff piece.
 - **Bridge and street.** Both bridge approaches stay under 7.5%, with up to 3 m of fill. A single group of four weighs about 24 kN. The street to the trader needs up to 1.6 m of regrading, because the ground there reaches 42% in one place. Bridge strength is not established.
 

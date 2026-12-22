@@ -27,6 +27,12 @@
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
 - `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 59 historical or engineering comparisons and 29 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
+### Base terrain (Layer 1) · proposed, waiting for the user to approve the frame
+
+- [Terrain notes](cities/riverwood/terrain.md) · [Lit frame](pipeline/cities/riverwood/landscape/L1_look.png). Real UE landscape in `/Game/Riverwood/Maps/L_Riverwood`, with a surveyed backdrop, sky and placeholder water. Landmarks stay within 0.24 m of the survey. `Main` is unchanged.
+- Gaea's command-line builder needs Professional Edition, so erosion runs in `engine/terrain.py`. Added relief is visual detail, not survey.
+- About 940 m of the pack trail runs inside the outer boxes of rock and cliff pieces. Check it against real cliff shapes before building.
+
 ### First occupation field study · proposed
 
 - [Study](cities/riverwood/fieldwork.md) · [Local map](pipeline/cities/riverwood/fieldwork.png) · [Results](pipeline/cities/riverwood/fieldwork.json). Run `python -m engine.fieldwork riverwood` (about 45 seconds). Begun by Codex, finished by Claude. Four relocated homes fit for 34 residents. With 20 visitors the icy water trial fails at 0.2 L/s per tap and passes at 0.3 L/s.
@@ -100,8 +106,8 @@ The survey spans inclusive Tamriel cells X `[-1, 8]`, Y `[-17, -8]`. This is a t
    - The yard, trail, drainage, crossings and home plots for 34 have been screened in the [field study](cities/riverwood/fieldwork.md). Check rock and cliff overlaps, bridge landings and the bridge-end drain by eye in Unreal. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
 3. **Layer 1 (`L1_base_terrain`):**
    - Test sightlines from the southern approach. Preserve the mill island, both channels, bridge landings and approach bends during terrain work. Recheck landmark registration after resampling.
-   - Run erosion + river/road/rock splat masks via **Gaea 3 CLI** (`Gaea.Swarm.exe`).
-   - Import real **UE5 Landscape** + **`UltraDynamicSky`** into `Riverwood` via live **Unreal MCP** (`localhost:8000/mcp`).
+   - Done: `python -m engine.terrain riverwood` makes the heights, erosion and surface masks. The Gaea 3 command line is not available on the installed edition.
+   - Done: `python -m engine.unreal_terrain riverwood` imports the landscape, surfaces and sky through the live **Unreal MCP** (`localhost:8000/mcp`).
    - Capture a **lit viewport frame** via `SceneCaptureToolset` and show the user before marking `L1_base_terrain` `approved_by_user`.
 4. **Build strictly to `cities/riverwood/shots.yaml`** (`RW_S01..RW_S07`) — zero flat-color overrides, zero non-uniform mesh stretching, zero status inflation.
 

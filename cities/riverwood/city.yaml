@@ -807,6 +807,67 @@ terrain:
     - {label: Bridge, id: "00022469", base: Bridge01}
     - {label: Far bank junction, id: "0003AFA1", base: RoadSignWhiterun01}
     - {label: North road, id: "0002700D", base: RoadStraight02}
+  # Visual detail between survey points. Assumed values, chosen by eye.
+  landscape:
+    vertices: 2017                     # 1344 m at 0.667 m
+    scale_z: 128                       # 1 cm height steps, +/- 327.68 m
+    centre_z_m: 193
+    protect_m: 6
+    fade_m: 24
+    max_change_m: 3
+    road_prefixes: [RoadStraight, RoadCurve, RoadSCurve, Road3way, RoadChunk]
+    built_kinds: [STAT, FURN, CONT]
+    natural_prefixes: [Tree, Rock, Mountain, DirtCliff, Dirt, Road, XMarker, FX, Water, River, Cliff, Boulder, Ice, Snow, Log, Drift, Critter, Ambient, Rubble, Shrub, Grass, SkyrimCloud, DragonPerch, DragonMarker, defaultWI, critter]
+    road_lines:                        # Stops from required_refs, in travel order
+      - ["000ABEDA", "000A0085", "000A00BF", "000A00C9", "000A011B", "000A00B5", "000949CA", "0002B8FC", "0004D7DC", "0002A748", "00027008", "00022469", "0003AFA1"]
+      - ["0002B8FC", "000538A6"]
+    erosion:
+      seed: 1201
+      noise_cells: 24
+      roughness_m: 0.7
+      full_grade: 0.6
+      crag_grade: [1.0, 2.0]
+      ledge_m: 17
+      ledge_height_m: 1.6
+      crag_m: 1.0
+      passes: 4
+      strength: 0.02
+      max_grade: 1.2
+      max_cut_m: 2.6
+      settle_share: 0.5
+      settle_grade: 0.5
+    paint:
+      seed: 77
+      rock_grade: [0.9, 1.4]
+      road_width_m: 5
+      patch_cells: 140
+      soil_base: 0.22
+      bank_m: 5
+      flow_log10: [3.0, 4.5]
+    backdrop:
+      components: [20, 17]
+      centre_z_m: 600
+      scale_z: 400
+      lap_m: 40
+      sink_m: 30
+    unreal:
+      level: /Game/Riverwood/Maps/L_Riverwood
+      material: /Game/NordicVillage/Materials/Landscape/MI_Landscape
+      material_copy: /Game/Riverwood/Materials/MI_Riverwood_Landscape
+      # Hue shift, saturation and brightness on the pack's own textures.
+      material_colours:
+        Ground Color Adjustments: [0, 0.7, 0.6, 0]
+        Grass Color Adjustments: [0, 0.8, 0.75, 0]
+        Rock Color Adjustments: [0, 0.6, 0.55, 0]
+        Mud Color Adjustments: [0, 0.9, 0.8, 0]
+      material_numbers: {Rock Close Tiling: 2.5, Rock Far Tiling: 1.5, Rock Normal Intensity: 2.0}
+      layer_infos: /Game/NordicVillage/Textures/Landscape/
+      sky: /Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky
+      look: {eye_m: [250, 2010, 180], aim_m: [760, 1420, 10], view_deg: 65}   # x east, y south
+      sky_settings: {time_of_day: 1430.0, cloud_coverage: 3.0}
+      preview_water: /Game/Runic_Forest/Materials/MI_water_02   # Placeholder. Water belongs to Layer 2.
+      water_copy: /Game/Riverwood/Materials/MI_Riverwood_PreviewWater
+      water_settings: {Opacity: 0.97, Roughness: 0.08}
   gaea_cli: "C:/Program Files/QuadSpinner/Gaea 3/Gaea.Swarm.exe"
   use_ue_landscape: true              # Real UE5 Landscape (never bare smooth static mesh)
   preserve_fab_pbr: true              # Zero flat-color untextured material overrides

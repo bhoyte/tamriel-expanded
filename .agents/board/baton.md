@@ -8,19 +8,13 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** none in progress. The 34-resident field study is finished and committed.
+**Task:** Layer 1 base terrain is built and waiting for the user to approve the lit frame. See `cities/riverwood/terrain.md`.
 
 **Uncommitted files:** none from the lead. Older Whiterun, `wiki/` and `state/` edits in the folder belong to a parallel study. Leave them alone.
 
-**Steps**
+**Unreal:** only the lead uses the Unreal connection. `L_Riverwood` is the working level.
 
-- [x] Resolve trail drainage
-- [x] Add a run command, map and tests
-- [x] Check the cost calculations and full results
-- [x] Write the study, claims and project status
-- [x] Commit and push (user agreed 2026-12-22)
-
-**Next:** Layer 1 terrain, as listed in `PIPELINE_STATE.md` section 3. Needs the user's direction first.
+**Next:** on approval, set the Layer 1 gate, then start Layer 2 water. If the user wants changes, adjust `terrain.landscape` in `city.yaml` and run both steps again.
 
 ## Taking over
 
