@@ -1,6 +1,6 @@
 # Riverwood's base terrain
 
-**The valley is in Unreal and matches the survey.** The river, mill island, road and mountains sit where the game puts them, at 2.75 times the game's size. Layer 1 stays `proposed` until the user approves the frame.
+**The valley is in Unreal and matches the survey.** The river, mill island, road and mountains sit where the game puts them, at 2.75 times the game's size. The user approved the lit frame on 22 December 2026.
 
 [Lit frame](../../pipeline/cities/riverwood/landscape/L1_look.png) · [Before and after map](../../pipeline/cities/riverwood/landscape/review.png) · [Measurements](../../pipeline/cities/riverwood/landscape/report.json) · [Settings](city.yaml) · [Terrain step](../../engine/terrain.py) · [Unreal step](../../engine/unreal_terrain.py)
 
@@ -14,7 +14,8 @@ The level is `/Game/Riverwood/Maps/L_Riverwood`. `Main` was not changed.
 | Backdrop | 5.5 by 4.6 km of the surveyed game world | One height about every 4.3 m |
 | Surfaces | Grass 49%, rock 24%, soil 20%, mud and road 7% | NordicVillage textures, toned down in our own material copy |
 | Sky | Ultra Dynamic Sky, 14:30, light cloud | |
-| Water | Flat sheets at the game's water levels | Placeholder for Layer 2 |
+
+Water is a separate step. See [water](water.md).
 
 Unreal's x is east and y is south. Height zero is the village water level.
 
@@ -37,7 +38,6 @@ The survey has one height every 4.2 m, which looks too smooth up close. The terr
 ## Known limits
 
 - Rock texture stretches on the steepest cliffs. The game hides this with cliff models, which belong to a later layer.
-- There is a dry gap at the falls upstream, where two water levels meet.
 - The backdrop has no added erosion, so it looks smoother than the main area.
 - There are no trees yet. The survey holds the position of every game tree for later.
 

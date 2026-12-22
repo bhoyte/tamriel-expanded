@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 import urllib.request
 
 from engine.adapters.skyrim import ROOT
@@ -50,9 +51,15 @@ class Editor:
 
     def tool(self, toolset, name, **arguments):
         """Content blocks of a toolset call. Raises if the editor reports an error."""
-        result = self.call("tools/call", {"name": "call_tool", "arguments": {"toolset_name": toolset, "tool_name": name, "arguments": arguments}})
+        for wait in (3, 5, 10, 15, 25, 0):
+            result = self.call("tools/call", {"name": "call_tool", "arguments": {"toolset_name": toolset, "tool_name": name, "arguments": arguments}})
+            text = result["content"][0].get("text", "") if result.get("isError") else ""
+            # The editor refuses calls, without running them, while it compiles or saves.
+            if not (wait and text.startswith("Not run:")):
+                break
+            time.sleep(wait)
         if result.get("isError"):
-            raise RuntimeError(result["content"][0].get("text", "")[:3000])
+            raise RuntimeError(text[:3000])
         return result["content"]
 
     def python(self, code, **values):
@@ -136,21 +143,6 @@ for name, value in settings.items():
 report
 """
 
-WATER = """
-actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-plane = unreal.load_asset('/Engine/BasicShapes/Plane')
-stuff = unreal.load_asset(material)
-for x, y, level in cells:
-    a = actors.spawn_actor_from_object(plane, unreal.Vector((x + size / 2) * 100, (y + size / 2) * 100, level * 100))
-    a.set_actor_scale3d(unreal.Vector(size, size, 1))
-    a.static_mesh_component.set_material(0, stuff)
-    a.static_mesh_component.set_editor_property('cast_shadow', False)
-    a.set_actor_enable_collision(False)
-    a.set_actor_label('RW_PreviewWater')
-    a.set_folder_path(folder + '/PreviewWater')
-len(cells)
-"""
-
 CAMERA = """
 actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 eye, aim = unreal.Vector(*eye), unreal.Vector(*aim)
@@ -173,7 +165,7 @@ unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
 """
 
 
-def run(city, parts=("land", "far", "sky", "water")):
+def run(city, parts=("land", "far", "sky")):
     from engine.schema import load_yaml
 
     spec = load_yaml(ROOT / "cities" / city / "city.yaml")
@@ -183,7 +175,6 @@ def run(city, parts=("land", "far", "sky", "water")):
     editor = Editor()
     print("actors kept", editor.python(OPEN, level=cfg["level"], folder=FOLDER))
     print("material", editor.python(MATERIAL, copy=cfg["material_copy"], parent=cfg["material"], colours=cfg["material_colours"], numbers=cfg["material_numbers"]))
-    editor.python(MATERIAL, copy=cfg["water_copy"], parent=cfg["preview_water"], colours={}, numbers=cfg["water_settings"])
     main, far = plan["main"], plan["far"]
     quads = main["vertices"] - 1
     shared = dict(files=files, folder=FOLDER, material=cfg["material_copy"], infos=cfg["layer_infos"])
@@ -199,8 +190,6 @@ def run(city, parts=("land", "far", "sky", "water")):
             centre=[100 * (far["west_m"] + far["size_m"][0] / 2), 100 * (far["north_m"] + far["size_m"][1] / 2), 100 * far["centre_z_m"]],
             scale=[100 * v for v in far["quad_m"]] + [far["scale_z"]],
             paints={"Grass": "far_Grass.png", "Rock": "far_Rock.png"}))
-    if "water" in parts:
-        print("water", editor.python(WATER, folder=FOLDER, material=cfg["water_copy"], size=plan["water"]["size_m"], cells=plan["water"]["cells"]))
     if "sky" in parts:
         print("sky", editor.python(SKY, folder=FOLDER, blueprint=cfg["sky"], settings=cfg["sky_settings"]))
     look = cfg["look"]

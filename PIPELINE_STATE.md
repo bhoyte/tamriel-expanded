@@ -27,9 +27,14 @@
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
 - `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 59 historical or engineering comparisons and 29 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
-### Base terrain (Layer 1) · proposed, waiting for the user to approve the frame
+### Visible water (part of Layer 2) · proposed, waiting for the user to approve the look
 
-- [Terrain notes](cities/riverwood/terrain.md) · [Lit frame](pipeline/cities/riverwood/landscape/L1_look.png). Real UE landscape in `/Game/Riverwood/Maps/L_Riverwood`, with a surveyed backdrop, sky and placeholder water. Landmarks stay within 0.24 m of the survey. `Main` is unchanged.
+- [Water notes](cities/riverwood/water.md) · [Falls](pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](pipeline/cities/riverwood/water/L2_village.png). Pools match the game's levels, with three falls, a side stream and the upstream lake. Run `python -m engine.water riverwood`, then `python -m engine.unreal_water riverwood`.
+- The Layer 2 gate also needs seasonal supply, flood, mill drive, water quality and crossing evidence. Approving the look does not close it.
+
+### Base terrain (Layer 1) · approved by the user on 22 December 2026
+
+- [Terrain notes](cities/riverwood/terrain.md) · [Lit frame](pipeline/cities/riverwood/landscape/L1_look.png). Real UE landscape in `/Game/Riverwood/Maps/L_Riverwood`, with a surveyed backdrop and sky. Landmarks stay within 0.24 m of the survey. `Main` is unchanged.
 - Gaea's command-line builder needs Professional Edition, so erosion runs in `engine/terrain.py`. Added relief is visual detail, not survey.
 - About 940 m of the pack trail runs inside the outer boxes of rock and cliff pieces. Check it against real cliff shapes before building.
 

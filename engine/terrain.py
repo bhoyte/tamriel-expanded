@@ -71,9 +71,9 @@ def receivers(z, step, rng=None):
 
 
 def drainage(to, area):
-    """Upstream total at every cell, by pointer doubling. Receivers must form trees."""
+    """Upstream total of `area` (one value or one per cell) at every cell. Receivers must form trees."""
     size = to.size
-    total = np.full(size, float(area))
+    total = np.broadcast_to(np.asarray(area, float), size).copy()
     jump = np.where(to == np.arange(size), size, to)
     for _ in range(64):
         live = jump < size
@@ -318,20 +318,10 @@ def run(city):
     Image.fromarray(stored(far, cfg["backdrop"]["centre_z_m"], cfg["backdrop"]["scale_z"])).save(out / "far_height.png")
     Image.fromarray(rock).save(out / "far_Rock.png")
     Image.fromarray(255 - rock).save(out / "far_Grass.png")
-    # Flat preview water, one level per game cell that holds open water.
-    ponds = []
-    tile = sk.CELL * s.factor
-    for (a, b), cell in s.cells.items():
-        level = (cell["xclw_raw_gu"] - s.datum) * s.factor
-        x, y = a * tile - g["origin"][0], g["origin"][1] - (b + 1) * tile
-        i, j, k = (round(v / g["step"]) for v in (y, x, tile))
-        if abs(level) < 1e4 and s.plot["wet"][i : i + k, j : j + k].mean() > 0.002:
-            ponds.append([float(a * tile), float(-(b + 1) * tile), float(level)])
     # Unreal centimetres: x east, y south, z above the village water level.
     data = dict(
         **report,
         paint_share={k: float(v.mean() / 255) for k, v in g["paint"].items()},
-        water=dict(size_m=tile, cells=ponds),
         main=dict(west_m=float(g["origin"][0]), north_m=float(-g["origin"][1]), size_m=g["size"], vertices=cfg["vertices"], scale_z=cfg["scale_z"], centre_z_m=cfg["centre_z_m"]),
         far=dict(west_m=float(origin[0]), north_m=float(-origin[1]), size_m=size.tolist(), quad_m=step.tolist(), components=cfg["backdrop"]["components"], scale_z=cfg["backdrop"]["scale_z"], centre_z_m=cfg["backdrop"]["centre_z_m"], range_m=[float(far.min()), float(far.max())]),
     )
@@ -366,4 +356,4 @@ def draw(s, g, out):
 
 if __name__ == "__main__":
     _, result, _ = run(sys.argv[1])
-    print(json.dumps({k: v for k, v in result.items() if k not in ("landmarks", "water")}, indent=1))
+    print(json.dumps({k: v for k, v in result.items() if k != "landmarks"}, indent=1))

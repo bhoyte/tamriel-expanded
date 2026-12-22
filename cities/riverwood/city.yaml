@@ -774,6 +774,38 @@ woodland:
     c6: [1.10, 2015, 2020]
     c9: [2.88, 2008, 2014]
 
+# Visible water. Levels come from the game. Speeds and depths of falling water are for the camera.
+water_surface:
+  falls:                               # Lips read from the terrain at the game's waterfall markers. x east, y south, metres
+    - {name: upper, lip_m: 130, span_m: [1770, 1890], toward: east}
+    - {name: middle, lip_m: 264, span_m: [1660, 1780], toward: east}
+    - {name: lower, lip_m: 1077, span_m: [920, 1050], toward: north}
+  lead_m: 12
+  reach_m: 60
+  fall_speed_m_s: 4
+  ragged_m: 9
+  seed: 31
+  smallest_lake_m2: 3000
+  film_m: 0.45
+  side_stream:                         # Follows the game's thin falls and creek markers
+    line_m: [[617, 1276], [623, 1278], [631, 1281], [633, 1283], [637, 1284.5], [667, 1291], [703, 1289], [727, 1303]]
+    half_width_m: 2.6
+    depth_m: 0.35
+  pool_m: [657, 1451]                  # Beside the mill wheel
+  levels_at_m: {upper: [60, 1870], middle: [200, 1745], mill arm: [650, 1450], bridge: [790, 1300], lower: [1000, 1000]}
+  pool_speed_m_s: 0.6
+  foam_reach_m: 14
+  rapid_radius_m: 7
+  unreal:
+    material: /Game/Riverwood/Materials/M_Riverwood_Water
+    meshes: /Game/Riverwood/Meshes
+    textures: {waves: /Game/Runic_Forest/Textures/T_water/T_wave_N, spots: /Game/UltraDynamicSky/Textures/Sky/Caustic_Pattern, spots_type: COLOR}
+    numbers: {FoamAmount: 0.95, RippleStrength: 1.1, Roughness: 0.08}
+    per_metre: {Scatter: [0.02, 0.026, 0.024], Absorb: [0.70, 0.50, 0.55]}   # Dark, slightly green mountain water
+    looks:
+      village: {eye_m: [560, 1640, 34], aim_m: [700, 1390, 0], view_deg: 65}
+      falls: {eye_m: [345, 1650, 14], aim_m: [262, 1716, 6], view_deg: 60}
+
 # 4. TERRAIN EXTRACTION. The survey includes context beyond the proposed settlement.
 terrain:
   worldspace: "Tamriel"
@@ -865,9 +897,6 @@ terrain:
       sky: /Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky
       look: {eye_m: [250, 2010, 180], aim_m: [760, 1420, 10], view_deg: 65}   # x east, y south
       sky_settings: {time_of_day: 1430.0, cloud_coverage: 3.0}
-      preview_water: /Game/Runic_Forest/Materials/MI_water_02   # Placeholder. Water belongs to Layer 2.
-      water_copy: /Game/Riverwood/Materials/MI_Riverwood_PreviewWater
-      water_settings: {Opacity: 0.97, Roughness: 0.08}
   gaea_cli: "C:/Program Files/QuadSpinner/Gaea 3/Gaea.Swarm.exe"
   use_ue_landscape: true              # Real UE5 Landscape (never bare smooth static mesh)
   preserve_fab_pbr: true              # Zero flat-color untextured material overrides
@@ -889,10 +918,10 @@ assets:
 # 6. THREE-PART LAYER GATES (data + check + lit UE5 MCP look_frame required for approval)
 gates:
   L1_base_terrain:
-    status: "proposed"
-    data_ok: false
-    check_ok: false
-    look_frame: ""
+    status: "approved_by_user"      # 2026-12-22, from the lit frame
+    data_ok: true
+    check_ok: true
+    look_frame: "pipeline/cities/riverwood/landscape/L1_look.png"
   L2_water_and_resources:
     status: "proposed"
     data_ok: false
