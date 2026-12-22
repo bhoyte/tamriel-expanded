@@ -367,6 +367,61 @@ northern_freight:
     turnaround_min: 60
     charge_days: [2, 3, 4]
 
+fieldwork:
+  stage_index: 0
+  workdays:
+    split: [7, 8, 9, 14, 15, 16, 17]
+    continuous: [11, 12, 13, 14, 15, 16, 17]
+    lighter: [7, 8, 9, 10, 14, 15, 16, 17]
+  lighter_hay_kg: 30
+  stagger_min: 10
+  hire_d: 3.1
+  animal_kg: 500
+  tack_kg: 20
+  pitch_m: 3.5
+  string_sizes: [4, 8]
+  hay_density_kg_m3: [53, 70, 100]
+  pack_volume_m3: 0.60
+  dense_bulk_kg_m3: 400
+  stack_height_m: 1.6
+  stack_use: 0.70
+  # Lower-left east/north offsets from yard centre, then width and depth.
+  zones:
+    hay: [-8, 2, 6, 6]
+    goods: [3, 2, 5, 6]
+    receiving: [-2, 2, 5, 6]
+    lane: [-8, -2, 16, 4]
+    ties: [-8, -6, 16, 4]
+    service: [-8, -8, 16, 2]
+  tie_spacing_m: 2
+  bridge_crown_pct: 2
+  street_end: "0001CD89"
+  trader: "0001341F"
+  unload_level_m: 3.6
+  yard_grade_pct: 1
+  trail_cross_pct: 5
+  transition_m: 10
+  runoff:
+    reach_m: 20
+    rain_mm_h: [25, 50]
+    coefficient: 0.5
+    drain_width_m: 0.45
+    flow_depth_m: 0.25
+    velocity_m_s: 0.7
+    blockage: 0.5
+    relief_width_m: 1.10
+    outlet_reach_m: 6
+    invert_depth_m: 0.45
+    outlet_grade_pct: 2
+  homes:
+    candidates: [[96, 6], [121, 23], [88, 39], [67, 58]]
+    path_width_m: 2
+    max_path_pct: 15
+    flood_screen_m: 3
+    floor_freeboard_m: 0.5
+    feature_buffer_m: 2
+    protect: [CraftingBlack, CraftingTanning, SignRiverwood, Stonewall, WalkwayCWall, WalkwayCEnt, WoodChopping, Farmhouse04Walkway, Farmhouse02Walkway, RockM, RockL]
+
 access_options:
   # Counts in new_home_roles order. Keep every occupied premise and named member.
   stages:

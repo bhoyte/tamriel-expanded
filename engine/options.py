@@ -31,7 +31,7 @@ def audit_strip(strip, H, z, origin, step, tier):
     )
 
 
-def bound_hits(s, points, margin=0):
+def bound_hits(s, points, margin=0, *, prefixes=None):
     tree = cKDTree(points)
     hits = []
     for r in s.plot["regional_context"][0]:
@@ -39,7 +39,7 @@ def bound_hits(s, points, margin=0):
             r["disabled"]
             or r["enable_parent"]
             or not r.get("bounds_gu")
-            or not r["name"].startswith(
+            or not r["name"].startswith(prefixes or
                 (
                     "Farm",
                     "WRHouse",
@@ -202,6 +202,7 @@ def routes(s, base):
         row["bounds"] = bound_hits(s, xy, clear / 2)
         row["audit"] = audit_strip(strip, H, z, origin, step, tier)
         if key == "pack":
+            s.plot["pack_trace"] = trace
             cart_curve = {
                 **cfg,
                 "grade_change_pct_m": spec["northern_freight"]["grade_change_pct_m"],
@@ -243,7 +244,7 @@ def routes(s, base):
     return pad, output
 
 
-def dispatch(kg, lower, upper, rounds):
+def dispatch(kg, lower, upper, rounds, *, workdays=None):
     """Deliver equal portions of each cargo class, never forwarding unreceived goods."""
     mixed = sum(v for k, v in kg.items() if k != "hay")
     masses = (mixed, kg["hay"])
@@ -261,9 +262,15 @@ def dispatch(kg, lower, upper, rounds):
     active = set()
     peak = 0
     ready.sort()
+    if workdays is not None and len(workdays)!=math.ceil(len(ready)/rounds):
+        raise ValueError("Wrong number of carrier days")
     for i in range(0, len(ready), rounds):
         batch = ready[i : i + rounds]
         date = max(batch[-1][0], max(active, default=0) + 1)
+        if workdays is not None:
+            if workdays[i//rounds]-1<date:
+                raise ValueError("Carrier scheduled before freight is ready")
+            date=workdays[i//rounds]-1
         active.add(date)
         stock = sum(
             masses[j]
@@ -318,7 +325,7 @@ def carriage(spec, row, traffic, key, route, rounds=None, *, startup=False):
     c = cfg["carrier"]
     lower = traffic["payload_kg"], traffic["hay_payload_kg"]
     upper = c["dense_kg"], c["hay_kg"]
-    turn = dispatch(lot["kg"], lower, upper, per_day)
+    turn = dispatch(lot["kg"], lower, upper, per_day, workdays=None if startup else cfg.get("workdays"))
     if turn["lower_loads"] != lot["loads"]:
         raise ValueError("Lost a valley delivery")
     opened = 365 - traffic["bulk_closed_days"]

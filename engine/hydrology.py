@@ -607,7 +607,7 @@ def collection(s, walks, assigned, sites):
     return out
 
 
-def distribution(s):
+def distribution(s, *, trial_sites=None, exclusions=None):
     spec = s.spec
     w = spec["infrastructure"]["water"]
     cfg = w["distribution"]
@@ -626,6 +626,10 @@ def distribution(s):
     if not layout["dry_screen_pass"]:
         raise ValueError("Unable to reproduce occupied sites")
     hull, available, street, protected = plan["masks"]
+    if trial_sites is not None:
+        layout["sites"] = trial_sites
+    if exclusions is not None:
+        protected = protected | exclusions
     y, x = np.indices(hull.shape)
     xy_grid = np.stack([x, y], axis=2)
     basis = np.asarray(layout["basis"])
@@ -722,6 +726,8 @@ def distribution(s):
         pipe_z <= tank["min_level_m"]
     )
     allowed &= ~np.pad(np.logical_or.reduce(sites), pad)
+    if exclusions is not None:
+        allowed &= ~np.pad(exclusions, pad)
     start = (
         np.rint((tank_site - origin) @ basis * s.factor - low).astype(int)[::-1] + pad
     )

@@ -132,7 +132,7 @@ def fit(seed, terrain, obstacle, origin, step, start_z, end_z, cfg, tangent):
     return state[:, :2]
 
 
-def profile(distance, edge_step, ground, ends, cap, cfg, *, peak_only=False):
+def profile(distance, edge_step, ground, ends, cap, cfg, *, peak_only=False, crossfall=None, tie_grades=None):
     """Minimize absolute earthwork and worst departure with hard grade and rest limits."""
     n = len(distance)
     # Equal rest spacing includes the first and last pulls.
@@ -147,7 +147,10 @@ def profile(distance, edge_step, ground, ends, cap, cfg, *, peak_only=False):
         else np.zeros(n - 1, bool)
     )
     step = np.diff(distance)
-    bound = np.where(rest, cfg["rest_grade_pct"], cap) / 100 * edge_step
+    limits = np.where(rest, cfg["rest_grade_pct"], cap) / 100
+    bound = limits * edge_step
+    if crossfall is not None:
+        ground = ground - crossfall
     if bound.sum() + 1e-8 < abs(ends[1] - ends[0]):
         return None, centers, float(bound.sum())
     # Unknowns are station elevations, centreline absolute errors, maximum edge error.
@@ -174,7 +177,12 @@ def profile(distance, edge_step, ground, ends, cap, cfg, *, peak_only=False):
         rhs.extend(r)
 
     for sign in (-1, 1):
-        add(sign * diff, bound)
+        if crossfall is None:
+            add(sign * diff, bound)
+        else:
+            # The rest limit controls the centreline. Keep both edges under the travel cap.
+            allowance = cap/100 * edge_step - (sign*np.diff(crossfall,axis=0)).max(axis=1)
+            add(sign * diff, np.minimum(allowance, bound))
         add(sign * change, np.diff(mid) * cfg["grade_change_pct_m"] / 100)
         add(sign * eye, sign * ground[:, ground.shape[1] // 2], -eye)
         add(sign * eye, (sign * ground).min(axis=1), peak=-1)
@@ -184,6 +192,10 @@ def profile(distance, edge_step, ground, ends, cap, cfg, *, peak_only=False):
         + [(ends[1], ends[1])]
         + [(0, None)] * (n + 1)
     )
+    if tie_grades is not None:
+        a = ends[0] + step[0]*tie_grades[0]
+        b = ends[1] - step[-1]*tie_grades[1]
+        bounds[1],bounds[n-2]=(a,a),(b,b)
     res = linprog(
         np.r_[np.zeros(n), np.full(n, 0 if peak_only else 1), n * 0.5],
         A_ub=sparse.vstack(rows),
