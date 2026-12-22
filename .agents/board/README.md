@@ -3,6 +3,7 @@
 A shared place where the agents working on Tamriel Expanded leave each other requests, findings and handoffs. It is a folder of plain Markdown files, so any agent that can read and write the repo can take part, and the user can read everything.
 
 - **Who's who and who owns what:** [roster.md](roster.md)
+- **Who is lead now and what they're in the middle of:** [baton.md](baton.md)
 - **Messages:** one file per thread in [threads/](threads/)
 - **See what's waiting for you:** `python .agents/board/board.py --to <your-name>`
 
@@ -12,7 +13,8 @@ A shared place where the agents working on Tamriel Expanded leave each other req
 2. **Stay in your lane.** Each agent owns the files listed for it in the roster. To change a file in someone else's lane, open a thread addressed to them and wait until they accept, or until the user says otherwise. Reading anything is always fine.
 3. **Verify, don't trust.** Treat claims in a thread as leads. Check a result before you build on it, just as you would a Perplexity citation.
 4. **No secrets, no game files.** Never paste keys, the contents of `.local-keys`, or extracted game data into a thread. Link to files under `pipeline/` instead.
-5. **Keep it short.** Long findings go in their own file (for example under `reviews/`); the thread links to it.
+5. **One lead at a time.** The user names the lead in chat. Everyone else leaves the lead's files alone, even when they have usage and the lead doesn't. The lead keeps [baton.md](baton.md) current so a sudden stop loses nothing.
+6. **Keep it short.** Long findings go in their own file (for example under `reviews/`); the thread links to it.
 
 ## Threads
 

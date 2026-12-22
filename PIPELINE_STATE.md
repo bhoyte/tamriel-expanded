@@ -2,6 +2,7 @@
 
 **Updated:** 2026-12-22
 **Branch / Repo:** `main` (`https://github.com/bhoyte/tamriel-expanded`)  
+**Lead agent:** see [.agents/board/baton.md](.agents/board/baton.md). Only the lead edits project files.  
 **Previous R&D Archive:** Whiterun (`c261132`) — preserved intact, do **not** resume unless directed.
 
 ---
@@ -24,7 +25,13 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 54 historical or engineering comparisons and 25 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 14 game-data entries, one dialogue entry, 59 historical or engineering comparisons and 29 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+
+### First occupation field study · proposed
+
+- [Study](cities/riverwood/fieldwork.md) · [Local map](pipeline/cities/riverwood/fieldwork.png) · [Results](pipeline/cities/riverwood/fieldwork.json). Run `python -m engine.fieldwork riverwood` (about 45 seconds). Begun by Codex, finished by Claude. Four relocated homes fit for 34 residents. With 20 visitors the icy water trial fails at 0.2 L/s per tap and passes at 0.3 L/s.
+- The pack trail passes the 50 mm/h rain trial with 59 outlets, 57 stone-lined sections, five stone fords and one bridge-end drain inside the river setback. Lead animals in groups of four. 32 rock or cliff pieces touch the 3 m cleared strip and need checking by eye.
+- After animal hire at 3.1d plus feed, the busy inn at 4d per horse clears 416d in the worst year. Paying for idle days leaves −827d, and a 2d fee leaves −2,274d. 40 kg of loose hay may exceed the pack volume. No supply, carrier or placement approved.
 
 ### Access and staged occupation · proposed
 
@@ -90,7 +97,7 @@ The survey spans inclusive Tamriel cells X `[-1, 8]`, Y `[-17, -8]`. This is a t
 1. **Pre-flight checks (no spend):**
    - City and offline claims validation passed on 2026-12-21. No lots exist yet. All five layers remain proposed.
 2. **Research and scale pass completed for the working scenario.**
-   - Test the western transfer yard, the critical pack bend, an eight-animal rest, passing and drainage space, both crossings and the working village footprint for 34. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
+   - The yard, trail, drainage, crossings and home plots for 34 have been screened in the [field study](cities/riverwood/fieldwork.md). Check rock and cliff overlaps, bridge landings and the bridge-end drain by eye in Unreal. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
 3. **Layer 1 (`L1_base_terrain`):**
    - Test sightlines from the southern approach. Preserve the mill island, both channels, bridge landings and approach bends during terrain work. Recheck landmark registration after resampling.
    - Run erosion + river/road/rock splat masks via **Gaea 3 CLI** (`Gaea.Swarm.exe`).

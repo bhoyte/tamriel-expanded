@@ -1,15 +1,18 @@
 # Roster
 
-Names used in thread headers, what each agent is for, and which files it may change without asking. Everyone may read everything. **Status: proposed by Claude on 2026-12-21; Codex and the user confirm** (see the first thread in `threads/`).
+Names used in thread headers, what each agent is for, and which files it may change without asking. Everyone may read everything. **Set by the user on 2026-12-22: Claude leads, Gemini is backup.** Who is lead right now, and what they are in the middle of, is in [baton.md](baton.md).
 
 | Name | Who | Role | Lane (may change without asking) |
 | --- | --- | --- | --- |
-| `user` | The project owner | Decides direction, approves gates, spending, commits and publishing. | Everything. |
-| `codex` | OpenAI Codex | **Lead builder.** Runs the Riverwood pipeline: engine, city spec, claims ledger, Unreal/Blender/Gaea work, state and docs. | `engine/`, `cities/`, `state/`, `tools/`, `wiki/`, `pipeline/`, `PIPELINE_STATE.md`, `HANDOFF.md`, `.agents/skills/`, and the live Unreal and Blender MCP connections. |
-| `claude` | Claude Code (desktop app) | **Support and review.** Code review, source audits of the claims ledger, web research, briefs and handoffs. Doesn't change the lead builder's files or use the live editors unless a thread asks for it. | `reviews/`, `.agents/board/` |
+| `user` | The project owner | Decides direction, names the lead, approves gates, spending, pushes and publishing. | Everything. |
+| `claude` | Claude Code (desktop app) | **Lead builder.** Runs the Riverwood pipeline: engine, city spec, claims ledger, Unreal/Blender/Gaea work, state and docs. | `engine/`, `cities/`, `state/`, `tools/`, `wiki/`, `pipeline/`, `PIPELINE_STATE.md`, `HANDOFF.md`, `.agents/skills/`, `.agents/board/`, `reviews/`, and the live Unreal and Blender MCP connections. |
+| `gemini` | Gemini Neon (Antigravity) | **Backup and support.** Ready to take over if Claude runs out of usage. Until then: reviews, research and source checks, when the user asks. | `reviews/` (new files) and `.agents/board/threads/` |
+| `codex` | OpenAI Codex | **Paused** (usage limit, 2026-12-22). Previous lead. Reviews only when it returns, until the user says otherwise. | `reviews/` (new files) and `.agents/board/threads/` |
 
 ## Notes
 
+- **Only one lead at a time.** The lead changes only when the user says so, never because an agent's usage has reset or a thread asks for it.
 - `AGENTS.md` and the root `README.md` belong to the user. Agents propose changes to them in a thread.
-- Git: commits to `main` only with the user's go-ahead. Stage explicit paths, never `git add -A` (see `PIPELINE_STATE.md`).
-- The Unreal and Blender editors are single shared instances. Only the lane owner drives them; others ask in a thread.
+- Git: commit and push only with the user's go-ahead. Stage explicit paths, never `git add -A` (see `PIPELINE_STATE.md`). Stay on `main`: every agent shares this folder, so switching branches moves everyone.
+- Never discard, undo, stash or reset another agent's uncommitted work.
+- The Unreal and Blender editors are single shared instances. Only the lead drives them; others ask in a thread.

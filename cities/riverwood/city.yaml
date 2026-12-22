@@ -413,6 +413,13 @@ fieldwork:
     outlet_reach_m: 6
     invert_depth_m: 0.45
     outlet_grade_pct: 2
+    max_outlet_m: 20
+    bank_outlet_m: 30
+    outlet_clear_m: 1
+    max_trench_m: 1.2
+    manning_n: 0.04
+    min_drain_grade_pct: 0.5
+    earth_speed_m_s: 1.2
   homes:
     candidates: [[96, 6], [121, 23], [88, 39], [67, 58]]
     path_width_m: 2

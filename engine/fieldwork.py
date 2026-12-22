@@ -1,4 +1,5 @@
 """First occupation. Screen connected geometry and operations on extracted ground."""
+import heapq
 import json
 import math
 import sys
@@ -109,6 +110,29 @@ def storm(area,c):
     return [float(area*c["coefficient"]*rain/3600) for rain in c["rain_mm_h"]]
 
 
+def spill_surface(z, water, lift=1e-4):
+    """Fill closed hollows to their spill level, with a tiny slope toward the way out.
+
+    Storage in the hollows is ignored, so catchments err on the wet side.
+    """
+    level = z.astype(float).copy()
+    seen = water.copy()
+    seen[[0, -1]] = True
+    seen[:, [0, -1]] = True
+    queue = [(level[i, j], i, j) for i, j in np.argwhere(seen).tolist()]
+    heapq.heapify(queue)
+    rows, cols = z.shape
+    while queue:
+        h, i, j = heapq.heappop(queue)
+        for u in range(max(0, i - 1), min(rows, i + 2)):
+            for v in range(max(0, j - 1), min(cols, j + 2)):
+                if not seen[u, v]:
+                    seen[u, v] = True
+                    level[u, v] = max(level[u, v], h + lift)
+                    heapq.heappush(queue, (level[u, v], u, v))
+    return level
+
+
 def intercept(z,hit,step,water):
     """Follow steepest native descent to the first trail cell. Flats and sinks stop."""
     acc=np.ones(z.shape,dtype=np.int64)
@@ -145,10 +169,11 @@ def runoff(s,c):
     col=np.flatnonzero((x>=xy[:,0].min()-300)&(x<=xy[:,0].max()+300))
     row=np.flatnonzero((y>=xy[:,1].min()-300)&(y<=xy[:,1].max()+300))
     window=np.ix_(row,col)
+    s.plot["spill"]=spill_surface(z,wet<=0)
     pts=np.stack(np.meshgrid(x[col],y[row]),axis=2)
     dist,ix=cKDTree(xy).query(pts)
     hit=dist<=step/np.sqrt(2)
-    area,boundary=intercept(z[window],hit,step,wet[window]==0)
+    area,boundary=intercept(s.plot["spill"][window],hit,step,wet[window]==0)
     bins=(D[ix[hit]]/c["reach_m"]).astype(int)
     total=np.bincount(bins,weights=area)
     cap=1000*c["drain_width_m"]*c["flow_depth_m"]*c["velocity_m_s"]*(1-c["blockage"])
@@ -169,6 +194,171 @@ def runoff(s,c):
     return dict(cap_lps=cap,segments=segments,worst=max(segments,key=lambda r:r["area_m2"]),
         no_outlet=sum(seg["best_daylight_m"]<=0 for seg in segments),wide_cap_lps=wide,
         overloads=[sum(seg["peak_lps"][k]>cap for seg in segments) for k in range(len(c["rain_mm_h"]))])
+
+
+def descend(z, start, stop):
+    """Follow the steepest native descent from one grid cell. Return the last cell and why it ended."""
+    i, j = start
+    for _ in range(z.size):
+        if stop[i, j]:
+            return (i, j), "hit"
+        if i in (0, z.shape[0] - 1) or j in (0, z.shape[1] - 1):
+            return (i, j), "edge"
+        near = z[i - 1 : i + 2, j - 1 : j + 2]
+        fall = (z[i, j] - near) / np.array(
+            [[2**0.5, 1, 2**0.5], [1, np.inf, 1], [2**0.5, 1, 2**0.5]]
+        )
+        k = int(fall.argmax())
+        if fall.flat[k] <= 0:
+            return (i, j), "hollow"
+        i, j = i + k // 3 - 1, j + k % 3 - 1
+    raise ValueError("Descent did not end")
+
+
+def accumulate(own, target):
+    """Add each section's flow to the section it feeds. A loop means the drains cannot work."""
+    total = np.array(own, float)
+    waiting = np.bincount([t for t in target if t is not None], minlength=len(own))
+    ready = [i for i in range(len(own)) if not waiting[i]]
+    done = 0
+    while ready:
+        i = ready.pop()
+        done += 1
+        j = target[i]
+        if j is not None:
+            total[j] += total[i]
+            waiting[j] -= 1
+            if not waiting[j]:
+                ready.append(j)
+    if done != len(own):
+        raise ValueError("Drain sections feed each other")
+    return total
+
+
+def drain_network(s, c, drains):
+    """Find an outlet or a downhill neighbour for every section, then add up shared flow."""
+    origin, z, step, obstacle, _, wet, _ = s.plot["haul_surface"]
+    D, xy, *_ = s.plot["pack_trace"]
+    profile = s.plot["tread"][0]
+    side = s.plot["pack_trace"][4][:, -1] - xy
+    side /= f.norm(side)[:, None]
+    n = len(drains["segments"])
+    section = np.minimum((D / c["reach_m"]).astype(int), n - 1)
+    tree = cKDTree(xy)
+    cells = np.stack(
+        np.meshgrid(
+            origin[0] + np.arange(z.shape[1]) * step,
+            origin[1] - np.arange(z.shape[0]) * step,
+        ),
+        axis=2,
+    )
+    gap, near = tree.query(cells)
+    trail_cells = gap <= step / 2**0.5
+    stop = trail_cells | (wet <= 0)
+    half = s.spec["access_options"]["routes"]["pack"]["width_m"] / 2
+    level = np.array([profile[section == i].mean() for i in range(n)])
+
+    def outlet(i, longest, setback):
+        """Shortest drain from section i to open ground, or None."""
+        reach = np.arange(1, longest + 1.0)
+        fall = c["invert_depth_m"] + reach * c["outlet_grade_pct"] / 100
+        best = None
+        for k in np.flatnonzero(section == i):
+            for sign in (-1, 1):
+                line = xy[k] + sign * side[k] * (half + reach)[:, None]
+                bed = profile[k] - fall
+                ground = f.sample(z, origin, step, line)[0]
+                open_air = np.flatnonzero(bed > ground)
+                if not len(open_air):
+                    continue
+                m = open_air[0]
+                trench = float(max(0, (ground[: m + 1] - bed[: m + 1]).max()))
+                if trench > c["max_trench_m"]:
+                    continue
+                if best is not None and (reach[m], trench) >= best[:2]:
+                    continue
+                # An outlet may not cross another part of the trail or a protected area.
+                other = tree.query_ball_point(line[: m + 1], half + c["outlet_clear_m"])
+                if any(np.any(abs(D[o] - D[k]) > c["reach_m"]) for o in other if o):
+                    continue
+                if setback and f.sample(obstacle, origin, step, line[m : m + 1])[0][0] < 0:
+                    continue
+                cell = tuple(
+                    np.rint([(origin[1] - line[m][1]) / step, (line[m][0] - origin[0]) / step]).astype(int)
+                )
+                last, why = descend(s.plot["spill"], cell, stop & ~(trail_cells & (section[near] == i)))
+                to = None
+                if why == "hit" and trail_cells[last]:
+                    to, why = int(section[near[last]]), "trail"
+                    # Water returned to an equal or higher leg would pool or circle.
+                    if level[to] >= level[i]:
+                        continue
+                elif why == "hit":
+                    why = "river"
+                uphill = f.sample(z, origin, step, (xy[k] - sign * side[k] * 3)[None])[0][0]
+                best = (reach[m], trench, k, bool(uphill > profile[k]), line[m], to, why)
+        return best
+
+    rows = []
+    for i in range(n):
+        row = dict(start_m=float(i * c["reach_m"]), area_m2=drains["segments"][i]["area_m2"], bank_drain=False)
+        best = outlet(i, c["max_outlet_m"], True)
+        if best is None:
+            # The drain runs on to a lower neighbour. At a low point it needs its own route to the river bank.
+            lower = [q for q in (i - 1, i + 1) if 0 <= q < n]
+            q = lower[int(np.argmin(level[lower]))]
+            if level[q] < level[i]:
+                rows.append({**row, "outlet": None, "to": q, "ends": "carried"})
+                continue
+            best = outlet(i, c["bank_outlet_m"], False)
+            row["bank_drain"] = best is not None
+        if best is None:
+            rows.append({**row, "outlet": None, "to": None, "ends": "trapped"})
+            continue
+        distance, trench, k, culvert, end, to, why = best
+        row.update(
+            outlet=dict(at_m=float(D[k]), length_m=float(distance), trench_m=trench, crosses_tread=culvert, start_m=xy[k].tolist(), end_m=end.tolist()),
+            to=to,
+            ends=why,
+        )
+        rows.append(row)
+    target = [r["to"] for r in rows]
+    peaks = [accumulate([storm(r["area_m2"], c)[k] for r in rows], target) for k in range(len(c["rain_mm_h"]))]
+    # Manning flow on each section's own gradient, with half the depth lost to debris.
+    area = c["drain_width_m"] * c["flow_depth_m"]
+    radius = area / (c["drain_width_m"] + 2 * c["flow_depth_m"])
+    for i, r in enumerate(rows):
+        use = np.flatnonzero(section == i)
+        grade = max(abs(profile[use[-1]] - profile[use[0]]) / max(D[use[-1]] - D[use[0]], 1e-9), c["min_drain_grade_pct"] / 100)
+        speed = radius ** (2 / 3) * grade**0.5 / c["manning_n"]
+        r.update(
+            total_lps=[float(q[i]) for q in peaks],
+            grade_pct=float(grade * 100),
+            full_speed_m_s=float(speed),
+            local_cap_lps=float(1000 * area * speed * (1 - c["blockage"])),
+        )
+        r["lined_width_m"] = float(c["drain_width_m"] * max(1, r["total_lps"][-1] / r["local_cap_lps"]))
+        r["width_needed_m"] = float(c["drain_width_m"] * max(1, r["total_lps"][-1] / min(r["local_cap_lps"], drains["cap_lps"])))
+    placed = [r["outlet"] for r in rows if r["outlet"]]
+    return dict(
+        sections=rows,
+        outlets=len(placed),
+        carried=sum(r["ends"] == "carried" for r in rows),
+        trapped=sum(r["ends"] == "trapped" for r in rows),
+        hollows=sum(r["ends"] == "hollow" for r in rows),
+        returned_to_trail=sum(r["ends"] == "trail" for r in rows),
+        tread_crossings=sum(o["crosses_tread"] for o in placed),
+        longest_outlet_m=max(r["outlet"]["length_m"] for r in rows if r["outlet"] and not r["bank_drain"]) if len(placed) > sum(r["bank_drain"] for r in rows) else 0.0,
+        bank_drains=[r["outlet"] for r in rows if r["bank_drain"]],
+        deepest_trench_m=max((o["trench_m"] for o in placed), default=0.0),
+        peak_lps=[float(q.max()) for q in peaks],
+        overloads=[int(sum(q > drains["cap_lps"])) for q in peaks],
+        wide_overloads=[int(sum(q > drains["wide_cap_lps"])) for q in peaks],
+        lined_overloads=[sum(r["total_lps"][k] > r["local_cap_lps"] for r in rows) for k in range(len(peaks))],
+        widest_lined_m=max(r["lined_width_m"] for r in rows),
+        widest_needed_m=max(r["width_needed_m"] for r in rows),
+        fast_sections=sum(r["full_speed_m_s"] > c["earth_speed_m_s"] for r in rows),
+    )
 
 
 def trail(s,c):
@@ -375,13 +565,128 @@ def street_link(s,c):
         low_m=float(grade.min()+crown.min()),edge_grade_pct=float(max(abs(np.diff(grade))/step)*100),
         cut_m=float(-delta.min()),fill_m=float(delta.max()),bounds=op.bound_hits(s,xy,road["road_width_primary_m"]/2,prefixes=OBSTACLES+("Stonewall",)))
 
-def physical(s,pad,route):
-    cfg=s.spec["fieldwork"]
-    tr=trail(s,cfg)
-    drains=runoff(s,cfg["runoff"])
-    bridge=crossing(s,cfg)
-    street=street_link(s,cfg)
-    yard=yard_plan(s,cfg,pad)
-    hits=op.bound_hits(s,s.plot["pack_trace"][1],s.spec["access_options"]["envelope"]["pack_clear_m"]/2,prefixes=OBSTACLES)
-    return dict(yard=yard,trail=tr,route_length_m=route["run_m"],trail_bounds=hits,runoff=drains,bridge=bridge,street=street,village=village(s))
+def physical(s, pad, route):
+    cfg = s.spec["fieldwork"]
+    treads = trail(s, cfg)
+    rain = runoff(s, cfg["runoff"])
+    return dict(
+        yard=yard_plan(s, cfg, pad),
+        trail=treads,
+        route_length_m=route["run_m"],
+        trail_bounds=op.bound_hits(
+            s,
+            s.plot["pack_trace"][1],
+            s.spec["access_options"]["envelope"]["pack_clear_m"] / 2,
+            prefixes=OBSTACLES,
+        ),
+        runoff=rain,
+        drains=drain_network(s, cfg["runoff"], rain),
+        bridge=crossing(s, cfg),
+        street=street_link(s, cfg),
+        village=village(s),
+    )
 
+
+def run(city):
+    s, folder = f.build(city)
+    base = f.screen(s)
+    pad, roads = op.routes(s, base)
+    district, wood, _ = woodland.run(city, region=s.spec["livelihood"]["region"])
+    garden = food.farmland(district)["garden_ha"]
+    mix = s.spec["access_options"]["stages"][s.spec["fieldwork"]["stage_index"]]
+    s.spec, workers = op.stage(s.spec, mix)
+    data = physical(s, pad, roads["pack"])
+    data["residents"] = s.spec["enlargement"]["target_population"]
+    data["carrier"] = commerce(
+        s.spec, workers, wood, woodland.mill(district), live.network(district),
+        garden, pad, roads["pack"], data["bridge"],
+    )
+    (folder / "fieldwork.json").write_text(
+        json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf8"
+    )
+    draw(s, data, folder)
+    return data
+
+
+def draw(s, data, folder):
+    from matplotlib.collections import LineCollection
+    from matplotlib.colors import LightSource
+    from matplotlib.figure import Figure
+
+    paper, ink, muted, green, red, blue = "#fbfaf4", "#173936", "#47615b", "#007365", "#b43e27", "#1f6f97"
+    fig = Figure(figsize=(15, 9), dpi=130, facecolor=paper)
+
+    def note(x, y, text, size=11, color=ink, bold=False):
+        fig.text(x, y, text, fontsize=size, color=color, weight="bold" if bold else "normal")
+
+    drains = data["drains"]
+    name = s.spec["meta"]["display_name"].upper()
+    note(0.045, 0.94, f"{name}    /    FIRST {data['residents']} RESIDENTS    /    DESIGN TRIAL", 11, green, True)
+    note(0.045, 0.88, "Can the trail stay dry and the new homes fit?", 24, ink, True)
+    origin, z, step, *_ = s.plot["haul_surface"]
+    xy = s.plot["pack_trace"][1]
+    left = fig.add_axes([0.045, 0.13, 0.36, 0.68])
+    lo, hi = xy.min(axis=0) - 45, xy.max(axis=0) + 45
+    x = origin[0] + np.arange(z.shape[1]) * step
+    y = origin[1] - np.arange(z.shape[0]) * step
+    j = np.flatnonzero((x >= lo[0]) & (x <= hi[0]))
+    i = np.flatnonzero((y >= lo[1]) & (y <= hi[1]))
+    part = np.ix_(i, j)
+    shade = LightSource(310, 45).hillshade(z[part], dx=step, dy=step)
+    rgb = np.array([0.80, 0.83, 0.75]) + 0.2 * shade[:, :, None] - 0.1
+    rgb[s.plot["wood"][0][part]] = [0.45, 0.70, 0.80]
+    left.imshow(np.clip(rgb, 0, 1), extent=(x[j[0]], x[j[-1]], y[i[-1]], y[i[0]]))
+    left.plot(*xy.T, color=ink, lw=2.2)
+    placed = [r["outlet"] for r in drains["sections"] if r["outlet"]]
+    left.add_collection(LineCollection([[o["start_m"], o["end_m"]] for o in placed], colors=blue, linewidths=2))
+    D = s.plot["pack_trace"][0]
+    fords = [r for r in drains["sections"] if r["total_lps"][-1] > r["local_cap_lps"]]
+    for r in fords:
+        k = np.searchsorted(D, r["start_m"] + s.spec["fieldwork"]["runoff"]["reach_m"] / 2)
+        left.scatter(*xy[min(k, len(xy) - 1)], s=95, color=red, edgecolor=paper, zorder=5)
+    left.scatter(*xy[0], s=60, color=ink, zorder=6)
+    left.scatter(*xy[-1], s=70, marker="s", color=ink, zorder=6)
+    left.set_axis_off()
+    note(0.045, 0.825, "Pack trail and drains", 14, ink, True)
+    note(0.045, 0.085, "Circle   /   bridge end        Square   /   valley yard        Red   /   stone ford needed        Blue   /   drain outlet", 10.5, muted)
+
+    height, hull, street, _, blocked, pads, taps, _ = s.plot["settlement"]
+    right = fig.add_axes([0.44, 0.36, 0.52, 0.45])
+    plan = np.full((*hull.shape, 3), [0.90, 0.89, 0.83])
+    plan[hull] = [0.82, 0.85, 0.76]
+    plan[blocked] = [0.66, 0.64, 0.58]
+    plan[street] = [0.95, 0.90, 0.76]
+    plan[np.logical_or.reduce(pads)] = [0.0, 0.45, 0.40]
+    right.imshow(plan, origin="lower")
+    right.contour(height, levels=12, colors=ink, linewidths=0.35, alpha=0.3)
+    right.scatter(*np.array(taps).T, color=blue, s=55, zorder=5, edgecolor=paper)
+    for home in data["village"]["houses"]:
+        for key, color in (("street", ink), ("tap_path", blue)):
+            if home[key]:
+                right.plot(*np.array(home[key]["path"]).T, color=color, lw=1.6)
+    right.set_axis_off()
+    note(0.44, 0.825, "Four new homes, footpaths and taps", 14, ink, True)
+    note(0.44, 0.335, "Green   /   homes        Blue   /   taps and water walks        Grey   /   existing features to keep clear", 10.5, muted)
+    split = data["carrier"]["split"]
+    for n, (label, value) in enumerate(
+        [
+            ("Busy inn, 4d per horse", split["high_d"]),
+            ("Same, paying carrier for idle days", split["high_hire_and_idle_d"]),
+            ("Busy inn, 2d per horse", split["normal_d"]),
+        ]
+    ):
+        yy = 0.235 - n * 0.045
+        note(0.44, yy, label, 12)
+        note(0.70, yy, f"{value:+,.0f}d", 13, red if value < 0 else green, True)
+    note(0.44, 0.285, "Worst yearly balance after animal hire", 14, ink, True)
+    note(0.80, 0.285, "Trail drainage", 14, ink, True)
+    for n, line in enumerate(
+        [f"{drains['outlets']} outlets", f"{len(fords)} stone fords", f"{drains['fast_sections']} stone-lined sections"]
+    ):
+        note(0.80, 0.235 - n * 0.045, line, 12)
+    note(0.045, 0.045, "Proposed layout on game terrain. Ground, water supply, riders and carriers are not verified.", 11, red)
+    fig.savefig(folder / "fieldwork.png")
+
+
+if __name__ == "__main__":
+    run(sys.argv[1])
