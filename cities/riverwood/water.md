@@ -1,6 +1,6 @@
 # Riverwood's visible water
 
-**The river, three falls and the upstream lake are in Unreal at the game's own water levels.** Layer 2 stays `proposed`. The look needs the user's approval, and the supply evidence below is still missing.
+**The river, three falls and the upstream lake are in Unreal at the game's water levels, enlarged 2.75 times with the terrain.** Layer 2 stays `proposed`. The look needs the user's approval, and the supply evidence below is still missing.
 
 [Falls](../../pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](../../pipeline/cities/riverwood/water/L2_village.png) · [Map](../../pipeline/cities/riverwood/water/review.png) · [Measurements](../../pipeline/cities/riverwood/water/report.json) · [Settings](city.yaml) · [Water step](../../engine/water.py) · [Unreal step](../../engine/unreal_water.py)
 
@@ -14,7 +14,7 @@
 
 Heights are relative to the pool at the mill and bridge, at 2.75 times the game's size.
 
-- **Pools** stand at the exact game level at all five places checked, including the mill arm and the bridge.
+- **Pools** match the enlarged game level at all five places checked, including the mill arm and the bridge.
 - **Falls** follow the finished ground. All 10 large waterfall markers around these three falls sit on built falling water.
 - **Side stream:** the game places a thin waterfall and creek on the bank opposite the village, starting at about (617, 1276) and joining the river just above the bridge. It is now modelled.
 - **Mill channel:** this is the natural river arm beside the wheel. The separate timber channel in the [hydrology study](hydrology.md) is not built, because the wheel drive is still undecided.
@@ -24,7 +24,7 @@ The approved terrain was not changed.
 
 ## Not evidence
 
-- **The river is far bigger than its catchment.** About 1.7 km² drains to the surveyed intake ([seasonal study](seasonal.md)), enough for only a small stream. The game draws a river about 35 m wide. Do not use this surface to judge mill power or supply.
+- **The river is far bigger than its catchment.** About 1.7 km² drains to the surveyed intake ([seasonal study](seasonal.md)), enough for only a small stream. The river is about 35 m wide here, which is about 13 m at the game's own size. The mismatch exists at both sizes, because the valley was enlarged by the same factor. Do not use this surface to judge mill power or supply.
 - Flow direction, speed, ripples and foam are for the camera. Flow follows the wet channel, but its speed is set by eye.
 - The ragged lips and the depth of the falling sheet are assumed.
 
