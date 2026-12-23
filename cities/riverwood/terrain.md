@@ -25,13 +25,13 @@ The survey has one height every 4.2 m, which looks too smooth up close. The terr
 
 - No height changes by more than 3 m. About 59% of the area changes by more than 10 cm.
 - Roads, water, buildings and the pack trail keep the surveyed ground, with a 6 m margin and a 24 m blend.
-- The 20 named landmarks stay within 0.24 m of the survey, and the pack trail within 0.33 m. That is the smooth curve between survey points, not erosion.
+- The 20 named landmarks stay within 0.24 m of the survey, and the first pack trail within 0.33 m. That is the smooth curve between survey points, not erosion.
 
 **Gaea was not used.** `Gaea.Swarm.exe` stops with "Build Swarm only works with Professional Edition and higher". The erosion runs in our own code, so it repeats exactly.
 
 ## Checks from the field study
 
-- **Cliffs along the pack trail are a real risk.** About 940 m of the 1,375 m checked runs inside the outer box of a rock or cliff piece. The boxes are larger than the rocks, so this does not prove the trail is blocked. It does mean the route needs checking against real cliff shapes before anything is built.
+- **The pack trail has moved.** Real cliff shapes blocked 605 m of the first route, so a [new route](fieldwork.md#the-trail-had-to-move) goes round them. About 460 m of it lies on the detailed ground, within 0.5 m of the survey. That new line was not held to the survey when the approved ground was made, so check it again before building the tread.
 - **The bridge-end drain** runs through the gap between two dirt-cliff boxes. The ground falls about 1 m along it, toward the river.
 - **Bridge landings** keep their surveyed heights within 0.19 m. The bridge itself has not been placed.
 

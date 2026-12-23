@@ -1,6 +1,6 @@
 # Riverwood's visible water
 
-**The river, three falls and the upstream lake are in Unreal at the game's water levels, enlarged 2.75 times with the terrain.** Layer 2 stays `proposed`. The look needs the user's approval, and the supply evidence below is still missing.
+**The river, three falls and the upstream lake are in Unreal at the game's water levels, enlarged 2.75 times with the terrain.** The user approved the look on 22 December 2026. Layer 2 stays `proposed` because the supply evidence below is still missing.
 
 [Falls](../../pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](../../pipeline/cities/riverwood/water/L2_village.png) · [Map](../../pipeline/cities/riverwood/water/review.png) · [Measurements](../../pipeline/cities/riverwood/water/report.json) · [Settings](city.yaml) · [Water step](../../engine/water.py) · [Unreal step](../../engine/unreal_water.py)
 

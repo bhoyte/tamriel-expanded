@@ -8,13 +8,13 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** The user approved the Layer 1 terrain on 22 December 2026. The visible water is built and waiting for approval of its look. See `cities/riverwood/water.md`. The large river is explained in `cities/riverwood/river.md`.
+**Task:** The user approved the look of the water on 22 December 2026. The pack trail and yard have been moved clear of the real cliffs. See `cities/riverwood/fieldwork.md`.
 
 **Uncommitted files:** none from the lead. Older Whiterun, `wiki/` and `state/` edits in the folder belong to a parallel study. Leave them alone.
 
 **Unreal:** only the lead uses the Unreal connection. `L_Riverwood` is the working level.
 
-**Next:** on approval, check the pack trail against real cliff shapes, then start Layer 3 roads. Layer 2 as a whole stays `proposed` until its supply evidence exists.
+**Next:** Layer 3 roads. Build what the planned shots show: the main road, south gate, crossroad and bridge approaches. No shot shows the pack trail. Grading roads would change the approved terrain, so ask the user first. Layer 2 stays `proposed` until its supply evidence exists.
 
 ## Taking over
 

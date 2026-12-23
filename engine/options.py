@@ -136,19 +136,25 @@ def routes(s, base):
         cfg = {**spec["northern_freight"], **trial}
         scale = spec["enlargement"]["linear_scale_multiplier"] / cfg["seed_scale"]
         transfer = "carrier" in trial
-        seed = np.vstack(
-            [
-                np.array(cfg["controls_m"][: trial["keep"]]) * scale,
-                np.array(trial["bends_m"]) * scale,
-                [0, 0],
-            ]
-        )
+        if "line_m" in trial:
+            seed = np.array(trial["line_m"]) * scale
+        else:
+            seed = np.vstack(
+                [
+                    np.array(cfg["controls_m"][: trial["keep"]]) * scale,
+                    np.array(trial["bends_m"]) * scale,
+                    [0, 0],
+                ]
+            )
         seed[0] = path[0]
         seed[-1] = pad["entry_m"] if transfer else path[-1]
         ends = (original[2][0], pad["level_m"] if transfer else original[2][-1])
         width = trial.get("width_m", road["road_width_primary_m"])
         cap = trial.get("grade_pct", road["max_cart_grade_pct"])
-        p = f.fit(seed, gaussian_filter(z, 0.7), obs, origin, step, *ends, cfg, tan)
+        # A finished line already clears the rock. Fitting would pull it back.
+        p = seed if "line_m" in trial else f.fit(
+            seed, gaussian_filter(z, 0.7), obs, origin, step, *ends, cfg, tan
+        )
         row, trace = f.align(p, origin, z, step, width, ends, cap, cfg)
         if trace is None:
             raise ValueError(f"No vertical profile for {key}")

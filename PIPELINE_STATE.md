@@ -25,9 +25,9 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 15 game-data entries, one dialogue entry, two lore entries, 61 historical or engineering comparisons and 30 reconstruction scenarios. RW-REC-001 is superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 15 game-data entries, one dialogue entry, two lore entries, 61 historical or engineering comparisons and 32 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
-### Visible water (part of Layer 2) · proposed, waiting for the user to approve the look
+### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 
 - [Water notes](cities/riverwood/water.md) · [Falls](pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](pipeline/cities/riverwood/water/L2_village.png). Pools match the game's levels, with three falls, a side stream and the upstream lake. Run `python -m engine.water riverwood`, then `python -m engine.unreal_water riverwood`.
 - [Why the river is so big](cities/riverwood/river.md). Run `python -m engine.hinterland riverwood`. A 35 m river needs about 470 km² of land. Journeys in the game's own books allow it. Use that scale only for the catchment, lake and river flow. Timber, labour and money budgets still use the literal 1.7 km² map.
@@ -37,17 +37,17 @@
 
 - [Terrain notes](cities/riverwood/terrain.md) · [Lit frame](pipeline/cities/riverwood/landscape/L1_look.png). Real UE landscape in `/Game/Riverwood/Maps/L_Riverwood`, with a surveyed backdrop and sky. Landmarks stay within 0.24 m of the survey. `Main` is unchanged.
 - Gaea's command-line builder needs Professional Edition, so erosion runs in `engine/terrain.py`. Added relief is visual detail, not survey.
-- About 940 m of the pack trail runs inside the outer boxes of rock and cliff pieces. Check it against real cliff shapes before building.
+- Real cliff shapes blocked 605 m of the first pack trail. It now follows a new 1,581 m line with no rock over 0.5 m high. Run `python -m engine.cliffs riverwood` to repeat the search.
 
 ### First occupation field study · proposed
 
 - [Study](cities/riverwood/fieldwork.md) · [Local map](pipeline/cities/riverwood/fieldwork.png) · [Results](pipeline/cities/riverwood/fieldwork.json). Run `python -m engine.fieldwork riverwood` (about 45 seconds). Begun by Codex, finished by Claude. Four relocated homes fit for 34 residents. With 20 visitors the icy water trial fails at 0.2 L/s per tap and passes at 0.3 L/s.
-- The pack trail passes the 50 mm/h rain trial with 59 outlets, 57 stone-lined sections, five stone fords and one bridge-end drain inside the river setback. Lead animals in groups of four. 32 rock or cliff pieces touch the 3 m cleared strip and need checking by eye.
+- The pack trail passes the 50 mm/h rain trial with 75 outlets, 60 stone-lined sections, four stone fords and two drains inside the river setback. Lead animals in groups of four. The trail, street and bridge approaches clear the real rock shapes. The yard and three home plots have loose rocks to remove.
 - After animal hire at 3.1d plus feed, the busy inn at 4d per horse clears 416d in the worst year. Paying for idle days leaves −827d, and a 2d fee leaves −2,274d. 40 kg of loose hay may exceed the pack volume. No supply, carrier or placement approved.
 
 ### Access and staged occupation · proposed
 
-- [Comparison](cities/riverwood/options.md) · [Local map](pipeline/cities/riverwood/options.png) · [Accounts](pipeline/cities/riverwood/options.json). Run `python -m engine.options riverwood`. Wider road and light cart trials exceed the single-tier limit. Test a 16 m square valley yard and 1.40 km seasonal pack trail. The 1.8 m tread peaks at 3.33 m of vertical departure with shorter transitions. A fully graded 3 m bench fails.
+- [Comparison](cities/riverwood/options.md) · [Local map](pipeline/cities/riverwood/options.png) · [Accounts](pipeline/cities/riverwood/options.json). Run `python -m engine.options riverwood`. Wider road and light cart trials exceed the single-tier limit. Test a 16 m square valley yard and 1.58 km seasonal pack trail. The 1.8 m tread peaks at 3.03 m of vertical departure.
 - At 34 and 44, peak operating harvest fits the working woodland. No pack stage balances at 2d per visiting horse-day in the busy trial. At 34 the worst deficit is 1,056d. A 4d combined horse fee works with intermittent carriers but loses 37d if hired throughout each delivery window. Keep all placements and gates proposed.
 - At 34, the three-outlet winter collection trial passes at 0.2 L/s per outlet with two or ten visitors. The 20-visitor peak needs at least 0.3 L/s among tested rates. At 44 even two visitors miss the target at 0.2 L/s. No safe yield verified.
 
@@ -109,7 +109,7 @@ The survey spans inclusive Tamriel cells X `[-1, 8]`, Y `[-17, -8]`. This is a t
 1. **Pre-flight checks (no spend):**
    - City and offline claims validation passed on 2026-12-21. No lots exist yet. All five layers remain proposed.
 2. **Research and scale pass completed for the working scenario.**
-   - The yard, trail, drainage, crossings and home plots for 34 have been screened in the [field study](cities/riverwood/fieldwork.md). Check rock and cliff overlaps, bridge landings and the bridge-end drain by eye in Unreal. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
+   - The yard, trail, drainage, crossings and home plots for 34 have been screened in the [field study](cities/riverwood/fieldwork.md). Check bridge landings and the two riverside drains by eye in Unreal. Verify carrier availability, paid work, rider traffic, grain advances and regional dairy surplus. Check the door proxy, protected water supply, saw drive and mill access before placement. Perplexity results remain leads until the original sources have been checked.
 3. **Layer 1 (`L1_base_terrain`):**
    - Test sightlines from the southern approach. Preserve the mill island, both channels, bridge landings and approach bends during terrain work. Recheck landmark registration after resampling.
    - Done: `python -m engine.terrain riverwood` makes the heights, erosion and surface masks. The Gaea 3 command line is not available on the installed edition.

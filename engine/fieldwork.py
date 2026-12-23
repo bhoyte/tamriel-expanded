@@ -10,7 +10,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter1d
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 
-from engine import options as op, hydrology as hy, calibrate as cal, freight as f, food, woodland, livelihood as live
+from engine import cliffs, options as op, hydrology as hy, calibrate as cal, freight as f, food, woodland, livelihood as live
 
 def walk(free,z,starts,targets,grade):
     graph=hy.street_graph(free).tocoo()
@@ -38,6 +38,7 @@ def village(s):
     origin=np.asarray(layout['pivot_gu'])
     def world(p):return (p+low)@basis.T/s.factor+origin
     def local(p):return (p-origin)@basis*s.factor-low
+    s.plot["village_world"]=world
     y,x=np.indices(hull.shape)
     gu=world(np.stack([x,y],axis=2))
     z=s.ground(gu)
@@ -569,7 +570,7 @@ def physical(s, pad, route):
     cfg = s.spec["fieldwork"]
     treads = trail(s, cfg)
     rain = runoff(s, cfg["runoff"])
-    return dict(
+    report = dict(
         yard=yard_plan(s, cfg, pad),
         trail=treads,
         route_length_m=route["run_m"],
@@ -585,6 +586,34 @@ def physical(s, pad, route):
         street=street_link(s, cfg),
         village=village(s),
     )
+    report["rock"] = rocks(s, cfg, pad, report["village"]["houses"])
+    return report
+
+
+def rocks(s, cfg, pad, houses):
+    """Test every route and plot against the real rock and cliff shapes."""
+    opt = s.spec["access_options"]
+    limit = cfg["rock_limit_m"]
+    trail = cliffs.survey(s, opt["routes"]["pack"]["rock_search"]["box_m"])
+    town = cliffs.survey(s, cfg["village_box_m"])
+    width = s.spec["infrastructure"]["freight"]["road_width_primary_m"]
+    D, xy = s.plot["pack_trace"][:2]
+    street = s.plot["street_link"]
+    out = dict(
+        trail=cliffs.clearance(trail, D, xy, opt["envelope"]["pack_clear_m"], limit),
+        street=cliffs.clearance(town, f.chain(street), street, width, limit),
+    )
+    for side, (_, p, *_rest) in s.plot["approaches"].items():
+        p = p * s.factor
+        out[f"bridge_{side}"] = cliffs.clearance(town, f.chain(p), p, width, limit)
+    w, h = opt["yard"]["size_m"]
+    x, y = np.meshgrid(np.linspace(-w / 2, w / 2, 41), np.linspace(-h / 2, h / 2, 41))
+    out["yard"] = cliffs.footprint(trail, np.array(pad["centre_m"]) + np.stack([x, y], -1), limit)
+    for k, home in enumerate(houses):
+        a, b, w, h = home["plot"]
+        grid = np.stack(np.meshgrid(np.linspace(a, a + w, 41), np.linspace(b, b + h, 41)), -1)
+        out[f"home_{k + 1}"] = cliffs.footprint(town, s.plot["village_world"](grid) * s.factor, limit)
+    return out
 
 
 def run(city):
