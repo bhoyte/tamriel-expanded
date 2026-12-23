@@ -9,7 +9,7 @@
 
 ## 1. Active Pivot: Riverwood Reboot (Episode 1)
 
-- **Working population: 44 to 54 residents in 12 to 14 homes**, set on 22 December 2026 at the user's request for a believable range ([reasons](cities/riverwood/atlas/research.md)). Keep the 14 named town members. The 34 and 74 trials in [access and occupation](cities/riverwood/options.md) are now comparisons. Plan around 44 and treat 54 as the limit. The village loses money at both sizes ([budget](cities/riverwood/budget.md)). `target_population` stays at 74 as the full roster that every budget cuts its cases from. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
+- **Design population: 44 people in 12 occupied homes, six known and six new.** The user decided this on 23 December 2026 ([reasons](cities/riverwood/atlas/research.md)). Twelve homes is the firm part, and household sizes can vary. Keep the 14 named town members. The 34 and 74 trials in [access and occupation](cities/riverwood/options.md) are now comparisons, and so is 54. The village loses money at every size ([budget](cities/riverwood/budget.md)). `target_population` stays at 74 as the full roster that every budget cuts its cases from. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
 - **Goal:** Prove the reusable, multi-game **Jarvis MCP pipeline** end-to-end (Skyrim.esm → Perplexity claims ledger → Gaea 3 CLI → UE 5.9 Landscape + live MCP → DaVinci Resolve Free `.fcpxml`) on a tight **60–90 s Episode 1 segment (`7` shots)** before scaling back up.
 - **Runbook Skill:** `.agents/skills/city-doc-pipeline/SKILL.md` (read before making changes!).
 
@@ -36,7 +36,7 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 19 game-data entries, two dialogue entries, two lore entries, 68 historical or engineering comparisons and 38 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 19 game-data entries, two dialogue entries, two lore entries, 68 historical or engineering comparisons and 39 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 

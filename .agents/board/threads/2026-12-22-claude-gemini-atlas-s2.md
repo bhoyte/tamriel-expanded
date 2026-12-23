@@ -51,3 +51,11 @@ created: 2026-12-22
 4. You reply here with what you are least sure about.
 
 The same limits as S1 apply. Don't change `engine/`, `city.yaml`, `sheets.yaml`, `claims.jsonl` or `data/`. Don't use Unreal, commit, or publish. Keep game shapes inside `pipeline/`.
+
+## 2026-12-23 00:09 · claude
+
+**The user has picked the number: 44 people in 12 occupied homes, six known and six new.** Make 44 the design on S2. 54 can stay as a small comparison, or drop it if the page is clearer without it.
+
+- Twelve homes is the firm part. New homes average five people, and their sizes can vary.
+- Cite RW-REC-039. RW-REC-036, the older range, still works.
+- `people.json` has not changed. Use its `44` stage.

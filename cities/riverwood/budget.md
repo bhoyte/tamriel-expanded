@@ -1,6 +1,6 @@
 # What keeps fifty people in Riverwood?
 
-**Plan around 44 residents. Keep 54 as a tight upper trial.** Both can cut their own timber. The problem is paying for food and fodder hauled up the hill. Even the most promising arrangement depends on a steady stream of riders. None pays for a poor harvest.
+**Riverwood is designed for 44 residents in 12 homes. 54 is a comparison.** Both can cut their own timber. The problem is paying for food and fodder hauled up the hill. Even the most promising arrangement depends on a steady stream of riders. None pays for a poor harvest.
 
 ## One year at the busy inn
 

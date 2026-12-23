@@ -21,11 +21,13 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 - **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 470 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
 - **The budgets now use the large river** for 44 and 54 people ([one page](../budget.md)). More water did not help much, because the forest limits the mill. The spring and plot studies still use 74 people.
-- **Older studies say 34 or 74 people. Use 44 to 54, in 12 to 14 homes.** The user asked for a believable range on 22 December 2026. On screen, say "about fifty people".
+- **Design for 44 people in 12 occupied homes: six known and six new.** The user decided this on 23 December 2026. Older studies say 34, 54 or 74 people. Use those only for comparison. On screen, say "about fifty people" until the user changes it.
+  - *Why 44:* it loses less money than 54 (2,410d a year against 2,832d), leaves more spare wood (264 of 311 m³ used, against 303) and needs two fewer new homes.
+  - *What can vary:* 44 is the 14 game residents plus six homes averaging five people. Twelve homes is the firm part. S4 still has to show that six new homes fit the real ground.
   - *Lore:* people in the game call it a village, one of them a "miserable little village". Woodcutters settled it a few generations ago (RW-LORE-005). It should feel like a place where everyone knows everyone.
-  - *Real world:* a hamlet was usually two to six farmsteads (RW-HIST-066). Twelve to fourteen homes is a small village.
+  - *Real world:* a hamlet was usually two to six farmsteads (RW-HIST-066). Twelve homes is a small village.
   - *Ground:* at 54 people, steady needs already take 83.4 of the 85.4 ha of forest the [occupation study](../options.md) lets the village work. That is the ceiling.
-  - *Money:* the village loses money at both sizes, and more at 54 ([budget](../budget.md)). Plan around 44 and treat 54 as the limit.
+  - *Money:* the village loses money at both sizes, and more at 54 ([budget](../budget.md)).
 - **The gates, roads and bridge** in [crossing](../crossing.md) and [roads](../roads.md) are a rough study.
 
 ## S1 · Land and water

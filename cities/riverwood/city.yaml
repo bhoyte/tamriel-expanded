@@ -21,7 +21,9 @@ enlargement:
   target_population: 74              # 14 retained plus 12 additional homes at five each
   target_households: 18              # Six existing occupied premises plus 12 homes
   people_per_new_household: 5        # Sensitivity 4 to 6. No backfilling existing homes.
-  # Working range, set on 2026-12-22 at the user's request. Say "about fifty people" on screen.
+  # DESIGN NUMBER, decided by the user on 2026-12-23: 44 people in 12 occupied homes, six known and six new.
+  # Twelve homes is the firm part. Household sizes can vary. Say "about fifty people" on screen until the user changes it.
+  # The range below stays because the budgets build their cases from it. 54 is now only a comparison.
   # The target above is the full roster of 12 new homes. Every budget cuts its 44 and 54 cases from it.
   population_range: {residents: [44, 54], homes: [12, 14]}
   new_home_roles:                    # Mixed livelihoods, not full-time jobs
