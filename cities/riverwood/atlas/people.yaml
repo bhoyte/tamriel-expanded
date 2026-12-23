@@ -58,3 +58,31 @@ room:                              # Trial sizes for the floor each store and ya
   horse_m: [2, 4]                  # Each tied animal, as in the pack yard trial. No outside source yet
 charcoal_kg_m3: 275                # Middle of the FAO range, RW-HIST-035
 water_l_person_day: 20             # Water carried by hand, the case the user prefers
+unknowns:                          # Settings for engine.unknowns, our best answers to the open questions
+  people: "44"
+  forge:
+    hearth: 000D6987
+    clear_m: 10.7                  # Modern rule for sparks from welding, RW-HIST-072
+  spoilage:
+    closed_days: 120
+    reserve_days: 30
+    loss_share:
+      grain: [0.014, 0.059]        # Modern small farms, RW-HIST-074
+      unlucky_grain: [0.20, 0.27]  # The few farms that report a loss, RW-HIST-074
+      hay: [0.02, 0.08]            # Kept in a barn, RW-HIST-073
+  reeds:
+    roof_m2: 2504                  # 12 homes, from engine.food --roofs
+    depth_m: 0.6                   # RW-HIST-076
+    shingle_log_m3_per_m2: 0.05    # Trial. Three layers, split by hand, with waste
+    shingle_years: 40              # Trial
+  hiring:
+    harvest_months: [8, 9]
+    winter_months: [12, 1, 2, 3]
+    reap_days_acre: 2.5            # Five people reap and bind two acres a day, RW-HIST-075
+    sown_share: 0.667              # Trial. A third of the land rests
+    nearby_farm_ha: 20.26          # Five nearest farm areas, livelihood.md
+    region_farm_ha: 85.06          # Whole survey, livelihood.md
+    forest_ha: 85.44               # Riverwood's own working forest, for its yearly growth
+    felling_days_m3: [0.3, 0.9]    # Felling only, and with splitting and handling, livelihood.md
+  sales:
+    board_prices_d_m3: {cheapest: 22, poplar: 56, wainscot: 105, best_oak: 263}   # RW-HIST-069, if boards were Riverwood's size

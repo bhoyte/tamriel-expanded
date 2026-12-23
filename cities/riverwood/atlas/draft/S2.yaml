@@ -36,12 +36,12 @@ items:
   - id: S2-home-alvor
     name: Alvor's house and forge
     job: 3 residents (1 child) — village smithy, axes and sawmill blade repairs
-    why: Paired directly with the sawmill and road (180 forge d/yr; 60 paid outside repairs = 274d; 250 kg iron, 26.6 m³ wood → 7.9 m³ charcoal/yr). S1 land facts — 1.9 m flood margin (wetted at +2 m), 0.3 h midwinter sun (0 dark d/yr at 45° N); fire risk beside Sven's thatched roof
+    why: Paired directly with the sawmill and road (180 forge d/yr; 60 paid outside repairs = 274d; 250 kg iron, 26.6 m³ wood → 7.9 m³ charcoal/yr). S1 land facts — 1.9 m flood margin (wetted at +2 m), 0.3 h midwinter sun (0 dark d/yr at 45° N); the hearth is 46 m from Sven's thatch but only about 2 m from Alvor's own
     basis: game
     game_ref: "00018FE2"
     at_m: [689.14, -1467.84]
     sources: ["RW-LORE-002", "RW-LORE-001", "RW-HIST-065"]
-    next: S3 keeps quench/slag runoff out of bucket-fill reach; S4 separates hearth sparks from thatch and hay barn
+    next: S3 keeps quench/slag runoff out of bucket-fill reach; S4 keeps new thatch, hay and firewood at least 11 m from the hearth
 
   - id: S2-home-gerdur
     name: Gerdur's house
@@ -56,12 +56,12 @@ items:
   - id: S2-home-sven
     name: Sven's house
     job: 2 residents (0 children) — mill work and one bard
-    why: Small worker household on the south side of the main street (one of 5 game lumberjacks; bard work offers evening inn custom). S1 land facts — 3.6 m flood margin, 0 h midwinter sun (27 dark d/yr at 45° N); closest thatched neighbour to Alvor's forge hearth
+    why: Small worker household on the south side of the main street (one of 5 game lumberjacks; bard work offers evening inn custom). S1 land facts — 3.6 m flood margin, 0 h midwinter sun (27 dark d/yr at 45° N); 46 m from Alvor's hearth, the closest thatched neighbour
     basis: game
     game_ref: "0001C5AA"
     at_m: [685.98, -1527.69]
     sources: ["RW-LORE-002", "RW-GAME-019"]
-    next: S4 preserves a clear fire-break lane between Alvor's spark apron and Sven's thatch
+    next: S4 keeps the open ground between Alvor's hearth and Sven's thatch
 
   - id: S2-home-faendal
     name: Faendal's house
@@ -208,44 +208,80 @@ items:
 
   - id: S2-open-ordinary-sales
     name: Lumber sales before the war
-    job: Admits that the yearly loss may be too high
-    why: The mill once sold lumber for houses and furniture, and our budget counts no sales at all. That trade would make the ordinary loss smaller
+    job: Tests how much of the yearly loss lumber could have covered
+    why: The mill once sold lumber for houses and furniture, and our budget counts no sales. At prices from one castle's accounts, the spare boards might have earned almost nothing or covered the whole loss. The price decides it
     basis: open
-    sources: ["RW-LORE-006", "RW-REC-037", "RW-REC-038"]
-    question: How much did Riverwood earn from lumber in an ordinary year before the war?
+    sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-040"]
+    question: What would a village mill like Riverwood's have earned from boards in an ordinary year?
     next: Say openly that the loss is our estimate and leaves out lumber sales
 
-  - id: S2-open-yard-sizes
-    name: Forge yard and fire distance
-    job: Sets how much clear ground the forge needs around it
-    why: The other yards now have trial sizes. No source gives the size of a village smith's yard, or how far sparks travel towards thatch. The space for each tied horse is also our own trial
-    basis: open
-    question: How much clear ground does a village forge need between its hearth and the nearest thatch or hay?
-    next: Needed before S4 decides on Alvor's and Sven's plots
+  - id: S2-forge-clear
+    name: Clear ground around the forge
+    job: Keeps thatch, hay and firewood away from sparks
+    why: A modern rule moves anything that burns at least 10.7 m from work that throws sparks. At our scale the hearth is 46 m from the nearest neighbour, so the village is laid out well. Alvor's own thatched house is only about 2 m away
+    basis: calculated
+    sources: ["RW-HIST-071", "RW-HIST-072", "RW-HIST-065", "RW-REC-040", "engine/unknowns.py"]
+    next: S4 keeps new homes, hay and firewood at least 11 m from the hearth and more where there is room
 
-  - id: S2-open-store-shelters
+  - id: S2-winter-spoilage
     name: Winter spoilage
-    job: Tests whether the stores hold enough
-    why: Store sizes are worked out, but the budget has no measured loss to damp, frost or rodents over a 120-day closure
-    basis: open
-    question: How much grain, dairy, roots and hay spoils over a 120-day winter in stores like these?
-    next: S4 raises the grain floor and keeps the cellar cool
+    job: Tests whether the 30-day reserve covers normal losses
+    why: Winter stores hold 150 days of supplies. Losses on modern small farms would cost 2 to 9 days of grain, and barn storage 3 to 12 days of hay. The reserve covers that. A store that goes badly wrong could lose 30 to 40 days of grain, which uses all of it. We have no good figure for vegetables or dairy
+    basis: calculated
+    sources: ["RW-HIST-073", "RW-HIST-074", "RW-REC-040", "engine/unknowns.py"]
+    next: S4 raises the grain floor, keeps the cellar cool and splits the grain between more than one store
 
   - id: S2-open-outside-employers
-    name: Verified outside employers and steady rider traffic
-    job: Confirms whether Riverwood can reliably sell 1,668–2,448 outside days and attract 10 guests/day in season
-    why: Both the busy inn (2,690 guest-days/yr) and steady off-season outside hiring (16+ paid days/mo across extra months) are trial assumptions with no rural occupancy record and no guaranteed buyer in a poor-harvest year
+    name: Who hires Riverwood's workers?
+    job: Tests whether enough outside work exists
+    why: The five nearest farm areas would need about 83 days of reaping. Riverwood hopes to sell 411 days at harvest, which would take about 100 ha of farmland. The game map is far smaller than the real place would be, so the work could exist farther away. Winter work would need 135 to 405 ha of other people's forest
     basis: open
-    question: Which nearby estates, roads or holds can reliably buy 1,668 to 2,448 outside work-days and supply 10 paying inn guests a day through the open season, especially during a regional poor harvest?
-    next: Frames honest documentary narration on Riverwood's vulnerability
+    sources: ["RW-HIST-075", "RW-REC-040", "cities/riverwood/livelihood.md", "engine/unknowns.py"]
+    question: Who would hire this many people, and how far would they have to travel?
+    next: S3 allows for workers staying away for days at a time
 
   - id: S2-open-thatch-supply
-    name: Roofing reed and thatch supply
-    job: Identifies where 2,504 m² of replacement roofing material comes from with zero local wheat straw
-    why: Zero wheat grows locally, leaving no grain straw for thatch; Lake Ilinalta reedbed extent, stem quality, winter cutting rights and hauling labour are not yet surveyed
+    name: Where does the thatch come from?
+    job: Finds a source for 2,504 m² of roofing over time
+    why: The game shows thatched roofs, but its plant list has no reeds. Keeping the roofs going would take 1.0 to 4.6 ha of reedbed a year. About 1.4 ha of the lake is shallow enough at our scale, so good reeds could just about do it. Straw from Whiterun's farms is the other choice
     basis: open
-    question: Do sheltered Lake Ilinalta margins hold enough harvestable reed for 2,504 m² of thatch renewal, or must Riverwood buy threshed straw from Whiterun farms or switch to split-pine shingles?
-    next: S4 matches roof materials and maintenance story honestly to supply
+    sources: ["RW-GAME-020", "RW-GAME-017", "RW-HIST-067", "RW-HIST-068", "RW-HIST-076", "RW-REC-040", "engine/unknowns.py"]
+    question: Did the thatch come from lake reeds or from farm straw?
+    next: Keep the thatched roofs. S3 brings bundles in from the lake or the north
+
+# What we are not sure about. Numbers in braces come from unknowns.json.
+# sure: likely, rough or open. ask: a question to put to viewers.
+unknowns:
+  - title: "How close is too close to a forge?"
+    item: S2-forge-clear
+    sure: likely
+    answer: "Keep anything that burns at least {forge_clear} m from the hearth. Neighbours are fine at {neighbour} m or more. Alvor's own thatched house is about {own_roof} m away."
+    limit: "The distance is a modern rule for welding sparks, not a medieval one."
+    ask: "Would you sleep under thatch two metres from a working forge?"
+  - title: "How much food spoils over winter?"
+    item: S2-winter-spoilage
+    sure: rough
+    answer: "In a normal year, {grain} days of grain and {hay} days of hay out of {held}. The {reserve}-day reserve covers it. One bad grain store could lose {unlucky} days and use up the reserve."
+    limit: "The figures come from modern farms. We have none for vegetables or dairy."
+    ask: "Would you keep all the grain in one good store or split it between homes?"
+  - title: "Where does the thatch come from?"
+    item: S2-open-thatch-supply
+    sure: rough
+    answer: "Good lake reeds could just about do it: {reed_cut} ha cut a year, with about {shallow} ha of shallows at our scale. Farm straw is the other choice. Shingles would need only about {shingle} m³ of logs a year."
+    limit: "The game has no reed plants. The shingle figure is our own trial."
+    ask: "Riverwood has a sawmill. Why do you think its homes are thatched?"
+  - title: "Who hires Riverwood's workers?"
+    item: S2-open-outside-employers
+    sure: open
+    answer: "Not the nearest farms alone. They need about {near} days of reaping, and the village hopes to sell {harvest}. That would take about {farmland} ha of farmland."
+    limit: "The game shrinks its farms, so we cannot tell how much land really lies around Whiterun."
+    ask: "If you lived here, where would you go to find work?"
+  - title: "What did lumber earn before the war?"
+    item: S2-open-ordinary-sales
+    sure: open
+    answer: "Anything from almost nothing to the whole yearly loss of {loss}d. Poplar prices would earn about {poplar}d, and imported wainscot prices about {wainscot}d."
+    limit: "The prices come from one English castle, and we assume its boards were the size of ours."
+    ask: "Is Riverwood a poor village, or have we missed its best trade?"
 
 # Structured job ground requirements (S2 Tab 3 — integrates S1 winter sun & flood margins)
 job_needs:
@@ -258,13 +294,13 @@ job_needs:
     hazard: "Saw noise, flying chips, wet bark runoff"
     open_flag: false
   - job: Forge & charcoal store
-    space: "House and forge 18.7×9.2 m. Trial: {charcoal} m² for charcoal. Clear yard still open"
+    space: "House and forge 18.7×9.2 m. Trial: {charcoal} m² for charcoal. Keep 11 m clear of thatch, hay and wood"
     water: "Quench trough (keep slag/oil out of bucket-fill)"
     sun_s1: "0.3 h midwinter (0 dark d/yr at 45° N)"
     flood_s1: "1.9 m margin — wetted at +2 m flood"
     access: "Main street frontage for wagon/axe repairs"
     hazard: "Sparks, charcoal dust, smoke — apart from thatch & hay"
-    open_flag: true
+    open_flag: false
   - job: Inn & guest stables
     space: "Inn 21.8×18.6 m. Trial: {stables} m² for 7 horses"
     water: "200 L/d guest water + horse troughs"
@@ -328,8 +364,8 @@ neighbours:
     - pair: "Homes ↔ Kitchen gardens & porch querns"
       why: "Grinding (~618 d/yr) and tending greens happen daily in small bursts between domestic chores."
   apart:
-    - pair: "Forge hearth & sparks ✕ Thatched roofs (esp. Sven's)"
-      why: "Live iron sparks beside dry thatch risk burning the whole bench; needs shingle canopy, spark apron & fire break."
+    - pair: "Forge hearth & sparks ✕ Thatch, hay & firewood"
+      why: "Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own is about 2 m away, so that corner needs shingles or stone."
     - pair: "Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood"
       why: "Dry loose hay and 199 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart."
     - pair: "Stables, manure & forge quench ✕ Bucket-fill 000AAA10"
@@ -350,7 +386,7 @@ neighbours:
     - a: "00018FE2"
       b: "0001C5AA"
       kind: apart
-      label: "Sparks vs thatch"
+      label: "46 m clear"
     - a: "0002D763"
       b: "00022469"
       kind: close

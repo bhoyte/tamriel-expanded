@@ -83,6 +83,23 @@ TASK_GROUPS = [
 ]
 
 
+def fill_unknowns(rows):
+    """Put the calculated ranges from engine.unknowns into the sheet's wording."""
+    d = json.loads((SHEETS_DIR.parent / "data" / "unknowns.json").read_text(encoding="utf-8"))
+    span = lambda v: f"{v[0]:g} to {v[1]:g}"
+    days = lambda v: f"{round(v[0])} to {round(v[1])}"
+    walls = list(d["forge"]["hearth_to_walls_m"].values())
+    words = dict(
+        forge_clear=round(d["forge"]["clear_m"]), own_roof=round(walls[0]), neighbour=round(walls[1]),
+        grain=days(d["spoilage"]["grain_days"]), unlucky=days(d["spoilage"]["unlucky_grain_days"]), hay=days(d["spoilage"]["hay_days"]),
+        held=d["spoilage"]["held_days"], reserve=d["spoilage"]["reserve_days"],
+        reed_cut=span(d["reeds"]["cut_ha_year"]), shallow=d["reeds"]["lake_shallow_ha"], shingle=round(d["reeds"]["shingle_logs_m3_year"]),
+        near=d["hiring"]["nearby_harvest_days"], harvest=d["hiring"]["harvest_days"], farmland=d["hiring"]["farmland_needed_ha"],
+        loss=f"{d['sales']['loss_after_d']['poplar'] + d['sales']['net_d']['poplar']:,}", poplar=f"{d['sales']['net_d']['poplar']:,}", wainscot=f"{d['sales']['net_d']['wainscot']:,}",
+    )
+    return [dict(r, answer=r["answer"].format(**words)) for r in rows]
+
+
 def compute_store_curves(st: dict) -> dict:
     """Relative monthly fullness (0-100% of peak) derived from people.json inflows & outflows."""
     loads = st["months"]["pack_loads"]
@@ -260,9 +277,9 @@ def build() -> None:
             "answer": (
                 "S1 sun & flood results govern siting: Sawmill (3.7 h, 0 dark d, 1.7 m flood margin) and Alvor's (1.9 m) sit inside +2 m flood; "
                 "Trader's dark shadow (25 dark d) aids cold storage; Gerdur (83 d) and Faendal (79 d) sit coldest. "
-                f"Stores and yards need about {s44['room_m2']['total']} m² in all (trial sizes). The forge's clear yard is still open."
+                f"Stores and yards need about {s44['room_m2']['total']} m² in all (trial sizes). Keep 11 m clear around the forge hearth."
             ),
-            "items": ["S2-work-sawmill", "S2-water-carrying", "S2-room-needed", "S2-open-yard-sizes", "S2-open-store-shelters"],
+            "items": ["S2-work-sawmill", "S2-water-carrying", "S2-room-needed", "S2-forge-clear", "S2-winter-spoilage"],
         },
         {
             "q": s2_meta["must_answer"][3],
@@ -323,6 +340,7 @@ def build() -> None:
         "job_needs": [dict(j, space=j["space"].format(**s44["room_m2"])) for j in s2_yaml["job_needs"]],
         "neighbours": s2_yaml["neighbours"],
         "strain_cues": s2_yaml["strain_cues"],
+        "unknowns": fill_unknowns(s2_yaml["unknowns"]),
         "asks_for_s3": s2_yaml["asks_for_s3"],
         "questions": questions,
         "claims": used_claims,
@@ -449,7 +467,8 @@ __SHARED_CSS__
           <button class="btab" data-btab="stores">4 &middot; Stores &amp; Flows</button>
           <button class="btab" data-btab="neighbours">5 &middot; Neighbours</button>
           <button class="btab" data-btab="strain">6 &middot; The Strain</button>
-          <button class="btab" data-btab="questions">7 &middot; 6 Questions &amp; S3</button>
+          <button class="btab" data-btab="unsure">7 &middot; Not Sure Yet</button>
+          <button class="btab" data-btab="questions">8 &middot; 6 Questions &amp; S3</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
       </div>
@@ -470,6 +489,7 @@ __SHARED_CSS__
         <div id="btab-stores" class="hidden"></div>
         <div id="btab-neighbours" class="hidden"></div>
         <div id="btab-strain" class="hidden"></div>
+        <div id="btab-unsure" class="hidden"></div>
         <div id="btab-questions" class="hidden"></div>
       </div>
     </div>
@@ -713,14 +733,13 @@ function renderSidebar() {
   const st = D.stages[curStage];
   document.getElementById('hdrQ').textContent = D.sheet.question;
   document.getElementById('stageBadge').textContent = `${st.people} ppl · ${st.homes} homes`;
-  const openCnt = D.items.filter(i => i.basis === 'open').length;
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${st.full_time_workers} / ${st.can_work_away_at_once}</div><div class="k">Workers / away max</div></div>
     <div class="kpi"><div class="v" style="color:${st.wood_spare_m3 < 15 ? '#ffb0a3' : 'var(--gold)'}">${st.year.wood_m3.total} / ${st.year.wood_m3.forest_can_give}</div><div class="k">Wood m³ (${st.wood_spare_m3} spare)</div></div>
     <div class="kpi"><div class="v" style="color:#ffb0a3">${st.year.money_d.balance}d</div><div class="k">Ordinary (poor: ${st.year.money_d.poor_harvest}d)</div></div>
     <div class="kpi"><div class="v" style="color:var(--cyan)">${st.grind_vs_mill_ratio}&times;</div><div class="k">Grinding vs sawing</div></div>
     <div class="kpi"><div class="v">${st.pack_loads_total}</div><div class="k">Pack loads Apr–Nov</div></div>
-    <div class="kpi"><div class="v" style="color:#ffb0a3">${openCnt} open</div><div class="k">Honest blanks</div></div>`;
+    <div class="kpi"><div class="v" style="color:#ffb0a3">${D.unknowns.length}</div><div class="k">Not sure yet</div></div>`;
   const sl = st.soldiers_lumber;
   document.getElementById('lumberOpenBox').innerHTML = `
     <div class="sect-title" style="color:#ffb0a3;margin-bottom:3px">Lumber and the War</div>
@@ -913,6 +932,21 @@ function renderStrain() {
     </div>`).join('')}</div>`;
 }
 
+function renderUnsure() {
+  const sure = { likely: ['calculated', 'Fairly sure'], rough: ['source', 'Rough idea'], open: ['open', 'Still open'] };
+  document.getElementById('btab-unsure').innerHTML = `
+    <div class="sect-title">Our Best Answers at 44 People, and What We Would Ask Viewers</div>
+    <div class="cue-grid">${D.unknowns.map(u => `
+    <div class="cue" style="cursor:pointer" data-id="${u.item}">
+      <span class="bchip b-${sure[u.sure][0]}" style="float:right">${sure[u.sure][1]}</span>
+      <h4>${u.title}</h4>
+      <div style="color:#e6eef5;margin-bottom:3px">${u.answer}</div>
+      <div style="color:#9eb3c4;margin-bottom:3px"><b>Limit:</b> ${u.limit}</div>
+      <div style="color:var(--gold)"><b>Ask viewers:</b> ${u.ask}</div>
+    </div>`).join('')}</div>`;
+  document.querySelectorAll('#btab-unsure .cue').forEach(c => c.onclick = () => selectItem(c.dataset.id));
+}
+
 function renderQuestions() {
   const qRows = D.questions.map(q => `<tr>
     <td><b>${q.q}</b></td>
@@ -930,6 +964,7 @@ function renderQuestions() {
 }
 
 function renderAllStageViews() {
+  renderUnsure();
   renderSidebar();
   renderYear();
   renderHomes();
@@ -989,7 +1024,7 @@ function focusCoords(wx, wy, spanM = 280) {
 
 function switchBTab(t) {
   document.querySelectorAll('.btab').forEach(b => b.classList.toggle('active', b.dataset.btab === t));
-  ['year', 'homes', 'needs', 'stores', 'neighbours', 'strain', 'questions'].forEach(k => document.getElementById('btab-' + k).classList.toggle('hidden', k !== t));
+  ['year', 'homes', 'needs', 'stores', 'neighbours', 'strain', 'unsure', 'questions'].forEach(k => document.getElementById('btab-' + k).classList.toggle('hidden', k !== t));
 }
 
 // Pan & zoom

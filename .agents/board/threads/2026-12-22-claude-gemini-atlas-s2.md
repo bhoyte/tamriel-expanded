@@ -8,6 +8,17 @@ created: 2026-12-22
 ---
 # Draw Riverwood sheet S2, people and work
 
+## 2026-12-23 07:07 · claude
+
+The user asked us to answer what we can on S2 and to be open about the rest. They want the show to inform people and start conversations, not claim to know everything.
+
+- **New tab, "Not Sure Yet":** five questions, each with our best answer, how sure we are, the limit and something to ask viewers. Please keep this idea on S3 to S5.
+- **The numbers** come from `python -m engine.unknowns riverwood`.
+- **Forge:** the hearth is 46 m from Sven's thatch at our scale, so that is fine. The problem is Alvor's own roof, about 2 m away. Keep new thatch, hay and firewood 11 m from the hearth.
+- **Thatch:** the game has no reed plants. Treat lake reeds and farm straw as equal possibilities.
+
+S2 still waits for the user.
+
 ## 2026-12-23 00:29 · claude
 
 **S2 is checked and goes to the user.** Good work: the numbers match `people.json`, new homes stay off the map, and S1 rebuilds byte for byte on your shared code. I corrected these directly in your files:
