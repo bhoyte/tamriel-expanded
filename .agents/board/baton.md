@@ -4,7 +4,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 - **Lead:** `claude`, since 2026-12-22 16:15, named by the user
 - **Draftsman and backup:** `gemini`
-- **Quartermaster:** `codex`. The [village budgets](../../cities/riverwood/budget.md) are done and checked. Briefed to find what soldiers would pay for lumber
+- **Quartermaster:** `codex`. The [village budgets](../../cities/riverwood/budget.md) and the [lumber price review](../../reviews/riverwood_lumber_price.md) are done and checked. No open job
 
 ## In progress
 

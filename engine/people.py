@@ -33,7 +33,7 @@ def lumber(pack, spec, loss_d, wage_d):
     return dict(
         spare_logs=int(logs), boards_m3=round(boards, 1), extra_shifts=round(shifts), work_days=round(days),
         break_even_d_per_m3=round((loss_d + days * wage_d) / boards) if boards else None,
-        note="Uses all the forest can regrow or the saw can cut. The extra work takes the place of paid work outside. Nothing is left for new buildings.",
+        note="Uses all the forest can regrow or the saw can cut. The extra work takes the place of paid work outside. Nothing is left for new buildings, and filling the board reserve first is not counted.",
     )
 
 
