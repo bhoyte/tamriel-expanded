@@ -1,6 +1,6 @@
 # Riverwood's stone bridge, drain and gates
 
-**The bridge, its stone ends, a drain under the road and the three village gates are in Unreal.** Layer 3 stays `proposed`. The user has not approved these frames yet.
+**The bridge, its stone ends, a drain under the road and the three village gates are in Unreal.** Layer 3 stays `proposed`. **These are a rough study.** On 22 December 2026 the user questioned the logic of the gates and paused building. Their purpose and form go back to the [atlas](atlas/README.md), sheet S5.
 
 Frames: [bridge](../../pipeline/cities/riverwood/crossing/L3_span.png) · [deck](../../pipeline/cities/riverwood/crossing/L3_deck.png) · [drain](../../pipeline/cities/riverwood/crossing/L3_culvert.png) · [south gate](../../pipeline/cities/riverwood/palisade/L3_southgate.png) · [north gate](../../pipeline/cities/riverwood/palisade/L3_northgate.png) · [east gate](../../pipeline/cities/riverwood/palisade/L3_eastgate.png) · [valley](../../pipeline/cities/riverwood/palisade/L3_gates.png). [Settings](city.yaml)
 

@@ -17,6 +17,14 @@
 
 ## 2. Live Status Snapshot (2026-12-22)
 
+### Design first: the Riverwood atlas · started 22 December 2026
+
+- The user paused building in Unreal. Riverwood is now designed sheet by sheet, as Whiterun was, before anything new is built. [Guide](cities/riverwood/atlas/README.md) · [Sheets](cities/riverwood/atlas/sheets.yaml) · [Building language](cities/riverwood/atlas/language.md) · [Whiterun lessons](cities/riverwood/atlas/lessons.md)
+- Claude is civil engineer and keeps the data. Gemini is draftsman. The user approves each sheet.
+- Run `python -m engine.atlas riverwood` for the land data, `python -m engine.vernacular riverwood` for building sizes and `python -m engine.atlas riverwood --check` for the drafts.
+- **The roads, bridge, drain and gates in Unreal are a rough study.** The gates have no agreed purpose yet.
+- At 2.75 times, neighbours that stood 4 to 7 m apart stand 35 to 52 m apart. How the village closes that gap is the first big design question.
+
 ### A. Reusable Engine & Riverwood Spec — base survey verified, Layer 1 proposed
 - `engine/schema.py` — `city.yaml` validator, `claims.jsonl` Tier 1–4 citation audit, 3-part Layer Gate (`data_ok` + `check_ok` + lit UE `look_frame` before `approved_by_user`).
 - `engine/layers/checks.py` checks population arithmetic, human scale, available placement inputs and infrastructure assumptions. L2 requires the gross water budget including visitors, horses, workshop and losses, seasonal supply, referenced hydraulic reviews and a separate fuel balance. These remain open.
@@ -25,7 +33,7 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 17 game-data entries, one dialogue entry, two lore entries, 63 historical or engineering comparisons and 35 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 19 game-data entries, one dialogue entry, two lore entries, 65 historical or engineering comparisons and 35 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 

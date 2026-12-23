@@ -3,18 +3,18 @@
 The lead keeps this current so another agent can take over even if the lead stops without warning. Update it when starting a task, before a long step and when finishing.
 
 - **Lead:** `claude`, since 2026-12-22 16:15, named by the user
-- **Backup:** `gemini`
+- **Draftsman and backup:** `gemini`
 - **Paused:** `codex`
 
 ## In progress
 
-**Task:** The stone bridge, road drain and three gates are built in Unreal. See `cities/riverwood/crossing.md`. The user asked the lead to choose the build order and has been sent the frames.
+**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). Gemini drafts sheet S1. Claude keeps the data, checks the sheets and builds.
 
 **Uncommitted files:** none from the lead. Older Whiterun, `wiki/` and `state/` edits in the folder belong to a parallel study. Leave them alone.
 
-**Unreal:** only the lead uses the Unreal connection. `L_Riverwood` is the working level.
+**Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** existing buildings on their game footprints, then rocks, trees and ground cover, then the new homes. After that, refresh the timber, labour and money budgets for the larger river and the stone bridge. Approved work may change when it fits the principles, so report changes and show a new frame. Layers 2 and 3 stay `proposed`.
+**Next:** wait for S1 in `cities/riverwood/atlas/draft/`, run `python -m engine.atlas riverwood --check`, compare it with the land, then show the user. Sheets S2 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 

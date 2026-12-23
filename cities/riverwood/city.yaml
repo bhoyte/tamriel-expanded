@@ -952,6 +952,34 @@ palisade:
     eastgate: {eye_m: [775, 1516, 10], aim_m: [812, 1550, 10], view_deg: 65}
     gates: {eye_m: [590, 1585, 32], aim_m: [670, 1520, 3], view_deg: 60}
 
+# 3b. DRAWING SHEETS: what the game already has, for engine/atlas.py. Footprints come from the real models.
+atlas:
+  landmarks:
+    - {id: "0002D763", name: Sleeping Giant Inn, what: inn, footprint: true, door: "00013424"}
+    - {id: "00012DF6", name: Riverwood Trader, what: shop and home, footprint: true, door: "0001341F"}
+    - {id: "00018FE2", name: Alvor's house and forge, what: smithy and home, footprint: true, door: "00013420"}
+    - {id: "00034EC1", name: Gerdur's house, what: home, footprint: true, door: "00013423"}
+    - {id: "0001C5AA", name: Sven's house, what: home, footprint: true, door: "0001CBB0"}
+    - {id: "00019053", name: Faendal's house, what: home, footprint: true, door: "00012DFE"}
+    - {id: "0004F743", name: Sawmill, what: mill, footprint: true}
+    - {id: "000A1FF8", name: Waterwheel, what: mill, part_of: "0004F743"}
+    - {id: "000D6987", name: Forge hearth, what: smithy, part_of: "00018FE2"}
+    - {id: "00022469", name: Stone bridge, what: crossing}
+    - {id: "0004D7DC", name: South gate, what: gate}
+    - {id: "000538A6", name: East gate, what: gate}
+    - {id: "0002A748", name: North gate, what: gate}
+    - {id: "000A00BF", name: Guardian Stones bend, what: road}
+    - {id: "000ABEDA", name: Helgen crossroads, what: road}
+    - {id: "0003AFA1", name: Whiterun road junction, what: road}
+  # Loose objects that show how the ground was used. Names are patterns in the survey.
+  traces:
+    firewood: "^FirewoodPile|^WoodChopping"
+    garden: "^TreeFlora(Potato|Leek|Cabbage)"
+    woven_fence: "^FenceWoven"
+    handcart: "^HandCart0[0-9]$"
+  rock_step_m: 2
+  rock_height_m: 0.5
+
 # 4. TERRAIN EXTRACTION. The survey includes context beyond the proposed settlement.
 terrain:
   worldspace: "Tamriel"

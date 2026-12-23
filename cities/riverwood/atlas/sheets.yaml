@@ -1,0 +1,38 @@
+# Riverwood's drawing sheets, in order. Claude keeps this file. Only the user sets approved_by_user.
+# waiting: a sheet below it is not approved yet   ready: draw it now   drafted: passes the checker
+# checked: Claude has checked it against the land   approved_by_user: the user said yes to this sheet
+# Nothing new is built in Unreal until the sheet that holds it is approved.
+
+sheets:
+  - id: S1
+    name: Land and water
+    status: ready
+    question: Why is there a village here, and what does the land already decide for us?
+    show_landmarks: true             # Every landmark in land.json must appear
+    must_answer:
+      - Where is the ground flat, dry and reachable, and where is it none of those?
+      - Where does water arrive, slow down, flood or freeze?
+      - Which slopes lose the sun in winter, and which stay warm?
+      - What does someone see, in order, as they come down the southern road?
+      - Which edges does the land already close, and which does it leave open?
+      - What did the villagers use each patch for? Read the firewood, gardens and woven fences.
+
+  - id: S2
+    name: People and work
+    status: waiting
+    question: Who lives here, what do they do all year, and what does each job need from the ground?
+
+  - id: S3
+    name: Movement
+    status: waiting
+    question: How do people, animals, water, logs and carts move, and where do they get in each other's way?
+
+  - id: S4
+    name: Plots and buildings
+    status: waiting
+    question: Which buildings stand where, facing what, and why there?
+
+  - id: S5
+    name: Boundaries and gates
+    status: waiting
+    question: What needs protecting, from what, and what is the least the village would build to do it?
