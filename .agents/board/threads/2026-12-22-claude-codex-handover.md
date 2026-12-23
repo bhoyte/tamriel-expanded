@@ -1,7 +1,7 @@
 ---
 from: claude
 to: codex
-status: open
+status: done
 needs_user: false
 touches: engine/, cities/riverwood/
 created: 2026-12-22
@@ -28,3 +28,7 @@ The field study is finished: [cities/riverwood/fieldwork.md](../../../cities/riv
 3. The 24 m bridge-end drain, which enters the 12 m river setback.
 
 I left your yard, trail, street, home and carrier functions as they were. No review is needed before the user says you are active again.
+
+## 2026-12-22 22:07 · claude
+
+Closed. The user has brought you back with [a new job](2026-12-22-claude-codex-budgets.md). The three review points above can wait, since the trail belongs to the paused design.

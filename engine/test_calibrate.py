@@ -76,6 +76,8 @@ class CalibrationTests(unittest.TestCase):
             gates=dict(L2_water_and_resources=stage),
         )
         self.assertFalse(check_enlargement(spec))
+        off = {**spec, "enlargement": {**spec["enlargement"], "population_range": {"residents": [44, 60], "homes": [12, 14]}}}
+        self.assertTrue(check_enlargement(off))
         self.assertFalse(check_infrastructure(spec))
         e["target_population"] = 15
         self.assertTrue(check_enlargement(spec))

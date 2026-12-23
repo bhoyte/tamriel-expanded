@@ -19,6 +19,11 @@ def check_enlargement(spec: dict[str, Any]) -> list[str]:
         expected = enl["vanilla_approx_residents"] + additional * enl["people_per_new_household"]
         if hh != existing + additional or pop != expected:
             issues.append("Enlargement: occupied premises or population disagree with the household scenario")
+        span = enl.get("population_range")
+        if span:
+            fits = [enl["vanilla_approx_residents"] + (n - existing) * enl["people_per_new_household"] for n in span["homes"]]
+            if fits != span["residents"] or fits[0] >= fits[1]:
+                issues.append("Enlargement: population_range residents and homes disagree")
     elif abs(hh * pph - pop) > pph:
         issues.append(f"Enlargement: households*pph ({hh}*{pph}={hh*pph}) != target_population ({pop})")
 

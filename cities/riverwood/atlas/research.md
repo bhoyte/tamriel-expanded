@@ -21,7 +21,11 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 - **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 470 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
 - **The timber, labour and money budgets still use the small river.** So do [seasonal](../seasonal.md), [woodland](../woodland.md), [food](../food.md) and [livelihood](../livelihood.md). Treat their mill output as the cautious case.
-- **34 or 74 people.** 34 residents is the first stage to test. 74 is the upper trial. Neither is settled.
+- **Older studies say 34 or 74 people. Use 44 to 54, in 12 to 14 homes.** The user asked for a believable range on 22 December 2026. On screen, say "about fifty people".
+  - *Lore:* people in the game call it a village, one of them a "miserable little village". Woodcutters settled it a few generations ago (RW-LORE-005). It should feel like a place where everyone knows everyone.
+  - *Real world:* a hamlet was usually two to six farmsteads (RW-HIST-066). Twelve to fourteen homes is a small village.
+  - *Ground:* at 54 people, steady needs already take 84.67 of the 85.5 ha of forest the [occupation study](../options.md) lets the village work. That is the ceiling.
+  - Codex is redoing the budgets for this range.
 - **The gates, roads and bridge** in [crossing](../crossing.md) and [roads](../roads.md) are a rough study.
 
 ## S1 · Land and water
@@ -44,8 +48,8 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 | Question | Start here | Claims |
 | --- | --- | --- |
-| Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002 |
-| How many can it hold? | [Options](../options.md), [field study](../fieldwork.md) | RW-REC-002, RW-REC-023 |
+| Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002, RW-LORE-005 |
+| How many can it hold? | [Options](../options.md), [field study](../fieldwork.md) | RW-REC-036. Older trials: RW-REC-002, RW-REC-023 |
 | What do they eat, and from where? | [Food](../food.md) | RW-HIST-028 to 034, RW-REC-012 |
 | How much firewood? | [Woodland](../woodland.md), [fuel review](../../../reviews/riverwood_fuel_woodland.md) | RW-HIST-001, RW-HIST-021 to 024, RW-REC-009 |
 | How does the mill earn? | [Woodland](../woodland.md), [saw and forge review](../../../reviews/riverwood_saw_cycle_and_forge.md), [small streams review](../../../reviews/riverwood_small_catchment_and_saw.md) | RW-HIST-019, 025 and 026, RW-REC-010 |

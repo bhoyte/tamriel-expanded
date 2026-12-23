@@ -9,7 +9,7 @@
 
 ## 1. Active Pivot: Riverwood Reboot (Episode 1)
 
-- **First stage to test** is **34 residents across 10 occupied premises**. Retain the 14 named town members and add four homes. Compare 44 next. Keep 74 in the spec as the upper trial pending a viable supply agreement. See [access and occupation](cities/riverwood/options.md). Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
+- **Working population: 44 to 54 residents in 12 to 14 homes**, set on 22 December 2026 at the user's request for a believable range ([reasons](cities/riverwood/atlas/research.md)). Keep the 14 named town members. The 34 and 74 trials in [access and occupation](cities/riverwood/options.md) are now comparisons. `target_population` stays at 74 until Codex has rerun the budgets. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
 - **Goal:** Prove the reusable, multi-game **Jarvis MCP pipeline** end-to-end (Skyrim.esm → Perplexity claims ledger → Gaea 3 CLI → UE 5.9 Landscape + live MCP → DaVinci Resolve Free `.fcpxml`) on a tight **60–90 s Episode 1 segment (`7` shots)** before scaling back up.
 - **Runbook Skill:** `.agents/skills/city-doc-pipeline/SKILL.md` (read before making changes!).
 
@@ -20,7 +20,7 @@
 ### Design first: the Riverwood atlas · started 22 December 2026
 
 - The user paused building in Unreal. Riverwood is now designed sheet by sheet, as Whiterun was, before anything new is built. [Guide](cities/riverwood/atlas/README.md) · [Sheets](cities/riverwood/atlas/sheets.yaml) · [Building language](cities/riverwood/atlas/language.md) · [Whiterun lessons](cities/riverwood/atlas/lessons.md)
-- Claude is civil engineer and keeps the data. Gemini is draftsman. The user approves each sheet.
+- Claude is civil engineer and keeps the data. Gemini is draftsman. Codex redoes the village budgets. The user approves each sheet.
 - Run `python -m engine.atlas riverwood` for the land data, `python -m engine.vernacular riverwood` for building sizes and `python -m engine.atlas riverwood --check` for the drafts.
 - **The roads, bridge, drain and gates in Unreal are a rough study.** The gates have no agreed purpose yet.
 - At 2.75 times, neighbours that stood 4 to 7 m apart stand 35 to 52 m apart. How the village closes that gap is the first big design question.
@@ -33,7 +33,7 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 19 game-data entries, one dialogue entry, two lore entries, 65 historical or engineering comparisons and 35 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 19 game-data entries, two dialogue entries, two lore entries, 66 historical or engineering comparisons and 36 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 

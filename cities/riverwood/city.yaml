@@ -21,6 +21,9 @@ enlargement:
   target_population: 74              # 14 retained plus 12 additional homes at five each
   target_households: 18              # Six existing occupied premises plus 12 homes
   people_per_new_household: 5        # Sensitivity 4 to 6. No backfilling existing homes.
+  # Working range, set on 2026-12-22 at the user's request. Say "about fifty people" on screen.
+  # The target above stays at the old upper trial until the budgets have been rerun.
+  population_range: {residents: [44, 54], homes: [12, 14]}
   new_home_roles:                    # Mixed livelihoods, not full-time jobs
     woodland_and_hauling: 4
     mill_yard_and_carpentry: 2
