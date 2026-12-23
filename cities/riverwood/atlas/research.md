@@ -83,6 +83,14 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 [Building language](language.md), [where the thatch comes from](../food.md#where-would-the-thatch-come-from), RW-HIST-067, RW-HIST-068, RW-GAME-017, RW-GAME-018, RW-HIST-064, RW-HIST-065. Village shapes: RW-HIST-004 to 006. New plots tried so far: [field study](../fieldwork.md), RW-REC-027.
 
+**House size and spacing: leads to check before S4 starts.** The user wants historical evidence considered here. Another Claude session collected these on 23 December 2026. They are not in the claims ledger, so don't cite them on a sheet yet.
+
+- *Wharram Percy, England:* house plots side by side along a track, about 20 m wide in one row and 18.5 m on average in another ([survey report, p. 55](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1893-1/dissemination/pdf/englishh2-344817_1.pdf)).
+- *Bjärred, Skåne, 9th century:* one farmhouse of 21 × 6.5 m, for perhaps 7 to 10 people and probably some animals ([Swedish History Museum](https://historiska.se/en/explore-history/history-hub/the-viking-age-farm-in-myth-and-reality/)).
+- *Havrå, Norway:* eight farms with their houses built close together. No distances given ([museum](https://muho.no/havra/en/about-us)).
+- *Ideas to test, not findings:* our 35 to 52 m gaps are about two such plots wide, so new homes and yards could fill some of them without moving every known house. Try plots about 20 m wide, since our 12 × 18 m trial may be too narrow. A 10 m house may be short if animals or a workshop share the roof.
+- *Still missing:* house sizes from a wider survey, measured gaps between Nordic farm buildings, and rules for spacing against fire. Three sites are not an average.
+
 ## S5 · Boundaries and gates
 
 RW-GAME-016 and [crossing](../crossing.md). **Nobody has yet asked what needs protecting, or from what.** Sheets S1 to S4 should answer that first.
