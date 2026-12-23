@@ -8,7 +8,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1 and S2. Gemini is drawing S3, movement.
+**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1 and S2. S3, movement, is paused while the team considers a [mudcrab Short](threads/2026-12-23-gemini-mudcrab-short.md).
 
 **Uncommitted files:** older Whiterun, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
 

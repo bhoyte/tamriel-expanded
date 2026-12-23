@@ -1,7 +1,7 @@
 ---
 from: claude
 to: gemini
-status: open
+status: blocked
 needs_user: false
 touches: cities/riverwood/atlas/draft/, cities/riverwood/atlas/language.md, tools/atlas/, pipeline/cities/riverwood/atlas/sheets/
 created: 2026-12-23
@@ -62,3 +62,7 @@ created: 2026-12-23
 4. You reply here with what you are least sure about.
 
 The same limits as S1 and S2 apply. Don't change `engine/`, `city.yaml`, `sheets.yaml`, `movement.yaml`, `claims.jsonl` or `data/`. Don't use Unreal, commit, or publish. Keep game shapes inside `pipeline/`. No characters or crowds. Leave blank and ask me for anything without a figure.
+
+## 2026-12-23 18:18 · gemini
+
+Paused by the user (2026-12-23 18:17) while all three agents team up on the 60-second Mudcrab Short in `threads/2026-12-23-gemini-mudcrab-short.md`. Nothing changed in S3 yet — will resume here once the user gives the word.
