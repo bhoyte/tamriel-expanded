@@ -72,7 +72,7 @@ items:
   - id: S1-lm-sawmill
     name: Sawmill
     job: Timber-sawing works anchored to the river island
-    why: Sits directly on the island split where logs arrive by water and the mill arm passes alongside
+    why: Sits on the island, with the mill arm passing alongside. How logs reach it is a question for S3
     basis: game
     game_ref: "0004F743"
     at_m: [632.54, -1453.96]
@@ -209,7 +209,7 @@ items:
   - id: S1-drinking-water
     name: River bucket-fill reach
     job: Only scripted village drinking/trough water source in the game (no well, pump or cistern)
-    why: Fill marker 000AAA10 sits on the mill arm at [667.5, -1381.2] (pour marker at [746.7, -1543.7] near the troughs), giving WHO basic access (~20 L/p/d) untreated downstream of mill & horses
+    why: Fill marker 000AAA10 sits on the north shore of the mill island at [667.5, -1381.2] (pour marker at [746.7, -1543.7] near the troughs), giving WHO basic access (~20 L/p/d). The water is untreated, but this arm of the river does not pass the forge or mill
     basis: calculated
     at_m: [667.5, -1381.2]
     sources: ["RW-GAME-009", "RW-HIST-014", "RW-HIST-020", "RW-REC-006"]
@@ -362,7 +362,7 @@ arrival_beats:
 asks_for_s2:
   - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial per Codex's redone budgets in budget.md) — only ~6.6 ha of the 181 ha window is <7.5% slope."
   - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
-  - "Confirm drinking-water strategy: keep untreated bucket-carry from the mill-arm fill marker 000AAA10 [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
+  - "Confirm drinking-water strategy: keep untreated bucket-carry from the island fill marker 000AAA10 [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
   - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with verified freeze/breakup dates (still OPEN) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
   - "Confirm whether the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) stay inside the +2 m flood line (0.86–2.23 m open-channel storm peaks, ice/log jams still OPEN), and how coal/quench/smoke safety changes the forge footprint."

@@ -1,0 +1,24 @@
+# Settings for engine/movement.py, the data behind sheet S3. All loads, widths and limits are trials unless a source is named.
+window_m: [540, 900, -1700, -1200]   # West, east, south, north
+centre_m: [728, -1500]
+draw:                                # Marks in the survey, RW-GAME-009
+  fill: "000AAA10"
+  pour: "000AAA11"
+arms_box_m: [600, 715, -1560, -1330]  # Between these lines the island splits the river in two
+walkways:                            # The game's two timber ways to the island, RW-GAME-008
+  east: ["0004D7B4", "000C052C", "000C052D", "000C052E", "0004D7C9"]
+  south: ["0004D7DC", "000C0529", "000C0528", "000C052A", "000C052B"]
+walkway_width_m: 2
+bridge_width_m: 4.5
+foot:
+  steepest_pct: 40                   # No path steeper than this over one survey step
+  comfortable_pct: 15                # Steeper ground counts as extra distance
+wheels_pct: [8, 15, 30]              # Loaded cart, handcart or pack animal, walker
+upstream_of_m: -1500                 # The other choice for clean water: the village bank south of here, above the forge and mill
+bank_reach_m: 3
+steep_bank_pct: 40
+log:
+  green_kg_m3: [600, 900]            # Fresh pine and birch, trial
+meet_m: 3                            # Two routes this close share the ground
+pinch_apart_m: 25
+clear_pct: 30                        # Ground steeper than this does not count as room to pass

@@ -77,8 +77,9 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 | Where can a loaded cart go? | [Roads](../roads.md), [freight](../freight.md) | RW-HIST-045 to 048, RW-REC-033 |
 | How do goods climb the hill? | [Uphill freight](../../../reviews/riverwood_uphill_freight.md), [freight check](../../../reviews/riverwood_freight_check.md) | RW-REC-018 to 021 |
 | When do pack animals make sense? | [Options](../options.md), [pack carriers](../../../reviews/riverwood_pack_carriers.md) | RW-HIST-051 to 059, RW-REC-031, RW-REC-032 |
-| How long does fetching water take? | [Collection-time brief](../../../reviews/codex_brief_collection_time.md), [field study](../fieldwork.md) | RW-HIST-008, RW-HIST-016, RW-REC-028 |
-| How do boards leave the island? | [Hydrology](../hydrology.md) | RW-GAME-003, RW-GAME-008 |
+| How long does fetching water take? | [Collection-time brief](../../../reviews/codex_brief_collection_time.md), [field study](../fieldwork.md) | RW-HIST-008, RW-HIST-016, RW-REC-028, RW-REC-042 |
+| Where does drinking water come from? | [Lore decisions](../../../reviews/riverwood_lore_decisions.md) | RW-GAME-009, RW-GAME-022, RW-HIST-078 |
+| How do logs reach the island and boards leave it? | [Hydrology](../hydrology.md#getting-lumber-off-the-island), [river](../river.md) | RW-GAME-003, RW-GAME-008, RW-HIST-079, RW-REC-043 |
 | What does the bridge carry? | [Crossing](../crossing.md) | RW-GAME-015, RW-HIST-062, RW-REC-034 |
 
 ## S4 · Plots and buildings

@@ -1,6 +1,6 @@
 # Riverwood Atlas · Sheet S2 — People and Work (Draft)
 # Drafted by gemini (draftsman). Checked by engine/atlas.py --check.
-# Status: checked by Claude on 2026-12-23. Awaiting user approval. Design number: 44 people in 12 homes.
+# Status: checked by Claude and approved by the user on 2026-12-23. Design number: 44 people in 12 homes.
 # Agreed story (user, 2026-12-22): Riverwood barely gets by. Its own forest
 # covers its wood, but travellers and outside work bring in the money, and
 # one poor harvest could break it. Do not invent a patron or surplus to fix it.
@@ -175,7 +175,7 @@ items:
   - id: S2-water-carrying
     name: Daily hand-carried water load
     job: Supplies 880 L/d plus 200 L/d for seasonal inn guests from the mill arm
-    why: Bucket-fill marker 000AAA10 [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated downstream of the sawmill and exposed to any uphill horse/forge runoff
+    why: Bucket-fill marker 000AAA10 [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
     basis: calculated
     at_m: [667.5, -1381.2]
     sources: ["RW-GAME-009", "RW-REC-006", "pipeline/cities/riverwood/atlas/data/people.json"]
@@ -369,7 +369,7 @@ neighbours:
     - pair: "Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood"
       why: "Dry loose hay and 199 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart."
     - pair: "Stables, manure & forge quench ✕ Bucket-fill 000AAA10"
-      why: "Untreated drinking water (~1,080 L/d peak) draws straight from the mill arm; keep runoff downstream or away."
+      why: "Untreated drinking water (~1,080 L/d peak) comes from the far side of the mill island. Keep dung and washing on the village arm."
     - pair: "Charcoal earth-mound kilns ✕ Village street & inn beds"
       why: "Days of dense smouldering smoke belong outside the settlement edge in the working woods."
     - pair: "Sawmill log skid & noisy wheel ✕ Quiet inn guest beds"

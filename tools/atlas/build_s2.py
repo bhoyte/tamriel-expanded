@@ -318,7 +318,7 @@ def build() -> None:
             "name": s2_meta["name"],
             "question": s2_meta["question"],
             "agreed_story": s2_meta["agreed_story"],
-            "status": "checked",
+            "status": "approved_by_user",
         },
         "window": base["window"],
         "months": MONTHS,
@@ -409,7 +409,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S2</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; People and Work <span class="status-pill">Checked &middot; Awaiting User Approval</span></h1>
+      <h1>Riverwood &middot; People and Work <span class="status-pill ok">Approved &middot; 23 December 2026</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

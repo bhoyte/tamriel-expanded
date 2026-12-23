@@ -19,7 +19,7 @@ sheets:
 
   - id: S2
     name: People and work
-    status: checked
+    status: approved_by_user         # 2026-12-23
     question: Who lives here, what do they do all year, and what does each job need from the ground?
     agreed_story: >-                 # Set by the user on 2026-12-22
       Riverwood barely gets by. It cuts its own wood, but depends on travellers and outside work for money,
@@ -35,8 +35,15 @@ sheets:
 
   - id: S3
     name: Movement
-    status: waiting
+    status: ready
     question: How do people, animals, water, logs and carts move, and where do they get in each other's way?
+    must_answer:
+      - How does each home get its water, how long does it take, and where should drinking water come from?
+      - How do logs reach the island, and how do boards leave it?
+      - Where can a loaded cart, a pack animal and a walker go before anyone digs?
+      - Where do different kinds of traffic meet, and is there room to pass?
+      - What stops moving when the river rises, and what stops in winter?
+      - Which ways must S4 keep clear when it places new homes?
 
   - id: S4
     name: Plots and buildings

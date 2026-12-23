@@ -17,6 +17,7 @@ One layered set of drawings. The village is designed here first, then built. [Sh
 - `python -m engine.vernacular riverwood` measures the buildings again.
 - `python -m engine.people riverwood` writes the homes, monthly work and stores for S2.
 - `python -m engine.unknowns riverwood` writes our best answers to S2's open questions. Run it after `engine.people`.
+- `python -m engine.movement riverwood` writes the walking routes, water trips and meeting points for S3. Run it after `engine.people` and `engine.landfacts`.
 - `python -m engine.atlas riverwood --check` tests the drafted sheets.
 
 ## How to write an item
