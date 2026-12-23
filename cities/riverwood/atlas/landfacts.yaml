@@ -1,0 +1,23 @@
+# Settings for engine/landfacts.py, which answers the open questions on sheet S1.
+sun:
+  latitudes: [45, 60]          # Trial. Maine and central Sweden, the two climates our studies borrow
+  grid_px: 4                   # One answer every 5.3 m
+flood:
+  levels_m: [1, 2, 3, 4]
+  below_lake_share: [0, 0.1, 0.25]   # Trial. Part of the catchment that joins the river below the lake
+rockfall:
+  cliff_pct: 100               # Ground steeper than 45 degrees can drop rock. Trial
+  reach_deg: [27.5, 23]        # Usual limit, then the farthest reported
+  search_m: 400
+closed:
+  centre_m: [728, -1500]
+  ring_m: 250
+  steepest_pct: {cart: 15, walker: 30, scramble: 60}
+views:
+  route: south                 # From the rough study. Bare ground only: no trees, rocks or houses
+  eye_m: 1.6
+  targets:                     # Height above the ground, metres. Trial, except falls and bridge
+    Sawmill roof: {at: "0004F743", up: 8}
+    Inn roof: {at: "0002D763", up: 8}
+    South gate top: {at: "0004D7DC", up: 6}
+    Bridge deck: {at: "00022469", level: 5}

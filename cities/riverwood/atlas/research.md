@@ -35,14 +35,16 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 | Where is the ground flat and dry? | [Terrain](../terrain.md), [calibration](../calibration.md) | RW-GAME-004 |
 | Why is the river so big? | [River](../river.md) | RW-LORE-003, RW-LORE-004, RW-HIST-060, RW-REC-030 |
 | Where is still water, and where does it fall? | [Water](../water.md) | RW-GAME-006 |
-| How high could it flood? | [River](../river.md), [hydrology](../hydrology.md) | Open. Daily records give 0.4 to 0.9 m at the village. Short peaks and ice jams could go higher |
+| How high could it flood? | [River](../river.md), [hydrology](../hydrology.md) | [Land facts](landfacts.md). The mill and forge are touched at +2 m. Ice jams are open |
 | When does it freeze? | [Lore decisions](../../../reviews/riverwood_lore_decisions.md), [seasonal](../seasonal.md) | 18 December to 15 March is our assumption |
 | How cold is it here? | [Lore decisions](../../../reviews/riverwood_lore_decisions.md) | The game's survival rules put the valley in the warm tier and the high slopes in the freezing one. Not in the ledger yet |
 | Where is there water to drink? | [Hydrology](../hydrology.md), [seasonal](../seasonal.md) | RW-HIST-014, RW-HIST-020, RW-REC-006 |
 | What was each patch used for? | `traces` in `land.json`, [food](../food.md) | RW-GAME-009, RW-GAME-011 |
 | Where does the pack trail meet rock? | [Field study](../fieldwork.md) | RW-REC-031 |
 
-**Not studied yet:** winter sun and shade, wind, rockfall and views. Ask Claude to compute them.
+**Winter sun, floods, ways in and views** are in [land facts](landfacts.md).
+
+**Still open:** wind, cold air, falling rock and ice jams.
 
 ## S2 · People and work
 

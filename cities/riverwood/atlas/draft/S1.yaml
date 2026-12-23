@@ -1,0 +1,368 @@
+# Riverwood Atlas · Sheet S1 — Land and Water (Draft)
+# Drafted by gemini (draftsman). Checked by engine/atlas.py --check.
+# Status: drafted — awaiting Claude engineering review & user approval.
+# Leaves out new homes, new roads, gates, and other proposed works.
+
+sheet: S1
+title: Land and water
+status: drafted
+
+items:
+  # --- 16 SURVEYED GAME LANDMARKS (exact coordinates from land.json) ---
+  - id: S1-lm-inn
+    name: Sleeping Giant Inn
+    job: Beds, food and stabling anchor for north-south road traffic
+    why: Sits beside the main river-valley fork where travellers turn toward the stone bridge
+    basis: game
+    game_ref: "0002D763"
+    at_m: [783.02, -1460.24]
+    sources: ["RW-GAME-018", "RW-LORE-001"]
+    next: S2 checks guest/horse load; S3 checks turning space outside the door; S4 checks 2.07 m footprint fall
+
+  - id: S1-lm-trader
+    name: Riverwood Trader
+    job: General shop and household at the heart of the village street
+    why: Occupies the gentler central bench opposite the inn and forge bend
+    basis: game
+    game_ref: "00012DF6"
+    at_m: [727.66, -1505.0]
+    sources: ["RW-GAME-018"]
+    next: S4 resolves the enlarged gap to the street and the 1.49 m footprint fall
+
+  - id: S1-lm-alvor
+    name: Alvor's house and forge
+    job: Village smithy, tool repair and household serving the sawmill and road
+    why: Sits beside both the main road and the mill arm for wagon repairs and quench water
+    basis: game
+    game_ref: "00018FE2"
+    at_m: [689.14, -1467.84]
+    sources: ["RW-GAME-018", "RW-LORE-001", "RW-HIST-065"]
+    next: S2 checks charcoal/iron demand; S4 resolves flood margin (+2 m touches smithy envelope) and fire break to thatched neighbours
+
+  - id: S1-lm-gerdur
+    name: Gerdur's house
+    job: Mill owner's household up the gentler inner slope
+    why: Set back from the street on flat (<5%) bench ground facing its yard toward the village
+    basis: game
+    game_ref: "00034EC1"
+    at_m: [773.18, -1562.28]
+    sources: ["RW-LORE-001", "RW-GAME-018"]
+    next: S4 decides how wide back plots relate to the tightened street
+
+  - id: S1-lm-sven
+    name: Sven's house
+    job: Worker household on the south side of the main village bench
+    why: Occupies moderate 5-7.5% ground close to the southern approach corridor
+    basis: game
+    game_ref: "0001C5AA"
+    at_m: [685.98, -1527.69]
+    sources: ["RW-GAME-018"]
+    next: S4 addresses fire clearance to Alvor's forge and the enlarged neighbour gap
+
+  - id: S1-lm-faendal
+    name: Faendal's house
+    job: Household tucked highest up the back slope near the woodland edge
+    why: Sits near the trees and garden edge above the main street corridor
+    basis: game
+    game_ref: "00019053"
+    at_m: [710.07, -1587.65]
+    sources: ["RW-GAME-018"]
+    next: S2 relates woodcutting access to the back terrace
+
+  - id: S1-lm-sawmill
+    name: Sawmill
+    job: Timber-sawing works anchored to the river island
+    why: Sits directly on the island split where logs arrive by water and the mill arm passes alongside
+    basis: game
+    game_ref: "0004F743"
+    at_m: [632.54, -1453.96]
+    sources: ["RW-GAME-017", "RW-LORE-001"]
+    next: S2 tests timber throughput vs woodland supply; S3 designs safe lumber transfer off the island
+
+  - id: S1-lm-wheel
+    name: Waterwheel
+    job: Drives the sawmill machinery beside the mill arm
+    why: Positioned on the island flank of the narrower mill arm to catch flowing water
+    basis: game
+    game_ref: "000A1FF8"
+    at_m: [636.99, -1449.55]
+    sources: ["RW-GAME-006", "RW-GAME-017"]
+    next: S2 decides between river-current drive and elevated bucket-wheel supply (not yet resolved)
+
+  - id: S1-lm-hearth
+    name: Forge hearth
+    job: Outdoor iron-working hearth, anvil and quench station
+    why: Paired directly with Alvor's house on flat (<5%) bench ground facing the road
+    basis: game
+    game_ref: "000D6987"
+    at_m: [682.66, -1473.7]
+    sources: ["RW-HIST-065"]
+    next: S4 checks outdoor smoke drift, stone spark apron and flood margin
+
+  - id: S1-lm-bridge
+    name: Stone bridge
+    job: Three-arched stone river crossing carrying the northern road toward Whiterun
+    why: Spans the narrowest steady pool reach downstream of the island before the river drops over the lower fall
+    basis: game
+    game_ref: "00022469"
+    at_m: [796.77, -1296.64]
+    sources: ["RW-GAME-015"]
+    next: S3 resolves bridge deck grade, width (4.4 m game / 4.5 m cap) and high-water clearance
+
+  - id: S1-lm-gate-south
+    name: South gate
+    job: Surveyed game gate marker at the narrow western bench pinch
+    why: Marks where the valley floor tightens between the river arm and the steep slope; no boundary purpose is approved yet
+    basis: game
+    game_ref: "0004D7DC"
+    at_m: [648.06, -1523.68]
+    sources: ["RW-GAME-016"]
+    next: S5 decides whether anything needs closing here and what it would stop
+
+  - id: S1-lm-gate-east
+    name: East gate
+    job: Surveyed game gate marker at the eastern valley edge
+    why: Marks the game's eastern exit between the bench and steeper rising ground; no boundary purpose is approved yet
+    basis: game
+    game_ref: "000538A6"
+    at_m: [810.13, -1549.82]
+    sources: ["RW-GAME-016"]
+    next: S5 decides whether an eastern crossing or marker is justified
+
+  - id: S1-lm-gate-north
+    name: North gate
+    job: Surveyed game gate marker at the neck leading to the stone bridge
+    why: Marks the narrow transition where the village bench turns north toward the bridge; no boundary purpose is approved yet
+    basis: game
+    game_ref: "0002A748"
+    at_m: [783.0, -1401.61]
+    sources: ["RW-GAME-016"]
+    next: S5 decides whether bridge traffic needs control here
+
+  - id: S1-lm-guardian-bend
+    name: Guardian Stones bend
+    job: Major viewpoint and switchback turn on the southern descent into the valley
+    why: Highway marker where the steep Helgen descent bends north toward the White River gorge
+    basis: game
+    game_ref: "000A00BF"
+    at_m: [103.91, -1939.82]
+    sources: ["RW-LORE-004"]
+    next: S3 confirms whether carts or only pack animals can use this bend
+
+  - id: S1-lm-helgen-fork
+    name: Helgen crossroads
+    job: High southern road saddle entering the Riverwood survey window
+    why: Highest surveyed road reference (+110.9 m ground) framing the top of the approach
+    basis: game
+    game_ref: "000ABEDA"
+    at_m: [167.91, -2065.03]
+    sources: ["RW-LORE-004"]
+    next: S3 compares the 46% direct track against alternative alignments
+
+  - id: S1-lm-whiterun-jct
+    name: Whiterun road junction
+    job: Northern valley exit heading northeast beyond the stone bridge
+    why: Marks the far bank landing where the road leaves the gorge toward the Whiterun plains
+    basis: game
+    game_ref: "0003AFA1"
+    at_m: [761.96, -1255.3]
+    sources: ["RW-GAME-015"]
+    next: S3 connects the bridge deck cleanly to the far-bank road grade
+
+  # --- LAND, WATER, ASPECT & NATURAL EDGES (answering sheets.yaml must_answer) ---
+  - id: S1-village-bench
+    name: Village flat bench
+    job: Holds the only continuous gently sloping ground beside the river pool
+    why: Only 3.6% of the 181 ha window is under 7.5% slope (10.0% under 15%); every building clusters on this narrow shelf
+    basis: calculated
+    at_m: [730.0, -1505.0]
+    sources: ["cities/riverwood/terrain.md", "cities/riverwood/calibration.md"]
+    next: S2 & S4 budget every household, yard and cart apron inside this scarce bench
+
+  - id: S1-steep-rock
+    name: Cliffs and rock outcrops
+    job: Closes the southeast valley flank and hides boulder/cliff hazards off the bare DEM
+    why: Over 69.9% of the window exceeds 30% slope, and placed rock models over 0.5 m high block naive straight paths
+    basis: calculated
+    at_m: [420.0, -1690.0]
+    sources: ["RW-REC-031", "cities/riverwood/fieldwork.md"]
+    next: S3 routes every path and trail around rock.png obstacles, not bare ground alone
+
+  - id: S1-river-catchment
+    name: White River lore catchment
+    job: Explains why a 35 m wide river runs through a 1.7 km2 map window
+    why: Explorer's Guide travel times fit a 31-73x country stretch, yielding ~471 km2 for the 35 m narrow reach (Lake Ilinalta steadies flow)
+    basis: calculated
+    at_m: [560.0, -1450.0]
+    sources: ["RW-LORE-003", "RW-LORE-004", "RW-HIST-060", "RW-REC-030"]
+    next: S2 keeps lore-scale river flow separate from literal-map woodland, labour and money budgets
+
+  - id: S1-three-falls
+    name: Three falls and still pools
+    job: Natural rock weirs step the river 61.7 m from the upper pool (+27.9 m) down to the lower reach (-33.8 m)
+    why: Broad rock lips hold the village pool (0.0 m) wide and slow, creating the sheltered island reach where the mill and bridge sit
+    basis: game
+    at_m: [380.0, -1580.0]
+    sources: ["RW-GAME-006", "cities/riverwood/water.md"]
+    next: S2 checks low-flow curtain thickness and ice-jam exposure at the three rock lips
+
+  - id: S1-drinking-water
+    name: River bucket-fill reach
+    job: Only scripted village drinking/trough water source in the game (no well, pump or cistern)
+    why: Fill marker sits on the mill arm 93 m (at 2.75x) from the nearest door, giving WHO basic access (~20 L/p/d) untreated downstream of mill & horses
+    basis: calculated
+    at_m: [660.0, -1452.0]
+    sources: ["RW-GAME-009", "RW-HIST-014", "RW-HIST-020", "RW-REC-006"]
+    next: S2 & S3 compare keeping river-carried water as the honest lore baseline vs adding a protected hillside spring upgrade
+
+  - id: S1-aspect-climate
+    name: Valley aspect and winter cold pocket
+    job: Maps which slopes catch low southern winter sun versus which face north into shade
+    why: 91.5 ha of steep (>=15%) ground faces north (shade risk) vs 45.3 ha facing south; valley floor sits in Survival Mode's warm tier while freezing slopes begin ~175 m uphill
+    basis: calculated
+    at_m: [710.0, -1660.0]
+    sources: ["cities/riverwood/terrain.md", "reviews/riverwood_lore_decisions.md"]
+    next: S2 pairs warm-pocket valley floor with real winter firewood needs; Claude to run true 3D solstice sun-hour cast
+
+  - id: S1-natural-edges
+    name: Natural enclosure vs three pinch-points
+    job: Shows which village edges the land already closes (river NW, cliffs SE) and which stay open
+    why: The White River and steep southeast slopes frame the bench naturally, leaving only three narrow necks where the game places gate pieces (no ring wall)
+    basis: game
+    at_m: [725.0, -1495.0]
+    sources: ["RW-GAME-016", "cities/riverwood/crossing.md"]
+    next: S5 asks what actually needs defending before assuming any gate or palisade is worth its timber
+
+  # --- SURVEYED TRACES OF VILLAGER USE (land.json traces) ---
+  - id: S1-trace-firewood
+    name: Firewood piles and cutting traces
+    job: Shows where villagers store and work seasoned winter fuel
+    why: 38 placed firewood references cluster near houses, the inn, forge and outer approach huts — visual proof of an active winter fuel economy
+    basis: game
+    at_m: [705.0, -1495.0]
+    sources: ["reviews/riverwood_lore_decisions.md"]
+    next: S2 verifies household solid-m3/yr fuel demand and woodland supply area
+
+  - id: S1-trace-gardens
+    name: Kitchen garden traces
+    job: Shows small household vegetable plots beside village yards
+    why: 36 garden references include 10 potato, 10 cabbage, 9 leek and zero wheat plants — proving kitchen greens only, not local grain self-sufficiency
+    basis: game
+    at_m: [740.0, -1520.0]
+    sources: ["RW-GAME-011", "cities/riverwood/food.md"]
+    next: S2 budgets imported grain/flour and dry storage for any enlarged population
+
+  - id: S1-trace-fences
+    name: Low woven yard fences
+    job: Marks household plots, gardens and stock edges without stone walls
+    why: 79 woven fence pieces and zero stone yard walls show cheap, repairable timber-and-brush boundaries fitting a frontier mill village
+    basis: game
+    at_m: [720.0, -1515.0]
+    sources: ["cities/riverwood/atlas/language.md"]
+    next: S4 carries R5 (woven fences for yards) forward into parcel layouts
+
+  - id: S1-trace-handcarts
+    name: Handcart traces on central street
+    job: Shows where small hand-drawn loads actually rest in the village core
+    why: Only 2 handcart references appear, both tightly aligned along the flat central corridor between the forge, trader and inn
+    basis: game
+    at_m: [745.0, -1491.0]
+    sources: ["cities/riverwood/atlas/README.md"]
+    next: S3 tests where heavy ox/horse wagons stop versus where handcarts take over
+
+  # --- HONEST OPEN QUESTIONS (zero invented numbers!) ---
+  - id: S1-open-flood
+    name: Short-peak spring flood and ice-jam line
+    job: Marks the upper safe edge for buildings, forge quench/coal storage and island access
+    why: Daily river records suggest 0.4-0.9 m average rise at the village pool, but short storm peaks, log jams and spring ice jams could crest higher
+    basis: open
+    at_m: [665.0, -1458.0]
+    question: How high does the White River rise in a short spring peak or ice jam above the 0.4 to 0.9 m daily-average estimate?
+    next: S4 keeps permanent floors and dry island access above the agreed flood line
+
+  - id: S1-open-winter-sun
+    name: 3D winter solstice sun-hour map
+    job: Measures real shading cast by the southeast cliffs and surrounding mountains onto the village bench
+    why: Slope aspect alone misses tall horizon ridges casting long shadows at low winter sun angles
+    basis: open
+    at_m: [730.0, -1510.0]
+    question: How many direct sun hours do the village bench and each landmark keep at the winter solstice once the southeast ridge and mountains cast shadows in 3D?
+    next: S2 & S4 bias winter work yards and gardens toward sunnier patches
+
+  - id: S1-open-freeze
+    name: River freeze, breakup and winter water access
+    job: Sets when the mill pauses, when the pool can be crossed on ice, and where unfrozen water stays safe to draw
+    why: 18 December to 15 March is currently an unverified assumption inherited from the seasonal study
+    basis: open
+    at_m: [650.0, -1440.0]
+    question: When does the village pool actually freeze and break up, and where can villagers safely draw unfrozen water all winter?
+    next: S2 updates the mill operating calendar and winter drinking-water access plan
+
+  - id: S1-open-wind-rockfall
+    name: Cold-air drainage, wind and cliff rockfall zones
+    job: Flags unsafe slopes beneath the steep southeast walls and exposed bridge/inn wind corridors
+    why: Steep 30-60%+ slopes tower straight above the south edge of the bench, and no wind or rockfall runout has been modelled yet
+    basis: open
+    at_m: [740.0, -1625.0]
+    question: Which patches beneath the steep southeast cliffs face rockfall or strong cold-air drainage down the gorge?
+    next: S4 sets back rear buildings and yards from hazard zones
+
+  - id: S1-open-views
+    name: 3D eye-height southern arrival sightlines
+    job: Confirms the exact reveal order along the southern approach through trees and bends
+    why: We can trace the geometric beats in plan, but real 3D visibility requires ray-casting eye-height sightlines across the DEM and tree canopy
+    basis: open
+    at_m: [420.0, -1660.0]
+    question: From eye height along the southern road, where do the falls, sawmill, pinch points and stone bridge first clear the ridges and trees?
+    next: S3 locks Episode 1 camera reveals and approach framing
+
+  - id: S1-open-side-stream
+    name: Opposite-bank side creek yield and quality
+    job: Checks whether the small side waterfall joining above the stone bridge offers clean drinking water or extra flow
+    why: It is mapped visibly on the far bank in Water notes, but its source catchment, year-round flow and potability are unmeasured
+    basis: open
+    at_m: [735.0, -1285.0]
+    question: What is the source, seasonal flow and drinking quality of the small side creek joining above the stone bridge?
+    next: S2 tests whether it is a viable clean supply alternative or strictly scenic
+
+# Ordered arrival narrative (southern Helgen fork -> stone bridge)
+arrival_beats:
+  - beat: 1
+    title: Helgen crossroads saddle
+    ref: "000ABEDA"
+    sees: "High valley rim framed by tall pines and distant peaks; the gorge drops sharply below into shadow."
+    note: "Top of the surveyed southern road (+110.9 m ground). Direct track plunges at steep grades."
+  - beat: 2
+    title: Guardian Stones bend
+    ref: "000A00BF"
+    sees: "First dramatic turn opening north down the White River gorge toward the mist of the three falls."
+    note: "Key 2.5-second establishing perspective (+55.2 m). Lore calls Helgen to here an afternoon's ride."
+  - beat: 3
+    title: Valley descent & upper falls reveal
+    ref: "0004D7DC"
+    sees: "The roar of the upper (+18.7 m) and middle (+9.2 m) rock-weir falls gives way to the first timber pinch-point and smoke rising above dark thatch."
+    note: "Enters the flat village bench (<15% slope) beside the river bank."
+  - beat: 4
+    title: Mill arm & Alvor's forge glow
+    ref: "00018FE2"
+    sees: "Gerdur's shingled sawmill and turning wheel sit across the mill arm on the left; Alvor's glowing open-air forge hearth anchors the right."
+    note: "Immediate sensory hook: moving water, split timber, ringing iron and warm hearth light."
+  - beat: 5
+    title: Sleeping Giant & Trader crossroad
+    ref: "00012DF6"
+    sees: "The central working corridor opens between the Riverwood Trader and Sleeping Giant Inn, lined with firewood piles, handcarts and low woven garden fences."
+    note: "Enlargement tension point: at 2.75x scale, neighbours stand 35-52 m apart unless resolved in S4."
+  - beat: 6
+    title: Bridge neck & Whiterun valley exit
+    ref: "00022469"
+    sees: "Past the northern pinch marker, the three-arched stone bridge frames the broad 0.0 m pool and opens northeast toward the Whiterun plains."
+    note: "Natural documentary exit shot connecting Riverwood to the wider Skyrim economy."
+
+# Final panel handoff: what Sheet S1 asks of Sheet S2 (People and Work)
+asks_for_s2:
+  - "Pick the working population stage to design for (34 first stage vs 74 upper trial) — the flat bench (<15%) is only ~18.3 ha across the entire 181 ha window, and only ~6.6 ha is <7.5%."
+  - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
+  - "Confirm drinking-water strategy: keep untreated bucket-carry from the mill-arm fill point (~93 m walk, ~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
+  - "Verify the true winter calendar (freeze/breakup dates + solstice sun hours) so the sawmill operating days and household firewood demand rest on evidence rather than assumption."
+  - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
+  - "Confirm whether the forge's river-edge location stays exposed at +2 m flood sensitivity, and how coal/quench/smoke safety changes its working footprint."

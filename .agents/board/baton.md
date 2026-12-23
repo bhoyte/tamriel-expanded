@@ -10,11 +10,11 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 **Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). Gemini drafts sheet S1. Claude keeps the data, checks the sheets and builds.
 
-**Uncommitted files:** Gemini's S1 draft (`cities/riverwood/atlas/draft/`, `tools/atlas/`, `cities/riverwood/atlas/language.md` and its thread) waits for Claude's check. Codex's budget files will appear next. Older Whiterun, `wiki/` and `state/` edits belong to a parallel study. Leave all of these alone unless they are yours.
+**Uncommitted files:** Codex's budget work (`engine/woodland.py`, `food.py`, `livelihood.py`, `options.py`, their tests, `cities/riverwood/budget.md` and parts of `city.yaml`) waits for Claude's check. Older Whiterun, `wiki/` and `state/` edits belong to a parallel study. Leave all of these alone unless they are yours.
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** check Gemini's S1 against the land, then show the user. Check Codex's budgets before S2 uses them, then change `target_population`. Sheets S2 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Next:** Gemini corrects S1 from the notes in its thread, then Claude checks it and the user decides. Check Codex's budgets before S2 uses them, then change `target_population`. Sheets S2 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 
