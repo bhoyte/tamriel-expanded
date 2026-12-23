@@ -53,10 +53,13 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 - Show the strain through places and objects: stacked firewood, a carefully kept grain store, stalls waiting for horses. The show has no characters.
 - Do not add a patron, a surplus or a new trade to make the sums work.
 - The strain is our own calculation (RW-REC-037), not something the game says. Present it that way.
+- **The game says soldiers buy all the lumber** (RW-LORE-006). Our budget sells none. At 44 people the village could spare about 24 m³ of boards a year, which would need to fetch about 125d per cubic metre to cover the loss (RW-REC-038). We have not checked a price, so show it as an open question.
+
+**Start from [people.json](../../../pipeline/cities/riverwood/atlas/data/people.json).** It holds the homes, monthly work, stores, wood and money for 44 and 54 people, from the same model as the budget. Run `python -m engine.people riverwood` to write it again.
 
 | Question | Start here | Claims |
 | --- | --- | --- |
-| Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002, RW-LORE-005 |
+| Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002, RW-LORE-005, RW-GAME-019 |
 | How many can it hold? | [Options](../options.md), [field study](../fieldwork.md) | RW-REC-036. Older trials: RW-REC-002, RW-REC-023 |
 | What do they eat, and from where? | [Food](../food.md) | RW-HIST-028 to 034, RW-REC-012 |
 | How much firewood? | [Woodland](../woodland.md), [fuel review](../../../reviews/riverwood_fuel_woodland.md) | RW-HIST-001, RW-HIST-021 to 024, RW-REC-009 |

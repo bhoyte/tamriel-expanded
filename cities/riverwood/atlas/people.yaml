@@ -1,0 +1,49 @@
+# Who lives in Riverwood, for engine/people.py and sheet S2.
+# House groups from RW-LORE-002. Work from job tags and dialogue, RW-GAME-019, RW-LORE-001 and RW-LORE-006.
+known_homes:
+  - ref: "0002D763"
+    name: Sleeping Giant Inn
+    residents: 2
+    children: 0
+    work: Meals, beds and trade
+  - ref: "00012DF6"
+    name: Riverwood Trader
+    residents: 2
+    children: 0
+    work: Shop
+  - ref: "00018FE2"
+    name: Alvor's house and forge
+    residents: 3
+    children: 1
+    work: Smithing, axes and saw repairs
+  - ref: "00034EC1"
+    name: Gerdur's house
+    residents: 3
+    children: 1
+    work: Owns and runs the mill
+  - ref: "0001C5AA"
+    name: Sven's house
+    residents: 2
+    children: 0
+    work: Mill work, and one bard
+  - ref: "00019053"
+    name: Faendal's house
+    residents: 1
+    children: 0
+    work: Mill work and hunting
+no_known_home: 1                   # Belongs to the town but to no house. Tagged as a lumberjack
+mill_workers_in_game: 5
+tasks:                             # Names in the work calendar, in plain words
+  home: Cooking, cleaning, water and care at home
+  inn_team: Running the inn, the store and the two village horses
+  visiting: Serving guests and their horses
+  grinding: Grinding grain by hand
+  forge: Smithing
+  forestry: Felling, hauling and splitting wood
+  mill: Sawing
+  kiln_hewing: Charcoal burning and shaping timber by hand
+  gardens: Gardens and preserving food
+  maintenance: Repairing buildings, paths and the mill race
+  deliveries: Unloading pack animals
+charcoal_kg_m3: 275                # Middle of the FAO range, RW-HIST-035
+water_l_person_day: 20             # Water carried by hand, the case the user prefers

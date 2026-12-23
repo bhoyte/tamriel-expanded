@@ -519,7 +519,7 @@ def build() -> None:
             "id": "S1",
             "name": s1_meta["name"],
             "question": s1_meta["question"],
-            "status": "checked",
+            "status": "approved_by_user",
             "draft_note": "Corrected draft following Claude's engineering check & landfacts.md. Rough study roads stay faint & OFF by default.",
         },
         "window": w,
@@ -674,7 +674,7 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
   <div class="brand">
     <div class="sbadge">SHEET S1</div>
     <div>
-      <h1>Riverwood &middot; Land and Water <span class="status-pill">Checked &middot; Awaiting User Approval</span></h1>
+      <h1>Riverwood &middot; Land and Water <span class="status-pill">Approved &middot; 22 December 2026</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

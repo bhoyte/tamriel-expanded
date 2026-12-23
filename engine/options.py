@@ -493,7 +493,9 @@ def balance(
     retained=False,
     lighter=False,
     craft=False,
+    months=None,
 ):
+    """One year of food, freight, work and money. `months` collects the monthly work if given a list."""
     spec = deepcopy(case)
     p = spec["provisioning"]
     cal = spec["livelihood"]["calendar"]
@@ -571,6 +573,8 @@ def balance(
             home=cal["home_high_hours"] if care else None,
         )
         account = live.account(spec, row, ship, lab, test["tariff"], test["stable"])
+        if months is not None:
+            months.append(dict(lab, guests=list(ship["guests"]), arrivals=list(ship["monthly_arrivals"]), row=row))
         years.append(
             dict(
                 year=first + len(years),

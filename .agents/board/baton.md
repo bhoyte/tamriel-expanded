@@ -4,17 +4,17 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 - **Lead:** `claude`, since 2026-12-22 16:15, named by the user
 - **Draftsman and backup:** `gemini`
-- **Quartermaster:** `codex`. The [village budgets](../../cities/riverwood/budget.md) are done and checked. No open job
+- **Quartermaster:** `codex`. The [village budgets](../../cities/riverwood/budget.md) are done and checked. Briefed to find what soldiers would pay for lumber
 
 ## In progress
 
-**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). Gemini drew sheet S1 and Claude has checked it. Claude keeps the data, checks the sheets and builds.
+**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1. Gemini is briefed on S2, people and work.
 
 **Uncommitted files:** older Whiterun, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** The user decides on S1. Then Claude briefs Gemini on S2, people and work, using the finished budgets and the agreed story that Riverwood barely gets by. Sheets S3 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Next:** Gemini drafts S2, Claude checks it and the user decides. Sheets S3 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 

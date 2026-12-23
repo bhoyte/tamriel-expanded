@@ -37,6 +37,7 @@ All three assume [outside work](livelihood.md) beyond the logging and harvest se
 - **At 2d, the inn needs about 26 guests a day** in season at 44 people, or 27 at 54. We assume ten.
 - **Nobody has a spare day.** At 44 people the calendar uses 5,499 of 5,500 working days. Illness or a birth would open a gap.
 - **Without the extra hiring months** the village loses 2,237d at 44 people and 3,411d at 54, even at 4d.
+- **No lumber is sold here, but the game says soldiers buy all of it** (RW-LORE-006). At 44 people about 24 m³ of boards could be spared, and they would need to fetch about 125d per cubic metre to cover the loss. At 54 there is too little to matter. No price has been checked yet.
 - **Rent, taxes, clothing and replacement animals are not included.** They would all make it worse.
 
 At 54, only about 8 m³ of [wood](woodland.md) remains. Stone bridge upkeep, [thatch](food.md#where-would-the-thatch-come-from), construction and yard rent are unpriced. The [optional gates](crossing.md) would add roughly **390 m³ once**.

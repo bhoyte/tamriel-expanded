@@ -1,0 +1,99 @@
+"""Who lives in Riverwood, what they do each month and what the work has to store.
+
+Run: python -m engine.people riverwood        (a few seconds, after engine.options and engine.livelihood)
+
+Reads the checked budget results and replays the chosen year for its monthly work, so the
+drawing and the budget cannot drift apart. Writes people.json beside the atlas data.
+"""
+
+import json
+import math
+import sys
+
+import numpy as np
+
+from engine import atlas
+from engine import options as o
+from engine.schema import load_yaml
+
+CASE = "busy"  # Ten guests a day in season, 2d a horse. The year that falls short
+
+
+def lumber(pack, spec, loss_d, wage_d):
+    """What spare sawn boards would have to fetch to close the gap, if someone bought them all."""
+    mill, saw = pack["production"], spec["woodland"]["saw"]
+    local, log = mill["scenarios"]["local"], mill["saw"]
+    cal, op = spec["livelihood"]["calendar"], spec["seasonal"]["operation"]
+    logs = max(0, min(local["saw_capacity_logs"], local["forest_capacity_logs"]) - local["processed_logs"])
+    boards = logs * log["board_m3"] * saw["boards_per_log"] * saw["export_grade_share"]
+    shifts = logs / local["logs_per_shift"]
+    felled = logs * log["log_m3"] * (1 - saw["usable_offcut_share_of_log"])
+    days = shifts * cal["mill_crew"] * op["shift_hours"] / spec["provisioning"]["trade"]["hours_per_day"]
+    days += felled * (cal["harvest_worker_days_m3"] + cal["splitting_handling_days_m3"])
+    return dict(
+        spare_logs=int(logs), boards_m3=round(boards, 1), extra_shifts=round(shifts), work_days=round(days),
+        break_even_d_per_m3=round((loss_d + days * wage_d) / boards) if boards else None,
+        note="Uses all the forest can regrow or the saw can cut. The extra work takes the place of paid work outside. Nothing is left for new buildings.",
+    )
+
+
+def stage(pop, case, workers, saved, land, garden, route, cfg):
+    pack, months = saved["pack"], []
+    again = o.balance(case, workers, pack["production"], land, garden, "pack", route, months=months)
+    if not math.isclose(again["min_net_d"], pack[CASE]["min_net_d"], abs_tol=0.01):
+        raise ValueError(f"{pop}: the replay does not match options.json. Run engine.options again")
+    row, e, p = months[0]["row"], case["enlargement"], case["provisioning"]
+    season, winter = {**p["traffic"], **p["tests"]["contract"].get("road", {})}["guests"]
+    local = pack["production"]["scenarios"]["local"]
+    mean = lambda f: np.mean([f(m) for m in months], axis=0).round(1).tolist()
+    peak, bulk = row["peak_kg"], p["traffic"]
+    dense = {k: round(peak[k]) for k in peak if k not in ("wheat", "oats", "hay", "iron")}
+    return dict(
+        people=int(pop), homes=e["target_households"], new_homes=e["new_home_roles"],
+        people_per_new_home=e["people_per_new_household"],
+        full_time_workers=workers, can_work_away_at_once=workers // 2,
+        months=dict(
+            work_days={k: mean(lambda m, k=k: m["tasks"][k]) for k in cfg["tasks"]},
+            days_available=months[0]["labour_days"], days_at_home=mean(lambda m: m["monthly_local"]),
+            days_paid_outside=mean(lambda m: m["paid_days"]), guests=months[0]["guests"],
+            pack_loads=months[0]["arrivals"], saw_shifts=np.mean(pack["production"]["shifts"], axis=0).round(1).tolist(),
+        ),
+        year=dict(
+            guests=row["guest_days"], visiting_horse_days=row["guest_days"] * bulk["visiting_horses_per_guest"],
+            brought_in_kg={k: round(v) for k, v in row["kg"].items()},
+            wood_m3=dict(fires=round(local["fire_m3"], 1), charcoal=round(local["kiln_m3"], 1), other=round(local["other_round_m3"], 1),
+                         sawlogs=local["local_logs"], total=round(local["local_wood_m3"], 1), forest_can_give=round(local["available_m3"], 1)),
+            money_d={k: round(v) for k, v in dict(bill=pack[CASE]["bill_d"], **pack[CASE]["receipts_d"], outside_wages=pack[CASE]["min_paid"] * pack[CASE]["wage_d"], balance=pack[CASE]["min_net_d"], poor_harvest=pack["lean"]["min_net_d"]).items()},
+        ),
+        stores_at_peak=dict(
+            wheat_m3=round(peak["wheat"] / bulk["wheat_bulk_kg_m3"], 1), hay_m3=round(peak["hay"] / bulk["hay_bulk_kg_m3"], 1), oats_kg=round(peak["oats"]), cool_or_dry_kg=dense,
+            firewood_stack_m3=round(local["stack_m3"]), firewood_covered_m2=round(local["stack_footprint_m2"]),
+            charcoal_year_m3=round(local["forge_charcoal_kg"] / cfg["charcoal_kg_m3"], 1),
+        ),
+        horses=dict(resident=bulk["resident_horses"], visiting_in_season=season * bulk["visiting_horses_per_guest"], visiting_in_winter=winter * bulk["visiting_horses_per_guest"], pack_string=case["access_options"]["routes"]["pack"]["carrier"]["animals"]),
+        carried_water_l_day=dict(residents=int(pop) * cfg["water_l_person_day"], guests_in_season=season * cfg["water_l_person_day"]),
+        soldiers_lumber=lumber(pack, case, -pack[CASE]["min_net_d"], pack[CASE]["wage_d"]),
+    )
+
+
+def export(city):
+    out, drafts = atlas.paths(city)
+    cfg, spec = load_yaml(drafts / "people.yaml"), load_yaml(drafts.parent / "city.yaml")
+    read = lambda name: json.loads((out.parent / name).read_text(encoding="utf-8"))
+    saved, land = read("options.json"), read("livelihood.json")["land"]
+    known = sum(h["residents"] for h in cfg["known_homes"]) + cfg["no_known_home"]
+    if known != spec["enlargement"]["vanilla_approx_residents"]:
+        raise ValueError("People in people.yaml do not add up to the town roster")
+    main = {str(n) for n in spec["enlargement"]["population_range"]["residents"]}
+    data = dict(
+        known_homes=cfg["known_homes"], no_known_home=cfg["no_known_home"], mill_workers_in_game=cfg["mill_workers_in_game"], tasks=cfg["tasks"],
+        stages={pop: stage(pop, case, workers, saved["stages"][pop], land, saved["garden_ha"], saved["routes"]["pack"], cfg) for pop, (case, workers) in o.study_cases(spec).items() if pop in main},
+        garden_ha=round(saved["garden_ha"], 3),
+        note="Calculated from trial settings, except known_homes. Months run January to December. Money is historical comparison pence.",
+    )
+    (out / "data/people.json").write_text(json.dumps(data, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+    return data
+
+
+if __name__ == "__main__":
+    print(json.dumps(export(sys.argv[1])["stages"], indent=None))
