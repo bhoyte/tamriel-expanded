@@ -19,11 +19,12 @@ sheets:
 
   - id: S2
     name: People and work
-    status: ready
+    status: checked
     question: Who lives here, what do they do all year, and what does each job need from the ground?
     agreed_story: >-                 # Set by the user on 2026-12-22
       Riverwood barely gets by. It cuts its own wood, but depends on travellers and outside work for money,
       and one poor harvest could break it. Show the strain. Do not invent a patron or a surplus to fix it.
+      Soldiers buying the lumber is a recent change to mention, not income to count (user, 2026-12-23).
     must_answer:
       - Who lives in each home, and how does each home earn its living?
       - What work fills each month, and when does nobody have a day to spare?

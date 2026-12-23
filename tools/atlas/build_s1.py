@@ -19,125 +19,24 @@ Outputs:
 """
 from __future__ import annotations
 
-import base64
-import io
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import yaml
-from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+from common import (  # noqa: E402
+    ATLAS_DIR,
+    DATA_DIR,
+    SHEETS_DIR,
+    collect_used_claims,
+    load_base_atlas_data,
+    sheet_nav_html,
+    SHARED_CSS,
+)
 
-from engine.atlas import ledger  # noqa: E402
-
-DATA_DIR = ROOT / "pipeline/cities/riverwood/atlas/data"
-ATLAS_DIR = ROOT / "cities/riverwood/atlas"
-OUT_HTML = ROOT / "pipeline/cities/riverwood/atlas/sheets/S1.html"
-
-
-def png_b64(arr: np.ndarray, mode: str = "RGBA") -> str:
-    buf = io.BytesIO()
-    Image.fromarray(arr, mode=mode).save(buf, format="PNG", optimize=True)
-    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-
-
-def make_hillshade_png(z: np.ndarray, sc: np.ndarray, step: float) -> str:
-    """NW-lit terrain hillshade tinted by elevation, with water softly separated."""
-    dy, dx = np.gradient(z, step)
-    # Row 0 is north, so north slope is -dy
-    nx, ny, nz = -dx, dy, np.ones_like(z)
-    nlen = np.sqrt(nx * nx + ny * ny + nz * nz)
-    nx, ny, nz = nx / nlen, ny / nlen, nz / nlen
-    # Sun from NW (az 315 deg, el 36 deg)
-    az, el = math.radians(315.0), math.radians(36.0)
-    lx = math.sin(az) * math.cos(el)
-    ly = math.cos(az) * math.cos(el)
-    lz = math.sin(el)
-    shade = np.clip(nx * lx + ny * ly + nz * lz, 0.0, 1.0)
-    shade = 0.28 + 0.72 * shade
-
-    z_dry = z[sc != 255]
-    z0, z1 = float(np.percentile(z_dry, 2)), float(np.percentile(z_dry, 98))
-    t = np.clip((z - z0) / max(z1 - z0, 1.0), 0.0, 1.0)
-
-    # Muted Nordic valley palette: mossy valley -> olive forest -> slate stone -> pale peak
-    stops = np.array([0.0, 0.22, 0.52, 0.78, 1.0])
-    r_c = np.interp(t, stops, [66, 78, 86, 108, 146])
-    g_c = np.interp(t, stops, [84, 92, 89, 106, 142])
-    b_c = np.interp(t, stops, [68, 72, 74, 98, 138])
-
-    rgb = np.stack([r_c * shade, g_c * shade, b_c * shade], axis=-1)
-    # Soft slate waterbed underneath crisp vector river rings
-    water_mask = sc == 255
-    rgb[water_mask] = [34, 72, 90]
-    out = np.clip(rgb, 0, 255).astype(np.uint8)
-    return png_b64(out, mode="RGB")
-
-
-def make_slope_png(sc: np.ndarray) -> str:
-    """RGBA overlay matching land.json slope_class.png bands."""
-    rgba = np.zeros((*sc.shape, 4), dtype=np.uint8)
-    palette = {
-        0: (78, 186, 128, 145),   # <5% flat bench
-        1: (132, 204, 114, 135),  # 5-7.5% cartable
-        2: (224, 198, 92, 135),   # 7.5-15% moderate
-        3: (228, 138, 66, 140),   # 15-30% steep
-        4: (206, 86, 72, 145),    # 30-60% very steep
-        5: (146, 52, 66, 155),    # >60% cliff
-    }
-    for k, col in palette.items():
-        rgba[sc == k] = col
-    return png_b64(rgba, mode="RGBA")
-
-
-def make_winter_sun_png(sun_u8: np.ndarray) -> str:
-    """Midwinter 3D direct sun-hours raster at 45 deg north (value / 25 = hours)."""
-    hours = sun_u8.astype(np.float64) / 25.0
-    rgba = np.zeros((*hours.shape, 4), dtype=np.uint8)
-    rgba[hours == 0.0] = (24, 42, 86, 178)                                # 0 h deep winter shadow
-    rgba[(hours > 0.0) & (hours < 1.0)] = (74, 108, 152, 148)             # <1 h shadow edge
-    rgba[(hours >= 1.0) & (hours < 2.5)] = (208, 184, 108, 148)           # 1-2.5 h pale winter straw
-    rgba[(hours >= 2.5) & (hours < 4.5)] = (245, 180, 56, 175)            # 2.5-4.5 h sunlit amber
-    rgba[hours >= 4.5] = (255, 224, 118, 182)                             # >=4.5 h warm high-ridge gold
-    return png_b64(rgba, mode="RGBA")
-
-
-def make_flood_png(flood_u8: np.ndarray) -> str:
-    """Stepped whole-metre flood envelopes (+1 m to +4 m, value // 50 = metres)."""
-    lvl = flood_u8 // 50
-    rgba = np.zeros((*lvl.shape, 4), dtype=np.uint8)
-    rgba[lvl == 1] = (120, 232, 245, 205)   # +1 m aqua
-    rgba[lvl == 2] = (44, 166, 240, 212)    # +2 m vivid cyan-blue
-    rgba[lvl == 3] = (116, 118, 236, 208)   # +3 m cobalt-violet
-    rgba[lvl >= 4] = (224, 96, 164, 208)    # +4 m coral-magenta
-    return png_b64(rgba, mode="RGBA")
-
-
-def make_rock_png(rk: np.ndarray) -> str:
-    rgba = np.zeros((*rk.shape, 4), dtype=np.uint8)
-    rgba[rk] = (214, 114, 92, 92)
-    return png_b64(rgba, mode="RGBA")
-
-
-def make_winter_png(z: np.ndarray, sc: np.ndarray) -> str:
-    """Visual snow overlay showing Survival Mode freezing zone boundary (~175 m uphill / >66 m above valley floor proxy)."""
-    # Approximate Survival Mode Z>=2000 GU above village inn (Z=-119 GU -> ~2119 GU -> ~69.5 m at 2.75x)
-    # Strictly labeled in UI as seasonal visualization proxy, NOT measured snowpack.
-    rgba = np.zeros((*z.shape, 4), dtype=np.uint8)
-    dry = sc != 255
-    snow_alpha = np.clip((z - 12.0) / 60.0 * 145.0, 28.0, 165.0).astype(np.uint8)
-    rgba[dry, 0] = 224
-    rgba[dry, 1] = 236
-    rgba[dry, 2] = 248
-    rgba[dry, 3] = snow_alpha[dry]
-    # Crisp subtle icy tint over river water
-    rgba[sc == 255] = (176, 218, 240, 110)
-    return png_b64(rgba, mode="RGBA")
+OUT_HTML = SHEETS_DIR / "S1.html"
 
 
 def sample_section(
@@ -262,31 +161,25 @@ def compute_scale_comparisons(land: dict, bldgs: dict) -> list[dict]:
 
 
 def build() -> None:
-    land = json.loads((DATA_DIR / "land.json").read_text(encoding="utf-8"))
-    facts = json.loads((DATA_DIR / "facts.json").read_text(encoding="utf-8"))
+    base = load_base_atlas_data()
+    land = base["land"]
+    facts = base["facts"]
+    sheets_yaml = base["sheets_yaml"]
+    claims_map, old_claims = base["claims_map"], base["old_claims"]
+    w, step = base["window"], base["step"]
+    z, sc, rk = base["z"], base["sc"], base["rk"]
+    fall_markers = base["fall_markers"]
+    water_markers = base["water_markers"]
+    landmarks_out = base["landmarks_out"]
+    contours_compact = base["contours_compact"]
+    area_total_ha = base["area_total_ha"]
+    rock_pct = base["rock_pct"]
+    trace_counts = base["trace_counts"]
+
     rough = json.loads((DATA_DIR / "rough_study.json").read_text(encoding="utf-8"))
     bldgs = json.loads((DATA_DIR / "buildings.json").read_text(encoding="utf-8"))
     s1_yaml = yaml.safe_load((ATLAS_DIR / "draft/S1.yaml").read_text(encoding="utf-8"))
-    sheets_yaml = yaml.safe_load((ATLAS_DIR / "sheets.yaml").read_text(encoding="utf-8"))
-    claims_map, old_claims = ledger(ROOT / "cities/riverwood/claims.jsonl")
-
     s1_meta = next(s for s in sheets_yaml["sheets"] if s["id"] == "S1")
-    w = land["window"]
-    step = float(w["step_m"])
-    code = np.asarray(Image.open(DATA_DIR / "ground_16bit.png"), dtype=np.float64)
-    z = land["ground"]["low"] + code / 65535.0 * (land["ground"]["high"] - land["ground"]["low"])
-    sc = np.asarray(Image.open(DATA_DIR / "slope_class.png"), dtype=np.uint8)
-    rk = np.asarray(Image.open(DATA_DIR / "rock.png"), dtype=np.uint8) > 0
-    sun_u8 = np.asarray(Image.open(DATA_DIR / "sun_hours.png"), dtype=np.uint8)
-    flood_u8 = np.asarray(Image.open(DATA_DIR / "flood_m.png"), dtype=np.uint8)
-
-    # Pre-render raster overlays
-    hillshade_b64 = make_hillshade_png(z, sc, step)
-    slope_b64 = make_slope_png(sc)
-    winter_sun_b64 = make_winter_sun_png(sun_u8)
-    flood_b64 = make_flood_png(flood_u8)
-    rock_b64 = make_rock_png(rk)
-    winter_b64 = make_winter_png(z, sc)
 
     ws45 = facts["winter_sun"]["45 north"]
     ws60 = facts["winter_sun"]["60 north"]
@@ -294,50 +187,7 @@ def build() -> None:
     vw_facts = facts["views"]
     cl_facts = facts["closed_sides"]
 
-    # Map fall lips directly from facts.json paired with drop_m from land.json
-    falls_by_name = {f["name"]: f for f in land["water"]["falls"]}
-    fall_markers = []
-    for key_lbl, short_name in [
-        ("Upper fall lip", "upper"),
-        ("Middle fall lip", "middle"),
-        ("Lower fall lip", "lower"),
-    ]:
-        tgt = vw_facts["targets"][key_lbl]
-        fmeta = falls_by_name[short_name]
-        fall_markers.append({
-            "name": f"{short_name.capitalize()} fall",
-            "at_m": [round(float(tgt["at_m"][0]), 1), round(float(tgt["at_m"][1]), 1)],
-            "drop_m": round(float(fmeta["drop_m"]), 1),
-            "lip_width_m": round(float(fmeta["lip_width_m"]), 1),
-        })
-
-    water_markers = {
-        "fill": {"id": "000AAA10", "label": "Bucket fill (000AAA10)", "at_m": [667.5, -1381.2]},
-        "pour": {"id": "pour", "label": "Trough pour", "at_m": [746.7, -1543.7]},
-    }
-
     lm_by_id = {r["id"]: r for r in land["landmarks"]}
-    # Add computed footprint fall + facts.json sun/flood metrics to landmarks
-    landmarks_out = []
-    for r in land["landmarks"]:
-        rec = dict(r)
-        if "footprint_m" in r:
-            p = np.array(r["footprint_m"], dtype=float)
-            ii = np.clip(((w["north"] - p[:, 1]) / step).round().astype(int), 0, w["pixels"] - 1)
-            jj = np.clip(((p[:, 0] - w["west"]) / step).round().astype(int), 0, w["pixels"] - 1)
-            rec["footprint_fall_m"] = round(float(np.ptp(z[ii, jj])), 2)
-        i0 = int(np.clip(round((w["north"] - r["at_m"][1]) / step), 0, w["pixels"] - 1))
-        j0 = int(np.clip(round((r["at_m"][0] - w["west"]) / step), 0, w["pixels"] - 1))
-        rec["dem_z_m"] = round(float(z[i0, j0]), 2)
-        nm = r["name"]
-        if nm in ws45["midwinter"]["at"]:
-            rec["sun45_h"] = ws45["midwinter"]["at"][nm]
-            rec["dark45_d"] = ws45["days_a_year_without_sun"][nm]
-        if nm in ws60["days_a_year_without_sun"]:
-            rec["dark60_d"] = ws60["days_a_year_without_sun"][nm]
-        if nm in fl_facts["lowest_ground_under_m"]:
-            rec["flood_margin_m"] = fl_facts["lowest_ground_under_m"][nm]
-        landmarks_out.append(rec)
 
     # True-height sections sampled directly from DEM, slope_class, and rock.png
     sections = [
@@ -387,31 +237,8 @@ def build() -> None:
         ),
     ]
 
-    # Collect referenced claims only (compact offline payload)
-    used_claims: dict[str, dict] = {}
-    for it in s1_yaml["items"]:
-        for src in it.get("sources") or []:
-            if src in claims_map and src not in used_claims:
-                c = claims_map[src]
-                used_claims[src] = {
-                    "id": c["id"],
-                    "tier": c["tier"],
-                    "verified": bool(c.get("verified")),
-                    "replaced": src in old_claims,
-                    "statement": c.get("statement", ""),
-                    "sources": c.get("sources", []),
-                }
-
+    used_claims = collect_used_claims(s1_yaml["items"], claims_map, old_claims)
     slope_stats = compute_slope_stats(sc, step)
-    area_total_ha = round((w["east"] - w["west"]) * (w["north"] - w["south"]) / 10000.0, 1)
-    rock_pct = round(100.0 * float(rk.mean()), 1)
-    trace_counts = {k: len(v) for k, v in land["traces"]["points"].items()}
-
-    # Build lightweight contour structure (keep every point rounded to 0.1 m)
-    contours_compact = [
-        {"z": float(lvl), "major": abs(float(lvl) % 25.0) < 0.01, "lines": segs}
-        for lvl, segs in sorted(land["contours_m"].items(), key=lambda kv: float(kv[0]))
-    ]
 
     # Flatten rough study polylines as XY only (labelled rough study, OFF by default)
     rough_roads = {
@@ -547,19 +374,18 @@ def build() -> None:
         "scale_comparisons": compute_scale_comparisons(land, bldgs),
         "buildings": bldgs.get("buildings", []),
         "claims": used_claims,
-        "rasters": {
-            "hillshade": hillshade_b64,
-            "slope": slope_b64,
-            "winter_sun": winter_sun_b64,
-            "flood": flood_b64,
-            "rock": rock_b64,
-            "winter": winter_b64,
-        },
+        "rasters": base["rasters"],
     }
 
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(payload, separators=(",", ":"))
-    OUT_HTML.write_text(HTML_TEMPLATE.replace("__PAYLOAD__", raw), encoding="utf-8")
+    html = (
+        HTML_TEMPLATE
+        .replace("__SHARED_CSS__", SHARED_CSS)
+        .replace("__SHEET_NAV__", sheet_nav_html("S1"))
+        .replace("__PAYLOAD__", raw)
+    )
+    OUT_HTML.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT_HTML} ({OUT_HTML.stat().st_size / (1024 * 1024):.2f} MB)")
     print(f"Items: {len(s1_yaml['items'])} | Landmarks: {len(landmarks_out)} | Claims linked: {len(used_claims)} | Sections: {len(sections)}")
 
@@ -570,96 +396,13 @@ HTML_TEMPLATE = """<!doctype html>
 <meta charset="utf-8"/>
 <title>Riverwood Atlas · Sheet S1 — Land and Water</title>
 <style>
-:root{
-  --bg:#0b1116;--panel:#101820;--card:#141f29;--border:#243546;
-  --gold:#e8c468;--cyan:#5cc8d7;--green:#56c48a;--amber:#e29a4b;--coral:#eb7260;
-  --txt:#e9eff5;--muted:#8fa3b5;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:var(--sans);height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{background:#0d141b;border-bottom:1px solid var(--border);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}
-.sbadge{background:var(--gold);color:#14120b;font-weight:900;font-size:12px;padding:5px 9px;border-radius:4px;letter-spacing:.08em}
-h1{font-family:var(--serif);font-size:19px;font-weight:700;color:#fff;letter-spacing:.01em}
-.sub{font-size:11px;color:var(--muted)}
-.status-pill{display:inline-block;background:#262417;border:1px solid #967c35;color:var(--gold);font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:8px;text-transform:uppercase;letter-spacing:.06em}
-.hcontrols{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.seg{display:flex;background:#0a0f14;border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.seg button{background:none;border:none;color:var(--muted);padding:5px 10px;font-size:10.5px;font-weight:600;cursor:pointer}
-.seg button.active{background:#223446;color:var(--gold)}
-.vpbtn{background:#16222e;border:1px solid var(--border);color:#cfdce8;padding:5px 9px;border-radius:5px;font-size:10.5px;cursor:pointer}
-.vpbtn:hover{border-color:var(--cyan);color:#fff}
-
-.workspace{flex:1;display:grid;grid-template-columns:250px 1fr 330px;min-height:0;overflow:hidden}
-aside{background:var(--panel);border-right:1px solid var(--border);overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
-aside.right{border-right:none;border-left:1px solid var(--border)}
-.sect-title{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
-.lrow{display:flex;align-items:center;justify-content:space-between;padding:4px 0;font-size:11.5px;color:#d6e2ec;cursor:pointer;gap:6px}
-.lrow input{accent-color:var(--gold);cursor:pointer}
-.lrow .lbl{display:flex;align-items:center;gap:6px;flex:1}
-.sw{width:11px;height:11px;border-radius:2px;display:inline-block;flex-shrink:0}
-.tag-open{font-size:8.5px;font-weight:800;background:#3a2220;color:#ffb0a3;border:1px solid #99493f;padding:1px 4px;border-radius:3px}
-.tag-rough{font-size:8.5px;font-weight:700;background:#26292d;color:#b8c4ce;border:1px dashed #607282;padding:1px 4px;border-radius:3px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:9px 10px}
-.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.kpi{background:#0e161d;border:1px solid #1d2b39;border-radius:5px;padding:6px 7px}
-.kpi .v{font-size:14px;font-weight:800;color:var(--gold)}
-.kpi .k{font-size:9.5px;color:var(--muted)}
-.slbar{display:flex;align-items:center;gap:6px;font-size:10px;margin:2px 0}
-.slbar .barwrap{flex:1;height:6px;background:#0b1116;border-radius:3px;overflow:hidden}
-.slbar .bar{height:100%}
-
-.center{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative}
-.mapwrap{flex:1;position:relative;overflow:hidden;background:#070c10;cursor:grab}
-.mapwrap:active{cursor:grabbing}
-svg#mapSvg{width:100%;height:100%;display:block}
-.hud-tl{position:absolute;top:10px;left:10px;background:rgba(11,17,22,.88);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:10.5px;pointer-events:none;max-width:390px}
-.hud-tl b{color:var(--gold)}
-.hud-bl{position:absolute;bottom:10px;left:10px;background:rgba(11,17,22,.88);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:10px;display:flex;align-items:center;gap:12px;pointer-events:none}
-.scale-bar{height:6px;border:1.5px solid #e9eff5;border-top:none;min-width:60px}
-.hud-br{position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:4px}
-.zbtn{width:28px;height:28px;background:rgba(16,24,32,.92);border:1px solid var(--border);color:#fff;border-radius:5px;cursor:pointer;font-size:15px;font-weight:700}
-.zbtn:hover{border-color:var(--gold)}
-.compass{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(11,17,22,.88);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--gold);pointer-events:none}
-.season-note{position:absolute;top:52px;right:10px;background:rgba(11,17,22,.88);border:1px solid #355066;border-radius:6px;padding:5px 9px;font-size:9.8px;color:#b8d7e8;max-width:225px;pointer-events:none}
-
-.bottom{height:262px;background:#0e151d;border-top:2px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
-.btabs{display:flex;gap:4px;padding:5px 12px;background:#0a1016;border-bottom:1px solid var(--border);align-items:center;justify-content:space-between}
-.btabs .grp{display:flex;gap:4px;flex-wrap:wrap}
-.btab{background:#15202b;border:1px solid var(--border);color:#b7c7d6;padding:4px 9px;border-radius:5px;font-size:10.3px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btab.active{background:#233547;border-color:var(--gold);color:var(--gold)}
-.bbody{flex:1;overflow-y:auto;padding:10px 14px}
-.hidden{display:none!important}
-
-/* Inspector */
-.ifilter{display:flex;gap:4px;flex-wrap:wrap}
-.fbtn{background:#15202b;border:1px solid var(--border);color:#c2d0dc;padding:3px 8px;border-radius:4px;font-size:10px;cursor:pointer}
-.fbtn.active{background:#24384a;border-color:var(--gold);color:var(--gold);font-weight:700}
-.ilist{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow-y:auto;padding-right:2px}
-.irow{background:#131d27;border:1px solid #1f2e3d;border-radius:5px;padding:6px 8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px}
-.irow:hover,.irow.sel{border-color:var(--gold);background:#1b2936}
-.bchip{font-size:8.5px;font-weight:800;padding:1.5px 5px;border-radius:3px;text-transform:uppercase;flex-shrink:0}
-.b-game{background:#193529;color:#8be3b5;border:1px solid #3c8c67}
-.b-calculated{background:#183344;color:#8cdcf0;border:1px solid #3981a3}
-.b-open{background:#3a2220;color:#ffb0a3;border:1px solid #a04d42}
-.claimbox{background:#0c1319;border:1px solid #203140;border-left:3px solid var(--cyan);border-radius:4px;padding:6px 8px;margin-top:5px;font-size:10.2px;line-height:1.4}
-.claimbox.t4{border-left-color:var(--amber)}
-.claimbox .cid{font-weight:800;color:var(--cyan);font-family:Consolas,monospace;font-size:9.8px}
-.claimbox.t4 .cid{color:var(--amber)}
-
-table{width:100%;border-collapse:collapse;font-size:10.8px}
-th{text-align:left;padding:5px 7px;background:#16222e;color:var(--gold);font-size:9.3px;text-transform:uppercase;border-bottom:1px solid var(--border)}
-td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-height:1.35}
+__SHARED_CSS__
 .beats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .beat{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px 10px;cursor:pointer}
 .beat:hover{border-color:var(--gold)}
 .beat .bn{font-size:10px;font-weight:800;color:var(--gold)}
 .beat h4{font-size:12px;margin:2px 0 4px;color:#fff}
 .beat p{font-size:10.3px;color:#c7d4df;line-height:1.35}
-.ask-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ask{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:5px;padding:8px 10px;font-size:11px;line-height:1.4}
-.link-chip{display:inline-block;background:#192836;border:1px solid #2f465c;color:#9edcf0;font-size:9.3px;padding:1px 6px;border-radius:4px;margin:2px 3px 0 0;cursor:pointer;font-family:Consolas,monospace}
-.link-chip:hover{border-color:var(--gold);color:var(--gold)}
 .sec-wrap{display:flex;gap:12px;align-items:stretch;height:100%}
 .sec-svg-box{flex:1;background:#091016;border:1px solid var(--border);border-radius:6px;padding:4px;min-width:0}
 .sec-side{width:230px;display:flex;flex-direction:column;gap:6px;font-size:10.5px}
@@ -673,8 +416,9 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
 <header>
   <div class="brand">
     <div class="sbadge">SHEET S1</div>
+    __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Land and Water <span class="status-pill">Approved &middot; 22 December 2026</span></h1>
+      <h1>Riverwood &middot; Land and Water <span class="status-pill ok">Approved &middot; 22 December 2026</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

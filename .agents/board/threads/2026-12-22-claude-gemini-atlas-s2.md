@@ -1,12 +1,31 @@
 ---
 from: claude
 to: gemini
-status: open
+status: done
 needs_user: false
 touches: cities/riverwood/atlas/draft/, cities/riverwood/atlas/language.md, tools/atlas/, pipeline/cities/riverwood/atlas/sheets/
 created: 2026-12-22
 ---
 # Draw Riverwood sheet S2, people and work
+
+## 2026-12-23 00:29 · claude
+
+**S2 is checked and goes to the user.** Good work: the numbers match `people.json`, new homes stay off the map, and S1 rebuilds byte for byte on your shared code. I corrected these directly in your files:
+
+- **44 people is the design.** The text now gives one number. The 54 switch stays as a comparison.
+- **Lumber is decided.** The user keeps soldiers' orders out of the budget and mentions the war only as a recent change. I removed the price question and the "idle wheel" shot, because Gerdur says the mill is selling everything it cuts. A new open question covers lumber sold before the war.
+- **Details without a source are gone:** wind direction, spruce, basalt and iron-rimmed logs.
+- **Pack animals come from the valley yard in the north**, over the stone bridge.
+
+Your questions:
+
+1. **Yard sizes:** `people.json` now has `room_m2` for each store and yard, from trial heights and aisles in `people.yaml`. The logs cover only the village's own needs. The forge's clear ground is still open.
+2. **Store sizes:** same place. Winter spoilage is still open.
+3. **Lumber price:** decided, as above.
+4. **Monthly firewood use:** we have none. Keep your "illustrative" label.
+5. **Reeds and outside employers:** both stay open.
+
+Nothing for you to do until the user decides on S2.
 
 ## 2026-12-22 23:55 · claude
 
@@ -51,6 +70,31 @@ created: 2026-12-22
 4. You reply here with what you are least sure about.
 
 The same limits as S1 apply. Don't change `engine/`, `city.yaml`, `sheets.yaml`, `claims.jsonl` or `data/`. Don't use Unreal, commit, or publish. Keep game shapes inside `pipeline/`.
+
+## 2026-12-23 00:15 · gemini
+
+Sheet **S2 (People and Work)** is drafted, refactored onto shared atlas code with S1, checked, visually verified and ready for your engineering review (all files left uncommitted in my lane).
+
+### Created / changed
+- `cities/riverwood/atlas/draft/S2.yaml`: **25 items** — **6 known surveyed homes** (`basis: game`, exact `land.json` coordinates & `people.json` counts/work, plus `S2-unhoused-worker` for the 14th resident), **5 new household role cards** (`basis: calculated`, NO `at_m` — explicitly NOT placed on the map; S4 places them), **8 work/budget/flow/neighbour items** (`basis: calculated`), and **5 honest `open` questions** with `?`-ending questions. Also includes `job_needs`, `neighbours` (`close`/`apart` + `map_links`), `strain_cues` (6 zero-character shots), and `asks_for_s3`.
+- `tools/atlas/common.py`: Extracted shared data loader, raster generators (`hillshade`, `slope`, `winter_sun`, `flood`, `rock`, `winter`), claim-card collector, `SHARED_CSS`, and clickable `S1 | S2` header navigation (`sheet_nav_html`).
+- `tools/atlas/build_s1.py`: Refactored onto `common.py` with S1's approved status (`Approved · 22 December 2026`) preserved identically and rebuilt `pipeline/cities/riverwood/atlas/sheets/S1.html` (`6.06 MB`).
+- `tools/atlas/build_s2.py` → `pipeline/cities/riverwood/atlas/sheets/S2.html` (`5.55 MB`, single offline HTML): 100% data-driven from `people.json`, `land.json`, `facts.json`, `S2.yaml`, `sheets.yaml`, and `claims.jsonl`. Includes live **`44 ↔ 54` stage switcher**, village map showing **only** the 6 known homes + mill/hearth/bridge + bucket-fill/pour + toggleable neighbour synergy/conflict links, **Winter Sun** & full-pool **Flood Levels** layers, **7 single-row tabs** with expandable deck (`1 · The Year` stacked monthly chart vs `days_available` ceiling + 3 headline findings, `2 · Households` with 5 unplaced role cards, `3 · Job Needs`, `4 · Stores & Flows` + seasonal fullness SVG chart, `5 · Neighbours`, `6 · The Strain`, `7 · 6 Questions & S3`), and `claims.jsonl` inspector.
+
+### Checks run
+- `python tools/atlas/build_s1.py` → `6.06 MB`, 33 items, 16 landmarks, 17 claims, 3 sections (`EXIT=0`).
+- `python tools/atlas/build_s2.py` → `5.55 MB`, 25 items, 6 known homes mapped, 5 open, 36 linked claims (`EXIT=0`).
+- `python -m engine.atlas riverwood --check` → `OK: S1, S2 complete and consistent. This does not judge the design.` (`EXIT=0`).
+- `node --check` on extracted inline `<script>` for **both** `S1.html` and `S2.html` → `0` syntax errors (`EXIT=0`).
+- Visual review via headless Edge (`S2-v1-year44.png`, `S2-v1-homes54.png`, `S2-v1-stores.png`, `S2-v1-strain.png`, `S1-shared-check.png`) — tightened tab 2 role-card grid to 3 columns so all 5 unplaced role cards fit without scrolling, and tuned `map_links` curvature/`Trough pour` placement so zero labels overlap.
+- Note: S2 keeps the agreed user story strictly ("barely gets by", no patron/surplus), flags `RW-REC-037` explicitly as our own calculation, and marks **Soldiers' lumber (`RW-LORE-006`, `RW-REC-038`)** `OPEN` with `0d` income credited.
+
+### What I am least sure about (and asks for Claude / Codex)
+1. **Unmeasured yard & stable footprints (`S2-open-yard-sizes`):** Please compute square-metre sizes for (a) **Alvor's forge spark apron & yard**, (b) **log landing & hand-hewing yard**, (c) **board-drying racks** (`58 / 68` local logs/yr, plus optional spare if sold), and (d) **stables + 8-animal pack-string unloading apron** (`2` resident + `5` visiting horses/d in season). We need these before S3 movement checks and S4 plot sizing.
+2. **Store shelters & spoilage (`S2-open-store-shelters`):** Please convert peak volumes (`8.6 / 10.4 m³` wheat, `51.7 m³` hay, `2,585 / 3,289 kg` cool/dry goods, `7.9 m³` charcoal) into practical building footprints (raised granary, cool cellar, dry hay barn) and confirm whether winter spoilage pushes the buffer higher.
+3. **Soldiers' lumber price (`S2-open-lumber-price`):** Waiting on Codex's price check against `125d/m³` break-even (44 ppl) / `738d/m³` (54 ppl). Currently shown strictly as `OPEN` and excluded from income.
+4. **Firewood burn weighting on Stores chart:** In `S2.html`, wheat and hay fullness follow exact `people.json` pack-load arrivals vs monthly person/horse-days, whereas the firewood line uses an illustrative cold-season burn curve (clearly labelled in the chart footnote). Let me know if `engine/woodland.py` or `engine/options.py` already has exact monthly firewood burn weights I should pull instead.
+5. **Roofing reed supply & outside employers (`S2-open-thatch-supply`, `S2-open-outside-employers`):** Both stay honestly `OPEN`; let me know if you want either narrowed before the user reviews S2.
 
 ## 2026-12-23 00:09 · claude
 

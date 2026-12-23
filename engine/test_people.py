@@ -32,5 +32,20 @@ class Lumber(unittest.TestCase):
         self.assertIsNone(people.lumber(pack(-5), SPEC, 100, 3)["break_even_d_per_m3"])
 
 
+
+class Room(unittest.TestCase):
+    def test_floor_follows_volume_height_and_aisles(self):
+        cfg = dict(charcoal_kg_m3=250, room=dict(share_used=0.5, grain_depth_m=1, goods_height_m=2, goods_kg_m3=400, hay_height_m=2, charcoal_height_m=1, board_stack_m=0.2, board_gap_m=0.05, log_share_used=0.5, horse_m=[2, 4]))
+        spec = dict(
+            provisioning=dict(traffic=dict(wheat_bulk_kg_m3=700, hay_bulk_kg_m3=100)),
+            woodland=dict(saw=dict(finished_board_m=[4, 0.25, 0.05], boards_per_log=2, log_length_m=4, log_diameter_m=0.5)),
+        )
+        peak = dict(wheat=700, oats=800, hay=1000, iron=999)
+        local = dict(forge_charcoal_kg=500, stack_footprint_m2=10, local_logs=5)
+        got = people.room(peak, local, dict(resident=1, visiting_in_season=2.0, pack_string=4), spec, cfg)
+        want = dict(wheat=2, oats_and_foods=2, hay=10, charcoal=4, firewood=20, boards=10, logs=20, stables=24, pack_string_ties=32)
+        self.assertEqual(got, want | dict(total=sum(want.values())))
+
+
 if __name__ == "__main__":
     unittest.main()

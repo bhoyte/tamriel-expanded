@@ -45,5 +45,16 @@ tasks:                             # Names in the work calendar, in plain words
   gardens: Gardens and preserving food
   maintenance: Repairing buildings, paths and the mill race
   deliveries: Unloading pack animals
+room:                              # Trial sizes for the floor each store and yard needs
+  share_used: 0.7                  # The rest is aisles and access
+  grain_depth_m: 1.0
+  goods_height_m: 1.6              # As in the pack yard, northern_freight
+  goods_kg_m3: 400
+  hay_height_m: 2.5
+  charcoal_height_m: 1.5
+  board_stack_m: 1.2
+  board_gap_m: 0.025               # Spacers so boards can dry
+  log_share_used: 0.5              # One layer of logs, with room to turn them
+  horse_m: [2, 4]                  # Each tied animal, as in the pack yard trial. No outside source yet
 charcoal_kg_m3: 275                # Middle of the FAO range, RW-HIST-035
 water_l_person_day: 20             # Water carried by hand, the case the user prefers

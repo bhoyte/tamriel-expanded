@@ -37,6 +37,28 @@ def lumber(pack, spec, loss_d, wage_d):
     )
 
 
+def room(peak, local, horses, spec, cfg):
+    """Floor in square metres for each store and yard, from the volumes and the trial sizes."""
+    r, bulk, saw = cfg["room"], spec["provisioning"]["traffic"], spec["woodland"]["saw"]
+    goods = sum(v for k, v in peak.items() if k not in ("wheat", "hay", "iron")) / r["goods_kg_m3"]
+    length, width, thick = saw["finished_board_m"]
+    layers = math.floor(r["board_stack_m"] / (thick + r["board_gap_m"]))
+    each = r["horse_m"][0] * r["horse_m"][1]
+    net = dict(
+        wheat=peak["wheat"] / bulk["wheat_bulk_kg_m3"] / r["grain_depth_m"],
+        oats_and_foods=goods / r["goods_height_m"],
+        hay=peak["hay"] / bulk["hay_bulk_kg_m3"] / r["hay_height_m"],
+        charcoal=local["forge_charcoal_kg"] / cfg["charcoal_kg_m3"] / r["charcoal_height_m"],
+        firewood=local["stack_footprint_m2"],
+        boards=local["local_logs"] * saw["boards_per_log"] * length * width / layers,
+    )
+    floor = {k: v / r["share_used"] for k, v in net.items()}
+    floor["logs"] = local["local_logs"] * saw["log_length_m"] * saw["log_diameter_m"] / r["log_share_used"]
+    floor["stables"] = (horses["resident"] + horses["visiting_in_season"]) * each
+    floor["pack_string_ties"] = horses["pack_string"] * each
+    return {k: math.ceil(v) for k, v in floor.items()} | dict(total=math.ceil(sum(floor.values())))
+
+
 def stage(pop, case, workers, saved, land, garden, route, cfg):
     pack, months = saved["pack"], []
     again = o.balance(case, workers, pack["production"], land, garden, "pack", route, months=months)
@@ -48,6 +70,7 @@ def stage(pop, case, workers, saved, land, garden, route, cfg):
     mean = lambda f: np.mean([f(m) for m in months], axis=0).round(1).tolist()
     peak, bulk = row["peak_kg"], p["traffic"]
     dense = {k: round(peak[k]) for k in peak if k not in ("wheat", "oats", "hay", "iron")}
+    horses = dict(resident=bulk["resident_horses"], visiting_in_season=season * bulk["visiting_horses_per_guest"], visiting_in_winter=winter * bulk["visiting_horses_per_guest"], pack_string=case["access_options"]["routes"]["pack"]["carrier"]["animals"])
     return dict(
         people=int(pop), homes=e["target_households"], new_homes=e["new_home_roles"],
         people_per_new_home=e["people_per_new_household"],
@@ -70,7 +93,8 @@ def stage(pop, case, workers, saved, land, garden, route, cfg):
             firewood_stack_m3=round(local["stack_m3"]), firewood_covered_m2=round(local["stack_footprint_m2"]),
             charcoal_year_m3=round(local["forge_charcoal_kg"] / cfg["charcoal_kg_m3"], 1),
         ),
-        horses=dict(resident=bulk["resident_horses"], visiting_in_season=season * bulk["visiting_horses_per_guest"], visiting_in_winter=winter * bulk["visiting_horses_per_guest"], pack_string=case["access_options"]["routes"]["pack"]["carrier"]["animals"]),
+        horses=horses,
+        room_m2=room(peak, local, horses, case, cfg),
         carried_water_l_day=dict(residents=int(pop) * cfg["water_l_person_day"], guests_in_season=season * cfg["water_l_person_day"]),
         soldiers_lumber=lumber(pack, case, -pack[CASE]["min_net_d"], pack[CASE]["wage_d"]),
     )
