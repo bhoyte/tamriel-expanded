@@ -1,6 +1,6 @@
 # Riverwood atlas
 
-One layered set of drawings. The village is designed here first, then built. [Sheets and their status](sheets.yaml) · [Building language](language.md) · [What Whiterun taught us](lessons.md)
+One layered set of drawings. The village is designed here first, then built. [Sheets and their status](sheets.yaml) · [Building language](language.md) · [Research by sheet](research.md) · [What Whiterun taught us](lessons.md)
 
 | Where | What | Who writes it |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ items:
     question: How high does the river rise in a bad spring?
 ```
 
-- `calculated` and `source` need `sources`. `open` needs a `question`.
+- `calculated` and `source` need `sources`: claim IDs such as `RW-HIST-060` or links to a study. Find them in the [research guide](research.md). `open` needs a `question`.
 - A moved landmark needs `moved_m` and the reason.
 - `footprint: true` with four corners in `at_m` tests the ground. If it falls more than 0.5 m, add `ground_treatment`.
 

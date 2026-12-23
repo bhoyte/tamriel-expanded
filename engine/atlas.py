@@ -144,9 +144,41 @@ def export(city):
     return sheet, dict(dry_ha=round(float(dry.sum() * step**2 / 1e4), 1), rock_share=round(float(rock.mean()), 3), traces={k: len(v) for k, v in traces.items()}, gentle_near_river_ha=round(float((dry & (slope < 15) & (dist < 150)).sum() * step**2 / 1e4), 1))
 
 
+def ledger(file):
+    """Every claim, and the ones a newer claim replaced."""
+    rows = {}
+    for text in file.read_text(encoding="utf-8").splitlines():
+        if text.strip():
+            row = json.loads(text)
+            rows[row["id"]] = row
+    old = set()
+    for key, row in rows.items():
+        note = row.get("notes") or ""
+        old |= set(re.findall(r"Supersedes (RW-[A-Z]+-\d+)", note))
+        if re.match(r"Superseded by RW-", note):
+            old.add(key)
+    return rows, old
+
+
+def cited(item, claims, old):
+    """What is wrong with the claims an item leans on."""
+    given = item.get("sources") or []
+    for key in re.findall(r"RW-[A-Z]+-\d+", " ".join(map(str, given if isinstance(given, list) else [given]))):
+        if key not in claims:
+            yield f"{key} is not in the claims ledger"
+        elif key in old:
+            yield f"{key} has been replaced by a newer claim"
+        elif claims[key]["tier"] == "tier4_reconstruction":
+            if item.get("basis") in ("source", "game", "measured"):
+                yield f"{key} is our own hypothesis, so the basis should be calculated or design"
+        elif not claims[key]["verified"]:
+            yield f"{key} is not verified, so do not use it"
+
+
 def check(city):
     """Problems in the drafted sheets, as text."""
     out, drafts = paths(city)
+    claims, old = ledger(drafts.parent / "claims.jsonl")
     land = json.loads((out / "data/land.json").read_text(encoding="utf-8"))
     register = load_yaml(drafts / "sheets.yaml")
     known = {r["id"]: np.array(r["at_m"]) for r in land["landmarks"]}
@@ -171,6 +203,7 @@ def check(city):
             for field in ("id", "name", "job", "why", "basis"):
                 if not str(item.get(field) or "").strip():
                     bad.append(f"{name}: no {field}")
+            bad += [f"{name}: {text}" for text in cited(item, claims, old)]
             basis = item.get("basis")
             if basis not in KINDS:
                 bad.append(f"{name}: basis must be one of {', '.join(sorted(KINDS))}")

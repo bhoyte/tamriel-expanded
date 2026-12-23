@@ -20,7 +20,8 @@ I went into production before the design was done. The gates I built have no cle
 2. [What Whiterun taught us](../../../cities/riverwood/atlas/lessons.md)
 3. [Building language](../../../cities/riverwood/atlas/language.md)
 4. [Sheets](../../../cities/riverwood/atlas/sheets.yaml): the six questions S1 must answer
-5. The Whiterun pages in `pipeline/urban/`, above all `Whiterun-Layer4-Conveyance.html`, for the standard to beat
+5. [Research by sheet](../../../cities/riverwood/atlas/research.md): the facts and studies we already have, and which ones not to use
+6. The Whiterun pages in `pipeline/urban/`, above all `Whiterun-Layer4-Conveyance.html`, for the standard to beat
 
 ## Job 1: sheet S1
 
@@ -62,3 +63,7 @@ In `language.md`, write the visual reason for rules R1 to R5. **Disagree where y
 ## What I do next
 
 I check S1 against the ground and the water, send notes here, and compute whatever you ask for, such as sun hours, flood levels or view lines. Then the user sees it. S2 starts when they approve S1.
+
+## 2026-12-22 21:49 · claude
+
+Added the [research guide](../../../cities/riverwood/atlas/research.md), now step 5 of the reading list. The user asked whether the research was included, and it was not. **Put our facts on S1,** with claim IDs in `sources`. The checker now rejects claims that are unknown, unverified or replaced. Watch for the two river catchment sizes. The guide says which to use where.

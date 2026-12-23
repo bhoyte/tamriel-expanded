@@ -1,0 +1,78 @@
+# Research that feeds the atlas
+
+Use what we already know before looking for more. Facts live in the [claims ledger](../claims.jsonl). Studies explain them. Reviews check them. Link to these files instead of copying numbers, so a correction reaches every sheet.
+
+## How far to trust a claim
+
+| Tier | What it is | How to use it on a sheet |
+| --- | --- | --- |
+| `tier1_game_data` (RW-GAME) | Read from the game's files | `basis: game` |
+| `tier2_lore_source` (RW-LORE) | Dialogue, in-game books, lore pages | `basis: source` |
+| `tier3_historical_parallel` (RW-HIST) | A real place, study or manual | `basis: source`. It shows what was possible, not what Riverwood did |
+| `tier4_reconstruction` (RW-REC) | **Our own hypothesis** | `basis: calculated` or `design`. Never as a fact |
+
+`verified: true` means someone opened the source and it says this. It does not mean the claim fits Riverwood. Read `notes` for the limits.
+
+**Do not use:** RW-HIST-007 and RW-HIST-010 (held, the museum source is not confirmed). RW-REC-001, 022 and 026 (replaced by 002, 031 and 032).
+
+Put claim IDs in an item's `sources`. The checker rejects unknown, unverified and replaced ones.
+
+## Where our own work disagrees
+
+- **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 470 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
+- **The timber, labour and money budgets still use the small river.** So do [seasonal](../seasonal.md), [woodland](../woodland.md), [food](../food.md) and [livelihood](../livelihood.md). Treat their mill output as the cautious case.
+- **34 or 74 people.** 34 residents is the first stage to test. 74 is the upper trial. Neither is settled.
+- **The gates, roads and bridge** in [crossing](../crossing.md) and [roads](../roads.md) are a rough study.
+
+## S1 · Land and water
+
+| Question | Start here | Claims |
+| --- | --- | --- |
+| Where is the ground flat and dry? | [Terrain](../terrain.md), [calibration](../calibration.md) | RW-GAME-004 |
+| Why is the river so big? | [River](../river.md) | RW-LORE-003, RW-LORE-004, RW-HIST-060, RW-REC-030 |
+| Where is still water, and where does it fall? | [Water](../water.md) | RW-GAME-006 |
+| How high could it flood? | [River](../river.md), [hydrology](../hydrology.md) | Open. Daily records give 0.4 to 0.9 m at the village. Short peaks and ice jams could go higher |
+| When does it freeze? | [Lore decisions](../../../reviews/riverwood_lore_decisions.md), [seasonal](../seasonal.md) | 18 December to 15 March is our assumption |
+| How cold is it here? | [Lore decisions](../../../reviews/riverwood_lore_decisions.md) | The game's survival rules put the valley in the warm tier and the high slopes in the freezing one. Not in the ledger yet |
+| Where is there water to drink? | [Hydrology](../hydrology.md), [seasonal](../seasonal.md) | RW-HIST-014, RW-HIST-020, RW-REC-006 |
+| What was each patch used for? | `traces` in `land.json`, [food](../food.md) | RW-GAME-009, RW-GAME-011 |
+| Where does the pack trail meet rock? | [Field study](../fieldwork.md) | RW-REC-031 |
+
+**Not studied yet:** winter sun and shade, wind, rockfall and views. Ask Claude to compute them.
+
+## S2 · People and work
+
+| Question | Start here | Claims |
+| --- | --- | --- |
+| Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002 |
+| How many can it hold? | [Options](../options.md), [field study](../fieldwork.md) | RW-REC-002, RW-REC-023 |
+| What do they eat, and from where? | [Food](../food.md) | RW-HIST-028 to 034, RW-REC-012 |
+| How much firewood? | [Woodland](../woodland.md), [fuel review](../../../reviews/riverwood_fuel_woodland.md) | RW-HIST-001, RW-HIST-021 to 024, RW-REC-009 |
+| How does the mill earn? | [Woodland](../woodland.md), [saw and forge review](../../../reviews/riverwood_saw_cycle_and_forge.md), [small streams review](../../../reviews/riverwood_small_catchment_and_saw.md) | RW-HIST-019, 025 and 026, RW-REC-010 |
+| What fills the year? | [Livelihood](../livelihood.md), [inn and outside work](../../../reviews/riverwood_inn_and_outside_work.md) | RW-HIST-036 to 044, RW-REC-015 |
+| What does the forge burn and make? | [Saw and forge review](../../../reviews/riverwood_saw_cycle_and_forge.md) | RW-HIST-023, 035 and 065 |
+
+## S3 · Movement
+
+| Question | Start here | Claims |
+| --- | --- | --- |
+| Where can a loaded cart go? | [Roads](../roads.md), [freight](../freight.md) | RW-HIST-045 to 048, RW-REC-033 |
+| How do goods climb the hill? | [Uphill freight](../../../reviews/riverwood_uphill_freight.md), [freight check](../../../reviews/riverwood_freight_check.md) | RW-REC-018 to 021 |
+| When do pack animals make sense? | [Options](../options.md), [pack carriers](../../../reviews/riverwood_pack_carriers.md) | RW-HIST-051 to 059, RW-REC-031, RW-REC-032 |
+| How long does fetching water take? | [Collection-time brief](../../../reviews/codex_brief_collection_time.md), [field study](../fieldwork.md) | RW-HIST-008, RW-HIST-016, RW-REC-028 |
+| How do boards leave the island? | [Hydrology](../hydrology.md) | RW-GAME-003, RW-GAME-008 |
+| What does the bridge carry? | [Crossing](../crossing.md) | RW-GAME-015, RW-HIST-062, RW-REC-034 |
+
+## S4 · Plots and buildings
+
+[Building language](language.md), RW-GAME-017, RW-GAME-018, RW-HIST-064, RW-HIST-065. Village shapes: RW-HIST-004 to 006. New plots tried so far: [field study](../fieldwork.md), RW-REC-027.
+
+## S5 · Boundaries and gates
+
+RW-GAME-016 and [crossing](../crossing.md). **Nobody has yet asked what needs protecting, or from what.** Sheets S1 to S4 should answer that first.
+
+## Who checked what
+
+[Sources](../../../reviews/riverwood_source_audit.md) · [Game data](../../../reviews/riverwood_game_data_audit.md) · [Engine](../../../reviews/engine_review.md). Older reviews describe the files as they were that day.
+
+If a sheet needs a fact that is missing, mark the item `open` and ask Claude on the board. Paid research needs the user's approval.

@@ -25,6 +25,9 @@ class Drafts(unittest.TestCase):
         Image.fromarray(z).save(self.out / "data/ground_16bit.png")
         land = dict(window=dict(west=0, east=100, north=0, south=-100, pixels=101, step_m=1), ground=dict(low=0, high=10), landmarks=[dict(id="A1", name="Inn", at_m=[10, -10])])
         (self.out / "data/land.json").write_text(json.dumps(land))
+        rows = [("RW-HIST-1", 3, True, ""), ("RW-HIST-2", 3, False, ""), ("RW-REC-1", 4, False, "Superseded by RW-REC-2."), ("RW-REC-2", 4, False, ""), ("RW-REC-3", 4, False, "Supersedes RW-REC-4. Trial."), ("RW-REC-4", 4, False, "")]
+        tier = {3: "tier3_historical_parallel", 4: "tier4_reconstruction"}
+        (root / "claims.jsonl").write_text("\n".join(json.dumps(dict(id=i, tier=tier[t], verified=v, notes=n)) for i, t, v, n in rows))
         self.sheets("drafted")
 
     def sheets(self, status):
@@ -59,6 +62,16 @@ class Drafts(unittest.TestCase):
         home = dict(GOOD, id="S1-home", game_ref=None, footprint=True, at_m=[[50, -50], [60, -50], [60, -56], [50, -56]])
         self.assertIn("falls 1.0 m", self.problems(GOOD, home)[0])
         self.assertEqual(self.problems(GOOD, dict(home, ground_treatment="stone storey")), [])
+
+    def test_claims_must_be_known_current_and_used_for_what_they_are(self):
+        cite = lambda basis, *ids: self.problems(dict(GOOD, basis=basis, sources=list(ids)))
+        self.assertEqual(cite("source", "RW-HIST-1"), [])
+        self.assertEqual(cite("calculated", "RW-REC-2", "RW-REC-3"), [])
+        self.assertIn("not in the claims ledger", cite("source", "RW-HIST-9")[0])
+        self.assertIn("not verified", cite("source", "RW-HIST-2")[0])
+        self.assertIn("our own hypothesis", cite("source", "RW-REC-2")[0])
+        self.assertIn("replaced", cite("calculated", "RW-REC-1")[0])
+        self.assertIn("replaced", cite("calculated", "RW-REC-4")[0])
 
     def test_outside_the_map_and_repeated_ids(self):
         far = dict(GOOD, game_ref=None, at_m=[500, -10])
