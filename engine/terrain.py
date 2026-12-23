@@ -1,8 +1,9 @@
 """Turn the surveyed heights into an Unreal landscape with visual erosion.
 
 The survey is one height every 4.2 m. This adds gullies and small relief between
-those points for the camera. Roads, water, banks, buildings and the pack trail
-keep the surveyed ground. The added detail is not measured terrain.
+those points for the camera. Water, banks, buildings and the pack trail keep the
+surveyed ground. The village's cart roads are then cut and filled to a slope that
+loaded carts can climb. The added detail is not measured terrain.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from scipy.sparse.csgraph import dijkstra
 
 from engine import fieldwork as fw
 from engine import hydrology as hy
+from engine import roads as rd
 from engine import seasonal
 from engine.adapters import skyrim as sk
 from engine.schema import load_yaml
@@ -144,7 +146,7 @@ def line_mask(points, shape, origin, step):
     return mask
 
 
-def road_line(points, inner, wet, origin, step, skip=2):
+def road_path(points, inner, wet, origin, step, skip=2):
     """Path along the middle of the surveyed road pieces, through each named stop."""
     depth = inner[::skip, ::skip]
     cost = np.where(depth > 0, 1 + 12 / (1 + depth), 40.0) + 60.0 * wet[::skip, ::skip]
@@ -169,8 +171,7 @@ def road_line(points, inner, wet, origin, step, skip=2):
         path += leg[::-1]
     path = np.array(path)
     xy = np.c_[origin[0] + (path % m) * grid, origin[1] - (path // m) * grid]
-    xy = np.c_[gaussian_filter(xy[:, 0], 4, mode="nearest"), gaussian_filter(xy[:, 1], 4, mode="nearest")]
-    return line_mask(xy, inner.shape, origin, step)
+    return np.c_[gaussian_filter(xy[:, 0], 4, mode="nearest"), gaussian_filter(xy[:, 1], 4, mode="nearest")]
 
 
 def stored(z, centre, scale):
@@ -239,15 +240,28 @@ def build(city):
     change = np.clip(worn - base, -cfg["max_change_m"], cfg["max_change_m"]) * free
     full = upsample(s.z, cfg["vertices"]) + upsample(change, cfg["vertices"])
 
+    near = distance_transform_edt(road) * step
+    design = rd.design(s, lambda keys: road_path(np.array([s.point(k) for k in keys]) * fac, near, wet, origin, step))
+    fine = size / (cfg["vertices"] - 1)
+    i, j = np.indices(full.shape)
+    freight, shape = spec["infrastructure"]["freight"], spec["roads"]
+    half = freight["road_width_primary_m"] / 2 + shape["shoulder_m"]
+    shaped = rd.carve(full, origin[0] + j * fine, origin[1] - i * fine, design.values(), half, shape, spec["fieldwork"]["bridge_crown_pct"])
+    k = np.arange(cfg["vertices"]) // 2
+    under = (full < plane[np.ix_(k, k)]) | wet[np.ix_(k, k)]
+    drowned = float(abs(shaped - full)[under].max())
+    shaped[under] = full[under]
+    built_up, full = shaped - full, shaped
+
     bank = distance_transform_edt(~wet) * step
     # The game's road pieces include wide verges. Paint only a cart-width strip.
     line = np.zeros_like(road)
-    for stops in cfg["road_lines"]:
-        points = np.array([s.point(key) for key in stops]) * fac
-        line |= road_line(points, distance_transform_edt(road) * step, wet, origin, step)
+    tracks = [road_path(np.array([s.point(key) for key in stops]) * fac, near, wet, origin, step) for stops in cfg["road_lines"]]
+    for xy in tracks + [r["xy"] for r in design.values()]:
+        line |= line_mask(xy, base.shape, origin, step)
     road = np.clip(1.5 - distance_transform_edt(~line) * step / cfg["paint"]["road_width_m"] * 2, 0, 1)
-    paint = surfaces(base + change, base, step, flow, road, wet, bank, cfg["paint"])
-    s.plot.update(base=base, change=change, wet=wet, road=road, free=free, plane=plane, flow=flow, full=full, trail=trail, built=built)
+    paint = surfaces(full[::2, ::2], base, step, flow, road, wet, bank, cfg["paint"])
+    s.plot.update(base=base, change=change, wet=wet, road=road, free=free, plane=plane, flow=flow, full=full, trail=trail, built=built, roads=design, shaped=built_up, drowned=drowned)
     return s, cfg, dict(origin=origin, size=size, step=step, n=n, folder=folder, paint=paint)
 
 
@@ -281,6 +295,10 @@ def check(s, cfg, g):
         changed_share=float((abs(change) > 0.1).mean()),
         protected_share=float((s.plot["free"] == 0).mean()),
         wet_changed_m=float(abs(change[s.plot["wet"]]).max()),
+        roads=[r["report"] for r in s.plot["roads"].values()],
+        road_shaped_ha=float((abs(s.plot["shaped"]) > 0.1).sum() * fine**2 / 1e4),
+        road_shaped_m=[float(s.plot["shaped"].min()), float(s.plot["shaped"].max())],
+        road_in_water_m=s.plot["drowned"],
     )
 
 

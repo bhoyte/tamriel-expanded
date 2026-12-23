@@ -538,7 +538,8 @@ def commerce(case,workers,wood,mech,land,garden,pad,route,bridge):
     return scenarios
 
 
-def street_link(s,c):
+def street_line(s,c):
+    """Street centreline from the north gate to the trader, with its graded level."""
     cfg=s.spec["northern_freight"]
     road=s.spec["infrastructure"]["freight"]
     keys=s.cal["road_chains"][0][::-1]
@@ -562,6 +563,12 @@ def street_link(s,c):
     if grade is None:raise ValueError("Street connection too short")
     delta=grade[:,None]+crown-earth
     s.plot["street_link"]=xy
+    s.plot["street_level"]=grade
+    return xy,grade,delta,earth,chain,step,crown
+
+def street_link(s,c):
+    xy,grade,delta,earth,chain,step,crown=street_line(s,c)
+    road=s.spec["infrastructure"]["freight"]
     return dict(length_m=float(chain[-1]),trader_gap_m=float(f.norm(xy[-1]-s.point(c["trader"])*s.factor)),natural_peak_pct=float(max(abs(np.diff(earth[:,5]))/np.diff(chain))*100),
         low_m=float(grade.min()+crown.min()),edge_grade_pct=float(max(abs(np.diff(grade))/step)*100),
         cut_m=float(-delta.min()),fill_m=float(delta.max()),bounds=op.bound_hits(s,xy,road["road_width_primary_m"]/2,prefixes=OBSTACLES+("Stonewall",)))
