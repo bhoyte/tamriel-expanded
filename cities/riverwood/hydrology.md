@@ -33,7 +33,7 @@ The cell-only water mask **does not connect** either upstream intake to the vill
 | 0 | 0.90 m immersion, eastern island link dry | 3.3 m |
 | +1 m | Eastern link has only about 2 cm nominal margin, below survey precision | 2.3 m |
 | +2 m | Water reaches the smithy envelope. Mill pivot ground and direct eastern link are below stage | 1.3 m |
-| +3 m | Same occupied property flagged, bridge fails trial clearance | 0.3 m |
+| +3 m | Same occupied property flagged | 2.3 m |
 | +4 m | Three original envelopes and the first new plot flagged, far road tie below stage | −0.7 m |
 
 These are level tests without assigned dates, frequencies or flood probabilities. The plot test uses the nearest connected wet survey nodes from the bridge and interpolated low ground within each envelope. It does not predict occupied floor damage. Check the smithy porch, yard, quench and coal storage separately. Move the low new plot uphill if high-water mapping requires it. Retain a dry route off the island or close the mill before access is cut.
@@ -100,9 +100,9 @@ The eastern walkway references trace 60.7 m with 25.5 m over the wetted arm. Fro
 
 ## Main bridge and approach
 
-At Bridge01 (00022469) the reference wetted section is about 63.8 m wide and 208 m². Test an 84 m opening, six bays at 14 m pitch, five 0.8 m piers, 4.5 m deck width, top +4.50 m and structural depth 1.20 m. The low chord is +3.30 m. The remaining section is 196 m² at reference level. At +2 m it is 327 m², falling to 245 or 164 m² with hypothetical 25% or 50% obstruction. These areas alone do not establish capacity or upstream rise.
+At Bridge01 (00022469) the reference wetted section is about 63.8 m wide and 208 m². The game's bridge is stone, so the first six-bay timber trial was replaced on 22 December 2026 by three arches of 15.5, 18 and 15.5 m under an 84 m deck ([crossing notes](crossing.md)). The main arch crown is +5.34 m and the side crowns +4.27 m. The remaining section is 181 m² at reference level. At +2 m it is 270 m², falling to 202 or 135 m² with hypothetical 25% or 50% obstruction. These areas alone do not establish capacity or upstream rise.
 
-Use 1 m clearance as a trial filter. It fails above +2.30 m. [FHWA chapter 7](https://highways.dot.gov/sites/fhwa.dot.gov/files/Chapter_07-20251008.pdf#page=78) relates clearance to upstream design water level and addresses debris and scour. A flood discharge, backwater calculation including approaches, ice and debris cases, foundation material, pier and contraction scour, structural span and loaded wagon checks remain open.
+Use 1 m clearance under the main arch as a trial filter. It fails above +4.34 m. The side arches reach that limit at +3.27 m. [FHWA chapter 7](https://highways.dot.gov/sites/fhwa.dot.gov/files/Chapter_07-20251008.pdf#page=78) relates clearance to upstream design water level and addresses debris and scour. A flood discharge, backwater calculation including approaches, ice and debris cases, foundation material, pier and contraction scour, structural span and loaded wagon checks remain open.
 
 | Approach | Length | Maximum grade | Minimum radius | Maximum fill | Lowest proposed elevation |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -433,7 +433,7 @@ def crossing(s,c):
     single=c["animal_kg"]+c["tack_kg"]+t["dense_kg"]/t["animals"]
     report["animal_mass_kg"]=single
     report["group_static_kn"]={str(n):n*single*9.81/1000 for n in c["string_sizes"]}
-    report["pitch_occupancy"]=math.floor(report["span_pitch_m"]/c["pitch_m"])+1
+    report["pitch_occupancy"]=math.floor(report["main_span_m"]/c["pitch_m"])+1
     for name,(d,p,_,_) in s.plot["approaches"].items():
         report["approaches"][name]["bounds"]=op.bound_hits(s,p*s.factor,freight["road_width_primary_m"]/2,prefixes=OBSTACLES+("WalkwayCWall","Stonewall"))
     return report

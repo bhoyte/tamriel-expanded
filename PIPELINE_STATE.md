@@ -25,7 +25,7 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 15 game-data entries, one dialogue entry, two lore entries, 61 historical or engineering comparisons and 33 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 17 game-data entries, one dialogue entry, two lore entries, 63 historical or engineering comparisons and 35 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 
@@ -37,7 +37,8 @@
 
 - [Road notes](cities/riverwood/roads.md) · [South bend](pipeline/cities/riverwood/roads/L3_south.png) · [Bridge approach](pipeline/cities/riverwood/roads/L3_bridge.png). Designed at 7.5% or less, under 3.5 m of cut or fill. The southern road rounds a hump instead of climbing it. The Helgen descent reaches 46% and stays a track.
 - The user agreed on 22 December 2026 that approved work may change when it fits the principles. Report each change and show a new frame.
-- Still needed for Layer 3: the bridge, its stone abutments, a culvert at the bridge bend, gates, palisade and road surface detail.
+- [Bridge, drain and gates](cities/riverwood/crossing.md) · [Bridge](pipeline/cities/riverwood/crossing/L3_span.png) · [South gate](pipeline/cities/riverwood/palisade/L3_southgate.png). The game's bridge is stone with three arches. Its three gates close gaps between river and cliff, with no ring wall. Run `python -m engine.unreal_bridge riverwood` and `python -m engine.unreal_palisade riverwood`.
+- Still needed for Layer 3: road surface detail, bridge foundations and flood evidence.
 
 ### Base terrain (Layer 1) · approved by the user on 22 December 2026
 

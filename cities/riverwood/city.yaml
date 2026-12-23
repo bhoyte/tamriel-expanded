@@ -29,7 +29,7 @@ enlargement:
     inn_trade_and_other_services: 2
   human_scale_caps_m:
     door_height_m: 2.1
-    gate_arch_width_m: 3.8            # Single loaded timber wagon + foot clearance
+    gate_arch_width_m: 6.0            # The game gate's opening, measured against its doors
     bridge_deck_width_m: 4.5          # Single-file heavy wagon with passing refuges at banks
     retaining_wall_tier_max_m: 3.5    # Timber crib / drystone terrace cap before stepping
 
@@ -79,7 +79,7 @@ architecture:
         - "Alvor's Open-Air Forge & House"
         - "Sleeping Giant Inn"
         - "Riverwood Trader"
-        - "White River Timber Bridge"
+        - "White River Stone Bridge"
         - "Gerdur's Water-Driven Sawmill"
     tier2_civic_trade:
       label: "Supporting economy (timber yards, granary, boat landing, charcoal kiln, watch hut)"
@@ -677,11 +677,29 @@ hydrology:
       manning_n: 0.018
       tall_support_m: 5.0
   bridge:
-    opening_m: 84
-    spans: 6
-    pier_width_m: 0.8
+    # Three stone arches, solid ends and a humped deck, as on the game's Bridge01 (00022468).
+    # Lengths follow the enlarged river. Width, parapets and stones stay at human size.
+    opening_m: 84                        # deck length between the two road ends
     deck_level_m: 4.5
-    structural_depth_m: 1.2
+    deck_grade_pct: 7
+    sag_m: 8                             # soft start of the climb at each end
+    crest_m: 12                          # rounded crown, each side of the middle
+    arches:
+      - {centre_m: -21.25, span_m: 15.5}
+      - {centre_m: 0, span_m: 18}
+      - {centre_m: 21.25, span_m: 15.5}
+    springing_m: 0
+    ring_m: 1.0
+    fill_m: 0.4
+    clear_width_m: 4.5
+    parapet_m: [0.75, 0.75]              # thickness, height under the coping
+    cutwater_m: [2.2, 1.9]               # point beyond the wall, top level
+    footing_m: 0.8                       # masonry carried below the bed in the model
+    stone_m: [0.75, 0.4]                 # typical face stone length and height
+    voussoir_m: 0.42
+    wing_m: [32, 8, 6.5, 3.2, 2.0]       # start, length and spread, then top level at each end
+    # Material and joints use the lowest table values in BA 16/97. Condition and multi-span are assumptions.
+    arch_factors: {material: 0.64, joints: 0.57, condition: 0.6, multi_span: 0.8}
     trial_clearance_m: 1.0
     blockage_fractions: [0, 0.25, 0.5]
     approaches:
@@ -880,6 +898,59 @@ roads:
     south: {eye_m: [335, 1775, 42], aim_m: [470, 1610, 4], view_deg: 60}
     crossroad: {eye_m: [700, 1472, 9], aim_m: [752, 1478, 3], view_deg: 70}
     bridge: {eye_m: [772, 1420, 13], aim_m: [812, 1325, 3], view_deg: 65}
+
+# The stone bridge and the drain beneath its village approach. Shape and arches are under hydrology.bridge.
+crossing:
+  culvert:                 # x east, y north, invert level, metres. Empties the hollow the road closes off
+    inlet_m: [832.6, -1371.0, 1.65]
+    outlet_m: [813.6, -1371.0, 1.2]
+    opening_m: [0.6, 0.6]
+    headwall_m: [2.6, 0.28, 1.6]   # width, height above the opening, depth into the bank
+    catchment_m2: 3840     # Downhill paths on the finished ground
+    blockage: 0.5
+    manning_n: 0.035
+  unreal:
+    material: /Game/Riverwood/Materials/M_Riverwood_Stone
+    textures:
+      colour: /Game/Legendary_Forge/Textures/T_Rock_tile/T_Rock_cliff_cave_basecolor
+      normal: /Game/Legendary_Forge/Textures/T_Rock_tile/T_Rock_cliff_cave_normal
+      packed: /Game/Legendary_Forge/Textures/T_Rock_tile/T_Rock_cliff_cave_AORM
+    numbers: {Brightness: 1.6, Moss: 1.0}
+  looks:
+    span: {eye_m: [858, 1262, 7], aim_m: [797, 1297, 2.5], view_deg: 62}
+    upstream: {eye_m: [752, 1330, 5], aim_m: [797, 1297, 2.5], view_deg: 65}
+    deck: {eye_m: [823, 1341, 6.6], aim_m: [797, 1297, 6.6], view_deg: 65}
+    arch: {eye_m: [826, 1291, 2.2], aim_m: [801, 1301, 2.6], view_deg: 65}
+    culvert: {eye_m: [806, 1377, 4.2], aim_m: [813.6, 1371, 1.7], view_deg: 55}
+
+# Three gates with roofed walkways, on the game's own lines. The game has no ring wall.
+palisade:
+  lines:                   # Game references. `inside_m` is any point on the village side, east and north
+    south: {gate: "0004D7DC", walls: ["0004D7DD", "0004D7DE", "0004D7DF", "0004D7E0", "0004D7E1"], road: south, inside_m: [700, -1500], stairs_at: 0.21}
+    east: {gate: "000538A6", walls: ["000538A8", "000538A9"], road: east, inside_m: [750, -1500], stairs_at: 0.28}
+    north: {gate: "0002A748", walls: ["0002A74E", "0002A74F", "0002A750"], road: street, inside_m: [740, -1450], stairs_at: 0.08}
+  opening_m: 6.0           # As in the game, measured against its doors
+  bay_m: 3.2
+  width_m: 2.4
+  deck_m: 3.35             # Walkway above the road or ground
+  eave_m: 2.1              # Above the deck
+  ridge_m: 3.7
+  overhang_m: 0.95
+  smooth_m: 8              # Evens out the deck along sloping ground
+  dry_m: 0.4               # Stop where the ground is this close to the water
+  stair_m: [0.21, 0.27]
+  unreal:
+    material: /Game/Riverwood/Materials/M_Riverwood_Timber
+    textures:
+      colour: /Game/NordicVillage/Textures/Wood/T_Wood_B
+      normal: /Game/NordicVillage/Textures/Wood/T_Wood_N
+      packed: /Game/NordicVillage/Textures/Wood/T_Wood_ORM
+    numbers: {Brightness: 3.0, Moss: 0.25}
+  looks:
+    southgate: {eye_m: [622, 1546, 4.2], aim_m: [654, 1522, 4.2], view_deg: 65}
+    northgate: {eye_m: [806, 1392, 7], aim_m: [782, 1408, 8], view_deg: 70}
+    eastgate: {eye_m: [775, 1516, 10], aim_m: [812, 1550, 10], view_deg: 65}
+    gates: {eye_m: [590, 1585, 32], aim_m: [670, 1520, 3], view_deg: 60}
 
 # 4. TERRAIN EXTRACTION. The survey includes context beyond the proposed settlement.
 terrain:

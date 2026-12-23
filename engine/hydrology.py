@@ -17,6 +17,7 @@ from scipy.ndimage import (
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
+from engine import bridge as stone
 from engine.adapters.skyrim import CELL, ROOT, validate_base
 from engine.calibrate import screen, xy, box, inside
 from engine.schema import load_yaml
@@ -412,18 +413,14 @@ def bridge(s):
     centre = xy(ref)
     half = cfg["opening_m"] / 2
     deck = cfg["deck_level_m"]
-    soffit = deck - cfg["structural_depth_m"]
+    rings = stone.arches(cfg)
+    soffit = max(a["crown"] for a in rings)
     d = np.arange(-150.0, 150.01, 0.1)
     z = s.section(centre, axis, d)
-    piers = np.linspace(-half, half, cfg["spans"] + 1)[1:-1]
-    clear = (abs(d) < half) & ~np.any(
-        abs(d[:, None] - piers) < cfg["pier_width_m"] / 2, axis=1
-    )
     rows = []
     for stage in s.stages:
         width, area = wetted(d, z, stage)
-        depth = np.maximum(0, np.minimum(soffit, stage) - z)
-        opening = float(depth[clear].sum() * (d[1] - d[0]))
+        opening = stone.waterway(cfg, d, z, stage)
         rows.append(
             dict(
                 stage_m=stage,
@@ -489,10 +486,14 @@ def bridge(s):
             min_grade_line_m=road.min(),
         )
         s.plot["approaches"][name] = (chain, path, ground, road)
-    s.plot.update(bridge=(d, z, piers))
+    s.plot.update(bridge=(d, z))
     return dict(
-        span_pitch_m=2 * half / cfg["spans"],
+        main_span_m=max(a["span"] for a in rings),
         soffit_m=soffit,
+        side_crown_m=min(a["crown"] for a in rings),
+        deck_crown_m=float(stone.deck(cfg, 0)),
+        arches=stone.strength(cfg, cfg["arch_factors"]),
+        masonry_m3=stone.stone_volume(cfg, d, z),
         stages=rows,
         approaches=approaches,
     )
@@ -877,7 +878,6 @@ def run(city):
 def draw(s, data, folder):
     from matplotlib.figure import Figure
     from matplotlib.colors import LightSource, LinearSegmentedColormap
-    from matplotlib.patches import Rectangle
     from scipy.spatial import ConvexHull
 
     paper, ink, blue, amber, green = (
@@ -1018,23 +1018,18 @@ def draw(s, data, folder):
     )
     note(0.04, 0.304, "03   Bridge section at the existing crossing", 14, True)
     ax = fig.add_axes([0.068, 0.094, 0.42, 0.18], facecolor=paper)
-    d, z, piers = s.plot["bridge"]
+    d, z = s.plot["bridge"]
     b = s.cfg["bridge"]
-    low = data["bridge"]["soffit_m"]
     half = b["opening_m"] / 2
     ax.fill_between(d, -7, z, color="#c2b89b")
     ax.fill_between(d, z, 0, where=z < 0, color=blue)
-    for x in piers:
-        ax.add_patch(
-            Rectangle(
-                (x - b["pier_width_m"] / 2, -6), b["pier_width_m"], low + 6, fc=ink
-            )
-        )
-    ax.add_patch(Rectangle((-half, low), 2 * half, b["structural_depth_m"], fc=ink))
+    on = abs(d) <= half
+    under = np.where(np.isfinite(stone.soffit(b, d)), stone.soffit(b, d), np.minimum(z, 0) - 0.5)
+    ax.fill_between(d[on], under[on], stone.deck(b, d)[on], color=ink, lw=0)
     ax.axhline(2, color=amber, ls="--", lw=1.4)
     ax.set(
         xlim=(-49, 49),
-        ylim=(-6, 5.5),
+        ylim=(-6, 7.5),
         ylabel="Elevation (m)",
         xlabel="Distance from bridge centre (m)",
     )
@@ -1056,7 +1051,7 @@ def draw(s, data, folder):
             "Wheel",
             f"{data['mill']['required_current_m_s']:.2f} m/s current for the trial shaft output",
         ),
-        ("Crossing", f"{low:.1f} m from reference water to the deck underside"),
+        ("Crossing", f"{data['bridge']['soffit_m']:.1f} m from reference water to the main arch"),
     ]
     for i, (key, value) in enumerate(limits):
         note(0.549, 0.246 - 0.047 * i, key, 11, True)

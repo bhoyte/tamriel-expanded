@@ -89,7 +89,8 @@ class HydrologyTests(unittest.TestCase):
         )
         stages = {r["stage_m"]: r for r in report["bridge"]["stages"]}
         self.assertTrue(stages[2]["margin_ok"])
-        self.assertFalse(stages[3]["margin_ok"])
+        self.assertTrue(stages[4]["margin_ok"])
+        self.assertLess(stages[4]["open_m2"], stages[4]["unobstructed_m2"])
         service = report["distribution"]
         self.assertEqual(len(service["walks_m"]), 18)
         self.assertTrue(service["within_limit"])

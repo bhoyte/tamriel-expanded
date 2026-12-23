@@ -344,6 +344,9 @@ def run(city):
         far=dict(west_m=float(origin[0]), north_m=float(-origin[1]), size_m=size.tolist(), quad_m=step.tolist(), components=cfg["backdrop"]["components"], scale_z=cfg["backdrop"]["scale_z"], centre_z_m=cfg["backdrop"]["centre_z_m"], range_m=[float(far.min()), float(far.max())]),
     )
     (out / "report.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+    # Centre lines for later layers: metres east and north, and level.
+    lines = {k: np.column_stack([r["xy"], r["z"]]).round(3).tolist() for k, r in s.plot["roads"].items()}
+    (out / "roads.json").write_text(json.dumps(lines), encoding="utf-8")
     draw(s, g, out)
     return s, data, g
 

@@ -33,7 +33,7 @@ The survey has one height every 4.2 m, which looks too smooth up close. The terr
 
 - **The pack trail has moved.** Real cliff shapes blocked 605 m of the first route, so a [new route](fieldwork.md#the-trail-had-to-move) goes round them. About 460 m of it lies on the detailed ground, which was rebuilt to protect the new line.
 - **The bridge-end drain** runs through the gap between two dirt-cliff boxes. The ground falls about 1 m along it, toward the river.
-- **Bridge landings** are now raised for the [bridge approaches](roads.md). The bridge itself has not been placed.
+- **Bridge landings** are now raised for the [bridge approaches](roads.md). The [stone bridge](crossing.md) now stands between them.
 
 ## Known limits
 

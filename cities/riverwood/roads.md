@@ -1,6 +1,6 @@
 # Riverwood's cart roads
 
-**The village's roads are in Unreal, shaped so a loaded cart can use them.** They run from the lower southern road through the south gate and crossroad to both ends of the bridge, with a branch to the east gate. Layer 3 stays `proposed`. The bridge, gates and palisade are not built.
+**The village's roads are in Unreal, shaped so a loaded cart can use them.** They run from the lower southern road through the south gate and crossroad to both ends of the bridge, with a branch to the east gate. Layer 3 stays `proposed`. The [bridge, drain and gates](crossing.md) followed the same day.
 
 On 22 December 2026 the user agreed that approved ground may change when the change fits the project's principles. This is the first such change.
 
@@ -39,9 +39,8 @@ The descent from Helgen to the lower road drops about 100 m in 500 m and reaches
 
 ## Still open
 
-- **Both bridge ends reach the water** and need a stone retaining wall. The fill stops at the waterline there, with a step of up to 1.2 m.
-- **Road drainage is not designed.** The curved bank on the village side of the bridge encloses a hollow that would hold water, so it needs a culvert.
-- The bridge is not placed. Its strength and the river's flood level are not established.
+- **Roadside drains are not designed.** A [stone drain](crossing.md) now empties the hollow beside the bridge road.
+- Bridge foundations and the river's flood level are not established.
 - The surface is painted earth, with no ruts, stones or planks yet.
 - Bank slopes and boulder clearing are trial choices with no soil evidence.
 

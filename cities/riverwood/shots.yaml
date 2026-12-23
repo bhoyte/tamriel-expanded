@@ -16,9 +16,9 @@ shots:
 
   - id: RW_S02_SouthGateArrival
     duration_s: 10
-    purpose: "Explain why a timber palisade & 3.8 m wagon gate fits a frontier sawmill hamlet."
+    purpose: "Explain why three timber gates between river and cliff suit a frontier sawmill hamlet better than a ring wall."
     camera_subject: "South Timber Gate looking north down the dirt/plank main road."
-    required_assets: ["NordicVillage DefensiveWall & gate", "WheelCart", "RopeLantern"]
+    required_assets: ["Riverwood timber gate and walkway", "WheelCart", "RopeLantern"]
     seasons: ["autumn"]
     approved: false
 
@@ -50,7 +50,7 @@ shots:
     duration_s: 10
     purpose: "Test a 4.5 m crossing with inbound grain or hay before winter. Show boards outbound only in a surplus scenario. Hold load and all-season claims."
     camera_subject: "White River bridge deck looking toward Whiterun valley road."
-    required_assets: ["NordicVillage bridge/timber", "boulders", "cart props"]
+    required_assets: ["Riverwood stone bridge", "boulders", "cart props"]
     seasons: ["autumn", "winter"]
     approved: false
 

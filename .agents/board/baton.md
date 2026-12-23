@@ -8,13 +8,13 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** Cart roads are shaped into the ground and built in Unreal. See `cities/riverwood/roads.md`. The user has been shown the frames and has not yet commented on them.
+**Task:** The stone bridge, road drain and three gates are built in Unreal. See `cities/riverwood/crossing.md`. The user asked the lead to choose the build order and has been sent the frames.
 
 **Uncommitted files:** none from the lead. Older Whiterun, `wiki/` and `state/` edits in the folder belong to a parallel study. Leave them alone.
 
 **Unreal:** only the lead uses the Unreal connection. `L_Riverwood` is the working level.
 
-**Next:** the bridge with stone abutments and a culvert, then gates and palisade. The user agreed that approved work may change when it fits the principles, so report changes and show a new frame. Layer 2 stays `proposed` until its supply evidence exists.
+**Next:** existing buildings on their game footprints, then rocks, trees and ground cover, then the new homes. After that, refresh the timber, labour and money budgets for the larger river and the stone bridge. Approved work may change when it fits the principles, so report changes and show a new frame. Layers 2 and 3 stay `proposed`.
 
 ## Taking over
 
