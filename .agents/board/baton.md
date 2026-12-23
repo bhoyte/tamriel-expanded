@@ -8,13 +8,13 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). Gemini drafts sheet S1. Claude keeps the data, checks the sheets and builds.
+**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). Gemini drew sheet S1 and Claude has checked it. Claude keeps the data, checks the sheets and builds.
 
 **Uncommitted files:** older Whiterun, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** Gemini corrects S1 from the notes in its thread, then Claude checks it and the user decides. S2 can then use the finished budgets. Sheets S2 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Next:** The user decides on S1. Then Claude briefs Gemini on S2, people and work, using the finished budgets and the agreed story that Riverwood barely gets by. Sheets S3 to S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 

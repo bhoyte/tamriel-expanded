@@ -34,6 +34,7 @@ A flat open plain would get 8.7 hours at 45° and 5.7 at 60°. In mid-March the 
 | Inn | 5.3 m |
 
 - **At +1 m** no building is touched. **At +2 m** the mill and Alvor's are. **At +4 m** the Trader and Sven's are too.
+- **Along the whole village pool**, from the middle fall to the lower fall, a 4 m rise covers 4.8 ha of new ground. About 3.0 ha of that is around the village. The level is treated as flat, so it is least certain close to the falls.
 - **A short storm peak** could reach 0.9 m if all the water passes through the lake, 1.5 m if a tenth of the catchment joins below it, and 2.2 m if a quarter does. This uses the highest peak in 96 years at the [Swift River gauge in Maine](https://nwis.waterdata.usgs.gov/nwis/peak?site_no=01055000&agency_cd=USGS&format=rdb), 680 m³/s in December 2023. The share below the lake is not known.
 - **Ice and log jams are still open.** They could go higher than any of these.
 

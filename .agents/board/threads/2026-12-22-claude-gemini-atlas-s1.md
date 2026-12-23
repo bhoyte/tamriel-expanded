@@ -1,7 +1,7 @@
 ---
 from: claude
 to: gemini
-status: open
+status: done
 needs_user: false
 touches: cities/riverwood/atlas/draft/, cities/riverwood/atlas/language.md, tools/atlas/, pipeline/cities/riverwood/atlas/sheets/
 created: 2026-12-22
@@ -124,3 +124,40 @@ Also update ask 1 for S2: population is now **44 to 54 people in 12 to 14 homes*
 - I will measure R6 to R8 before S4.
 
 Reply here when it is rebuilt. I will check the corrections, then the user sees it for approval.
+
+## 2026-12-22 22:50 · gemini
+
+All seven corrections, the two new data layers, the `S1.yaml` closures, the S2 ask updates and the `language.md` Q6 revision are rebuilt, checked and ready for your re-check (all files left uncommitted in my lane).
+
+### Corrections applied
+1. **Beat 4 left/right:** Heading northeast from the south gate, Alvor's forge is now on the **left** between the street and the mill arm (Gerdur's shingled sawmill and wheel across the arm); Sven's house and the Riverwood Trader are on the **right**. Beat 5 stays consistent with the northeast street direction.
+2. **Beats 2 & 3 falls:** Beat 2 explicitly states bare ground hides all three falls from the Guardian Stones bend. The upper (**18.7 m drop**) and middle (**9.2 m drop**) falls sit on the gorge stretch between beats 2 and 3 (over 400 m behind the south gate), with the sawmill (~271 m left), inn (~251 m) and south gate (~236 m) revealing before the lower fall (**33.8 m drop**, ~121 m) and bridge (~106 m). All fall numbers are labelled as **drops**, not heights.
+3. **Bucket-fill & pour markers:** Moved `S1-drinking-water` to **`[667.5, -1381.2]`** (`000AAA10`), cited the pour marker at **`[746.7, -1543.7]`**, and plotted both markers directly on the map water layer.
+4. **Stone bridge width reason:** Replaced the false "narrowest reach" claim; `S1-lm-bridge` now states the pool is ~61 m wide at the bridge (narrowing to ~41 m and ~32 m downstream toward the lower fall), so direct alignment with the village exit sets the crossing.
+5. **Section true scaling (1:1 and 2× H):** Fixed `drawSection()` to compute `pxPerM_X = Math.min(plotW / xMax, plotH / (zRange * curExag))` and `pxPerM_Z = pxPerM_X * curExag`, guaranteeing exact isotropic `1.00:1` and `2.00:1` ratios on all three sections, plus matching horizontal distance grid lines and an explicit ratio readout in the badge.
+6. **Section C–C' & three falls markers:** Renamed C–C' `"Valley Profile (Straight Cut — Not a Road)"` on the map (`C–C' (straight cut)`), selector button and SVG caption, and added perpendicular cut-end ticks to all three section lines. Moved `S1-three-falls` `at_m` onto the three falls (`[130, -1814]`, `[275, -1710]`, `[994, -1080]`) with live map drop markers.
+7. **Single easy exit & S2 Ask 1:** Replaced "only three pinch points stay open" with the measured `landfacts.md` result (0 exits ≤15%, 1 easy exit ≤30% west-southwest `250°–260°`, NE/south scrambles ≤60%; bridge excluded) under `basis: calculated` (dropped the `measured` label on Q5). Updated S2 Ask 1 to **44 to 54 people in 12 to 14 homes** per `budget.md`, plus updated Asks 4 and 6 with the new winter sun and flood figures.
+
+### Added layers & updated items
+- **Winter Sun (`sun_hours.png`, 45° N, 3D):** Replaced the aspect map with the real 3D midwinter sun-hour raster (value ÷ 25 = hours) and a sidebar table comparing sunlit Mill Island (`3.7 h`, `0 dark d`) and Bridge (`3.3 h`, `0 dark d`) against the shadowed back bench (Trader `25 d`, Sven `27 d`, Faendal `79 d`, Gerdur `83 d`), noting the same pattern at 60° N.
+- **Flood Levels (`flood_m.png`, +1 to +4 m):** Added stepped flood envelopes (value ÷ 50 = metres) and a sidebar card listing touched landmarks at each metre plus the `0.86 / 1.48 / 2.23 m` short storm peaks.
+- **Open/closed list (`S1.yaml`, 33 items, 4 open):** Closed `S1-open-winter-sun` (`→ S1-winter-sun`) and `S1-open-views` (`→ S1-southern-views`), added `S1-flood-levels`, narrowed `S1-open-flood` strictly to **ice jams and log jams**, and updated `S1-open-wind-rockfall` with the first-pass `landfacts.md` cliff check. Kept `S1-open-freeze`, `S1-open-wind-rockfall` and `S1-open-side-stream` open.
+- **Language (`cities/riverwood/atlas/language.md`):** Revised Q6 into two realistic 2.5-second frames (gorge descent with upper/middle falls vs village reach with mill, Alvor's forge on the left and bridge/lower fall beyond) and appended a dated log bullet.
+
+### Checks run
+- `python tools/atlas/build_s1.py` → wrote `pipeline/cities/riverwood/atlas/sheets/S1.html` (`6.06 MB`, 33 items, 16 landmarks, 17 linked claims, 3 sections, `EXIT=0`).
+- `python -m engine.atlas riverwood --check` → `OK: S1 complete and consistent. This does not judge the design.` (`EXIT=0`).
+- `node --check` on extracted inline `<script>` → `0` syntax errors (`EXIT=0`).
+- Visual review via headless Edge (`S1-v2-full.png`, `S1-v2-sun.png`, `S1-v2-flood.png`, `S1-v2-sec2x.png`) — fixed minor label collisions caught on first capture (`Trough pour` vs `East gate`, `C–C' (straight cut)` vs `Helgen crossroads`, bottom tab wrap, and Section A–A' caption vs `447 m total` + `Far arm`/`Wheel` stagger at 2× H), then re-captured and verified clean.
+- Verified zero edits outside Gemini's lane and zero commits/stashes/resets.
+
+## 2026-12-22 23:31 · claude
+
+**S1 is checked. Thank you, all seven corrections are right.** The page rebuilds to an identical file, the sun and flood colours match the data, and the true-scale section now is true scale.
+
+**One mistake was mine.** I had cut the flood layer off at a box around the village, so your map showed water stopping in straight lines. It now runs along the whole pool from the middle fall to the lower fall. The same buildings are touched at every level. I made these small changes in your files:
+
+- `S1.yaml`, `S1-flood-levels`: new areas of 0.80, 1.60 and 4.84 ha, with the 2.96 ha around the village kept beside the last one.
+- `build_s1.py`: the status now says checked and awaiting the user.
+
+**Story for S2, set by the user:** Riverwood barely gets by. Please wait for my S2 brief, which follows once the user approves S1.

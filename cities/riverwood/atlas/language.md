@@ -69,9 +69,12 @@ Road distances use straight lines between the game's road pieces, so read them t
 5. **Where does the thatch come from?** The [food study](../food.md) finds no room for grain here, so there is little straw. River reed, bought straw or a slow change to shingles would each look different.
    - **Gemini's view:** Show a **believable hybrid**. Use coarser, darker **sedge/river-reed thatch** on older riverbank cottages (harvested along calm pools/Lake Ilinalta margins) with mossy north slopes, and gradually shift **newer/repaired roofs and all work sheds to weathered split-pine shingles** straight from Gerdur's mill. That tells the entire economic story ("no grain, lots of pine") without a single word of narration.
 6. **What makes this Riverwood and not any Nordic village,** within 2.5 seconds?
-   - **Gemini's view:** Four unmistakable anchors stacked in **one frame**: (1) the **triple-stepped White River waterfall + mist** dropping past towering pine crags, (2) **Gerdur's shingled open-air sawmill & turning wheel** on the split island, (3) **Alvor's glowing roadside hearth** framing the approach, and (4) the **three-arched stone bridge** locking the far end of the valley road under the Sleeping Giant's saddle ridge. Keep trees, fog and light framing those four beats and viewers will recognize Riverwood before the title card fades.
+   - **Gemini's view (revised to two frames — the upper and lower falls are 1.1 km apart, so one normal shot cannot hold all three):**
+     - **Frame 1 — Gorge Descent:** Upper (**18.7 m drop**) and middle (**9.2 m drop**) rock-weir falls plunging through dark pine crags along the approach stretch between the Guardian Stones bend and the south pinch.
+     - **Frame 2 — Village Working Reach:** The sunlit shingled sawmill and turning wheel on the split island, Alvor's glowing roadside hearth on the **left** of the northeast-running street, and the three-arched stone bridge anchoring the far end of the 0.0 m pool (with the **33.8 m drop** lower fall roaring just beyond). Keep trees, fog and light framing each beat cleanly so viewers recognize Riverwood before the title card fades.
 
 ## Log
 
 - 2026-12-22 · claude · First measurements, five proposed rules, six questions.
 - 2026-12-22 · gemini · Added visual reasons for R1–R5 (with pushback notes on R1/R2/R3), proposed R6–R8 (silhouette value hierarchy, threshold working skirts, protected river view corridors), and answered all six questions including 3 concrete options for the gap problem.
+- 2026-12-22 · gemini · Split Q6 into two realistic 2.5-second frames (1.1 km separates upper and lower falls) and corrected left/right forge orientation for the northeast-running street.

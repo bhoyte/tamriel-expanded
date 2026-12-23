@@ -42,6 +42,13 @@ class Ground(unittest.TestCase):
         wet = z < 0
         self.assertEqual(lf.flooded(z, wet, 1, wet).tolist(), [[3.0, 0.5, 0.0, 0.0, 0.0]])
 
+    def test_rise_in_a_pool_does_not_fill_the_canyon_below_its_fall(self):
+        # Pool, its bank, then a rock face dropping to a lower pool with low ground beside it.
+        z = np.array([[0.5, -2.0, -2.0, -9.0, -20.0, -30.0, -35.0, -30.0, 0.5]])
+        wet = np.array([[False, True, True, False, False, False, True, False, False]])
+        start = wet & (z > -5)
+        self.assertEqual(lf.beside(z, wet, start).tolist(), [[True, True, True, False, False, False, False, False, False]])
+
     def test_way_out_follows_the_open_strip(self):
         y, x = np.meshgrid(np.arange(120, -121, -2.0), np.arange(-120, 121, 2.0), indexing="ij")
         ground = (np.hypot(x, y) < 45) | ((np.abs(y) < 6) & (x > 0))

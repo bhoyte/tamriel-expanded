@@ -21,6 +21,8 @@
 
 - The user paused building in Unreal. Riverwood is now designed sheet by sheet, as Whiterun was, before anything new is built. [Guide](cities/riverwood/atlas/README.md) · [Sheets](cities/riverwood/atlas/sheets.yaml) · [Building language](cities/riverwood/atlas/language.md) · [Whiterun lessons](cities/riverwood/atlas/lessons.md)
 - Claude is civil engineer and keeps the data. Gemini is draftsman. Codex has redone the village budgets. The user approves each sheet.
+- **Sheet S1, land and water, is checked and waiting for the user's approval.** S2 starts after that.
+- **Agreed story, 22 December 2026:** Riverwood barely gets by. It has enough wood but depends on travellers and outside work, and one poor harvest could break it. Do not invent a patron or surplus.
 - Run `python -m engine.atlas riverwood` for the land data, `python -m engine.vernacular riverwood` for building sizes and `python -m engine.atlas riverwood --check` for the drafts.
 - **The roads, bridge, drain and gates in Unreal are a rough study.** The gates have no agreed purpose yet.
 - At 2.75 times, neighbours that stood 4 to 7 m apart stand 35 to 52 m apart. How the village closes that gap is the first big design question.

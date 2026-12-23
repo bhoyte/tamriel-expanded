@@ -116,6 +116,18 @@ def flooded(z, wet, level, start):
     return np.where(joined, level - z, 0.0)
 
 
+def beside(z, wet, start, level=0.0):
+    """Ground whose nearest water is the pool holding the start, leaving out rock that drops away below it.
+
+    Without this a rise in one pool would seem to fill the canyon under its waterfall.
+    """
+    ids, _ = label(wet)
+    near = distance_transform_edt(~wet, return_distances=False, return_indices=True)
+    below = [k for k in np.unique(ids[wet]) if z[ids == k].max() < level - 1.5]
+    pool = np.isin(ids[tuple(near)], np.unique(ids[start & wet])) | ~np.isin(ids[tuple(near)], below)
+    return pool & (wet | (z > level - 1.5))
+
+
 def way_out(open_, x, y, centre, ring):
     """Compass bearings at which open ground joined to the centre crosses a ring around it."""
     r = np.hypot(x - centre[0], y - centre[1])
@@ -168,15 +180,17 @@ def floods(land, cfg, spec, peak):
     a, b = land.near(560, -1240), land.near(900, -1640)
     near[a[0] : b[0], a[1] : b[1]] = True
     start = land.wet & near & (land.z < 0)
+    pool = beside(land.z, land.wet, start)
+    ground = np.where(pool, land.z, np.inf)
     rows, deep = {}, np.zeros_like(land.z)
     margin = {}
     for name, _, foot in spots(land):
         margin[name] = round(min(float(land.z[land.near(*p)]) for p in foot), 1)
     for level in cfg["levels_m"]:
-        depth = flooded(land.z, land.wet, level, start)
-        wet = depth * near
+        wet = flooded(ground, land.wet & pool, level, start)
         rows[f"+{level} m"] = dict(
             new_ground_ha=round(float(((wet > 0) & ~land.wet).sum() * land.step**2 / 1e4), 2),
+            near_village_ha=round(float(((wet > 0) & ~land.wet & near).sum() * land.step**2 / 1e4), 2),
             touches=[n for n, _, foot in spots(land) if max(wet[land.near(*p)] for p in foot) > 0 and n != "Stone bridge"],
         )
         deep = np.where((deep == 0) & (wet > 0) & ~land.wet, level, deep)

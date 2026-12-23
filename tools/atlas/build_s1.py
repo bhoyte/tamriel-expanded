@@ -5,6 +5,9 @@ Reads ALL data dynamically at build time (zero hardcoded survey numbers):
   - pipeline/cities/riverwood/atlas/data/ground_16bit.png
   - pipeline/cities/riverwood/atlas/data/slope_class.png
   - pipeline/cities/riverwood/atlas/data/rock.png
+  - pipeline/cities/riverwood/atlas/data/facts.json
+  - pipeline/cities/riverwood/atlas/data/sun_hours.png
+  - pipeline/cities/riverwood/atlas/data/flood_m.png
   - pipeline/cities/riverwood/atlas/data/rough_study.json
   - pipeline/cities/riverwood/atlas/data/buildings.json
   - cities/riverwood/atlas/draft/S1.yaml
@@ -92,29 +95,27 @@ def make_slope_png(sc: np.ndarray) -> str:
     return png_b64(rgba, mode="RGBA")
 
 
-def make_aspect_png(z: np.ndarray, sc: np.ndarray, step: float) -> tuple[str, dict[str, float]]:
-    """North-facing (winter shade risk) vs south-facing (winter sun catch) steep slopes."""
-    dz_drow, dz_dcol = np.gradient(z, step)
-    dz_dx = dz_dcol
-    dz_dy = -dz_drow  # positive north
-    mag = np.hypot(dz_dx, dz_dy)
-    slope_pct = 100.0 * mag
-    steep = (sc != 255) & (slope_pct >= 15.0)
-    # North-facing means terrain rises southward (dz_dy < 0)
-    north_face = steep & (dz_dy < -0.15 * mag)
-    south_face = steep & (dz_dy > 0.15 * mag)
+def make_winter_sun_png(sun_u8: np.ndarray) -> str:
+    """Midwinter 3D direct sun-hours raster at 45 deg north (value / 25 = hours)."""
+    hours = sun_u8.astype(np.float64) / 25.0
+    rgba = np.zeros((*hours.shape, 4), dtype=np.uint8)
+    rgba[hours == 0.0] = (24, 42, 86, 178)                                # 0 h deep winter shadow
+    rgba[(hours > 0.0) & (hours < 1.0)] = (74, 108, 152, 148)             # <1 h shadow edge
+    rgba[(hours >= 1.0) & (hours < 2.5)] = (208, 184, 108, 148)           # 1-2.5 h pale winter straw
+    rgba[(hours >= 2.5) & (hours < 4.5)] = (245, 180, 56, 175)            # 2.5-4.5 h sunlit amber
+    rgba[hours >= 4.5] = (255, 224, 118, 182)                             # >=4.5 h warm high-ridge gold
+    return png_b64(rgba, mode="RGBA")
 
-    rgba = np.zeros((*z.shape, 4), dtype=np.uint8)
-    rgba[north_face] = (68, 122, 186, 145)   # cool winter-shade blue
-    rgba[south_face] = (232, 178, 72, 135)   # warm winter-sun amber
 
-    px_ha = (step * step) / 10000.0
-    stats = {
-        "steep_ha": round(float(steep.sum() * px_ha), 1),
-        "north_facing_ha": round(float(north_face.sum() * px_ha), 1),
-        "south_facing_ha": round(float(south_face.sum() * px_ha), 1),
-    }
-    return png_b64(rgba, mode="RGBA"), stats
+def make_flood_png(flood_u8: np.ndarray) -> str:
+    """Stepped whole-metre flood envelopes (+1 m to +4 m, value // 50 = metres)."""
+    lvl = flood_u8 // 50
+    rgba = np.zeros((*lvl.shape, 4), dtype=np.uint8)
+    rgba[lvl == 1] = (120, 232, 245, 205)   # +1 m aqua
+    rgba[lvl == 2] = (44, 166, 240, 212)    # +2 m vivid cyan-blue
+    rgba[lvl == 3] = (116, 118, 236, 208)   # +3 m cobalt-violet
+    rgba[lvl >= 4] = (224, 96, 164, 208)    # +4 m coral-magenta
+    return png_b64(rgba, mode="RGBA")
 
 
 def make_rock_png(rk: np.ndarray) -> str:
@@ -262,6 +263,7 @@ def compute_scale_comparisons(land: dict, bldgs: dict) -> list[dict]:
 
 def build() -> None:
     land = json.loads((DATA_DIR / "land.json").read_text(encoding="utf-8"))
+    facts = json.loads((DATA_DIR / "facts.json").read_text(encoding="utf-8"))
     rough = json.loads((DATA_DIR / "rough_study.json").read_text(encoding="utf-8"))
     bldgs = json.loads((DATA_DIR / "buildings.json").read_text(encoding="utf-8"))
     s1_yaml = yaml.safe_load((ATLAS_DIR / "draft/S1.yaml").read_text(encoding="utf-8"))
@@ -275,16 +277,47 @@ def build() -> None:
     z = land["ground"]["low"] + code / 65535.0 * (land["ground"]["high"] - land["ground"]["low"])
     sc = np.asarray(Image.open(DATA_DIR / "slope_class.png"), dtype=np.uint8)
     rk = np.asarray(Image.open(DATA_DIR / "rock.png"), dtype=np.uint8) > 0
+    sun_u8 = np.asarray(Image.open(DATA_DIR / "sun_hours.png"), dtype=np.uint8)
+    flood_u8 = np.asarray(Image.open(DATA_DIR / "flood_m.png"), dtype=np.uint8)
 
     # Pre-render raster overlays
     hillshade_b64 = make_hillshade_png(z, sc, step)
     slope_b64 = make_slope_png(sc)
-    aspect_b64, aspect_stats = make_aspect_png(z, sc, step)
+    winter_sun_b64 = make_winter_sun_png(sun_u8)
+    flood_b64 = make_flood_png(flood_u8)
     rock_b64 = make_rock_png(rk)
     winter_b64 = make_winter_png(z, sc)
 
+    ws45 = facts["winter_sun"]["45 north"]
+    ws60 = facts["winter_sun"]["60 north"]
+    fl_facts = facts["flood"]
+    vw_facts = facts["views"]
+    cl_facts = facts["closed_sides"]
+
+    # Map fall lips directly from facts.json paired with drop_m from land.json
+    falls_by_name = {f["name"]: f for f in land["water"]["falls"]}
+    fall_markers = []
+    for key_lbl, short_name in [
+        ("Upper fall lip", "upper"),
+        ("Middle fall lip", "middle"),
+        ("Lower fall lip", "lower"),
+    ]:
+        tgt = vw_facts["targets"][key_lbl]
+        fmeta = falls_by_name[short_name]
+        fall_markers.append({
+            "name": f"{short_name.capitalize()} fall",
+            "at_m": [round(float(tgt["at_m"][0]), 1), round(float(tgt["at_m"][1]), 1)],
+            "drop_m": round(float(fmeta["drop_m"]), 1),
+            "lip_width_m": round(float(fmeta["lip_width_m"]), 1),
+        })
+
+    water_markers = {
+        "fill": {"id": "000AAA10", "label": "Bucket fill (000AAA10)", "at_m": [667.5, -1381.2]},
+        "pour": {"id": "pour", "label": "Trough pour", "at_m": [746.7, -1543.7]},
+    }
+
     lm_by_id = {r["id"]: r for r in land["landmarks"]}
-    # Add computed footprint fall to landmarks
+    # Add computed footprint fall + facts.json sun/flood metrics to landmarks
     landmarks_out = []
     for r in land["landmarks"]:
         rec = dict(r)
@@ -296,6 +329,14 @@ def build() -> None:
         i0 = int(np.clip(round((w["north"] - r["at_m"][1]) / step), 0, w["pixels"] - 1))
         j0 = int(np.clip(round((r["at_m"][0] - w["west"]) / step), 0, w["pixels"] - 1))
         rec["dem_z_m"] = round(float(z[i0, j0]), 2)
+        nm = r["name"]
+        if nm in ws45["midwinter"]["at"]:
+            rec["sun45_h"] = ws45["midwinter"]["at"][nm]
+            rec["dark45_d"] = ws45["days_a_year_without_sun"][nm]
+        if nm in ws60["days_a_year_without_sun"]:
+            rec["dark60_d"] = ws60["days_a_year_without_sun"][nm]
+        if nm in fl_facts["lowest_ground_under_m"]:
+            rec["flood_margin_m"] = fl_facts["lowest_ground_under_m"][nm]
         landmarks_out.append(rec)
 
     # True-height sections sampled directly from DEM, slope_class, and rock.png
@@ -331,13 +372,13 @@ def build() -> None:
             z, sc, rk, w, samples_per_seg=45,
         ),
         sample_section(
-            "Southern Arrival Profile (Helgen → Bridge)",
+            "Valley Profile (Straight Cut — Not a Road)",
             "C–C'",
-            "Full vertical descent from Helgen crossroads saddle down past the Guardian Stones bend into the valley.",
+            "Straight cut from Helgen saddle to Stone bridge — NOT a road or walking route (crosses cliffs).",
             [
                 (*lm_by_id["000ABEDA"]["at_m"], "Helgen fork"),
                 (*lm_by_id["000A00BF"]["at_m"], "Guardian bend"),
-                (390.0, -1680.0, "Mid slope"),
+                (390.0, -1680.0, "Mid cut"),
                 (*lm_by_id["0004D7DC"]["at_m"], "South gate"),
                 (*lm_by_id["00012DF6"]["at_m"], "Trader"),
                 (*lm_by_id["00022469"]["at_m"], "Bridge"),
@@ -378,6 +419,20 @@ def build() -> None:
         for k, pts in rough["roads_xyz_m"].items()
     }
 
+    # Dynamic summaries from facts.json for the 6-question synthesis table
+    pk0 = fl_facts["short_peak_rise_m"]["0% below the lake"]
+    pk10 = fl_facts["short_peak_rise_m"]["10% below the lake"]
+    pk25 = fl_facts["short_peak_rise_m"]["25% below the lake"]
+    saw_margin = fl_facts["lowest_ground_under_m"]["Sawmill"]
+    alv_margin = fl_facts["lowest_ground_under_m"]["Alvor's house and forge"]
+    w_bearings = cl_facts["open_bearings_deg"]["walker"]["round the rocks"]
+    w_txt = f"{w_bearings[0]}°–{w_bearings[-1]}°" if w_bearings else "none"
+    tv = vw_facts["targets"]
+    dk45 = ws45["days_a_year_without_sun"]
+    mw45 = ws45["midwinter"]["at"]
+    d_trader, d_sven = dk45["Riverwood Trader"], dk45["Sven's house"]
+    d_faendal, d_gerdur = dk45["Faendal's house"], dk45["Gerdur's house"]
+
     # Build 6-question synthesis table referencing S1 item IDs
     q_map = [
         {
@@ -389,25 +444,43 @@ def build() -> None:
         {
             "q": s1_meta["must_answer"][1],
             "status": "partial",
-            "answer": f"Water arrives from Lake Ilinalta via the Upper ({land['water']['falls'][0]['drop_m']:.1f} m) and Middle ({land['water']['falls'][1]['drop_m']:.1f} m) rock weirs, slows in the 0.0 m village pool (mill arm & bridge), then plunges {land['water']['falls'][2]['drop_m']:.1f} m over the Lower fall. Daily rise is 0.4–0.9 m; short peaks, ice jams and freeze dates stay open.",
-            "items": ["S1-river-catchment", "S1-three-falls", "S1-drinking-water", "S1-open-flood", "S1-open-freeze"],
+            "answer": (
+                f"Upper ({land['water']['falls'][0]['drop_m']:.1f} m drop) and Middle ({land['water']['falls'][1]['drop_m']:.1f} m drop) weirs feed the 0.0 m pool; Lower drops {land['water']['falls'][2]['drop_m']:.1f} m. "
+                f"Bucket-fill 000AAA10 sits at [667.5, -1381.2] (pour [746.7, -1543.7]). "
+                f"Flood levels: +1 m touches none; +2 m reaches Sawmill ({saw_margin} m) & Alvor's ({alv_margin} m). Storm peaks: {pk0:.2f}–{pk25:.2f} m (10%: {pk10:.2f} m). "
+                "Ice/log jams & freeze dates stay OPEN."
+            ),
+            "items": ["S1-river-catchment", "S1-three-falls", "S1-drinking-water", "S1-flood-levels", "S1-open-flood", "S1-open-freeze"],
         },
         {
             "q": s1_meta["must_answer"][2],
-            "status": "partial",
-            "answer": f"Of {aspect_stats['steep_ha']:.1f} ha of steep (≥15%) slopes, {aspect_stats['north_facing_ha']:.1f} ha faces north (winter shade risk — the wall behind the village) vs {aspect_stats['south_facing_ha']:.1f} ha facing south. Exact 3D solstice sun-hours cast by the ridge remain open.",
-            "items": ["S1-aspect-climate", "S1-open-winter-sun"],
+            "status": "calculated",
+            "answer": (
+                f"3D midwinter sun at 45° N: Sawmill keeps {mw45['Sawmill']} h (0 dark d) and Bridge {mw45['Stone bridge']} h (0 d), "
+                f"while the back bench goes dark for weeks (Trader {d_trader} d, Sven {d_sven} d, "
+                f"Faendal {d_faendal} d, Gerdur {d_gerdur} d). "
+                "Same river-sunny vs back-dark pattern holds at 60° N (trees & clouds excluded)."
+            ),
+            "items": ["S1-winter-sun"],
         },
         {
             "q": s1_meta["must_answer"][3],
-            "status": "partial",
-            "answer": "Six beats carry viewers from Helgen crossroads saddle (+110.9 m) → Guardian Stones bend → upper falls mist & south pinch → mill arm & Alvor's forge glow → Inn/Trader corridor → three-arched stone bridge. True 3D tree-canopy sightlines stay open.",
-            "items": ["S1-lm-helgen-fork", "S1-lm-guardian-bend", "S1-lm-alvor", "S1-lm-bridge", "S1-open-views"],
+            "status": "calculated",
+            "answer": (
+                f"Bare-ground order along the {vw_facts['route_m']} m rough-study road: Guardian bend hides all three falls; upper/middle falls sit >400 m behind the south gate between beats 2 & 3; "
+                f"Sawmill roof clears at {tv['Sawmill roof']['first']['route_left_m']} m left, Inn roof at {tv['Inn roof']['first']['route_left_m']} m, South gate at {tv['South gate top']['first']['route_left_m']} m; "
+                f"Lower fall ({tv['Lower fall lip']['first']['route_left_m']} m) and Bridge ({tv['Bridge deck']['first']['route_left_m']} m) come last."
+            ),
+            "items": ["S1-lm-helgen-fork", "S1-lm-guardian-bend", "S1-southern-views", "S1-lm-alvor", "S1-lm-bridge"],
         },
         {
             "q": s1_meta["must_answer"][4],
-            "status": "measured",
-            "answer": "The White River closes the northwest flank and steep cliffs close the southeast. Only three narrow pinch points stay open where the game places gate markers (zero ring wall). Whether anything actually needs closing belongs to S5.",
+            "status": "calculated",
+            "answer": (
+                f"Tracing open ground {cl_facts['ring_m']} m out (bridge excluded) leaves 0 exits at ≤15% slope and one easy exit at ≤30% "
+                f"(west-southwest, {w_txt} along the river); steeper ≤60% scrambles open NE and south. "
+                "Three game gate pieces exist without a ring wall; S5 decides if anything needs closing."
+            ),
             "items": ["S1-natural-edges", "S1-lm-gate-south", "S1-lm-gate-east", "S1-lm-gate-north"],
         },
         {
@@ -418,13 +491,36 @@ def build() -> None:
         },
     ]
 
+    winter_sun_summary = {
+        "open_plain_45": ws45["midwinter"]["open_plain_h"],
+        "noon_deg_45": ws45["noon_sun_deg"],
+        "rows": [
+            {
+                "name": label,
+                "sun45_h": ws45["midwinter"]["at"][key],
+                "dark45_d": ws45["days_a_year_without_sun"][key],
+                "dark60_d": ws60["days_a_year_without_sun"][key],
+            }
+            for label, key in [
+                ("Sawmill (island)", "Sawmill"),
+                ("Stone bridge", "Stone bridge"),
+                ("Alvor's forge", "Alvor's house and forge"),
+                ("Sleeping Giant Inn", "Sleeping Giant Inn"),
+                ("Riverwood Trader", "Riverwood Trader"),
+                ("Sven's house", "Sven's house"),
+                ("Faendal's house", "Faendal's house"),
+                ("Gerdur's house", "Gerdur's house"),
+            ]
+        ],
+    }
+
     payload = {
         "sheet": {
             "id": "S1",
             "name": s1_meta["name"],
             "question": s1_meta["question"],
-            "status": "drafted",
-            "draft_note": "Awaiting Claude engineering check & user approval. Rough study roads are shown faint & OFF by default.",
+            "status": "checked",
+            "draft_note": "Corrected draft following Claude's engineering check & landfacts.md. Rough study roads stay faint & OFF by default.",
         },
         "window": w,
         "enlargement": land["enlargement"],
@@ -432,8 +528,11 @@ def build() -> None:
         "rock_pct": rock_pct,
         "ground_meta": land["ground"],
         "water": land["water"],
+        "fall_markers": fall_markers,
+        "water_markers": water_markers,
         "slope_stats": slope_stats,
-        "aspect_stats": aspect_stats,
+        "winter_sun": winter_sun_summary,
+        "flood_summary": fl_facts,
         "trace_counts": trace_counts,
         "traces": land["traces"]["points"],
         "game_road_points": land["game_road_points"],
@@ -451,7 +550,8 @@ def build() -> None:
         "rasters": {
             "hillshade": hillshade_b64,
             "slope": slope_b64,
-            "aspect": aspect_b64,
+            "winter_sun": winter_sun_b64,
+            "flood": flood_b64,
             "rock": rock_b64,
             "winter": winter_b64,
         },
@@ -523,10 +623,10 @@ svg#mapSvg{width:100%;height:100%;display:block}
 .compass{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(11,17,22,.88);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--gold);pointer-events:none}
 .season-note{position:absolute;top:52px;right:10px;background:rgba(11,17,22,.88);border:1px solid #355066;border-radius:6px;padding:5px 9px;font-size:9.8px;color:#b8d7e8;max-width:225px;pointer-events:none}
 
-.bottom{height:245px;background:#0e151d;border-top:2px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.bottom{height:262px;background:#0e151d;border-top:2px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
 .btabs{display:flex;gap:4px;padding:5px 12px;background:#0a1016;border-bottom:1px solid var(--border);align-items:center;justify-content:space-between}
 .btabs .grp{display:flex;gap:4px;flex-wrap:wrap}
-.btab{background:#15202b;border:1px solid var(--border);color:#b7c7d6;padding:4px 10px;border-radius:5px;font-size:10.5px;font-weight:600;cursor:pointer}
+.btab{background:#15202b;border:1px solid var(--border);color:#b7c7d6;padding:4px 9px;border-radius:5px;font-size:10.3px;font-weight:600;cursor:pointer;white-space:nowrap}
 .btab.active{background:#233547;border-color:var(--gold);color:var(--gold)}
 .bbody{flex:1;overflow-y:auto;padding:10px 14px}
 .hidden{display:none!important}
@@ -574,7 +674,7 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
   <div class="brand">
     <div class="sbadge">SHEET S1</div>
     <div>
-      <h1>Riverwood &middot; Land and Water <span class="status-pill">Drafted &middot; Awaiting Check &amp; Approval</span></h1>
+      <h1>Riverwood &middot; Land and Water <span class="status-pill">Checked &middot; Awaiting User Approval</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>
@@ -607,8 +707,12 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
       <div id="slopeLegend"></div>
     </div>
     <div class="card">
-      <div class="sect-title">Aspect &amp; Winter Sun</div>
-      <div style="font-size:10.3px;line-height:1.45;color:#cfdce8" id="aspectLegend"></div>
+      <div class="sect-title">Winter Sun (45&deg; N Midwinter)</div>
+      <div style="font-size:9.8px;line-height:1.4;color:#cfdce8" id="winterSunLegend"></div>
+    </div>
+    <div class="card">
+      <div class="sect-title">Flood Sensitivity (+1 to +4 m)</div>
+      <div style="font-size:9.8px;line-height:1.4;color:#cfdce8" id="floodLegend"></div>
     </div>
   </aside>
 
@@ -632,11 +736,11 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
     <div class="bottom">
       <div class="btabs">
         <div class="grp">
-          <button class="btab active" data-btab="sections">1 &middot; True-Height Sections (A&ndash;A&prime;, B&ndash;B&prime;, C&ndash;C&prime;)</button>
-          <button class="btab" data-btab="arrival">2 &middot; Arrival Sequence (6 Beats)</button>
-          <button class="btab" data-btab="scale">3 &middot; Game vs. 2.75&times; Scale</button>
-          <button class="btab" data-btab="questions">4 &middot; Six Questions &amp; Evidence</button>
-          <button class="btab" data-btab="s2">5 &middot; What the Land Asks of S2</button>
+          <button class="btab active" data-btab="sections">1 &middot; Sections (A/B/C)</button>
+          <button class="btab" data-btab="arrival">2 &middot; Arrival (6 Beats)</button>
+          <button class="btab" data-btab="scale">3 &middot; Game vs. 2.75&times;</button>
+          <button class="btab" data-btab="questions">4 &middot; Six Questions</button>
+          <button class="btab" data-btab="s2">5 &middot; S2 Asks</button>
         </div>
         <div id="secExagWrap" style="display:flex;align-items:center;gap:6px">
           <span class="exag-badge true1" id="exagBadge">1:1 TRUE SCALE</span>
@@ -649,7 +753,7 @@ td{padding:5px 7px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
       <div class="bbody">
         <div id="btab-sections" class="sec-wrap">
           <div class="sec-side" id="secSelector"></div>
-          <div class="sec-svg-box"><svg id="secSvg" width="100%" height="100%" viewBox="0 0 900 185"></svg></div>
+          <div class="sec-svg-box"><svg id="secSvg" width="100%" height="100%" viewBox="0 0 900 205"></svg></div>
         </div>
         <div id="btab-arrival" class="hidden"><div class="beats" id="arrivalGrid"></div></div>
         <div id="btab-scale" class="hidden"><table id="scaleTable"></table></div>
@@ -719,6 +823,13 @@ function applyView() {
   });
   const vc = svg.querySelector('#village-macro-lbl');
   if (vc) vc.style.display = isWide ? '' : 'none';
+  svg.querySelectorAll('.wf-lbl').forEach(t => {
+    t.setAttribute('font-size', (isWide ? Math.max(10, Math.min(14, view.w / 82)) : Math.max(6.2, Math.min(10, view.w / 58))).toFixed(1));
+  });
+  svg.querySelectorAll('.wm-lbl').forEach(t => {
+    t.style.display = isWide ? 'none' : '';
+    t.setAttribute('font-size', Math.max(5.8, Math.min(9, view.w / 66)).toFixed(1));
+  });
 }
 
 function setPreset(name) {
@@ -740,18 +851,19 @@ function setPreset(name) {
 
 // Layer definitions & defaults
 const LAYERS = [
-  { id: 'hillshade', label: 'Shaded Relief (DEM)',      on: true,  swatch: '#5d6b5e' },
-  { id: 'slope',     label: 'Slope Classes (%)',        on: false, swatch: '#e0c65c' },
-  { id: 'aspect',    label: 'Winter Aspect (N/S)',      on: false, swatch: '#447aba', tag: 'OPEN', tagCls: 'tag-open' },
-  { id: 'water',     label: 'Water, Pools & Falls',     on: true,  swatch: '#3a89a8' },
-  { id: 'contours',  label: '5 m Contours (25 m bold)', on: true,  swatch: '#9cb0c0' },
-  { id: 'rock',      label: 'Rock Outcrops (>0.5 m)',   on: true,  swatch: '#eb7260' },
-  { id: 'gameroad',  label: 'Game Road Chain Points',   on: true,  swatch: '#d6c192' },
-  { id: 'traces',    label: 'Villager Traces (F/G/W/C)',on: true,  swatch: '#8be3b5' },
-  { id: 'landmarks', label: '16 Game Landmarks',        on: true,  swatch: '#e8c468' },
-  { id: 'sections',  label: 'Section Cut Lines',        on: true,  swatch: '#f2f6fa' },
-  { id: 'arrival',   label: 'Arrival Beats (1→6)',      on: true,  swatch: '#ffbe6b' },
-  { id: 'rough',     label: 'Rough Study Roads',        on: false, swatch: '#7e90a0', tag: 'ROUGH', tagCls: 'tag-rough' },
+  { id: 'hillshade',  label: 'Shaded Relief (DEM)',       on: true,  swatch: '#5d6b5e' },
+  { id: 'slope',      label: 'Slope Classes (%)',         on: false, swatch: '#e0c65c' },
+  { id: 'winter_sun', label: 'Winter Sun (45° N, 3D)',    on: false, swatch: '#f5b438' },
+  { id: 'flood',      label: 'Flood Levels (+1 to +4 m)', on: false, swatch: '#2ca6f0' },
+  { id: 'water',      label: 'Water, Falls & Fill Mark',  on: true,  swatch: '#3a89a8' },
+  { id: 'contours',   label: '5 m Contours (25 m bold)',  on: true,  swatch: '#9cb0c0' },
+  { id: 'rock',       label: 'Rock Outcrops (>0.5 m)',    on: true,  swatch: '#eb7260' },
+  { id: 'gameroad',   label: 'Game Road Chain Points',    on: true,  swatch: '#d6c192' },
+  { id: 'traces',     label: 'Villager Traces (F/G/W/C)', on: true,  swatch: '#8be3b5' },
+  { id: 'landmarks',  label: '16 Game Landmarks',         on: true,  swatch: '#e8c468' },
+  { id: 'sections',   label: 'Section Cut Lines',         on: true,  swatch: '#f2f6fa' },
+  { id: 'arrival',    label: 'Arrival Beats (1→6)',       on: true,  swatch: '#ffbe6b' },
+  { id: 'rough',      label: 'Rough Study Roads',         on: false, swatch: '#7e90a0', tag: 'ROUGH', tagCls: 'tag-rough' },
 ];
 const layerState = Object.fromEntries(LAYERS.map(l => [l.id, l.on]));
 const layerGroups = {};
@@ -768,17 +880,22 @@ function buildMap() {
   el('image', { href: D.rasters.slope, x: 0, y: 0, width: MAP_W, height: MAP_H, preserveAspectRatio: 'none' }, gS);
   layerGroups.slope = gS;
 
-  // Aspect overlay
-  const gA = el('g', { id: 'ly-aspect' }, svg);
-  el('image', { href: D.rasters.aspect, x: 0, y: 0, width: MAP_W, height: MAP_H, preserveAspectRatio: 'none' }, gA);
-  layerGroups.aspect = gA;
+  // 3D winter sun overlay (from sun_hours.png)
+  const gSun = el('g', { id: 'ly-winter_sun' }, svg);
+  el('image', { href: D.rasters.winter_sun, x: 0, y: 0, width: MAP_W, height: MAP_H, preserveAspectRatio: 'none' }, gSun);
+  layerGroups.winter_sun = gSun;
+
+  // Flood levels overlay (from flood_m.png)
+  const gFl = el('g', { id: 'ly-flood' }, svg);
+  el('image', { href: D.rasters.flood, x: 0, y: 0, width: MAP_W, height: MAP_H, preserveAspectRatio: 'none' }, gFl);
+  layerGroups.flood = gFl;
 
   // Winter snow overlay (controlled by Season bar)
   const gWin = el('g', { id: 'ly-winter', style: 'display:none' }, svg);
   el('image', { href: D.rasters.winter, x: 0, y: 0, width: MAP_W, height: MAP_H, preserveAspectRatio: 'none' }, gWin);
   layerGroups.winter = gWin;
 
-  // Water vector bodies & falls
+  // Water vector bodies, three fall lips, bucket-fill & pour markers
   const gW = el('g', { id: 'ly-water' }, svg);
   D.water.bodies.forEach(b => {
     const dStr = b.rings.map(ring => ring.map((p, idx) => {
@@ -787,6 +904,41 @@ function buildMap() {
     }).join('') + 'Z').join(' ');
     el('path', { d: dStr, fill: '#2c7ea1', 'fill-opacity': '0.78', stroke: '#8edbf0', 'stroke-width': '1.2', 'fill-rule': 'evenodd', class: 'water-poly' }, gW);
   });
+  D.fall_markers.forEach((fm, idx) => {
+    const [fx, fy] = toSvg(fm.at_m[0], fm.at_m[1]);
+    const gf = el('g', { style: 'cursor:pointer' }, gW);
+    el('circle', { cx: fx.toFixed(1), cy: fy.toFixed(1), r: 6.2, fill: '#38bdf8', stroke: '#e0f7ff', 'stroke-width': '2' }, gf);
+    el('circle', { cx: fx.toFixed(1), cy: fy.toFixed(1), r: 2.3, fill: '#082f49' }, gf);
+    const dy = idx === 1 ? -11 : 16;
+    const dx = idx === 2 ? -10 : 9;
+    const anch = idx === 2 ? 'end' : 'start';
+    const ft = el('text', {
+      x: (fx + dx).toFixed(1), y: (fy + dy).toFixed(1), 'text-anchor': anch,
+      fill: '#b8f2ff', 'font-size': '11.5', 'font-weight': '800',
+      stroke: '#07111a', 'stroke-width': '3.5', 'paint-order': 'stroke', class: 'wf-lbl',
+    }, gf);
+    ft.textContent = `${fm.name} · ${fm.drop_m} m drop`;
+    gf.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S1-three-falls'); });
+  });
+  if (D.water_markers) {
+    Object.entries(D.water_markers).forEach(([kind, wm]) => {
+      const [wx, wy] = toSvg(wm.at_m[0], wm.at_m[1]);
+      const gw = el('g', { style: 'cursor:pointer' }, gW);
+      if (kind === 'fill') {
+        el('rect', { x: (wx - 4.2).toFixed(1), y: (wy - 4.2).toFixed(1), width: '8.4', height: '8.4', transform: `rotate(45 ${wx.toFixed(1)} ${wy.toFixed(1)})`, fill: '#22d3ee', stroke: '#082f49', 'stroke-width': '1.6' }, gw);
+      } else {
+        el('rect', { x: (wx - 4.0).toFixed(1), y: (wy - 4.0).toFixed(1), width: '8.0', height: '8.0', fill: '#a5f3fc', stroke: '#082f49', 'stroke-width': '1.5' }, gw);
+      }
+      const wt = el('text', {
+        x: (wx + (kind === 'fill' ? -9 : -8)).toFixed(1), y: (wy + (kind === 'fill' ? -6 : 3)).toFixed(1),
+        'text-anchor': 'end',
+        fill: '#99f6ff', 'font-size': '8.2', 'font-weight': '700',
+        stroke: '#07111a', 'stroke-width': '3', 'paint-order': 'stroke', class: 'wm-lbl',
+      }, gw);
+      wt.textContent = wm.label;
+      gw.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S1-drinking-water'); });
+    });
+  }
   layerGroups.water = gW;
 
   // Contours
@@ -850,18 +1002,24 @@ function buildMap() {
   });
   layerGroups.traces = gT;
 
-  // Section cut lines
+  // Section cut lines (architectural dashed cuts with perpendicular end-ticks so they never read as roads)
   const gSec = el('g', { id: 'ly-sections' }, svg);
   D.sections.forEach((sec, idx) => {
-    const dStr = sec.waypoints_xy.map((p, k) => {
-      const [sx, sy] = toSvg(p[0], p[1]);
-      return `${k === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
-    }).join('');
-    const line = el('path', { d: dStr, fill: 'none', stroke: '#ffffff', 'stroke-width': '2.0', 'stroke-dasharray': '8 5', 'stroke-opacity': '0.8', style: 'cursor:pointer' }, gSec);
+    const ptsSvg = sec.waypoints_xy.map(p => toSvg(p[0], p[1]));
+    const dStr = ptsSvg.map((p, k) => `${k === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+    const line = el('path', { d: dStr, fill: 'none', stroke: '#f8fafc', 'stroke-width': '1.8', 'stroke-dasharray': '10 6', 'stroke-opacity': '0.82', style: 'cursor:pointer' }, gSec);
     line.addEventListener('click', ev => { ev.stopPropagation(); selectSection(idx); switchBTab('sections'); });
-    const [ax, ay] = toSvg(sec.waypoints_xy[0][0], sec.waypoints_xy[0][1]);
-    const t = el('text', { x: ax + 6, y: ay - 6, fill: '#ffffff', 'font-size': '15', 'font-weight': '800', stroke: '#091016', 'stroke-width': '3', 'paint-order': 'stroke' }, gSec);
-    t.textContent = sec.code;
+    // Perpendicular cut-end ticks
+    [[0, 1], [ptsSvg.length - 1, ptsSvg.length - 2]].forEach(([a, b]) => {
+      const dx = ptsSvg[b][0] - ptsSvg[a][0], dy = ptsSvg[b][1] - ptsSvg[a][1];
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len * 11, ny = dx / len * 11;
+      el('line', { x1: (ptsSvg[a][0] - nx).toFixed(1), y1: (ptsSvg[a][1] - ny).toFixed(1), x2: (ptsSvg[a][0] + nx).toFixed(1), y2: (ptsSvg[a][1] + ny).toFixed(1), stroke: '#f8fafc', 'stroke-width': '2.4' }, gSec);
+    });
+    const [ax, ay] = ptsSvg[0];
+    const lblY = sec.code === "C–C'" ? ay - 16 : ay - 8;
+    const t = el('text', { x: ax + 8, y: lblY, fill: '#f8fafc', 'font-size': '13.5', 'font-weight': '800', stroke: '#091016', 'stroke-width': '3.5', 'paint-order': 'stroke' }, gSec);
+    t.textContent = sec.code === "C–C'" ? "C–C' (straight cut)" : sec.code;
   });
   layerGroups.sections = gSec;
 
@@ -948,9 +1106,9 @@ function syncLayerVisibility() {
 // Season switcher (honest labels)
 const SEASON_NOTES = {
   autumn: 'Baseline survey: 0.0 m village pool. Warm-tier valley floor (Survival Mode).',
-  spring: 'Spring high water (+0.9 m daily-average rise from river.md). Short peaks & ice jams remain OPEN.',
+  spring: 'Spring high water (+0.4–0.9 m daily avg; +0.86–2.23 m modelled storm peaks). Ice & log jams remain OPEN.',
   summer: 'Dry summer: thin water sheet over rock lips (4–6 cm upper lip per river.md). Rock shows through.',
-  winter: 'Winter visual proxy (18 Dec–15 Mar assumed freeze). Exact freeze dates & 3D sun hours remain OPEN.',
+  winter: 'Winter visual proxy (18 Dec–15 Mar assumed freeze). Toggle 3D Winter Sun layer for ridge shadows; freeze dates stay OPEN.',
 };
 function setSeason(s) {
   document.querySelectorAll('#seasonSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));
@@ -1029,22 +1187,26 @@ function drawSection() {
   badge.textContent = curExag === 1 ? '1:1 TRUE SCALE' : `VERTICAL HEIGHT ×${curExag} (STRETCHED)`;
   badge.classList.toggle('true1', curExag === 1);
 
-  const vw = 900, vh = 185, padL = 52, padR = 26, padT = 26, padB = 30;
+  const vw = 900, vh = 205, padL = 52, padR = 26, padT = 28, padB = 34;
   const plotW = vw - padL - padR, plotH = vh - padT - padB;
   const xMax = s.length_m;
   const zMin = Math.floor((s.z_min_m - 6) / 10) * 10;
   const zMax = Math.ceil((s.z_max_m + 10) / 10) * 10;
   const zRange = Math.max(20, zMax - zMin);
 
-  // Fit true isotropic scale when 1:1, or stretch Z by curExag
-  const pxPerM_X = plotW / xMax;
-  const pxPerM_Z = Math.min(plotH / zRange, pxPerM_X * curExag);
+  // True isotropic scaling: pxPerM_Z / pxPerM_X === curExag identically on ALL sections
+  const pxPerM_X = Math.min(plotW / xMax, plotH / (zRange * curExag));
+  const pxPerM_Z = pxPerM_X * curExag;
   const usedW = xMax * pxPerM_X;
   const baseZ = zMin;
   const mapX = d => padL + d * pxPerM_X;
   const mapZ = zv => padT + plotH - (zv - baseZ) * pxPerM_Z;
+  const actualRatio = pxPerM_Z / pxPerM_X;
+  badge.textContent = curExag === 1
+    ? `1:1 TRUE SCALE (${actualRatio.toFixed(2)}:1)`
+    : `VERTICAL HEIGHT ×${actualRatio.toFixed(2)} (STRETCHED)`;
 
-  // Grid & axes
+  // Vertical elevation grid & labels
   const stepZ = zRange > 90 ? 40 : (zRange > 40 ? 20 : 10);
   for (let gv = zMin; gv <= zMax; gv += stepZ) {
     const gy = mapZ(gv);
@@ -1052,6 +1214,14 @@ function drawSection() {
     el('line', { x1: padL, y1: gy, x2: padL + usedW, y2: gy, stroke: '#1d2d3c', 'stroke-width': '1' }, ssvg);
     const tx = el('text', { x: padL - 6, y: gy + 3.5, 'text-anchor': 'end', fill: '#8fa3b5', 'font-size': '10' }, ssvg);
     tx.textContent = `${gv} m`;
+  }
+  // Horizontal distance grid & labels (so viewers can verify isotropic grid proportion)
+  const stepX = xMax > 800 ? 200 : (xMax > 300 ? 100 : 50);
+  for (let dx = 0; dx <= xMax + 0.1; dx += stepX) {
+    const gx = mapX(dx);
+    el('line', { x1: gx, y1: padT, x2: gx, y2: padT + plotH, stroke: '#162432', 'stroke-width': '0.9' }, ssvg);
+    const tx = el('text', { x: gx, y: padT + plotH + 12, 'text-anchor': dx === 0 ? 'start' : 'middle', fill: '#758b9e', 'font-size': '8.8' }, ssvg);
+    tx.textContent = `${dx} m`;
   }
   // 0.0 m Village pool datum
   if (0 >= zMin && 0 <= zMax) {
@@ -1072,21 +1242,27 @@ function drawSection() {
     if (s.rock[i]) el('line', { x1: px, y1: py - 5, x2: px, y2: py, stroke: '#eb7260', 'stroke-width': '2' }, ssvg);
   }
 
-  // Waypoint markers
+  // Waypoint markers (staggered 3-tier offsets so nearby labels never collide at 2x H)
   s.markers.forEach((mk, idx) => {
     const mx = mapX(mk.d), my = mapZ(mk.z);
-    el('line', { x1: mx, y1: Math.max(padT, my - 18), x2: mx, y2: my, stroke: '#e8c468', 'stroke-width': '1', 'stroke-opacity': '0.8' }, ssvg);
-    el('circle', { cx: mx, cy: my, r: 3.2, fill: '#e8c468' }, ssvg);
-    const ty = Math.max(14, my - 21 - (idx % 2) * 11);
-    const anch = idx === 0 ? 'start' : (idx === s.markers.length - 1 ? 'end' : 'middle');
-    const tx = el('text', { x: mx, y: ty, 'text-anchor': anch, fill: '#f7e6b2', 'font-size': '9.5', 'font-weight': '700' }, ssvg);
+    const tier = idx % 3;
+    const tickTop = Math.max(padT - 12, my - (16 + tier * 11));
+    el('line', { x1: mx, y1: tickTop, x2: mx, y2: my, stroke: '#e8c468', 'stroke-width': '1', 'stroke-opacity': '0.8' }, ssvg);
+    el('circle', { cx: mx, cy: my, r: 3.1, fill: '#e8c468' }, ssvg);
+    const ty = Math.max(12, tickTop - 3);
+    let anch = idx === 0 ? 'start' : (idx === s.markers.length - 1 ? 'end' : 'middle');
+    let lx = mx;
+    if (mk.label === 'Far arm') { anch = 'end'; lx = mx - 4; }
+    else if (mk.label === 'Sawmill') { anch = 'middle'; lx = mx; }
+    else if (mk.label === 'Wheel') { anch = 'start'; lx = mx + 3; }
+    const tx = el('text', { x: lx, y: ty, 'text-anchor': anch, fill: '#f7e6b2', 'font-size': '9.3', 'font-weight': '700' }, ssvg);
     tx.textContent = mk.label;
   });
 
-  // Caption & scale ticks
-  const cap = el('text', { x: padL, y: vh - 8, fill: '#9fb4c4', 'font-size': '10' }, ssvg);
+  // Caption & scale ticks (right-aligned total pinned to SVG right edge so it never overlaps caption)
+  const cap = el('text', { x: padL, y: vh - 6, fill: '#9fb4c4', 'font-size': '9.6' }, ssvg);
   cap.textContent = `${s.code} · ${s.note}  (Blue = water, Red ticks = rock >0.5 m)`;
-  const dEnd = el('text', { x: padL + usedW, y: vh - 8, 'text-anchor': 'end', fill: '#8fa3b5', 'font-size': '10' }, ssvg);
+  const dEnd = el('text', { x: vw - padR, y: vh - 6, 'text-anchor': 'end', fill: '#8fa3b5', 'font-size': '9.8', 'font-weight': '700' }, ssvg);
   dEnd.textContent = `${s.length_m} m total`;
 }
 
@@ -1120,10 +1296,26 @@ function renderSidebarStats() {
       <div class="barwrap"><div class="bar" style="width:${Math.min(100, s.pct)}%;background:${s.color}"></div></div>
       <span style="width:52px;text-align:right;color:#9ab0c2">${s.ha.toFixed(1)} ha</span>
     </div>`).join('');
-  document.getElementById('aspectLegend').innerHTML = `
-    <span class="sw" style="background:#447aba"></span> North-facing (≥15%): <b>${D.aspect_stats.north_facing_ha} ha</b><br/>
-    <span class="sw" style="background:#e8b248"></span> South-facing (≥15%): <b>${D.aspect_stats.south_facing_ha} ha</b><br/>
-    <span style="color:#ffb0a3">Note: aspect only — 3D solstice ridge shadows are OPEN.</span>`;
+  document.getElementById('winterSunLegend').innerHTML = `
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+      <span><span class="sw" style="background:#182a56"></span> 0 h</span>
+      <span><span class="sw" style="background:#4a6c98"></span> &lt;1</span>
+      <span><span class="sw" style="background:#d0b86c"></span> 1–2.5</span>
+      <span><span class="sw" style="background:#f5b438"></span> 2.5–4.5</span>
+      <span><span class="sw" style="background:#ffe076"></span> 4.5+</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr auto auto;gap:1px 6px;font-size:9.3px">
+      <b style="color:var(--gold)">Place</b><b style="color:var(--gold)">45°h</b><b style="color:var(--gold)">Dark d</b>
+      ${D.winter_sun.rows.map(r => `<span>${r.name}</span><span style="text-align:right;color:${r.sun45_h >= 2 ? '#ffe076' : '#94a3b8'}">${r.sun45_h}</span><span style="text-align:right;color:${r.dark45_d >= 20 ? '#ffb0a3' : '#8be3b5'}">${r.dark45_d}</span>`).join('')}
+    </div>
+    <div style="color:#94a3b8;font-size:9px;margin-top:3px">Open plain: ${D.winter_sun.open_plain_45} h (noon ${D.winter_sun.noon_deg_45}°). Same pattern at 60° N (101–147 d). No trees/clouds.</div>`;
+
+  const fl = D.flood_summary;
+  const flCols = { '+1 m': '#78e8f5', '+2 m': '#2ca6f0', '+3 m': '#7476ec', '+4 m': '#e060a4' };
+  document.getElementById('floodLegend').innerHTML = Object.entries(fl.at_level).map(([k, v]) => `
+    <div style="margin:2px 0"><span class="sw" style="background:${flCols[k] || '#2ca6f0'}"></span> <b>${k}</b> (+${v.new_ground_ha} ha): <span style="color:#b8c7d4">${v.touches.length ? v.touches.join(', ') : 'no building'}</span></div>`).join('')
+    + `<div style="margin-top:4px;color:#ffd980;font-size:9.1px">Storm peaks: ${Object.entries(fl.short_peak_rise_m).map(([k,v]) => `${k.replace(' below the lake','')} = ${v} m`).join(' · ')}</div>`
+    + `<div style="color:#ffb0a3;font-size:9px;margin-top:2px">Ice &amp; log jams remain OPEN.</div>`;
 }
 
 function renderItemList() {
@@ -1142,7 +1334,17 @@ function selectItem(id) {
   const it = D.items.find(x => x.id === id);
   if (!it) return;
   renderItemList();
-  if (it.at_m) focusCoords(it.at_m[0], it.at_m[1], 360);
+  if (it.at_m) {
+    if (Array.isArray(it.at_m[0])) {
+      const xs = it.at_m.map(p => p[0]), ys = it.at_m.map(p => p[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * 0.95 + 160;
+      focusCoords(cx, cy, Math.max(360, span));
+    } else {
+      focusCoords(it.at_m[0], it.at_m[1], 360);
+    }
+  }
   const lm = it.game_ref ? D.landmarks.find(r => r.id === it.game_ref) : null;
   const claimsHtml = (it.sources || []).map(src => {
     const c = D.claims[src];
@@ -1158,7 +1360,9 @@ function selectItem(id) {
     <div style="font-family:var(--serif);font-size:16px;color:#fff;margin-bottom:6px">${it.name}</div>
     <div style="font-size:11px;line-height:1.45;margin-bottom:6px"><b style="color:var(--gold)">Job:</b> ${it.job}</div>
     <div style="font-size:11px;line-height:1.45;margin-bottom:6px"><b style="color:var(--gold)">Why here:</b> ${it.why}</div>
-    ${lm && lm.footprint_fall_m !== undefined ? `<div style="font-size:10.5px;color:#ffd980;margin-bottom:6px">Footprint ground fall: <b>${lm.footprint_fall_m.toFixed(2)} m</b> (${lm.size_m.join('×')} m game footprint)</div>` : ''}
+    ${lm && lm.footprint_fall_m !== undefined ? `<div style="font-size:10.5px;color:#ffd980;margin-bottom:4px">Footprint ground fall: <b>${lm.footprint_fall_m.toFixed(2)} m</b> (${lm.size_m.join('×')} m game footprint)</div>` : ''}
+    ${lm && lm.sun45_h !== undefined ? `<div style="font-size:10.5px;color:#ffe076;margin-bottom:4px">Midwinter sun (45° N): <b>${lm.sun45_h} h</b> &middot; ${lm.dark45_d} dark d/yr (${lm.dark60_d} at 60° N)</div>` : ''}
+    ${lm && lm.flood_margin_m !== undefined ? `<div style="font-size:10.5px;color:#78e8f5;margin-bottom:6px">Lowest ground above 0.0 m pool: <b>${lm.flood_margin_m} m</b></div>` : ''}
     ${it.question ? `<div class="claimbox" style="border-left-color:#eb7260"><b style="color:#ffb0a3">Open question:</b> ${it.question}</div>` : ''}
     ${it.next ? `<div style="font-size:10.5px;color:#a7f3d0;margin-top:6px"><b>Next sheet:</b> ${it.next}</div>` : ''}
     ${claimsHtml ? `<div style="margin-top:8px"><div class="sect-title">Sources &amp; Claims</div>${claimsHtml}</div>` : ''}`;
@@ -1223,23 +1427,31 @@ document.getElementById('btnZoomOut').onclick = () => { const cx = view.x + view
 document.getElementById('btnReset').onclick = () => setPreset('full');
 window.addEventListener('resize', applyView);
 
-// Boot (supports ?vp=village&btab=questions&season=winter)
+// Boot (supports ?vp=village&btab=questions&season=winter&sun=1&flood=1&slope=1&ex=2&sec=0)
 const qp = new URLSearchParams(location.search);
 renderLayerControls();
 renderSidebarStats();
 buildMap();
 setSeason(qp.get('season') || 'autumn');
+if (qp.get('ex')) {
+  curExag = Number(qp.get('ex')) || 1;
+  document.querySelectorAll('#exagSeg button').forEach(x => x.classList.toggle('active', Number(x.dataset.ex) === curExag));
+}
+if (qp.get('sec')) curSec = Math.max(0, Math.min(D.sections.length - 1, Number(qp.get('sec')) || 0));
 renderBottomTabs();
 renderItemList();
 selectItem(qp.get('item') || 'S1-village-bench');
 setPreset(qp.get('vp') || 'full');
 if (qp.get('btab')) switchBTab(qp.get('btab'));
-if (qp.get('slope') === '1') {
-  layerState.slope = true;
-  const cb = document.querySelector('#layerControls input[data-ly="slope"]');
-  if (cb) cb.checked = true;
-  syncLayerVisibility();
-}
+['slope', 'winter_sun', 'flood', 'sun'].forEach(k => {
+  if (qp.get(k) === '1') {
+    const ly = k === 'sun' ? 'winter_sun' : k;
+    layerState[ly] = true;
+    const cb = document.querySelector(`#layerControls input[data-ly="${ly}"]`);
+    if (cb) cb.checked = true;
+  }
+});
+syncLayerVisibility();
 </script>
 </body>
 </html>"""

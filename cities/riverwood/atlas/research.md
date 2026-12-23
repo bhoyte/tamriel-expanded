@@ -48,6 +48,12 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 ## S2 · People and work
 
+**Agreed story, set by the user on 22 December 2026: Riverwood barely gets by.** Its own forest covers its wood. Travellers and outside work bring in the money, and one poor harvest could break it.
+
+- Show the strain through places and objects: stacked firewood, a carefully kept grain store, stalls waiting for horses. The show has no characters.
+- Do not add a patron, a surplus or a new trade to make the sums work.
+- The strain is our own calculation (RW-REC-037), not something the game says. Present it that way.
+
 | Question | Start here | Claims |
 | --- | --- | --- |
 | Who lives here? | [Calibration](../calibration.md) | RW-LORE-001, RW-LORE-002, RW-LORE-005 |
