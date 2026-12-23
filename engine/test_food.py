@@ -17,6 +17,24 @@ class Provisioning(unittest.TestCase):
         cls.area = 0.30
         cls.base = year(cls.spec, cls.area)
 
+    def test_roof_order_uses_slopes_and_excludes_the_mill(self):
+        from engine.food import roofs
+
+        rows = [
+            dict(id=b["id"], walls_m=[10, 6], roof_deg=[50, 60, 70])
+            for b in self.spec["atlas"]["landmarks"]
+            if b.get("footprint")
+        ]
+        a, b = roofs(self.spec, rows).values()
+        self.assertAlmostEqual(a["retained_m2"], 6 * 2 * 10 * (6 + 1))
+        self.assertAlmostEqual(a["straw_t_year"] * 20, a["full_straw_t"])
+        self.assertAlmostEqual(
+            a["cut_ha_year"][0] * 1000 * 24, a["full_reed_bundles"][0]
+        )
+        self.assertAlmostEqual(b["new_straw_t"] / a["new_straw_t"], 8 / 6)
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            roofs(self.spec, rows[1:])
+
     def test_seed_milling_and_storage(self):
         row = self.base
         meal = row["menu"]["edible_g"]["wheat"]

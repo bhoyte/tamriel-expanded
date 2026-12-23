@@ -9,7 +9,7 @@
 
 ## 1. Active Pivot: Riverwood Reboot (Episode 1)
 
-- **Working population: 44 to 54 residents in 12 to 14 homes**, set on 22 December 2026 at the user's request for a believable range ([reasons](cities/riverwood/atlas/research.md)). Keep the 14 named town members. The 34 and 74 trials in [access and occupation](cities/riverwood/options.md) are now comparisons. `target_population` stays at 74 until Codex has rerun the budgets. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
+- **Working population: 44 to 54 residents in 12 to 14 homes**, set on 22 December 2026 at the user's request for a believable range ([reasons](cities/riverwood/atlas/research.md)). Keep the 14 named town members. The 34 and 74 trials in [access and occupation](cities/riverwood/options.md) are now comparisons. Plan around 44 and treat 54 as the limit. The village loses money at both sizes ([budget](cities/riverwood/budget.md)). `target_population` stays at 74 as the full roster that every budget cuts its cases from. Use 2.75× uniform XYZ terrain at 83.81 game units per baseline metre, keeping human-scale doors and bridge width. See [research and calibration](cities/riverwood/calibration.md) and the [local trial](pipeline/cities/riverwood/calibration.png). The previous 480-person scenario is superseded.
 - **Goal:** Prove the reusable, multi-game **Jarvis MCP pipeline** end-to-end (Skyrim.esm → Perplexity claims ledger → Gaea 3 CLI → UE 5.9 Landscape + live MCP → DaVinci Resolve Free `.fcpxml`) on a tight **60–90 s Episode 1 segment (`7` shots)** before scaling back up.
 - **Runbook Skill:** `.agents/skills/city-doc-pipeline/SKILL.md` (read before making changes!).
 
@@ -20,7 +20,7 @@
 ### Design first: the Riverwood atlas · started 22 December 2026
 
 - The user paused building in Unreal. Riverwood is now designed sheet by sheet, as Whiterun was, before anything new is built. [Guide](cities/riverwood/atlas/README.md) · [Sheets](cities/riverwood/atlas/sheets.yaml) · [Building language](cities/riverwood/atlas/language.md) · [Whiterun lessons](cities/riverwood/atlas/lessons.md)
-- Claude is civil engineer and keeps the data. Gemini is draftsman. Codex redoes the village budgets. The user approves each sheet.
+- Claude is civil engineer and keeps the data. Gemini is draftsman. Codex has redone the village budgets. The user approves each sheet.
 - Run `python -m engine.atlas riverwood` for the land data, `python -m engine.vernacular riverwood` for building sizes and `python -m engine.atlas riverwood --check` for the drafts.
 - **The roads, bridge, drain and gates in Unreal are a rough study.** The gates have no agreed purpose yet.
 - At 2.75 times, neighbours that stood 4 to 7 m apart stand 35 to 52 m apart. How the village closes that gap is the first big design question.
@@ -33,12 +33,12 @@
 - `engine/validate_city.py` — single CLI gate check (`python engine/validate_city.py riverwood` → **`OK: 0 errors`**).
 - `cities/riverwood/city.yaml` — single human-edited source of truth (all 5 Layer Gates honestly `proposed`).
 - `cities/riverwood/shots.yaml` — 7 hero shots totaling 78 seconds at 24 fps (`RW_S01..RW_S07`, 16:9 + 9:16).
-- `cities/riverwood/claims.jsonl` contains 19 game-data entries, two dialogue entries, two lore entries, 66 historical or engineering comparisons and 36 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
+- `cities/riverwood/claims.jsonl` contains 19 game-data entries, two dialogue entries, two lore entries, 68 historical or engineering comparisons and 37 reconstruction scenarios. RW-REC-001, 022 and 026 are superseded. Hold RW-HIST-007 and 010 from narration pending a durable museum source.
 
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 
 - [Water notes](cities/riverwood/water.md) · [Falls](pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](pipeline/cities/riverwood/water/L2_village.png). Pools match the game's levels, with three falls, a side stream and the upstream lake. Run `python -m engine.water riverwood`, then `python -m engine.unreal_water riverwood`.
-- [Why the river is so big](cities/riverwood/river.md). Run `python -m engine.hinterland riverwood`. A 35 m river needs about 470 km² of land. Journeys in the game's own books allow it. Use that scale only for the catchment, lake and river flow. Timber, labour and money budgets still use the literal 1.7 km² map.
+- [Why the river is so big](cities/riverwood/river.md). Run `python -m engine.hinterland riverwood`. A 35 m river needs about 470 km² of land. Journeys in the game's own books allow it. Use that scale only for the catchment, lake and river flow. The [village budgets](cities/riverwood/budget.md) use it too. Springs and plots stay on the map's own 1.7 km².
 - The Layer 2 gate also needs seasonal supply, flood, mill drive, water quality and crossing evidence. Approving the look does not close it.
 
 ### Cart roads (part of Layer 3) · proposed, built in Unreal
@@ -70,6 +70,12 @@
 
 - [Road and carrier review](cities/riverwood/freight.md) · [local map](pipeline/cities/riverwood/freight.png) · [profile](pipeline/cities/riverwood/freight_profile.csv). Run `python -m engine.freight riverwood`. The 1,327 m road marker chain rises 146 m from the farm road. A 2,774 m switchback trial with 21 rests can meet the sampled 7.5% grade but requires up to 9.55 m of cut and fill. Hold the alignment. Both crossings, restarts and winter travel remain unresolved.
 - Model 540 kg as a dry-road trial with an outside two-horse carrier. At a three-wage minimum, three of six years fail even with the busy inn and extra 16-day hiring offer. No change to the 74-person upper trial or layer gates.
+
+### Village budgets · proposed
+
+- **Read [the one-page budget](cities/riverwood/budget.md) first.** Run `python -m engine.options riverwood`. It covers 44 and 54 people with the large river and stone bridge, and was checked with a separate calculation.
+- The village cuts its own timber but falls 2,410d a year short at 44 people and 2,832d at 54. No arrangement we tried survives a poor harvest.
+- The 74-person figures in the three sections below are older comparisons.
 
 ### Seasonal labour and suppliers · proposed
 

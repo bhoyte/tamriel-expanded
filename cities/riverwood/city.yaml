@@ -22,7 +22,7 @@ enlargement:
   target_households: 18              # Six existing occupied premises plus 12 homes
   people_per_new_household: 5        # Sensitivity 4 to 6. No backfilling existing homes.
   # Working range, set on 2026-12-22 at the user's request. Say "about fifty people" on screen.
-  # The target above stays at the old upper trial until the budgets have been rerun.
+  # The target above is the full roster of 12 new homes. Every budget cuts its 44 and 54 cases from it.
   population_range: {residents: [44, 54], homes: [12, 14]}
   new_home_roles:                    # Mixed livelihoods, not full-time jobs
     woodland_and_hauling: 4
@@ -159,6 +159,15 @@ infrastructure:
     imports: ["Wheat, peas, preserved dairy, salt and fodder from northern markets (trial)", "Bought iron for repair"]
 
 provisioning:
+  roofs:
+    new_walls_m: [10, 6.5]          # Long side of trial pad, atlas R2 depth
+    new_pitch_deg: 45
+    extra_rafter_m: 1              # Ridge and eaves allowance, Irish guide p. 55
+    straw_kg_m2: 50                # Full coat, high procurement trial
+    straw_years: 20
+    reed_bundles_m2: [10, 11]
+    reed_bundles_ha: [250, 1000]
+    reed_years: 24
   land:
     marker_radius_m: 250
     windmill_radius_m: 600
@@ -436,6 +445,8 @@ fieldwork:
 
 access_options:
   # Counts in new_home_roles order. Keep every occupied premise and named member.
+  comparison_residents: [34, 74]
+  mill_timing: large_river
   stages:
     - [1, 1, 0, 1, 1]
     - [2, 1, 1, 1, 1]
@@ -549,6 +560,7 @@ access_options:
     max_rounds_day: 2
     minimum_farm_days_per_load: 3
     extra_hire_days: 16
+    skilled_share: 0.3333333333333333  # One outside day in three at the craft wage
     reduced_workers_share: 0.85
     intermediate_guests: [7, 1]
 
@@ -804,7 +816,8 @@ woodland:
     # Infrastructure renewal beyond ordinary household timber
     trough_wall_m: 0.04
     trough_side_m: 0.50
-    bridge_plank_m: 0.075
+    stone_bridge_upkeep_d_year: null  # Open, no basis for a price yet
+    optional_gates_m3: 390           # One-off rounded estimate, crossing.md
     replacement_years: 20
     structure_multiplier: 2.0
     new_build_board_m3_per_home: 3

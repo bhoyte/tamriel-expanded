@@ -39,8 +39,9 @@ def bound_hits(s, points, margin=0, *, prefixes=None):
             r["disabled"]
             or r["enable_parent"]
             or not r.get("bounds_gu")
-            or not r["name"].startswith(prefixes or
-                (
+            or not r["name"].startswith(
+                prefixes
+                or (
                     "Farm",
                     "WRHouse",
                     "WRStable",
@@ -152,8 +153,12 @@ def routes(s, base):
         width = trial.get("width_m", road["road_width_primary_m"])
         cap = trial.get("grade_pct", road["max_cart_grade_pct"])
         # A finished line already clears the rock. Fitting would pull it back.
-        p = seed if "line_m" in trial else f.fit(
-            seed, gaussian_filter(z, 0.7), obs, origin, step, *ends, cfg, tan
+        p = (
+            seed
+            if "line_m" in trial
+            else f.fit(
+                seed, gaussian_filter(z, 0.7), obs, origin, step, *ends, cfg, tan
+            )
         )
         row, trace = f.align(p, origin, z, step, width, ends, cap, cfg)
         if trace is None:
@@ -268,15 +273,15 @@ def dispatch(kg, lower, upper, rounds, *, workdays=None):
     active = set()
     peak = 0
     ready.sort()
-    if workdays is not None and len(workdays)!=math.ceil(len(ready)/rounds):
+    if workdays is not None and len(workdays) != math.ceil(len(ready) / rounds):
         raise ValueError("Wrong number of carrier days")
     for i in range(0, len(ready), rounds):
         batch = ready[i : i + rounds]
         date = max(batch[-1][0], max(active, default=0) + 1)
         if workdays is not None:
-            if workdays[i//rounds]-1<date:
+            if workdays[i // rounds] - 1 < date:
                 raise ValueError("Carrier scheduled before freight is ready")
-            date=workdays[i//rounds]-1
+            date = workdays[i // rounds] - 1
         active.add(date)
         stock = sum(
             masses[j]
@@ -331,7 +336,13 @@ def carriage(spec, row, traffic, key, route, rounds=None, *, startup=False):
     c = cfg["carrier"]
     lower = traffic["payload_kg"], traffic["hay_payload_kg"]
     upper = c["dense_kg"], c["hay_kg"]
-    turn = dispatch(lot["kg"], lower, upper, per_day, workdays=None if startup else cfg.get("workdays"))
+    turn = dispatch(
+        lot["kg"],
+        lower,
+        upper,
+        per_day,
+        workdays=None if startup else cfg.get("workdays"),
+    )
     if turn["lower_loads"] != lot["loads"]:
         raise ValueError("Lost a valley delivery")
     opened = 365 - traffic["bulk_closed_days"]
@@ -361,7 +372,8 @@ def carriage(spec, row, traffic, key, route, rounds=None, *, startup=False):
         for x, k in zip(traffic["visitor_oats_hay_kg"], ["oats", "hay"], strict=True)
     )
     days = turn["active_days"]
-    extra = days * (
+    hire = days * c["animals"] * c.get("hire_d", 0)
+    extra = hire + days * (
         (c["handlers"] + op["loading_crew"]) * prices["farm"] + c["animals"] * feed
     )
     turn.update(
@@ -370,6 +382,7 @@ def carriage(spec, row, traffic, key, route, rounds=None, *, startup=False):
         extra_d=extra,
         stock_ok=bool(valid),
         animal_days=days * c["animals"],
+        hire_d=hire,
     )
     return turn
 
@@ -392,19 +405,69 @@ def stage(spec, mix):
     return case, workers
 
 
+def study_cases(spec):
+    """Build the range first, then the two historical comparisons, on private copies."""
+    opts = spec["access_options"]
+    limits = spec["enlargement"]["population_range"]
+    main = dict(zip(limits["residents"], limits["homes"], strict=True))
+    if (
+        sum(spec["livelihood"]["calendar"]["equivalents"])
+        != spec["provisioning"]["trade"]["labour_equivalents"]
+    ):
+        raise ValueError("Roster differs from food trial")
+    trials = {}
+    for mix in opts["stages"]:
+        case, workers = stage(spec, mix)
+        e = case["enlargement"]
+        pop = e["target_population"]
+        if pop in main and e["target_households"] != main[pop]:
+            raise ValueError("Stage disagrees with population range")
+        p = case["provisioning"]
+        trade = p["trade"]
+        # The preliminary annual food screen scales overhead with premises.
+        # The monthly calendar replaces that estimate with individual tasks.
+        trade["local_days"] = round(
+            trade["local_days"]
+            * e["target_households"]
+            / spec["enlargement"]["target_households"]
+        )
+        trade.update(
+            labour_equivalents=workers,
+            trial_crew=workers // 2,
+            timing=opts["mill_timing"],
+            production="local",
+        )
+        # Only these staged accounts include hire. Fieldwork prices it separately.
+        carrier = case["access_options"]["routes"]["pack"]["carrier"]
+        carrier["hire_d"] = case["fieldwork"]["hire_d"]
+        for test in p["tests"].values():
+            if "crew" in test:
+                test["crew"] = workers // 2
+        case["livelihood"]["tests"]["fewer"]["workers"] = math.floor(
+            workers * opts["operations"]["reduced_workers_share"]
+        )
+        trials[pop] = (case, workers)
+    return {str(pop): trials[pop] for pop in [*main, *opts["comparison_residents"]]}
+
+
 def production(spec, wood, mech, ha):
     trade = spec["provisioning"]["trade"]
     gauge = wood["gauges"][trade["gauge"]][trade["timing"]]
-    feed = spec["woodland"]["saw"]["fast_feed_m_min"]
-    b = woodland.budget(spec, mech, ha, gauge["mean"], feed=feed, hewn=True)
-    years = woodland.annual_series(spec, mech, ha, gauge["shifts"], feed, hewn=True)
+    local = trade["production"] == "local"
+    feed = spec["woodland"]["saw"]["feed_m_min" if local else "fast_feed_m_min"]
+    b = woodland.budget(
+        spec, mech, ha, gauge["mean"], feed=feed, hewn=True, local_only=local
+    )
+    years = woodland.annual_series(
+        spec, mech, ha, gauge["shifts"], feed, hewn=True, local_only=local
+    )
     build = woodland.annual_series(
         spec, mech, ha, gauge["shifts"], feed, build=True, hewn=True
     )
     return dict(
         saw=wood["saw"],
-        scenarios={"hewn": b},
-        shifts=gauge["monthly_shifts"],
+        scenarios={trade["production"]: b},
+        shifts=woodland.scheduled_shifts(gauge["monthly_shifts"], years["start_empty"]),
         ledger=years["start_empty"],
         build_balance_m3=build["mean_balance_m3"],
         running_balance_m3=years["mean_balance_m3"],
@@ -428,6 +491,8 @@ def balance(
     high=False,
     intermediate=False,
     retained=False,
+    lighter=False,
+    craft=False,
 ):
     spec = deepcopy(case)
     p = spec["provisioning"]
@@ -435,6 +500,11 @@ def balance(
     op = spec["access_options"]["operations"]
     crew = workers // 2
     p["tests"]["contract"]["crew"] = crew
+    if lighter:
+        carrier = spec["access_options"]["routes"][key]["carrier"]
+        carrier["hay_kg"] = carrier["animals"] * spec["fieldwork"]["lighter_hay_kg"]
+    if craft:
+        p["trade"]["external_craft_share"] = op["skilled_share"]
     if dairy:
         for k, v in spec["livelihood"]["produce"]["alternate_dairy_g"].items():
             p["diet"]["basket"][k][0] = v
@@ -487,6 +557,7 @@ def balance(
             seed["last_day"] / seed["active_days"] if retained else 1
         )
     years = []
+    first = spec["woodland"]["gauges"][p["trade"]["gauge"]][1]
     for month, boards in zip(production["shifts"], production["ledger"], strict=True):
         lab = live.allocate(
             spec,
@@ -502,6 +573,8 @@ def balance(
         account = live.account(spec, row, ship, lab, test["tariff"], test["stable"])
         years.append(
             dict(
+                year=first + len(years),
+                local_days=lab["local_total"],
                 net_d=account["net_d"],
                 opening_d=account["opening_d"],
                 paid=lab["total_paid"],
@@ -520,6 +593,12 @@ def balance(
         crew=crew,
         turn=turn,
         inbound_t=row["inbound_t"],
+        guest_days=row["guest_days"],
+        wheat_t=row["wheat_equivalent_kg"] / 1000,
+        winter_t=sum(row["winter_kg"].values()) / 1000,
+        bill_d=row["total_d"] + extra * traffic["lots"],
+        receipts_d=row["receipts_d"],
+        wage_d=row["net_day_d"],
         outside_days_needed=row["paid_days_needed"],
         extra_d=extra * traffic["lots"],
         sources=live.sources(spec, row, land),
@@ -536,11 +615,13 @@ def balance(
 def compare(spec, wood, mech, land, garden, pad, roads):
     opts = spec["access_options"]
     stages = {}
-    for mix in opts["stages"]:
-        case, workers = stage(spec, mix)
+    for pop, (case, workers) in study_cases(spec).items():
         e = case["enlargement"]
         info = dict(
-            premises=e["target_households"], roles=e["new_home_roles"], workers=workers
+            premises=e["target_households"],
+            roles=e["new_home_roles"],
+            workers=workers,
+            main=int(pop) in e["population_range"]["residents"],
         )
         for key, route in roads.items():
             areas = {
@@ -549,15 +630,15 @@ def compare(spec, wood, mech, land, garden, pad, roads):
                 - (0 if key == "contour" else pad["area_m2"] / 10000)
                 for k, v in route["clearing_ha"].items()
             }
-            prod = production(case, wood, mech, areas["wider"])
-            bench = prod["scenarios"]["hewn"]
+            prod = production(case, wood, mech, areas["working"])
+            bench = prod["scenarios"][case["provisioning"]["trade"]["production"]]
             entry = dict(
                 working_cap_m3=areas["working"] * bench["delivered_m3_ha"],
                 steady_ha=bench["area_required_ha"],
                 working_ha=areas["working"],
                 production=prod,
             )
-            for label, params in dict(
+            scenarios = dict(
                 busy={},
                 seasonal={"seasonal": True},
                 quiet={"food_case": "contract_quiet"},
@@ -572,7 +653,25 @@ def compare(spec, wood, mech, land, garden, pad, roads):
                 high_seasonal={"high": True, "seasonal": True},
                 high_retained={"high": True, "retained": True},
                 one_less={},
-            ).items():
+                high_lean={"high": True, "food_case": "contract_lean"},
+                high_quiet={"high": True, "food_case": "contract_quiet"},
+                high_dairy={"high": True, "dairy": True},
+                high_craft={"high": True, "craft": True},
+                high_craft_lean={
+                    "high": True,
+                    "craft": True,
+                    "food_case": "contract_lean",
+                },
+                high_dairy_lean={
+                    "high": True,
+                    "dairy": True,
+                    "food_case": "contract_lean",
+                },
+                high_heavy={"high": True, "food_case": "contract_heavy"},
+            )
+            if key == "pack":
+                scenarios["high_lighter"] = dict(high=True, lighter=True)
+            for label, params in scenarios.items():
                 pool = (
                     math.floor(workers * opts["operations"]["reduced_workers_share"])
                     if label == "reduced"
@@ -622,11 +721,8 @@ def run(city):
     garden = food.farmland(district)["garden_ha"]
     land = live.network(district)
     stages = compare(spec, wood, woodland.mill(district), land, garden, pad, roads)
-    for mix in spec["access_options"]["stages"]:
-        case, _ = stage(spec, mix)
-        stages[str(case["enlargement"]["target_population"])]["collection"] = (
-            water_screen(case, folder)
-        )
+    for pop, (case, _) in study_cases(spec).items():
+        stages[pop]["collection"] = water_screen(case, folder)
     data = dict(
         yard=pad,
         routes=roads,
@@ -650,6 +746,38 @@ def run(city):
             stage_data["workers"],
             [round(stage_data[k]["busy"]["min_net_d"]) for k in roads],
         )
+        if stage_data["main"]:
+            pack = stage_data["pack"]
+            print(
+                "  Working supply / local need (m3)",
+                round(pack["working_cap_m3"], 2),
+                round(pack["production"]["scenarios"]["local"]["local_wood_m3"], 2),
+            )
+            print(
+                "  Pack case, imports t, bill d, paid days, days needed, opening d, net d"
+            )
+            for label in (
+                "busy",
+                "lean",
+                "high",
+                "high_quiet",
+                "high_lean",
+                "high_dairy",
+                "high_dairy_lean",
+                "high_craft",
+                "high_craft_lean",
+            ):
+                row = pack[label]
+                print(
+                    " ",
+                    label,
+                    round(row["inbound_t"], 2),
+                    round(row["bill_d"]),
+                    row["min_paid"],
+                    row["outside_days_needed"],
+                    round(row["peak_opening_d"]),
+                    round(row["min_net_d"]),
+                )
     draw(s, data, folder)
     return data
 
@@ -768,7 +896,7 @@ def draw(s, data, folder):
         note(x0, 0.627, label, 12, ink, True)
     for n, (pop, d) in enumerate(data["stages"].items()):
         yy = 0.577 - 0.053 * n
-        note(0.688, yy, pop, 13, ink, True)
+        note(0.688, yy, pop, 13, ink if d["main"] else muted, d["main"])
         for x0, case in [(0.78, "busy"), (0.885, "high")]:
             val = d["pack"][case]["min_net_d"]
             note(x0, yy, f"{val:+,.0f}", 13, red if val < 0 else green, True)

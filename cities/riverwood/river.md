@@ -41,7 +41,7 @@ The game clock alone, which runs 20 times faster than real time, gives only 90 k
 ## What it changes
 
 - **The mill can run on most ice-free days.** It takes 110 litres a second, 12 to 22% of the river on the driest ice-free day. That allows about 259 working days a year, stopping for ice and high water. The literal map gave 41 to 45 four-hour shifts, or about 89 in the wetter climate.
-- **The forest becomes the limit, not the water.** The [woodland study](woodland.md) already leaves no logs to spare in its main case. A better-fed mill does not create more timber. The timber, labour and money budgets have **not** been changed. They still use the literal map, which is the cautious case.
+- **The forest becomes the limit, not the water.** The [woodland study](woodland.md) already leaves no logs to spare in its main case. A better-fed mill does not create more timber. The [village budgets](budget.md) now use this larger river for 44 and 54 people.
 - **Household water is unchanged.** The two hillside springs keep their surveyed areas. A bigger river does not make its water safe to drink.
 - **The falls change with the seasons.** Full curtains, as shown in Unreal, are high spring water at about 40 m³/s, 45 cm deep over the upper lip. At average flow the sheet is 11 to 19 cm deep, and in dry spells 4 to 6 cm, so rock would show through.
 - **Floods now matter.** A wide lower fall keeps the rise small, but these are daily averages. Short peaks, ice jams and log jams could be higher. A 1 m rise already comes within about 2 cm of the eastern footway to the island ([hydrology](hydrology.md)).

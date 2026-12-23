@@ -147,7 +147,53 @@ def series(file, start, end):
     return days, np.array(flows)
 
 
-def gauges(s, area, flow, folder):
+def river_calendar(spec, basin, name, dates, inflow):
+    """Replay hinterland's lake and closure rules. Separate water from crew days."""
+    from engine.hinterland import lake
+
+    op = spec["seasonal"]["operation"]
+    cal = spec["livelihood"]["calendar"]
+    trial = basin["trials"][f"colder, Krycklan {name}"]
+    out = lake(
+        inflow * basin["needed_basin_km2"],
+        basin["lake_km2"] * 1e6,
+        spec["hinterland"]["sill_width_m"],
+    )
+    spare = np.minimum(out * op["max_share"], out - op["hands_off_lps"] / 1000)
+    open_season = np.array(
+        [op["ice_last_day"] < d.isoformat()[5:] < op["ice_first_day"] for d in dates]
+    )
+    water = (
+        open_season
+        & (spare >= op["diversion_lps"] / 1000)
+        & (out < np.quantile(out, op["high_flow_quantile"]))
+    )
+    if (
+        len(out) != trial["days"]
+        or not math.isclose(out.mean(), trial["mean_m3s"])
+        or not math.isclose(water.mean() * 365.25, trial["mill_working_days"])
+    ):
+        raise ValueError("Stale hinterland.json or changed river inputs")
+    bins = [(d.year - dates[0].year) * 12 + d.month - 1 for d in dates]
+    monthly = np.bincount(bins, weights=water).astype(int).reshape(-1, 12)
+    # One shift per eligible day, at most one crew on the monthly roster.
+    crew = cal["mill_crew"]
+    if crew <= 0 or op["shift_hours"] > spec["provisioning"]["trade"]["hours_per_day"]:
+        raise ValueError("Invalid mill crew or shift length")
+    shifts = np.minimum(monthly, cal["workdays"])
+    if crew > spec["provisioning"]["trade"]["labour_equivalents"]:
+        shifts[:] = 0
+    return dict(
+        water_days=monthly.sum(axis=1).tolist(),
+        monthly_water_days=monthly.tolist(),
+        mean_water_days=trial["mill_working_days"],
+        mean=float(shifts.sum(axis=1).mean()),
+        shifts=shifts.sum(axis=1).tolist(),
+        monthly_shifts=shifts.tolist(),
+    )
+
+
+def gauges(s, area, flow, folder, basin):
     op = s.spec["seasonal"]["operation"]
     out = {}
     for name, (km2, start, end) in s.spec["woodland"]["gauges"].items():
@@ -169,15 +215,21 @@ def gauges(s, area, flow, folder):
             cuts = schedule(scaled, ice, flow["flood_pause_lps"], flow["pool"], op)
             annual = np.bincount(years, weights=cuts.astype(float))
             stats[model] = dict(
-                mean=float(annual.mean()), shifts=annual.astype(int).tolist(),
+                mean=float(annual.mean()),
+                shifts=annual.astype(int).tolist(),
                 monthly_shifts=np.bincount(
-                    years*12 + np.array([d.month-1 for d in dates]),
-                    weights=cuts.astype(int), minlength=len(annual)*12,
-                ).reshape(-1,12).astype(int).tolist(),
+                    years * 12 + np.array([d.month - 1 for d in dates]),
+                    weights=cuts.astype(int),
+                    minlength=len(annual) * 12,
+                )
+                .reshape(-1, 12)
+                .astype(int)
+                .tolist(),
             )
         out[name] = dict(
             days=len(q),
             annual_runoff_mm=float(q.sum() * 0.0864 / km2 / (end - start + 1)),
+            large_river=river_calendar(s.spec, basin, name, dates, q / 1000 / km2),
             **stats,
         )
     return out
@@ -215,6 +267,7 @@ def budget(
     residue=None,
     hewn=False,
     fixed_handling=False,
+    local_only=False,
 ):
     w = spec["woodland"]
     f = w["forest"]
@@ -256,21 +309,16 @@ def budget(
     race = spec["hydrology"]["mill"]["race"]
     length = mech["races"][spec["seasonal"]["operation"]["race"]]["length_m"]
     trough = length * (2 * a["trough_side_m"] + race["width_m"]) * a["trough_wall_m"]
-    deck = (
-        spec["hydrology"]["bridge"]["opening_m"]
-        * scenario["human_scale_caps_m"]["bridge_deck_width_m"]
-        * a["bridge_plank_m"]
-    )
-    capital = (trough + deck) * a["structure_multiplier"]
+    capital = trough * a["structure_multiplier"]
     annual = capital / a["replacement_years"]
     household_boards = materials * a["sawlog_share_nonfuel"] * machine["recovery"]
-    # Keep deck and trough skins sawn. Substitute hand-worked timber for supports
+    # Keep trough skins sawn. Substitute hand-worked timber for supports
     # and part of the household order, paying for its roundwood independently.
     substitution = 0.0
     if hewn:
         substitution = (
             annual
-            - (trough + deck) / a["replacement_years"]
+            - trough / a["replacement_years"]
             + household_boards * a["hewn_share_of_household_boards"]
         )
         direct += substitution / a["hewn_conversion"]
@@ -302,6 +350,8 @@ def budget(
         ),
     )
     actual = min(timber_limit, capacity)
+    if local_only:
+        actual = min(actual, need)
     fuel_credit = min(fire, actual * log * residue)
     local_required = fixed + need * log - min(fire, need * log * residue)
     target_ha = (
@@ -325,6 +375,8 @@ def budget(
         forge_charcoal_kg=charcoal,
         kiln_m3=kiln,
         other_round_m3=direct,
+        stone_bridge_upkeep_d_year=a["stone_bridge_upkeep_d_year"],
+        optional_gates_m3=a["optional_gates_m3"],
         works_initial_sawn_m3=capital,
         works_annual_sawn_m3=annual,
         hand_hewn_m3=substitution,
@@ -344,6 +396,7 @@ def budget(
         saw_capacity_logs=capacity,
         forest_capacity_logs=timber_limit,
         processed_logs=actual,
+        used_shifts=math.ceil(actual / logs_shift),
         slab_credit_m3=fuel_credit,
         harvest_needed_m3=cut,
         unfilled_direct_m3=max(0, cut - available),
@@ -355,11 +408,30 @@ def budget(
     )
 
 
-def annual_series(spec, mech, ha, shifts, feed, build=False, hewn=False):
+def scheduled_shifts(monthly, ledger):
+    """Use the first available shifts, releasing the crew once the order is cut."""
+    result = []
+    for months, row in zip(monthly, ledger, strict=True):
+        if "used_shifts" not in row:
+            result.append(months)
+            continue
+        need = row["used_shifts"]
+        if need > sum(months):
+            raise ValueError("Mill booked beyond available shifts")
+        result.append(np.diff(np.minimum(need, np.cumsum([0, *months]))).tolist())
+    return result
+
+
+def annual_series(
+    spec, mech, ha, shifts, feed, build=False, hewn=False, *, local_only=False
+):
     # Each year must satisfy local orders first. Also test banking every surplus
     # board for future short years before selling anything.
     rows = [
-        budget(spec, mech, ha, n, feed=feed, build=build, hewn=hewn) for n in shifts
+        budget(
+            spec, mech, ha, n, feed=feed, build=build, hewn=hewn, local_only=local_only
+        )
+        for n in shifts
     ]
     cfg = spec["woodland"]["saw"]
     size = saw(cfg)["board_m3"]
@@ -377,6 +449,7 @@ def annual_series(spec, mech, ha, shifts, feed, build=False, hewn=False):
         sales = math.floor(excess * cfg["export_grade_share"])
         ledger.append(
             dict(
+                used_shifts=year["used_shifts"],
                 produced=year["processed_logs"] * cfg["boards_per_log"],
                 local_orders=year["local_boards"],
                 unfilled=max(0, -inventory),
@@ -422,6 +495,10 @@ def compare(spec, mech, land, flow, g):
     lag = g["c6"]["extra_lag"]["mean"]
     swift = flow["reference"]["mean_shifts"]
     trials = dict(
+        local=case(working, g["c6"]["large_river"]["mean"], hewn=True, local_only=True),
+        working_hewn=case(working, g["c6"]["large_river"]["mean"], hewn=True),
+        river_working=case(working, g["c6"]["large_river"]["mean"]),
+        river_wider=case(wide, g["c6"]["large_river"]["mean"]),
         working=case(working, mean),
         strict=case(plots["strict"]["ha"], mean),
         wider=case(wide, mean),
@@ -447,9 +524,15 @@ def compare(spec, mech, land, flow, g):
     years = {}
     for site, series_data in g.items():
         years[site] = {}
-        for delay in ("observed_timing", "extra_lag"):
+        for delay in ("observed_timing", "extra_lag", "large_river"):
             shifts = series_data[delay]["shifts"]
             years[site][delay] = dict(
+                local=annual_series(
+                    spec, mech, working, shifts, ordinary, hewn=True, local_only=True
+                ),
+                working_hewn=annual_series(
+                    spec, mech, working, shifts, ordinary, hewn=True
+                ),
                 ordinary=annual_series(spec, mech, wide, shifts, ordinary),
                 fast=annual_series(spec, mech, wide, shifts, fast),
                 hewn=annual_series(spec, mech, wide, shifts, fast, hewn=True),
@@ -473,22 +556,47 @@ def run(city, *, region=None):
     folder = sk.ROOT / "pipeline/cities" / city
     spec = load_yaml(sk.ROOT / "cities" / city / "city.yaml")
     s = Survey(spec, folder / "base")
-    info, _ = regional_grid(s, sk.DEFAULT_ESM, woodland=region or spec["woodland"]["region"])
+    info, _ = regional_grid(
+        s, sk.DEFAULT_ESM, woodland=region or spec["woodland"]["region"]
+    )
     mech = mill(s)
     flow = seasons(s, info, folder, mech)
-    g = gauges(s, info["area_km2"], flow, folder)
+    basin = json.loads((folder / "hinterland.json").read_text(encoding="utf8"))
+    g = gauges(s, info["area_km2"], flow, folder, basin)
     land = forest_map(s)
+    from engine.options import study_cases
+
+    stages = {}
+    for pop, (case, workers) in study_cases(spec).items():
+        e = case["enlargement"]
+        stages[pop] = dict(
+            residents=int(pop),
+            premises=e["target_households"],
+            workers=workers,
+            main=int(pop) in e["population_range"]["residents"],
+            **compare(case, mech, land, flow, g),
+        )
     data = dict(
         land=land,
         regional_info=info,
         gauges=g,
+        river=dict(
+            basin_km2=basin["needed_basin_km2"],
+            maine_water_days=basin["trials"]["wetter, Maine"]["mill_working_days"],
+        ),
         swift_shifts=flow["reference"]["mean_shifts"],
-        **compare(spec, mech, land, flow, g),
+        saw=saw(spec["woodland"]["saw"]),
+        stages=stages,
     )
     return s, data, folder
 
 
-def draw(s, data, folder):
+def chart_name(study, spec, pop):
+    lower, upper = spec["enlargement"]["population_range"]["residents"]
+    return f"{study}.png" if int(pop) == lower else f"{study}_{upper}.png"
+
+
+def draw(s, data, folder, filename="woodland.png"):
     from matplotlib.figure import Figure
     from matplotlib.colors import LightSource, LinearSegmentedColormap
     from matplotlib.patches import Rectangle
@@ -508,13 +616,13 @@ def draw(s, data, folder):
         )
 
     scenarios = data["scenarios"]
-    w = scenarios["working"]
+    w = scenarios["local"]
     wide = scenarios["wider"]
     note(0.045, 0.932, "Riverwood    /    Can the village export lumber?", 24, True)
     note(
         0.045,
         0.89,
-        "Annual trial for 74 residents     •     18 occupied properties     •     Local heat, repairs and building timber take priority",
+        f"Annual trial for {data['residents']} residents     •     {data['premises']} occupied properties     •     Local heat, repairs and building timber take priority",
         12,
     )
     note(0.045, 0.825, "01    Where timber might come from", 15, True)
@@ -644,10 +752,10 @@ def draw(s, data, folder):
         [
             (k, scenarios[v]["potential_boards_m3"], c)
             for k, v, c in [
-                ("C6   /   regular", "wider", green),
-                ("C6   /   faster", "fast", green),
-                ("C6   /   faster + lag", "stored", amber),
-                ("Maine   /   regular", "swift", blue),
+                ("Large   /   C6", "river_working", green),
+                ("Small   /   C6", "wider", blue),
+                ("Small   /   faster", "fast", amber),
+                ("Small   /   Maine", "swift", blue),
             ]
         ],
         w["local_boards_m3"],
@@ -660,12 +768,15 @@ def draw(s, data, folder):
         True,
     )
     note(
-        0.55, 0.153, "C6 is a small Swedish stream below a lake. The lag trial adds", 10
+        0.55,
+        0.153,
+        "Saw capacity before log limits. C6 supplies both river trials.",
+        10,
     )
     note(
         0.55,
         0.128,
-        "14 days of smoothing. Faster feed assumes twice the cutting rate.",
+        "Faster feed also assumes twice the handling rate.",
         10,
     )
     note(
@@ -675,7 +786,7 @@ def draw(s, data, folder):
         10,
         True,
     )
-    fig.savefig(folder / "woodland.png", dpi=117)
+    fig.savefig(folder / filename, dpi=117)
 
 
 if __name__ == "__main__":
@@ -683,5 +794,9 @@ if __name__ == "__main__":
     (out / "woodland.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
-    draw(survey, result, out)
+    for pop, row in result["stages"].items():
+        if row["main"]:
+            draw(
+                survey, {**result, **row}, out, chart_name("woodland", survey.spec, pop)
+            )
     print("Saved woodland and production trials in", out)

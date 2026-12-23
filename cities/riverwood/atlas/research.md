@@ -20,12 +20,12 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 ## Where our own work disagrees
 
 - **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 470 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
-- **The timber, labour and money budgets still use the small river.** So do [seasonal](../seasonal.md), [woodland](../woodland.md), [food](../food.md) and [livelihood](../livelihood.md). Treat their mill output as the cautious case.
+- **The budgets now use the large river** for 44 and 54 people ([one page](../budget.md)). More water did not help much, because the forest limits the mill. The spring and plot studies still use 74 people.
 - **Older studies say 34 or 74 people. Use 44 to 54, in 12 to 14 homes.** The user asked for a believable range on 22 December 2026. On screen, say "about fifty people".
   - *Lore:* people in the game call it a village, one of them a "miserable little village". Woodcutters settled it a few generations ago (RW-LORE-005). It should feel like a place where everyone knows everyone.
   - *Real world:* a hamlet was usually two to six farmsteads (RW-HIST-066). Twelve to fourteen homes is a small village.
-  - *Ground:* at 54 people, steady needs already take 84.67 of the 85.5 ha of forest the [occupation study](../options.md) lets the village work. That is the ceiling.
-  - Codex is redoing the budgets for this range.
+  - *Ground:* at 54 people, steady needs already take 83.4 of the 85.4 ha of forest the [occupation study](../options.md) lets the village work. That is the ceiling.
+  - *Money:* the village loses money at both sizes, and more at 54 ([budget](../budget.md)). Plan around 44 and treat 54 as the limit.
 - **The gates, roads and bridge** in [crossing](../crossing.md) and [roads](../roads.md) are a rough study.
 
 ## S1 · Land and water
@@ -54,6 +54,7 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 | How many can it hold? | [Options](../options.md), [field study](../fieldwork.md) | RW-REC-036. Older trials: RW-REC-002, RW-REC-023 |
 | What do they eat, and from where? | [Food](../food.md) | RW-HIST-028 to 034, RW-REC-012 |
 | How much firewood? | [Woodland](../woodland.md), [fuel review](../../../reviews/riverwood_fuel_woodland.md) | RW-HIST-001, RW-HIST-021 to 024, RW-REC-009 |
+| Can the village pay its way? | [Budget](../budget.md) | RW-REC-037, RW-HIST-041 |
 | How does the mill earn? | [Woodland](../woodland.md), [saw and forge review](../../../reviews/riverwood_saw_cycle_and_forge.md), [small streams review](../../../reviews/riverwood_small_catchment_and_saw.md) | RW-HIST-019, 025 and 026, RW-REC-010 |
 | What fills the year? | [Livelihood](../livelihood.md), [inn and outside work](../../../reviews/riverwood_inn_and_outside_work.md) | RW-HIST-036 to 044, RW-REC-015 |
 | What does the forge burn and make? | [Saw and forge review](../../../reviews/riverwood_saw_cycle_and_forge.md) | RW-HIST-023, 035 and 065 |
@@ -71,7 +72,7 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 ## S4 · Plots and buildings
 
-[Building language](language.md), RW-GAME-017, RW-GAME-018, RW-HIST-064, RW-HIST-065. Village shapes: RW-HIST-004 to 006. New plots tried so far: [field study](../fieldwork.md), RW-REC-027.
+[Building language](language.md), [where the thatch comes from](../food.md#where-would-the-thatch-come-from), RW-HIST-067, RW-HIST-068, RW-GAME-017, RW-GAME-018, RW-HIST-064, RW-HIST-065. Village shapes: RW-HIST-004 to 006. New plots tried so far: [field study](../fieldwork.md), RW-REC-027.
 
 ## S5 · Boundaries and gates
 

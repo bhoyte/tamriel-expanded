@@ -25,6 +25,78 @@ class OptionsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             opt.stage(self.spec, [1, 2, 3, 4, 5])
 
+    def test_main_range_has_its_own_labour_and_contracts(self):
+        trials = opt.study_cases(self.spec)
+        self.assertEqual(list(trials), ["44", "54", "34", "74"])
+        for pop, homes in [("44", 12), ("54", 14)]:
+            case, workers = trials[pop]
+            self.assertEqual(case["enlargement"]["target_households"], homes)
+            trade = case["provisioning"]["trade"]
+            self.assertEqual(trade["labour_equivalents"], workers)
+            self.assertEqual(
+                case["provisioning"]["tests"]["contract_lean"]["crew"], workers // 2
+            )
+            self.assertEqual(trade["timing"], "large_river")
+            self.assertLess(workers, 40)
+        self.assertEqual(self.spec["enlargement"]["target_population"], 74)
+
+    def test_pack_accounts_charge_hire_and_only_book_used_shifts(self):
+        monthly = [0, 0, 16, 18, 13, 19, 20, 21, 20, 19, 16, 16]
+        gauge = dict(mean=sum(monthly), shifts=[sum(monthly)], monthly_shifts=[monthly])
+        wood = dict(
+            gauges={"c6": {"large_river": gauge}},
+            saw=opt.woodland.saw(self.spec["woodland"]["saw"]),
+        )
+        mech = {"races": {"north": {"length_m": 603.153}}}
+        for pop in ("44", "54"):
+            spec, workers = opt.study_cases(self.spec)[pop]
+            prod = opt.production(spec, wood, mech, 85.5)
+            b = prod["scenarios"]["local"]
+            self.assertEqual(sum(prod["shifts"][0]), b["minimum_shifts"])
+            self.assertLess(b["used_shifts"], sum(monthly))
+            self.assertEqual(prod["ledger"][0]["unfilled"], 0)
+            self.assertEqual(prod["ledger"][0]["sold"], 0)
+
+            def replay(**kw):
+                return opt.balance(
+                    spec,
+                    workers,
+                    prod,
+                    {"ha": 20},
+                    0.307,
+                    "pack",
+                    {"run_m": 1581, "rest_count": 7},
+                    **kw,
+                )
+
+            good = replay()
+            lean = replay(food_case="contract_lean")
+            high = replay(high=True)
+            skilled = replay(high=True, craft=True)
+            self.assertEqual(skilled["min_paid"], high["min_paid"])
+            self.assertGreater(skilled["min_net_d"], high["min_net_d"])
+            self.assertLess(
+                replay(high=True, craft=True, food_case="contract_lean")["min_net_d"], 0
+            )
+            self.assertLess(
+                replay(high=True, dairy=True, food_case="contract_lean")["min_net_d"], 0
+            )
+            self.assertGreater(lean["sources"]["total_ha"], good["sources"]["total_ha"])
+            self.assertLess(lean["min_net_d"], good["min_net_d"])
+            self.assertTrue(good["turn"]["stock_ok"])
+            self.assertEqual(good["max_local_deficit"], 0)
+            self.assertAlmostEqual(
+                good["min_paid"] * good["wage_d"]
+                + sum(good["receipts_d"].values())
+                - good["bill_d"],
+                good["min_net_d"],
+            )
+            spec["access_options"]["routes"]["pack"]["carrier"]["hire_d"] = 0
+            self.assertAlmostEqual(
+                replay()["min_net_d"] - good["min_net_d"],
+                7 * good["turn"]["animal_days"] * 3.1,
+            )
+
     def test_subdivision_detects_between_station_peak(self):
         strip = np.array([[[0.0, 0.0]], [[2.0, 0.0]]])
         z = np.zeros((3, 4))

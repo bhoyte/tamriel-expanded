@@ -9,6 +9,7 @@ from engine.woodland import (
     sk,
     load_yaml,
     series,
+    river_calendar,
     patch_filter,
     annual_series,
     budget,
@@ -28,6 +29,29 @@ class WoodlandTests(unittest.TestCase):
         grid[0, 1] = True
         self.assertEqual(patch_filter(grid, 0.1, 0.25).sum(), 3)
 
+    def test_river_water_is_only_an_upper_bound(self):
+        import datetime as dt
+        from unittest.mock import patch
+
+        dates = [dt.date(2019, 1, 1) + dt.timedelta(days=i) for i in range(365)]
+        q = np.arange(1, 366, dtype=float)
+        ref = dict(days=365, mean_m3s=183, mill_working_days=272 * 365.25 / 365)
+        basin = dict(
+            trials={"colder, Krycklan c6": ref}, needed_basin_km2=1, lake_km2=1
+        )
+        with patch("engine.hinterland.lake", return_value=q):
+            cal = river_calendar(self.spec, basin, "c6", dates, q)
+            self.assertLess(cal["mean"], cal["mean_water_days"])
+            self.assertEqual(cal["monthly_shifts"][0][0], 0)
+            self.assertEqual(cal["monthly_shifts"][0][4], 19)
+            self.spec["livelihood"]["calendar"]["mill_crew"] = 100
+            self.assertEqual(
+                river_calendar(self.spec, basin, "c6", dates, q)["mean"], 0
+            )
+            ref["days"] = 364
+            with self.assertRaisesRegex(ValueError, "Stale"):
+                river_calendar(self.spec, basin, "c6", dates, q)
+
     def test_incomplete_stream(self):
         with TemporaryDirectory() as directory:
             f = Path(directory) / "stream.dat"
@@ -40,6 +64,21 @@ class WoodlandTests(unittest.TestCase):
             saw({**self.cfg, "kerf_m": 0.02})
         with self.assertRaises(ValueError):
             saw({**self.cfg, "usable_offcut_share_of_log": 0.7})
+
+    def test_only_the_flume_is_renewed(self):
+        r = budget(self.spec, self.mech, 142, 44, hewn=True)
+        self.assertAlmostEqual(r["works_initial_sawn_m3"], 603.153 * 1.45 * 0.04 * 2)
+        self.assertAlmostEqual(
+            r["works_annual_sawn_m3"], r["works_initial_sawn_m3"] / 20
+        )
+        self.assertIsNone(r["stone_bridge_upkeep_d_year"])
+        self.assertEqual(r["optional_gates_m3"], 390)
+        self.spec["woodland"]["demand"]["optional_gates_m3"] = 0
+        self.spec["hydrology"]["bridge"]["opening_m"] *= 2
+        self.assertEqual(
+            budget(self.spec, self.mech, 142, 44, hewn=True),
+            {**r, "optional_gates_m3": 0},
+        )
 
     def test_no_wood_or_no_water(self):
         for area, shifts in [(0, 200), (80, 200), (150, 0)]:
@@ -79,16 +118,17 @@ class WoodlandTests(unittest.TestCase):
             hewn=True,
             fixed_handling=True,
         )
-        self.assertEqual(fixed["export_m3"], 0)
-        self.assertGreater(fixed["minimum_shifts"], 44)
+        fast = budget(self.spec, self.mech, 142, 44, feed=self.fast, hewn=True)
+        self.assertLess(fixed["export_m3"], fast["export_m3"])
+        self.assertGreater(fixed["minimum_shifts"], fast["minimum_shifts"])
 
     def test_lean_years_consume_previous_surplus(self):
         r = annual_series(
             self.spec, self.mech, 142, [55, 36, 61, 18, 28, 66], self.fast, hewn=True
         )
         self.assertEqual(r["years_surplus"], 4)
-        self.assertAlmostEqual(r["largest_drawdown_m3"], 8.499456)
-        self.assertAlmostEqual(r["banked_export_m3_year"], 3.571904)
+        self.assertAlmostEqual(r["largest_drawdown_m3"], 5.666304)
+        self.assertAlmostEqual(r["banked_export_m3_year"], 4.775232)
         stock = 0
         for row in r["start_empty"]:
             self.assertEqual(

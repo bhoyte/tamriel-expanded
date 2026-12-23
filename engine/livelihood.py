@@ -88,8 +88,11 @@ def sources(spec, row, land):
     a = spec["livelihood"]["produce"]
     p = spec["provisioning"]
 
+    harvest = row["harvest"]
+
     # Gross sold fractions include seed in the denominator. Do not deduct it twice.
     def market_yield(gross, seed, sold):
+        gross *= harvest
         return min(gross - seed, gross * sold)
 
     wheat = market_yield(
@@ -99,12 +102,15 @@ def sources(spec, row, land):
         a["oats_gross_kg_ha"], a["oats_seed_kg_ha"], a["oats_gross_sold"]
     )
     pulse = (
-        a["pulse_net_hl_ha"]
+        harvest
+        * a["pulse_net_hl_ha"]
         * 100
         / a["bushel_l"]
         * p["traffic"]["peas_bushel_kg"]
         * a["pulse_net_sold"]
     )
+    if min(wheat, oats, pulse) <= 0:
+        return None
     kg = row["kg"]
     arable = dict(
         wheat=row["wheat_equivalent_kg"] / wheat,
@@ -113,9 +119,9 @@ def sources(spec, row, land):
     )
     rotation = sum(arable.values()) / p["land"]["cropped_share"]
     other = dict(
-        hay=kg["hay"] / (a["hay_kg_ha"] * a["hay_sold"]),
+        hay=kg["hay"] / (harvest * a["hay_kg_ha"] * a["hay_sold"]),
         vegetables=kg["vegetables"]
-        / (p["land"]["vegetable_kg_ha"] * a["vegetable_sold"]),
+        / (harvest * p["land"]["vegetable_kg_ha"] * a["vegetable_sold"]),
     )
     total = rotation + sum(other.values())
     cows = {
@@ -214,7 +220,7 @@ def allocate(
     cfg = spec["livelihood"]["calendar"]
     p = spec["provisioning"]
     trade = p["trade"]
-    people = sum(cfg["equivalents"]) if workers is None else workers
+    people = trade["labour_equivalents"] if workers is None else workers
     if not 0 < people <= spec["enlargement"]["target_population"]:
         raise ValueError("Invalid labour pool")
     hours = trade["hours_per_day"]
@@ -222,7 +228,7 @@ def allocate(
     if sum(roster) != trade["working_days"] or sum(cfg["winter_wood_pct"]) != 100:
         raise ValueError("Check roster and harvest calendar")
     saw = spec["woodland"]["saw"]
-    hewn = wood["scenarios"]["hewn"]
+    hewn = wood["scenarios"][trade["production"]]
     log = wood["saw"]["log_m3"]
     stem = (
         hewn["fire_m3"]
@@ -240,7 +246,11 @@ def allocate(
     loads = np.array(ship["orders"]) * row["lot"]["loads"]
     if "monthly_arrivals" in ship:
         actual = np.asarray(ship["monthly_arrivals"])
-        if actual.shape != loads.shape or actual.sum() != loads.sum() or (actual < 0).any():
+        if (
+            actual.shape != loads.shape
+            or actual.sum() != loads.sum()
+            or (actual < 0).any()
+        ):
             raise ValueError("Arrival calendar changed total loads")
         loads = actual
     forge = spec["woodland"]["demand"]["forge_days"]
@@ -353,8 +363,7 @@ def compare(spec, wood, land, garden):
     first = spec["woodland"]["gauges"][g][1]
     shifts = wood["gauges"][g][t]["monthly_shifts"]
     stream = wood["annual"][g][t][trade["production"]]["start_empty"]
-    if sum(cal["equivalents"]) != trade["labour_equivalents"]:
-        raise ValueError("Roster differs from food trial")
+    shifts = woodland.scheduled_shifts(shifts, stream)
     cases = {}
     for name, options in cfg["tests"].items():
         settings = {**p["tests"].get(options["food"], {})}
@@ -412,12 +421,12 @@ def compare(spec, wood, land, garden):
             receipts=row["receipts_d"],
             delivery=ship,
             years=records,
-            source=sources(scenario, row, land) if "harvest" not in settings else None,
+            source=sources(scenario, row, land),
         )
     return cases
 
 
-def draw(s, data, folder):
+def draw(s, data, folder, filename):
     from matplotlib.figure import Figure
     from matplotlib.colors import LightSource
     from matplotlib.patches import Circle
@@ -451,7 +460,7 @@ def draw(s, data, folder):
     note(
         0.055,
         0.892,
-        f"{s.spec['enlargement']['target_population']} residents    /    Busy inn, two-penny stable fee    /    {r['year']} flow replay    /    No board sales credited",
+        f"{data['residents']} residents    /    Busy inn, two-penny stable fee    /    {r['year']} flow replay    /    No board sales credited",
         12,
     )
     note(0.055, 0.827, "Where the work falls", 15, bold=True)
@@ -585,7 +594,7 @@ def draw(s, data, folder):
         9.2,
         amber,
     )
-    fig.savefig(folder / "livelihood.png")
+    fig.savefig(folder / filename)
 
 
 def run(city):
@@ -594,15 +603,24 @@ def run(city):
     s, wood, _ = woodland.run(city, region=spec["livelihood"]["region"])
     gardens = food.farmland(s)
     land = network(s)
-    cases = compare(spec, wood, land, gardens["garden_ha"])
-    data = dict(land=land, gardens=gardens, cases=cases)
+    from engine.options import study_cases
+
+    data = dict(land=land, gardens=gardens, stages={})
+    for pop, (case, workers) in study_cases(spec).items():
+        trial = wood["stages"][pop]
+        cases = compare(
+            case, {**trial, "gauges": wood["gauges"]}, land, gardens["garden_ha"]
+        )
+        row = dict(residents=int(pop), main=trial["main"], workers=workers, cases=cases)
+        data["stages"][pop] = row
+        if row["main"]:
+            draw(
+                s, {**data, **row}, folder, woodland.chart_name("livelihood", spec, pop)
+            )
+        print(pop, workers, cases["seasonal"]["need_days"])
     (folder / "livelihood.json").write_text(
         json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
-    draw(s, data, folder)
-    for k, c in cases.items():
-        r = c["years"][0]
-        print(k, r["total_paid"], c["need_days"], round(r["net_d"]), r["unused_days"])
     return data
 
 

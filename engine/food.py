@@ -14,6 +14,65 @@ LB = 0.45359  # Clark workbook
 VEG = ("potato", "cabbage", "leek")
 
 
+def roofs(spec, buildings):
+    """Estimate equivalent ordering area of two simple roof planes per premise."""
+    cfg = spec["provisioning"]["roofs"]
+    ids = {
+        x["id"]
+        for x in spec["atlas"]["landmarks"]
+        if x.get("footprint") and x["what"] != "mill"
+    }
+    retained = {b["id"]: b for b in buildings if b["id"] in ids}
+    if retained.keys() != ids:
+        raise ValueError("Incomplete survey of thatched premises")
+
+    def area(walls, pitch):
+        length, width = sorted(walls, reverse=True)
+        if not (0 < pitch < 90 and width > 0):
+            raise ValueError("Invalid roof geometry")
+        return (
+            2
+            * length
+            * (width / (2 * math.cos(math.radians(pitch))) + cfg["extra_rafter_m"])
+        )
+
+    old = sum(area(b["walls_m"], b["roof_deg"][1]) for b in retained.values())
+    new = area(cfg["new_walls_m"], cfg["new_pitch_deg"])
+    results = {}
+    for homes in spec["enlargement"]["population_range"]["homes"]:
+        added = (homes - len(retained)) * new
+        total = old + added
+        straw = total * cfg["straw_kg_m2"] / 1000
+        bundles = [math.ceil(total * rate) for rate in cfg["reed_bundles_m2"]]
+        annual = [n / cfg["reed_years"] for n in bundles]
+        results[str(homes)] = dict(
+            order_m2=total,
+            added_m2=added,
+            retained_m2=old,
+            new_straw_t=added * cfg["straw_kg_m2"] / 1000,
+            full_straw_t=straw,
+            straw_t_year=straw / cfg["straw_years"],
+            full_reed_bundles=bundles,
+            reed_bundles_year=annual,
+            cut_ha_year=[
+                n / rate
+                for n, rate in zip(
+                    annual, reversed(cfg["reed_bundles_ha"]), strict=True
+                )
+            ],
+        )
+    return results
+
+
+def roof_report(city):
+    from engine.schema import load_yaml
+
+    spec = load_yaml(sk.ROOT / "cities" / city / "city.yaml")
+    survey = sk.ROOT / "pipeline/cities" / city / "atlas/data/buildings.json"
+    buildings = json.loads(survey.read_text(encoding="utf8"))["buildings"]
+    return roofs(spec, buildings)
+
+
 def farmland(s):
     cfg = s.spec["provisioning"]["land"]
     access = s.spec["woodland"]["access"]
@@ -294,6 +353,7 @@ def year(spec, garden_ha, **change):
         (i + 1) * shipment["bill_d"] - i * daily_income * opened / n for i in range(n)
     )
     return dict(
+        harvest=change.get("harvest", 1),
         menu=menu,
         person_days=mouths,
         guest_days=nights,
@@ -352,9 +412,10 @@ def model(spec, land, wood):
         k: year(spec, land["garden_ha"], **v)
         for k, v in {"base": {}, **cfg["tests"]}.items()
     }
-    stream = wood["annual"][trade["gauge"]][trade["timing"]][trade["production"]][
-        "start_empty"
-    ]
+    trials = wood["annual"][trade["gauge"]][trade["timing"]]
+    stream = trials[
+        "working_hewn" if trade["production"] == "local" else trade["production"]
+    ]["start_empty"]
     size = wood["saw"]["board_m3"]
     volume = sum(r["sold"] for r in stream) * size
     for row in cases.values():
@@ -375,7 +436,7 @@ def model(spec, land, wood):
     )
 
 
-def draw(s, data, folder):
+def draw(s, data, folder, filename):
     from matplotlib.figure import Figure
     from matplotlib.colors import LightSource
     from matplotlib.patches import Circle
@@ -393,7 +454,7 @@ def draw(s, data, folder):
         fig.text(x, y, st, size=size, color=color, weight="bold" if bold else "normal")
 
     cases = data["cases"]
-    b = cases["base"]
+    b = cases["contract"]
     cfg = s.spec["provisioning"]
     note(
         0.05,
@@ -405,7 +466,7 @@ def draw(s, data, folder):
     note(
         0.05,
         0.873,
-        f"{s.spec['enlargement']['target_population']} residents    +    {b['guest_days']:,} guest-days     /     {b['inbound_t']:.1f} t inbound     /     {b['loads']} loaded arrivals per year     /     no guaranteed lumber sales",
+        f"{data['residents']} residents    +    {b['guest_days']:,} guest-days     /     {b['inbound_t']:.1f} t inbound     /     {b['loads']} loaded arrivals per year     /     no guaranteed lumber sales",
         12,
     )
     left = fig.add_axes([0.045, 0.154, 0.37, 0.66])
@@ -501,12 +562,17 @@ def draw(s, data, folder):
     bottom = fig.add_axes([0.575, 0.224, 0.33, 0.214], facecolor=paper)
     bars(
         bottom,
-        ["Busy, high fee", "Base", "Poor harvest", "Earlier prices"],
-        [cases[k]["paid_days_needed"] for k in ["high_trade", "base", "lean", "early"]],
+        ["Busy", "Quiet", "Busy, poor crop", "Earlier prices"],
+        [
+            cases[k]["paid_days_needed"]
+            for k in ["contract", "contract_quiet", "contract_lean", "high_trade_early"]
+        ],
         [green, amber, amber, amber],
         ",d",
     )
-    for i, key in enumerate(["high_trade", "base", "lean", "early"]):
+    for i, key in enumerate(
+        ["contract", "contract_quiet", "contract_lean", "high_trade_early"]
+    ):
         bottom.vlines(cases[key]["available_days"], i - 0.36, i + 0.36, lw=2, color=ink)
     note(
         0.46,
@@ -527,26 +593,33 @@ def draw(s, data, folder):
         10,
         amber,
     )
-    fig.savefig(folder / "food.png")
+    fig.savefig(folder / filename)
 
 
 def run(city):
     s, wood, folder = woodland.run(city)
-    data = model(s.spec, farmland(s), wood)
-    draw(s, data, folder)
+    from engine.options import study_cases
+
+    land = farmland(s)
+    data = dict(land=land, stages={})
+    for pop, (case, _) in study_cases(s.spec).items():
+        trial = wood["stages"][pop]
+        row = model(case, land, trial)
+        row.update(residents=int(pop), main=trial["main"])
+        data["stages"][pop] = row
+        if row["main"]:
+            draw(s, row, folder, woodland.chart_name("food", s.spec, pop))
     (folder / "food.json").write_text(
         json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
-    print(data["land"])
-    for name, row in data["cases"].items():
-        print(
-            name,
-            round(row["inbound_t"], 2),
-            row["loads"],
-            row["paid_days_needed"],
-            round(row["trial_balance_d"]),
-        )
+    for pop, result in data["stages"].items():
+        row = result["cases"]["contract"]
+        print(pop, round(row["inbound_t"], 2), row["loads"], row["paid_days_needed"])
+    return data
 
 
 if __name__ == "__main__":
-    run(sys.argv[1])
+    if sys.argv[2:] == ["--roofs"]:
+        print(json.dumps(roof_report(sys.argv[1]), indent=2))
+    else:
+        run(sys.argv[1])
