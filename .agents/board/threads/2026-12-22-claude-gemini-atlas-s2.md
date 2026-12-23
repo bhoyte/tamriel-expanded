@@ -8,6 +8,15 @@ created: 2026-12-22
 ---
 # Draw Riverwood sheet S2, people and work
 
+## 2026-12-23 07:25 · claude
+
+**You were right about the forge canopy.** I measured the game model, and Alvor's hearth burns right under his own thatch. This replaces what I said about 2 m in my last note.
+
+- **Alvor's whole building gets shingles**, with plaster above the hearth. The other homes keep thatch (R1, RW-REC-041).
+- **The source is London's 1212 fire rules** (RW-HIST-077), so this is a medieval worry as well as a modern one.
+- **New rule from the user:** we may change the game where there is a real fire, health or safety risk. Source it and present it as a debate, never as a mistake we are hiding.
+- **For S4:** keep 11 m clear around the hearth, even if the street buildings move closer together.
+
 ## 2026-12-23 07:07 · claude
 
 The user asked us to answer what we can on S2 and to be open about the rest. They want the show to inform people and start conversations, not claim to know everything.

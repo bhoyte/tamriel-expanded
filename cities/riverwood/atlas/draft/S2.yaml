@@ -36,7 +36,7 @@ items:
   - id: S2-home-alvor
     name: Alvor's house and forge
     job: 3 residents (1 child) — village smithy, axes and sawmill blade repairs
-    why: Paired directly with the sawmill and road (180 forge d/yr; 60 paid outside repairs = 274d; 250 kg iron, 26.6 m³ wood → 7.9 m³ charcoal/yr). S1 land facts — 1.9 m flood margin (wetted at +2 m), 0.3 h midwinter sun (0 dark d/yr at 45° N); the hearth is 46 m from Sven's thatch but only about 2 m from Alvor's own
+    why: Paired directly with the sawmill and road (180 forge d/yr; 60 paid outside repairs = 274d; 250 kg iron, 26.6 m³ wood → 7.9 m³ charcoal/yr). S1 land facts — 1.9 m flood margin (wetted at +2 m), 0.3 h midwinter sun (0 dark d/yr at 45° N); the hearth burns under Alvor's own thatch, so this roof changes to shingles
     basis: game
     game_ref: "00018FE2"
     at_m: [689.14, -1467.84]
@@ -216,12 +216,12 @@ items:
     next: Say openly that the loss is our estimate and leaves out lumber sales
 
   - id: S2-forge-clear
-    name: Clear ground around the forge
-    job: Keeps thatch, hay and firewood away from sparks
-    why: A modern rule moves anything that burns at least 10.7 m from work that throws sparks. At our scale the hearth is 46 m from the nearest neighbour, so the village is laid out well. Alvor's own thatched house is only about 2 m away
+    name: A safer roof for the forge
+    job: Changes one roof from the game and keeps hay and firewood away from sparks
+    why: In the game Alvor's hearth burns under boards and thatch. That was a known danger long ago. After the fire of 1212, London banned new thatch, allowed shingles and had old bakehouses and brewhouses plastered inside and out. So Alvor's building gets a shingle roof, with plaster under it above the hearth. Shingles still burn, but they were an accepted choice. The other homes keep their thatch
     basis: calculated
-    sources: ["RW-HIST-071", "RW-HIST-072", "RW-HIST-065", "RW-REC-040", "engine/unknowns.py"]
-    next: S4 keeps new homes, hay and firewood at least 11 m from the hearth and more where there is room
+    sources: ["RW-GAME-021", "RW-HIST-077", "RW-HIST-071", "RW-HIST-072", "RW-REC-041", "engine/unknowns.py"]
+    next: S4 draws the new roof and keeps homes, hay and big firewood stacks at least 11 m from the hearth, even if other buildings move closer together
 
   - id: S2-winter-spoilage
     name: Winter spoilage
@@ -252,12 +252,12 @@ items:
 # What we are not sure about. Numbers in braces come from unknowns.json.
 # sure: likely, rough or open. ask: a question to put to viewers.
 unknowns:
-  - title: "How close is too close to a forge?"
+  - title: "Should a forge have a thatched roof?"
     item: S2-forge-clear
     sure: likely
-    answer: "Keep anything that burns at least {forge_clear} m from the hearth. Neighbours are fine at {neighbour} m or more. Alvor's own thatched house is about {own_roof} m away."
-    limit: "The distance is a modern rule for welding sparks, not a medieval one."
-    ask: "Would you sleep under thatch two metres from a working forge?"
+    answer: "No. In the game Alvor's hearth burns right under thatch. We give his building shingles from the village mill, with plaster above the hearth. Hay and firewood stay {forge_clear} m away. Other homes keep their thatch."
+    limit: "London allowed shingles in 1212, but they still burn. The {forge_clear} m is a modern rule for welding sparks."
+    ask: "Keep Alvor's thatch because it is lore, or change it so he survives the night?"
   - title: "How much food spoils over winter?"
     item: S2-winter-spoilage
     sure: rough
@@ -365,7 +365,7 @@ neighbours:
       why: "Grinding (~618 d/yr) and tending greens happen daily in small bursts between domestic chores."
   apart:
     - pair: "Forge hearth & sparks ✕ Thatch, hay & firewood"
-      why: "Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own is about 2 m away, so that corner needs shingles or stone."
+      why: "Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own thatch hangs over it, so his building changes to shingles."
     - pair: "Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood"
       why: "Dry loose hay and 199 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart."
     - pair: "Stables, manure & forge quench ✕ Bucket-fill 000AAA10"

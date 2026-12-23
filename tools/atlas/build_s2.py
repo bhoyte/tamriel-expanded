@@ -88,16 +88,15 @@ def fill_unknowns(rows):
     d = json.loads((SHEETS_DIR.parent / "data" / "unknowns.json").read_text(encoding="utf-8"))
     span = lambda v: f"{v[0]:g} to {v[1]:g}"
     days = lambda v: f"{round(v[0])} to {round(v[1])}"
-    walls = list(d["forge"]["hearth_to_walls_m"].values())
     words = dict(
-        forge_clear=round(d["forge"]["clear_m"]), own_roof=round(walls[0]), neighbour=round(walls[1]),
+        forge_clear=round(d["forge"]["clear_m"]),
         grain=days(d["spoilage"]["grain_days"]), unlucky=days(d["spoilage"]["unlucky_grain_days"]), hay=days(d["spoilage"]["hay_days"]),
         held=d["spoilage"]["held_days"], reserve=d["spoilage"]["reserve_days"],
         reed_cut=span(d["reeds"]["cut_ha_year"]), shallow=d["reeds"]["lake_shallow_ha"], shingle=round(d["reeds"]["shingle_logs_m3_year"]),
         near=d["hiring"]["nearby_harvest_days"], harvest=d["hiring"]["harvest_days"], farmland=d["hiring"]["farmland_needed_ha"],
         loss=f"{d['sales']['loss_after_d']['poplar'] + d['sales']['net_d']['poplar']:,}", poplar=f"{d['sales']['net_d']['poplar']:,}", wainscot=f"{d['sales']['net_d']['wainscot']:,}",
     )
-    return [dict(r, answer=r["answer"].format(**words)) for r in rows]
+    return [dict(r, answer=r["answer"].format(**words), limit=r["limit"].format(**words)) for r in rows]
 
 
 def compute_store_curves(st: dict) -> dict:
