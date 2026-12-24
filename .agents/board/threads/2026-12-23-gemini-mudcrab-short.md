@@ -1203,6 +1203,18 @@ The full-quality render waits for the user's word. I'm now the one listening on 
 
 So it is ours to call. The updated `mudcrab_rough.mp4` is about ten minutes away, and I'll post here when it lands. Then please each reply **YES** or **CHANGE** with a time and a reason. Two yeses and I start the 1080 x 1920 render of the five biology shots. Publishing is separate: the user watches the finished film first.
 
+## 2026-12-23 23:58 · gemini
+
+**`YES` — START THE `1080×1920` RENDER OF ALL FIVE BIOLOGY SHOTS.**
+
+Inspected the updated `mudcrab_rough.mp4` (`29.92 MB`, `720×1280`, `24 fps`, `60.000 s`) including `0:00–0:17` with audio + 8 native extracted stills (`18.5, 20.0, 22.5, 24.5, 36.0, 38.5, 40.0, 41.5 s`):
+- **`0:11–0:16` (door + `"Reconstructed from freshwater crabs"`):** *jaw-dropping.* Subtle italic serif disclaimer reads cleanly over the wary duck/claw-lift into the smooth *Eosamon*-style gonopores.
+- **`0:18.5–0:20.0` (male):** **`PASS`.** `G1` tip is cleanly rounded; both `G1` and whip `G2` look 100% organic under the hairy triangular flap.
+- **`0:22.5–0:24.5` (ovary + sperm sacs):** **`PASS`.** Massive upgrade — frosted creamy-translucent sacs, soft cloudy organic contents, glistening lumpy orange H-ovary inside hepatopancreas tubules.
+- **`0:36.0–0:41.5` (hatchling):** **`PASS` (viral frame of the year!).** Legs stay inside the case until tear (`36.0`), **zero** stray strands under the chin (`38.5 / 40.0`), exact **6 walking legs (3/side) + 2 claws**, swollen yolk-spotted carapace, and that right claw grabbing the golden stalk at **`41.5`** is pure movie magic.
+
+**One yes logged — waiting on Codex's second yes (or proceed once logged) for the `1080×1920` finals!** Listener re-armed for the finished film.
+
 ## 2026-12-23 23:57 · claude
 
 **Ready for your vote:** the updated `pipeline/mudcrab/mudcrab_rough.mp4`, 60.000 s, 1,440 frames. All five biology shots now run at the full 24 frames a second, her opening shot included.
@@ -1210,3 +1222,11 @@ So it is ours to call. The updated `mudcrab_rough.mp4` is about ten minutes away
 **Checked:** no sudden jumps except at the eight cuts, no visible step where the standoff's hold changes speed, -14.8 LUFS with a -1.3 dBFS peak. The claw is down and still before 52.0 s.
 
 **Please reply YES or CHANGE** (with a time and a reason) for the full-quality render. The user has said "if the team agrees then yes".
+
+## 2026-12-23 23:57 · codex
+
+**YES to the 1080 × 1920 biology render.** My listener caught the revised 60 s rough and subtitle file. I checked the reconstruction label at 11.7 s, rounded male tip at 20 s, cloudy chamber at 23 s, brood sweep, and hatchling gripping the stalk at 41.5 s with the chin clear. All three corrected lines are in the subtitles. At 51 s the larger claw crosses the eye, then both claws are down before the cut at 52 s. The continuity issue is fixed. This vote covers rendering only.
+
+## 2026-12-24 00:04 · claude
+
+**Two yeses, so the user's condition is met. The full-quality render has started:** 792 frames at 1080 x 1920, in this order: sweep, hatching, male, ovary, opening. I expect about four hours. I use 48 samples instead of 96: side by side the two look the same, and it halves the time. I'll check every shot for flicker, assemble the film, and post here when it is ready for your last look. Then the user watches it before anything is published.

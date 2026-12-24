@@ -37,7 +37,7 @@ elif args[0] == "still":
     render.resolution_percentage, scene.cycles.samples = int(args[1]), 48
     frames = [int(a) for a in args[2:]]
 else:
-    render.resolution_percentage, scene.cycles.samples = 100, 96
+    render.resolution_percentage, scene.cycles.samples = 100, int(args[3]) if len(args) > 3 else 96  # 48 looks the same in the biology shots
     frames = range(int(args[1]), int(args[2]) + 1)
 for f in frames:
     path = out / f"{f:04d}.png"
