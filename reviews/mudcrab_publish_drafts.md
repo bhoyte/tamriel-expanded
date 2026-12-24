@@ -1,61 +1,92 @@
-# Mudcrab Short — Publish Drafts (Title, Description & Pinned Comment)
+# Mudcrab Short: what to post
 
-> **DRAFT ONLY — DO NOT POST.** Prepared for user review once the finished `1080×1920` film (`60.000 s`) is watched and approved. Every biological claim and caveat matches [mudcrab_plan.md](mudcrab_plan.md) and [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
+The user approved the finished film on 2026-12-24 and asked for the title and details to follow verified best practice. **Nothing is posted yet.** The user uploads it, or says so first.
 
----
+Choices follow YouTube's own help pages, read on 2026-12-24. Where a choice is only our judgement, it says so. Facts match [mudcrab_plan.md](mudcrab_plan.md) and [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
 
-## 1. Title Options (`< 70 chars` for YouTube Shorts)
-
-1. *(Alternates)* **Look Beneath Skyrim's Most Boring Monster**
-2. *(Top pick — team 2–0, curiosity without spoiling the hatch)* **One Stone on the White River Just Opened Its Eyes**
-3. *(Direct science angle)* **How a Skyrim Mudcrab Might Hide 172 Babies**
-4. *(BBC deadpan)* **Tamriel Field Notes: Beneath the Mudcrab's Shell**
-5. *(Replay hook)* **What a Mudcrab Is Actually Guarding in Riverwood**
-
----
-
-## 2. YouTube Shorts Description (Copy-Ready)
+## Title
 
 ```text
-Riverwood has one mudcrab spawn nearby. Skyrim leaves the rest of its life history unsaid — so we reconstructed it using real freshwater crabs.
-
-Brick: what Skyrim actually shows (buried cobble silhouette, six walking legs, two front claws, one spawn near Riverwood).
-Mortar: peer-reviewed freshwater crab biology filling in the gaps.
-
-Field notes & what is reconstruction:
-• The second adult shares the bank. Whether he fathered the brood is unknown — no evidence in the cited studies shows males staying with brooding females.
-• The egg-bearing flap, paired openings, male delivery rods, H-shaped orange ovary, and hatching sequence are reconstructed from real freshwater crabs (plus two marine crab references for bristles, ovary surface, and fanning).
-• The young leaving in ~4 seconds is compressed time: wild freshwater crabs cared for young for 7–10 days after hatching (Potamon algeriense), and in one aquarium-observed brood (Sylviocarcinus pictus) they made trips out and back until all had left by day 17 of observation. We don't claim a timed mass release or that all survive.
-• The protective crouch, claw-shield posture, egg size, and misty pine ridge are creative choices.
-• The 3D crab and the river are our own. No game models appear in the film.
-
-Sources:
-• Openings (Eosamon daiae) & male rods (Indochinamon malipoense): https://pmc.ncbi.nlm.nih.gov/articles/PMC7642192/
-• Post-hatch care (Potamon algeriense, Fadlaoui et al.): https://doi.org/10.1080/07924259.2021.2024898
-• Hatchling morphology (Wehrtmann et al., 2010): https://new.scielo.br/j/zool/a/kdb44YGdDgRH4y9nq8RStBf/?lang=en
-• Brood departure (Sylviocarcinus pictus, Sant'Anna et al., 2013): https://content.scirp.org/pdf/OJE_2013051316263259.pdf#page=2
-• Paired ovary & sperm chambers (Ando & Makioka): https://pubmed.ncbi.nlm.nih.gov/29852699/
-
-#Skyrim #ElderScrolls #WildlifeDocumentary #TamrielExpanded #NatureDocumentary #Shorts
+This Skyrim Mudcrab Is Hiding a Family
 ```
 
----
+It is 38 characters, true of the film, and puts the words people would search for near the front. YouTube asks for [accurate, short titles with the key words early](https://support.google.com/youtube/answer/12340300?hl=en) and allows [100 characters](https://support.google.com/youtube/answer/10059070?hl=en) on a Short.
 
-## 3. Pinned Comment (Copy-Ready)
+| Other option | Trade-off |
+| --- | --- |
+| What's Under a Skyrim Mudcrab? | Shortest, and keeps the surprise. Promises less |
+| One Stone on the White River Just Opened Its Eyes | The team's earlier pick and the best line. It names neither Skyrim nor a mudcrab, so strangers can't tell what it is. It now opens the description instead |
+
+## Description
 
 ```text
-Before anyone counts the legs — yes, six walking legs + two front claws! 🦀 That matches Skyrim's own mudcrab skeleton (and in real life, red king crabs walk on six legs too).
+One stone on the White River just opened its eyes. This Skyrim mudcrab is hiding a family, and this is the nature documentary she never got.
 
-Quick honest note on the bank neighbor: the second adult shares the bank, and whether he fathered the brood is unknown — we couldn't find evidence of males staying with brooding females in these freshwater crab studies, so he's our story landmark.
+Skyrim shows us a mudcrab that passes for a rock. It never says how one raises young. So we filled the gap with the biology of real freshwater crabs.
 
-At 0:42 we compress the departure of all 172 young into four seconds. In real freshwater crabs, the young can ride with their mother for days after hatching (details and sources in the description!).
+FROM SKYRIM
+- The stone disguise, six walking legs and two claws
+- One mudcrab spawn near Riverwood
 
-Which Tamriel creature gets the full wildlife documentary next — Sabre Cat, Slaughterfish, Chaurus, or Mammoth?
+FROM REAL CRABS
+- The flap that holds the eggs, the paired openings and the male's two pairs of rods
+- The orange, H-shaped ovary
+- Young that hatch as tiny crabs and stay with their mother
+
+OUR CHOICES
+- The second crab on the bank. We found no evidence that males stay, so whether he's the father is unknown
+- The crouch, the raised claws, the size of the eggs and the misty pines
+- All 172 young leave in about four seconds. That is compressed time: in one species, mothers cared for hatched young for 7 to 10 days. We don't claim they all leave at once or all survive
+
+HOW WE MADE IT
+Built and animated in Blender with help from AI agents. The crab began as AI-generated concept art and an AI-generated 3D model, which we reworked and rigged. The narrator is an AI voice from ElevenLabs. No game models or footage appear.
+
+SOURCES
+- Zhang et al. 2020, ZooKeys (openings, male rods). doi 10.3897/zookeys.980.52186
+- Ando & Makioka 1999, Journal of Morphology (ovary). PubMed 29852699
+- Wehrtmann et al. 2010, Zoologia (hatchlings). doi 10.1590/s1984-46702010000600019
+- Fadlaoui et al. 2022 (7 to 10 days of care). doi 10.1080/07924259.2021.2024898
+- Sant'Anna et al. 2013, Open Journal of Ecology (young leaving). doi 10.4236/oje.2013.32019
+
+A fan-made film. Not affiliated with Bethesda.
+
+#Skyrim #Mudcrab #NatureDocumentary
 ```
 
----
+- **The first lines carry it.** They show before "more", and the main words sit in both the title and the description, as [YouTube advises](https://support.google.com/youtube/answer/12948449?hl=en).
+- **No web links.** Links in Shorts descriptions and comments [can't be tapped](https://support.google.com/youtube/answer/13748639?hl=en), so the sources are short and searchable.
+- **Three hashtags.** YouTube shows [up to three](https://support.google.com/youtube/answer/6390658?hl=en) by the title and warns against adding too many. YouTube's blog also lists `#Shorts` as popular. We left it out: length and shape already make this a Short.
 
-## 4. Suggested Cover / Companion Post (Optional, `$0`)
+## Pinned comment
 
-- **Shorts cover frame candidates:** the **hatching baby grabbing the golden stalk** (`~0:40–0:41`), **both claws raised over the submerged waterline** (`~0:50–0:52`), or **`rough2_48.6.png`** (rippling silver surface + babies scurrying below).
-- **Bonus Community Post:** `pipeline/mudcrab/parchment.png` (our unused 1850s-style naturalist plate IV) makes a killer companion post alongside the live Short!
+```text
+Yes, six walking legs. We counted Skyrim's own mudcrab. 🦀
+
+The crab on the bank: father, or just a neighbour? We found no evidence that real males stay, so we honestly don't know. What's your theory?
+```
+
+One easy question, about something we truly don't know. YouTube's guide says to [reply to comments](https://blog.youtube/creator-and-artist-stories/your-guide-to-getting-started-with-youtube-shorts/). Pinning a question is our judgement.
+
+## Upload settings
+
+| Setting | Choose | Why |
+| --- | --- | --- |
+| File | `pipeline/mudcrab/mudcrab_short.mp4` | Full quality, not the phone copy |
+| Visibility | Private first, then public | The default for adults is [public](https://support.google.com/youtube/answer/12779649?hl=en). Our judgement: check it on a phone first |
+| AI use | **Yes** | The film looks real, and AI made the voice and the first crab model. YouTube requires a label for [AI content that seems realistic](https://support.google.com/youtube/answer/14328491?hl=en) and exempts plainly unreal content. A fictional crab falls in between, so we choose the open answer. YouTube says disclosing alone doesn't limit the audience or earnings |
+| Made for kids | **No** | Our judgement: made for a general audience of players, not directed at children |
+| Age limit | None | Our judgement: educational animal biology. YouTube weighs [the context in the title and description](https://support.google.com/youtube/answer/2802002?hl=en), and ours is plain. YouTube can still decide otherwise |
+| Thumbnail | `pipeline/mudcrab/mudcrab_cover.png` | The hatchling gripping its stalk, 2160 x 3840 as [YouTube recommends](https://support.google.com/youtube/answer/72431?hl=en). Upload it in Studio on a computer. The account must be verified |
+| Captions | `pipeline/mudcrab/mudcrab_short.srt` | Exact words, timed to the voice |
+| Related video | Leave empty | Add the longer video here if it gets made. This link can be tapped |
+
+**Timing.** We found no official best hour to post, so none is claimed. YouTube does say to expect [viewing to shift around major holidays](https://support.google.com/youtube/answer/11914225?hl=en).
+
+**What to watch.** YouTube looks at whether people choose to watch, how long they stay and whether they enjoyed it. Follow "engaged views" and average percentage viewed.
+
+## Rights
+
+- **Voice:** the ElevenLabs account is on a paid plan (Starter, checked 2026-12-24). Paid plans [include a commercial licence](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform). The free plan would have needed "elevenlabs.io" in the title.
+- **Crab model:** made through Meshy's API, which [comes with its paid plans](https://help.meshy.ai/en/articles/9992001-can-i-use-my-generated-assets-for-commercial-projects). There the user owns the result.
+- **River and crab sounds:** made in our own code. No recordings and no music.
+- **Bethesda:** its [fan video policy](https://bethesda.net/en-US/news/bethesda-video-policy) welcomes fan videos on YouTube, including through the partner program. It objects to selling the video itself.
