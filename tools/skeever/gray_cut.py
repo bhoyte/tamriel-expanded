@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfiltfilt
 ROOT = Path(__file__).resolve().parents[2] / "pipeline/skeever"
 FPS, SR, W, H, N = 24, 48000, 720, 1280, 60 * 48000
 CUES = [2.0, 10.0, 22.0, 36.2, 43.5, 53.5]
-BEATS = [(0, "1  The cold cellar"), (9, "2  The pile"), (21, "3  One slips out"), (31, "4  The silent call"), (43, "5  The carry"), (47.6, "5  The landing"), (53, "6  Shelter, and back to the start")]
+BEATS = [(0, "1  The cold cellar"), (9, "2  Through the hole: the pile"), (21, "3  One crawls out to the doorway"), (31, "4  The silent call"), (43, "5  The carry"), (47.6, "5  The landing (cutaway view)"), (53, "6  Shelter, and back to the start")]
 LABEL = 10.5, 13.5, "Reconstructed from Norway rats"
 rng = np.random.default_rng(4)
 
@@ -35,14 +35,16 @@ def sound():
     noise = noise * 0.6 + noise.mean(1, keepdims=True)
     swell = curve(*[(q, 0.75 + 0.35 * np.sin(q * 0.9) * np.sin(q * 0.37 + 1)) for q in np.arange(0, 60.5, 0.5)])
     open_, dull = db(band(noise, 90, 1100), -24) * swell, db(band(noise, 60, 420), -30)
-    inside = curve((0, 0), (7.5, 0), (9.5, 1), (20.5, 1), (22.5, 0), (47.4, 0), (47.9, 0.7), (54, 0.8), (58, 0), (60, 0))
+    inside = curve((0, 0), (7.8, 0), (9.6, 1), (20.8, 1), (21.6, 0), (47.4, 0), (47.8, 0.85), (55, 1), (56.8, 0), (60, 0))
     mix = open_ * (1 - inside) + dull * inside
 
     def straw(at, long, level, thick=140):
         n = int(long * SR)
         ticks = np.zeros(n)
-        ticks[rng.integers(0, n, int(thick * long))] = rng.normal(size=int(thick * long))
-        s = db(band(np.convolve(ticks, np.exp(-np.arange(500) / 90) * rng.normal(size=500), "same"), 1400, 7500), level) * np.hanning(n)
+        count = int(thick * long / 3)
+        ticks[rng.integers(0, n, count)] = rng.normal(size=count) * rng.exponential(size=count)
+        hush = np.convolve(np.abs(ticks), np.exp(-np.arange(2400) / 500), "same") * rng.normal(size=n)  # Each stalk is a soft brush, not a click
+        s = db(band(hush, 900, 4200), level - 2) * np.hanning(n)
         i = int(at * SR)
         mix[i : i + n] += s[:, None][: N - i]
 

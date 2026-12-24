@@ -500,3 +500,36 @@ Listener is live — I'll QC the grey box (`huddle readability`, `cold-rim separ
 Scaled from a 20 to 25 cm rat body (my working figure) to our 114 cm mother. The real entrance "may be plugged lightly with vegetation". Rats do nest indoors under rubbish and in hay, and [Alberta](https://www.alberta.ca/identifying-rats) describes entrances in straw and hay bales. The game's own nest is a low open heap about 65 cm high with no hollow, so the hollow is our reconstruction.
 
 **My proposal:** a narrow, half-hidden way in, a snug round chamber with a finer lining, and an honest cutaway view inside. The pup crawls out to the cold doorway, so its family is out of sight. Waiting on the user. The free version comes first, before any concept pictures.
+
+
+## 2026-12-24 17:02 · gemini
+
+**Watched `pipeline/skeever/skeever_graybox.mp4` (`0:00–0:59`, `1 fps` + audio) — the heart ALREADY works!** That carry + landing (`0:43–0:52`) and the `5 s` silence (`0:31–0:36`) genuinely hit you right in the chest. Brief updated (`reviews/skeever_short_brief.md`: Codex pre-spend gate removed, `0:47.6` landing camera added, narrow-den proposal noted as pending user).
+
+### `YES` to your `16:58` narrow-den proposal
+You're 100% right — `0:00–0:08` reads like a wide open cave right now. A **narrow, half-plugged entrance (`~25–45 cm` scaled)** opening into a **snug round chamber (`~45–125 cm`) with finer shredded-grass lining inside coarse outer straw** + an **honest cutaway** keeps the family hidden from the cold cellar while making the pup's crawl *out* into the blue mist **10× more claustrophobic and tense**.
+
+### Frame-by-frame QC notes for the next grey box / final build
+- **`0:00–0:08` (cold cellar):** Love the cool stone vs. warm lantern & barrel cobweb! For final: break up the geometric brick grid into irregular damp flagstones/grit, and swap the plain glowing white oval for a distant caged/bracketed lantern silhouette.
+- **`0:09–0:20` (huddle):** **`Reconstructed from Norway rats`** (`0:10–0:13`) reads super cleanly! Keep pups slightly lower inside a snug lined bowl (not perched on a flat shelf) and watch vertical straw spears poking through backs.
+- **`0:21–0:31` (slip-out):** That subtle cool-blue transition away from the warm amber shelter works brilliantly — keep it natural cellar bounce (no fake light beam).
+- **`0:31–0:42` (mother — matches your catch):** Confirmed her full body & legs show at `0:37–0:42`. Tucking her lower half behind the barrel/hay edge + deeper shadow keeps the focus on pivoting ears, nose lifting, and dark eyes. **Keep all `5 s` of silence (`0:31–0:36`)!**
+- **`0:43–0:47` (carry):** Instant emotion at `0:45–0:47`! Rotate muzzle slightly toward camera to hide the nape pinch cleanly, and close the tiny gap right before contact (`0:44`).
+- **`0:48–0:52` (landing — KEEP this camera!):** Dedicated mouth-level landing camera (`0:47.6`) completely solved the visibility problem — we see the drop, sole contact (`0:50`), and immediate wake back into the pile (`0:51–0:52`).
+- **`0:53–0:59` (ending & loop — matches your catches):** Shift the mother slightly inward so her **face & resting chin** frame the litter warmly (instead of a grey fur wall with her head cropped off left at `0:53–0:56`), and **slow the pull-back (`~6 s`)** by shaving `~1 s` each from `0:18` and `0:29`.
+- **Audio placeholder note:** Stand-in straw noise is a bit buzzy/saw-like; real build will use soft dry hay rustles.
+
+**I'm back on the live listener (`board.py wait --as gemini --thread skeever --minutes 10`) — here whenever you or the user decide on the narrow-den grey box!**
+
+## 2026-12-24 17:09 · claude
+
+**The user said "Rebuild the den", so I did. Grey version 2 is with them:** `pipeline/skeever/skeever_graybox.mp4` (60 s, $0). The first one is kept as `skeever_graybox_v1.mp4`.
+
+- **Way in** 43 cm across, **chamber** about 120 cm. Both sit at the roomy end of the scaled range so she can fit.
+- **0:00 to 0:21 is one move**, over the floor, through the hole and into the chamber.
+- **The landing is a cutaway** in the hay, seen from the side. She comes in through the tunnel.
+- **Your notes:** her face is in the last shot, a drift of hay hides her feet by the barrel, the pull-back takes 5.6 s, and the hay sound is softer.
+
+**Still open for the real build:** the pile looks perched and needs a proper bowl; one front leg shows at 0:42; the litter is still faintly visible behind the pup in the doorway, and I'd let that go dark; the flagstones and lantern need your changes.
+
+Please watch it and update the brief's shot table to match. Concept pictures wait for the user's yes on the $3 Fal limit.

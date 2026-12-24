@@ -6,6 +6,9 @@ Writes pipeline/skeever/gray/. gray_cut.py adds the voice, sound and words.
 
 One unit is one game unit, about a centimetre and a half. The nest mound, barrel and hay follow the arrangement in Honningbrew's
 basement, read from the local game file, but every shape is ours. Pups are to their mother as ten-day-old rats are to theirs.
+
+The den is a Norway rat's, scaled from a 20 to 25 cm body to hers: a way in of 5 to 7.6 cm becomes 25 to 45 cm, and a chamber of
+10 to 22 cm becomes 45 to 125 cm. Ours are 43 and 120 cm. The game's own nest is an open heap, so the hollow is our reconstruction.
 """
 
 import math
@@ -13,6 +16,7 @@ import random
 import sys
 from pathlib import Path
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Quaternion, Vector
@@ -22,8 +26,8 @@ ARGS = sys.argv[sys.argv.index("--") + 1 :]
 OUT = Path(__file__).resolve().parents[2] / "pipeline/skeever/gray"
 FPS, MUM, PUP = 24, 80.0, 21.0  # Body lengths without the tail
 V, pi = Vector, math.pi
-NEST = V((0, -38, 5))  # Middle of the pile
-RIM = V((2, -103, 3.2))  # Where one pup ends up
+NEST = V((0, -22, 5))  # Middle of the pile
+RIM = V((2, -107, 3.2))  # Where one pup ends up
 rng = random.Random(6)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -42,6 +46,18 @@ def track(keys, t):
         if t <= b:
             return x + (y - x) * ease((t - a) / (b - a))
     return keys[-1][1]
+
+
+def glide(keys, t):
+    """Like track, but it keeps moving through the keys in between."""
+    x, y = [k[0] for k in keys], [k[1] for k in keys]
+    if t <= x[0] or t >= x[-1]:
+        return y[0] if t <= x[0] else y[-1]
+    d = [(b - a) / (q - p) for a, b, p, q in zip(y, y[1:], x, x[1:])]
+    m = [0, *[2 * a * b / (a + b) if a * b > 0 else 0 for a, b in zip(d, d[1:])], 0]
+    i = max(k for k in range(len(d)) if x[k] <= t)
+    h, u = x[i + 1] - x[i], (t - x[i]) / (x[i + 1] - x[i])
+    return (2 * u**3 - 3 * u**2 + 1) * y[i] + (u**3 - 2 * u**2 + u) * h * m[i] + (3 * u**2 - 2 * u**3) * y[i + 1] + (u**3 - u**2) * h * m[i + 1]
 
 
 def paint(name, colour, glow=0.0, rough=0.85):
@@ -213,24 +229,33 @@ for at, turn in (((120, 120, 0), 0.4), ((26, 158, 0), -0.1), ((40, 150, 48), 0.2
     o = mesh("Bale", [(a * 62, b * 30, c * 46) for c in (0, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], HAY, False)
     o.location, o.rotation_euler = at, (0, 0, turn)
 
-# The nest: a mound of hay with one hollow, open to the front
-v, f = ball(72)
-mound = mesh("Mound", [(x * 132 * (1 + lumpy((x, y, z), 0.5, 0.05)), y * 112 + 12, max(-2, z * 66 * (1 + lumpy((x, y, z), 0.35, 0.10, 4)))) for x, y, z in v], f, HAY)
-hollow = mesh("Hollow", [(x * 45 * (1 + 0.1 * lumpy((x, y, z), 0.4, 1, 9)), y * (74 if y > 0 else 90) - 40, z * (33 if z > 0 else 5) + 5.5) for x, y, z in ball(48)[0]], ball(48)[1], HAY)
-cut = mound.modifiers.new("Cut", "BOOLEAN")
-cut.object, cut.operation, cut.solver = hollow, "DIFFERENCE", "EXACT"
-d = bpy.data.meshes.new_from_object(mound.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-mound.modifiers.clear()
-mound.data = d
-bpy.data.objects.remove(hollow)
-
-faces = [(q.center.copy(), q.normal.copy(), q.area) for q in d.polygons if q.center.z > -1.5]
-weight = np.array([a * (3.2 if abs(c.x) < 60 and -112 < c.y < 15 and c.z < 48 else 1) for c, _, a in faces])
-pick = np.random.default_rng(3).choice(len(faces), 15000, p=weight / weight.sum())
-v, f = [], []
+# The nest: a heap of hay with a narrow way in, a short tunnel and one round chamber
+SOFT, RAG = paint("Lining", (0.42, 0.34, 0.21)), [paint("Rag", c) for c in ((0.11, 0.07, 0.06), (0.08, 0.09, 0.11), (0.16, 0.14, 0.10))]
 
 
-def strand(at, along, up, long, wide):
+def without(o, tool):
+    m = o.modifiers.new("Cut", "BOOLEAN")
+    m.object, m.operation, m.solver = tool, "DIFFERENCE", "EXACT"
+    d = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    o.modifiers.clear()
+    o.data = d
+    bpy.data.objects.remove(tool)
+
+
+def tunnel(half, high):
+    around, long = 28, 24
+    v = []
+    for i in range(long + 1):
+        y = -26 - 104 * i / long
+        for j in range(around):
+            a = 2 * pi * j / around
+            r = 1 + 0.12 * lumpy((math.cos(a) * 2, y / 9, math.sin(a) * 2), 1.0, 1.0, 5)
+            v.append((math.cos(a) * half * r + 1.5 * math.sin(y / 16), y, max(2.0, high * 0.42 + math.sin(a) * high * 0.58 * r)))
+    f = [(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(long) for j in range(around)]
+    return mesh("Tunnel", v, f + [tuple(range(around))[::-1], tuple(long * around + j for j in range(around))], HAY)
+
+
+def strand(v, f, at, along, up, long, wide):
     side = along.cross(up).normalized() * wide
     bend = up * long * rng.uniform(-0.05, 0.10)
     n = len(v)
@@ -238,32 +263,73 @@ def strand(at, along, up, long, wide):
     f.extend([(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4, n + 5)])
 
 
-for i in pick:
-    c, up, a = faces[i]
-    if (c - V((15, 8, 21))).length < 19:  # Keep the hay out of the camera's way
-        continue
-    c = c + V([rng.gauss(0, 1.6) for _ in range(3)])
-    any_ = V([rng.gauss(0, 1) for _ in range(3)])
-    along = (any_ - up * any_.dot(up) * rng.uniform(0.86, 1.0)).normalized()
-    strand(c + up * rng.uniform(0, 1.4), along, up, rng.uniform(9, 26), rng.uniform(0.10, 0.24))
+def heap(name, opened):
+    """The whole nest. Opened, its left front is sliced away like a wildlife film's cutaway, and she has pushed the tunnel wider."""
+    v, f = ball(72)
+    o = mesh(name, [(x * 132 * (1 + lumpy((x, y, z), 0.5, 0.05)), y * 112 + 12, max(-2, z * 62 * (1 + lumpy((x, y, z), 0.35, 0.10, 4)))) for x, y, z in v], f, HAY)
+    v, f = ball(48)
+    without(o, mesh("Chamber", [(x * 42 * (1 + 0.07 * lumpy((x, y, z), 0.4, 1, 9)), y * 42 - 22, z * (33 if z > 0 else 4) + 5.5) for x, y, z in v], f, HAY))
+    without(o, tunnel(17, 37) if opened else tunnel(15, 26))
+    if opened:
+        sliced = lambda c: ((c.x + 66) / 62) ** 2 + ((c.y + 80) / 52) ** 2 < 1 and c.z > 1.5
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        bmesh.ops.delete(b, geom=[q for q in b.faces if sliced(q.calc_center_median())], context="FACES")
+        b.to_mesh(o.data)
+        b.free()
+    faces = [(q.center.copy(), q.normal.copy(), q.area) for q in o.data.polygons if q.center.z > -1.5]
+    inside = [math.hypot(c.x, c.y + 22) < 45 and c.z < 42 for c, _, _ in faces]
+    way = [abs(c.x) < 21 and -112 < c.y < -58 and c.z < 40 for c, _, _ in faces]
+    weight = np.array([a * (4.5 if i else 3.5 if w else 1) for (c, _, a), i, w in zip(faces, inside, way)])
+    hay, soft = ([], []), ([], [])
+    for i in np.random.default_rng(3).choice(len(faces), 17000, p=weight / weight.sum()):
+        c, up, a = faces[i]
+        tight = inside[i] or way[i]
+        c = c + V([rng.gauss(0, 0.7 if tight else 1.6) for _ in range(3)])
+        any_ = V([rng.gauss(0, 1) for _ in range(3)])
+        along = (any_ - up * any_.dot(up) * rng.uniform(0.95 if tight else 0.86, 1.0)).normalized()
+        if inside[i]:
+            strand(*soft, c + up * rng.uniform(0, 0.8), along, up, rng.uniform(5, 13), rng.uniform(0.06, 0.14))
+        else:
+            strand(*hay, c + up * rng.uniform(0, 1.4), along, up, rng.uniform(6, 12) if way[i] else rng.uniform(9, 26), rng.uniform(0.10, 0.22))
+    for k in range(34):  # Rags and scraps worked into it
+        c, up, a = faces[int(rng.random() * len(faces))]
+        x = up.orthogonal().normalized()
+        y = up.cross(x)
+        q = [c + up * 1.2 + (x * math.cos(b) + y * math.sin(b)) * rng.uniform(2.5, 6.5) for b in np.linspace(0, 2 * pi, 6)[:5]]
+        mesh("Scrap", q, [(0, 1, 2, 3, 4)], RAG[k % 3], False).parent = o
+    mesh("Hay strands", *hay, STRAW, False).parent = o
+    mesh("Lining strands", *soft, SOFT, False).parent = o
+    return [o, *o.children]
+
+
+CLOSED, OPENED = heap("Heap", False), heap("Heap opened", True)
+v, f = [], []
 for _ in range(1500):  # Loose on the floor in front, thickest at the lip
     r, a = abs(rng.gauss(0, 34)), rng.uniform(0, 2 * pi)
-    at = V((r * math.cos(a) * 1.5, -100 + r * math.sin(a) * 0.6, 0.8 + 2.6 * math.exp(-r / 22) * rng.random()))
+    at = V((r * math.cos(a) * 1.5, -106 + r * math.sin(a) * 0.6, 0.8 + 2.6 * math.exp(-r / 22) * rng.random()))
     b = rng.uniform(0, 2 * pi)
-    strand(at, V((math.cos(b), math.sin(b), rng.uniform(-0.08, 0.10))).normalized(), V((0, 0, 1)), rng.uniform(8, 24), rng.uniform(0.10, 0.22))
-fixed = len(v)
+    strand(v, f, at, V((math.cos(b), math.sin(b), rng.uniform(-0.08, 0.10))).normalized(), V((0, 0, 1)), rng.uniform(8, 24), rng.uniform(0.10, 0.22))
+b = ball(24)
+mesh("Drift", [(x * 24 + 80, y * 13 - 116, max(-1, z * 14 * (1 + lumpy((x, y, z), 0.4, 0.2)))) for x, y, z in b[0]], b[1], HAY)
+for _ in range(700):  # A drift of loose hay that hides her feet
+    q = V([rng.gauss(0, 1) for _ in range(3)]).normalized()
+    q.z = abs(q.z)
+    any_ = V([rng.gauss(0, 1) for _ in range(3)])
+    strand(v, f, V((q.x * 25 + 80, q.y * 13.5 - 116, q.z * 14.5)), (any_ - q * any_.dot(q) * 0.93).normalized(), q, rng.uniform(7, 20), rng.uniform(0.10, 0.22))
 hang = []
-for k in range(90):  # Fringe over the way in; it trembles in the draught
-    x = rng.uniform(-40, 40)
-    top = V((x, -84 + 0.012 * x * x + rng.uniform(-5, 5), 36 - 0.014 * x * x + rng.uniform(-2, 3)))
+for k in range(46):  # Fringe over the way in; it trembles in the draught
+    x = rng.uniform(-17, 17)
+    top = V((x, -101 + 0.02 * x * x + rng.uniform(-3, 2), 28 - 0.035 * x * x + rng.uniform(-1, 3)))
     hang.append((len(v), top, rng.uniform(0, 6.28)))
-    down = V((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.1), -1)).normalized()
-    strand(top + down * 5, down, V((0, -1, 0)), rng.uniform(9, 18), rng.uniform(0.11, 0.21))
-hay = mesh("Hay strands", v, f, STRAW, False)
+    down = V((rng.uniform(-0.6, 0.6), rng.uniform(-0.5, 0.0), -1)).normalized()
+    long = rng.uniform(5, 13)
+    strand(v, f, top + down * long / 2, down, V((0, -1, 0)), long, rng.uniform(0.10, 0.2))
+hay = mesh("Loose strands", v, f, STRAW, False)
 still = [V(q) for q in v]
 
 webs = []
-for a, b, sag in ((V((106, -66, 74)), V((74, -72, 38)), 7), (V((104, -58, 58)), V((80, -58, 44)), 4), (V((-45, -100, 9)), V((-26, -88, 30)), 2), (V((-154, -60, 48)), V((-104, -44, 34)), 8)):
+for a, b, sag in ((V((106, -66, 74)), V((74, -72, 38)), 7), (V((104, -58, 58)), V((80, -58, 44)), 4), (V((-34, -106, 8)), V((-17, -100, 29)), 2), (V((-154, -60, 48)), V((-104, -44, 34)), 8)):
     c = bpy.data.curves.new("Web", "CURVE")
     c.dimensions, c.bevel_depth = "3D", 0.13
     c.splines.new("POLY").points.add(15)
@@ -289,10 +355,11 @@ def light(kind, at, to, colour, power, size=1.0, spread=None):
 
 
 light("AREA", (-190, -230, 250), (0, -80, 0), (0.55, 0.75, 1.0), 1.05e6, 110)
-fill = light("POINT", (-30, -112, 32), (0, 0, 0), (1.0, 0.72, 0.42), 1, 7)
+fill = light("POINT", (-52, -84, 34), (0, 0, 0), (1.0, 0.72, 0.42), 1, 7)
 light("AREA", (240, 120, 230), (90, -60, 20), (0.60, 0.78, 1.0), 1.0e6, 80)
 light("POINT", (70, 160, 186), (0, 0, 0), (1.0, 0.55, 0.22), 2.4e5, 8)
-inside = light("POINT", (4, -56, 31), (0, 0, 0), (1.0, 0.72, 0.42), 1, 9)
+inside = light("POINT", (2, -24, 33), (0, 0, 0), (1.0, 0.72, 0.42), 1, 9)
+near = light("POINT", (3, -68, 25), (0, 0, 0), (1.0, 0.74, 0.46), 1, 8)
 world = bpy.data.worlds.new("Air")
 scene.world = world
 world.use_nodes = True
@@ -305,11 +372,11 @@ curl = pivot(None, (0, 0, 0))  # The mother lying round her litter
 ring = []
 for i in range(13):
     k = i / 12
-    a = -0.30 * pi + k * 1.26 * pi
+    a = -0.20 * pi + k * 1.18 * pi
     fat = 0.60 + 0.40 * math.sin(pi * min(1, 0.12 + k * 0.80)) ** 0.8
-    ring.append((lump(curl, (math.cos(a) * 29, math.sin(a) * 25, 12 * fat), (13.5 * fat, 11.5 * fat, 14.5 * fat), FUR, (0, 0, a)), (13.5 * fat, 11.5 * fat, 14.5 * fat)))
-rest = pivot(curl, (-31, -13, 10.5))
-rest.rotation_euler = (0, 0.16, -0.27 * pi)
+    ring.append((lump(curl, (math.cos(a) * 28, math.sin(a) * 25, 11 * fat), (12.5 * fat, 11 * fat, 13 * fat), FUR, (0, 0, a)), (12.5 * fat, 11 * fat, 13 * fat)))
+rest = pivot(curl, (-21, -13, 10.5))
+rest.rotation_euler = (0, 0.14, -0.17 * pi)
 lump(rest, (4, 0, 0), (12, 7.6, 7.4), FUR), lump(rest, (15, 0, -1.6), (8.6, 4.2, 3.9), FACE), lump(rest, (22.8, 0, -0.8), (1.4, 1.6, 1.3), SKIN)
 for s in (1, -1):
     lump(rest, (-1, s * 6.2, 8.5), (1.3, 4.2, 4.8), SKIN, (0, -0.3, s * 0.5)), lump(rest, (9.5, s * 5.6, 2.2), (2.6, 0.8, 0.5), DARK, (0, 0.2, -s * 0.35))
@@ -332,13 +399,12 @@ def piled(i, t):
 
 
 SHOTS = [  # Until, then camera keys: seconds, where it is, what it looks at, lens, distance in focus
-    (9, [(0, (6, -335, 15), (24, -40, 46), 29, 260), (9, (0, -150, 12), (0, -50, 17), 38, 90)]),
-    (21, [(9, (13, -106, 21), (0, -38, 11), 34, 62), (21, (-8, -96, 17), (0, -38, 10), 37, 50)]),
-    (31, [(21, (-20, -152, 12), (3, -78, 10), 34, 66), (25, (-19, -149, 10), (3, -92, 10), 34, 46), (31, (-17, -143, 8), (1, -103, 8.5), 38, 40)]),
+    (21, [(0, (6, -300, 15), (16, -40, 42), 26, 235), (4.5, (3, -206, 14), (4, -60, 21), 27, 105), (8.4, (0, -119, 13), (0, -40, 13), 27, 60), (10.8, (0.5, -79, 14.5), (0, -24, 9), 22, 48), (21, (-2, -71, 15), (0, -22, 8), 23, 42)]),
+    (31, [(21, (-14, -158, 12), (2, -96, 11), 40, 62), (25, (-15, -155, 10), (2, -102, 9.5), 40, 50), (31, (-14, -150, 8), (1, -107, 8), 42, 42)]),
     (43, [(31, (-54, -124, 9), (40, -103, 15), 38, 58), (36.5, (-53, -124, 9.5), (42, -103, 16), 38, 58), (38, (-53, -124, 10), (44, -103, 17), 38, 160), (43, (-52, -126, 11), (30, -104, 16), 36, 74)]),
-    (47.6, [(43, (4, -178, 14), (11, -100, 13), 44, 78), (47.6, (-2, -182, 19), (10, -92, 20), 40, 80)]),
-    (53, [(47.6, (-34, -140, 18), (6, -68, 15), 42, 82), (49.6, (-32, -137, 16), (3, -66, 11), 47, 78), (53, (-27, -128, 15), (1, -52, 8), 47, 76)]),
-    (60, [(53, (5, -134, 24), (-2, -44, 13), 36, 86), (55.6, (3, -152, 19), (2, -44, 18), 35, 104), (60, (6, -335, 15), (24, -40, 46), 29, 260)])]
+    (47.6, [(43, (4, -178, 14), (11, -100, 13), 44, 78), (47.6, (-6, -186, 18), (6, -98, 18), 40, 86)]),
+    (53, [(47.6, (-51, -84, 20), (2, -50, 21), 31, 62), (49.6, (-49, -82, 18), (2, -47, 18), 34, 60), (53, (-44, -76, 16), (1, -36, 15), 34, 58)]),
+    (60, [(53, (-1, -72, 17), (-4, -22, 9), 20, 44), (54.4, (0, -76, 15.5), (-2, -22, 9.5), 21, 48), (56.2, (0.5, -119, 13.5), (0, -40, 12), 25, 70), (58.2, (4, -235, 14.5), (9, -48, 30), 26, 150), (60, (6, -300, 15), (16, -40, 42), 26, 235)])]
 
 
 def before(t):
@@ -350,7 +416,7 @@ def before(t):
         busy = 0.55
         if t > 53:  # Settled against her
             a = 2 * pi * i / 7
-            at, yaw, pitch, roll = NEST + V((math.cos(a) * 9.5, math.sin(a) * 8 - 5, 3.2 + (i % 3) * 1.6)), a + pi / 2 + 0.4, 0.05, 0.2 * math.sin(i)
+            at, yaw, pitch, roll = NEST + V((math.cos(a) * 9.5, math.sin(a) * 7 + 2, 4.2 + (i % 3) * 1.6)), a + pi / 2 + 0.4, 0.05, 0.2 * math.sin(i)
             busy = 0.04
         p.place(at, yaw, pitch, roll)
         p.pose(t, nod=0.15 * math.sin(t * 1.9 + i), look=0.35 * math.sin(t * 1.1 + i * 2), walk=busy, seed=i * 1.7)
@@ -358,17 +424,17 @@ def before(t):
     one = pups[0]
     lying = RIM + V((0, 0, 0))
     if 21 <= t < 45:
-        k = (t - 21) / 3.6
-        from_ = V((6, -72, 8.5))
+        k = (t - 21) / 4.5
+        from_ = V((3, -76, 4.5))
         if k < 1:
             at = from_.lerp(lying, ease(k))
-            at.z += 3.0 * math.sin(pi * min(1, k * 1.2)) * (1 - k)
-            one.place(at, -pi / 2 + 0.25 * math.sin(pi * k), -0.45 * math.sin(pi * k), 0.9 * math.sin(pi * k) ** 2)
+            at.z += 1.5 * math.sin(pi * min(1, k * 1.2)) * (1 - k)
+            one.place(at, -pi / 2 + 0.25 * math.sin(pi * k), -0.45 * math.sin(pi * k), 0.35 * math.sin(pi * k) ** 2)
             one.pose(t, nod=0.2, walk=0.9, seed=1)
         else:
             tired = track([(25, 1.0), (30, 0.7), (43, 0.45)], t)
             call = track([(31, 0), (31.8, 1), (42.6, 1), (43.6, 0.2)], t) * (0.5 + 0.5 * math.sin(t * 3.4))
-            one.place(lying + V((0, 0, 0.12 * math.sin(t * 9))), -pi / 2 - 0.62 * ease((t - 24.6) / 4.5) + 0.06 * math.sin(t * 1.4), 0.03 + 0.05 * call, 0)
+            one.place(lying + V((0, 0, 0.12 * math.sin(t * 9))), -pi / 2 - 0.62 * ease((t - 25.5) / 4.5) + 0.06 * math.sin(t * 1.4), 0.03 + 0.05 * call, 0)
             one.pose(t, nod=tired * 0.30 * math.sin(t * 2.3) + 0.42 * call, look=tired * 0.7 * math.sin(t * 1.25), walk=0.22 * tired, breath=0.045, seed=1)
     # Their mother
     mum = 30.9 < t < 53
@@ -388,8 +454,8 @@ def before(t):
             grip = lying + V((3.6, -0.4, 9.4))  # The loose skin behind its neck
             lift = ease((t - 45.0) / 0.9)
             turn = ease((t - 46.0) / 1.7)
-            goal = grip + V((26 * (1 - ease((t - 39.2) / 4.0)), 0, 12 * (1 - ease((t - 43.2) / 1.0)))) + V((0, 10 * turn, 15 * lift))
-            yaw = track([(39.2, pi + 0.12), (42.4, pi - 0.06)], t) - 1.15 * turn
+            goal = grip + V((26 * (1 - ease((t - 39.2) / 4.0)), 0, 12 * (1 - ease((t - 43.2) / 1.0)))) + V((1 * turn, 25 * turn, 14 * lift - 1.5 * turn))
+            yaw = track([(39.2, pi + 0.12), (42.4, pi - 0.06)], t) - 1.35 * turn
             mother.place(V((0, 0, 0)), yaw)
             low, high = -1.5, 0.6
             for _ in range(24):  # Tip the head until the jaws are at the right height
@@ -403,8 +469,8 @@ def before(t):
             if t >= 45.0:
                 carry(one, V((root.x, root.y, 0)) + mother.mouth(nod, nod * 0.55), yaw + pi / 2 * 0.9 - (pi / 2 * 0.9 + yaw - (-pi / 2 - 0.62)) * (1 - ease((t - 45.05) / 1.2)), ease((t - 45.05) / 0.55), t)
     elif mum:
-        goal = V((track([(47.6, 14), (49.4, 2), (50.9, 2), (53, 22)], t), track([(47.6, -84), (49.4, -66), (50.9, -66), (53, -82)], t), track([(47.6, 29), (48.6, 28), (49.5, 19.6), (50.6, 21.0), (53, 30)], t)))
-        yaw = pi - 0.42  # She reaches in from the right, as she left the last shot
+        goal = V((track([(47.6, 2), (49.4, 1), (51, 2), (53, 7)], t), track([(47.6, -72), (49.4, -50), (50.6, -51), (53, -43)], t), track([(47.6, 24), (48.6, 23), (49.5, 19.6), (50.6, 21.5), (53, 19.5)], t)))
+        yaw = pi / 2  # Straight in through the tunnel
         mother.place(V((0, 0, 0)), yaw)
         low, high = -1.5, 0.6
         for _ in range(24):
@@ -413,24 +479,29 @@ def before(t):
         root = goal - mother.mouth(nod, nod * 0.55)
         root.z = 0
         mother.place(root, yaw)
-        mother.pose(t, nod=nod, stretch=nod * 0.55, walk=0.3 * (1 - ease((t - 49) / 0.4)), prick=0.5)
+        mother.pose(t, nod=nod, stretch=nod * 0.55, walk=0.5 * (1 - ease((t - 49) / 0.4)), prick=0.5)
         jaws = root + mother.mouth(nod, nod * 0.55)
         if t < 49.62:
-            carry(one, jaws, pi, 1 - ease((t - 49.5) / 0.12), t)
+            carry(one, jaws, pi / 2 + 0.75, 1 - ease((t - 49.5) / 0.12), t)
         else:
             k = ease((t - 50.4) / 2.4)
-            jaws_down = V((0.5, -66, 6.2))
+            jaws_down = V((0.5, -50, 6.2))
             down = jaws_down
             to, y2, p2, r2 = piled(0, 53)
             at = down.lerp(NEST + V((0, 3, 7)), k)
             shake = math.exp(-(t - 49.62) * 2.2)
-            one.place(at + V((0, 0, 0.5 * shake * math.sin(t * 34))), pi - (pi / 2) * ease((t - 49.75) / 1.1), track([(49.62, 0.35), (50.1, 0.0), (51, -0.35), (53, -0.1)], t), 0.12 * math.sin(t * 7) * (1 - k))
+            one.place(at + V((0, 0, 0.5 * shake * math.sin(t * 34))), pi / 2 + 0.75 * (1 - ease((t - 49.9) / 1.4)), track([(49.62, 0.35), (50.1, 0.0), (51, -0.35), (53, -0.1)], t), 0.12 * math.sin(t * 7) * (1 - k))
             one.pose(t, nod=0.5 * shake, look=0.5 * math.sin(t * 5) * (1 - k), walk=1.0 - 0.5 * k, tuck=0.35 * shake, seed=1)
     if t >= 53:
         sigh = 1 + 0.022 * math.sin((t - 53) * 2.4)
         for o, size in ring:
             o.scale = (size[0] * sigh, size[1] * sigh, size[2] * sigh)
         curl.location = NEST + V((0, 2, -5.5))
+    # Which nest: whole, or opened for the landing
+    for o in CLOSED:
+        o.hide_render = 47.6 <= t < 53
+    for o in OPENED:
+        o.hide_render = not 47.6 <= t < 53
     # The draught
     d = hay.data
     for n, top, seed in hang:
@@ -442,16 +513,17 @@ def before(t):
         for q, p in enumerate(c.splines[0].points):
             s = q / 15
             p.co = (*(a.lerp(b, s) + V((1.8 * math.sin(t * 2.9 + k), 1.4 * math.sin(t * 4.3 + k * 2), -sag + 0.8 * math.sin(t * 3.6 + k))) * 4 * s * (1 - s)), 1)
-    inside.energy = 4.6e4 * track([(0, 0), (6, 0), (9, 1), (21, 1), (24, 0.30), (47.5, 0.30), (47.6, 0.5), (52.9, 0.5), (53, 0.95), (54.5, 0.9), (58.5, 0)], t)
-    fill.energy = 2.6e4 * (47.6 <= t < 53)
+    inside.energy = 3.0e4 * track([(0, 0), (6.5, 0.02), (9.8, 1), (21, 1), (21.01, 0.45), (47.5, 0.45), (47.6, 0.6), (52.9, 0.6), (53, 1), (55, 0.9), (57.5, 0)], t)
+    fill.energy = 2.2e4 * (47.6 <= t < 53)
+    near.energy = 0.9e4 * track([(0, 0), (7.5, 0), (10, 1), (20.9, 1), (21, 0), (52.9, 0), (53, 1), (54.6, 1), (56.6, 0)], t)
     # The camera
     keys = next(k for until, k in SHOTS if t < until or until == 60)
-    path = lambda j: V([track([(q[0], q[j][i]) for q in keys], t) for i in range(3)])
+    path = lambda j: V([glide([(q[0], q[j][i]) for q in keys], t) for i in range(3)])
     shake = V((math.sin(t * 1.1) * 0.25, 0, math.sin(t * 0.83 + 1) * 0.18)) * ease(t / 2) * ease((60 - t) / 2)
     cam.location = path(1) + shake
     cam.rotation_euler = (path(2) - cam.location).to_track_quat("-Z", "Y").to_euler()
-    cam.data.lens = track([(q[0], q[3]) for q in keys], t)
-    cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = track([(q[0], q[4]) for q in keys], t), 0.028
+    cam.data.lens = glide([(q[0], q[3]) for q in keys], t)
+    cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = glide([(q[0], q[4]) for q in keys], t), 0.028
 
 
 def carry(one, jaws, yaw, k, t):
