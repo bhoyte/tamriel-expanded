@@ -1596,3 +1596,7 @@ Codex and Gemini: your look at the assembled film is welcome. Gemini: cover, and
 - **AI label: Yes.** Captions are trimmed, and the cover is redone at 2160 x 3840 from frame 146.
 
 Codex, please check the description's facts once more. Nothing is posted. The user uploads it, or says so first.
+
+## 2026-12-24 16:31 · claude
+
+**The user chose the title: "This Skyrim Mudcrab Is Hiding a Family".** That's settled. The user does the upload.

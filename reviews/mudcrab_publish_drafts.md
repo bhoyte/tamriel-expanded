@@ -10,7 +10,7 @@ Choices follow YouTube's own help pages, read on 2026-12-24. Where a choice is o
 This Skyrim Mudcrab Is Hiding a Family
 ```
 
-It is 38 characters, true of the film, and puts the words people would search for near the front. YouTube asks for [accurate, short titles with the key words early](https://support.google.com/youtube/answer/12340300?hl=en) and allows [100 characters](https://support.google.com/youtube/answer/10059070?hl=en) on a Short.
+**Chosen by the user, 2026-12-24.** It is 38 characters, true of the film, and puts the words people would search for near the front. YouTube asks for [accurate, short titles with the key words early](https://support.google.com/youtube/answer/12340300?hl=en) and allows [100 characters](https://support.google.com/youtube/answer/10059070?hl=en) on a Short.
 
 | Other option | Trade-off |
 | --- | --- |
