@@ -1,0 +1,103 @@
+"""Put the grey Skeever film together with a stand-in voice and rough sound, all made here for free.
+
+Run: python tools/skeever/gray_cut.py      writes pipeline/skeever/skeever_graybox.mp4
+"""
+
+import subprocess
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.signal import butter, sosfiltfilt
+
+ROOT = Path(__file__).resolve().parents[2] / "pipeline/skeever"
+FPS, SR, W, H, N = 24, 48000, 720, 1280, 60 * 48000
+CUES = [2.0, 10.0, 22.0, 36.2, 43.5, 53.5]
+BEATS = [(0, "1  The cold cellar"), (9, "2  The pile"), (21, "3  One slips out"), (31, "4  The silent call"), (43, "5  The carry"), (47.6, "5  The landing"), (53, "6  Shelter, and back to the start")]
+LABEL = 10.5, 13.5, "Reconstructed from Norway rats"
+rng = np.random.default_rng(4)
+
+
+def band(x, low, high):
+    return sosfiltfilt(butter(2, (low, high), "bandpass", fs=SR, output="sos"), x, axis=0)
+
+
+def db(x, level):
+    return x * 10 ** (level / 20) / np.sqrt((x**2).mean())
+
+
+def curve(*keys):
+    return np.interp(np.arange(N) / SR, *zip(*keys))[:, None]
+
+
+def sound():
+    noise = rng.normal(size=(N, 2))
+    noise = noise * 0.6 + noise.mean(1, keepdims=True)
+    swell = curve(*[(q, 0.75 + 0.35 * np.sin(q * 0.9) * np.sin(q * 0.37 + 1)) for q in np.arange(0, 60.5, 0.5)])
+    open_, dull = db(band(noise, 90, 1100), -24) * swell, db(band(noise, 60, 420), -30)
+    inside = curve((0, 0), (7.5, 0), (9.5, 1), (20.5, 1), (22.5, 0), (47.4, 0), (47.9, 0.7), (54, 0.8), (58, 0), (60, 0))
+    mix = open_ * (1 - inside) + dull * inside
+
+    def straw(at, long, level, thick=140):
+        n = int(long * SR)
+        ticks = np.zeros(n)
+        ticks[rng.integers(0, n, int(thick * long))] = rng.normal(size=int(thick * long))
+        s = db(band(np.convolve(ticks, np.exp(-np.arange(500) / 90) * rng.normal(size=500), "same"), 1400, 7500), level) * np.hanning(n)
+        i = int(at * SR)
+        mix[i : i + n] += s[:, None][: N - i]
+
+    def tap(at, level, low=70, high=420):
+        s = rng.normal(size=SR // 6) * np.exp(-np.arange(SR // 6) / 900)
+        i = int(at * SR)
+        mix[i : i + len(s)] += db(band(s, low, high), level)[:, None]
+
+    for at in np.arange(9.3, 20.6, 0.9):
+        straw(at + rng.uniform(0, 0.4), rng.uniform(0.5, 1.1), rng.uniform(-39, -34), 90)
+    straw(21.4, 3.2, -31), straw(26.2, 1.0, -37), straw(28.6, 1.2, -38)
+    for q in range(5):
+        tap(31.5 + q * 0.34, -34)
+    for q in range(8):
+        tap(39.5 + q * 0.42, -32 + 0.4 * q)
+    straw(44.8, 1.0, -31), straw(46.2, 1.2, -35), straw(49.35, 0.7, -27, 220), tap(49.5, -25), straw(50.4, 2.4, -32), straw(53.1, 1.6, -31, 200)
+    creak = np.arange(int(1.1 * SR)) / SR
+    pulse = np.interp(np.cumsum(18 + 16 * np.sin(creak * 2.6)) / SR % 1, (0, 0.04, 0.3, 1), (0, 1, 0, 0))
+    i = int(0.9 * SR)
+    mix[i : i + len(creak)] += db(band(pulse, 180, 900), -40)[:, None] * np.hanning(len(creak))[:, None]
+    voice = np.zeros((N, 2))
+    ends = 0
+    for k, at in enumerate(CUES, 1):
+        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"standin/{k}.wav"), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
+        assert at >= ends and at + len(s) / SR < 60, k
+        ends = at + len(s) / SR
+        print(f"line {k}: {at:.1f} to {ends:.1f} s")
+        i = int(at * SR)
+        mix[i : i + len(s)] *= 0.7
+        voice[i : i + len(s)] += s[:, None]
+    voice *= 0.13 / np.sqrt((voice[np.abs(voice[:, 0]) > 0.01] ** 2).mean())
+    mix = mix * 1.5 + voice
+    return mix * min(1, 0.85 / np.abs(mix).max())
+
+
+def frame(n):
+    t = n / FPS
+    im = Image.open(ROOT / f"gray/{n + 1:04d}.png").convert("RGB")
+    assert im.size == (W, H), n
+    d = ImageDraw.Draw(im)
+    d.text((28, 34), "ROUGH   " + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
+    k = min(1, max(0, (t - LABEL[0]) / 0.4), max(0, (LABEL[1] - t) / 0.4))
+    if k > 0:
+        over = Image.new("L", (W, H))
+        ImageDraw.Draw(over).text((W / 2, 920), LABEL[2], 255, ImageFont.truetype("georgiai.ttf", 30), anchor="mm", stroke_width=1)
+        im.paste((245, 238, 220), (0, 0), over.point(lambda q: int(q * k)))
+    return im.tobytes()
+
+
+if __name__ == "__main__":
+    a = sound()
+    (ROOT / "gray_sound.f32").write_bytes(a.astype("f4").tobytes())
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(ROOT / "skeever_graybox.mp4")], stdin=subprocess.PIPE)
+    for n in range(1440):
+        run.stdin.write(frame(n))
+    run.stdin.close()
+    assert run.wait() == 0
+    (ROOT / "gray_sound.f32").unlink()

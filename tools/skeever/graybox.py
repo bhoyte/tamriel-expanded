@@ -1,0 +1,479 @@
+"""Grey version of the Skeever film: one cellar, simple shapes, all 60 seconds of staging. Free.
+
+Run: blender -b --factory-startup -P tools/skeever/graybox.py -- 1 1440        frames from and to; finished ones are skipped
+     blender -b --factory-startup -P tools/skeever/graybox.py -- pick 1 300 ...    just these, made again
+Writes pipeline/skeever/gray/. gray_cut.py adds the voice, sound and words.
+
+One unit is one game unit, about a centimetre and a half. The nest mound, barrel and hay follow the arrangement in Honningbrew's
+basement, read from the local game file, but every shape is ours. Pups are to their mother as ten-day-old rats are to theirs.
+"""
+
+import math
+import random
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Euler, Matrix, Quaternion, Vector
+from mathutils import noise
+
+ARGS = sys.argv[sys.argv.index("--") + 1 :]
+OUT = Path(__file__).resolve().parents[2] / "pipeline/skeever/gray"
+FPS, MUM, PUP = 24, 80.0, 21.0  # Body lengths without the tail
+V, pi = Vector, math.pi
+NEST = V((0, -38, 5))  # Middle of the pile
+RIM = V((2, -103, 3.2))  # Where one pup ends up
+rng = random.Random(6)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+
+
+def ease(k):
+    k = min(1, max(0, k))
+    return k * k * (3 - 2 * k)
+
+
+def track(keys, t):
+    """A smooth value between (seconds, value) keys."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t <= b:
+            return x + (y - x) * ease((t - a) / (b - a))
+    return keys[-1][1]
+
+
+def paint(name, colour, glow=0.0, rough=0.85):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (*colour, 1), rough
+    if glow:
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (*colour, 1), glow
+    return m
+
+
+FUR, FACE, SKIN = paint("Mother", (0.085, 0.075, 0.068)), paint("Muzzle", (0.17, 0.14, 0.125)), paint("Skin", (0.36, 0.23, 0.20))
+YOUNG, HERO = paint("Pup", (0.27, 0.215, 0.19)), paint("The one", (0.62, 0.53, 0.47))
+STONE, HAY, STRAW, WOOD, IRON = paint("Stone", (0.10, 0.11, 0.118), rough=0.6), paint("Hay", (0.13, 0.095, 0.045)), paint("Straw", (0.33, 0.25, 0.115)), paint("Wood", (0.10, 0.067, 0.045)), paint("Iron", (0.06, 0.065, 0.07), rough=0.4)
+DARK, WEB, LAMP = paint("Eye", (0.004, 0.004, 0.005), rough=0.1), paint("Web", (0.6, 0.65, 0.68)), paint("Lamp", (1, 0.55, 0.2), glow=9)
+
+
+def mesh(name, verts, faces, m, smooth=True):
+    d = bpy.data.meshes.new(name)
+    d.from_pydata([tuple(q) for q in verts], [], faces)
+    d.materials.append(m)
+    if smooth:
+        d.shade_smooth()
+    o = bpy.data.objects.new(name, d)
+    scene.collection.objects.link(o)
+    return o
+
+
+def ball(n=20):
+    v = [(math.sin(pi * i / n) * math.cos(2 * pi * j / n), math.sin(pi * i / n) * math.sin(2 * pi * j / n), math.cos(pi * i / n)) for i in range(n + 1) for j in range(n)]
+    f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(n) for j in range(n)]
+    return v, f
+
+
+def pivot(parent, at):
+    o = bpy.data.objects.new("Joint", None)
+    scene.collection.objects.link(o)
+    o.parent, o.location = parent, at
+    return o
+
+
+def lump(parent, at, size, m, turn=(0, 0, 0)):
+    v, f = BALL
+    o = mesh("Lump", v, f, m)
+    o.parent, o.location, o.scale, o.rotation_euler = parent, at, size, turn
+    return o
+
+
+BALL = ball()
+
+
+class Animal:
+    """x is forward and z is up. Everything is in body lengths until the root scales it."""
+
+    def __init__(self, size, coat, face, grown):
+        self.size, self.grown = size, grown
+        self.root = r = pivot(None, (0, 0, 0))
+        r.rotation_mode, r.scale = "QUATERNION", (size,) * 3
+        if grown:
+            self.body = [lump(r, (-0.24, 0, 0.25), (0.29, 0.19, 0.21), coat), lump(r, (0.0, 0, 0.27), (0.30, 0.165, 0.19), coat), lump(r, (0.20, 0, 0.26), (0.22, 0.15, 0.17), coat)]
+            self.neck = pivot(r, (0.30, 0, 0.29))
+            lump(self.neck, (0.06, 0, 0.0), (0.16, 0.115, 0.12), coat)
+            self.head = pivot(self.neck, (0.15, 0, 0.015))
+            lump(self.head, (0.06, 0, 0), (0.15, 0.092, 0.09), coat), lump(self.head, (0.19, 0, -0.022), (0.105, 0.05, 0.047), face), lump(self.head, (0.285, 0, -0.012), (0.017, 0.02, 0.016), SKIN)
+            ear, eye, legs, thin = (-0.01, 0.075, 0.075), (0.125, 0.062, 0.03), ((0.22, 0.12, 0.2), (-0.27, 0.14, 0.2)), 0.045
+        else:
+            self.body = [lump(r, (-0.16, 0, 0.21), (0.32, 0.225, 0.205), coat), lump(r, (0.12, 0, 0.20), (0.26, 0.19, 0.18), coat)]
+            self.neck = pivot(r, (0.24, 0, 0.23))
+            self.head = pivot(self.neck, (0.04, 0, 0))
+            lump(self.head, (0.12, 0, 0), (0.20, 0.145, 0.135), coat), lump(self.head, (0.30, 0, -0.03), (0.09, 0.07, 0.06), SKIN)
+            ear, eye, legs, thin = (0.03, 0.12, 0.085), (0.205, 0.105, 0.03), ((0.17, 0.15, 0.14), (-0.27, 0.17, 0.14)), 0.052
+        self.ears = []
+        for s in (1, -1):
+            e = pivot(self.head, (ear[0], s * ear[1], ear[2]))
+            k = 1 if grown else 0.62
+            lump(e, (0, 0, 0.045 * k), (0.016, 0.052 * k, 0.06 * k), SKIN)
+            self.ears.append((s, e))
+            if grown:
+                lump(self.head, (eye[0], s * eye[1], eye[2]), (0.017,) * 3, DARK)
+            else:
+                lump(self.head, (eye[0], s * eye[1], eye[2]), (0.035, 0.012, 0.006), DARK, (0, 0.25, -s * 0.5))  # Shut
+        self.legs = []
+        for front, (x, y, z) in zip((True, False), legs):
+            for s in (1, -1):
+                q = pivot(r, (x, s * y, z))
+                lump(q, (0, 0, -z * 0.42), (thin * (1.1 if front else 1.7), thin, z * 0.55), coat), lump(q, (0.035, 0, -z * 0.93), (0.065, 0.035, 0.018), SKIN)
+                self.legs.append((front, s, q))
+        c = bpy.data.curves.new("Tail", "CURVE")
+        c.dimensions, c.bevel_depth, c.use_fill_caps = "3D", 0.034 if grown else 0.03, True
+        sp = c.splines.new("POLY")
+        sp.points.add(11)
+        c.materials.append(SKIN)
+        self.tail = bpy.data.objects.new("Tail", c)
+        scene.collection.objects.link(self.tail)
+        self.tail.parent = r
+
+    def place(self, at, yaw=0.0, pitch=0.0, roll=0.0):
+        self.turn = Quaternion((0, 0, 1), yaw) @ Quaternion((0, 1, 0), -pitch) @ Quaternion((1, 0, 0), roll)  # Pitch lifts the nose
+        self.root.location, self.root.rotation_quaternion = at, self.turn
+
+    def pose(self, t, nod=0.0, look=0.0, stretch=0.0, walk=0.0, tuck=0.0, prick=0.0, seed=0.0, breath=0.02):
+        self.neck.rotation_euler = (0, -stretch, look * 0.4)
+        self.head.rotation_euler = (0, -nod, look * 0.6)
+        for s, e in self.ears:
+            e.rotation_euler = (0, -0.5 + 0.7 * prick, s * (0.7 - 0.6 * prick))
+        for front, s, q in self.legs:
+            step = math.sin(t * 9 + (0 if front == (s > 0) else pi) + seed) * 0.5 * walk
+            q.rotation_euler = (0, step * (1 - tuck) + tuck * (0.95 if front else -1.45), 0)
+            q.scale = (1, 1, 1 - 0.25 * tuck)
+        k = 1 + breath * math.sin(t * (4 if self.grown else 9) + seed)
+        for o, size in zip(self.body, self.sizes()):
+            o.scale = (size[0], size[1] * k, size[2] * k)
+        L, base = (0.85, (-0.5, 0, 0.2)) if self.grown else (0.52, (-0.46, 0, 0.16))
+        for i, p in enumerate(self.tail.data.splines[0].points):
+            k = i / 11
+            sway = 0.10 * math.sin(t * 1.3 + k * 3 + seed) * k
+            down = base[2] * (1 - (1 - k) ** 3) * 0.86
+            loose = V((base[0] - L * k, sway, base[2] - down))
+            under = V((base[0] - 0.05 * math.sin(k * pi) + 0.34 * k * k, 0, base[2] - 0.20 * math.sin(k * pi * 0.62)))
+            p.co, p.radius = (*loose.lerp(under, tuck), 1), 1 - 0.8 * k
+
+    def sizes(self):
+        return [(0.29, 0.19, 0.21), (0.30, 0.165, 0.19), (0.22, 0.15, 0.17)] if self.grown else [(0.32, 0.225, 0.205), (0.26, 0.19, 0.18)]
+
+    def mouth(self, nod, stretch, look=0.0):
+        """Where the jaws are, from the root, in world directions."""
+        head = Euler((0, -stretch, look * 0.4)).to_matrix() @ (V((0.15, 0, 0.015)) + Euler((0, -nod, look * 0.6)).to_matrix() @ V((0.255, 0, -0.055)))
+        return self.turn @ ((V((0.30, 0, 0.29)) + head) * self.size)
+
+
+# The set
+def lumpy(p, size, amount, seed=0.0):
+    return noise.fractal(V(p) / size + V((seed, 0, 0)), 0.9, 2.1, 4) * amount
+
+
+slabs = []
+for i in range(-9, 10):
+    for j in range(-13, 8):
+        x, y, w, h = i * 34 + 17 * (j % 2) + rng.uniform(-3, 3), j * 26 + rng.uniform(-2, 2), rng.uniform(30, 32.5), rng.uniform(22.5, 24.5)
+        top = rng.uniform(-0.7, 0.4)
+        slabs.append((x, y, w, h, top))
+v, f = [], []
+for x, y, w, h, top in slabs:
+    n = len(v)
+    v += [(x + a * w / 2, y + b * h / 2, z) for z in (-4, top - 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x + a * (w / 2 - 1), y + b * (h / 2 - 1), top + rng.uniform(-0.2, 0.2)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    f += [(n + k, n + (k + 1) % 4, n + 4 + (k + 1) % 4, n + 4 + k) for k in range(4)] + [(n + 4 + k, n + 4 + (k + 1) % 4, n + 8 + (k + 1) % 4, n + 8 + k) for k in range(4)] + [(n + 8, n + 9, n + 10, n + 11)]
+mesh("Floor", v, f, STONE, False)
+mesh("Under", [(-900, -900, -3), (900, -900, -3), (900, 900, -3), (-900, 900, -3)], [(0, 1, 2, 3)], paint("Gap", (0.02, 0.022, 0.025)))
+n = 150
+v = [(a, 235 + lumpy((a, 0, z), 34, 13) + 9 * round(noise.cell(V((a / 60 + 0.5 * (int(z / 34) % 2), z / 34, 0))), 1) - 0.18 * abs(a), z) for z in np.linspace(-10, 420, n) for a in np.linspace(-420, 420, n)]
+mesh("Wall", v, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)], paint("Wall", (0.055, 0.06, 0.066), rough=0.95))
+
+
+def barrel(at, turn=(0, 0, 0), high=82, wide=27):
+    rows, around = 14, 28
+    v = [(math.cos(2 * pi * j / around) * r, math.sin(2 * pi * j / around) * r, high * i / rows) for i in range(rows + 1) for r in [wide * (0.82 + 0.18 * math.sin(pi * i / rows))] for j in range(around)] + [(0, 0, high - 2)]
+    f = [(i * around + j, i * around + (j + 1) % around, (i + 1) * around + (j + 1) % around, (i + 1) * around + j) for i in range(rows) for j in range(around)] + [(rows * around + j, rows * around + (j + 1) % around, len(v) - 1) for j in range(around)]
+    o = mesh("Barrel", v, f, WOOD)
+    o.location, o.rotation_euler = at, turn
+    for z in (0.1, 0.3, 0.7, 0.9):
+        r = wide * (0.82 + 0.18 * math.sin(pi * z)) + 0.5
+        c = mesh("Hoop", [(math.cos(2 * pi * j / 32) * r, math.sin(2 * pi * j / 32) * r, high * z + q) for q in (-2, 2) for j in range(32)], [(j, (j + 1) % 32, 32 + (j + 1) % 32, 32 + j) for j in range(32)], IRON)
+        c.parent = o
+
+
+barrel((129, -60, 0)), barrel((-128, 62, 0)), barrel((-74, 118, 0)), barrel((186, -34, 0)), barrel((-172, -70, 27), (0, pi / 2, 0.5))
+for at, turn in (((120, 120, 0), 0.4), ((26, 158, 0), -0.1), ((40, 150, 48), 0.2)):  # Bales
+    o = mesh("Bale", [(a * 62, b * 30, c * 46) for c in (0, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], HAY, False)
+    o.location, o.rotation_euler = at, (0, 0, turn)
+
+# The nest: a mound of hay with one hollow, open to the front
+v, f = ball(72)
+mound = mesh("Mound", [(x * 132 * (1 + lumpy((x, y, z), 0.5, 0.05)), y * 112 + 12, max(-2, z * 66 * (1 + lumpy((x, y, z), 0.35, 0.10, 4)))) for x, y, z in v], f, HAY)
+hollow = mesh("Hollow", [(x * 45 * (1 + 0.1 * lumpy((x, y, z), 0.4, 1, 9)), y * (74 if y > 0 else 90) - 40, z * (33 if z > 0 else 5) + 5.5) for x, y, z in ball(48)[0]], ball(48)[1], HAY)
+cut = mound.modifiers.new("Cut", "BOOLEAN")
+cut.object, cut.operation, cut.solver = hollow, "DIFFERENCE", "EXACT"
+d = bpy.data.meshes.new_from_object(mound.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+mound.modifiers.clear()
+mound.data = d
+bpy.data.objects.remove(hollow)
+
+faces = [(q.center.copy(), q.normal.copy(), q.area) for q in d.polygons if q.center.z > -1.5]
+weight = np.array([a * (3.2 if abs(c.x) < 60 and -112 < c.y < 15 and c.z < 48 else 1) for c, _, a in faces])
+pick = np.random.default_rng(3).choice(len(faces), 15000, p=weight / weight.sum())
+v, f = [], []
+
+
+def strand(at, along, up, long, wide):
+    side = along.cross(up).normalized() * wide
+    bend = up * long * rng.uniform(-0.05, 0.10)
+    n = len(v)
+    v.extend([at - along * long / 2 - side, at - along * long / 2 + side, at + bend + side, at + bend - side, at + along * long / 2 + side * 0.5, at + along * long / 2 - side * 0.5])
+    f.extend([(n, n + 1, n + 2, n + 3), (n + 3, n + 2, n + 4, n + 5)])
+
+
+for i in pick:
+    c, up, a = faces[i]
+    if (c - V((15, 8, 21))).length < 19:  # Keep the hay out of the camera's way
+        continue
+    c = c + V([rng.gauss(0, 1.6) for _ in range(3)])
+    any_ = V([rng.gauss(0, 1) for _ in range(3)])
+    along = (any_ - up * any_.dot(up) * rng.uniform(0.86, 1.0)).normalized()
+    strand(c + up * rng.uniform(0, 1.4), along, up, rng.uniform(9, 26), rng.uniform(0.10, 0.24))
+for _ in range(1500):  # Loose on the floor in front, thickest at the lip
+    r, a = abs(rng.gauss(0, 34)), rng.uniform(0, 2 * pi)
+    at = V((r * math.cos(a) * 1.5, -100 + r * math.sin(a) * 0.6, 0.8 + 2.6 * math.exp(-r / 22) * rng.random()))
+    b = rng.uniform(0, 2 * pi)
+    strand(at, V((math.cos(b), math.sin(b), rng.uniform(-0.08, 0.10))).normalized(), V((0, 0, 1)), rng.uniform(8, 24), rng.uniform(0.10, 0.22))
+fixed = len(v)
+hang = []
+for k in range(90):  # Fringe over the way in; it trembles in the draught
+    x = rng.uniform(-40, 40)
+    top = V((x, -84 + 0.012 * x * x + rng.uniform(-5, 5), 36 - 0.014 * x * x + rng.uniform(-2, 3)))
+    hang.append((len(v), top, rng.uniform(0, 6.28)))
+    down = V((rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.1), -1)).normalized()
+    strand(top + down * 5, down, V((0, -1, 0)), rng.uniform(9, 18), rng.uniform(0.11, 0.21))
+hay = mesh("Hay strands", v, f, STRAW, False)
+still = [V(q) for q in v]
+
+webs = []
+for a, b, sag in ((V((106, -66, 74)), V((74, -72, 38)), 7), (V((104, -58, 58)), V((80, -58, 44)), 4), (V((-45, -100, 9)), V((-26, -88, 30)), 2), (V((-154, -60, 48)), V((-104, -44, 34)), 8)):
+    c = bpy.data.curves.new("Web", "CURVE")
+    c.dimensions, c.bevel_depth = "3D", 0.13
+    c.splines.new("POLY").points.add(15)
+    c.materials.append(WEB)
+    o = bpy.data.objects.new("Web", c)
+    scene.collection.objects.link(o)
+    webs.append((c, a, b, sag))
+lump(None, (70, 170, 190), (6, 6, 9), LAMP)
+
+
+# Light: cold from high on the left, a little warmth kept inside the hay
+def light(kind, at, to, colour, power, size=1.0, spread=None):
+    d = bpy.data.lights.new("Light", kind)
+    d.color, d.energy = colour, power
+    if kind == "AREA":
+        d.size = size
+    elif kind != "SUN":
+        d.shadow_soft_size = size
+    o = bpy.data.objects.new("Light", d)
+    scene.collection.objects.link(o)
+    o.location, o.rotation_euler = at, (V(to) - V(at)).to_track_quat("-Z", "Y").to_euler()
+    return d
+
+
+light("AREA", (-190, -230, 250), (0, -80, 0), (0.55, 0.75, 1.0), 1.05e6, 110)
+fill = light("POINT", (-30, -112, 32), (0, 0, 0), (1.0, 0.72, 0.42), 1, 7)
+light("AREA", (240, 120, 230), (90, -60, 20), (0.60, 0.78, 1.0), 1.0e6, 80)
+light("POINT", (70, 160, 186), (0, 0, 0), (1.0, 0.55, 0.22), 2.4e5, 8)
+inside = light("POINT", (4, -56, 31), (0, 0, 0), (1.0, 0.72, 0.42), 1, 9)
+world = bpy.data.worlds.new("Air")
+scene.world = world
+world.use_nodes = True
+world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.022, 0.030, 0.040, 1)
+
+# The family
+mother = Animal(MUM, FUR, FACE, True)
+pups = [Animal(PUP * (0.93 if i == 0 else rng.uniform(0.97, 1.05)), HERO if i == 0 else YOUNG, SKIN, False) for i in range(7)]
+curl = pivot(None, (0, 0, 0))  # The mother lying round her litter
+ring = []
+for i in range(13):
+    k = i / 12
+    a = -0.30 * pi + k * 1.26 * pi
+    fat = 0.60 + 0.40 * math.sin(pi * min(1, 0.12 + k * 0.80)) ** 0.8
+    ring.append((lump(curl, (math.cos(a) * 29, math.sin(a) * 25, 12 * fat), (13.5 * fat, 11.5 * fat, 14.5 * fat), FUR, (0, 0, a)), (13.5 * fat, 11.5 * fat, 14.5 * fat)))
+rest = pivot(curl, (-31, -13, 10.5))
+rest.rotation_euler = (0, 0.16, -0.27 * pi)
+lump(rest, (4, 0, 0), (12, 7.6, 7.4), FUR), lump(rest, (15, 0, -1.6), (8.6, 4.2, 3.9), FACE), lump(rest, (22.8, 0, -0.8), (1.4, 1.6, 1.3), SKIN)
+for s in (1, -1):
+    lump(rest, (-1, s * 6.2, 8.5), (1.3, 4.2, 4.8), SKIN, (0, -0.3, s * 0.5)), lump(rest, (9.5, s * 5.6, 2.2), (2.6, 0.8, 0.5), DARK, (0, 0.2, -s * 0.35))
+CURLED = [curl, *[o for o in curl.children_recursive]]
+
+cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+scene.collection.objects.link(cam)
+scene.camera = cam
+cam.data.clip_start, cam.data.clip_end, cam.data.dof.use_dof = 1, 3000, True
+
+
+def piled(i, t):
+    """Each pup dives through the middle of the pile, comes out low at the side and climbs back: they trade places."""
+    a = 2 * pi * (i * 3 % 7 / 7 + 0.055 * t + 0.010 * math.sin(t * 1.7 + i * 2))
+    way = 2 * pi * i / 7 + 0.35 * math.sin(t * 0.31 + i)
+    out, up = 10 + 5.6 * math.cos(a) - 5 * max(0, math.sin(a)), 4.4 + 5.0 * math.sin(a)
+    at = NEST + V((math.cos(way) * out * 1.15, math.sin(way) * out * 0.85, up))
+    dive = 0.42 * math.cos(a) if math.cos(a) < 0 else 0.10 * math.cos(a)  # Nose down on the way in
+    return at, way + pi + 0.55 * math.sin(a * 0.5 + i), dive, 0.25 * math.sin(t * 1.3 + i * 1.9)
+
+
+SHOTS = [  # Until, then camera keys: seconds, where it is, what it looks at, lens, distance in focus
+    (9, [(0, (6, -335, 15), (24, -40, 46), 29, 260), (9, (0, -150, 12), (0, -50, 17), 38, 90)]),
+    (21, [(9, (13, -106, 21), (0, -38, 11), 34, 62), (21, (-8, -96, 17), (0, -38, 10), 37, 50)]),
+    (31, [(21, (-20, -152, 12), (3, -78, 10), 34, 66), (25, (-19, -149, 10), (3, -92, 10), 34, 46), (31, (-17, -143, 8), (1, -103, 8.5), 38, 40)]),
+    (43, [(31, (-54, -124, 9), (40, -103, 15), 38, 58), (36.5, (-53, -124, 9.5), (42, -103, 16), 38, 58), (38, (-53, -124, 10), (44, -103, 17), 38, 160), (43, (-52, -126, 11), (30, -104, 16), 36, 74)]),
+    (47.6, [(43, (4, -178, 14), (11, -100, 13), 44, 78), (47.6, (-2, -182, 19), (10, -92, 20), 40, 80)]),
+    (53, [(47.6, (-34, -140, 18), (6, -68, 15), 42, 82), (49.6, (-32, -137, 16), (3, -66, 11), 47, 78), (53, (-27, -128, 15), (1, -52, 8), 47, 76)]),
+    (60, [(53, (5, -134, 24), (-2, -44, 13), 36, 86), (55.6, (3, -152, 19), (2, -44, 18), 35, 104), (60, (6, -335, 15), (24, -40, 46), 29, 260)])]
+
+
+def before(t):
+    now = scene.objects
+    cold = 1.0
+    # The pups
+    for i, p in enumerate(pups):
+        at, yaw, pitch, roll = piled(i, t)
+        busy = 0.55
+        if t > 53:  # Settled against her
+            a = 2 * pi * i / 7
+            at, yaw, pitch, roll = NEST + V((math.cos(a) * 9.5, math.sin(a) * 8 - 5, 3.2 + (i % 3) * 1.6)), a + pi / 2 + 0.4, 0.05, 0.2 * math.sin(i)
+            busy = 0.04
+        p.place(at, yaw, pitch, roll)
+        p.pose(t, nod=0.15 * math.sin(t * 1.9 + i), look=0.35 * math.sin(t * 1.1 + i * 2), walk=busy, seed=i * 1.7)
+    # The one that slips
+    one = pups[0]
+    lying = RIM + V((0, 0, 0))
+    if 21 <= t < 45:
+        k = (t - 21) / 3.6
+        from_ = V((6, -72, 8.5))
+        if k < 1:
+            at = from_.lerp(lying, ease(k))
+            at.z += 3.0 * math.sin(pi * min(1, k * 1.2)) * (1 - k)
+            one.place(at, -pi / 2 + 0.25 * math.sin(pi * k), -0.45 * math.sin(pi * k), 0.9 * math.sin(pi * k) ** 2)
+            one.pose(t, nod=0.2, walk=0.9, seed=1)
+        else:
+            tired = track([(25, 1.0), (30, 0.7), (43, 0.45)], t)
+            call = track([(31, 0), (31.8, 1), (42.6, 1), (43.6, 0.2)], t) * (0.5 + 0.5 * math.sin(t * 3.4))
+            one.place(lying + V((0, 0, 0.12 * math.sin(t * 9))), -pi / 2 - 0.62 * ease((t - 24.6) / 4.5) + 0.06 * math.sin(t * 1.4), 0.03 + 0.05 * call, 0)
+            one.pose(t, nod=tired * 0.30 * math.sin(t * 2.3) + 0.42 * call, look=tired * 0.7 * math.sin(t * 1.25), walk=0.22 * tired, breath=0.045, seed=1)
+    # Their mother
+    mum = 30.9 < t < 53
+    for o in [mother.root, *mother.root.children_recursive]:
+        o.hide_render = not mum
+    for o in CURLED:
+        o.hide_render = t < 53
+    if mum and t < 47.6:
+        if t < 39.2:
+            root = V((track([(31, 188), (33.1, 141)], t), track([(31, -100), (33.1, -99)], t), 0))
+            yaw = track([(31, pi), (33.1, pi - 0.25), (35.2, pi - 0.25), (36.4, pi + 0.12)], t)
+            going = 1 - ease((t - 32.6) / 0.6)
+            nose = track([(35.4, 0), (36.6, 1), (39.2, 1)], t)
+            mother.place(root, yaw)
+            mother.pose(t, nod=-0.30 + 0.46 * nose + 0.05 * nose * math.sin(t * 11), stretch=0.12 + 0.12 * nose, look=0.25 * nose * math.sin(t * 2.2), walk=0.8 * going, prick=track([(33.0, 0.1), (33.4, 1)], t))
+        else:
+            grip = lying + V((3.6, -0.4, 9.4))  # The loose skin behind its neck
+            lift = ease((t - 45.0) / 0.9)
+            turn = ease((t - 46.0) / 1.7)
+            goal = grip + V((26 * (1 - ease((t - 39.2) / 4.0)), 0, 12 * (1 - ease((t - 43.2) / 1.0)))) + V((0, 10 * turn, 15 * lift))
+            yaw = track([(39.2, pi + 0.12), (42.4, pi - 0.06)], t) - 1.15 * turn
+            mother.place(V((0, 0, 0)), yaw)
+            low, high = -1.5, 0.6
+            for _ in range(24):  # Tip the head until the jaws are at the right height
+                nod = (low + high) / 2
+                low, high = (nod, high) if mother.mouth(nod, nod * 0.55).z < goal.z else (low, nod)
+            root = goal - mother.mouth(nod, nod * 0.55)
+            if t < 43.0:
+                root = V((141, -99, 0)).lerp(root, ease((t - 39.2) / 3.8))
+            mother.place(V((root.x, root.y, 0)), yaw)
+            mother.pose(t, nod=nod, stretch=nod * 0.55, walk=0.85 * (1 - ease((t - 42.2) / 0.8)) + 0.5 * math.sin(pi * turn), prick=0.55)
+            if t >= 45.0:
+                carry(one, V((root.x, root.y, 0)) + mother.mouth(nod, nod * 0.55), yaw + pi / 2 * 0.9 - (pi / 2 * 0.9 + yaw - (-pi / 2 - 0.62)) * (1 - ease((t - 45.05) / 1.2)), ease((t - 45.05) / 0.55), t)
+    elif mum:
+        goal = V((track([(47.6, 14), (49.4, 2), (50.9, 2), (53, 22)], t), track([(47.6, -84), (49.4, -66), (50.9, -66), (53, -82)], t), track([(47.6, 29), (48.6, 28), (49.5, 19.6), (50.6, 21.0), (53, 30)], t)))
+        yaw = pi - 0.42  # She reaches in from the right, as she left the last shot
+        mother.place(V((0, 0, 0)), yaw)
+        low, high = -1.5, 0.6
+        for _ in range(24):
+            nod = (low + high) / 2
+            low, high = (nod, high) if mother.mouth(nod, nod * 0.55).z < goal.z else (low, nod)
+        root = goal - mother.mouth(nod, nod * 0.55)
+        root.z = 0
+        mother.place(root, yaw)
+        mother.pose(t, nod=nod, stretch=nod * 0.55, walk=0.3 * (1 - ease((t - 49) / 0.4)), prick=0.5)
+        jaws = root + mother.mouth(nod, nod * 0.55)
+        if t < 49.62:
+            carry(one, jaws, pi, 1 - ease((t - 49.5) / 0.12), t)
+        else:
+            k = ease((t - 50.4) / 2.4)
+            jaws_down = V((0.5, -66, 6.2))
+            down = jaws_down
+            to, y2, p2, r2 = piled(0, 53)
+            at = down.lerp(NEST + V((0, 3, 7)), k)
+            shake = math.exp(-(t - 49.62) * 2.2)
+            one.place(at + V((0, 0, 0.5 * shake * math.sin(t * 34))), pi - (pi / 2) * ease((t - 49.75) / 1.1), track([(49.62, 0.35), (50.1, 0.0), (51, -0.35), (53, -0.1)], t), 0.12 * math.sin(t * 7) * (1 - k))
+            one.pose(t, nod=0.5 * shake, look=0.5 * math.sin(t * 5) * (1 - k), walk=1.0 - 0.5 * k, tuck=0.35 * shake, seed=1)
+    if t >= 53:
+        sigh = 1 + 0.022 * math.sin((t - 53) * 2.4)
+        for o, size in ring:
+            o.scale = (size[0] * sigh, size[1] * sigh, size[2] * sigh)
+        curl.location = NEST + V((0, 2, -5.5))
+    # The draught
+    d = hay.data
+    for n, top, seed in hang:
+        for q in range(n, n + 6):
+            far = min(1, (top - still[q]).length / 12)
+            d.vertices[q].co = still[q] + V((0.9 * math.sin(t * 5.1 + seed) + 0.7 * math.sin(t * 2.2 + seed * 2), 0.8 * math.sin(t * 3.7 + seed), 0)) * far
+    d.update()
+    for k, (c, a, b, sag) in enumerate(webs):
+        for q, p in enumerate(c.splines[0].points):
+            s = q / 15
+            p.co = (*(a.lerp(b, s) + V((1.8 * math.sin(t * 2.9 + k), 1.4 * math.sin(t * 4.3 + k * 2), -sag + 0.8 * math.sin(t * 3.6 + k))) * 4 * s * (1 - s)), 1)
+    inside.energy = 4.6e4 * track([(0, 0), (6, 0), (9, 1), (21, 1), (24, 0.30), (47.5, 0.30), (47.6, 0.5), (52.9, 0.5), (53, 0.95), (54.5, 0.9), (58.5, 0)], t)
+    fill.energy = 2.6e4 * (47.6 <= t < 53)
+    # The camera
+    keys = next(k for until, k in SHOTS if t < until or until == 60)
+    path = lambda j: V([track([(q[0], q[j][i]) for q in keys], t) for i in range(3)])
+    shake = V((math.sin(t * 1.1) * 0.25, 0, math.sin(t * 0.83 + 1) * 0.18)) * ease(t / 2) * ease((60 - t) / 2)
+    cam.location = path(1) + shake
+    cam.rotation_euler = (path(2) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.data.lens = track([(q[0], q[3]) for q in keys], t)
+    cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = track([(q[0], q[4]) for q in keys], t), 0.028
+
+
+def carry(one, jaws, yaw, k, t):
+    """Hang the pup from its neck: hind feet up, forelegs in."""
+    one.place(V((0, 0, 0)), yaw, 0.62 * k, 0)
+    nape = one.turn @ (V((0.20, 0, 0.40)) * one.size)
+    at = jaws - nape + V((0, 0, 0.35 * math.sin(t * 7) * k))
+    one.place(at if k > 0.02 else RIM, yaw, 0.62 * k, 0)
+    one.pose(t, nod=-0.25 * k, tuck=k, walk=0, breath=0.02, seed=1)
+
+
+r = scene.render
+r.engine, r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = "BLENDER_EEVEE", 720, 1280, 100, FPS
+scene.eevee.taa_render_samples = 16
+scene.view_settings.view_transform, scene.view_settings.exposure = "AgX", 0.6
+OUT.mkdir(parents=True, exist_ok=True)
+picked = ARGS[0] == "pick"
+for f in [int(q) for q in ARGS[1:]] if picked else range(int(ARGS[0]), int(ARGS[1]) + 1):
+    path = OUT / f"{f:04d}.png"
+    if path.exists() and not picked:
+        continue
+    before((f - 1) / FPS)
+    r.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+print("GRAY done", flush=True)
