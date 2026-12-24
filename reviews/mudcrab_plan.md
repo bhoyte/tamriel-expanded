@@ -58,8 +58,11 @@ Prices were read on 23 December 2026. Account balances have not been checked. **
 2. `blender -b --factory-startup -P tools/mudcrab/set_blockout.py -- 64`
 3. `blender -b --factory-startup -P tools/mudcrab/clean_crab.py`, which needs the paid model in `pipeline/mudcrab/crab_meshy.glb`
 4. `blender -b --factory-startup -P tools/mudcrab/rig_crab.py`
-5. `blender -b --factory-startup -P tools/mudcrab/crab_shot.py`
+5. `blender -b --factory-startup -P tools/mudcrab/crab_shot.py -- 5`, and the same for shots 1, 2, 4 and 6
 6. `blender -b pipeline/mudcrab/shot5.blend -P tools/mudcrab/check_motion.py`
-7. `blender -b pipeline/mudcrab/shot5.blend -P tools/mudcrab/film.py -- final 1 336`
+7. `blender -b pipeline/mudcrab/shot5.blend -P tools/mudcrab/film.py -- final 1 336`, and the same for the other shots
+8. `python tools/mudcrab/voice.py buy`, which is paid and skips lines already recorded
+9. `python tools/mudcrab/sound.py`
+10. `python tools/mudcrab/edit.py`
 
 Pictures and the Blender file land in `pipeline/mudcrab/`, which stays out of Git.

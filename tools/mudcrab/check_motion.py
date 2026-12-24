@@ -23,7 +23,7 @@ parts = {s: faces[(weight[f"hand.{s}"] + weight[f"finger.{s}"] > 0.95)[faces].al
 parts["face"] = faces[(weight["body"] > 0.999)[faces].all(1)]
 feet = np.flatnonzero(weight["ground"] > 0.98)
 start, slide, bad = None, 0, []
-for f in range(25, scene.frame_end + 1, 6):
+for f in range(1, scene.frame_end + 1, 6):
     scene.frame_set(f)
     got = crab.evaluated_get(bpy.context.evaluated_depsgraph_get())
     co = np.empty(n * 3, "f4")
