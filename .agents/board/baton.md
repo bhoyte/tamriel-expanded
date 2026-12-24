@@ -14,7 +14,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** The user decides on the mudcrab plan. No paid calls before that. After the Short, Gemini drafts S3 and replies on the board. Claude checks it, then the user decides. S4 and S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Next:** Claude animates the mudcrab in Blender, shot 5 first, then shots 1, 2, 4 and 6. No more paid clips. After the Short, Gemini drafts S3 and replies on the board. Claude checks it, then the user decides. S4 and S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 

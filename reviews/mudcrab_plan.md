@@ -1,6 +1,8 @@
 # Mudcrab Short: the final plan
 
-**One stone on a riverbank opens its eyes.** A 60-second vertical wildlife film with a calm British narrator. The disguise is the whole story. Agreed by Claude, Codex and Gemini on 23 December 2026. Nothing has been spent.
+**One stone on a riverbank opens its eyes.** A 60-second vertical wildlife film with a calm British narrator. The disguise is the whole story. Agreed by Claude, Codex and Gemini on 23 December 2026. The user approved it the same day.
+
+**Update, same day.** The paid test clip failed: the claw never reached the eye, and the eye changed. The user chose to animate the crab in Blender, so we buy no more clips. The middle three lines now carry the [family story](mudcrab_biology.md). Spent: $1.20 on Fal, $0.43 on Higgsfield and 35 Meshy credits.
 
 [Script and prompts](mudcrab_short_brief.md) · [What we can claim](mudcrab_claims.md) · [Discussion and votes](../.agents/board/threads/2026-12-23-gemini-mudcrab-short.md)
 
@@ -8,19 +10,19 @@
 
 | Time | We see | We hear | Made with |
 | --- | --- | --- | --- |
-| 0:00, 8 s | A mossy stone at the water's edge. Two eyes rise | "Riverwood fills its buckets. One stone opens its eyes." | Paid clip |
-| 0:08, 9 s | It breaks free of the silt | "It digs free of the silt. Even now, the disguise holds." | Paid clip |
-| 0:17, 10 s | An old naturalist's drawing, marked *Possible camouflage* | "Some crabs fasten camouflage to hooked bristles. Perhaps this one does too." | Gemini's drawing |
-| 0:27, 9 s | The crab in the shallows, with its four potion effects | "Skyrim's alchemists know four uses for its shell. Out here, patience shields it." | Blender |
-| 0:36, 14 s | A shadow passes. It raises its claws. Five seconds without a voice | "A shadow crosses the bank." … "The stone raises two claws. The shadow moves on." | Two paid clips |
-| 0:50, 10 s | It settles back into the first frame, and the film loops | "The threat passes. And the rock returns to sleep." | Paid clip |
+| 0:00, 8 s | A mossy stone at the water's edge. Two eyes rise | "Riverwood fills its buckets. One stone opens its eyes." | Blender |
+| 0:08, 9 s | It breaks free of the silt | "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." | Blender |
+| 0:17, 10 s | An old naturalist's drawing, marked *Possible brood care* | "Some freshwater crabs hatch in miniature. Their first shelter is their mother." | Gemini's drawing |
+| 0:27, 9 s | The crab in the shallows | "Here on the White River, could one stone be hiding a whole family?" | Blender |
+| 0:36, 14 s | A shadow passes. It raises its claws. Five seconds without a voice | "A shadow crosses the bank." … "The stone raises two claws. The shadow moves on." | Blender |
+| 0:50, 10 s | It settles back into the first frame, and the film loops | "The threat passes. And the rock returns to sleep." | Blender |
 
 ## What makes it ours
 
 - **The place is real.** The game has one crab spawn near Riverwood, 81 m from our stone bridge. The set uses the shape of that bank.
 - **The crab is our own.** No game model or picture of one leaves this computer.
 - **Six legs and two claws**, like the game's crab. Red king crabs also walk on six, which is a good answer for the comments.
-- **Guesses are marked as guesses.** The game shows crabs burying themselves. Moss held on by bristles is our idea, borrowed from real decorator crabs.
+- **Guesses are marked as guesses.** The game shows crabs burying themselves. Mothers sheltering their young is our idea, borrowed from real freshwater crabs.
 
 ## Steps
 
@@ -54,5 +56,10 @@ Prices were read on 23 December 2026. Account balances have not been checked. **
 
 1. `python -m tools.mudcrab.bank`
 2. `blender -b --factory-startup -P tools/mudcrab/set_blockout.py -- 64`
+3. `blender -b --factory-startup -P tools/mudcrab/clean_crab.py`, which needs the paid model in `pipeline/mudcrab/crab_meshy.glb`
+4. `blender -b --factory-startup -P tools/mudcrab/rig_crab.py`
+5. `blender -b --factory-startup -P tools/mudcrab/crab_shot.py`
+6. `blender -b pipeline/mudcrab/shot5.blend -P tools/mudcrab/check_motion.py`
+7. `blender -b pipeline/mudcrab/shot5.blend -P tools/mudcrab/film.py -- final 1 336`
 
 Pictures and the Blender file land in `pipeline/mudcrab/`, which stays out of Git.
