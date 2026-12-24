@@ -1,0 +1,12 @@
+{
+ "look": "Flat overcast dawn light, muted olive and slate river tones, wet highlights on damp shell and stones. Natural telephoto shallow depth of field. The camera is locked on a tripod and does not move. No people, no text, no glow.",
+ "anatomy": "The crab has exactly six walking legs, three on each side, and two front claws. The larger claw is on the right of the picture. Shell markings, moss, eye stalks and leg count stay identical to the first frame. The feet stay planted.",
+ "clips": {
+  "test5": {
+   "seconds": 5,
+   "first": "shot5_start.png",
+   "last": "shot5_start.png",
+   "prompt": "Wildlife documentary close shot of a river crab standing at the water's edge. A soft shadow drifts over it. The crab slowly lifts the larger claw, on the right of the picture, up in front of its face so the claw passes in front of one eye and hides it for a moment. It holds the claw high and open, then lowers it back to exactly where it began. The movement is slow, heavy and jointed, like a real crab. Small drops fall from the claw. The river keeps rippling gently."
+  }
+ }
+}

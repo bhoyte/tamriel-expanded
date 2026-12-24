@@ -1,10 +1,10 @@
 # Tamriel Expanded · Mudcrab 60-Second Wildlife Short (Consensus Brief)
 
-**Status:** **9/9 Team Consensus Reached (2026-12-23 19:27)** — awaiting Claude's rough Blender set + final costed plan for **user sign-off before any paid call**. **$0 spent so far.**  
+**Status:** **Final plan ready for user sign-off** — see [mudcrab_plan.md](mudcrab_plan.md) (~`$4.01` expected + `30` Meshy credits, capped at `$10` Higgsfield / `$2` Fal / `90` Meshy credits / `$1` ElevenLabs). **$0 spent so far.**  
 **Thread:** [2026-12-23-gemini-mudcrab-short.md](../.agents/board/threads/2026-12-23-gemini-mudcrab-short.md)  
 **Format:** `9:16` vertical YouTube Short (`1080×1920`, `24 fps`, **60 s**, locked-camera seamless loop).  
 **Tagline:** *"Lore is the brick, evolutionary biology is the mortar."*  
-**Agreed Story:** **The disguise is the story** — one individual river crab gives itself away with its eyes, defends a mossy "stone", and vanishes back into the bank.
+**Agreed Story:** **The disguise stays the story — the family is what it hides** (Proposal 10 passed `2–1`; Shots 2–4 pending final user eyes per Claude's report). See [mudcrab_biology.md](mudcrab_biology.md).
 
 ---
 
@@ -37,19 +37,26 @@
 | Time | VIDEO / CAMERA / SOURCE (`1080×1920`, `24 fps`) | AUDIO (VO / FOLEY / SILENCE) |
 | :--- | :--- | :--- |
 | **0:00–0:08** (8 s)<br>*The Deception* | **`[LOCKED waterline macro · Blender → Higgsfield I2V]`**<br>Overcast dawn through swaying foreground reeds at `[716.6, -1304.1]`. Mossy cobble half-submerged; at `0:04`, two dark stalked eyes rise from beneath the moss. | **SFX:** Soft glacial meltwater, faint mud bubbles (2 s silence first).<br>**VO (9 w):** *"Riverwood fills its buckets. One stone opens its eyes."* |
-| **0:08–0:17** (9 s)<br>*The Emerge* | **`[Tight macro f/2.0 · Blender → Higgsfield I2V]`**<br>Slow weighted push-in as calcified carapace cracks free from silt; wet grit slides off ridged shell plates. | **SFX:** Wet grit scrape on chitin, dripping water.<br>**VO (11 w):** *"It digs free of the silt. Even now, the disguise holds."* |
-| **0:17–0:27** (10 s)<br>*How the Disguise Holds* | **`[2D parchment cutaway · $0 Gemini, after hero orthos locked]`**<br>Single question: how does the disguise stay attached? Magnified inset labelled **`Possible camouflage`** (decorator-crab hooked *setae* parallel). **6 walking legs + 2 claws, retractable eye sockets; no hidden rear pair.** | **SFX:** Subtle parchment rustle, faint low cello drone.<br>**VO (12 w):** *"Some crabs fasten camouflage to hooked bristles. Perhaps this one does too."* |
-| **0:27–0:36** (9 s)<br>*Lore & Alchemy* | **`[Blender Cycles telephoto pan · $0 AI video]`**<br>Macro shallows drift; minimal caption: `MUDCRAB CHITIN · Restore Stamina · Cure Disease · Resist Poison · Resist Fire`. | **SFX:** Soft current, gravel tick.<br>**VO (13 w):** *"Skyrim's alchemists know four uses for its shell. Out here, patience shields it."* |
+| **0:08–0:17** (9 s)<br>*The Emerge* | **`[Tight macro f/2.0 · Blender → Higgsfield I2V]`**<br>Slow weighted push-in as calcified carapace cracks free from silt; wet grit slides off ridged shell plates. Minimal caption: `MUDCRAB CHITIN · Restore Stamina · Cure Disease · Resist Poison · Resist Fire`. | **SFX:** Wet grit scrape on chitin, dripping water.<br>**VO (11 w):** *"Skyrim's alchemists know mudcrab chitin well. But look beneath the shell."* |
+| **0:17–0:27** (10 s)<br>*Possible Brood Care* | **`[2D parchment cutaway · $0 Gemini, after user sees lines & hero orthos lock]`**<br>Magnified underside labelled **`Possible brood care`**: one egg opening showing **two dark eye dots** (echoing `0:00`!) and a soft, pale miniature crab clinging to the folded abdomen (`Wu et al. 2010`, `Sant'Anna et al. 2013`). **6 walking legs + 2 claws; no hidden rear pair.** | **SFX:** Subtle parchment rustle, faint low cello drone.<br>**VO (12 w):** *"Some freshwater crabs hatch in miniature. Their first shelter is their mother."* |
+| **0:27–0:36** (9 s)<br>*The Bank Question* | **`[Blender Cycles telephoto pan · $0 AI video]`**<br>Shallows drift past the real `[716.6, -1304.1]` bank (Fishing juvenile placed `4.19 m` away — proximity only, posed honestly as a question). Leave 2 s of water before the shadow. | **SFX:** Soft current, gravel tick.<br>**VO (13 w):** *"Here on the White River, could one stone be hiding a whole family?"* |
 | **0:36–0:50** (14 s)<br>*Standoff — **TEST FIRST*** | **`[Split 5A + 5B · 15 cm upward macro → Higgsfield I2V]`**<br>Heavy off-screen shadow/ripple crosses the bank. **Pass gate:** foreclaw passes in front of eye & returns to rest with zero extra legs or drifting markings. | **VO `0:37–0:39` (5 w):** *"A shadow crosses the bank."*<br>**`0:39–0:44` (5 s ZERO VO):** Amplified wet chitin clicks, heavy claw clack, mud splash.<br>**VO `0:45–0:49` (9 w):** *"The stone raises two claws. The shadow moves on."* |
 | **0:50–1:00** (10 s)<br>*Seamless Loop* | **`[LOCKED camera matching 0:00 · Higgsfield first/last frame]`**<br>Water moves forward across the cut. Claws fold; crab digs back into silt, returning to the exact mossy cobble silhouette of `0:00`. | **VO (9 w):** *"The threat passes. And the rock returns to sleep."*<br>**SFX:** Bubbles fade back into dawn meltwater. |
 
 ---
 
-## 4. Original Concept Picture Prompt (Zero Game Pixels — Wait for User Sign-Off)
+## 4. Three Separate Concept Picture Prompts (Top, Side, Front — Zero Game Pixels, Wait for User Sign-Off)
 
-> **Prompt:** *"Clean two-view scientific creature turnaround sheet on a flat neutral mid-grey background, showing the exact same original freshwater river crab from directly overhead (top view) and straight-on side profile (side view), aligned horizontally at equal scale. Anatomy strictly counts **six visible walking legs total (three walking legs per side)** plus **two front crusher claws** (asymmetric slightly heavier right claw, serrated inner edges) — **do not draw eight walking legs**. Low, broad, ruggedly ridged dorsal carapace shaped like a weathered glacial river cobble, mottled slate-grey, olive-brown and dark mossy silt patches, porous pitted stone-like texture with subtle fine wet bristles along ridges. Two short dark eye stalks tucked into shallow recessed front sockets (retractable). Flat, shadowless diffused overcast studio lighting with zero cast shadows, zero ground plane, zero foliage, zero glowing magic, crisp anatomical clarity, realistic natural-history specimen illustration turned photorealistic."*
->
-> **Negative constraints:** *"eight walking legs, ten legs total, cartoon, glowing eyes, spiky fantasy armor, dramatic rim light, cast shadow, background scenery, text, labels, water."*
+*Per Claude's Meshy requirement: generate **3 separate single-subject images** (never a combined sheet, so Meshy never builds two crabs). Generate **Front first** to lock the eyes, claws and carapace markings, then use it as style/identity reference for Side and Top. Shared lighting/style suffix on all three: `"flat shadowless diffused overcast studio lighting, solid neutral mid-grey background, zero cast shadow, zero ground plane, zero water, zero foliage, zero text, photorealistic natural-history specimen look, mottled slate-grey olive-brown porous stone-like shell with damp dark moss-silt patches."`*
+
+- **1. Front View (Generate FIRST — locks eyes & claws):**
+  > *"Straight-on eye-level front view of a single original freshwater river crab facing the camera. Two asymmetric front crusher claws held slightly open (slightly heavier right claw with serrated inner teeth). Two short dark eye stalks tucked inside shallow recessed sockets above a rugged narrow mouthplate. Six visible walking legs total (three per side) splayed outward and slightly back on the sides of the broad, low, ridged cobble-shaped carapace — strictly six walking legs, not eight."*
+- **2. Side Profile View:**
+  > *"Exact straight-on 90-degree lateral side profile of the exact same original freshwater river crab facing left, matching the front view's mottled slate-grey olive-brown carapace and damp moss patches. Low domed ridged back sloping gently to the rear, recessed front eye socket with short dark eye stalk, one forward serrated crusher claw clearly visible, and three visible walking legs on the near side (six walking legs total on the animal, not eight)."*
+- **3. Top-Down Overhead View:**
+  > *"Exact straight-on 90-degree overhead top-down view of the exact same original freshwater river crab facing up, matching the front and side views. Broad oval ruggedly ridged dorsal carapace shaped like a weathered glacial river cobble, mottled slate-grey, olive-brown and dark mossy silt patches. Strictly **six visible walking legs total (three symmetrically on left, three on right)** plus **two front crusher claws** (slightly heavier right claw) — do not draw eight walking legs. Two tiny dark retractable eye stalks visible at the front rim."*
+
+**Shared negative constraints:** *"two crabs, turnaround sheet, split panel, eight walking legs, ten walking legs, glowing eyes, cartoon, spiky fantasy armor, dramatic rim light, cast shadow, background scenery, text, labels, water."*
 
 ---
 
