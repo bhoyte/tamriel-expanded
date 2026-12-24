@@ -339,7 +339,7 @@ JOINT = shell("Hinge skin", (0.36, 0.25, 0.15), 0.34, 0.5, (1, 0.5, 0.3), 0.2, c
 
 def crab():
     """The film's crab. Everything is built with her belly flat towards us, then she is posed as one."""
-    with bpy.data.libraries.load(str(OUT / "crab_rig.blend")) as (src, dst):
+    with bpy.data.libraries.load(str(OUT / f"crab_{'him' if MALE else 'her'}.blend")) as (src, dst):
         dst.objects = ["Crab rig", "Mudcrab", "Eye L", "Eye R", "Shell moss"]
     for o in dst.objects:
         scene.collection.objects.link(o)
@@ -905,8 +905,8 @@ def camera():
     return cam
 
 
-SHIELD = {"arm.L": (26, 0, 0), "arm.R": (14, 0, 0), "hand.L": (6, 0, 0), "hand.R": (4, 0, 0)}
-EASED = {"arm.L": (4, 0, -6), "arm.R": (6, 0, 4), "hand.L": (0, 0, 0), "hand.R": (0, 0, 0)}
+SHIELD = {"arm.L": (20, 0, 0), "arm.R": (10, 0, 0), "hand.L": (0, 0, 22), "hand.R": (0, 0, -18)}  # Her claws are big: turned forward so they clear each other
+EASED = {"arm.L": (0, 0, -2), "arm.R": (2, 0, 2), "hand.L": (0, 0, 36), "hand.R": (0, 0, -32)}
 
 
 def brooding(swing, ducks, ease, live=0, arms=None, more=None):
@@ -1408,9 +1408,9 @@ def male():
             rods.rotation_euler = (math.radians(turn), 0, 0)
             rods.keyframe_insert("rotation_euler", frame=1 + t * FPS)
 
-    wary = {"arm.L": (2, 0, -10), "arm.R": (24, 0, 6), "hand.L": (0, 0, 0), "hand.R": (6, 0, 0)}
+    wary = {"arm.L": (-4, 0, -4), "arm.R": (12, 0, 4), "hand.L": (0, 0, 30), "hand.R": (0, 0, -20)}
     pivot = brooding([(0, 20), (1.7, 58), (2.4, 54), (long, 57)], [(0, 0.6), (1.6, 0.15), (2.3, 0.35), (long, 0.2)], [(0, 0), (long, 0)], arms=(wary, wary), more=build)
-    stain([s.material for s in bpy.data.objects["Mudcrab"].material_slots] + [OUTER], (0.80, 0.56, 0.42))
+    stain([OUTER], (0.80, 0.56, 0.42))  # His shell has its own colours; see shape_crab.py
     path = []
     for n in range(17):
         t = long * n / 16

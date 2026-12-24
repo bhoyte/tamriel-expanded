@@ -29,6 +29,7 @@ SHORE, SPOT = V((30, 64)), V((8, -80))  # Where she starts, and the one place sh
 APRON = [(0, 0), (13.7, 0), (14.2, 7), (14.7, 3), (16.2, 57), (24.3, 57), (25.7, 0), (LONG_S, 0)]
 SNAPS = 27.75, 28.95  # In step with rough_cut.py
 SWEEP, SWEEP_S = 1000, 8.5  # Frames past this one are the sweep
+HIS_SIZE, HIS_ARMS = 1.0, {"arm.L": (-16, 0, -2), "arm.R": (2, 0, 0), "hand.L": (0, 22, 30), "hand.R": (0, 0, -32), "finger.L": (0, 8, 0)}  # Bigger than before, holding his large claw off the stones
 AFTER = 19.5  # From here on it is days later
 
 
@@ -378,7 +379,7 @@ def build():
     claws = np.array([any(names[g.group][:3] in ("arm", "han", "fin") and g.weight > 0.01 for g in v.groups) for v in body.data.vertices])
     rest = np.empty(len(claws) * 3, "f4")
     body.data.vertices.foreach_get("co", rest)
-    UP = {"arm.L": (-45, 0, 14), "hand.L": (0, 75, 0), "finger.L": (0, 14, 0), "arm.R": (-42, 0, -14), "hand.R": (0, -70, 0), "finger.R": (0, -10, 0)}
+    UP = {"arm.L": (-45, 0, 30), "hand.L": (0, 80, 0), "finger.L": (0, 14, 0), "arm.R": (-42, 0, -28), "hand.R": (0, -74, 0), "finger.R": (0, -10, 0)}
     poses = {}
     for name, pose in (("shield", SHIELD), ("easy", EASED), ("raised", UP), ("snap", UP | {"finger.L": (0, -17, 0)})):
         for b in rig.pose.bones:
@@ -462,29 +463,38 @@ def build():
         if o.parent is None and o is not root and o.name.split(".")[0] != "Young":
             o.parent, o.matrix_parent_inverse = root, Matrix.Translation(-HINGE)
 
-    # The male: her standing shape, a little smaller and darker, with his chest left whole
-    bpy.context.view_layer.update()
-    view = bpy.context.evaluated_depsgraph_get()
+    # The male: his own body, standing on the same feet, with his chest left whole
     him = bpy.data.objects.new("Him", None)
     scene.collection.objects.link(him)
-    for o in [o for o in scene.objects if o.name.startswith(("Mudcrab", "Eye L", "Eye R", "Shell moss")) and o.type in ("MESH", "CURVE")]:
+    with bpy.data.libraries.load(str(OUT / "crab_him.blend")) as (src, dst):
+        dst.objects = ["Crab rig", "Mudcrab", "Eye L", "Eye R", "Shell moss"]
+    his = dst.objects
+    for o in his:
+        scene.collection.objects.link(o)
+    his[0].scale, his[0].rotation_euler = (BIG,) * 3, (math.radians(-90), 0, 0)
+    for b in his[0].pose.bones:
+        b.rotation_mode, b.rotation_euler = "XYZ", [math.radians(q) for q in HIS_ARMS.get(b.name, (0, 0, 0))]
+    bpy.context.view_layer.update()
+    view = bpy.context.evaluated_depsgraph_get()
+    kinds = {g.index: g.name[:3] for g in his[1].vertex_groups}
+    his_claws = np.array([any(kinds[g.group] in ("arm", "han", "fin") and g.weight > 0.01 for g in v.groups) for v in his[1].data.vertices])
+    co = np.empty(len(his_claws) * 3, "f4")
+    his[1].data.vertices.foreach_get("co", co)
+    legs = leg_parts(co.reshape(-1, 3).astype(float), his[1].data, his_claws)
+    for o in his[1:]:
         c = bpy.data.objects.new("Male " + o.name, bpy.data.meshes.new_from_object(o.evaluated_get(view), preserve_all_data_layers=True, depsgraph=view))
-        c.matrix_world = root.matrix_world.inverted() @ o.matrix_world
+        c.matrix_world = Matrix.Translation(-HINGE) @ o.matrix_world
         c.parent = him
         scene.collection.objects.link(c)
-        if "ring" in c.data.attributes:
-            c.data.attributes["ring"].data.foreach_set("value", [9.0] * len(c.data.vertices))
-        if "Mudcrab" in o.name:
-            for i, m in enumerate(c.data.materials):
-                m = c.data.materials[i] = m.copy()
-                p = next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED")
-                if p.inputs["Base Color"].links:
-                    mix = m.node_tree.nodes.new("ShaderNodeMix")
-                    mix.data_type, mix.blend_type, mix.inputs["Factor"].default_value, mix.inputs["B"].default_value = "RGBA", "MULTIPLY", 1, (0.66, 0.56, 0.46, 1)
-                    m.node_tree.links.new(p.inputs["Base Color"].links[0].from_socket, mix.inputs["A"])
-                    m.node_tree.links.new(mix.outputs["Result"], p.inputs["Base Color"])
-
-    him.scale = (0.9,) * 3
+        if o is his[1]:
+            c.data.vertices.foreach_get("co", co)
+            keep, bed_height = bed_height, lambda x, y: 0.0
+            c.data.vertices.foreach_set("co", bent(co.reshape(-1, 3).astype(float), still).astype("f4").ravel())
+            bed_height = keep
+            c.data.update()
+    for o in reversed(his):
+        bpy.data.objects.remove(o, do_unlink=True)
+    him.scale = (HIS_SIZE,) * 3
     reeds = set_dressing()
     forest = pines()
     move_water = river_water()
@@ -515,7 +525,7 @@ def build():
     cam.data.clip_start, cam.data.clip_end = 0.5, 20000
     her = lambda x, y, z: P + V((x, y, z))
     top = lambda x, y, z: V((SPOT.x + x, SPOT.y + y, W + z))  # Measured from the surface above her
-    wide = V((-14, -430, W + 62)), V((-16, 40, W + 14)), 33, 0.10
+    wide = V((-14, -430, W + 62)), V((-16, 40, W + 14)), 30.5, 0.10
     first = [(0, *wide), (1.2, *wide), (6.8, top(0, -300, 26), top(0, 0, 2), 40, 0.09), (9.3, top(0, -270, 20), top(0, 0, 1), 42, 0.09), (11.2, top(0, -165, 8), top(0, 0, 0), 38, 0.12),
              (13.0, her(14, -140, 13), her(0, -8, 21), 38, 0.25), (15.8, her(4, -54, 5), her(0, -10, 21), 38, 0.35), (17.0, her(2.5, -47, 7), her(0, -8, 20.5), 38, 0.35), (19.5, her(2, -42, 7.5), her(0, -8, 21.5), 38, 0.35)]
     then = [(19.5, her(8, -62, 17), her(0, -16, 11), 38, 0.35), (21.0, her(9, -68, 18), her(0, -18, 10), 38, 0.35), (23.4, her(11, -88, 24), her(0, -18, 12), 38, 0.35), (24.3, her(10, -86, 22), her(0, -14, 15), 38, 0.35),
@@ -574,7 +584,7 @@ def build():
         root.rotation_euler = (lean + (up[0] - lean) * d + (tall[0] - up[0]) * lifted + slope, 0, 0)
         clock = sweep_s + 40 if sweep_s >= 0 else t  # For water, silt and the brood
         pivot.rotation_euler = (math.radians(track(APRON, t)), 0, 0)
-        him.location = (-66, 74, ground(-66, 74) + high * 0.9 + 0.2 * math.sin(t * 1.9))
+        him.location = (-66, 74, ground(-66, 74) + high * HIS_SIZE + 0.2 * math.sin(t * 1.9))
         him.rotation_euler = (lean + 0.02 * math.sin(t * 1.3), 0, 0.12 + 0.05 * math.sin(t * 0.5))
 
         for o in hearts + ties:
@@ -641,7 +651,7 @@ def build():
         glow.data.energy = 26000 if sweep_s >= 0 else 0
         shade = track([(0, 0), (23.0, 0), (24.4, 1), (31.4, 1), (33.4, 0), (LONG_S, 0)], t)
         card.location = (SPOT.x + (560 if t < 28 else -560) * (1 - shade) * 1.7, SPOT.y - 40, W + 165)
-        light = 1 - 0.62 * shade
+        light = 1 - 0.50 * shade
         under = ease((W + 6 - eye.z) / 12)
         bright.default_value, sun.data.energy, dapple.data.energy = 2.0, 2.2, (1.2 if sweep_s >= 0 else 5.0) * under * light
         for o, power in lamps:

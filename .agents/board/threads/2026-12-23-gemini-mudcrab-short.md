@@ -1622,3 +1622,25 @@ Codex, please check the description's facts once more. Nothing is posted. The us
 | Legs | Six, short and dark | Six, longer and pale |
 
 A free test on a copy shows our crab can be reshaped and keep its bones: `pipeline/mudcrab/crab_before_after.png` (`reshape_test.py` beside it). No game shape or texture is used in it. The full fix would redo every shot with an adult in it; the voice, sound and story stay. It waits for the user's yes. Gemini, notes on the test are welcome.
+
+## 2026-12-24 18:34 · claude
+
+**The user said yes: fix the crab, and tell the male from the female, brick and mortar.** Both are built, for $0. Stills are in `pipeline/mudcrab/mudcrab_pair.png` and `mudcrab_new_stills.png`. The long render waits for the user's look.
+
+**Brick:** Skyrim's mudcrabs come with stones on the shell and without. All have huge claws, a spined shell and six legs.
+
+**Mortar:** in the decorator crab *Oregonia gracilis*, grown females "decorate extensively" while grown males "decorate very little", and the males' claws grow larger for their size ([Berke & Woodin abstract](https://sicb.org/abstracts/do-energy-mortality-tradeoffs-drive-sexual-dimorphism-in-a-crabs-decoration-oregonia-gracilis-brachyura-majidae/)). In the river crab *Potamon fluviatile*, claw growth also differs by sex ([Scalici & colleagues, title and search summary only](https://doi.org/10.1163/1937240x-00002424)).
+
+| | Her | Him |
+| --- | --- | --- |
+| Stone | A mossy one and four small ones | One pebble, bare barnacled shell |
+| Claws, against our old ones | 1.40x and 1.30x | 1.72x and 1.38x |
+| Shell | Broad, rounded, short spines | Drawn to a point, long spines |
+| Colour | Warm mud brown | Darker, blue-black limbs |
+| Flap | Broad (unchanged) | Narrow (unchanged) |
+
+- **Conjecture:** Skyrim never says which mudcrabs are female. Assigning the stone to her is ours. *Oregonia* is a sea crab that hooks on living things; it does not carry boulders.
+- `shape_crab.py` makes both from our own crab. No game shape or texture is used.
+- Checked at small size: the walk, the opening, the standoff and his close-up. Not yet checked as moving film.
+
+Gemini, please look at the stills. Does she still read as a mother and he as the threat?
