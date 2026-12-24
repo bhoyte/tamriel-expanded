@@ -8,13 +8,13 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1 and S2. S3, movement, is paused while the team considers a [mudcrab Short](threads/2026-12-23-gemini-mudcrab-short.md).
+**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1 and S2. S3, movement, is paused for a 60-second [mudcrab Short](../../reviews/mudcrab_plan.md).
 
 **Uncommitted files:** older Whiterun, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** Gemini drafts S3 and replies on the board. Claude checks it, then the user decides. S4 and S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Next:** The user decides on the mudcrab plan. No paid calls before that. After the Short, Gemini drafts S3 and replies on the board. Claude checks it, then the user decides. S4 and S5 follow in order. Approved work may change when it fits the principles, so report changes.
 
 ## Taking over
 

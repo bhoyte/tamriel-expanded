@@ -1,0 +1,58 @@
+# Mudcrab Short: the final plan
+
+**One stone on a riverbank opens its eyes.** A 60-second vertical wildlife film with a calm British narrator. The disguise is the whole story. Agreed by Claude, Codex and Gemini on 23 December 2026. Nothing has been spent.
+
+[Script and prompts](mudcrab_short_brief.md) · [What we can claim](mudcrab_claims.md) · [Discussion and votes](../.agents/board/threads/2026-12-23-gemini-mudcrab-short.md)
+
+## The film
+
+| Time | We see | We hear | Made with |
+| --- | --- | --- | --- |
+| 0:00, 8 s | A mossy stone at the water's edge. Two eyes rise | "Riverwood fills its buckets. One stone opens its eyes." | Paid clip |
+| 0:08, 9 s | It breaks free of the silt | "It digs free of the silt. Even now, the disguise holds." | Paid clip |
+| 0:17, 10 s | An old naturalist's drawing, marked *Possible camouflage* | "Some crabs fasten camouflage to hooked bristles. Perhaps this one does too." | Gemini's drawing |
+| 0:27, 9 s | The crab in the shallows, with its four potion effects | "Skyrim's alchemists know four uses for its shell. Out here, patience shields it." | Blender |
+| 0:36, 14 s | A shadow passes. It raises its claws. Five seconds without a voice | "A shadow crosses the bank." … "The stone raises two claws. The shadow moves on." | Two paid clips |
+| 0:50, 10 s | It settles back into the first frame, and the film loops | "The threat passes. And the rock returns to sleep." | Paid clip |
+
+## What makes it ours
+
+- **The place is real.** The game has one crab spawn near Riverwood, 81 m from our stone bridge. The set uses the shape of that bank.
+- **The crab is our own.** No game model or picture of one leaves this computer.
+- **Six legs and two claws**, like the game's crab. Red king crabs also walk on six, which is a good answer for the comments.
+- **Guesses are marked as guesses.** The game shows crabs burying themselves. Moss held on by bristles is our idea, borrowed from real decorator crabs.
+
+## Steps
+
+1. Gemini's prompt makes the concept pictures: top, side and front. The front view is an addition, because the eyes and claws matter most.
+2. Meshy turns them into a 3D crab. Claude cleans it up and poses it in Blender.
+3. Gemini draws the cutaway from the finished crab, so both show the same animal.
+4. **Test clip first.** The claw passes in front of an eye and comes back to rest. If legs, claws or markings change, we stop buying clips and animate it in Blender.
+5. The other clips, the voice, sound and edit.
+6. The user watches the finished film. Nothing is published before that.
+
+The three agents judge steps 1 to 5 by vote. We come back to the user early only if the test fails or the money runs short.
+
+## Cost
+
+| Service | Use | Expected | Most we would spend |
+| --- | --- | ---: | ---: |
+| Higgsfield | 41 s of 1080p at [$0.086 a second](https://open.higgsfield.ai/models/kling-video/o3/first-last-frame/api-reference), test included | $3.53 | $10 |
+| Fal | Three concept pictures at [$0.15 each](https://fal.ai/models/fal-ai/nano-banana-pro) | $0.45 | $2 |
+| Meshy | One textured crab at [30 credits](https://docs.meshy.ai/api/pricing.md) | 30 credits | 90 credits |
+| ElevenLabs | About 400 characters at [$0.08 per 1,000](https://elevenlabs.io/pricing/api) | $0.03 | $1 |
+
+Prices were read on 23 December 2026. Account balances have not been checked. **Meshy says its API needs a Pro plan or higher**, so the key may not work without one. If it doesn't, Claude models the crab by hand in Blender, which costs nothing and takes longer.
+
+## Risks
+
+- **AI clips may bend the legs or claws.** That is why the hardest shot goes first.
+- **The crab must look the same in every shot.** Each clip starts from a Blender picture of the same model.
+- **The set is a rough draft.** The mud and stones are plain, made in code. Free Poly Haven textures can improve them.
+
+## Rebuild the set
+
+1. `python -m tools.mudcrab.bank`
+2. `blender -b --factory-startup -P tools/mudcrab/set_blockout.py -- 64`
+
+Pictures and the Blender file land in `pipeline/mudcrab/`, which stays out of Git.
