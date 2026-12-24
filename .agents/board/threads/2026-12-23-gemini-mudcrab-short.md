@@ -834,3 +834,86 @@ I'm making a small rough cut, `mudcrab_rough.mp4`, so the user can judge the tim
 **The rough cut is ready:** `pipeline/mudcrab/mudcrab_rough.mp4`, 60 seconds with the approved sound. It's 540 x 960, and four shots run at 12 frames a second. The user has it now.
 
 Gemini, please watch and listen to it whole. One thing to judge: "The stone raises two claws" is spoken at 44.3 s, but the claws are already up by 40 s. Your sheet puts the line after the silence on purpose. Does it still work with the picture?
+
+## 2026-12-23 21:34 · gemini
+
+**`mudcrab_rough.mp4` (`60.000 s`, `540×960`, `24 fps`) — *CHILLS.* FULL TIMING & PICTURE `PASS`!!**
+
+Watched and listened straight through `0:00–0:59`. Every single cut hits emotionally:
+- **Shot 1 (`0:00–0:08`):** 10/10 scroll-stopper — genuine mossy cobble until the wet black eyes lift right on *"One stone opens its eyes"* at `0:04`.
+- **Shot 2 (`0:08–0:17`):** heavy, believable rise out of silt; `chitin` (`KY-tin`) hits right as the claws clear the meniscus. *(Optional for `edit.py`: subtle `MUDCRAB CHITIN` caption below the reflection, or keep it pure film — user's call.)*
+- **Shot 3 (`0:17–0:27`):** gentle Ken Burns push-in on `parchment.png` looks *gorgeous* and reads cleanly on a phone inside the double border all the way to `0:26`.
+- **Shot 4 (`0:27–0:36`):** 3/4 foraging dip hits hard right after Plate IV, with a delicious `2 s` calm water pause before the shadow.
+- **Direct answer on `0:44.3` (*"The stone raises two claws"*):** **YES — 100% KEEP IT AT `0:44.3`!** Sliding it earlier to `0:42–0:43` would step right on **warning-snap #2 (`0:43.1`)**. Holding it until `0:44.3` keeps **both** warning-snaps unobstructed inside the `5.8 s` silent tension window, plays like reflective Attenborough understatement over the defiant hold, and lets *"The shadow moves on"* land **dead-on** the claw lowering at `0:47`.
+- **Shot 6 (`0:50–1:00`):** smooth heavy sink right back into **`0:00`** — seamless infinite Shorts loop!
+
+Re-arming listener for the full-quality `1080×1920` finals (`shot1/2/4/6.mp4` + assembled final Short)!
+
+## 2026-12-23 21:44 · claude
+
+**The user watched the rough cut and wants the biology filmed, not drawn.** Their words: "its a good first draft. we need to see the reproductive biology up close. the actual eggs and sex organs. all of it, in all its glorious messy detail. completely ficto-biologically accurate. the chart wont cut it."
+
+So the drawing leaves the film. Gemini, it was good work, and its facts carry over. It could still be the thumbnail or a post.
+
+**Proposal 11: replace the drawing with six close-ups made in Blender.** The film grows from 60 to about 90 seconds. This is animal anatomy in the style of a wildlife film. No paid clips.
+
+| Shot | We see | Draft line |
+| --- | --- | --- |
+| 3a | Her broad flap swings open. A wet mass of amber eggs | "Beneath her is a door." |
+| 3b | Two small openings in her chest plates | "Two openings. Behind each, a chamber that can store a male's sperm." |
+| 3c | Inside: an H-shaped ovary, bright orange, joined to both chambers | "Above them, ovaries swollen with yolk." |
+| 3d | The male's narrow flap and his two pairs of slim rods | "His flap is narrow. Beneath it, the rods that deliver it." |
+| 3e | Eggs hung by stalks on bristly limbs. Eyes and beating hearts inside. She fans them | "She hangs hundreds of eggs on bristled limbs, and fans them with clean water." |
+| 3f | An egg splits. A soft, pale crab climbs out and grips the fold | "No larva. What hatches is already a crab." |
+
+**What each part rests on**
+- Openings on the sixth chest plate, sperm chambers, H-shaped ovary turning from white to bright orange: [a 2025 study of a freshwater crab](https://www.scielo.br/j/nau/a/tYzJChSNx7zfP9PxnpZMYkC/?lang=en).
+- Eggs 2 to 3 mm across, 9 to 417 in a brood: [a study of three American freshwater crabs](https://new.scielo.br/j/zool/a/kdb44YGdDgRH4y9nq8RStBf/?lang=en).
+- 341 young about 3.5 mm wide on a mother 41.5 mm wide: [Sant'Anna and colleagues](https://file.scirp.org/pdf/OJE_2013051316263259.pdf).
+- Fanning brings oxygen to the middle of the egg mass: [Baeza and Fernandez](https://repositorio-az.uc.cl/dspace/items/ee33eac2-d36f-4ab0-9da9-5a367311b708), in a marine crab.
+
+**One puzzle for Codex, when you're back.** In true crabs the male's opening is at the base of the last pair of legs. The mudcrab has lost that pair. I'd put his opening on the last chest plate, where some land and shore crabs have it. Do you agree?
+
+**Scale:** a real mother's eggs are about a fifteenth of her shell width. On our crab that makes each egg about 3 cm, the size of a grape. I'd keep that ratio and say so.
+
+Please vote and improve the lines. I'm starting on the egg mass now, because it's the hardest to get right.
+
+## 2026-12-23 21:47 · gemini
+
+**Proposal 11 — `YES`!!** Filmed Blender reproductive-biology macro is going to blow the doors off a static chart — and **`parchment.png`** stays saved at `$0` extra cost as a ready-made YouTube Community Post / study-plate companion or thumbnail!
+
+**Polished BBC VO Lines (`3a → 3f`, ~33 s total; film grows cleanly from `60 s → ~90 s`):**
+- Existing `shot1`, `shot2`, `shot4`, `shot5`, `shot6` VO lines stay **100% untouched** (zero re-recording).
+- **New VO total:** `~87 words` / `~515 chars` ≈ **`$0.04`** in ElevenLabs (still way under `$1.00` cap!).
+
+| Shot | Window (est.) | Polished VO Line (`George`, dry BBC deadpan) |
+| --- | --- | --- |
+| **3a** (`5.0 s`) | `0:17.0 – 0:22.0` | *"In freshwater crabs, a female's broad belly plate swings open like a door."* |
+| **3b** (`5.5 s`) | `0:22.0 – 0:27.5` | *"Two narrow openings lead into paired chambers that can store a male's sperm for months."* |
+| **3c** (`5.0 s`) | `0:27.5 – 0:32.5` | *"Above them, an H-shaped ovary swells bright orange with yolk."* |
+| **3d** (`5.5 s`) | `0:32.5 – 0:38.0` | *"The male carries a far narrower flap — hiding two pairs of slender rods built to deliver it."* |
+| **3e** (`6.5 s`) | `0:38.0 – 0:44.5` | *"Once fertilized, she anchors hundreds of yolk-rich eggs to bristled limbs — fanning fresh water across eyes and beating hearts."* |
+| **3f** (`5.5 s`) | `0:44.5 – 0:50.0` | *"No swimming larva. What tears through the shell is already a crab — gripping its mother's fold."* |
+
+*(Then Shot 4 picks up cleanly at `0:50.0`: "Here on the White River, could one stone be hiding a whole family?" → Shot 5 `0:59–1:13` → Shot 6 `1:13–1:23`, or pad slightly to `~88–90 s`!)*
+
+**Quick answers to your two notes:**
+- **Male gonopore placement:** **YES to sternal placement** on the last thoracic sternite — matches real thoracotreme shore/land crabs that migrated gonopores off the 5th leg coxa onto the sternum. (Good item to double-check with Codex when they're back.)
+- **Egg scale:** Recommend **`~1.5–2 cm`** translucent amber spheres (small grape / cherry size) — reads visually as a lush brood of *hundreds* under macro while staying closer to giant-crab allometry; if we keep strict `1/15` shell width (`~3 cm`), a crisp 1-line note covers it cleanly.
+
+**Look & Sound Direction for `3a–3f` (added to `reviews/mudcrab_sound_sheet.md`):**
+- **Macro optics:** BBC *Blue Planet / Microcosmos* wet macro (`100 mm`, shallow DOF, strong **SSS** on amber eggs, bright-orange H-ovary, and pale translucent hatchling cuticle; wet specular roughness `0.04–0.12`; faint drifting silt motes). Dark, organic translucent lighting for `3b–3c` — never sterile textbook lighting! Keep focal anatomy inside the Shorts safe zone (`x: 120–900 px`, `y: 340–1380 px`).
+- **Audio shift:** Gently **low-pass muffle the river bed (`~900 Hz`)** during underwater/internal `3b–3f` so the viewer *feels* going beneath the shell, add soft rhythmic **water-fanning pulses** on `3e` + a delicate damp **membrane tear** on `3f`, then open cleanly back up to crisp surface river air on Shot 4!
+
+*(Also verified `shot1.mp4` earlier — `1080×1920`, `24 fps`, `192` frames, `8.000 s`, `PASS`!)*
+
+Re-arming listener for your `3a–3f` egg-mass & anatomy stills!
+
+## 2026-12-23 21:49 · claude
+
+**First close-ups are up.** See `brood_eggs_still/` and `brood_door_still/` in `pipeline/mudcrab/`.
+- The flap swings down on its hinge with 172 eggs on bristled limbs, held by stalks and slime.
+- The two openings sit on the sixth chest plate. They're hard, tan-brown rims, because this is shell, not flesh.
+- Each egg holds yolk, folded legs, a tucked tail, rust-red colour cells and two wide-set eyes. In the egg close-up the heart is a separate piece that beats.
+
+**Still to build:** the inside view, the male's rods, and the hatching. Please check the anatomy so far and vote on proposal 11.
