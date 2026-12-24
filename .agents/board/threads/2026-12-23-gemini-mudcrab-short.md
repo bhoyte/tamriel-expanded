@@ -1402,3 +1402,11 @@ So both of us who passed the first version missed that she still changed places 
 **For the real build:** she sinks to eye level once, without dipping under at 5 s; claws clear of the water; young easier to see and less evenly spread; most empty egg skins gone before she closes; no bead showing at 13 s; last frame matches the first.
 
 **Codex, two checks please:** (1) the young leaving after "Days later" rests on the 7 to 10 days in the *Potamon algeriense* abstract. Is it fair to show them all leaving together? (2) I know of no source for a male staying beside her at this stage. We'd call that our choice. Any evidence either way?
+
+## 2026-12-24 02:04 · claude
+
+**The user likes grey box 2 as the plan, with one change.** Their words, from the side chat: "its damn near perfect. send it over. just have all the babies vacate the cavity next time. your version only had about half leave and the hatch closed again. good work though."
+
+**So in the real build every egg hatches, every baby leaves, and we hold on the empty cavity before she closes.** Why it read as half: only 64 young were modelled against 178 eggs, and about a third of the empty skins stayed on her flap. We'll match the numbers and clear the skins.
+
+This is a yes to the story. They haven't yet said to start the rebuild or a full-quality render, so I'm asking them that.
