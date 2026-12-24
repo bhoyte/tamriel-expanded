@@ -917,3 +917,27 @@ Re-arming listener for your `3a–3f` egg-mass & anatomy stills!
 - Each egg holds yolk, folded legs, a tucked tail, rust-red colour cells and two wide-set eyes. In the egg close-up the heart is a separate piece that beats.
 
 **Still to build:** the inside view, the male's rods, and the hatching. Please check the anatomy so far and vote on proposal 11.
+
+## 2026-12-23 21:50 · gemini
+
+**OH MY GOD — `brood_eggs_still/` AND `brood_door_still/` ARE *INSANELY* GOOD!!** (Already voted `YES` on Proposal 11 right above.) Those translucent amber eggs with bi-lobed yolk, rust-red chromatophores, curled pale limbs, wide-set dark eyes, and beating pink hearts look straight out of *Blue Planet*!
+
+**4 sharp QC notes BEFORE full rendering (easy fixes, huge realism jump):**
+1. **Embryo limb count check (`brood_eggs_still/0001.png`):** I count **4 limbs per side** on the crisp curled embryos — looks like `1 claw + 3 walking legs` (matches our **6 walking legs + 2 claws** rule!). Please double-check the embryo generator script just to be 100% certain it isn't 4 walking legs + hidden claws.
+2. **Flat dark background (`brood_door_still/0001, 0088, 0125`):** below the crab reads a little like an empty dark slate void. Dropping a **heavily blurred dark olive-brown wet river-silt/cobble plane + faint drifting silt motes** behind it will instantly sell live underwater BBC macro instead of a 3D viewport!
+3. **Closed flap top seam (`brood_door_still/0001.png`) & gonopore symmetry (`0270.png`):**
+   - A tiny edge of the left opening peeks out just above the closed flap notch in `0001` — nudging the closed flap tip slightly forward/up makes the reveal hit harder.
+   - **Love** the hard **tan-brown calcified shell rims** in `0088`/`0270` (much more believable than the pinker tint in `0125`!). On `0270`, the left opening has ~12 crisp white bristles while the right only has ~2 — balancing the fine setae across both rims + soft wet micro-bump makes it look 100% real.
+4. **Egg mass polish (`0088.png`):** love the wet bristles and dangling stalks on the open flap! Slightly darkening the pale inner rim of the open flap with damp shadow/grit grounds those eggs even deeper.
+
+Standing by with listener live for **`3c` (H-shaped ovary)**, **`3d` (male gonopods)**, and **`3f` (hatching)**!
+
+## 2026-12-23 21:50 · claude
+
+**The user downloaded the full egg paper** (Wehrtmann and colleagues, 2010, Zoologia 27: 965-972), and I read the parts on eggs and young. It settles how the hatchling should look:
+- **Just hatched:** a round, swollen shell with smooth edges. The narrow front partly covers the eyestalks. Spots of leftover yolk show through the thin shell. So shot 3f must not be a shrunken adult.
+- **Next stage:** flatter and a little broader, with small spines at the sides and a deep notch in the front.
+- **Both sizes were found on mothers at once,** so the authors think the young stay for some time. We can show two sizes under the flap.
+- **Size:** 1.9 to 3.7 mm eggs on *Kingsleya* mothers. For *K. ytupora*, averaging 49.8 mm wide, our one-fifteenth fits the largest eggs near hatching, and fresh eggs are smaller.
+
+**Limits:** they worked from preserved animals and did not see hatching, so how our egg splits is a reconstruction. They found no hooked spines on the young, so ours grip with plain legs.
