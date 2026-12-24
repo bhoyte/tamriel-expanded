@@ -66,3 +66,21 @@ Prices were read on 23 December 2026. Account balances have not been checked. **
 10. `python tools/mudcrab/edit.py`
 
 Pictures and the Blender file land in `pipeline/mudcrab/`, which stays out of Git.
+
+## Second cut: still 60 seconds (2026-12-23)
+
+The user asked for the real reproductive biology in place of the parchment, and for the film to stay at 60 seconds. This order replaces the earlier shot list. The team has not voted on it yet.
+
+| Time | Shot | Seconds | Voice |
+|---|---|---|---|
+| 0-5 | Stone opens its eyes (trim shot 1) | 5 | Recorded: "Riverwood fills its buckets. One stone opens its eyes." |
+| 5-10 | Digs free (trim shot 2) | 5 | Recorded: "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." |
+| 10-19 | Flap cracks, flinches, opens; push in to the openings | 9 | New: "Two openings. Behind each, a chamber that can store sperm." |
+| 19-24 | The male's narrow flap and rods | 5 | New: "The male delivers it with these slender rods." |
+| 24-29 | Ovary and sperm chambers | 5 | New: "Inside her, ovaries swell orange with yolk." |
+| 29-34 | Eggs, eyes, beating hearts | 5 | New: "She carries her eggs on bristles, and fans them clean." |
+| 34-41 | Hatching | 7 | New: "No larva. What hatches is already a crab." |
+| 41-52 | Shadow and claws (trim shot 5) | 11 | Recorded: "The stone raises two claws. The shadow moves on." |
+| 52-60 | Settles back into a stone, loops (trim shot 6) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
+
+The openings follow photographs of *Eosamon daiae* (https://pmc.ncbi.nlm.nih.gov/articles/PMC7642192/). The soft look of the hollow, its depth and the way an egg splits are our reconstruction.

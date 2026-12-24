@@ -325,8 +325,9 @@ def pebble(m, dark, size, share=None):
     return m
 
 
-PLATE = shell("Chest plate", (0.50, 0.41, 0.26), 0.42, 0.25, (1, 0.6, 0.4), 0.2, coat=0.28, spots=(0.27, 0.235, 0.15), bump=0.9, grain=1.1, pits=5)
-PLATE = blush(pebble(blush(PLATE, (0.25, 0.22, 0.125), "near"), (0.06, 0.058, 0.036), 4.2, "near"), (0.085, 0.055, 0.03))  # Shell at the rim, silt in the creases
+PLATE = shell("Chest plate", (0.70, 0.53, 0.39), 0.25, 0.85, (1, 0.45, 0.28), 0.55, coat=0.75, spots=(0.56, 0.345, 0.25), bump=0.7, grain=0.8)
+PLATE = blush(PLATE, (0.30, 0.29, 0.30), "vein")  # Crab blood is bluish, so its vessels show slate under thin skin
+PLATE = blush(pebble(blush(PLATE, (0.25, 0.22, 0.125), "near"), (0.06, 0.058, 0.036), 4.2, "near"), (0.23, 0.075, 0.045))  # Shell at the rim, raw red-brown in the creases
 _show = PLATE.node_tree.nodes.new("ShaderNodeAttribute")
 _show.attribute_name = "show"
 PLATE.node_tree.links.new(_show.outputs["Fac"], PLATE.node_tree.nodes["Principled BSDF"].inputs["Alpha"])
@@ -476,7 +477,7 @@ def chest():
     seams = (1.0, -1.9, -6.1, -10.4, -14.0)
     xs = steps(-11.5, 11.5, 380, [(-2.2, -0.6), (0.6, 2.2)])
     zs = steps(-17.6, 6.5, 460, [(-3.6, -1.3)])
-    v, tint, near, show = [], [], [], []
+    v, tint, near, show, vein, swell = [], [], [], [], [], []
     ease = lambda k: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, k)))
     for z in zs:
         for x in xs:
@@ -491,6 +492,8 @@ def chest():
                     groove = math.exp(-(((z - c) / 0.17) ** 2))
                     y += k * (0.40 * groove - 0.16 * math.exp(-(((z - c - 0.55) / 0.42) ** 2)))
                     silt += 0.75 * k * math.exp(-(((z - c + 0.05) / 0.26) ** 2))
+                gap = min(abs(z - s - 0.05 * x * x * (0.5 if s > 0 else 0.22)) for s in seams)
+                y -= 0.42 * inside * ease(gap / 1.7) * ease((abs(x) - 0.2) / 1.6) * (0.8 + 0.5 * noise.noise(Vector((x * 0.4, z * 0.4, side + 11))))  # Soft pads between the creases
                 mid = 0.10 * noise.noise(Vector((0, z * 0.5, 2)))
                 y += 0.24 * inside * math.exp(-(((x - mid) / 0.13) ** 2))
                 silt += 0.5 * inside * math.exp(-(((x - mid) / 0.17) ** 2))
@@ -512,6 +515,10 @@ def chest():
             ragged = 0.05 * noise.fractal(Vector((x * 0.6, z * 0.6, 21)), 1, 2, 4)
             seen *= 1 - ease((q + ragged - 1.075) / 0.10)
             silt += 0.35 * max(0, noise.fractal(Vector((x * 0.45, z * 0.45, 33)), 1, 2, 4))
+            bent = Vector((x * 0.30 + 0.5 * noise.noise(Vector((x * 0.3, z * 0.3, 71))), z * 0.30 + 0.5 * noise.noise(Vector((x * 0.3, z * 0.3, 81))), 5))
+            big, small = abs(noise.noise(bent)), abs(noise.noise(bent * 2.7 + Vector((9, 4, 0))))
+            vein.append(inside * ((0.45 * math.exp(-((big / 0.03) ** 2)) + 0.22 * math.exp(-((small / 0.04) ** 2))) * ease(0.6 + 1.6 * noise.noise(bent * 0.9 + Vector((3, 0, 8))))) * ease((opening(x, z)[0] - 1.3) / 1))
+            swell.append(inside * (0.10 + 0.16 * math.exp(-((opening(x, z)[0] / 3.2) ** 2))) * ease(abs(x) / 0.8))
             v.append((x, y, z)), tint.append(min(0.95, max(0, silt)))
             near.append(0.92 * ease((q + ragged - 0.80) / 0.24)), show.append(seen)
     n = len(xs)
@@ -521,10 +528,17 @@ def chest():
     d.from_pydata(v, [], f)
     d.materials.append(PLATE)
     d.shade_smooth()
-    for name, values in (("tint", tint), ("near", near), ("show", show)):
+    for name, values in (("tint", tint), ("near", near), ("show", show), ("vein", vein)):
         d.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", values)
     o = bpy.data.objects.new("Chest", d)
     scene.collection.objects.link(o)
+    o.shape_key_add(name="Rest")
+    beat = o.shape_key_add(name="Pulse")
+    beat.data.foreach_set("co", [c for (x, y, z), s in zip(v, swell) for c in (x, y - s, z)])
+    for k in range(16):  # A slow pulse under the skin
+        for t, value in ((0, 0), (0.22, 1), (0.40, 0.35), (0.52, 0.6), (0.80, 0)):
+            beat.value = value
+            beat.keyframe_insert("value", frame=1 + (k * 1.15 + t) * FPS)
     hairs, specks = [], []
     for k in range(16000):  # Fine hairs along the rim, and silt lying in the creases
         x, z = random.uniform(-9, 9), random.uniform(-16, 4)
@@ -695,7 +709,7 @@ def door():
     """3a and 3b: the flap swings down with the eggs, and the two openings show in the chest behind."""
     crab_on_its_back()
     hollow = chest()
-    flap([(0, 0), (1.2, 0), (4.6, 112), (12, 118)], hollow)
+    flap([(0, 0), (0.35, 0), (0.95, 13), (1.5, 6), (3.4, 112), (9, 117)], hollow)  # She cracks it, flinches, then gives
     water_dark()
     lamp("Key", (-28, -52, 40), (0, -4, -6), 52000, 16, (1, 0.96, 0.9))
     lamp("Rim", (34, 6, 30), (0, -6, -8), 34000, 12, (0.7, 0.88, 1))
@@ -703,14 +717,14 @@ def door():
     cam = camera()
     look(cam, (9, -62, 20), (0, -7, -8.5), 52, 4)
     cam.data.dof.aperture_fstop = 0.35
-    for t in (0, 5.2, 10.5, 12):  # Watch the flap open, then close in on the openings
-        k = min(1, max(0, (t - 5.2) / 5.3))
+    for t in (0, 3.6, 7.8, 9):  # Watch the flap open, then close in on the openings
+        k = min(1, max(0, (t - 3.6) / 4.2))
         at, to = Vector((9, -62, 20)).lerp(Vector((2.6, -24, 1.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, floor(0, -2.9), -2.9)), k)
         look(cam, at, to, 52, 4)
         cam.data.dof.aperture_fstop = 0.35
         cam.keyframe_insert("location", frame=1 + t * FPS), cam.keyframe_insert("rotation_euler", frame=1 + t * FPS)
         cam.data.dof.keyframe_insert("focus_distance", frame=1 + t * FPS)
-    finish(12)
+    finish(9)
 
 
 {"eggs": eggs, "door": door}[SHOT]()

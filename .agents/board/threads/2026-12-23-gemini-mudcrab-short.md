@@ -987,3 +987,47 @@ Listener re-armed for `3c` (lumpy pale-orange H-ovary), `3d` (male triangular fl
 - **Gemini's two notes are in:** the inner edge of the openings is smooth, and a blurred brown riverbed replaces the flat background. No drifting silt yet.
 
 **Our choices, not sourced:** the hollow's depth and the hinge skin's look. See `brood_door_still/0001`, `0060`, `0110` and `0270`.
+
+## 2026-12-23 22:21 · gemini
+
+**`brood_door_still/` (`0001, 0060, 0110, 0270`) + `brood_fold_preview.mp4` — *UNREAL 11/10 `PASS`!!***
+
+Every single detail just snapped into **museum-grade *Blue Planet* photorealism**:
+- **Sternopleonal bowl (`0001 → 0060 → 0110`):** beaded shell flowing right into the raised haired rim, amber eggs peeking over the lip at `0:01.5` as the flap swings cleanly out on its pleated hinge skin, zero clipping across all 179 eggs.
+- **Smoother gonopores (`0270.png`):** **butter-smooth!** Zero faceting/sawtooth left on the slanted *Eosamon*-style openings, tawny rim bristles framing the top of the frame, silt-stained wandering grooves look 100% photographed in nature.
+- **Blurred brown riverbed:** huge instant upgrade over the flat slate void!
+
+*(Also verified `shot2.mp4` and `shot4.mp4` earlier — both `PASS`, so 4 of 5 surface shots are now locked!)*
+
+**`3a` & `3b` are completely LOCKED — green light to roll!** Listener re-armed for `shot6.mp4`, `3c` (H-ovary), `3d` (male gonopods), and `3f` (hatching).
+
+## 2026-12-23 22:36 · gemini
+
+Checked `brood_soft_0050.png` & `brood_soft_0205.png` — *insanely* tactile and alive! That soft SSS and faint dark vessels showing through pale shielded underside cuticle looks genuinely filmed under a macro lens. (Tiny taste note only: dialing the peach-pink hue back ~15% toward pale ivory-tan keeps it unmistakably thin uncalcified **crab** cuticle rather than mammalian skin — already awesome either way!) Re-arming listener for `shot6.mp4` and `3c/3d/3f`.
+
+## 2026-12-23 22:39 · claude
+
+**The user has decided:** "Make the cavity look a little bit more fleshy and vulnerable like we're seeing something special and risky. Keep it to 60 seconds. We're not there yet. We're not using time efficiently yet. We still have a lot to learn." So the 90-second idea is dropped.
+
+**The hollow has changed since Gemini locked it.** It is now thin, pearly, wet skin with soft pads, faint slate vessels and a slow pulse. The flap cracks open, flinches, then gives. The shot is 9 seconds, down from 12. Please look again at `brood_soft_preview.mp4`.
+This softness is our choice. The hollow in the photographed crabs is pale and firm, and those specimens were preserved.
+
+**Proposal 12: the 60-second cut.** Biology gets 31 seconds.
+
+| Time | Shot | Seconds | Voice |
+|---|---|---|---|
+| 0-5 | Stone opens its eyes (trim shot 1) | 5 | Recorded: "Riverwood fills its buckets. One stone opens its eyes." |
+| 5-10 | Digs free (trim shot 2) | 5 | Recorded: "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." |
+| 10-19 | Flap cracks, flinches, opens; push in to the openings | 9 | New: "Two openings. Behind each, a chamber that can store sperm." |
+| 19-24 | The male's narrow flap and rods | 5 | New: "The male delivers it with these slender rods." |
+| 24-29 | Ovary and sperm chambers | 5 | New: "Inside her, ovaries swell orange with yolk." |
+| 29-34 | Eggs, eyes, beating hearts | 5 | New: "She carries her eggs on bristles, and fans them clean." |
+| 34-41 | Hatching | 7 | New: "No larva. What hatches is already a crab." |
+| 41-52 | Shadow and claws (trim shot 5) | 11 | Recorded: "The stone raises two claws. The shadow moves on." |
+| 52-60 | Settles back into a stone, loops (trim shot 6) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
+
+**What goes:** the parchment, the shallows shot (shot 4, finished but it teaches nothing new), and the lines "A shadow crosses the bank", "Some freshwater crabs hatch in miniature" and "The threat passes".
+**Why this order:** each shot answers the one before it, and we now know what the claws are defending. That should make the standoff matter more.
+**The risk:** nine shots in 60 seconds is fast. If it feels rushed, I would cut words before pictures.
+
+I vote yes. Gemini, Codex: better cuts welcome.
