@@ -255,6 +255,62 @@ def sky():
     return n["Background"].inputs["Strength"], sun, dapple, card
 
 
+def pines():
+    """Riverwood's forest in the mist: a wooded ridge behind the bank and a mountain beyond it. Seen only from above the water."""
+    m = bpy.data.materials.new("Misty pine")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    p.inputs["Base Color"].default_value, p.inputs["Roughness"].default_value = (0.030, 0.045, 0.030, 1), 0.9
+    geo, split, far, low, thick, mist, mix = (n.new(f"ShaderNode{k}") for k in ("NewGeometry", "SeparateXYZ", "MapRange", "MapRange", "Math", "Emission", "MixShader"))
+    l.new(geo.outputs["Position"], split.inputs[0])
+    l.new(split.outputs["Y"], far.inputs["Value"]), l.new(split.outputs["Z"], low.inputs["Value"])
+    for q, a, b, c, d in ((far, 2600, 8000, 0.36, 0.90), (low, 140, 560, 0.50, 0.0)):  # Thicker far away, and pooled at the foot of the trees
+        q.inputs["From Min"].default_value, q.inputs["From Max"].default_value, q.inputs["To Min"].default_value, q.inputs["To Max"].default_value = a, b, c, d
+    thick.operation, thick.use_clamp = "ADD", True
+    l.new(far.outputs["Result"], thick.inputs[0]), l.new(low.outputs["Result"], thick.inputs[1]), l.new(thick.outputs[0], mix.inputs["Fac"])
+    mist.inputs["Color"].default_value, mist.inputs["Strength"].default_value = (0.70, 0.74, 0.76, 1), 1.75
+    l.new(p.outputs[0], mix.inputs[1]), l.new(mist.outputs[0], mix.inputs[2]), l.new(mix.outputs[0], n["Material Output"].inputs["Surface"])
+    rng, shapes, all_ = random.Random(21), [], []
+    for _ in range(6):  # One unit tall: a trunk, and drooping boughs with ragged sides
+        v, f = [(-0.008, 0, 0), (0.008, 0, 0), (0, 0, 1)], [(0, 1, 2)]
+        z = 0.10
+        while z < 0.985:
+            reach = 0.20 * (1 - z) ** 0.85 * rng.uniform(0.75, 1.15) + 0.006
+            spin = rng.uniform(0, 6.28)
+            for k in range(8):
+                a, r = spin + k * 0.785 + rng.uniform(-0.25, 0.25), reach * rng.uniform(0.65, 1.15)
+                along, side = V((math.cos(a), math.sin(a), 0)), V((-math.sin(a), math.cos(a), 0))
+                droop = lambda q: V((0, 0, z)) + along * r * q - V((0, 0, r * (0.55 * q * q - 0.05 * q)))
+                for s in range(7):
+                    q, w = s / 7, r * 0.34 * (1 - s / 8) * rng.uniform(0.7, 1.3)
+                    b = len(v)
+                    v += [tuple(droop(q)), tuple(droop(q + 0.17)), tuple(droop(q + 0.2) + side * w - V((0, 0, w * 0.5))), tuple(droop(q + 0.2) - side * w - V((0, 0, w * 0.5)))]
+                    f += [(b, b + 1, b + 2), (b, b + 3, b + 1)]
+            z += 0.030 * (1.25 - z)
+        d = bpy.data.meshes.new("Pine")
+        d.from_pydata(v, [], f)
+        d.materials.append(m)
+        shapes.append(d)
+    crest = lambda x: 1 + 0.30 * noise.noise(V((x * 0.0007, 3.3, 0))) + 0.12 * noise.noise(V((x * 0.003, 9.1, 0)))
+    for y, many, tall, wide_, base in ((3300, 70, 430, 2600, 120), (4600, 110, 620, 3600, 170), (6300, 170, 860, 5000, 260)):
+        for _ in range(many):
+            x, y_ = rng.uniform(-wide_, wide_), y + rng.uniform(-500, 500)
+            h = tall * crest(x + y) * rng.uniform(0.62, 1.12)
+            o = bpy.data.objects.new("Pine", rng.choice(shapes))
+            o.location, o.scale, o.rotation_euler = (x, y_, base), (h * rng.uniform(0.85, 1.15), h, h), (0, rng.gauss(0, 0.015), rng.uniform(0, 6.28))
+            all_.append(o)
+    v = [(x, 9500, z) for x in range(-9000, 9001, 60) for z in (-100, 1150 + 900 * noise.fractal(V((x * 0.00022 + 1.7, 5, 0)), 0.9, 2.1, 7) - abs(x - 1500) * 0.10)]
+    d = bpy.data.meshes.new("Mountain")
+    d.from_pydata(v, [], [(k, k + 2, k + 3, k + 1) for k in range(0, len(v) - 2, 2)])
+    d.materials.append(m)
+    all_.append(bpy.data.objects.new("Mountain", d))
+    for o in all_:
+        scene.collection.objects.link(o)
+        o.visible_shadow = o.visible_diffuse = False
+    return all_
+
+
 def youngsters(pile):
     """One freshly hatched crab, made solid in four walking steps, then a place, a time to go and a way off for each egg."""
     for m, a, b in ((SOFTBACK, (0.80, 0.40, 0.15), (0.42, 0.17, 0.06)), (SOFT, (0.74, 0.44, 0.22), (0.44, 0.21, 0.09))):  # Warm enough to follow against the green
@@ -430,6 +486,7 @@ def build():
 
     him.scale = (0.9,) * 3
     reeds = set_dressing()
+    forest = pines()
     move_water = river_water()
     bright, sun, dapple, card = sky()
     P = V((*SPOT, ground(*SPOT)))
@@ -455,7 +512,7 @@ def build():
     glow = lamp("Glow", P + V((15, -4, 17)), P + V((0, -8, 9)), 0, 3, (1, 0.70, 0.42))  # Comes through the eggs from behind
     glow.visible_glossy = False
     cam = camera()
-    cam.data.clip_start, cam.data.clip_end = 0.5, 6000
+    cam.data.clip_start, cam.data.clip_end = 0.5, 20000
     her = lambda x, y, z: P + V((x, y, z))
     top = lambda x, y, z: V((SPOT.x + x, SPOT.y + y, W + z))  # Measured from the surface above her
     wide = V((-14, -430, W + 62)), V((-16, 40, W + 14)), 33, 0.10
@@ -578,6 +635,8 @@ def build():
             eye, look_at, lens, focus = swept(sweep_s)
             cam.location, cam.rotation_euler = eye, (look_at - eye).to_track_quat("-Z", "Y").to_euler()
             cam.data.lens, cam.data.dof.aperture_fstop, cam.data.dof.focus_distance = lens, 0.22, focus
+        for o in forest:
+            o.hide_render = 14 < t < 25
         glow.visible_glossy = sweep_s >= 0
         glow.data.energy = 26000 if sweep_s >= 0 else 0
         shade = track([(0, 0), (23.0, 0), (24.4, 1), (31.4, 1), (33.4, 0), (LONG_S, 0)], t)

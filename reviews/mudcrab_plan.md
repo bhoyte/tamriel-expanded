@@ -99,3 +99,25 @@ The openings follow photographs of *Eosamon daiae* (https://pmc.ncbi.nlm.nih.gov
 The crouch and claw shield are acting: Codex found no evidence for them. The 3 cm eggs are our choice of scale.
 
 **Her pose, from the user:** she is never held up for inspection. She is hunched over, "like a cautious mother gambling it all". The camera stays low and has to be let in.
+
+## Final cut: one river, start to finish (2026-12-24)
+
+The user approved the final render on 24 December, with the polish left to Claude. **Nothing is published until the user has watched the finished film and says so.** The timing now lives in `tools/mudcrab/rough_cut.py`, and the table above is history.
+
+| Time | We see | Voice |
+|---|---|---|
+| 0:00-0:12 | She leaves the male on the bank, crawls in and sinks to eye level | "Riverwood fills its buckets…", "Skyrim's alchemists know…" |
+| 0:12-0:20 | The camera drops below; she opens | "Two openings…" |
+| 0:20-0:28 | Weeks earlier, in amber: the male, then her ovary | "Under his narrow flap…", "Before laying…" |
+| 0:28-0:36 | The sweep down 172 eggs | "She carries her eggs on bristles…" |
+| 0:36-0:42 | One egg hatches | "What hatches is already a crab." |
+| 0:42-0:49 | Days later: all 172 young leave, the flap hangs empty, she closes | None |
+| 0:49-1:00 | A shadow, her claws, and a stone again | "The stone raises two claws…", "Here on the White River…" |
+
+**What is ours, from Codex's review**
+
+- **The young leaving in about four seconds is compressed time.** Real crabs cared for them for 7 to 10 days in [*Potamon algeriense*](https://doi.org/10.1080/07924259.2021.2024898). In [one brood of *Sylviocarcinus pictus*](https://content.scirp.org/pdf/OJE_2013051316263259.pdf#page=2) they made short trips and came back, and all had left by day 17. We don't claim a timed mass release, or that all survive.
+- **The male on the bank is our story choice.** Codex found no evidence that a male stays with a brooding female. For the description or comments: "The second adult shares the bank. Whether he fathered the brood is unknown."
+- **The misty pines behind the bank** are set dressing for Riverwood's forest, not a surveyed view.
+
+**If this becomes part of a longer video.** The user may expand it to ten minutes at most if the Short does well. There is no brief yet. `python tools/mudcrab/rough_cut.py final` also writes a copy with no words on screen, the voice alone, and the river and crab alone. The picture is vertical. A widescreen video would need `tools/mudcrab/river.py` and the four biology shots reframed and rendered again.

@@ -1,22 +1,35 @@
-"""Put the rough film together from the real shots: 60 seconds, with the recorded voice and a rough sound bed.
+"""Put the film together from the real shots: 60 seconds, with the recorded voice, the river and the crab.
 
 Run: python tools/mudcrab/rough_cut.py            writes pipeline/mudcrab/mudcrab_rough2.mp4
      python tools/mudcrab/rough_cut.py still 12.5 30 ...      saves those seconds as pictures
      python tools/mudcrab/rough_cut.py part 42 50             writes those seconds alone, without sound
+
+Add the word "final" to any of these to use the full-quality frames at 1080 x 1920. The whole film then becomes four things:
+     mudcrab_short.mp4            the finished Short
+     mudcrab_segment.mp4          the same film with no words on screen, lightly compressed, to slot into a longer video
+     sound/segment_voice.wav, sound/segment_river.wav     its narration alone, and its river and crab alone
+     mudcrab_short.srt            captions for the narration
 """
 
 import json
 import subprocess
 import sys
+from functools import partial
 from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt
 
+import cut
 from cut import FPS, ROOT, START, long
 
-W, H, SR = 720, 1280, 48000
+FINAL = "final" in sys.argv
+if FINAL:
+    sys.argv.remove("final")
+W, H, SR = (1080, 1920, 48000) if FINAL else (720, 1280, 48000)
+UP = W / 720  # Lettering keeps its size in the picture
 BEATS = [  # Seconds long, frames, first second of them, where we are, what the corner says
     (8.5, "river_cut", 0, "river", "1  She leaves the male and crawls in"),
     (5, "river_cut", 8.5, "river", "2  She holds still; we drop below"),
@@ -31,12 +44,14 @@ BEATS = [  # Seconds long, frames, first second of them, where we are, what the 
     (5.5, "river_cut", 32, "river", "10  A stone again")]
 BEGIN = [sum(b[0] for b in BEATS[:i]) for i in range(len(BEATS))]
 assert abs(sum(b[0] for b in BEATS) - 60) < 1e-6
+if FINAL:
+    BEATS = [(s, "river_final" if f == "river_cut" else f.replace("_still", "_final"), *q) for s, f, *q in BEATS]
 MELT = {3: 0.5, 5: 0.6, 7: 0.6, 8: 0.7}  # These cuts dissolve
 VOICE = {"1": 5.6, "2": 9.6, "openings": 15.3, "male": 19.9, "ovary": 23.7, "eggs": 29.2, "hatch": 39.4, "5b": 51.7, "4": 55.6}
 WORDS = [(16.0, 18.8, "Reconstructed from freshwater crabs"), (19.8, 22.4, "Weeks earlier"), (42.4, 44.6, "Days later")]
 SNAPS = 50.3, 51.5
 DEPTH = {}
-for q in (ROOT / "river_cut/notes.jsonl").read_text().splitlines():
+for q in (ROOT / BEATS[0][1] / "notes.jsonl").read_text().splitlines():
     q = json.loads(q)
     DEPTH[q["frame"]] = q["eye"]
 
@@ -57,7 +72,9 @@ def below(i, t):
 
 def picture(i, t):
     folder, where = ROOT / BEATS[i][1], BEATS[i][3]
-    n = min(number(i, t), round((BEATS[i][2] + BEATS[i][0]) * FPS))  # Hold the last frame through a dissolve
+    n = number(i, t)
+    if BEATS[i][1].startswith("river"):
+        n = min(n, round((BEATS[i][2] + BEATS[i][0]) * FPS))  # The river scene moves on to another moment, so hold its last frame through a dissolve
     while not (folder / f"{n:04d}.png").exists():
         n -= 1
     a = np.asarray(Image.open(folder / f"{n:04d}.png").convert("RGB").resize((W, H), Image.LANCZOS), "f4") / 255
@@ -68,7 +85,7 @@ def picture(i, t):
     return a
 
 
-def frame(n):
+def frame(n, words_too=True):
     t = n / FPS
     i = beat(t)
     a = picture(i, t)
@@ -76,12 +93,12 @@ def frame(n):
         k = (t - BEGIN[i]) / MELT[i]
         a = picture(i - 1, t) * (1 - k) + a * k
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype("u1"))
-    for a0, a1, words in WORDS:
+    for a0, a1, words in WORDS if words_too else []:
         k = min(1, max(0, (t - a0) / 0.4), max(0, (a1 - t) / 0.4))
         if k > 0:
             over = Image.new("L", (W, H))
-            ImageDraw.Draw(over).text((W / 2, 960 if words == "Days later" else 920), words, 255, ImageFont.truetype("georgiai.ttf", 30), anchor="mm", stroke_width=1)
-            im.paste((10, 14, 12), (0, 0), over.filter(ImageFilter.GaussianBlur(7)).point(lambda q: int(min(255, q * 3) * k * 0.75)))  # So pale skin behind never hides it
+            ImageDraw.Draw(over).text((W / 2, (960 if words == "Days later" else 920) * UP), words, 255, ImageFont.truetype("georgiai.ttf", round(30 * UP)), anchor="mm", stroke_width=1)
+            im.paste((10, 14, 12), (0, 0), over.filter(ImageFilter.GaussianBlur(7 * UP)).point(lambda q: int(min(255, q * 3) * k * 0.75)))  # So pale skin behind never hides it
             im.paste((245, 238, 220), (0, 0), over.point(lambda q: int(q * k)))
     return im.tobytes()
 
@@ -119,6 +136,7 @@ def sound():
     lift(START["shot2"], START["shot2"] + 3.5, 42.5, 0.6), lift(door + 2.5, door + 5, 45.2), lift(START["shot5"], START["shot5"] + 2.5, 45.6), lift(START["shot6"], START["shot6"] + 5.5, 54.5)
     for at, was in zip(SNAPS, (45.7, 47.6)):
         lift(was - 0.12, was + 0.35, at - 0.12)
+    bed = mix.copy()
     voice = np.zeros((N, 2))
     ends = 0
     for name, at in VOICE.items():
@@ -130,8 +148,12 @@ def sound():
         mix[max(0, i - SR // 5) : i + len(s)] *= 0.63
     voice *= 0.126 / np.sqrt((voice[np.abs(voice[:, 0]) > 0.01] ** 2).mean())
     mix += voice
-    mix *= 0.85 / np.abs(mix).max()
-    raw = ROOT / "sound/rough2.f32"
+    gain = 0.85 / np.abs(mix).max()
+    mix *= gain
+    if FINAL:
+        for name, part in (("voice", voice), ("river", bed)):  # The river here does not dip under the voice, so it can be mixed again
+            wavfile.write(ROOT / f"sound/segment_{name}.wav", SR, (part * gain).astype("f4"))
+    raw = ROOT / f"sound/{'final' if FINAL else 'rough2'}.f32"
     mix.astype("f4").tofile(raw)
     return raw
 
@@ -148,13 +170,23 @@ if __name__ == "__main__":
             p.stdin.write(frame(n))
         p.stdin.close()
         raise SystemExit(p.wait())
-    out = ROOT / "mudcrab_rough2.mp4"
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(sound()),
-                          "-af", "loudnorm=I=-15:TP=-1.5", "-ar", str(SR), "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", "60", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
-    with Pool(8) as pool:
-        for a in pool.imap(frame, range(1440), 8):
-            p.stdin.write(a)
-    p.stdin.close()
-    if p.wait():
-        raise SystemExit("ffmpeg failed")
-    print("ROUGH CUT", out)
+    said = str(sound())
+
+    def film(out, words_too, *how):
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", said,
+                              "-af", f"loudnorm=I={-14 if FINAL else -15}:TP=-1.5", "-ar", str(SR), "-c:v", "libx264", *how, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-t", "60", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+        with Pool(8) as pool:
+            for a in pool.imap(partial(frame, words_too=words_too), range(1440), 8):
+                p.stdin.write(a)
+        p.stdin.close()
+        if p.wait():
+            raise SystemExit("ffmpeg failed")
+        print("FILM", out, flush=True)
+
+    if not FINAL:
+        film(ROOT / "mudcrab_rough2.mp4", True, "-preset", "fast", "-crf", "22")
+        raise SystemExit
+    clock = lambda s: f"00:{int(s // 60):02d}:{int(s % 60):02d},{int(round(s % 1 * 1000)) % 1000:03d}"
+    (ROOT / "mudcrab_short.srt").write_text("\n".join(f"{i}\n{clock(at)} --> {clock(at + long(n) + 0.3)}\n{cut.VOICE[n][1]}\n" for i, (n, at) in enumerate(VOICE.items(), 1)), encoding="utf-8")
+    film(ROOT / "mudcrab_short.mp4", True, "-preset", "slow", "-crf", "17")
+    film(ROOT / "mudcrab_segment.mp4", False, "-preset", "fast", "-crf", "12")
