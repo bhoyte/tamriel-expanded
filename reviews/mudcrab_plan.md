@@ -69,19 +69,28 @@ Pictures and the Blender file land in `pipeline/mudcrab/`, which stays out of Gi
 
 ## Second cut: still 60 seconds (2026-12-23)
 
-The user asked for the real reproductive biology in place of the parchment, and for the film to stay at 60 seconds. This order replaces the earlier shot list. The team has not voted on it yet.
+The user asked for the real reproductive biology in place of the parchment, for the film to stay at 60 seconds, and for a sweep from the top of the egg pile to the bottom as she opens: "the money shot". Gemini voted yes on the 60-second cut before the sweep was added. The timing lives in `tools/mudcrab/cut.py`; the film, sound and subtitles all read it.
 
 | Time | Shot | Seconds | Voice |
 |---|---|---|---|
-| 0-5 | Stone opens its eyes (trim shot 1) | 5 | Recorded: "Riverwood fills its buckets. One stone opens its eyes." |
-| 5-10 | Digs free (trim shot 2) | 5 | Recorded: "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." |
-| 10-19 | Flap cracks, flinches, opens; push in to the openings | 9 | New: "Two openings. Behind each, a chamber that can store sperm." |
-| 19-24 | The male's narrow flap and rods | 5 | New: "The male delivers it with these slender rods." |
-| 24-29 | Ovary and sperm chambers | 5 | New: "Inside her, ovaries swell orange with yolk." |
-| 29-34 | Eggs, eyes, beating hearts | 5 | New: "She carries her eggs on bristles, and fans them clean." |
-| 34-41 | Hatching | 7 | New: "No larva. What hatches is already a crab." |
-| 41-52 | Shadow and claws (trim shot 5) | 11 | Recorded: "The stone raises two claws. The shadow moves on." |
-| 52-60 | Settles back into a stone, loops (trim shot 6) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
+| 0-5 | Stone opens its eyes | 5 | Recorded: "Riverwood fills its buckets. One stone opens its eyes." |
+| 5-9 | Digs free | 4 | Recorded: "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." (runs on under the next shot) |
+| 9-17 | Flap cracks, flinches, opens; creep in to the openings | 8 | New: "Two openings. Behind each, a chamber that stores sperm." |
+| 17-21 | The male's narrow flap and rods | 4 | New: "Under his narrow flap, the rods that deliver it." |
+| 21-26 | Ovary and sperm chambers | 5 | New: "Inside her, the ovary swells orange with yolk." |
+| 26-35 | **The sweep**, from the openings down over the whole brood | 9 | New: "She carries her eggs on bristles, and fans them clean." Then 6 seconds with no voice |
+| 35-42 | Hatching | 7 | New: "No larva. What hatches is already a crab." |
+| 42-52 | Shadow and claws (trimmed) | 10 | Recorded: "The stone raises two claws. The shadow moves on." |
+| 52-60 | Settles back into a stone, loops (trimmed) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
+
+**What each new shot rests on**
+
+| Shot | From a source | Our reconstruction |
+|---|---|---|
+| Male | Narrow triangular flap; a stout S-curved, hooked first pair of rods and a slender second pair ending in a curl (*Indochinamon malipoense*, figure 8) | Where he sits, how the flap moves, his colour, rods fitted to an animal with six walking legs |
+| Ovary | Lumpy orange H with long front horns, a bridge and a pale sperm chamber on each side (*Charybdis feriata*, figure 2: a sea crab) | The clear chamber wall, the coiled threads, the slow squeeze, the tissue behind |
+| Sweep | Eggs strung on bristles | The heart rate, and how far the eggs sway |
+| Hatching | Round swollen shell, narrow front over the eyestalks, yolk showing through (Wehrtmann and others, 2010) | The whole act of hatching: the paper did not observe it |
 
 The openings follow photographs of *Eosamon daiae* (https://pmc.ncbi.nlm.nih.gov/articles/PMC7642192/). The soft look of the hollow, its depth and the way an egg splits are our reconstruction.
 

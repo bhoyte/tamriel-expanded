@@ -17,14 +17,16 @@ from local_keys import get_key  # noqa: E402
 
 API, VOICE, RATE, LIMIT = "https://api.elevenlabs.io/v1", "George", 0.08 / 1000, 0.50
 OUT, LOG = ROOT / "pipeline/mudcrab/voice", ROOT / "pipeline/mudcrab/spend.jsonl"
-LINES = {
+LINES = {  # In the order they are heard
     "1": "Riverwood fills its buckets. One stone opens its eyes.",
     "2": "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell.",
-    "3": "Some freshwater crabs hatch in miniature. Their first shelter is their mother.",
-    "4": "Here on the White River, could one stone be hiding a whole family?",
-    "5a": "A shadow crosses the bank.",
+    "openings": "Two openings. Behind each, a chamber that stores sperm.",
+    "male": "Under his narrow flap, the rods that deliver it.",
+    "ovary": "Inside her, the ovary swells orange with yolk.",
+    "eggs": "She carries her eggs on bristles, and fans them clean.",
+    "hatch": "No larva. What hatches is already a crab.",
     "5b": "The stone raises two claws. The shadow moves on.",
-    "6": "The threat passes. And the rock returns to sleep.",
+    "4": "Here on the White River, could one stone be hiding a whole family?",
 }
 
 

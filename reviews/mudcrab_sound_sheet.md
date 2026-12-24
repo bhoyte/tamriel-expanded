@@ -83,3 +83,21 @@ Exact timecodes (`1,440` frames total) locked to the **approved 68-word Proposal
 - Confirm `Warning-snap #1` (`f124–126`, `0:41.17–0:41.25` global) and `Warning-snap #2` (`f169–172`, `0:43.04–0:43.17` global) match the visible tip gap in finished `shot5.mp4` (soft wet tick if daylight remains between tips; firmer clack only if teeth meet).
 - **No paid extra sound libraries needed** if local/CC0 foley (or existing ElevenLabs SFX if user prefers within `$1` cap) covers the clicks & trickle cleanly.
 - **Zero character voices, zero footsteps, zero crowd noise, zero orchestral swell.**
+
+---
+
+## 5. Proposal 12 (Active) — Tight `60.00 s` Cut (`9` Shots · `31 s` Biology)
+
+*Replaces the dropped `90 s` Proposal 11 appendix. Keeps `Shot 1, 2, 5, 6` recorded VO untouched (drops Shot 4, parchment, and 3 unused VO lines) and adds **~47 new words** (`≈ $0.02` ElevenLabs `George`) across five tight macro shots.*
+
+| Shot | Duration | Global Window | VO Line (`George`, dry BBC deadpan) | Sound Design / Foley Shift |
+| --- | ---: | --- | --- | --- |
+| **1** | `5.0 s` | `0:00.0 – 0:05.0` | *Recorded:* *"Riverwood fills its buckets. One stone opens its eyes."* (`0:01.0–0:04.8`) | Open river bed (`-22 dBFS`) + subtle silt bubble; eyes lift on `0:03.5–0:04.5`. |
+| **2** | `5.0 s` | `0:05.0 – 0:10.0` | *Recorded:* *"Skyrim's alchemists know mudcrab chitin well. But look beneath the shell."* (**L-cut tail to `0:10.5`**) | Wet pebble heave / silt rise as crab digs free. |
+| **3a/b** | `9.0 s` | `0:10.0 – 0:19.0` | **`0:10.5–0:13.5` pure wet silence** (flap crack + flinch + yield!) → *New (9 w, `0:13.5–0:18.5`):* *"Two openings. Behind each, a chamber that stores sperm."* | Soft wet carapace crack/flinch (`-23 dBFS`); river low-pass rolls down to **`~900 Hz`** (`-26 dBFS`) as camera pushes inside the vulnerable cavity. |
+| **3c** | `5.0 s` | `0:19.0 – 0:24.0` | *New (8 w):* *"The male's narrow flap hides slender delivery rods."* | Submerged muffled river bed (`~900 Hz`, `-26 dBFS`) + crisp wet chitin crease on narrow flap open. |
+| **3d** | `5.0 s` | `0:24.0 – 0:29.0` | *New (9 w):* *"Inside her, an H-shaped ovary swells orange with yolk."* | Hushed internal macro bed (`-28 dBFS`); subtle slow pulsing sub-texture (`-32 dBFS`, optional, NOT music). |
+| **3e** | `5.0 s` | `0:29.0 – 0:34.0` | *New (10 w):* *"She anchors hundreds of eggs to bristles — fanning them clean."* | Gentle rhythmic **water-fanning pulses** (`~1 Hz` soft muffled wash, `-22 dBFS`) + ultra-faint embryonic heartbeat tick (`-30 dBFS`). |
+| **3f** | `7.0 s` | `0:34.0 – 0:41.0` | *New (11 w):* *"No larva. What hatches is already a crab — gripping the fold."* | Delicate wet **egg-membrane tear / soft pop** (`-21 dBFS`); smooth filter sweep back toward open air entering Shot 5 (`0:41.0`). |
+| **5** | `11.0 s` | `0:41.0 – 0:52.0` | **`0:41.0–0:46.2` pure silent tension** (shadow + both warning-snaps!) → *Recorded (`0:46.5–0:50.5`):* *"The stone raises two claws. The shadow moves on."* | Full-band open river air returns; subtle muffled shadow pass + Warning-snap #1 & #2 synced to trimmed Shot 5 local `f124–126` & `f169–172`. |
+| **6** | `8.0 s` | `0:52.0 – 1:00.0` | *Recorded (`0:52.5–0:57.5`):* *"Here on the White River, could one stone be hiding a whole family?"* | Gentle silt settle + **`0:57.5–1:00.0` clean water tail** equal-power crossfading into `0:00.0`. |

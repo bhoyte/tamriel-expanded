@@ -175,6 +175,7 @@ def lamp(name, at, target, power, size, colour):
     o.data.energy, o.data.size, o.data.color, o.data.shape = power, size, colour, "DISK"
     o.location, o.rotation_euler = at, (Vector(target) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(o)
+    o.visible_camera = False  # Lights the scene, never seen in it
     return o
 
 
@@ -332,6 +333,7 @@ _show = PLATE.node_tree.nodes.new("ShaderNodeAttribute")
 _show.attribute_name = "show"
 PLATE.node_tree.links.new(_show.outputs["Fac"], PLATE.node_tree.nodes["Principled BSDF"].inputs["Alpha"])
 OUTER = pebble(shell("Flap shell", (0.25, 0.22, 0.125), 0.38, 0.1, coat=0.35, spots=(0.19, 0.175, 0.105), bump=0.6, grain=0.7), (0.06, 0.058, 0.036), 4.2)
+HIS = shell("His inner flap", (0.66, 0.47, 0.33), 0.26, 0.6, (1, 0.45, 0.3), 0.25, coat=0.55, spots=(0.55, 0.35, 0.24), bump=0.6, grain=0.7)
 JOINT = shell("Hinge skin", (0.36, 0.25, 0.15), 0.34, 0.5, (1, 0.5, 0.3), 0.2, coat=0.4, spots=(0.20, 0.13, 0.08), bump=0.5, grain=2)
 
 
@@ -513,6 +515,8 @@ OPEN = (1.35, -2.45)  # From the midline, and up the body: on the seam between t
 
 def opening(x, z):
     """How far a place is from the nearer opening's middle (1 is its edge), and how far to its outer side."""
+    if MALE:
+        return 9.0, 0.0
     s = 1 if x > 0 else -1
     a, b = abs(x) - OPEN[0], z - OPEN[1]
     along, across = -0.5 * a + 0.866 * b, 0.866 * a + 0.5 * b  # Slanted, with the tops leaning together
@@ -520,7 +524,7 @@ def opening(x, z):
 
 
 def bed_height(x, y):
-    return 1.1 * noise.fractal(Vector((x * 0.035, y * 0.035, 3)), 1, 2, 5) - 0.6
+    return 1.1 * noise.fractal(Vector((x * 0.035, y * 0.035, 3)), 1, 2, 5) - 0.6 + 0.012 * max(0, y - 55) ** 1.8  # The far side climbs into the dark
 
 
 def riverbed():
@@ -548,9 +552,15 @@ def riverbed():
 BODYTREE, LEVEL = None, None
 
 
+MALE = SHOT == "male"
+
+
 def ring_of(x, z):
     """The hollow's outline is 1, its middle near 0. The flap is the same shape, a little smaller."""
     s = (z - FOOT) / LONG
+    if MALE:
+        a, b, c = abs(x) / (4.9 * min(1, 0.90 + max(0, s) / 0.9) * max(0, 1.03 - s) ** 0.62 + 0.38), max(0, (s - 0.5) / 0.535), max(0, 1 - s / 0.22)
+        return (a**4 + b**8 + c**4) ** 0.25
     f = (x / 7.95) ** 2 + (abs(s - 0.42) / 0.605) ** 2.6
     return (f * f + max(0, 1 - s / 0.22) ** 4) ** 0.25
 
@@ -592,7 +602,7 @@ def level(x, z):
     return sum(k * q for k, q in zip(LEVEL, terms(x, z)))
 
 
-DEEP = 6.6
+DEEP = 6.4 if MALE else 6.6
 
 
 def floor(x, z):
@@ -714,11 +724,13 @@ def chest():
 
 
 def wide(s):
-    """Half the flap's width along its length: broad in the female, for holding eggs."""
+    """Half the flap's width along its length: broad in the female, for holding eggs; a narrow triangle in the male."""
+    if MALE:
+        return 4.9 * min(1, 0.90 + s / 0.9) * max(0, 1 - s) ** 0.62 + 0.02
     return 7.6 * max(0, 1 - (abs(s - 0.42) / 0.58) ** 2.6) ** 0.5 + 0.02
 
 
-def flap(share_open, hollow=None):
+def flap(share_open, hollow=None, live=0):
     """Her flap, shaped to close over the hollow, with rings, a bristled rim and four pairs of brood limbs."""
     fold = []  # Soft pleated skin joins the flap to the body
     for k in range(7):
@@ -744,7 +756,7 @@ def flap(share_open, hollow=None):
         front = side(min(max(p.x / wide(p.z / LONG) / 2 + 0.5, 0), 1), p.z / LONG).y + 0.1
         return Vector((p.x, max(front, min(p.y, floor(w.x, w.z) - 0.2 - HINGE.y)), p.z))
 
-    inner = grid("Flap inside", 90, 240, lambda u, v: side(u, 1 - (1 - v) ** 1.7), [SKIN])
+    inner = grid("Flap inside", 90, 240, lambda u, v: side(u, 1 - (1 - v) ** 1.7), [HIS if MALE else SKIN])
     outer = grid("Flap outside", 90, 240, lambda u, v: side(u, 1 - (1 - v) ** 1.7) + Vector(((u * 2 - 1) * 0.03, -0.45 * (1 - abs(u * 2 - 1) ** 6) * (1 - (1 - (1 - v) ** 1.7) ** 14) - 0.01, 0)), [OUTER])
     hairs = []
     for k in range(520):
@@ -754,6 +766,14 @@ def flap(share_open, hollow=None):
         long = random.uniform(0.6, 1.5)
         hairs.append([(p, 0.028), (p + out * long * 0.5, 0.02), (p + out * long + Vector((0, 0.15, -0.1)), 0.004)])
     fringe = tubes("Rim bristles", hairs, STALK, 1)
+    if MALE:
+        soft = tubes("Hinge fold", [[(side(u, 0.02 + 0.02 * k) + Vector((0, 0.25 - 0.12 * k, -0.45 + 0.42 * k)), 0.62 * (1 - abs(2 * u - 1) ** 6) + 0.05) for u in np.linspace(0.01, 0.99, 40).tolist()] for k in range(3)], JOINT, 6)
+        for o in (inner, outer, fringe, soft):
+            o.parent = pivot
+        for t, share in share_open:
+            pivot.rotation_euler = (math.radians(share), 0, 0)
+            pivot.keyframe_insert("rotation_euler", frame=1 + t * FPS)
+        return pivot
     limbs, bristles, anchor = [], [], []
     for k in range(4):
         s = 0.20 + 0.165 * k
@@ -776,7 +796,7 @@ def flap(share_open, hollow=None):
                 bristles.append(line)
                 anchor += [w for w, _ in line[2:]]
     parts = [inner, outer, fringe, tubes("Brood limbs", limbs, LIMB, 6), tubes("Bristles", bristles, STALK, 1)]
-    kinds = egg_kinds()
+    kinds, hearts = egg_kinds()
     spots, stalks = [], []
     for _ in range(60000):
         p = random.choice(anchor) + Vector([random.gauss(0, 0.95) for _ in range(3)])
@@ -789,7 +809,14 @@ def flap(share_open, hollow=None):
         if all((p - q).length > 1.60 for q in spots) and (not hollow or hollow.find_nearest(w)[3] > 1.02):
             spots.append(p)
     for p in spots:
-        parts.append(place(random.choice(kinds), p, 0.94, Vector([random.gauss(0, 1) for _ in range(3)])))
+        k = random.randrange(6)
+        o = place(kinds[k], p, 0.94, Vector([random.gauss(0, 1) for _ in range(3)]) + Vector((0, 0.7, 0.3)))
+        parts.append(o)
+        h = bpy.data.objects.new("Heart", hearts[k])
+        h.parent = o
+        scene.collection.objects.link(h)
+        if live:
+            alive(o, h, live, share_open)
         near = min(anchor, key=lambda q: abs((q - p).length - 1.1))
         way = (near - p).normalized()
         stalks.append(bend([p + way * 0.9, p + way * 1.05, near], [0.09, 0.04, 0.045], 4))
@@ -818,15 +845,34 @@ def flap(share_open, hollow=None):
             gaps = [(HINGE + m @ p - hollow.find_nearest(HINGE + m @ p)[0]).length - 0.99 for p in spots]
             rim = [hollow.find_nearest(HINGE + m @ p)[3] for p in edge]
             print(f"FIT {turn:3d} deg: tightest egg gap {min(gaps):+.2f}, eggs touching {sum(g < 0 for g in gaps)}, flap edge to rim {min(rim):.2f} to {max(rim):.2f}")
+    pivot["pile"] = [c for q in spots for c in q]
     return pivot
 
 
 def egg_kinds():
-    got = []
+    got, hearts = [], []
     for k in range(6):
         parts, h = egg(k * 7.3, k / 5)
-        got.append(bake(parts + [h], f"Egg {k}"))
-    return got
+        hearts.append(h.data)
+        bpy.data.objects.remove(h)
+        got.append(bake(parts, f"Egg {k}"))
+    return got, hearts
+
+
+def alive(o, heart, seconds, share_open):
+    """Beat its heart about twice a second; sway it in the water, and let it lag and settle as the flap swings."""
+    beat, sway = random.random(), [random.uniform(0, 6.28) for _ in range(4)]
+    base, face = o.location.copy(), o.rotation_quaternion.copy()
+    stop, how_far = next(((t, a) for t, a in share_open if a > 40), (0, 0))
+    for f in range(1, int(seconds * FPS) + 1, 3):
+        t = (f - 1) / FPS
+        s = 1 - 0.30 * max(0, math.sin(2 * math.pi * (t * 2.1 + beat))) ** 2
+        heart.scale = (s, s, 1 + (1 - s) * 0.4)
+        heart.keyframe_insert("scale", frame=f)
+        lag = 0.16 * (min(1, t / stop) if t < stop else math.exp(-(t - stop) * 1.9) * math.cos((t - stop) * 9 + sway[3] * 0.15)) if stop else 0
+        o.location = base + Vector((0.05 * math.sin(t * 1.7 + sway[0]), lag + 0.04 * math.sin(t * 2.3 + sway[1]), 0.05 * math.sin(t * 1.3 + sway[2])))
+        o.rotation_quaternion = Matrix.Rotation(0.09 * math.sin(t * 1.5 + sway[1]) + lag * 0.5, 4, (math.cos(sway[0]), math.sin(sway[0]), 0.3)).to_quaternion() @ face
+        o.keyframe_insert("location", frame=f), o.keyframe_insert("rotation_quaternion", frame=f)
 
 
 def place(data, at, size, face):
@@ -859,31 +905,518 @@ def camera():
     return cam
 
 
-def door():
-    """3a and 3b: a wary mother, hunched over her brood, cracks her flap. We creep in underneath."""
+SHIELD = {"arm.L": (26, 0, 0), "arm.R": (14, 0, 0), "hand.L": (6, 0, 0), "hand.R": (4, 0, 0)}
+EASED = {"arm.L": (4, 0, -6), "arm.R": (6, 0, 4), "hand.L": (0, 0, 0), "hand.R": (0, 0, 0)}
+
+
+def brooding(swing, ducks, ease, live=0, arms=None, more=None):
+    """The whole scene: a wary mother crouched over her brood on the riverbed, in the light that finds its way under her."""
     rig, body = crab()
-    hollow = chest()
-    flap([(0, 0), (0.5, 0), (1.3, 14), (1.8, 4), (2.5, 6), (4.4, 57), (9, 60)], hollow)  # She cracks it, flinches, waits, then gives
-    mother(rig, body, [(0, 0.25), (1.2, 0.1), (1.75, 1), (2.5, 0.9), (4.4, 0.15), (6.5, 0.3), (9, 0.2)],
-           {"arm.L": (26, 0, 0), "arm.R": (14, 0, 0), "hand.L": (6, 0, 0), "hand.R": (4, 0, 0)},
-           {"arm.L": (4, 0, -6), "arm.R": (6, 0, 4), "hand.L": (0, 0, 0), "hand.R": (0, 0, 0)}, [(0, 0), (2.7, 0), (4.8, 1), (9, 1)])
+    pivot = flap(swing, chest(), live)
+    if more:
+        more()
+    mother(rig, body, ducks, *(arms or (SHIELD, EASED)), ease)
     riverbed()
     water_dark()
     lamp("Key", (-52, -70, 22), (0, -10, 18), 80000, 16, (1, 0.95, 0.88))
     lamp("Rim", (46, 48, 84), (0, 0, 34), 90000, 20, (0.7, 0.88, 1))
     lamp("Warm under", (26, -56, 15), (0, -10, 20), 14000, 7, (1, 0.78, 0.58))
     lamp("Peek", (-15, -46, 9), (0, -9, 23), 15000, 5, (1, 0.93, 0.84))  # The light that finds its way in under her
+    return pivot
+
+
+def fly(path, stop, aperture):
+    """Move the camera along (seconds, place, target, lens, focus distance or None)."""
     cam = camera()
+    for t, at, to, lens, focus in path:
+        look(cam, at, to, lens, stop, focus)
+        cam.data.dof.aperture_fstop = aperture(t) if callable(aperture) else aperture
+        f = 1 + t * FPS
+        cam.keyframe_insert("location", frame=f), cam.keyframe_insert("rotation_euler", frame=f)
+        cam.data.keyframe_insert("lens", frame=f)
+        cam.data.dof.keyframe_insert("focus_distance", frame=f), cam.data.dof.keyframe_insert("aperture_fstop", frame=f)
+    return cam
+
+
+def door():
+    """3a and 3b: she cracks her flap, flinches, waits, then gives. We creep in underneath."""
+    brooding([(0, 0), (0.5, 0), (1.3, 14), (1.8, 4), (2.5, 6), (4.4, 57), (9, 60)], [(0, 0.25), (1.2, 0.1), (1.75, 1), (2.5, 0.9), (4.4, 0.15), (6.5, 0.3), (9, 0.2)],
+             [(0, 0), (2.7, 0), (4.8, 1), (9, 1)], 9)
+    path = []
     for t in [0] + [2.6 + 5.4 * n / 24 for n in range(25)] + [9]:  # Low and still while she decides, then creep in
         k = min(1, max(0, (t - 2.6) / 5.4))
         k = k * k * (3 - 2 * k)
-        at, to = Vector((52, -112, 10)).lerp(Vector((3.5, -34, 5)), k), Vector((-3, -12, 24)).lerp(Vector((0, -10, 19.5)), min(1, k * 1.6))
-        look(cam, at, to, 42, 4)
-        cam.data.dof.aperture_fstop = 0.45
-        cam.keyframe_insert("location", frame=1 + t * FPS), cam.keyframe_insert("rotation_euler", frame=1 + t * FPS)
-        cam.data.dof.keyframe_insert("focus_distance", frame=1 + t * FPS)
+        path.append((t, Vector((52, -112, 10)).lerp(Vector((3.5, -34, 5)), k), Vector((-3, -12, 24)).lerp(Vector((0, -10, 19.5)), min(1, k * 1.6)), 42, None))
+    fly(path, 4, 0.45)
     finish(9)
 
 
-{"eggs": eggs, "door": door}[SHOT]()
+def sweep():
+    """3e, the heart of the film: as the flap drops, glide down over the whole brood from the top of the pile to the last egg."""
+    long = 9
+    pivot = brooding([(0, 30), (1.5, 60), (9, 61)], [(0, 0.25), (1.5, 0.15), (5, 0.35), (9, 0.2)], [(0, 1), (9, 1)], long)
+    pile = np.array(pivot["pile"]).reshape(-1, 3)
+    hero = pile[np.argmin((pile[:, 2] - 15.6) ** 2 + pile[:, 0] ** 2 - 1.5 * pile[:, 1])]  # The egg we end on, near the lip
+    path = []
+    for n in range(37):
+        t = long * n / 36
+        scene.frame_set(int(1 + t * FPS))
+        m = pivot.matrix_world
+        k = min(1, max(0, (t - 1.0) / 6.6))
+        k = k * k * (3 - 2 * k)
+        s, x = 1.2 + 15.2 * k, 2.4 * math.sin(k * 5.2) * (1 - k * 0.6)  # Down the pile, wandering a little from side to side
+        close = pile[(np.abs(pile[:, 0] - x) < 1.8) & (np.abs(pile[:, 2] - s) < 1.8)]
+        top = close[:, 1].max() if len(close) else pile[:, 1].min()
+        if path:
+            top = last + (top - last) * 0.25
+        last = top
+        land = min(1, max(0, (k - 0.72) / 0.28))
+        land = land * land * (3 - 2 * land)
+        to = m @ Vector((x, top + 0.4, s)).lerp(Vector(hero), land)
+        away = Vector((0.10 + 0.25 * math.sin(k * 3.1), -0.90 + 0.12 * k, 0.12 + 0.55 * k)).normalized()
+        far = 21 - 9.5 * min(1, k * 1.5) - 2.5 * max(0, k - 0.75) / 0.25
+        at, lens, focus = to + away * far, 50, far - 0.6
+        dive = min(1, t / 2.0)
+        dive = dive * dive * (3 - 2 * dive)  # Leave from exactly where the opening shot ends
+        at, to = Vector((3.5, -34, 5)).lerp(at, dive), Vector((0, -10, 19.5)).lerp(to, dive)
+        path.append((t, at, to, 42 + 8 * dive, (to - at).length - 0.6 * dive))
+    lamp("Glow", (15, -4, 17), (0, -8, 9), 12000, 3, (1, 0.70, 0.42))  # Comes through the eggs from behind
+    fly(path, 4, 0.22)
+    finish(long)
+
+
+def hose(lines, sides=12):
+    """Skin several tapering lines as one mesh. The same lines moved give the same points, so motion can be stored."""
+    v, f = [], []
+    for line in lines:
+        side, start = None, len(v)
+        for i, (p, r) in enumerate(line):
+            way = (line[min(i + 1, len(line) - 1)][0] - line[max(i - 1, 0)][0]).normalized()
+            side = (Vector((0.31, 0.2, 0.93)) if side is None else side)
+            side = (side - way * side.dot(way)).normalized()
+            up = way.cross(side)
+            v += [p + (side * math.cos(a) + up * math.sin(a)) * r for a in (6.2832 * k / sides for k in range(sides))]
+        n = len(line)
+        f += [(start + i * sides + k, start + i * sides + (k + 1) % sides, start + (i + 1) * sides + (k + 1) % sides, start + (i + 1) * sides + k) for i in range(n - 1) for k in range(sides)]
+        f += [tuple(start + k for k in reversed(range(sides))), tuple(start + (n - 1) * sides + k for k in range(sides))]
+    return v, f
+
+
+def moving(name, lines_at, times, mat, sides=12):
+    """A mesh whose shape is stored at each time and glides between them."""
+    v, f = hose(lines_at(times[0]), sides)
+    d = bpy.data.meshes.new(name)
+    d.from_pydata(v, [], f)
+    d.materials.append(mat)
+    d.shade_smooth()
+    o = bpy.data.objects.new(name, d)
+    scene.collection.objects.link(o)
+    if len(times) > 1:
+        o.shape_key_add(name="Rest")
+        for i, t in enumerate(times[1:], 1):
+            key = o.shape_key_add(name=f"{t:.2f}")
+            key.data.foreach_set("co", [c for q in hose(lines_at(t), sides)[0] for c in q])
+            for j in (i - 1, i, i + 1):
+                if j < len(times):
+                    key.value = 1.0 if j == i else 0.0
+                    key.keyframe_insert("value", frame=1 + times[j] * FPS)
+        for c in curves_of(d.shape_keys):
+            for k in c.keyframe_points:
+                k.interpolation = "LINEAR"
+    return o
+
+
+def curves_of(owner):
+    """All the animation curves of something, in Blender's layered actions."""
+    a = owner.animation_data
+    return [c for layer in a.action.layers for strip in layer.strips for c in strip.channelbag(a.action_slot).fcurves]
+
+
+SOFT = shell("Newborn", (0.70, 0.50, 0.30), 0.20, 1, (1, 0.55, 0.32), 0.16, transmission=0.45, ior=1.25, coat=0.55, spots=(0.42, 0.24, 0.12), bump=0.25, grain=6)
+SOFTBACK = blush(shell("Newborn shell", (0.66, 0.47, 0.29), 0.20, 1, (1, 0.5, 0.28), 0.16, transmission=0.25, ior=1.25, coat=0.6, spots=(0.36, 0.22, 0.12), bump=0.3, grain=4), (0.90, 0.30, 0.03))
+REST = shell("Spent yolk", (0.86, 0.36, 0.05), 0.25, 1, (1, 0.6, 0.35), 0.02, coat=0.6, spots=(0.95, 0.55, 0.15), bump=0.3, grain=9)
+BRISTLE = shell("Bristle", (0.55, 0.36, 0.17), 0.25, 0.6, (1, 0.6, 0.3), 0.05, transmission=0.4, coat=0.3)
+TORN = shell("Torn case", (1.0, 0.95, 0.86), 0.10, transmission=0.93, ior=1.10, coat=0.3, bump=0.3, grain=3)
+
+
+def joint(hip, foot, upper, lower, pole):
+    """Where the knee goes, for a leg of two lengths."""
+    way = foot - hip
+    far = min(max(way.length, abs(upper - lower) + 0.02), (upper + lower) * 0.985)
+    way.normalize()
+    pole = (pole - way * pole.dot(way)).normalized()
+    a = (upper**2 - lower**2 + far**2) / (2 * far)
+    return hip + way * a + pole * math.sqrt(max(0, upper**2 - a * a)), hip + way * far
+
+
+def newborn(pose, grip, times, size=1.0, older=False, packed=lambda t: 0):
+    """The first crab stage, from the 2010 drawing: a round swollen shell, a narrow front partly over the eyestalks, yolk
+    showing through. Its front faces -y. pose(t) gives its matrix; grip(k, side, t) gives (share unfolded, place to hold)."""
+    parts = []
+    s = ball("Newborn shell", (1, 1, 1), (0, 0, 0), SOFT, 6)
+    for v in s.data.vertices:
+        x, y, z = v.co
+        w = 0.80 * (1 - 0.30 * max(0, y) ** 1.5)  # Narrower behind
+        lobe = math.exp(-((x / 0.36) ** 4)) * max(0, -y) ** 3
+        notch = (0.16 if older else 0.05) * math.exp(-((x / 0.10) ** 2)) * max(0, -y) ** 6
+        flat = 0.40 if older else 0.52
+        ridge = 0.03 * math.sin(6 * x) * math.sin(5 * y) * max(0, z)
+        spine = (0.07 * max(0, math.sin(y * 17)) if older and -0.75 < y < 0.1 and abs(z) < 0.25 else 0) * (1 if x > 0 else -1)
+        v.co = Vector((x * w + spine, y * 0.72 - 0.17 * lobe + notch, (z * flat if z > 0 else z * 0.30) + ridge + 0.02 * noise.noise(v.co * 4)))
+    s.data.materials[0] = SOFTBACK
+    left = ((-0.27, 0.06, 0.24), (0.29, 0.02, 0.22), (0.03, 0.32, 0.17), (-0.09, -0.22, 0.12), (0.17, -0.25, 0.09))  # Yolk not yet used up
+    glow = [(0.35 if older else 0.95) * min(1, sum(math.exp(-((((v.co.x - x) ** 2 + (v.co.y - y) ** 2) ** 0.5 + 0.05 * noise.noise(v.co * 7)) / w) ** 4) for x, y, w in left)) * (v.co.z > 0) for v in s.data.vertices]
+    s.data.attributes.new("tint", "FLOAT", "POINT").data.foreach_set("value", glow)
+    parts.append(s)
+    for _ in range(46):
+        a, q = random.uniform(0, 6.28), random.uniform(0.1, 0.9)
+        x, y = 0.74 * q * math.cos(a), 0.66 * q * math.sin(a)
+        w = random.uniform(0.008, 0.022)
+        parts.append(ball("Cell", (w, w, w * 0.5), (x, y, (0.50 if not older else 0.385) * math.sqrt(max(0, 1 - (x / 0.8) ** 2 - (y / 0.72) ** 2))), RUST, 1))
+    for x in (-1, 1):  # Eyes on short thick stalks, half under the front
+        parts.append(ball("Eye stalk", (0.17, 0.105, 0.105), (0.42 * x, -0.63, 0.10), SOFT, 4))
+        parts.append(ball("Newborn eye", (0.098, 0.092, 0.115), (0.545 * x, -0.665, 0.125), EYE, 4))
+        parts.append(ball("Mouth", (0.10, 0.05, 0.13), (0.10 * x, -0.70, -0.12), SOFT, 3))
+    tail = [ball("Tail under", (0.22 - 0.02 * k, 0.09, 0.05), (0, 0.55 - 0.15 * k, -0.27 - 0.012 * k), SOFT, 3) for k in range(5)]
+    base = bpy.data.objects.new("Newborn", None)
+    scene.collection.objects.link(base)
+    base.rotation_mode = "QUATERNION"
+    for o in parts + tail:
+        o.parent = base
+    for t in times:
+        base.location, base.rotation_quaternion, base.scale = pose(t).to_translation(), pose(t).to_quaternion(), (size,) * 3
+        if len(times) > 1:
+            base.keyframe_insert("location", frame=1 + t * FPS), base.keyframe_insert("rotation_quaternion", frame=1 + t * FPS)
+
+    def limbs(t):
+        lines, m = [], pose(t) @ Matrix.Scale(size, 4)
+        back = m.inverted()
+        for side in (-1, 1):
+            for k in range(3):
+                hip = Vector((0.52 * side, -0.16 + 0.26 * k, -0.12))
+                tuck = Vector((0.16 * side, -0.30 + 0.24 * k, -0.52))
+                out, hold = grip(k, side, t)
+                foot = tuck.lerp(back @ hold, out) + Vector((0.35 * side, 0, 0.45)) * math.sin(math.pi * out) * (0 < out < 1)
+                pole = Vector((0.9 * side, -0.35 + 0.35 * k, 1.0)).lerp(Vector((1.0 * side, 0.1, -0.2)), 1 - out)
+                knee, foot = joint(hip, foot, 0.62, 0.86, pole)
+                shin = foot - knee
+                ankle = knee + shin * 0.52 + pole.normalized() * 0.07
+                line = bend([hip, hip.lerp(knee, 0.55), knee, knee.lerp(ankle, 0.5), ankle, ankle.lerp(foot, 0.5), foot], [0.095, 0.105, 0.088, 0.078, 0.066, 0.042, 0.010], 5)
+                lines.append([(m @ q, w * size * (1 + 0.16 * math.exp(-(((i / 30 - g) / 0.03) ** 2)))) for i, (q, w) in enumerate(line) for g in [min((0.34, 0.67), key=lambda z: abs(z - i / 30))]])
+            out, hold = grip(3, side, t)
+            hip, tuck = Vector((0.42 * side, -0.42, -0.10)), Vector((0.20 * side, -0.62, -0.38))
+            wrist = tuck.lerp(back @ hold, out)
+            elbow, wrist = joint(hip, wrist, 0.40, 0.46, Vector((1.0 * side, -0.5, 0.35)))
+            way = (wrist - elbow).normalized()
+            inward = Vector((-0.75 * side, -0.55, -0.12 + 0.2 * out)).normalized()
+            palm, up = wrist + inward * 0.20, Vector((0, -0.12, 1)).normalized()
+            gape = 0.05 + 0.10 * out
+            for pts, rad in (([hip, hip.lerp(elbow, 0.5), elbow, wrist], [0.085, 0.10, 0.09, 0.085]),
+                             ([wrist, wrist + inward * 0.10, palm, palm + inward * 0.20 - up * gape * 0.5, palm + inward * 0.42 - up * 0.02], [0.08, 0.145, 0.150, 0.075, 0.012]),
+                             ([palm - inward * 0.02 + up * 0.05, palm + inward * 0.16 + up * (gape + 0.05), palm + inward * 0.40 + up * (gape * 0.8)], [0.085, 0.062, 0.010])):
+                lines.append([(m @ q, w * size) for q, w in bend(pts, rad, 6)])
+        k = packed(t)  # Still folded up inside the case: nothing may poke through
+        return [[(q * (1 - k + k * min(1, (0.955 - w) / max(q.length, 1e-6))), w) for q, w in line] for line in lines]
+
+    return base, moving("Newborn limbs", limbs, times, SOFT)
+
+
+def ease(k):
+    k = min(1, max(0, k))
+    return k * k * (3 - 2 * k)
+
+
+def hatch():
+    """3f: one egg twitches, tears, and a finished crab hauls itself out into its mother's bristles."""
+    long = 7
+    times = [n * 0.25 for n in range(long * 4 + 1)]
+    kinds, hearts = egg_kinds()
+    spots = [Vector((0, 0, 0))]  # Ours first; the rest crowd beneath and behind, and leave room above and in front
+    for _ in range(30000):
+        p = Vector((random.uniform(-6, 6), random.uniform(-2.0, 7), random.uniform(-8.5, 5.5)))
+        if p.z > -0.9 + 0.55 * p.y + 0.16 * abs(p.x) or (p.z > -1.4 and abs(p.x) < 1.3 and p.y < 1.5):
+            continue
+        if all((p - q).length > 1.88 for q in spots):
+            spots.append(p)
+    strands, stalks = [], []
+    for k in range(24):
+        a = Vector((random.uniform(-8, 8), random.uniform(1, 6), random.uniform(3, 9)))
+        b = random.choice(spots[1:]) + Vector((random.gauss(0, 0.5), 0.3, 0.8))
+        strands.append(bend([a, a.lerp(b, 0.5) + Vector((random.gauss(0, 0.7), random.gauss(0, 0.5), -0.4)), b], [0.045, 0.036, 0.02], 8))
+    rope = bend([(3.4, 1.0, 7), (1.9, -0.6, 3.6), (1.02, -1.15, 1.75), (1.15, -1.0, 0.7), (2.2, 0.2, -0.9)], [0.075, 0.07, 0.062, 0.055, 0.04], 12)  # The bristle it climbs to
+    tubes("Bristles", strands + [rope], BRISTLE, 4)
+    for p in spots[1:]:
+        k = random.randrange(6)
+        o = place(kinds[k], p, 1.0, Vector((random.gauss(0, 0.8), random.gauss(-0.8, 0.6), random.gauss(0.3, 0.8))))
+        h = bpy.data.objects.new("Heart", hearts[k])
+        h.parent = o
+        scene.collection.objects.link(h)
+        alive(o, h, long, [])
+        near = min((q for line in strands for q, _ in line[8:]), key=lambda q: abs((q - p).length - 1.3))
+        if (near - p).length < 2.2:
+            way = (near - p).normalized()
+            stalks.append(bend([p + way * 0.96, p + way * 1.15, near], [0.10, 0.045, 0.05], 5))
+    tubes("Stalks", stalks, STALK, 3)
+
+    # Our egg's case tears along a ragged line, and the lid folds back
+    tear = lambda a: 0.30 + 0.09 * math.sin(3 * a + 1) + 0.05 * math.sin(7 * a) + 0.03 * math.sin(13 * a + 2)
+    lid_open = lambda t: 4 * ease((t - 0.9) / 0.5) + 104 * ease((t - 1.7) / 2.0)
+    pivot = Vector((0, 0.90, 0.36))
+    for name, top in (("Case cup", False), ("Case lid", True)):
+        rows, v, f = 40, [], []
+        for i in range(rows + 1):
+            for k in range(96):
+                a = 6.2832 * k / 96
+                e = math.asin(tear(a))
+                g = e + (math.pi / 2 - e) * i / rows if top else e - (math.pi / 2 + e) * i / rows
+                q = Vector((math.cos(g) * math.cos(a), math.cos(g) * math.sin(a), math.sin(g)))
+                q *= 1 + 0.012 * noise.noise(q * 3) + (0.03 * noise.noise(q * 9) if top else 0)
+                v.append(q - pivot)
+        f = [(i * 96 + k, i * 96 + (k + 1) % 96, (i + 1) * 96 + (k + 1) % 96, (i + 1) * 96 + k) for i in range(rows) for k in range(96)]
+        d = bpy.data.meshes.new(name)
+        d.from_pydata(v, [], f)
+        d.materials.append(TORN)
+        d.shade_smooth()
+        o = bpy.data.objects.new(name, d)
+        o.location = pivot
+        scene.collection.objects.link(o)
+        rim = tubes(name + " edge", [[(v[k % 96], 0.017) for k in range(97)]], STALK, 2)
+        rim.parent = o
+        for f, away in ((1, True), (22, False)):  # No line to see until it tears
+            rim.hide_render = away
+            rim.keyframe_insert("hide_render", frame=f)
+        if top:  # A torn case is limp: it crumples as it folds
+            o.shape_key_add(name="Rest")
+            limp = o.shape_key_add(name="Limp")
+            limp.data.foreach_set("co", [c for q in v for c in (q.x * 0.93, q.y * (1 - 0.10 * max(0, q.z)) + 0.10 * noise.noise(q * 2.2), q.z * 0.72 + 0.16 * noise.noise(q * 2.7 + Vector((4, 0, 0))))])
+            for t in times:
+                turn = math.radians(-lid_open(t) - 1.4 * math.sin(t * 21) * (0.5 < t < 1.9))
+                o.rotation_euler, limp.value = (turn, 0, 0), ease((t - 2) / 2.2)
+                o.keyframe_insert("rotation_euler", frame=1 + t * FPS), limp.keyframe_insert("value", frame=1 + t * FPS)
+
+    def pose(t):
+        twitch = 0.030 * math.sin(t * 23) * ease((t - 0.3) / 0.3) * (1 - ease((t - 1.6) / 0.6))
+        heave = ease((t - 1.6) / 1.1) * 0.45 + ease((t - 3.0) / 0.9) * 0.30 + ease((t - 4.3) / 1.0) * 0.25  # Three pulls, with rests
+        at = Vector((0, 0.05, -0.08)).lerp(Vector((0.05, -0.62, 1.16)), heave) + Vector((twitch, 0, 0.25 * math.sin(math.pi * heave)))
+        tilt = -62 + 62 * ease(heave * 1.15) - 12 * ease((t - 5.0) / 0.8)  # Curled nose-down, then level, then looking up at us
+        return Matrix.Translation(at) @ Matrix.Rotation(math.radians(5 * math.sin(t * 1.9) * heave), 4, "Z") @ Matrix.Rotation(math.radians(-tilt * 0.55), 4, "X")
+
+    def hold(k, side):
+        want = [Vector((1.18 * side, -1.05, 0.05)), Vector((1.42 * side, -0.30, 0.30)), Vector((1.08 * side, 0.48, 0.42)), Vector((0.62 * side, -1.62, 0.62))][k]
+        if k == 3:
+            return want
+        balls = [(q, 1.0) for q in spots]
+        q, _ = min(balls, key=lambda b: abs((want - b[0]).length - 1))
+        return q + (want - q).normalized() * 1.0 if (want - q).length < 1.7 else want
+
+    start = {(0, -1): 1.9, (0, 1): 2.25, (1, -1): 2.9, (1, 1): 2.6, (2, -1): 3.9, (2, 1): 4.2, (3, 1): 1.75, (3, -1): 2.1}
+
+    def grip(k, side, t):
+        at = hold(k, side)
+        if k == 3:
+            at = at + Vector((0, 0, 0.10 * max(0, math.sin(3 * t + side))))
+            if side == 1:  # At the end it takes hold of its mother's bristle
+                at = at.lerp(Vector((1.22, -1.02, 1.42)), ease((t - 5.0) / 0.9))
+        return ease((t - start[k, side]) / 0.9), at
+
+    newborn(pose, grip, times, 0.93, packed=lambda t: 1 - ease((t - 1.75) / 0.7))
+    # Brothers and sisters already out, a stage older, holding on behind
+    for at, turn, size in ((Vector((3.6, 2.4, 1.9)), 38, 1.12), (Vector((-4.3, 3.6, 2.3)), -30, 1.08)):
+        m = Matrix.Translation(at) @ Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Rotation(math.radians(18), 4, "X")
+        newborn(lambda t, m=m: m, lambda k, side, t, m=m: (1.0, m @ (Vector((1.25 * side, -0.5 + 0.5 * k, -0.62)) if k < 3 else Vector((0.62 * side, -1.0, -0.12)))), [0], size, True)
+    wet = [(Vector((0.55 * math.cos(a), 0.55 * math.sin(a), -0.15)), a) for a in (0.4, 1.3, 2.4, 3.5, 4.4, 5.5)]
+
+    def strings(t):  # Fluid strings between the case and the shell, thinning until they let go
+        lines = []
+        for q, a in wet:
+            e = math.asin(tear(a))
+            low, high = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e))) * 0.98, pose(t) @ q
+            far = (high - low).length
+            thin = max(0.0015, 0.05 * (1 - far / 1.5))
+            lines.append(bend([low, low.lerp(high, 0.5) + Vector((0, 0, -0.10 * far)), high], [0.07 * (far < 1.6) + 0.002, thin, 0.07 * (far < 1.6) + 0.002], 6))
+        return lines
+
+    moving("Birth fluid", strings, times, SLIME, 8)
+    for x, y, q in ((-0.16, -0.20, 0.24), (0.22, -0.10, 0.20), (0.03, 0.18, 0.26)):  # Yolk and skin left in the cup
+        ball("Left behind", (q, q * 0.9, q * 0.34), (x, y, -0.80 + 0.35 * (x * x + y * y)), REST, 4, 0.5, x * 5)
+    ball("Fold behind", (24, 2.5, 25), (0, 22, 0), shell("Far fold", (0.50, 0.29, 0.20), 0.9, 0.4, (1, 0.4, 0.3), 0.25, spots=(0.30, 0.13, 0.09), bump=0.3, grain=1.4), 5, 0.12, 3, 1.5)
+    world = scene.world = bpy.data.worlds.new("Under the flap")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.022, 0.030, 0.030, 1)
+    lamp("Key", (-9, -13, 14), (0, 0, 0), 4300, 4, (1, 0.95, 0.88))
+    lamp("Through the flap", (6, 8, 8), (0, 0, 0.5), 4200, 3, (1, 0.72, 0.45))
+    lamp("River light", (13, -7, -4), (0, 0, 0), 1500, 6, (0.62, 0.85, 1))
+    fly([(0, Vector((0.5, -12.5, 2.6)), Vector((0, 0, 0.0)), 62, 11.7), (1.6, Vector((0.4, -11.2, 2.9)), Vector((0, -0.1, 0.15)), 62, 10.6),
+         (5.0, Vector((-0.8, -9.8, 3.6)), Vector((0.06, -0.5, 0.75)), 62, 9.2), (7, Vector((-1.2, -9.0, 3.4)), Vector((0.10, -0.6, 0.95)), 62, 8.3)], 4, 0.20)
+    finish(long)
+
+
+OVARY = blush(shell("Ovary", (0.78, 0.27, 0.035), 0.20, 1, (1, 0.40, 0.10), 0.35, coat=0.9, spots=(0.90, 0.46, 0.12), bump=0.35, grain=1.6), (0.33, 0.05, 0.03))
+BRIDGE = blush(shell("Ovary bridge", (0.78, 0.27, 0.035), 0.20, 1, (1, 0.55, 0.30), 0.06, coat=0.9, spots=(0.90, 0.46, 0.12), bump=0.35, grain=1.6), (0.33, 0.05, 0.03))
+PEARL = shell("Sperm chamber", (0.86, 0.76, 0.64), 0.09, 0.12, (1, 0.7, 0.5), 0.3, transmission=0.96, ior=1.07, coat=0.9, spots=(0.88, 0.70, 0.56), bump=0.25, grain=1.2)
+MILK = shell("Sperm mass", (0.92, 0.89, 0.82), 0.30, 1, (1, 0.85, 0.7), 0.3, bump=0.4, grain=3)
+DUCT = shell("Duct", (0.74, 0.50, 0.38), 0.20, 0.8, (1, 0.5, 0.35), 0.3, transmission=0.25, coat=0.8, spots=(0.60, 0.33, 0.24), bump=0.4, grain=2)
+GLAND = shell("Digestive gland", (0.36, 0.20, 0.055), 0.28, 0.8, (1, 0.5, 0.2), 0.25, coat=0.6, spots=(0.20, 0.10, 0.03), bump=0.4, grain=2)
+
+
+def organ(name, points, radii, mat, lumps=0.0, beads=0.0, size=0.42, sides=96, steps=26, pulse=0.0, seconds=0):
+    """A wet, lumpy sac along a line. beads raises the packed eggs under its skin. pulse makes it squeeze in slow waves."""
+    line = bend(points, radii, steps)
+    soft = np.pad([w for _, w in line], steps // 2, mode="edge")
+    soft = np.convolve(soft, np.ones(steps // 2 * 2 + 1) / (steps // 2 * 2 + 1), "valid")
+    line = [(q, float(w)) for (q, _), w in zip(line, soft)]
+    v, f = hose([line], sides)
+    middles = [q for q, _ in line for _ in range(sides)]
+    out, dark = [], []
+    for q, c in zip(v, middles):
+        way = (q - c).normalized() if (q - c).length > 1e-5 else Vector((0, 0, 0))
+        up = lumps * (noise.noise(q * 0.55) + 0.5 * noise.noise(q * 1.3 + Vector((5, 0, 0))))
+        seam = 0.0
+        if beads:
+            d = noise.voronoi(q / size)[0]
+            seam = max(0, 1 - (d[1] - d[0]) / 0.28)
+            up += beads * (1 - min(1, d[0] / 0.75) ** 2)
+        big = abs(noise.noise(q * 0.33 + Vector((0, 7, 0))))
+        dark.append(min(0.9, 0.45 * seam**2 + 0.75 * math.exp(-((big / 0.018) ** 2))))
+        out.append(q + way * up * min(1, (q - c).length / 0.5))
+    d = bpy.data.meshes.new(name)
+    d.from_pydata(out, [], f)
+    d.materials.append(mat)
+    d.shade_smooth()
+    d.attributes.new("tint", "FLOAT", "POINT").data.foreach_set("value", dark)
+    o = bpy.data.objects.new(name, d)
+    scene.collection.objects.link(o)
+    if pulse:
+        o.shape_key_add(name="Rest")
+        for n in range(3):  # Three keys a third of a wave apart make the squeeze travel
+            key = o.shape_key_add(name=f"Wave {n}")
+            key.data.foreach_set("co", [c for q, m in zip(out, middles) for c in q + (q - m) * pulse * max(0, math.sin(m.z * 0.75 + n * 2.0944))])
+            for f in range(1, int(seconds * FPS) + 2, 4):
+                key.value = max(0, math.cos((f - 1) / FPS * 2.6 + n * 2.0944))
+                key.keyframe_insert("value", frame=f)
+    return o
+
+
+def ovary():
+    """3c, inside her: an H of two long sacs packed with yolk, joined by a bridge, and the two chambers where she keeps sperm.
+    Her head is up and her belly towards us, as in the shots outside."""
+    long = 5
+    for s in (1, -1):
+        w = lambda x, y, z: Vector((x * s + 0.25 * noise.noise(Vector((z, s, 1))), y, z + 0.3 * s * noise.noise(Vector((z, 4, 2)))))
+        organ("Ovary", [w(6.9, 7.2, 7.8), w(6.6, 6.8, 9.6), w(5.0, 6.4, 10.6), w(3.3, 6.1, 9.3), w(2.5, 5.8, 6.2), w(2.3, 5.5, 3.0), w(2.35, 5.5, -0.5), w(2.7, 5.9, -4.0), w(3.5, 6.4, -7.2), w(3.9, 6.8, -9.4)],
+              [0.28, 0.95, 1.35, 1.50, 1.60, 1.70, 1.62, 1.45, 1.05, 0.22], OVARY, 0.30, 0.13, pulse=0.07, seconds=long)
+        # The chamber: a clear, stretchy sac with the stored sperm lying inside in pale folds
+        clear = organ("Sperm chamber", [w(4.9, 3.0, 1.9), w(5.1, 2.7, 1.0), w(5.0, 2.5, -0.6), w(4.5, 2.4, -2.1), w(3.9, 2.2, -3.1)], [0.35, 1.30, 1.62, 1.15, 0.42], PEARL, 0.16, pulse=0.10, seconds=long)
+        clear.visible_shadow = False  # Clear skin: let the light reach what it holds
+        c, coil = w(4.95, 2.65, -0.35), []
+        for n in range(16):  # Long pale threads, folded over and over
+            pts = [c + Vector((max(-0.95, min(0.95, random.gauss(0, 0.52))), max(-0.8, min(0.8, random.gauss(0, 0.42))), max(-1.15, min(0.95, random.gauss(0, 0.75))))) for _ in range(6)]
+            coil.append(bend(pts, [0.05, 0.17, 0.19, 0.18, 0.16, 0.04], 8))
+        tubes("Sperm mass", coil, MILK, 5)
+        organ("Oviduct", [w(2.6, 5.0, 1.0), w(3.6, 4.0, 2.3), w(4.4, 3.3, 2.5), w(4.95, 3.0, 1.5)], [1.0, 0.55, 0.45, 0.60], DUCT, 0.08, sides=40, steps=14)
+        organ("Passage", [w(4.2, 2.35, -2.4), w(3.8, 2.1, -3.9), w(3.0, 1.5, -5.6), w(2.3, 0.7, -7.2), w(2.0, 0.2, -8.7), w(2.0, 0.0, -11.5)], [0.70, 0.48, 0.46, 0.75, 1.8, 2.3], DUCT, 0.10, sides=48, steps=16, pulse=0.08, seconds=long)
+        lamp("Light from outside", (1.9 * s, -0.4, -9.5), (3.0 * s, 1.6, -4.5), 520, 1.0, (0.80, 0.94, 1))
+        for o in scene.objects:
+            o.visible_camera = o.type != "LIGHT"
+    organ("Bridge", [Vector((-3.2, 5.6, 3.3)), Vector((-1.6, 5.2, 3.9)), Vector((0, 4.95, 4.1)), Vector((1.6, 5.2, 3.8)), Vector((3.2, 5.6, 3.0))], [1.5, 1.25, 1.05, 1.2, 1.5], BRIDGE, 0.22, 0.12)
+    lines = []  # The digestive gland fills the space behind: thousands of blind fingers in a real crab
+    for _ in range(3000):
+        x, z = random.uniform(-14, 14), random.uniform(-13, 18)
+        p = Vector((x, 9.6 + random.gauss(0, 0.7) - 0.022 * x * x, z))
+        d = Vector((random.gauss(0, 0.55), -1, random.gauss(-0.4, 0.5))).normalized() * random.uniform(1.5, 3.4)
+        q = random.uniform(0.17, 0.30)
+        lines.append(bend([p, p + d * 0.5 + Vector((random.gauss(0, 0.35), 0, random.gauss(0, 0.35))), p + d * 0.93, p + d], [q, q * 1.1, q * 0.85, q * 0.25], 4))
+    tubes("Digestive gland", lines, GLAND, 3)
+    wells = ((2.0, 0.2), (-2.0, 0.2))
+
+    def inside_wall(u, v):  # The inner side of the hollow we came through, with the two ways in
+        x, y = (u - 0.5) * 34, -9 + 22 * v
+        near = min(math.hypot(x - a, y - b) for a, b in wells)
+        return (x, y, -9.0 + 0.030 * y * y * (y > 0) + 0.018 * x * x + 0.9 * noise.fractal(Vector((x * 0.22, y * 0.22, 6)), 1, 2, 4) * min(1, near / 3) + 0.55 * math.exp(-((near - 2.3) / 0.7) ** 2) - 1.6 * math.exp(-((near / 1.25) ** 4)))
+
+    grid("Inner wall", 260, 170, inside_wall, [SKIN])
+    webs = []
+    for _ in range(46):  # Thin wet strands hold it all in place, behind the sacs
+        s = random.choice((1, -1))
+        a = Vector((s * random.uniform(1.6, 3.4), random.uniform(6.2, 7.2), random.uniform(-7, 9)))
+        b = a + Vector((s * random.uniform(1, 4), random.uniform(1, 2.5), random.gauss(0, 2)))
+        webs.append(bend([a, a.lerp(b, 0.3) + Vector((0, 0, -0.35)), a.lerp(b, 0.7) + Vector((0, 0, -0.5)), b], [0.07, 0.014, 0.012, 0.07], 6))
+    tubes("Webs", webs, STALK, 2)
+    world = scene.world = bpy.data.worlds.new("Inside her")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.030, 0.014, 0.010, 1)
+    lamp("Key", (-12, -16, 13), (0, 5, 1), 4600, 4, (1, 0.92, 0.82))
+    lamp("Through the shell", (12, 3, 15), (2, 6, 2), 1500, 4, (1, 0.55, 0.30))
+    lamp("Low", (8, -12, -12), (2, 4, -3), 1300, 4, (0.70, 0.88, 1))
+    path = []
+    for n in range(21):
+        k = ease(n / 20 * 1.05)
+        to = Vector((-4.6, 2.6, -1.8)).lerp(Vector((0, 5, 1.0)), ease(k * 1.15))
+        at = Vector((-2.4, -8.5, -4.6)).lerp(Vector((1.6, -28.0, 2.2)), k)
+        path.append((long * n / 20, at, to, 46, (to - at).length - 1.4 * k))
+    fly(path, 4, 0.30)
+    finish(long)
+
+
+ROD = blush(shell("Rod", (0.80, 0.63, 0.42), 0.20, 0.9, (1, 0.62, 0.38), 0.25, coat=0.8, spots=(0.66, 0.44, 0.26), bump=0.35, grain=1.8), (0.34, 0.17, 0.08))
+
+
+def stain(mats, colour):
+    """A darker, redder animal, so we never take him for her."""
+    for m in mats:
+        n, l = m.node_tree.nodes, m.node_tree.links
+        p = next(q for q in n if q.type == "BSDF_PRINCIPLED")
+        mix = n.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+        mix.inputs["Factor"].default_value, mix.inputs["B"].default_value = 1, (*colour, 1)
+        l.new(p.inputs["Base Color"].links[0].from_socket, mix.inputs["A"])
+        l.new(mix.outputs["Result"], p.inputs["Base Color"])
+
+
+def male():
+    """3d: his narrow flap, and the two pairs of rods beneath it. Shapes follow Indochinamon malipoense, figure 8 (2020):
+    the first pair stout, S-curved and hooked; the second slender, ending in a curl."""
+    long = 4
+    rods = bpy.data.objects.new("Rods", None)
+    scene.collection.objects.link(rods)
+
+    def build():
+        rods.location = HINGE
+        made, hairs = [], []
+        for s in (1, -1):
+            w = lambda x, y, z: Vector((x * s, y, z))
+            first = [w(1.7, 0.9, 1.0), w(2.35, 1.5, 3.0), w(2.25, 1.9, 5.4), w(1.45, 2.1, 7.6), w(1.05, 2.1, 9.2), w(1.35, 1.9, 10.4), w(2.15, 1.6, 11.2)]
+            size = [0.95, 1.02, 0.82, 0.58, 0.42, 0.28, 0.07]
+            made.append(organ("First rod", first, size, ROD, 0.07, sides=56, steps=14))
+            line = bend(first, size, 14)
+            made.append(tubes("Rod seam", [[(q + Vector((-0.55 * s, -0.83, 0)) * r * 0.985, 0.035) for q, r in line[4:-6]]], DUCT, 2))
+            for _ in range(150):  # Short stiff hairs along the outer edge
+                q, r = random.choice(line[6:70])
+                d = Vector((s * random.uniform(0.6, 1), random.gauss(-0.3, 0.3), random.uniform(0, 0.8))).normalized()
+                hairs.append([(q + d * r * 0.95, 0.016), (q + d * (r + random.uniform(0.18, 0.5)), 0.004)])
+            curl = [w(0.75 + 0.62 * math.sin(a) * (1 - a / 9), 1.2 - 0.05 * a, 10.6 + 0.75 - 0.75 * math.cos(a) * (1 - a / 9)) for a in (0.2, 1.0, 1.8, 2.6, 3.4, 4.2, 5.0)]
+            made.append(organ("Second rod", [w(0.85, 0.7, 1.0), w(0.80, 0.9, 2.4), w(0.62, 1.1, 4.5), w(0.55, 1.2, 7.5), w(0.62, 1.2, 9.8)] + curl, [0.62, 0.50, 0.21, 0.16, 0.13, 0.11, 0.10, 0.09, 0.08, 0.07, 0.055, 0.03], ROD, 0.03, sides=28, steps=10))
+        made.append(tubes("Rod hairs", hairs, HAIR, 1))
+        for o in made:
+            o.parent = rods
+        for t, turn in ((0, 12), (1.7, 27), (2.3, 23), (3.0, 29), (long, 27)):
+            rods.rotation_euler = (math.radians(turn), 0, 0)
+            rods.keyframe_insert("rotation_euler", frame=1 + t * FPS)
+
+    wary = {"arm.L": (2, 0, -10), "arm.R": (24, 0, 6), "hand.L": (0, 0, 0), "hand.R": (6, 0, 0)}
+    pivot = brooding([(0, 20), (1.7, 58), (2.4, 54), (long, 57)], [(0, 0.6), (1.6, 0.15), (2.3, 0.35), (long, 0.2)], [(0, 0), (long, 0)], arms=(wary, wary), more=build)
+    stain([s.material for s in bpy.data.objects["Mudcrab"].material_slots] + [OUTER], (0.80, 0.56, 0.42))
+    path = []
+    for n in range(17):
+        t = long * n / 16
+        scene.frame_set(int(1 + t * FPS))
+        k = ease(t / long * 1.05)
+        to = Vector((0, -6, 19)).lerp(rods.matrix_world @ Vector((0, 1.6, 6.8)), min(1, k * 1.4))
+        at = Vector((-30, -62, 9)).lerp(Vector((-7.5, -31, 9.5)), k)
+        path.append((t, at, to, 46, None))
+    fly(path, 4, 0.40)
+    finish(long)
+
+
+{"eggs": eggs, "door": door, "sweep": sweep, "hatch": hatch, "ovary": ovary, "male": male}[SHOT]()
 
