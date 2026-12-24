@@ -8,7 +8,7 @@ Add the word "final" to any of these to use the full-quality frames at 1080 x 19
      mudcrab_short.mp4            the finished Short
      mudcrab_segment.mp4          the same film with no words on screen, lightly compressed, to slot into a longer video
      sound/segment_voice.wav, sound/segment_river.wav     its narration alone, and its river and crab alone
-     mudcrab_short.srt            captions for the narration
+     mudcrab_short.srt            captions for the narration (add the word "captions" to write only these)
 """
 
 import json
@@ -26,8 +26,7 @@ import cut
 from cut import FPS, ROOT, START, long
 
 FINAL = "final" in sys.argv
-if FINAL:
-    sys.argv.remove("final")
+ARGS = [q for q in sys.argv[1:] if q != "final"]  # Leave sys.argv alone: the helper processes read it to learn that this is the final film
 W, H, SR = (1080, 1920, 48000) if FINAL else (720, 1280, 48000)
 UP = W / 720  # Lettering keeps its size in the picture
 BEATS = [  # Seconds long, frames, first second of them, where we are, what the corner says
@@ -159,24 +158,25 @@ def sound():
 
 
 if __name__ == "__main__":
-    if "still" in sys.argv:
-        for t in sys.argv[2:]:
+    if "still" in ARGS:
+        for t in ARGS[1:]:
             Image.frombytes("RGB", (W, H), frame(round(float(t) * FPS))).save(ROOT / f"rough2_{float(t):04.1f}.png")
         raise SystemExit
-    if "part" in sys.argv:
-        a, b = (float(q) for q in sys.argv[2:])
+    if "part" in ARGS:
+        a, b = (float(q) for q in ARGS[1:])
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(ROOT / "rough2_part.mp4")], stdin=subprocess.PIPE)
         for n in range(round(a * FPS), round(b * FPS)):
             p.stdin.write(frame(n))
         p.stdin.close()
         raise SystemExit(p.wait())
-    said = str(sound())
+    said = None if "captions" in ARGS else str(sound())
 
     def film(out, words_too, *how):
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", said,
                               "-af", f"loudnorm=I={-14 if FINAL else -15}:TP=-1.5", "-ar", str(SR), "-c:v", "libx264", *how, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-t", "60", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
         with Pool(8) as pool:
             for a in pool.imap(partial(frame, words_too=words_too), range(1440), 8):
+                assert len(a) == W * H * 3, "a frame came back the wrong size"
                 p.stdin.write(a)
         p.stdin.close()
         if p.wait():
@@ -187,6 +187,9 @@ if __name__ == "__main__":
         film(ROOT / "mudcrab_rough2.mp4", True, "-preset", "fast", "-crf", "22")
         raise SystemExit
     clock = lambda s: f"00:{int(s // 60):02d}:{int(s % 60):02d},{int(round(s % 1 * 1000)) % 1000:03d}"
-    (ROOT / "mudcrab_short.srt").write_text("\n".join(f"{i}\n{clock(at)} --> {clock(at + long(n) + 0.3)}\n{cut.VOICE[n][1]}\n" for i, (n, at) in enumerate(VOICE.items(), 1)), encoding="utf-8")
+    after = dict(zip(VOICE, [*list(VOICE.values())[1:], 60]))  # No caption runs into the next one or past the end
+    (ROOT / "mudcrab_short.srt").write_text("\n".join(f"{i}\n{clock(at)} --> {clock(min(at + long(n) + 0.3, after[n]))}\n{cut.VOICE[n][1]}\n" for i, (n, at) in enumerate(VOICE.items(), 1)), encoding="utf-8")
+    if "captions" in ARGS:
+        raise SystemExit
     film(ROOT / "mudcrab_short.mp4", True, "-preset", "slow", "-crf", "17")
     film(ROOT / "mudcrab_segment.mp4", False, "-preset", "fast", "-crf", "12")

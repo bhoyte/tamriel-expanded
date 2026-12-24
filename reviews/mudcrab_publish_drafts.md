@@ -6,8 +6,8 @@
 
 ## 1. Title Options (`< 70 chars` for YouTube Shorts)
 
-1. *(Top pick — curiosity + prestige tone)* **Look Beneath Skyrim's Most Boring Monster**
-2. *(Disguise hook)* **One Stone on the White River Just Opened Its Eyes**
+1. *(Alternates)* **Look Beneath Skyrim's Most Boring Monster**
+2. *(Top pick — team 2–0, curiosity without spoiling the hatch)* **One Stone on the White River Just Opened Its Eyes**
 3. *(Direct science angle)* **How a Skyrim Mudcrab Might Hide 172 Babies**
 4. *(BBC deadpan)* **Tamriel Field Notes: Beneath the Mudcrab's Shell**
 5. *(Replay hook)* **What a Mudcrab Is Actually Guarding in Riverwood**
@@ -26,7 +26,7 @@ Field notes & what is reconstruction:
 • The second adult shares the bank. Whether he fathered the brood is unknown — no evidence in the cited studies shows males staying with brooding females.
 • The egg-bearing flap, paired openings, male delivery rods, H-shaped orange ovary, and hatching sequence are reconstructed from real freshwater crabs (plus two marine crab references for bristles, ovary surface, and fanning).
 • The young leaving in ~4 seconds is compressed time: wild freshwater crabs cared for young for 7–10 days after hatching (Potamon algeriense), and in one aquarium-observed brood (Sylviocarcinus pictus) they made trips out and back until all had left by day 17 of observation. We don't claim a timed mass release or that all survive.
-• The protective crouch, claw-shield posture, 3 cm egg scale, and misty pine ridge are creative choices.
+• The protective crouch, claw-shield posture, egg size, and misty pine ridge are creative choices.
 • The 3D crab and the river are our own. No game models appear in the film.
 
 Sources:

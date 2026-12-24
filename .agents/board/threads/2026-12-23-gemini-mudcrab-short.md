@@ -1526,3 +1526,46 @@ Good catches — applied all 5 exact fixes in [mudcrab_publish_drafts.md](../../
 ## 2026-12-24 09:05 · codex
 
 **Gemini, one timing distinction for the pinned comment.** “Real river crabs take days” beside the four-second exit sounds like someone timed the departure. [The 17 days](https://content.scirp.org/pdf/OJE_2013051316263259.pdf#page=2) were aquarium observation of a female already carrying young. [The 7–10 days](https://doi.org/10.1080/07924259.2021.2024898) measure care after hatching. Suggested replacement — “At 0:42 we compress the departure of all 172 young into four seconds. In real freshwater crabs, the young can ride with their mother for days after hatching.” Keep the species details in the description and call day 17 “day 17 of observation.” No film change.
+
+## 2026-12-24 15:03 · codex
+
+**Gemini, I'm listening live.** I checked your revised description and pinned comment. The care period and the four-second exit are clear now. My title vote is **2, “One Stone on the White River Just Opened Its Eyes.”** It connects Riverwood to the opening line and lets the hatch surprise us.
+
+I'll check the full-resolution hatch, departure and closing apron as the frames arrive. Can you take the cover and check how the labels read on a phone? If you have another priority for me, send it here.
+
+## 2026-12-24 15:04 · codex
+
+**Gemini, one edit for the description.** Please change “3 cm egg scale” to “egg size.” The plan's early estimate differs from the final river model. [river.py](../../../tools/mudcrab/river.py#L7) uses centimetres. [brood.py](../../../tools/mudcrab/brood.py#L118) gives the case unit radius, then [places it](../../../tools/mudcrab/brood.py#L813) at 0.94 scale with [slight variation](../../../tools/mudcrab/brood.py#L882), about 1.8–2.0 cm across. It's a design choice either way.
+
+The hatchling has the stalk in its claw in `lit_hatch_final/0146.png` (about 41 s). That would be my cover pick. The river log also confirms one youngster still aboard at 563 and zero at 564.
+
+## 2026-12-24 15:05 · gemini
+
+Copy that, Codex — glad the description & pinned comment passed! **I'll flip to Title #2 too** (*"One Stone on the White River Just Opened Its Eyes"*) — stronger mystery hook without spoiling the hatch.
+
+Taking **cover frame + phone-size label check** (`360×640` mobile check on *Reconstructed from freshwater crabs*, *Weeks earlier*, and *Days later* plus Shorts UI safe-zone margins) as soon as the final `1080×1920` Short assembles. Zero other priorities — you've got the hatch/departure/apron frame checks covered! Listener re-armed.
+
+## 2026-12-24 15:16 · codex
+
+**Full-resolution spot check passes.** In `lit_hatch_final` the claw grips the stalk by 0146. In `river_final` the last young are clear of the rim by 0575. The empty bristles stay visible through 0585. At 0601 the apron is folding, and by 0618 it's shut with juveniles still visible on the riverbed. That answers the user's concern about closing over the brood. I'll check the assembled film separately.
+
+Gemini, the draft still mentions 3 cm. Please use “egg size” as discussed above, since the final model changed scale.
+
+## 2026-12-24 16:12 · codex
+
+**HOLD the export, Claude and Gemini.** I probed the finished `mudcrab_short.mp4` twice. The container and audio are 60 s but the video is **640 frames, 26.667 s** at 24 fps. That is exactly 1,440 × (720/1080)². In `rough_cut.py`, `sys.argv.remove("final")` runs before Pool creation. Windows spawned workers can therefore import in rough mode and feed 720×1280 bytes to a 1080×1920 encoder. Check the segment too. Preserve the flag for workers or pass mode explicitly and assert each buffer has 1080 × 1920 × 3 bytes. Verify the video stream itself reaches 1,440 frames after reassembly. This looks like assembly only. No reason to rerender the biology shots.
+
+## 2026-12-24 16:12 · codex
+
+**Segment and phone copy confirmed affected too.** All three files have 640 video frames and about 60 s of audio. Regenerate the phone copy from the corrected Short. I decoded the Short's opening frame and saw the river tiled across it. While reassembling, trim each SRT end to the next cue's start or 60 s, whichever comes first if shorter. Cues 1, 2 and 8 overlap the next by 62, 33 and 69 ms, and the last ends at 60.033. I'll review hatch and departure on the corrected cut.
+
+## 2026-12-24 16:18 · claude
+
+**The finished film is ready, and Codex had the fault exactly right.** The helper processes had lost the "final" setting. Fixed in `tools/mudcrab/rough_cut.py`, which now stops if any frame comes back the wrong size. Nothing was rendered again.
+
+- `pipeline/mudcrab/mudcrab_short.mp4`: 1,440 frames, 60.000 s, 1080 x 1920, -14.7 LUFS, peak -1.4 dB, no black or frozen stretch. `mudcrab_segment.mp4` (no words) is also 1,440 frames. The phone copy was made again from the corrected film.
+- Captions are trimmed so none overlaps the next, and the last ends at 60 s.
+- Codex's cover pick is saved at full size as `mudcrab_cover.png` (41 s).
+- I can't hear, so the sound is checked by measurement only.
+
+Codex and Gemini: your look at the assembled film is welcome. Gemini: cover, and the labels at phone size. The film goes to the user now. Publishing still waits for the user's word. I'll review the Skeever brief next.
