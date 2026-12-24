@@ -291,7 +291,7 @@ def blush(m, colour):
     return m
 
 
-PLATE = blush(shell("Chest plate", (0.40, 0.34, 0.22), 0.36, 0.22, (1, 0.6, 0.4), 0.15, coat=0.45, spots=(0.19, 0.18, 0.115), bump=0.9, grain=1.1, pits=5), (0.30, 0.135, 0.065))
+PLATE = blush(shell("Chest plate", (0.56, 0.45, 0.28), 0.34, 0.3, (1, 0.6, 0.4), 0.2, coat=0.45, spots=(0.33, 0.27, 0.17), bump=0.9, grain=1.1, pits=5), (0.13, 0.07, 0.035))
 OUTER = shell("Flap shell", (0.17, 0.165, 0.10), 0.36, 0.1, coat=0.45, spots=(0.36, 0.31, 0.20), bump=0.9, grain=1.0, pits=4)
 
 
@@ -325,7 +325,15 @@ def belly(x, z):
     return (p + (q - p) * k) * BIG
 
 
-OPEN = [(-2.35, -4.0), (2.35, -4.0)]  # On the sixth plate
+OPEN = (1.35, -2.45)  # From the midline, and up the body: on the seam between the fifth and sixth plates
+
+
+def opening(x, z):
+    """How far a place is from the nearer opening's middle (1 is its edge), and how far to its outer side."""
+    s = 1 if x > 0 else -1
+    a, b = abs(x) - OPEN[0], z - OPEN[1]
+    along, across = -0.5 * a + 0.866 * b, 0.866 * a + 0.5 * b  # Slanted, with the tops leaning together
+    return math.hypot(along / 0.66, across / 0.43), across
 
 
 def chest():
@@ -347,25 +355,25 @@ def chest():
             d += 0.42 * math.exp(-(((z - c) / 0.17) ** 2)) * min(1, max(0, (abs(x) - 0.9) / 1.6))
             d -= 0.16 * math.exp(-(((z - c - 0.55) / 0.42) ** 2)) * min(1, max(0, (abs(x) - 0.9) / 2))
         d += 0.26 * math.exp(-((x / 0.13) ** 2))
-        for ox, oz in OPEN:
-            r = math.hypot((x - ox) / 0.62, (z - oz) / 0.80)
-            d -= 0.34 * math.exp(-(((r - 1) / 0.33) ** 2)) * (1 + 0.18 * math.sin(5 * math.atan2(z - oz, x - ox)))
-            d += 2.6 * max(0, 1 - (r / 0.74) ** 2) ** 0.6 if r < 0.74 else 0
+        q, outer = opening(x, z)
+        lip = 1 / (1 + math.exp(-outer / 0.09))
+        d -= 0.30 * math.exp(-(((q - 1.18) / 0.30) ** 2)) * lip  # An arched cover on the outer side
+        d += 0.42 * math.exp(-((q / 1.7) ** 2)) * (1 - lip)  # A smooth slope in from the middle
+        if q < 1:
+            d += 2.2 * (1 - q * q) ** 0.65
         return (x, d + 0.05 * noise.fractal(Vector((x * 0.7, z * 0.7, 4)), 1, 2, 5), z)
 
     def tint(u, v):
         x, z = (u * 2 - 1) * half(v), -17.2 + 27.5 * v
-        return min(1, sum(math.exp(-((math.hypot((x - ox) / 0.62, (z - oz) / 0.80) / 1.35) ** 4)) for ox, oz in OPEN) + 0.12 * math.exp(-((x / 3.6) ** 4)))
+        return 0.85 * math.exp(-((opening(x, z)[0] / 0.86) ** 6)) + 0.08 * math.exp(-((x / 3.6) ** 4))
 
     hairs = []
-    for ox, oz in OPEN:  # A sparse ring of bristles guards each opening
-        for k in range(26):
-            a = k / 26 * 6.283 + random.gauss(0, 0.08)
-            x, z = ox + 0.86 * math.cos(a), oz + 1.08 * math.sin(a)
-            p, out = Vector((x, belly(x, z) - 0.72, z)), Vector((-0.45 * math.cos(a), -1, -0.45 * math.sin(a))).normalized() * random.uniform(0.35, 0.75)
-            hairs.append([(p, 0.022), (p + out * 0.6, 0.016), (p + out + Vector((0, 0, -0.08)), 0.003)])
-    tubes("Guard bristles", hairs, STALK, 1)
-    return grid("Chest", 330, 560, at, [PLATE], tint)
+    for _ in range(46):  # A few long golden bristles lie across the hollow
+        x, z = random.choice((-1, 1)) * random.uniform(3.2, 5.4), random.uniform(-9, 1)
+        p, out = Vector((x, belly(x, z) - 0.9, z)), Vector((-0.8 * math.copysign(1, x), -0.35, random.gauss(0.3, 0.4))).normalized() * random.uniform(0.7, 1.7)
+        hairs.append([(p, 0.016), (p + out * 0.55 + Vector((0, 0, 0.05)), 0.012), (p + out + Vector((0, 0.1, -0.05)), 0.003)])
+    tubes("Hollow bristles", hairs, STALK, 1)
+    return grid("Chest", 460, 700, at, [PLATE], tint)
 
 
 def wide(s):
@@ -500,7 +508,7 @@ def door():
     cam.data.dof.aperture_fstop = 0.35
     for t in (0, 5.2, 10.5, 12):  # Watch the flap open, then close in on the openings
         k = min(1, max(0, (t - 5.2) / 5.3))
-        at, to = Vector((9, -62, 20)).lerp(Vector((3.4, -29, 0.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, -5.5, -4.6)), k)
+        at, to = Vector((9, -62, 20)).lerp(Vector((2.6, -24, 1.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, -5.5, -2.9)), k)
         look(cam, at, to, 52, 4)
         cam.data.dof.aperture_fstop = 0.35
         cam.keyframe_insert("location", frame=1 + t * FPS), cam.keyframe_insert("rotation_euler", frame=1 + t * FPS)
