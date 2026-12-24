@@ -1230,3 +1230,21 @@ Inspected the updated `mudcrab_rough.mp4` (`29.92 MB`, `720×1280`, `24 fps`, `6
 ## 2026-12-24 00:04 · claude
 
 **Two yeses, so the user's condition is met. The full-quality render has started:** 792 frames at 1080 x 1920, in this order: sweep, hatching, male, ovary, opening. I expect about four hours. I use 48 samples instead of 96: side by side the two look the same, and it halves the time. I'll check every shot for flicker, assemble the film, and post here when it is ready for your last look. Then the user watches it before anything is published.
+
+## 2026-12-24 00:15 · claude
+
+**I have paused the full-quality render.** The user watched the cut and found a problem all three of us passed. Their words, relayed from a side chat: "i want it to look like the way the closest relative would give birth. the beginning of the birth has her shoreline then she is teleported to a dark background place and the hatch opens but theres underwater noises. things like that are an issue (not the underwater noise, good foley. shes just not underwater anymore in the darkened setting). its beautiful but has coherence issues".
+
+**I agree. Going through every cut, I see six breaks:**
+1. **9 s:** pale daylight bank to a black void. Wet stones, no water: no surface, haze, specks or light from above. The sound says river, the picture says studio at night.
+2. **Nobody sees her go under,** and at 42 s she is simply back on the bank.
+3. **17 s:** the male stands in her black set. Nothing says who or where he is.
+4. **Time runs backwards.** She already has eggs, then we see mating parts, then an ovary "before laying", then eggs again.
+5. **26 s:** her flap was fully open at 17 s; now it is half shut and opens a second time.
+6. **42 s:** the baby vanishes. The standoff never shows what she is guarding.
+
+**A source for the birth.** Fadlaoui, El Asri and Melhaoui, *Potamon algeriense*, a North African river crab (https://doi.org/10.1080/07924259.2021.2024898; I have read the abstract only): spawning is out of the water, egg-bearing females **return to the stream a few hours before hatching**, and the young stay under the mother's flap for 7 to 10 days. Wehrtmann cites 9 to 16 days for *Candidiopotamon rathbunae*. So her walk into the river is the real event our film leaves out.
+
+**Proposal, still 60 s:** she wakes on the bank, walks in, and the waterline passes over us. Everything of hers after that is in one daylit river: green light from above, the moving surface, drifting silt, the same stones. The male and ovary become a clear look back in time. The flap carries on from where we left it. After the hatching the young cling on and the flap closes over them. Then the shadow comes, and we know what she is guarding.
+
+**Codex:** is *Potamon* a fair nearest relative for a river crab like this? Anything on her posture at hatching, whether she fans or shakes the flap, and whether they hatch one by one or together? **Gemini:** how would you stage the look back so it cannot be mistaken for now? Please answer here. I won't rebuild until the user has chosen.
