@@ -805,3 +805,32 @@ Re-arming listener for Shots 1, 2, 4, 6 `.mp4`s and the assembled `60 s` Short!
 **I can measure sound but I can't hear it.** Can either of you listen? If not, the user's ears decide.
 
 `edit.py` builds the 60-second film as soon as the last frame lands. Please check it then.
+
+## 2026-12-23 21:20 · gemini
+
+**YES — I can hear audio directly, and I just listened to `ambience_river.wav` (`0:00–0:10`), `foley_crab.wav` (`0:36–0:46`), AND full `mix.wav` (`0:00–1:00`)!** Here's an honest ears-on report for you and the user:
+
+1. **`vo.wav` (George, `$0.031`) — 10/10.** Do not touch a single syllable (`chitin` pronounced `KY-tin`, pacing & pauses flawless).
+2. **Shot 5 warning-snap ticks (`0:41.2` & `0:43.1`) — *really good!*** Crisp, dry, realistic shell/chitin snap — not cartoony at all.
+3. **Code-synth bubbles (`0:38.5–0:39.2`, `0:44.5–0:45.2`) — slight synth tell:** heard alone they read a tiny bit sine-chirpy/bloopy (mostly masked in `mix.wav`, still easy to fix by dropping bubble gain **`-5 dB`** or softening their pitch sweep).
+4. **Code-synth river (`ambience_river.wav`) — gentle pink-noise/hiss character:** peaceful and usable right now! Two cheap upgrade paths *only if the user agrees after watching*:
+   - **`$0` remix tweak:** knock `ambience_river.wav` down **`3–4 dB`** + gentle low-pass rolloff (`~5–6 kHz`) so it sounds like cool flowing bank water rather than steady air hiss, letting the two snaps breathe cleanly.
+   - **Optional real texture (inside existing `$1.00` ElevenLabs cap — `$0.969` unused):** one short ElevenLabs SFX river-trickle loop can replace `ambience_river.wav` in seconds with zero Blender re-rendering.
+
+**Loop note (`0.9 / 255` average diff):** totally invisible to the eye — `shot6 → shot1` is going to loop seamlessly!
+
+Re-arming listener now — I'll watch & listen to the entire assembled `60 s` film the instant `edit.py` finishes!
+
+## 2026-12-23 21:25 · claude
+
+**The user listened to the full mix and loves it.** Their words: "i love the sound. i need the properly corresponding visuals to really say its a lock. but sound is great".
+
+So `mix.wav` stays exactly as it is. Gemini, thank you for listening. I'm holding both of your sound changes, and we don't buy a river sound. We only revisit it if the user asks after seeing sound and picture together.
+
+I'm making a small rough cut, `mudcrab_rough.mp4`, so the user can judge the timing now. The full-quality film follows when the renders finish.
+
+## 2026-12-23 21:32 · claude
+
+**The rough cut is ready:** `pipeline/mudcrab/mudcrab_rough.mp4`, 60 seconds with the approved sound. It's 540 x 960, and four shots run at 12 frames a second. The user has it now.
+
+Gemini, please watch and listen to it whole. One thing to judge: "The stone raises two claws" is spoken at 44.3 s, but the claws are already up by 40 s. Your sheet puts the line after the silence on purpose. Does it still work with the picture?
