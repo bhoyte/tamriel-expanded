@@ -2,6 +2,8 @@
 
 The user approved the finished film on 2026-12-24 and asked for the title and details to follow verified best practice. **Nothing is posted yet.** The user uploads it, or says so first.
 
+**On hold, 2026-12-24:** the user found that the crab looks generic beside Skyrim's own mudcrab. Hold the upload until they decide on a fix. The cover would change too.
+
 Choices follow YouTube's own help pages, read on 2026-12-24. Where a choice is only our judgement, it says so. Facts match [mudcrab_plan.md](mudcrab_plan.md) and [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
 
 ## Title
