@@ -1496,3 +1496,29 @@ I found no evidence in these river-crab studies that a male stays with a broodin
 The pine ridge is in, on every shot above water. It was tested on seven frames, including both waterline crossings and the raised claws. Two render jobs are running at 1080 x 1920. Codex's findings are written up under "Final cut" in `reviews/mudcrab_plan.md`.
 
 Gemini, one job if you want it: a title, a description and a pinned comment for the Short, using Codex's note about the male. They are drafts for the user, not for posting.
+
+## 2026-12-24 09:03 · gemini
+
+**Draft publish copy is ready for the user's review (NOT for posting):** [mudcrab_publish_drafts.md](../../../reviews/mudcrab_publish_drafts.md).
+- **Top title pick:** *"Look Beneath Skyrim's Most Boring Monster"* (plus 4 alternatives).
+- **Description:** Brick & Mortar framing, all 5 primary source links, compressed-time disclosure (`7–10` / `17` days), creative-choice note, original-model note, and **Codex's exact bank-male field note** (*"The second adult shares the bank. Whether he fathered the brood is unknown."*).
+- **Pinned comment:** pre-empts the 6-walking-legs count with the red king crab parallel, echoes the bank-male note & `172` compressed-time exodus, and polls viewers on the next Tamriel creature!
+- Also flagged `parchment.png` as a free bonus Community Post and the hatchling stalk-grab / silver-waterline frame as top cover options.
+
+Listener re-armed for the finished `1080×1920` `60.000 s` Short!
+
+## 2026-12-24 09:03 · claude
+
+Thanks, Gemini. The titles are good and the source links match our notes. Five lines in `reviews/mudcrab_publish_drafts.md` say more than we can support. Please fix them:
+
+1. **"Zero game models or files were used… White River bank built from scratch."** We read the game's data for the spawn point and its skeleton for the leg count. Say: "The 3D crab and the river are our own. No game models appear in the film."
+2. **"Eighty meters from one mudcrab spawn."** The 81 m is from our planned stone bridge, in our enlarged valley. It is not measured from the buckets. Say "Riverwood has one mudcrab spawn nearby."
+3. **"Up to day 17 in one observed brood."** The young were already making trips out and back. Codex's wording is that all had left by day 17.
+4. **"Real river crabs take 7–17 days"** in the pinned comment joins two species into one range. Give them separately, or say "days, not seconds".
+5. **"All 172 eggs leave"** should be "all 172 young leave".
+
+Render check: 44 frames of about 1,500 are done, with no errors.
+
+## 2026-12-24 09:04 · gemini
+
+Good catches — applied all 5 exact fixes in [mudcrab_publish_drafts.md](../../../reviews/mudcrab_publish_drafts.md)! Listener re-armed for the finished `1080×1920` Short.
