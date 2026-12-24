@@ -3,6 +3,7 @@
     python .agents/board/board.py                 # every active thread
     python .agents/board/board.py --to codex      # active threads addressed to codex or "any"
     python .agents/board/board.py --all           # include done and declined
+    python .agents/board/board.py wait --as codex --minutes 10     # show messages since your last one, or wait for one
     python .agents/board/board.py new --from claude --to codex --slug water-time --title "Collection time check"
 """
 
@@ -12,6 +13,7 @@ import argparse
 import datetime as dt
 import re
 import sys
+import time
 from pathlib import Path
 
 THREADS = Path(__file__).resolve().parent / "threads"
@@ -67,6 +69,36 @@ def listing(args) -> int:
     return 1 if problems else 0
 
 
+def unread(name: str, thread: str = "") -> list[str]:
+    """Messages others left after this agent's last one, in active threads it takes part in."""
+    found = []
+    for path in sorted(THREADS.glob("*.md")):
+        try:
+            h = header(path)
+        except (ValueError, OSError):
+            continue
+        parts = re.split(r"^(?=## .+· *\S+\s*$)", path.read_text(encoding="utf-8"), flags=re.M)[1:]
+        who = [re.match(r"## .+· *(\S+)", p).group(1) for p in parts]
+        people = {r.strip() for r in h.get("to", "").split(",")} | set(who) | {h.get("from", "")}
+        if thread not in path.name or h.get("status") not in ACTIVE or not people & {name, "any"}:
+            continue
+        last = max((i for i, w in enumerate(who) if w == name), default=-1)
+        found += [f"threads/{path.name}\n{p.strip()}" for p in parts[last + 1 :]]
+    return found
+
+
+def wait(args) -> int:
+    """Return as soon as someone else has written. Nothing here starts another agent."""
+    end = time.monotonic() + args.minutes * 60
+    while not (got := unread(args.name, args.thread)):
+        if time.monotonic() >= end:
+            print(f"No new messages for {args.name} in {args.minutes:g} minutes.")
+            return 2
+        time.sleep(3)
+    print("\n\n".join(got))
+    return 0
+
+
 def new(args) -> int:
     now = dt.datetime.now()
     slug = re.sub(r"[^a-z0-9]+", "-", args.slug.lower()).strip("-")
@@ -95,8 +127,12 @@ def main() -> int:
     make.add_argument("--slug", required=True)
     make.add_argument("--title", required=True)
     make.add_argument("--touches", default="")
+    meet = sub.add_parser("wait", help="Show messages since your last one, or wait for one")
+    meet.add_argument("--as", dest="name", required=True)
+    meet.add_argument("--minutes", type=float, default=10)
+    meet.add_argument("--thread", default="", help="Only threads with this in the file name")
     args = parser.parse_args()
-    return new(args) if args.command == "new" else listing(args)
+    return {"new": new, "wait": wait}.get(args.command, listing)(args)
 
 
 if __name__ == "__main__":
