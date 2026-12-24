@@ -11,7 +11,7 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.signal import butter, sosfiltfilt
 
 from cut import FPS, ROOT, START, long
@@ -81,6 +81,7 @@ def frame(n):
         if k > 0:
             over = Image.new("L", (W, H))
             ImageDraw.Draw(over).text((W / 2, 960 if words == "Days later" else 920), words, 255, ImageFont.truetype("georgiai.ttf", 30), anchor="mm", stroke_width=1)
+            im.paste((10, 14, 12), (0, 0), over.filter(ImageFilter.GaussianBlur(7)).point(lambda q: int(min(255, q * 3) * k * 0.75)))  # So pale skin behind never hides it
             im.paste((245, 238, 220), (0, 0), over.point(lambda q: int(q * k)))
     return im.tobytes()
 

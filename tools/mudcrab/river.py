@@ -324,7 +324,7 @@ def build():
     body.data.vertices.foreach_get("co", rest)
     UP = {"arm.L": (-45, 0, 14), "hand.L": (0, 75, 0), "finger.L": (0, 14, 0), "arm.R": (-42, 0, -14), "hand.R": (0, -70, 0), "finger.R": (0, -10, 0)}
     poses = {}
-    for name, pose in (("shield", SHIELD), ("easy", EASED), ("raised", UP), ("snap", UP | {"finger.L": (0, -8, 0)})):
+    for name, pose in (("shield", SHIELD), ("easy", EASED), ("raised", UP), ("snap", UP | {"finger.L": (0, -17, 0)})):
         for b in rig.pose.bones:
             b.rotation_mode, b.rotation_euler = "XYZ", (0, 0, 0)
         for bone, turn in pose.items():
