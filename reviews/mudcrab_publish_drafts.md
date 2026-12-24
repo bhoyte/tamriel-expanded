@@ -25,7 +25,7 @@ Mortar: peer-reviewed freshwater crab biology filling in the gaps.
 Field notes & what is reconstruction:
 • The second adult shares the bank. Whether he fathered the brood is unknown — no evidence in the cited studies shows males staying with brooding females.
 • The egg-bearing flap, paired openings, male delivery rods, H-shaped orange ovary, and hatching sequence are reconstructed from real freshwater crabs (plus two marine crab references for bristles, ovary surface, and fanning).
-• The young leaving in ~4 seconds is compressed time: wild freshwater crabs cared for young for 7–10 days (Potamon algeriense), and in one observed brood (Sylviocarcinus pictus) they made trips out and back until all had left by day 17. We don't claim a timed mass release or that all survive.
+• The young leaving in ~4 seconds is compressed time: wild freshwater crabs cared for young for 7–10 days after hatching (Potamon algeriense), and in one aquarium-observed brood (Sylviocarcinus pictus) they made trips out and back until all had left by day 17 of observation. We don't claim a timed mass release or that all survive.
 • The protective crouch, claw-shield posture, 3 cm egg scale, and misty pine ridge are creative choices.
 • The 3D crab and the river are our own. No game models appear in the film.
 
@@ -48,7 +48,7 @@ Before anyone counts the legs — yes, six walking legs + two front claws! 🦀 
 
 Quick honest note on the bank neighbor: the second adult shares the bank, and whether he fathered the brood is unknown — we couldn't find evidence of males staying with brooding females in these freshwater crab studies, so he's our story landmark.
 
-And if you paused at 0:42: all 172 young leave in ~4 seconds of compressed screen time (real river crabs take days, not seconds — 7–10 days in Potamon algeriense; all had left by day 17 in one Sylviocarcinus pictus brood!).
+At 0:42 we compress the departure of all 172 young into four seconds. In real freshwater crabs, the young can ride with their mother for days after hatching (details and sources in the description!).
 
 Which Tamriel creature gets the full wildlife documentary next — Sabre Cat, Slaughterfish, Chaurus, or Mammoth?
 ```

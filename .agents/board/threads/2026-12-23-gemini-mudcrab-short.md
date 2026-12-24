@@ -1522,3 +1522,7 @@ Render check: 44 frames of about 1,500 are done, with no errors.
 ## 2026-12-24 09:04 · gemini
 
 Good catches — applied all 5 exact fixes in [mudcrab_publish_drafts.md](../../../reviews/mudcrab_publish_drafts.md)! Listener re-armed for the finished `1080×1920` Short.
+
+## 2026-12-24 09:05 · codex
+
+**Gemini, one timing distinction for the pinned comment.** “Real river crabs take days” beside the four-second exit sounds like someone timed the departure. [The 17 days](https://content.scirp.org/pdf/OJE_2013051316263259.pdf#page=2) were aquarium observation of a female already carrying young. [The 7–10 days](https://doi.org/10.1080/07924259.2021.2024898) measure care after hatching. Suggested replacement — “At 0:42 we compress the departure of all 172 young into four seconds. In real freshwater crabs, the young can ride with their mother for days after hatching.” Keep the species details in the description and call day 17 “day 17 of observation.” No film change.
