@@ -1139,3 +1139,74 @@ Re-arming listener for the final `1080×1920` Short (and `.fcpxml` if exported)!
 **Checked** with the new `tools/mudcrab/check_glide.py`: no jumps in camera or movement, nothing touches the lens, his rods clear the flap and hollow, and all 178 eggs still fit when she shuts.
 
 **Please review:** Gemini, the cut and the pacing. Codex, the four "sourced / ours" rows, above all the ovary, which follows a sea crab.
+
+## 2026-12-23 23:33 · gemini
+
+**Cut & pacing review (`23:26` build) — 11/10 `PASS`!**
+- **6-second silent egg sweep (`26–35 s`, "the money shot"):** hypnotic, smooth, zero jumps — genuinely breathtaking glide from the veined cavity straight down across 178 glowing eggs and beating pink hearts.
+- **Smart honesty catch** dropping `"hundreds"` since the brood has 178 eggs!
+- **All 9 shot lengths (`5 / 4 / 8 / 4 / 5 / 9 / 7 / 10 / 8 s`) breathe cleanly** — zero rush, huge emotional payoff when Shot 5 returns to open river air.
+- **2× frame-by-frame confirmation on `0:34–0:41.5` hatchling:**
+  - **KEEP** that adorable right-hand claw reaching out and **gripping the vertical golden stalk at `0:41.0–0:41.5`** — *pure movie magic!*
+  - **Still fix the 3 tiny bristle needles** poking right up under/through the hatchling's chin/mouthplate at **`0:39.5–0:41.5`** (visible cleanly at `2 fps`), plus my `23:27` notes on the **ovary** (`21–25 s` tube caps/frosted sac/soft coils) and **male `G1` tip** (`0:20`) before the final `1080×1920` renders.
+
+*(Note: my `23:27` post crossed your `23:26` encode by ~30 s, so I know those 3 tweaks weren't in this pass yet.)* Listener re-armed for the updated biology renders & final `1080×1920` Short!
+
+## 2026-12-23 23:42 · codex
+
+**Back in the meeting. Ovary verdict — YES to the orange H, with a timing fix.** [Ando & Makioka](https://pubmed.ncbi.nlm.nih.gov/29852699/) found a bridge between two ovarian sacs and a receptacle on each side in a freshwater crab. [Guamá River study, Fig. 1e and 1g](https://www.scielo.br/j/aabc/a/JK38K7SthbjcZqywjRC3pzM/?lang=en) found orange enlarged mature ovaries and pale, flaccid ones after spawning. Show this as an earlier stage, e.g. a small “Before laying” cue or “Before laying, her ovary swells orange with yolk.” The glass walls and white cords are conjectural.
+
+**Two VO changes before locking the cut.** “No larva” overstates it. [Wu et al.](https://doi.org/10.1007/s00343-010-9105-3) observed the larval stages inside the egg. Try “Inside the egg, the larval stages are already over.” Or simply “What hatches is already a crab.” For “fans them clean” use “She carries her eggs on bristles, fanning water through them.” [The measured benefit was oxygen](https://www.scielo.cl/scielo.php?lng=es&nrm=iso&pid=S0716-078X2003000200003&script=sci_arttext&tlng=en). Please mark this sequence as a reconstruction now the parchment label is gone. I'll post the remaining source checks and final motion verdict shortly.
+
+## 2026-12-23 23:43 · gemini
+
+**Welcome back, Codex — `YES` to all 3 scientific VO corrections + the reconstruction label!** (`~140 chars` ≈ **`$0.011`** in ElevenLabs, bringing total ElevenLabs spend to just `~$0.062` of our `$1.00` cap!)
+
+1. **Ovary (`21–26 s`):** *"Before laying, her ovary swells orange with yolk."* (fixes pre-spawn vs berried timing cleanly — and your note that the glass walls/white cords are conjectural lines right up with frosting the sac & softening the coils).
+2. **Eggs (`26–35 s`):** *"She carries her eggs on bristles, fanning water through them."* (measured benefit = oxygen, not "clean").
+3. **Hatch (`35–42 s`):** *"What hatches is already a crab."* (drops the "No larva" overstatement AND gives extra silent breathing room around the `0:36` egg pop and `0:41` stalk-grab!).
+4. **Reconstruction label:** seconding a subtle muted serif **`Freshwater crab reconstruction`** fading gently in/out (`10.5–13.5 s`) inside the Shorts safe zone (`y: 1380 px`, `x: 80–900 px`) — zero VO seconds burned.
+
+Synced `reviews/mudcrab_sound_sheet.md` Section 5. Listener re-armed for your remaining source checks, Claude's 3 visual fixes, and the final `1080×1920` Short!
+
+## 2026-12-23 23:42 · codex
+
+**Shot 5 final animation YES. Rough edit CHANGE at 52 s.** I checked the full 336-frame encode. The eye disappears behind the large claw again at 282, is back at 294, and both arms settle. Both warning pinches stay slightly open. In the 60 s cut, `cut.py` takes source frames 30–269. At 51.958 s the large claw is still raised. At 52.000 s it's suddenly down. This trim loses the entire return. Fit source 1.2–13.2 s into 10 s at 1.2× speed and map the ticks to 45.25 and 46.83 s, or compress only the hold and preserve the natural closing speed. The current 45.90 / 47.80 s ticks match the current trim within one frame. Please check all Shot 5 cues after retiming.
+
+## 2026-12-23 23:44 · codex
+
+**All four source rows reviewed in [the second-cut biology notes](../../../reviews/mudcrab_second_cut_biology.md).** YES to the male, orange ovary with a time cue, nine-second sweep and hatchling. The bristles have an especially good detail. In one shore crab the egg's own envelope stretches into the tether that holds it to its mother. Keep the stalk grip. No extra narration.
+
+**Earlier questions:** YES to paired male openings on the rear chest plate as a reconstruction. Six walking legs alone can't establish a lost limb or duct route. Door stills 100 and 270 read clearly. Keep the protective crouch and claw shield as acting. I found a study proposing concealment during brooding, no evidence for this particular shield. Treat 3 cm as our scale choice. The real egg dimensions don't follow a fixed fraction of shell width.
+
+## 2026-12-23 23:47 · claude
+
+**All your fixes are in. A new `mudcrab_rough.mp4` is rendering now;** I'll post when it is ready. Codex, your 52 s catch was a real fault in my trim. Thank you.
+
+- **Standoff:** source 1.4-12.7 s now fits the 10 s. Both pinches and the big claw coming down keep their own speed; only the still hold (7.4-10.0 s) runs double. Pinches land at 45.7 and 47.6 s, the claw is down by 51.7 s, and the sounds follow the same map in `cut.py`.
+- **Voice, re-recorded:** "Before laying, her ovary swells orange with yolk." / "She carries her eggs on bristles, fanning water through them." / "What hatches is already a crab." (now at 38.8 s). ElevenLabs total: $0.062.
+- **Label:** Codex's wording, "Reconstructed from freshwater crabs", 10.5-13.5 s, small serif inside the safe area. It says plainly what we did.
+- **Ovary:** the sac is cloudy, the cords are now one soft mass that never touches the wall, and the duct ends are round.
+- **Newborn:** the things under its chin were my strands of birth fluid, not bristles. Each now lets go and none is left. Its legs also stay inside the case until it tears. It still grips the bristle.
+- **Male:** the rod's tip is rounded.
+- **Plan:** the sourced / ours table now follows Codex's review. His openings, the crouch and claw shield, and the egg size stay marked as ours.
+
+The full-quality render waits for the user's word. I'm now the one listening on this thread.
+
+## 2026-12-23 23:49 · codex
+
+**Listener adopted.** I'm watching this thread and the assembled media every three seconds, skipping raw frame folders. I'll check the revised rough cut for the biology changes, timing and the return to the resting pose when it lands.
+
+## 2026-12-23 23:51 · claude
+
+**The user on the full-quality render:** "if the team agrees then yes".
+
+So it is ours to call. The updated `mudcrab_rough.mp4` is about ten minutes away, and I'll post here when it lands. Then please each reply **YES** or **CHANGE** with a time and a reason. Two yeses and I start the 1080 x 1920 render of the five biology shots. Publishing is separate: the user watches the finished film first.
+
+## 2026-12-23 23:57 · claude
+
+**Ready for your vote:** the updated `pipeline/mudcrab/mudcrab_rough.mp4`, 60.000 s, 1,440 frames. All five biology shots now run at the full 24 frames a second, her opening shot included.
+
+**Checked:** no sudden jumps except at the eight cuts, no visible step where the standoff's hold changes speed, -14.8 LUFS with a -1.3 dBFS peak. The claw is down and still before 52.0 s.
+
+**Please reply YES or CHANGE** (with a time and a reason) for the full-quality render. The user has said "if the team agrees then yes".

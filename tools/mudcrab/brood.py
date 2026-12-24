@@ -1233,7 +1233,9 @@ def hatch():
             low, high = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e))) * 0.98, pose(t) @ q
             far = (high - low).length
             thin = max(0.0015, 0.05 * (1 - far / 1.5))
-            lines.append(bend([low, low.lerp(high, 0.5) + Vector((0, 0, -0.10 * far)), high], [0.07 * (far < 1.6) + 0.002, thin, 0.07 * (far < 1.6) + 0.002], 6))
+            hold = 1 - ease((t - 2.9 - 0.12 * a) / 0.5)  # Each lets go in turn, and none is left under the chin
+            high = low.lerp(high, hold)
+            lines.append(bend([low, low.lerp(high, 0.5) + Vector((0, 0, -0.10 * far * hold)), high], [0.07 * hold + 0.0005, thin * hold + 0.0003, 0.07 * hold + 0.0005], 6))
         return lines
 
     moving("Birth fluid", strings, times, SLIME, 8)
@@ -1253,18 +1255,20 @@ def hatch():
 
 OVARY = blush(shell("Ovary", (0.78, 0.27, 0.035), 0.20, 1, (1, 0.40, 0.10), 0.35, coat=0.9, spots=(0.90, 0.46, 0.12), bump=0.35, grain=1.6), (0.33, 0.05, 0.03))
 BRIDGE = blush(shell("Ovary bridge", (0.78, 0.27, 0.035), 0.20, 1, (1, 0.55, 0.30), 0.06, coat=0.9, spots=(0.90, 0.46, 0.12), bump=0.35, grain=1.6), (0.33, 0.05, 0.03))
-PEARL = shell("Sperm chamber", (0.86, 0.76, 0.64), 0.09, 0.12, (1, 0.7, 0.5), 0.3, transmission=0.96, ior=1.07, coat=0.9, spots=(0.88, 0.70, 0.56), bump=0.25, grain=1.2)
-MILK = shell("Sperm mass", (0.92, 0.89, 0.82), 0.30, 1, (1, 0.85, 0.7), 0.3, bump=0.4, grain=3)
+PEARL = shell("Sperm chamber", (0.86, 0.76, 0.64), 0.34, 0.5, (1, 0.7, 0.5), 0.3, transmission=0.80, ior=1.05, coat=0.7, spots=(0.80, 0.58, 0.44), bump=0.35, grain=1.0)
+MILK = shell("Sperm mass", (0.90, 0.83, 0.70), 0.45, 1, (1, 0.8, 0.6), 0.45, transmission=0.25, ior=1.1, spots=(0.80, 0.69, 0.54), bump=0.5, grain=2)
 DUCT = shell("Duct", (0.74, 0.50, 0.38), 0.20, 0.8, (1, 0.5, 0.35), 0.3, transmission=0.25, coat=0.8, spots=(0.60, 0.33, 0.24), bump=0.4, grain=2)
 GLAND = shell("Digestive gland", (0.36, 0.20, 0.055), 0.28, 0.8, (1, 0.5, 0.2), 0.25, coat=0.6, spots=(0.20, 0.10, 0.03), bump=0.4, grain=2)
 
 
-def organ(name, points, radii, mat, lumps=0.0, beads=0.0, size=0.42, sides=96, steps=26, pulse=0.0, seconds=0):
+def organ(name, points, radii, mat, lumps=0.0, beads=0.0, size=0.42, sides=96, steps=26, pulse=0.0, seconds=0, rooted=False):
     """A wet, lumpy sac along a line. beads raises the packed eggs under its skin. pulse makes it squeeze in slow waves."""
     line = bend(points, radii, steps)
     soft = np.pad([w for _, w in line], steps // 2, mode="edge")
     soft = np.convolve(soft, np.ones(steps // 2 * 2 + 1) / (steps // 2 * 2 + 1), "valid")
     line = [(q, float(w)) for (q, _), w in zip(line, soft)]
+    along = np.cumsum([0] + [(a - b).length for (a, _), (b, _) in zip(line, line[1:])])
+    line = [(q, w * math.sqrt(max(0.0004, 1 - max(0, 1 - (along[-1] - s if rooted else min(s, along[-1] - s)) / w) ** 2))) for (q, w), s in zip(line, along)]  # Round ends, never cut off flat
     v, f = hose([line], sides)
     middles = [q for q, _ in line for _ in range(sides)]
     out, dark = [], []
@@ -1308,13 +1312,14 @@ def ovary():
         # The chamber: a clear, stretchy sac with the stored sperm lying inside in pale folds
         clear = organ("Sperm chamber", [w(4.9, 3.0, 1.9), w(5.1, 2.7, 1.0), w(5.0, 2.5, -0.6), w(4.5, 2.4, -2.1), w(3.9, 2.2, -3.1)], [0.35, 1.30, 1.62, 1.15, 0.42], PEARL, 0.16, pulse=0.10, seconds=long)
         clear.visible_shadow = False  # Clear skin: let the light reach what it holds
-        c, coil = w(4.95, 2.65, -0.35), []
-        for n in range(16):  # Long pale threads, folded over and over
-            pts = [c + Vector((max(-0.95, min(0.95, random.gauss(0, 0.52))), max(-0.8, min(0.8, random.gauss(0, 0.42))), max(-1.15, min(0.95, random.gauss(0, 0.75))))) for _ in range(6)]
-            coil.append(bend(pts, [0.05, 0.17, 0.19, 0.18, 0.16, 0.04], 8))
-        tubes("Sperm mass", coil, MILK, 5)
-        organ("Oviduct", [w(2.6, 5.0, 1.0), w(3.6, 4.0, 2.3), w(4.4, 3.3, 2.5), w(4.95, 3.0, 1.5)], [1.0, 0.55, 0.45, 0.60], DUCT, 0.08, sides=40, steps=14)
-        organ("Passage", [w(4.2, 2.35, -2.4), w(3.8, 2.1, -3.9), w(3.0, 1.5, -5.6), w(2.3, 0.7, -7.2), w(2.0, 0.2, -8.7), w(2.0, 0.0, -11.5)], [0.70, 0.48, 0.46, 0.75, 1.8, 2.3], DUCT, 0.10, sides=48, steps=16, pulse=0.08, seconds=long)
+        c = w(4.95, 2.6, -0.45)
+        for n in range(34):  # A soft, cloudy mass, thicker towards the bottom
+            q = random.uniform(0.28, 0.50)
+            d = Vector([random.gauss(0, 1) for _ in range(3)]).normalized() * random.random() ** 0.4
+            d = Vector((d.x * (1.12 - q), d.y * (1.0 - q), d.z * (1.45 - q)))  # Always clear of the wall
+            ball("Sperm mass", (q, q * 0.9, q * 1.1), c + d, MILK, 4, 0.45, n * 3.1, 1.6)
+        organ("Oviduct", [w(2.6, 5.0, 1.0), w(3.6, 4.0, 2.3), w(4.4, 3.3, 2.5), w(4.95, 3.0, 1.45)], [1.0, 0.55, 0.45, 0.42], DUCT, 0.08, sides=40, steps=14)
+        organ("Passage", [w(4.35, 2.4, -1.9), w(3.8, 2.1, -3.9), w(3.0, 1.5, -5.6), w(2.3, 0.7, -7.2), w(2.0, 0.2, -8.7), w(2.0, 0.0, -11.5)], [0.62, 0.48, 0.46, 0.75, 1.8, 2.3], DUCT, 0.10, sides=48, steps=16, pulse=0.08, seconds=long)
         lamp("Light from outside", (1.9 * s, -0.4, -9.5), (3.0 * s, 1.6, -4.5), 520, 1.0, (0.80, 0.94, 1))
         for o in scene.objects:
             o.visible_camera = o.type != "LIGHT"
@@ -1385,17 +1390,17 @@ def male():
         made, hairs = [], []
         for s in (1, -1):
             w = lambda x, y, z: Vector((x * s, y, z))
-            first = [w(1.7, 0.9, 1.0), w(2.35, 1.5, 3.0), w(2.25, 1.9, 5.4), w(1.45, 2.1, 7.6), w(1.05, 2.1, 9.2), w(1.35, 1.9, 10.4), w(2.15, 1.6, 11.2)]
+            first = [w(1.6, 0.7, 0.2), w(2.35, 1.5, 3.0), w(2.25, 1.9, 5.4), w(1.45, 2.1, 7.6), w(1.05, 2.1, 9.2), w(1.35, 1.9, 10.4), w(2.15, 1.6, 11.2)]
             size = [0.95, 1.02, 0.82, 0.58, 0.42, 0.28, 0.07]
-            made.append(organ("First rod", first, size, ROD, 0.07, sides=56, steps=14))
+            made.append(organ("First rod", first, size, ROD, 0.07, sides=56, steps=14, rooted=True))
             line = bend(first, size, 14)
-            made.append(tubes("Rod seam", [[(q + Vector((-0.55 * s, -0.83, 0)) * r * 0.985, 0.035) for q, r in line[4:-6]]], DUCT, 2))
+            made.append(tubes("Rod seam", [[(q + Vector((-0.55 * s, -0.83, 0)) * r * 0.985, 0.035) for q, r in line[14:-6]]], DUCT, 2))
             for _ in range(150):  # Short stiff hairs along the outer edge
                 q, r = random.choice(line[6:70])
                 d = Vector((s * random.uniform(0.6, 1), random.gauss(-0.3, 0.3), random.uniform(0, 0.8))).normalized()
                 hairs.append([(q + d * r * 0.95, 0.016), (q + d * (r + random.uniform(0.18, 0.5)), 0.004)])
             curl = [w(0.75 + 0.62 * math.sin(a) * (1 - a / 9), 1.2 - 0.05 * a, 10.6 + 0.75 - 0.75 * math.cos(a) * (1 - a / 9)) for a in (0.2, 1.0, 1.8, 2.6, 3.4, 4.2, 5.0)]
-            made.append(organ("Second rod", [w(0.85, 0.7, 1.0), w(0.80, 0.9, 2.4), w(0.62, 1.1, 4.5), w(0.55, 1.2, 7.5), w(0.62, 1.2, 9.8)] + curl, [0.62, 0.50, 0.21, 0.16, 0.13, 0.11, 0.10, 0.09, 0.08, 0.07, 0.055, 0.03], ROD, 0.03, sides=28, steps=10))
+            made.append(organ("Second rod", [w(0.85, 0.6, 0.2), w(0.80, 0.9, 2.4), w(0.62, 1.1, 4.5), w(0.55, 1.2, 7.5), w(0.62, 1.2, 9.8)] + curl, [0.62, 0.50, 0.21, 0.16, 0.13, 0.11, 0.10, 0.09, 0.08, 0.07, 0.055, 0.03], ROD, 0.03, sides=28, steps=10, rooted=True))
         made.append(tubes("Rod hairs", hairs, HAIR, 1))
         for o in made:
             o.parent = rods

@@ -10,7 +10,7 @@ import subprocess
 import numpy as np
 from scipy.signal import butter, fftconvolve, sosfiltfilt
 
-from cut import CUT, ROOT, START, VOICE, at as when
+from cut import CUT, ROOT, START, VOICE, at as when, source
 
 OUT, SR, LONG = ROOT / "sound", 48000, 60
 N = SR * LONG
@@ -98,7 +98,7 @@ below = fftconvolve(np.pad(below, len(k), mode="edge"), k / k.sum(), "same")[len
 river = river * (1 - below) + below * 0.95 * sosfiltfilt(butter(2, 800, "lowpass", fs=SR, output="sos"), river, axis=0)
 
 foley = np.zeros((N, 2))
-heard = {n: (i, i + s) for n, s, i in CUT}
+heard = {n: (source(n, 0), source(n, s)) for n, s, _ in CUT}
 
 
 def cue(shot, local, sound, db, pan=0.0):

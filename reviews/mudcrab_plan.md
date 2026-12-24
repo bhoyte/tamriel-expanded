@@ -77,21 +77,25 @@ The user asked for the real reproductive biology in place of the parchment, for 
 | 5-9 | Digs free | 4 | Recorded: "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell." (runs on under the next shot) |
 | 9-17 | Flap cracks, flinches, opens; creep in to the openings | 8 | New: "Two openings. Behind each, a chamber that stores sperm." |
 | 17-21 | The male's narrow flap and rods | 4 | New: "Under his narrow flap, the rods that deliver it." |
-| 21-26 | Ovary and sperm chambers | 5 | New: "Inside her, the ovary swells orange with yolk." |
-| 26-35 | **The sweep**, from the openings down over the whole brood | 9 | New: "She carries her eggs on bristles, and fans them clean." Then 6 seconds with no voice |
-| 35-42 | Hatching | 7 | New: "No larva. What hatches is already a crab." |
-| 42-52 | Shadow and claws (trimmed) | 10 | Recorded: "The stone raises two claws. The shadow moves on." |
+| 21-26 | Ovary and sperm chambers | 5 | New: "Before laying, her ovary swells orange with yolk." |
+| 26-35 | **The sweep**, from the openings down over the whole brood | 9 | New: "She carries her eggs on bristles, fanning water through them." Then over 3 seconds with no voice |
+| 35-42 | Hatching | 7 | New: "What hatches is already a crab." |
+| 42-52 | Shadow and claws; only the still hold runs double speed, so the big claw is seen coming down | 10 | Recorded: "The stone raises two claws. The shadow moves on." |
 | 52-60 | Settles back into a stone, loops (trimmed) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
 
 **What each new shot rests on**
 
 | Shot | From a source | Our reconstruction |
 |---|---|---|
-| Male | Narrow triangular flap; a stout S-curved, hooked first pair of rods and a slender second pair ending in a curl (*Indochinamon malipoense*, figure 8) | Where he sits, how the flap moves, his colour, rods fitted to an animal with six walking legs |
-| Ovary | Lumpy orange H with long front horns, a bridge and a pale sperm chamber on each side (*Charybdis feriata*, figure 2: a sea crab) | The clear chamber wall, the coiled threads, the slow squeeze, the tissue behind |
-| Sweep | Eggs strung on bristles | The heart rate, and how far the eggs sway |
+| Male | Narrow triangular flap; a stout S-curved, hooked first pair of rods and a slender second pair ending in a curl (*Indochinamon malipoense*, figure 8) | Where his openings sit, how the flap moves, his colour, rods fitted to an animal with six walking legs |
+| Ovary | Two sacs joined by a bridge, with a duct and sperm chamber each side, in a freshwater crab (Ando and Makioka); orange when ripe, pale after laying (Guamá River study). The long front horns and lumpy surface follow a sea crab, *Charybdis feriata* | The cloudy chamber wall and its contents, the slow squeeze, the tissue behind |
+| Sweep | Eggs fixed to bristles by stalks, and flap movements that bring oxygen to the brood: both shown in sea crabs | The heart rate, and how far the eggs sway |
 | Hatching | Round swollen shell, narrow front over the eyestalks, yolk showing through (Wehrtmann and others, 2010) | The whole act of hatching: the paper did not observe it |
 
+A small label, "Reconstructed from freshwater crabs", fades in and out at 10.5-13.5 s. Codex's source review is in [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
+
 The openings follow photographs of *Eosamon daiae* (https://pmc.ncbi.nlm.nih.gov/articles/PMC7642192/). The soft look of the hollow, its depth and the way an egg splits are our reconstruction.
+
+The crouch and claw shield are acting: Codex found no evidence for them. The 3 cm eggs are our choice of scale.
 
 **Her pose, from the user:** she is never held up for inspection. She is hunched over, "like a cautious mother gambling it all". The camera stays low and has to be let in.

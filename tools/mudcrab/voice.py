@@ -22,9 +22,9 @@ LINES = {  # In the order they are heard
     "2": "Skyrim's alchemists know mudcrab chitin well. But look beneath the shell.",
     "openings": "Two openings. Behind each, a chamber that stores sperm.",
     "male": "Under his narrow flap, the rods that deliver it.",
-    "ovary": "Inside her, the ovary swells orange with yolk.",
-    "eggs": "She carries her eggs on bristles, and fans them clean.",
-    "hatch": "No larva. What hatches is already a crab.",
+    "ovary": "Before laying, her ovary swells orange with yolk.",
+    "eggs": "She carries her eggs on bristles, fanning water through them.",
+    "hatch": "What hatches is already a crab.",
     "5b": "The stone raises two claws. The shadow moves on.",
     "4": "Here on the White River, could one stone be hiding a whole family?",
 }
