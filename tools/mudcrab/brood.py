@@ -335,19 +335,214 @@ OUTER = pebble(shell("Flap shell", (0.25, 0.22, 0.125), 0.38, 0.1, coat=0.35, sp
 JOINT = shell("Hinge skin", (0.36, 0.25, 0.15), 0.34, 0.5, (1, 0.5, 0.3), 0.2, coat=0.4, spots=(0.20, 0.13, 0.08), bump=0.5, grain=2)
 
 
-def crab_on_its_back():
-    """The film's crab, belly towards us and head up."""
+def crab():
+    """The film's crab. Everything is built with her belly flat towards us, then she is posed as one."""
     with bpy.data.libraries.load(str(OUT / "crab_rig.blend")) as (src, dst):
-        dst.objects = ["Crab rig", "Mudcrab", "Eye L", "Eye R"]
+        dst.objects = ["Crab rig", "Mudcrab", "Eye L", "Eye R", "Shell moss"]
     for o in dst.objects:
         scene.collection.objects.link(o)
-    rig = dst.objects[0]
+    rig, body = dst.objects[:2]
     rig.scale, rig.rotation_euler = (BIG,) * 3, (math.radians(-90), 0, 0)
-    for side, s in (("L", 1), ("R", -1)):  # Claws held clear of the view
-        rig.pose.bones[f"arm.{side}"].rotation_euler = (0, 0, math.radians(8 * s))
-    measure(dst.objects[1])
-    cut_hollow(dst.objects[1])
-    return rig
+    measure(body)
+    cut_hollow(body)
+    return rig, body
+
+
+def turned(v, axis, angle):
+    """Turn each place about an axis by its own angle."""
+    c, s = np.cos(angle)[:, None], np.sin(angle)[:, None]
+    return v * c + np.cross(axis, v) * s + axis * (v @ axis)[:, None] * (1 - c)
+
+
+def swing(a, b):
+    """The shortest turn that takes one direction to another."""
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
+    axis = np.cross(a, b)
+    size = np.linalg.norm(axis)
+    return (axis / size if size > 1e-6 else np.array([1.0, 0, 0])), math.atan2(size, a @ b)
+
+
+# Hip, knee and foot in the model, for her left side; and where each foot is planted: out to the side, and forwards (-) or back
+LEGS = {"front": ((0.43, -0.02, -0.03), (0.655, -0.17, 0.01), (0.474, -0.336, -0.37), (17, -31)),
+        "middle": ((0.43, 0.125, -0.015), (0.70, 0.052, 0.135), (0.801, 0.121, -0.36), (35, -13)),
+        "rear": ((0.42, 0.366, 0.09), (0.60, 0.378, 0.15), (0.524, 0.597, -0.322), (34, 21))}
+
+
+def ramp(v, a, b):
+    k = np.clip((v - a) / (b - a), 0, 1)
+    return k * k * (3 - 2 * k)
+
+
+def to_world(p, lean, high):
+    """From the model's own units to the riverbed, when she leans forward over her brood."""
+    q = np.stack([p[:, 0] * BIG, p[:, 2] * BIG - HINGE.y, -p[:, 1] * BIG - HINGE.z], 1)
+    c, s = math.cos(lean), math.sin(lean)
+    return np.stack([q[:, 0], q[:, 1] * c - q[:, 2] * s, q[:, 1] * s + q[:, 2] * c + high], 1)
+
+
+def to_model(p, lean, high):
+    c, s = math.cos(lean), math.sin(lean)
+    y, z = p[:, 1], p[:, 2] - high
+    y, z = y * c + z * s + HINGE.y, -y * s + z * c + HINGE.z
+    return np.stack([p[:, 0], -z, y], 1) / BIG
+
+
+def crouched(co, legs, lean, high):
+    """Bend every leg at hip and knee so its foot stays planted while the body leans."""
+    out = to_world(co, lean, high)
+    for (name, s), who in legs.items():
+        hip, knee, foot, (side, along) = LEGS[name]
+        h, k, f = to_world(np.array([hip, knee, foot]) * [s, 1, 1], lean, high)
+        goal = np.array([side * s, along * 1.0, bed_height(side * s, along) + 0.05])
+        upper, lower, way = np.linalg.norm(k - h), np.linalg.norm(f - k), goal - h
+        far = np.linalg.norm(way)
+        assert abs(upper - lower) < far < upper + lower, (name, upper, lower, far)
+        way /= far
+        pole = np.array([0.75 * s, 0, 1.0])  # Knees up and out
+        pole -= way * (pole @ way)
+        pole /= np.linalg.norm(pole)
+        a = (upper**2 - lower**2 + far**2) / (2 * far)
+        bent = h + way * a + pole * math.sqrt(upper**2 - a * a)
+        axis1, angle1 = swing(k - h, bent - h)
+        shin = turned((f - k)[None], axis1, np.array([angle1]))[0]  # The shin after the hip has turned
+        axis2, angle2 = swing(shin, goal - bent)
+        rest = to_world(co[who], lean, high)
+        reach = np.abs(co[who, 0])
+        split = (f - k) / lower - (h - k) / upper
+        past = (rest - k) @ (split / np.linalg.norm(split))
+        v = turned(rest - h, axis1, angle1 * ramp(reach, 0.36, 0.46)) + h
+        w = ramp(past, -2.2, 2.2) * ramp(reach, 0.42, 0.50)
+        out[who] = turned(v - bent, axis2, angle2 * w) + bent
+    return to_model(out, lean, high)
+
+
+def leg_parts(co, mesh, claws):
+    """Which places belong to which leg: walk along the skin from each shin, stopping at the body."""
+    e = np.empty(len(mesh.edges) * 2, "i4")
+    mesh.edges.foreach_get("vertices", e)
+    e = e.reshape(-1, 2)
+    b = np.concatenate([e, e[:, ::-1]])
+    b = b[np.argsort(b[:, 0], kind="stable")]
+    first = np.searchsorted(b[:, 0], np.arange(len(co) + 1))
+    legs = {}
+    for name, (hip, knee, foot, _) in LEGS.items():
+        for s in (1, -1):
+            free = (co[:, 0] * s > 0.36) & ~claws
+            start = np.flatnonzero(free)[np.linalg.norm(co[free] - (np.array(knee) + foot) / 2 * [s, 1, 1], axis=1).argmin()]
+            # Beyond x = 0.42 the legs are separate; nearer in, take only what lies close to this hip
+            line = np.array(knee) - hip
+            q = co * [s, 1, 1] - hip
+            off = np.linalg.norm(q - np.clip(q @ line / (line @ line), -0.3, 1)[:, None] * line, axis=1)
+            free &= (co[:, 0] * s > 0.42) | (off < 0.085)
+            seen = np.zeros(len(co), bool)
+            seen[start] = True
+            edge = np.array([start])
+            while len(edge):
+                n = first[edge + 1] - first[edge]
+                at = np.repeat(first[edge], n) + np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
+                nxt = np.unique(b[at, 1])
+                edge = nxt[free[nxt] & ~seen[nxt]]
+                seen[edge] = True
+            legs[name, s] = np.flatnonzero(seen)
+    return legs
+
+
+def mother(rig, body, moves, arms, eased, ease):
+    """Lean her over the brood with bent legs, claws folded, and let her duck. moves: (seconds, 0 raised to 1 ducked).
+    arms shield her; eased is where they go once she trusts us, over the times in ease."""
+    names = {g.index: g.name for g in body.vertex_groups}
+    claws = np.zeros(len(body.data.vertices), bool)
+    for v in body.data.vertices:
+        claws[v.index] = any(names[g.group][:3] in ("arm", "han", "fin") and g.weight > 0.01 for g in v.groups)
+    got = []
+    for pose in (eased, arms):
+        for name, turn in pose.items():
+            rig.pose.bones[name].rotation_euler = [math.radians(q) for q in turn]
+        bpy.context.view_layer.update()
+        view = bpy.context.evaluated_depsgraph_get()
+        posed = bpy.data.meshes.new_from_object(body.evaluated_get(view), preserve_all_data_layers=True, depsgraph=view)
+        co = np.empty(len(claws) * 3, "f4")
+        posed.vertices.foreach_get("co", co)
+        got.append(co.reshape(-1, 3).astype(float))
+    open_co, co = got
+    body.modifiers.clear()
+    body.vertex_groups.clear()
+    rest = np.empty(len(claws) * 3, "f4")
+    body.data.vertices.foreach_get("co", rest)
+    legs = leg_parts(rest.reshape(-1, 3), body.data, claws)
+    body.data = posed
+    up, down = (math.radians(LEAN[0]), HIGH[0]), (math.radians(LEAN[1]), HIGH[1])
+    body.shape_key_add(name="Raised").data.foreach_set("co", crouched(co, legs, *up).ravel())
+    duck = body.shape_key_add(name="Ducked")
+    duck.data.foreach_set("co", crouched(co, legs, *down).ravel())
+    trust = body.shape_key_add(name="Claw eased")
+    trust.data.foreach_set("co", crouched(open_co, legs, *up).ravel())
+    for t, k in ease:
+        trust.value = k
+        trust.keyframe_insert("value", frame=1 + t * FPS)
+    root = bpy.data.objects.new("Mother", None)
+    scene.collection.objects.link(root)
+    for o in list(scene.objects):
+        if o.parent is None and o is not root:
+            o.parent, o.matrix_parent_inverse = root, Matrix.Translation(-HINGE)
+    for t, k in moves:
+        root.location, root.rotation_euler = (0, 0, up[1] + (down[1] - up[1]) * k), (up[0] + (down[0] - up[0]) * k, 0, 0)
+        duck.value = k
+        root.keyframe_insert("location", frame=1 + t * FPS), root.keyframe_insert("rotation_euler", frame=1 + t * FPS)
+        duck.keyframe_insert("value", frame=1 + t * FPS)
+    print("MOTHER legs", {f"{n} {s}": len(w) for (n, s), w in legs.items()})
+    return root
+
+
+LEAN, HIGH = (56, 61), (12.5, 11.0)  # How far she leans, and how high her flap's hinge sits: raised, ducked
+
+
+def belly(x, z):
+    """The model's underside, measured down the middle, as a depth from us."""
+    y = -z / BIG
+    known = [(-0.30, 0.103), (-0.24, -0.003), (-0.18, -0.036), (-0.12, -0.063), (-0.06, -0.082), (0, -0.096), (0.06, -0.105), (0.12, -0.093), (0.18, -0.072), (0.24, -0.052), (0.30, -0.023), (0.36, 0.060)]
+    for (a, p), (b, q) in zip(known, known[1:]):
+        if y <= b:
+            break
+    k = min(max((y - a) / (b - a), 0), 1)
+    return (p + (q - p) * k) * BIG
+
+
+OPEN = (1.35, -2.45)  # From the midline, and up the body: on the seam between the fifth and sixth plates
+
+
+def opening(x, z):
+    """How far a place is from the nearer opening's middle (1 is its edge), and how far to its outer side."""
+    s = 1 if x > 0 else -1
+    a, b = abs(x) - OPEN[0], z - OPEN[1]
+    along, across = -0.5 * a + 0.866 * b, 0.866 * a + 0.5 * b  # Slanted, with the tops leaning together
+    return math.hypot(along / 0.66, across / 0.43), across
+
+
+def bed_height(x, y):
+    return 1.1 * noise.fractal(Vector((x * 0.035, y * 0.035, 3)), 1, 2, 5) - 0.6
+
+
+def riverbed():
+    """Silt and stones under her feet."""
+    bed = shell("Bed silt", (0.085, 0.072, 0.045), 0.55, coat=0.2, spots=(0.045, 0.042, 0.028), bump=0.8, grain=0.35)
+    ground = bed_height
+    grid("Riverbed", 260, 260, lambda u, v: ((u - 0.5) * 340, (v - 0.4) * 340, ground((u - 0.5) * 340, (v - 0.4) * 340)), [bed])
+    with bpy.data.libraries.load(str(OUT / "shot5.blend")) as (src, dst):
+        dst.objects = [f"Pebble {k}" for k in range(6)]
+    kinds = [o.data for o in dst.objects]
+    for k in range(1500):
+        x, y = random.gauss(0, 60), random.uniform(-75, 150)
+        size = min(random.lognormvariate(-0.2, 0.75), 6)
+        if math.hypot(x / 20, (y + 12) / 26) < 1 and size > 0.8:  # Room for the flap
+            continue
+        if size > 1.6 and -75 < y < -18 and -16 < x < 44:  # And a clear way in for the camera
+            continue
+        o = bpy.data.objects.new("Bed stone", random.choice(kinds))
+        o.location, o.scale = (x, y, ground(x, y) + size * 0.12), (size * random.uniform(0.9, 1.4), size, size * random.uniform(0.6, 1))
+        o.rotation_euler = (random.gauss(0, 0.2), random.gauss(0, 0.2), random.uniform(0, 6.28))
+        scene.collection.objects.link(o)
+    return kinds
 
 
 BODYTREE, LEVEL = None, None
@@ -408,58 +603,17 @@ def floor(x, z):
 
 def cut_hollow(crab):
     """Make the model's flat chest see-through inside the hollow's outline."""
-    w, h = 480, 600
-    img = bpy.data.images.new("Hollow mask", w, h, float_buffer=True, is_data=True)
-    px = np.ones((h, w, 4), np.float32)
-    for j in range(h):
-        for i in range(w):
-            px[j, i, :3] = min(1, max(0, (1.045 - ring_of(-12 + 24 * (i + 0.5) / w, -20 + 30 * (j + 0.5) / h)) / 0.02 + 0.5))
-    img.pixels.foreach_set(px.ravel())
-    img.pack()
+    ring = [ring_of(v.co.x * BIG, -v.co.y * BIG) if v.co.z * BIG < 3 else 9.0 for v in crab.data.vertices]
+    crab.data.attributes.new("ring", "FLOAT", "POINT").data.foreach_set("value", ring)
     for m in {s.material for s in crab.material_slots if s.material}:
         n, l = m.node_tree.nodes, m.node_tree.links
         out = next(q for q in n if q.type == "OUTPUT_MATERIAL" and q.is_active_output)
-        where, split, join = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeCombineXYZ")
-        l.new(where.outputs["Position"], split.inputs[0])
-        for axis, start, size in (("X", -12, 24), ("Z", -20, 30)):
-            q = n.new("ShaderNodeMapRange")
-            q.clamp = False
-            q.inputs["From Min"].default_value, q.inputs["From Max"].default_value = start, start + size
-            l.new(split.outputs[axis], q.inputs["Value"])
-            l.new(q.outputs["Result"], join.inputs["X" if axis == "X" else "Y"])
-        pic, near, both = n.new("ShaderNodeTexImage"), n.new("ShaderNodeMath"), n.new("ShaderNodeMath")
-        pic.image, pic.extension = img, "CLIP"
-        near.operation, near.inputs[1].default_value, both.operation = "LESS_THAN", 3.0, "MULTIPLY"  # Never the back shell
-        l.new(join.outputs[0], pic.inputs["Vector"])
-        l.new(split.outputs["Y"], near.inputs[0])
-        l.new(pic.outputs["Color"], both.inputs[0]), l.new(near.outputs[0], both.inputs[1])
-        mix, clear = n.new("ShaderNodeMixShader"), n.new("ShaderNodeBsdfTransparent")
-        l.new(both.outputs[0], mix.inputs["Fac"])
+        a, inside, mix, clear = n.new("ShaderNodeAttribute"), n.new("ShaderNodeMath"), n.new("ShaderNodeMixShader"), n.new("ShaderNodeBsdfTransparent")
+        a.attribute_name, inside.operation, inside.inputs[1].default_value = "ring", "LESS_THAN", 1.045
+        l.new(a.outputs["Fac"], inside.inputs[0]), l.new(inside.outputs[0], mix.inputs["Fac"])
         l.new(out.inputs["Surface"].links[0].from_socket, mix.inputs[1])
         l.new(clear.outputs[0], mix.inputs[2])
         l.new(mix.outputs[0], out.inputs["Surface"])
-
-
-def belly(x, z):
-    """The model's underside, measured down the middle, as a depth from us."""
-    y = -z / BIG
-    known = [(-0.30, 0.103), (-0.24, -0.003), (-0.18, -0.036), (-0.12, -0.063), (-0.06, -0.082), (0, -0.096), (0.06, -0.105), (0.12, -0.093), (0.18, -0.072), (0.24, -0.052), (0.30, -0.023), (0.36, 0.060)]
-    for (a, p), (b, q) in zip(known, known[1:]):
-        if y <= b:
-            break
-    k = min(max((y - a) / (b - a), 0), 1)
-    return (p + (q - p) * k) * BIG
-
-
-OPEN = (1.35, -2.45)  # From the midline, and up the body: on the seam between the fifth and sixth plates
-
-
-def opening(x, z):
-    """How far a place is from the nearer opening's middle (1 is its edge), and how far to its outer side."""
-    s = 1 if x > 0 else -1
-    a, b = abs(x) - OPEN[0], z - OPEN[1]
-    along, across = -0.5 * a + 0.866 * b, 0.866 * a + 0.5 * b  # Slanted, with the tops leaning together
-    return math.hypot(along / 0.66, across / 0.43), across
 
 
 def steps(a, b, n, fine):
@@ -690,9 +844,9 @@ def water_dark():
     world.use_nodes = True
     n, l = world.node_tree.nodes, world.node_tree.links
     where, spots, ramp = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeValToRGB")
-    spots.inputs["Scale"].default_value, spots.inputs["Detail"].default_value = 11, 0
-    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.25, (0.010, 0.015, 0.012, 1)
-    ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.78, (0.070, 0.062, 0.036, 1)
+    spots.inputs["Scale"].default_value, spots.inputs["Detail"].default_value = 3, 0
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.25, (0.016, 0.022, 0.017, 1)
+    ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.78, (0.046, 0.050, 0.033, 1)
     l.new(where.outputs["Generated"], spots.inputs["Vector"])
     l.new(spots.outputs[0], ramp.inputs["Fac"])
     l.new(ramp.outputs["Color"], n["Background"].inputs["Color"])
@@ -706,22 +860,26 @@ def camera():
 
 
 def door():
-    """3a and 3b: the flap swings down with the eggs, and the two openings show in the chest behind."""
-    crab_on_its_back()
+    """3a and 3b: a wary mother, hunched over her brood, cracks her flap. We creep in underneath."""
+    rig, body = crab()
     hollow = chest()
-    flap([(0, 0), (0.35, 0), (0.95, 13), (1.5, 6), (3.4, 112), (9, 117)], hollow)  # She cracks it, flinches, then gives
+    flap([(0, 0), (0.5, 0), (1.3, 14), (1.8, 4), (2.5, 6), (4.4, 57), (9, 60)], hollow)  # She cracks it, flinches, waits, then gives
+    mother(rig, body, [(0, 0.25), (1.2, 0.1), (1.75, 1), (2.5, 0.9), (4.4, 0.15), (6.5, 0.3), (9, 0.2)],
+           {"arm.L": (26, 0, 0), "arm.R": (14, 0, 0), "hand.L": (6, 0, 0), "hand.R": (4, 0, 0)},
+           {"arm.L": (4, 0, -6), "arm.R": (6, 0, 4), "hand.L": (0, 0, 0), "hand.R": (0, 0, 0)}, [(0, 0), (2.7, 0), (4.8, 1), (9, 1)])
+    riverbed()
     water_dark()
-    lamp("Key", (-28, -52, 40), (0, -4, -6), 52000, 16, (1, 0.96, 0.9))
-    lamp("Rim", (34, 6, 30), (0, -6, -8), 34000, 12, (0.7, 0.88, 1))
-    lamp("Warm under", (10, -38, -44), (0, -8, -16), 16000, 14, (1, 0.72, 0.5))
+    lamp("Key", (-52, -70, 22), (0, -10, 18), 80000, 16, (1, 0.95, 0.88))
+    lamp("Rim", (46, 48, 84), (0, 0, 34), 90000, 20, (0.7, 0.88, 1))
+    lamp("Warm under", (26, -56, 15), (0, -10, 20), 14000, 7, (1, 0.78, 0.58))
+    lamp("Peek", (-15, -46, 9), (0, -9, 23), 15000, 5, (1, 0.93, 0.84))  # The light that finds its way in under her
     cam = camera()
-    look(cam, (9, -62, 20), (0, -7, -8.5), 52, 4)
-    cam.data.dof.aperture_fstop = 0.35
-    for t in (0, 3.6, 7.8, 9):  # Watch the flap open, then close in on the openings
-        k = min(1, max(0, (t - 3.6) / 4.2))
-        at, to = Vector((9, -62, 20)).lerp(Vector((2.6, -24, 1.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, floor(0, -2.9), -2.9)), k)
-        look(cam, at, to, 52, 4)
-        cam.data.dof.aperture_fstop = 0.35
+    for t in [0] + [2.6 + 5.4 * n / 24 for n in range(25)] + [9]:  # Low and still while she decides, then creep in
+        k = min(1, max(0, (t - 2.6) / 5.4))
+        k = k * k * (3 - 2 * k)
+        at, to = Vector((52, -112, 10)).lerp(Vector((3.5, -34, 5)), k), Vector((-3, -12, 24)).lerp(Vector((0, -10, 19.5)), min(1, k * 1.6))
+        look(cam, at, to, 42, 4)
+        cam.data.dof.aperture_fstop = 0.45
         cam.keyframe_insert("location", frame=1 + t * FPS), cam.keyframe_insert("rotation_euler", frame=1 + t * FPS)
         cam.data.dof.keyframe_insert("focus_distance", frame=1 + t * FPS)
     finish(9)

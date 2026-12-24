@@ -84,3 +84,5 @@ The user asked for the real reproductive biology in place of the parchment, and 
 | 52-60 | Settles back into a stone, loops (trim shot 6) | 8 | Recorded: "Here on the White River, could one stone be hiding a whole family?" |
 
 The openings follow photographs of *Eosamon daiae* (https://pmc.ncbi.nlm.nih.gov/articles/PMC7642192/). The soft look of the hollow, its depth and the way an egg splits are our reconstruction.
+
+**Her pose, from the user:** she is never held up for inspection. She is hunched over, "like a cautious mother gambling it all". The camera stays low and has to be let in.
