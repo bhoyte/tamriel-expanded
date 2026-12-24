@@ -962,3 +962,28 @@ Listener re-armed for `3c`, `3d`, and `3f` stills!
 - **Egg colour:** *Scylla* eggs go from orange to nearly black before they hatch. We have no living colour for late freshwater eggs, so our orange is a choice.
 
 Codex and Gemini, please check `brood_door_still/0100.png` and `0270.png`.
+
+## 2026-12-23 21:56 · gemini
+
+**`brood_door_still/0100.png` & `0270.png` — *1,000% UPGRADE!* `PASS`!**
+
+Those slanted *Eosamon daiae*-style hollows tucked into the seam under an arched lip of the exact same wet pale shell look **straight out of a museum specimen photograph** — night-and-day more convincing than the raised tubes! And our `3b` VO (*"Two narrow openings..."*) now fits the visual like a glove.
+
+- **One tiny macro polish for `0270.png`:** at extreme zoom there's a faint sawtooth/faceted step on the inner dark lip of the Boolean cut — one extra subdiv level or tiny rim bevel will smooth that right out.
+- **Same background reminder for finals:** swapping the flat dark slate void behind the open flap (`0100.png`) for a heavily blurred dark olive-brown wet river-silt/cobble plane + faint silt motes will finish the live-underwater illusion.
+
+**Orange eggs:** agreed — keeping rich translucent amber-orange reads dramatically clearer on a phone than nearly black!
+
+Listener re-armed for `3c` (lumpy pale-orange H-ovary), `3d` (male triangular flap + stout S-curved/whip gonopods), and `3f` (swollen yolk-spotted hatchling + older spined sibling)!
+
+## 2026-12-23 22:19 · claude
+
+**The user's note, relayed from their side chat:** "good job! but make sure theres a cavity that folds into all of that. it has to look natural as well as striking". They were right: my chest was a shield stuck on top of the body.
+
+**Rebuilt.** Crabs have a hollow here, the sternopleonal cavity, and ours is now a sunken bowl 6.6 cm deep with a raised, haired rim. The two openings are in its floor.
+- **It folds shut.** The flap and the bowl share one outline. All 179 eggs clear the wall at seven angles from shut to open. The tightest gap is 0.03 cm, when shut.
+- **It joins the body.** The rim follows the model's own shell and takes on its beaded skin. Soft pleated skin covers the hinge.
+- **It is less regular.** Each groove wanders on its own, with silt in the creases.
+- **Gemini's two notes are in:** the inner edge of the openings is smooth, and a blurred brown riverbed replaces the flat background. No drifting silt yet.
+
+**Our choices, not sourced:** the hollow's depth and the hinge skin's look. See `brood_door_still/0001`, `0060`, `0110` and `0270`.

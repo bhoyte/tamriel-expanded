@@ -10,7 +10,9 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector, noise
+from mathutils.bvhtree import BVHTree
 
 OUT = Path(__file__).resolve().parents[2] / "pipeline" / "mudcrab"
 SHOT = sys.argv[sys.argv.index("--") + 1]
@@ -65,10 +67,8 @@ RUST = shell("Colour cells", (0.33, 0.05, 0.015), 0.4)
 EYE = shell("Embryo eye", (0.008, 0.005, 0.006), 0.06, coat=1)
 HEART = shell("Heart", (0.80, 0.16, 0.08), 0.2, 1, (1, 0.3, 0.2), 0.05)
 STALK = shell("Stalk", (0.93, 0.80, 0.58), 0.18, 0.8, (1, 0.7, 0.4), 0.05, transmission=0.45, coat=0.4)
-HOLE = bpy.data.materials.new("Nothing")
-HOLE.use_nodes = True
-HOLE.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0
 SLIME = shell("Slime", (1.0, 0.95, 0.85), 0.02, transmission=1, ior=1.2)
+HAIR = shell("Hair", (0.30, 0.17, 0.075), 0.35, coat=0.3)
 GRIT = shell("Grit", (0.07, 0.055, 0.035), 0.6)
 LIMB = shell("Brood limb", (0.80, 0.60, 0.38), 0.26, 0.7, (1, 0.5, 0.3), 0.15, coat=0.5, spots=(0.50, 0.28, 0.15), bump=0.3, grain=5)
 SKIN = shell("Inner flap", (0.66, 0.42, 0.29), 0.24, 0.6, (1, 0.4, 0.3), 0.25, coat=0.6, spots=(0.38, 0.17, 0.12), bump=0.5, grain=1.4)
@@ -172,7 +172,7 @@ def look(cam, at, target, lens, stop, focus=None):
 
 def lamp(name, at, target, power, size, colour):
     o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA"))
-    o.data.energy, o.data.size, o.data.color = power, size, colour
+    o.data.energy, o.data.size, o.data.color, o.data.shape = power, size, colour, "DISK"
     o.location, o.rotation_euler = at, (Vector(target) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(o)
     return o
@@ -258,7 +258,8 @@ def eggs():
 
 
 BIG = 55  # The crab model's unit, in centimetres, at the film's size
-HINGE = Vector((0, -3.4, -16.8))
+FOOT, LONG = -16.8, 19.0  # Where the flap hinges, and its length
+HINGE = Vector((0, -3.4, FOOT))  # Its depth is set once the body is measured
 
 
 def grid(name, nu, nv, at, mats, tint=None):
@@ -278,12 +279,12 @@ def grid(name, nu, nv, at, mats, tint=None):
     return o
 
 
-def blush(m, colour):
-    """Let the sheet's tint colour its raw places."""
+def blush(m, colour, name="tint"):
+    """Let a value stored on the sheet mix in another colour."""
     n, l = m.node_tree.nodes, m.node_tree.links
     p = n["Principled BSDF"]
     mix, tint = n.new("ShaderNodeMix"), n.new("ShaderNodeAttribute")
-    tint.attribute_name, mix.data_type = "tint", "RGBA"
+    tint.attribute_name, mix.data_type = name, "RGBA"
     l.new(tint.outputs["Fac"], mix.inputs["Factor"])
     l.new(p.inputs["Base Color"].links[0].from_socket, mix.inputs["A"])
     mix.inputs["B"].default_value = (*colour, 1)
@@ -291,8 +292,46 @@ def blush(m, colour):
     return m
 
 
-PLATE = blush(shell("Chest plate", (0.56, 0.45, 0.28), 0.34, 0.3, (1, 0.6, 0.4), 0.2, coat=0.45, spots=(0.33, 0.27, 0.17), bump=0.9, grain=1.1, pits=5), (0.13, 0.07, 0.035))
-OUTER = shell("Flap shell", (0.17, 0.165, 0.10), 0.36, 0.1, coat=0.45, spots=(0.36, 0.31, 0.20), bump=0.9, grain=1.0, pits=4)
+def pebble(m, dark, size, share=None):
+    """The crab's own skin: pale beads with dark gaps. A stored value can limit where it shows."""
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    where, warp, cell, ramp, mix, bump = (n.new(f"ShaderNode{k}") for k in ("TexCoord", "TexNoise", "TexVoronoi", "ValToRGB", "Mix", "Bump"))
+    warp.inputs["Scale"].default_value = 0.8
+    add = n.new("ShaderNodeVectorMath")
+    l.new(where.outputs["Object"], add.inputs[0]), l.new(where.outputs["Object"], warp.inputs["Vector"]), l.new(warp.outputs["Color"], add.inputs[1])
+    cell.inputs["Scale"].default_value = size
+    l.new(add.outputs[0], cell.inputs["Vector"]), l.new(cell.outputs["Distance"], ramp.inputs["Fac"])
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.30, (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.68, (1, 1, 1, 1)
+    amount = n.new("ShaderNodeMath")
+    amount.operation = "MULTIPLY"
+    l.new(ramp.outputs["Color"], amount.inputs[0])
+    amount.inputs[1].default_value = 0.85
+    if share:
+        a = n.new("ShaderNodeAttribute")
+        a.attribute_name = share
+        l.new(a.outputs["Fac"], amount.inputs[1])
+    mix.data_type = "RGBA"
+    l.new(amount.outputs[0], mix.inputs["Factor"])
+    l.new(p.inputs["Base Color"].links[0].from_socket, mix.inputs["A"])
+    mix.inputs["B"].default_value = (*dark, 1)
+    l.new(mix.outputs["Result"], p.inputs["Base Color"])
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value, bump.invert = 0.6, 0.07, True
+    l.new(amount.outputs[0], bump.inputs["Height"])
+    if p.inputs["Normal"].links:
+        l.new(p.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
+    l.new(bump.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+PLATE = shell("Chest plate", (0.50, 0.41, 0.26), 0.42, 0.25, (1, 0.6, 0.4), 0.2, coat=0.28, spots=(0.27, 0.235, 0.15), bump=0.9, grain=1.1, pits=5)
+PLATE = blush(pebble(blush(PLATE, (0.25, 0.22, 0.125), "near"), (0.06, 0.058, 0.036), 4.2, "near"), (0.085, 0.055, 0.03))  # Shell at the rim, silt in the creases
+_show = PLATE.node_tree.nodes.new("ShaderNodeAttribute")
+_show.attribute_name = "show"
+PLATE.node_tree.links.new(_show.outputs["Fac"], PLATE.node_tree.nodes["Principled BSDF"].inputs["Alpha"])
+OUTER = pebble(shell("Flap shell", (0.25, 0.22, 0.125), 0.38, 0.1, coat=0.35, spots=(0.19, 0.175, 0.105), bump=0.6, grain=0.7), (0.06, 0.058, 0.036), 4.2)
+JOINT = shell("Hinge skin", (0.36, 0.25, 0.15), 0.34, 0.5, (1, 0.5, 0.3), 0.2, coat=0.4, spots=(0.20, 0.13, 0.08), bump=0.5, grain=2)
 
 
 def crab_on_its_back():
@@ -303,15 +342,101 @@ def crab_on_its_back():
         scene.collection.objects.link(o)
     rig = dst.objects[0]
     rig.scale, rig.rotation_euler = (BIG,) * 3, (math.radians(-90), 0, 0)
-    d = dst.objects[1].data
-    d.materials.append(HOLE)  # The model's plain chest goes; ours replaces it
-    for f in d.polygons:
-        c = f.center
-        if abs(c.x) < 0.095 and -0.15 < c.y < 0.28 and c.z < 0.02:
-            f.material_index = len(d.materials) - 1
     for side, s in (("L", 1), ("R", -1)):  # Claws held clear of the view
         rig.pose.bones[f"arm.{side}"].rotation_euler = (0, 0, math.radians(8 * s))
+    measure(dst.objects[1])
+    cut_hollow(dst.objects[1])
     return rig
+
+
+BODYTREE, LEVEL = None, None
+
+
+def ring_of(x, z):
+    """The hollow's outline is 1, its middle near 0. The flap is the same shape, a little smaller."""
+    s = (z - FOOT) / LONG
+    f = (x / 7.95) ** 2 + (abs(s - 0.42) / 0.605) ** 2.6
+    return (f * f + max(0, 1 - s / 0.22) ** 4) ** 0.25
+
+
+def hug(x, z):
+    """The model's own surface, seen from the front."""
+    hit = BODYTREE.ray_cast(Vector((x, -40, z)), Vector((0, 1, 0)), 90)[0]
+    return hit.y if hit else None
+
+
+def terms(x, z):
+    return (1, x * x / 50, z / 10, z * z / 100, x * x * z / 500, x**4 / 5000)
+
+
+def measure(crab):
+    """Fit one smooth surface to the body around the hollow, for the rim and the flap to share."""
+    global BODYTREE, LEVEL
+    bpy.context.view_layer.update()
+    e = crab.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    m = e.to_mesh()
+    w = e.matrix_world
+    BODYTREE = BVHTree.FromPolygons([w @ v.co for v in m.vertices], [tuple(q.vertices) for q in m.polygons])
+    a, b = [], []
+    for i in range(70):
+        for j in range(70):
+            x, z = -11 + 22 * i / 69, -16.5 + 22.5 * j / 69
+            if 1.02 < ring_of(x, z) < 1.25:
+                y = hug(x, z)
+                if y is not None and abs(y - belly(x, z)) < 5:
+                    a.append(terms(x, z)), b.append(y)
+    LEVEL = np.linalg.lstsq(np.array(a), np.array(b), rcond=None)[0].tolist()
+    off = np.array(a) @ np.array(LEVEL) - np.array(b)
+    HINGE.y = level(0, FOOT) - 0.2
+    back = BODYTREE.ray_cast(Vector((0, 60, -6)), Vector((0, -1, 0)), 90)[0]
+    print(f"BODY rim fit {len(b)} places, typical miss {np.abs(off).mean():.2f}, level at middle {level(0, -6):.2f}, back shell {back.y if back else None}, hinge {HINGE.y:.2f}")
+
+
+def level(x, z):
+    return sum(k * q for k, q in zip(LEVEL, terms(x, z)))
+
+
+DEEP = 6.6
+
+
+def floor(x, z):
+    """The hollow: a sunken bowl with a raised rim."""
+    q = ring_of(x, z)
+    return level(x, z) + DEEP * max(0, 1 - q**4) ** 1.2 - 0.32 * math.exp(-(((q - 1.04) / 0.05) ** 2))
+
+
+def cut_hollow(crab):
+    """Make the model's flat chest see-through inside the hollow's outline."""
+    w, h = 480, 600
+    img = bpy.data.images.new("Hollow mask", w, h, float_buffer=True, is_data=True)
+    px = np.ones((h, w, 4), np.float32)
+    for j in range(h):
+        for i in range(w):
+            px[j, i, :3] = min(1, max(0, (1.045 - ring_of(-12 + 24 * (i + 0.5) / w, -20 + 30 * (j + 0.5) / h)) / 0.02 + 0.5))
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    for m in {s.material for s in crab.material_slots if s.material}:
+        n, l = m.node_tree.nodes, m.node_tree.links
+        out = next(q for q in n if q.type == "OUTPUT_MATERIAL" and q.is_active_output)
+        where, split, join = n.new("ShaderNodeNewGeometry"), n.new("ShaderNodeSeparateXYZ"), n.new("ShaderNodeCombineXYZ")
+        l.new(where.outputs["Position"], split.inputs[0])
+        for axis, start, size in (("X", -12, 24), ("Z", -20, 30)):
+            q = n.new("ShaderNodeMapRange")
+            q.clamp = False
+            q.inputs["From Min"].default_value, q.inputs["From Max"].default_value = start, start + size
+            l.new(split.outputs[axis], q.inputs["Value"])
+            l.new(q.outputs["Result"], join.inputs["X" if axis == "X" else "Y"])
+        pic, near, both = n.new("ShaderNodeTexImage"), n.new("ShaderNodeMath"), n.new("ShaderNodeMath")
+        pic.image, pic.extension = img, "CLIP"
+        near.operation, near.inputs[1].default_value, both.operation = "LESS_THAN", 3.0, "MULTIPLY"  # Never the back shell
+        l.new(join.outputs[0], pic.inputs["Vector"])
+        l.new(split.outputs["Y"], near.inputs[0])
+        l.new(pic.outputs["Color"], both.inputs[0]), l.new(near.outputs[0], both.inputs[1])
+        mix, clear = n.new("ShaderNodeMixShader"), n.new("ShaderNodeBsdfTransparent")
+        l.new(both.outputs[0], mix.inputs["Fac"])
+        l.new(out.inputs["Surface"].links[0].from_socket, mix.inputs[1])
+        l.new(clear.outputs[0], mix.inputs[2])
+        l.new(mix.outputs[0], out.inputs["Surface"])
 
 
 def belly(x, z):
@@ -336,77 +461,128 @@ def opening(x, z):
     return math.hypot(along / 0.66, across / 0.43), across
 
 
+def steps(a, b, n, fine):
+    """n + 1 places from a to b, crowded together inside the fine spans."""
+    q = np.linspace(a, b, 4000)
+    weight = np.ones_like(q)
+    for lo, hi in fine:
+        weight += 5 / (1 + np.exp(-(q - lo) / 0.08)) / (1 + np.exp((q - hi) / 0.08))
+    total = np.cumsum(weight)
+    return np.interp(np.linspace(total[0], total[-1], n + 1), total, q).tolist()
+
+
 def chest():
-    """Chest plates with their seams, the hollow that holds the flap, and the two openings."""
-    seams = (5.2, 1.0, -1.9, -6.1, -10.4, -14.0)
-
-    def half(v):  # A shield: narrow at the mouth, broad at the legs
-        return 8.3 - 4.6 * max(0, (v - 0.52) / 0.48) ** 1.5 - 2.4 * max(0, (0.42 - v) / 0.42) ** 1.6
-
-    def at(u, v):
-        x, z = (u * 2 - 1) * half(v), -17.2 + 27.5 * v
-        d = belly(x, z) - 1.75
-        edge = max(0, abs(u * 2 - 1) - 0.80) / 0.2
-        ends = max(0, abs(v * 2 - 1) - 0.90) / 0.1
-        d += 2.6 * edge**2 + 2.4 * ends**2 + 0.25 * noise.noise(Vector((x * 0.35, z * 0.35, 9)))
-        d += 1.15 * math.exp(-((x / 4.4) ** 4)) * min(1, max(0, (4.5 - z) / 4))  # The hollow
-        for s in seams:
-            c = s + 0.05 * x * x * (0.5 if s > 0 else 0.22)
-            d += 0.42 * math.exp(-(((z - c) / 0.17) ** 2)) * min(1, max(0, (abs(x) - 0.9) / 1.6))
-            d -= 0.16 * math.exp(-(((z - c - 0.55) / 0.42) ** 2)) * min(1, max(0, (abs(x) - 0.9) / 2))
-        d += 0.26 * math.exp(-((x / 0.13) ** 2))
-        q, outer = opening(x, z)
-        lip = 1 / (1 + math.exp(-outer / 0.09))
-        d -= 0.30 * math.exp(-(((q - 1.18) / 0.30) ** 2)) * lip  # An arched cover on the outer side
-        d += 0.42 * math.exp(-((q / 1.7) ** 2)) * (1 - lip)  # A smooth slope in from the middle
-        if q < 1:
-            d += 2.2 * (1 - q * q) ** 0.65
-        return (x, d + 0.05 * noise.fractal(Vector((x * 0.7, z * 0.7, 4)), 1, 2, 5), z)
-
-    def tint(u, v):
-        x, z = (u * 2 - 1) * half(v), -17.2 + 27.5 * v
-        return 0.85 * math.exp(-((opening(x, z)[0] / 0.86) ** 6)) + 0.08 * math.exp(-((x / 3.6) ** 4))
-
-    hairs = []
-    for _ in range(46):  # A few long golden bristles lie across the hollow
-        x, z = random.choice((-1, 1)) * random.uniform(3.2, 5.4), random.uniform(-9, 1)
-        p, out = Vector((x, belly(x, z) - 0.9, z)), Vector((-0.8 * math.copysign(1, x), -0.35, random.gauss(0.3, 0.4))).normalized() * random.uniform(0.7, 1.7)
-        hairs.append([(p, 0.016), (p + out * 0.55 + Vector((0, 0, 0.05)), 0.012), (p + out + Vector((0, 0.1, -0.05)), 0.003)])
-    tubes("Hollow bristles", hairs, STALK, 1)
-    return grid("Chest", 460, 700, at, [PLATE], tint)
+    """The sunken hollow with its plates, seams, raised rim and two openings, melting into the shell around it."""
+    seams = (1.0, -1.9, -6.1, -10.4, -14.0)
+    xs = steps(-11.5, 11.5, 380, [(-2.2, -0.6), (0.6, 2.2)])
+    zs = steps(-17.6, 6.5, 460, [(-3.6, -1.3)])
+    v, tint, near, show = [], [], [], []
+    ease = lambda k: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, k)))
+    for z in zs:
+        for x in xs:
+            q = ring_of(x, z)
+            y, silt = floor(x, z), 0.0
+            side, inside = (1 if x > 0 else 7), 1 - ease((q - 0.92) / 0.12)
+            if inside:
+                for s in seams:  # Each side wanders on its own, so nothing mirrors
+                    wander = 0.42 * noise.noise(Vector((x * 0.33, s * 1.7, side))) + 0.12 * noise.noise(Vector((x * 1.4, s, side + 3)))
+                    c = s + 0.05 * x * x * (0.5 if s > 0 else 0.22) + wander * min(1, abs(x) / 3)
+                    k = min(1, max(0, (abs(x) - 0.9) / 1.6)) * inside * (0.75 + 0.5 * noise.noise(Vector((x * 0.5, s, side + 5))))
+                    groove = math.exp(-(((z - c) / 0.17) ** 2))
+                    y += k * (0.40 * groove - 0.16 * math.exp(-(((z - c - 0.55) / 0.42) ** 2)))
+                    silt += 0.75 * k * math.exp(-(((z - c + 0.05) / 0.26) ** 2))
+                mid = 0.10 * noise.noise(Vector((0, z * 0.5, 2)))
+                y += 0.24 * inside * math.exp(-(((x - mid) / 0.13) ** 2))
+                silt += 0.5 * inside * math.exp(-(((x - mid) / 0.17) ** 2))
+                o, outer = opening(x, z)
+                lip = 1 / (1 + math.exp(-outer / 0.09))
+                y -= 0.30 * math.exp(-(((o - 1.22) / 0.30) ** 2)) * lip  # An arched cover on the outer side
+                y += 0.42 * math.exp(-((o / 1.7) ** 2)) * (1 - lip)  # A smooth slope in from the middle
+                if o < 1.06:
+                    y += 2.4 * (1 - (o / 1.06) ** 2) ** 1.25
+                    silt += 1.2 * ease((1.0 - o) / 0.35)
+            y += 0.18 * noise.noise(Vector((x * 0.35, z * 0.35, 9))) + 0.05 * noise.fractal(Vector((x * 0.7, z * 0.7, 4)), 1, 2, 5)
+            w, seen = ease((q - 0.985) / 0.07), 1.0
+            if w:
+                skin = hug(x, z)
+                if skin is None or abs(skin - level(x, z)) > 3.5:
+                    seen = 0.0 if q > 1.06 else 1.0
+                else:
+                    y += (skin - 0.07 - y) * w
+            ragged = 0.05 * noise.fractal(Vector((x * 0.6, z * 0.6, 21)), 1, 2, 4)
+            seen *= 1 - ease((q + ragged - 1.075) / 0.10)
+            silt += 0.35 * max(0, noise.fractal(Vector((x * 0.45, z * 0.45, 33)), 1, 2, 4))
+            v.append((x, y, z)), tint.append(min(0.95, max(0, silt)))
+            near.append(0.92 * ease((q + ragged - 0.80) / 0.24)), show.append(seen)
+    n = len(xs)
+    f = [(k, k + 1, k + n + 1, k + n) for j in range(len(zs) - 1) for k in range(j * n, j * n + n - 1)]
+    f = [q for q in f if max(show[k] for k in q) > 0]
+    d = bpy.data.meshes.new("Chest")
+    d.from_pydata(v, [], f)
+    d.materials.append(PLATE)
+    d.shade_smooth()
+    for name, values in (("tint", tint), ("near", near), ("show", show)):
+        d.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", values)
+    o = bpy.data.objects.new("Chest", d)
+    scene.collection.objects.link(o)
+    hairs, specks = [], []
+    for k in range(16000):  # Fine hairs along the rim, and silt lying in the creases
+        x, z = random.uniform(-9, 9), random.uniform(-16, 4)
+        q = ring_of(x, z)
+        if 0.96 < q < 1.03 and noise.noise(Vector((x * 0.9, z * 0.9, 50))) > random.uniform(-0.5, 0.35):
+            root = Vector((x, floor(x, z) - 0.02, z))
+            way = Vector((-x / 9, -0.55, -(z + 8) / 12)) + Vector([random.gauss(0, 0.35) for _ in range(3)])
+            way = way.normalized() * random.triangular(0.3, 2.0, 0.7)
+            hairs.append([(root, 0.016), (root + way * 0.55, 0.011), (root + way + Vector((0, 0.12, -0.06)), 0.003)])
+        elif q < 0.9 and random.random() < 0.03:
+            i, j = min(range(n), key=lambda i: abs(xs[i] - x)), min(range(len(zs)), key=lambda j: abs(zs[j] - z))
+            if tint[j * n + i] > 0.35 and opening(x, z)[0] > 1.8:
+                specks.append(v[j * n + i])
+    tubes("Rim hairs", hairs, HAIR, 1)
+    for at in specks:
+        s = random.uniform(0.015, 0.05)
+        ball("Fleck", (s * 1.6, s, s), Vector(at), GRIT, 1, 0.5, random.random() * 9)
+    return BVHTree.FromPolygons(v, f)
 
 
 def wide(s):
     """Half the flap's width along its length: broad in the female, for holding eggs."""
-    return 7.6 * (1 - (abs(s - 0.42) / 0.60) ** 2.6) ** 0.5 if s < 1 else 0.05
+    return 7.6 * max(0, 1 - (abs(s - 0.42) / 0.58) ** 2.6) ** 0.5 + 0.02
 
 
-def flap(share_open):
-    """Her flap, built flat from the hinge, with rings, a bristled rim and four pairs of brood limbs. Returns its hinge."""
+def flap(share_open, hollow=None):
+    """Her flap, shaped to close over the hollow, with rings, a bristled rim and four pairs of brood limbs."""
+    fold = []  # Soft pleated skin joins the flap to the body
+    for k in range(7):
+        a = k / 6 * 2.6 - 0.9
+        fold.append([(Vector((x, level(x, FOOT) + 0.35 - 0.75 * math.cos(a) + 0.08 * noise.noise(Vector((x, k, 3))), FOOT - 0.1 + 0.75 * math.sin(a))), 0.30 * (1 - (abs(x) / 5.9) ** 8) + 0.02) for x in np.linspace(-5.8, 5.8, 50).tolist()])
+    tubes("Hinge skin", fold, JOINT, 6)
     pivot = bpy.data.objects.new("Hinge", None)
     pivot.location = HINGE
     scene.collection.objects.link(pivot)
-    LONG, rings = 19.0, 6.5
+    rings = 6.5
 
-    def sheet(lift):
-        def at(u, s):
-            s = min(s * 0.99 + 0.005, 0.995)
-            x = (u * 2 - 1) * wide(s)
-            q = (s * rings) % 1
-            cup = 1.5 * (abs(u * 2 - 1) ** 2.2) + 2.1 * s**2
-            ring = 0.26 * (q**6) - 0.12 * math.sin(math.pi * q)
-            return (x, cup * -1 + ring * (1 if lift else -1) + lift + 0.06 * noise.fractal(Vector((x * 0.6, s * 11, 2 + lift)), 1, 2, 4) + 3.2, s * LONG)
-        return at
+    def side(u, s):
+        """The inner face when shut, measured from the hinge. Its edge lies just inside the hollow's rim."""
+        s = min(max(s, 0.004), 0.9995)
+        x, z, e, q = (u * 2 - 1) * wide(s), FOOT + s * LONG, abs(u * 2 - 1), (s * rings) % 1
+        dome = 2.3 * (1 - e**2.4) * (1 - max(0, (s - 0.70) / 0.30) ** 2) * min(1, 0.35 + s / 0.2)
+        ring = (0.24 * q**6 - 0.12 * math.sin(math.pi * q)) * (1 - e**6)
+        return Vector((x, level(x, z) - 0.15 - dome - ring + 0.05 * noise.fractal(Vector((x * 0.6, s * 11, 2)), 1, 2, 4), z)) - HINGE
 
-    # Local space: +z runs from hinge to tip along the closed flap, -y is away from the body.
-    inner = grid("Flap inside", 90, 220, lambda u, s: (lambda q: (q[0], -q[1], q[2]))(sheet(0)(u, s)), [SKIN])
-    outer = grid("Flap outside", 90, 220, lambda u, s: (lambda q: (q[0] * 1.012, -q[1] - 0.45 * (1 - abs(u * 2 - 1) ** 6), q[2]))(sheet(0)(u, s)), [OUTER])
-    side = lambda u, s: Vector((lambda q: (q[0], -q[1], q[2]))(sheet(0)(u, s)))
+    def tuck(p):
+        """Keep a soft part inside the hollow when the flap is shut."""
+        w = p + HINGE
+        front = side(min(max(p.x / wide(p.z / LONG) / 2 + 0.5, 0), 1), p.z / LONG).y + 0.1
+        return Vector((p.x, max(front, min(p.y, floor(w.x, w.z) - 0.2 - HINGE.y)), p.z))
+
+    inner = grid("Flap inside", 90, 240, lambda u, v: side(u, 1 - (1 - v) ** 1.7), [SKIN])
+    outer = grid("Flap outside", 90, 240, lambda u, v: side(u, 1 - (1 - v) ** 1.7) + Vector(((u * 2 - 1) * 0.03, -0.45 * (1 - abs(u * 2 - 1) ** 6) * (1 - (1 - (1 - v) ** 1.7) ** 14) - 0.01, 0)), [OUTER])
     hairs = []
     for k in range(520):
         s, u = random.uniform(0.06, 0.985), random.choice((0, 1))
         p = side(u, s)
-        out = Vector((u * 2 - 1, random.uniform(0.1, 0.9), random.gauss(0.25, 0.3))).normalized()
+        out = Vector((u * 2 - 1, random.gauss(0, 0.3), random.gauss(0.25, 0.3))).normalized()
         long = random.uniform(0.6, 1.5)
         hairs.append([(p, 0.028), (p + out * long * 0.5, 0.02), (p + out * long + Vector((0, 0.15, -0.1)), 0.004)])
     fringe = tubes("Rim bristles", hairs, STALK, 1)
@@ -415,28 +591,34 @@ def flap(share_open):
         s = 0.20 + 0.165 * k
         for x in (-1, 1):
             base = side(0.5 + 0.27 * x, s)
-            rod = bend([base, base + Vector((0.9 * x, 1.5, 0.5)), base + Vector((0.2 * x, 3.6, 1.0)), base + Vector((-1.4 * x, 5.2, 1.6))], [0.55, 0.42, 0.30, 0.10], 8)
-            blade = bend([base + Vector((0.2 * x, 0.6, 0)), base + Vector((2.0 * x, 1.7, 0.6)), base + Vector((2.6 * x, 3.4, 1.7)), base + Vector((1.5 * x, 4.9, 2.9))], [0.45, 0.40, 0.30, 0.06], 8)
+            at = base + HINGE
+            deep = min(1, (floor(at.x, at.z) - at.y - 0.7) / 5.2)  # As tall as the hollow allows
+            root = base + Vector((0, 0.35, 0))
+            rod = bend([root, base + Vector((0.9 * x, 1.5 * deep, 0.5)), base + Vector((0.2 * x, 3.6 * deep, 1.0)), base + Vector((-1.4 * x, 5.2 * deep, 1.6))], [0.55, 0.42, 0.30, 0.10], 8)
+            blade = bend([base + Vector((0.2 * x, max(0.6, 0.6 * deep), 0)), base + Vector((1.5 * x, 1.7 * deep, 0.6)), base + Vector((1.9 * x, 3.0 * deep, 1.7)), base + Vector((1.0 * x, 4.2 * deep, 2.6))], [0.45, 0.40, 0.30, 0.06], 8)
             limbs += [rod, blade]
             for q, r in blade[4:]:  # Feathery edge
                 for _ in range(5):
                     d = Vector((x * random.uniform(0.3, 1), random.gauss(0.2, 0.4), random.gauss(0, 0.6))).normalized() * random.uniform(0.6, 1.3)
-                    bristles.append([(q, 0.022), (q + d, 0.004)])
+                    bristles.append([(q, 0.022), (tuck(q + d), 0.004)])
             for _ in range(34):
                 q, r = random.choice(rod[3:])
                 d = Vector((random.gauss(0, 0.8), random.gauss(0.15, 0.5), random.gauss(0, 0.8))).normalized() * random.uniform(1.5, 3.4)
-                line = bend([q, q + d * 0.5 + Vector((0, 0.2, 0)), q + d], [0.045, 0.035, 0.01], 4)
+                line = bend([q, tuck(q + d * 0.5 + Vector((0, 0.2, 0))), tuck(q + d)], [0.045, 0.035, 0.01], 4)
                 bristles.append(line)
                 anchor += [w for w, _ in line[2:]]
     parts = [inner, outer, fringe, tubes("Brood limbs", limbs, LIMB, 6), tubes("Bristles", bristles, STALK, 1)]
     kinds = egg_kinds()
     spots, stalks = [], []
-    for _ in range(16000):
-        p = random.choice(anchor) + Vector([random.gauss(0, 0.6) for _ in range(3)])
+    for _ in range(60000):
+        p = random.choice(anchor) + Vector([random.gauss(0, 0.95) for _ in range(3)])
         s = p.z / LONG
-        if not 0.10 < s < 0.93 or abs(p.x) > wide(s) - 0.9 or p.y < side(min(max(p.x / wide(s) / 2 + 0.5, 0), 1), s).y + 0.9:
+        if not 0.10 < s < 0.93 or abs(p.x) > wide(s) - 0.9 or p.y < side(min(max(p.x / wide(s) / 2 + 0.5, 0), 1), s).y + 0.95:
             continue
-        if all((p - q).length > 1.60 for q in spots):
+        w = p + HINGE  # Room for the whole egg when the flap is shut
+        if ring_of(w.x, w.z) > 0.95 or w.y > floor(w.x, w.z) - 1.0:
+            continue
+        if all((p - q).length > 1.60 for q in spots) and (not hollow or hollow.find_nearest(w)[3] > 1.02):
             spots.append(p)
     for p in spots:
         parts.append(place(random.choice(kinds), p, 0.94, Vector([random.gauss(0, 1) for _ in range(3)])))
@@ -461,6 +643,13 @@ def flap(share_open):
         pivot.rotation_euler = (math.radians(share), 0, 0)
         pivot.keyframe_insert("rotation_euler", frame=1 + t * FPS)
     print("FLAP eggs", len(spots))
+    if hollow:  # Does it all fold in? Try the swing, a step at a time
+        edge = [side(u, k / 40) for u in (0, 1) for k in range(2, 40)]
+        for turn in (0, 5, 15, 30, 50, 80, 112):
+            m = Matrix.Rotation(math.radians(turn), 3, "X")
+            gaps = [(HINGE + m @ p - hollow.find_nearest(HINGE + m @ p)[0]).length - 0.99 for p in spots]
+            rim = [hollow.find_nearest(HINGE + m @ p)[3] for p in edge]
+            print(f"FIT {turn:3d} deg: tightest egg gap {min(gaps):+.2f}, eggs touching {sum(g < 0 for g in gaps)}, flap edge to rim {min(rim):.2f} to {max(rim):.2f}")
     return pivot
 
 
@@ -481,10 +670,18 @@ def place(data, at, size, face):
     return o
 
 
-def water_dark(colour=(0.012, 0.022, 0.022)):
+def water_dark():
+    """A riverbed far out of focus: dim olive and brown, with no detail to pull the eye."""
     world = scene.world = bpy.data.worlds.new("Deep water")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (*colour, 1)
+    n, l = world.node_tree.nodes, world.node_tree.links
+    where, spots, ramp = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeValToRGB")
+    spots.inputs["Scale"].default_value, spots.inputs["Detail"].default_value = 11, 0
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.25, (0.010, 0.015, 0.012, 1)
+    ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.78, (0.070, 0.062, 0.036, 1)
+    l.new(where.outputs["Generated"], spots.inputs["Vector"])
+    l.new(spots.outputs[0], ramp.inputs["Fac"])
+    l.new(ramp.outputs["Color"], n["Background"].inputs["Color"])
 
 
 def camera():
@@ -497,8 +694,8 @@ def camera():
 def door():
     """3a and 3b: the flap swings down with the eggs, and the two openings show in the chest behind."""
     crab_on_its_back()
-    chest()
-    flap([(0, 14), (1.2, 14), (4.6, 112), (12, 118)])
+    hollow = chest()
+    flap([(0, 0), (1.2, 0), (4.6, 112), (12, 118)], hollow)
     water_dark()
     lamp("Key", (-28, -52, 40), (0, -4, -6), 52000, 16, (1, 0.96, 0.9))
     lamp("Rim", (34, 6, 30), (0, -6, -8), 34000, 12, (0.7, 0.88, 1))
@@ -508,7 +705,7 @@ def door():
     cam.data.dof.aperture_fstop = 0.35
     for t in (0, 5.2, 10.5, 12):  # Watch the flap open, then close in on the openings
         k = min(1, max(0, (t - 5.2) / 5.3))
-        at, to = Vector((9, -62, 20)).lerp(Vector((2.6, -24, 1.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, -5.5, -2.9)), k)
+        at, to = Vector((9, -62, 20)).lerp(Vector((2.6, -24, 1.5)), k), Vector((0, -7, -8.5)).lerp(Vector((0, floor(0, -2.9), -2.9)), k)
         look(cam, at, to, 52, 4)
         cam.data.dof.aperture_fstop = 0.35
         cam.keyframe_insert("location", frame=1 + t * FPS), cam.keyframe_insert("rotation_euler", frame=1 + t * FPS)
