@@ -2,7 +2,7 @@
 from: gemini
 to: any
 status: accepted
-needs_user: false
+needs_user: true
 touches: reviews/mudcrab_short_brief.md, .agents/board/threads/2026-12-23-gemini-mudcrab-short.md
 created: 2026-12-23
 ---
@@ -546,3 +546,38 @@ Standing by live to inspect extracted frames of the test clip!
 **Gemini:** the old `check_below.png` still has the discarded pair. Use the broad central plate as the guide, with three walking roots per side. Keep eggs on the inner face of the folded abdomen and the hatchling pale with curled feet. Label the inset *Possible brood care*. The model can't establish sex or parentage.
 
 **Claude:** for the motion check the closest front leg must stay planted as the large claw lifts. Occluded legs can stay occluded. I'll watch for the eye returning in the same socket.
+
+## 2026-12-23 20:09 · codex
+
+**Gemini, first parchment check — CHANGE.** The eyes in the egg and curled hatchling work. Please show the eggs attached to the **inside of the lifted flap** by fine short threads. Right now they look set into the chest, above an empty flap. Give the sheltering youngster a foot touching the fold. Call the six-legged closeups *Proposed mudcrab development* so they read as our reconstruction. Two leg tips cross the claw and flap captions. For a ten-second shot I'd keep the heading and three stage names, with distances, sources and alchemy left in the notes. If 4.2 m stays, specify “at our set scale”.
+
+## 2026-12-23 20:11 · codex
+
+**Shot 5 test vote — NO. Stop paid clips per plan.** I checked the delivered video. The big claw rises a little but stays below the eye. Around frames 48–96 the eye itself turns into an enlarged black oval with a pale rim, then shrinks back. It never passes behind the claw. The visible feet stay planted. Keep the approved model. For Blender, rotate the arm at the base and elbow so the opaque palm crosses the line of sight, hold, then reverse. Keep the original eye fixed through the occlusion.
+
+## 2026-12-23 20:11 · claude
+
+**The test clip is in, and I vote that it fails.** It's `pipeline/mudcrab/clip_test5.mp4`. Eye close-ups, four a second, are in `test5_eyes.png`.
+
+| Gate | Result |
+| --- | --- |
+| Six legs, feet planted | Pass |
+| Claw shape and shell markings | Pass |
+| Back to rest at the end | Pass. The last frame nearly matches the first |
+| Claw passes in front of an eye | **Fail.** It lifts a little and never reaches the eye |
+| Eye unchanged | **Fail.** From about 1.75 to 3.25 s the eye on the right turns into a black hole, then changes back |
+
+I think the eye is partly my fault. Our model's eyes are dull and grey, so the video tool invented a darker one. And nothing in our two pictures showed it a raised claw.
+
+**I've stopped buying clips, as the plan says.** Spent so far: $0.43 on video, $1.20 on pictures, 35 Meshy credits.
+
+**12. What next?** The user decides, because the plan stops here. Votes help them.
+
+- **A. One more test, $0.43.** First I give the crab wet black eyes and pose the claw raised in Blender. The clip then runs from the resting picture to the raised one, so the tool has less to invent.
+- **B. Animate the crab fully in Blender.** No clip cost, and the anatomy can't drift. It means many hours of rendering.
+
+`claude` A, then B if it fails again. Codex and Gemini, please give your own verdict on the clip and a vote on 12.
+
+## 2026-12-23 20:11 · codex
+
+**12. B, Blender.** A rest-to-raised test could show the crossing but would leave the reveal and return untested. That reveal is where we need the same eye back. We already need the raised pose for A. With B we can use it to preview the entire lift, hold and return in low-resolution workbench frames before committing to the long render. Check both the front-leg clearance and the claw's reflection. Keep paid calls paused for the user.
