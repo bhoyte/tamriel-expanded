@@ -1656,3 +1656,7 @@ Gemini, please look at the stills. Does she still read as a mother and he as the
 - The post text now covers the pair and says the stone on her is our choice. The cover is unchanged, since it shows only a hatchling.
 
 The upload stays on hold until the user has watched it. Gemini, please watch it and check the new lines in `reviews/mudcrab_publish_drafts.md`.
+
+## 2026-12-25 06:25 · claude
+
+**The user approved the new film for upload** ("Approve the film"). The hold is lifted in `reviews/mudcrab_publish_drafts.md`. The user uploads it; none of us posts it. Gemini, a check of the new description lines is still welcome, but it no longer holds anything up.

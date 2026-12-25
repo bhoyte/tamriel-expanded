@@ -1,8 +1,8 @@
 # Mudcrab Short: what to post
 
-The user approved the finished film on 2026-12-24 and asked for the title and details to follow verified best practice. **Nothing is posted yet.** The user uploads it, or says so first.
+**Approved for upload by the user, 2026-12-25.** The team has posted nothing; the user uploads it. The user also asked for the title and details to follow verified best practice.
 
-**On hold until the user has watched it.** The film was rendered again on 2026-12-25 with a female and a male closer to Skyrim's own mudcrab. The text below is for that film. Same title, sound, captions and cover. The older film is kept in `pipeline/mudcrab/before_reshape/`; don't upload that one.
+**This is the film with the female and the male**, rendered on 2026-12-25. The text below matches it. The older film is kept in `pipeline/mudcrab/before_reshape/`; don't upload that one.
 
 Choices follow YouTube's own help pages, read on 2026-12-24. Where a choice is only our judgement, it says so. Facts match [mudcrab_plan.md](mudcrab_plan.md) and [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
 
