@@ -1,6 +1,98 @@
 {
   "version": 1,
   "study": "whiterun-approach",
+  "terrain_city": {
+    "date": "2026-12-16",
+    "status": "current_planning_blockout",
+    "viewer": "pipeline/urban/Whiterun-Terrain.html",
+    "guide": "wiki/terrain_city.md",
+    "model": "pipeline/urban/whiterun-terrain/city.json",
+    "properties": "pipeline/urban/whiterun-terrain/properties.csv",
+    "blender": "pipeline/urban/whiterun-terrain/Whiterun.blend",
+    "interchange": "pipeline/urban/whiterun-terrain/Whiterun.glb",
+    "unreal": "pipeline/urban/whiterun-terrain/WhiterunTerraces/WhiterunTerraces.uproject",
+    "level": "/Game/City/WhiterunLots",
+    "unreal_scope": "Property envelopes only. Existing episode project preserved.",
+    "north_up": true,
+    "bounds_su": [
+      -240,
+      -560,
+      1260,
+      860
+    ],
+    "metres_per_su_xyz": 1.4,
+    "market_origin_su": [
+      477,
+      144,
+      77.44
+    ],
+    "metres_per_pixel": 0.35,
+    "entrances": 852,
+    "landmarks": 26,
+    "nodes": 1136,
+    "links": 1237,
+    "checks": "tools/city/verify.py",
+    "assumptions": "Uniform scale and new works are hypotheses. Compare WR/2.0 in registered_city. The old IDs of unnamed plots may change.",
+    "schema": "WR/3.0",
+    "review": "pipeline/urban/whiterun-terrain/205-sites.csv",
+    "allocation": "pipeline/urban/whiterun-terrain/allocation.json",
+    "named_sites": 34
+  },
+  "registered_city": {
+    "date": "2026-12-16",
+    "status": "prior_register_comparison",
+    "viewer": "pipeline/urban/Whiterun-City.html",
+    "guide": "wiki/whiterun_city.md",
+    "model": "pipeline/urban/whiterun-city/city.json",
+    "properties": "pipeline/urban/whiterun-city/properties.csv",
+    "blender": "pipeline/urban/whiterun-city/Whiterun.blend",
+    "interchange": "pipeline/urban/whiterun-city/Whiterun.glb",
+    "unreal": "pipeline/urban/whiterun-city/WhiterunReview/WhiterunReview.uproject",
+    "level": "/Game/City/WhiterunLots",
+    "unreal_scope": "Property envelopes only. Existing episode project preserved.",
+    "north_up": true,
+    "bounds_su": [
+      -240,
+      -560,
+      1260,
+      860
+    ],
+    "metres_per_su_xyz": 1.15,
+    "market_origin_su": [
+      477,
+      144,
+      77.44
+    ],
+    "metres_per_pixel": 0.2875,
+    "entrances": 885,
+    "landmarks": 26,
+    "nodes": 1131,
+    "links": 1207,
+    "checks": "tools/city/verify.py",
+    "assumptions": "Scale, massing, owner associations and assigned uses are proposals. Older scale files are comparisons."
+  },
+  "relief_atlas": {
+    "date": "2026-12-15",
+    "status": "illustrated_reconstruction_in_review",
+    "viewer": "pipeline/urban/Whiterun-Expanded.html",
+    "source": "tools/build_whiterun_atlas.py",
+    "layout": "pipeline/urban/whiterun-atlas/layout.json",
+    "reference": "state/layer4a_anchors.json",
+    "bounds_su": [
+      -240,
+      -560,
+      1260,
+      860
+    ],
+    "north_up": true,
+    "metres_per_su": 1.2,
+    "metres_per_pixel": 0.3,
+    "landmarks": 26,
+    "service_sites": 14,
+    "ordinary_roofs": 967,
+    "ordinary_roof_pair_overlaps": 0,
+    "notes": "Original planning points and illustrated roof centres retained separately. Seven path alternatives are local to the atlas. No changes to the game survey or Unreal scene."
+  },
   "episode_01": {
     "set": "GateToMarket",
     "engine": "5.9",

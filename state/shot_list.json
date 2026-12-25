@@ -1,6 +1,118 @@
 {
   "version": 1,
   "study": "whiterun-approach",
+  "terrain_sequence": {
+    "date": "2026-12-16",
+    "status": "current_offline_review",
+    "viewer": "pipeline/urban/Whiterun-Terrain.html",
+    "folder": "pipeline/urban/whiterun-terrain/",
+    "size_px": [
+      6000,
+      5680
+    ],
+    "plates": [
+      "Surveyed bluff",
+      "Watercourses",
+      "Walls and terraces",
+      "Streets and spans",
+      "The familiar city",
+      "Trades and services",
+      "Households",
+      "The wider hold"
+    ],
+    "final_still": "pipeline/urban/whiterun-terrain/Whiterun.png",
+    "blockout_still": "pipeline/urban/whiterun-terrain/terraces.jpg",
+    "guided_legs": [
+      "Pelagia Farm to Pelagia mill",
+      "Cart climb to south gate",
+      "Pack transfer to oven",
+      "Bakehouse to Bannered Mare"
+    ],
+    "people": false,
+    "paid_generation": false,
+    "schema": "WR/3.0",
+    "ascent": {
+      "profile": "pipeline/urban/whiterun-terrain/climb.json",
+      "walk_m": 2269.2,
+      "rise_m": 225.1,
+      "descent_m": 28.4,
+      "stops": [
+        "Stable road",
+        "Shoulder",
+        "Drawbridge",
+        "Hollow below the high street",
+        "Market",
+        "Gildergreen",
+        "High bridge",
+        "Dragonsreach"
+      ]
+    },
+    "study_cameras": [
+      "terraces",
+      "ravine",
+      "understreet",
+      "hearth",
+      "crown"
+    ]
+  },
+  "registered_sequence": {
+    "date": "2026-12-16",
+    "status": "prior_register_comparison",
+    "viewer": "pipeline/urban/Whiterun-City.html",
+    "folder": "pipeline/urban/whiterun-city/",
+    "size_px": [
+      6000,
+      5680
+    ],
+    "plates": [
+      "Surveyed bluff",
+      "Watercourses",
+      "Walls and terraces",
+      "Streets and spans",
+      "The familiar city",
+      "Trades and services",
+      "Households",
+      "The wider hold"
+    ],
+    "final_still": "pipeline/urban/whiterun-city/Whiterun.png",
+    "blockout_still": "pipeline/urban/whiterun-city/terraces.jpg",
+    "guided_legs": [
+      "Pelagia Farm to Pelagia mill",
+      "Cart climb to south gate",
+      "Pack transfer to oven",
+      "Bakehouse to Bannered Mare"
+    ],
+    "people": false,
+    "paid_generation": false
+  },
+  "relief_sequence": {
+    "status": "offline_atlas_review",
+    "folder": "pipeline/urban/whiterun-atlas",
+    "size_px": [
+      6000,
+      5680
+    ],
+    "plates": [
+      "Bluff",
+      "Water and waste",
+      "Stone and earth",
+      "Roads and crossings",
+      "Landmarks and trade",
+      "Houses and courts",
+      "Daily life",
+      "The wider hold"
+    ],
+    "guided_stops": [
+      "Pelagia Farm",
+      "Mill ridge",
+      "Southbridge granary",
+      "G2 transfer",
+      "Market bakehouse",
+      "Bannered Mare"
+    ],
+    "final_still": "pipeline/urban/whiterun-atlas/Whiterun.png",
+    "people": false
+  },
   "episode_01": {
     "title": "Gate to Market",
     "question": "How does supper reach a city of 10,000?",
@@ -25,9 +137,9 @@
     "status": "gate_ward_working_review",
     "next": "Test the reverse move and transfer up 1.92 m. Resolve the outer bank and road joins visible behind the hearth before close shots. Keep the gable and step axis."
   },
-  "phase": "episode_01_unreal_layout",
-  "current_viewer": "pipeline/unreal/review/Gate-to-Market.html",
-  "current_review": "wiki/episode_01.md",
+  "phase": "expanded_2d_relief_review",
+  "current_viewer": "pipeline/urban/Whiterun-Expanded.html",
+  "current_review": "wiki/relief_atlas.md",
   "architecture_review": {
     "scene": "pipeline/set/art/Whiterun-Craft05.blend",
     "folder": "pipeline/set/art/facade",
@@ -214,9 +326,10 @@
     "intent": "Interactive sections and comparisons alongside the channel",
     "release": "Local reference only. No publication or game file distribution."
   },
-  "planning_viewer": "pipeline/urban/Whiterun-Atlas.html",
+  "planning_viewer": "pipeline/urban/Whiterun-Expanded.html",
+  "earlier_terrace_viewer": "pipeline/urban/Whiterun-Atlas.html",
   "citywide_render": "craft05_review",
-  "next_test": "Trace the delivery from the gate to the inn, inspect exposed banks and verify the service entrances. Check local bundle availability before asset substitution.",
+  "next_test": "Check Southbridge unloading and stair sections, then trace the flour delivery to the bakehouse and the inn. Keep the earlier Unreal study paused.",
   "section_view": "pipeline/urban/Market-Block.html",
   "existing_scene_status": "Earlier geometry kept for comparison",
   "reference_board": "wiki/whiterun-references.html",

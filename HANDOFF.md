@@ -1,6 +1,14 @@
 # Tamriel Expanded | Current direction
 
-Start at [wiki/index.md](wiki/index.md) and [state/](state/). Start episode work from [Gate to Market](wiki/episode_01.md) in Unreal 5.9. Preserve [Craft05](wiki/architecture.md) as the Blender source and comparison. Use the architecture viewer and per-tile work copies. Keep [Flow04](wiki/water_stair.md) as the route baseline. Preserve the street and water reservations. Run the footprint check before placing new facades. Review the full walking route, side clearances and drainage before more finish work. The 10,000-resident case remains a scenario. No new footage has been commissioned. Do not run the pilot.
+**December 16, 2026** · Read [the index](wiki/index.md) and the three study files in [state](state/). Use the terrain entries for WR/3.0. [Open the atlas](pipeline/urban/Whiterun-Terrain.html) and [review the evidence and build steps](wiki/terrain_city.md).
+
+The eight-stop climb and the grain journey share the same street network. Inspect the underside of the high street, then compare the foundations of Jorrvaskr and Skyforge. The earlier 205 sites are reconciled across 852 current properties. Keep the WR/2.0 city.json under pipeline/urban/whiterun-city as the baseline. New products live in pipeline/urban/whiterun-terrain. The Blender file includes five cameras. Unreal contains property volumes only. Keep the prior native projects intact.
+
+Next production tests cover arch bearings and channel clearance along the spans, winter water, cart turns, waste transfer and a human-eye survey of the silhouette. The allocation fits 10,000 at five per household. Interior layouts and final photographic work remain open.
+
+## Previous 3D handoff · paused
+
+Resume episode work only when directed. Start from [Gate to Market](wiki/episode_01.md) in Unreal 5.9. Preserve [Craft05](wiki/architecture.md) as the Blender source and comparison. Use the architecture viewer and per-tile work copies. Keep [Flow04](wiki/water_stair.md) as the route baseline. Preserve the street and water reservations. Run the footprint check before placing new facades. Review the full walking route, side clearances and drainage before more finish work. The 10,000-resident case remains a scenario. No new footage has been commissioned. Do not run the pilot.
 
 **Gate ward · December 14, 2026.** The active GateToMarket level has 96 actors. Start at Lens_Smith or Lens_Yard. The [review](pipeline/unreal/review/Gate-to-Market.html) includes the original smithy comparison and a cart path. Follow [the ward rebuild notes](wiki/episode_01.md) before changing the nine custom assets. The town kit is installed. Keep its files local. The cart reaches the bottom of an eleven-step stair in the geometry check. Test unloading, the return turn, the road crown beyond the sampled route and exposed earth at the set edges next.
 

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiterun · Tamriel Expanded</title>
+<style>
+:root{color-scheme:dark;--ink:#141e20;--brass:#e8c68a;--rule:#ffffff24;--muted:#b2bcb6;--paper:#f9f1dc}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.46 "Segoe UI",sans-serif;height:100dvh;display:flex;overflow:hidden}
+button,select,a,input{font:inherit;color:inherit;cursor:pointer}button,select{border:0;background:none;padding:8px 12px}button:hover,a:hover,select:hover{color:white;background:#ffffff17}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--brass)}button:disabled{opacity:.4;cursor:auto}
+button[aria-pressed=true],.active{color:var(--brass);background:#d7b36920}
+aside{position:relative;z-index:4;flex:0 0 clamp(298px,23vw,370px);overflow:auto;padding:26px 25px 18px;background:linear-gradient(140deg,#1d2d2e,#111b1d 66%);box-shadow:4px 0 22px #0004;border-right:1px solid #edc88855;display:flex;flex-direction:column;gap:19px;scrollbar-width:thin}
+small,.caps{font:600 10px/1.4 'Segoe UI',sans-serif;letter-spacing:2.2px;color:var(--brass);text-transform:uppercase}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font:normal clamp(34px,2.95vw,48px)/1.15 Georgia,serif;letter-spacing:.065em;margin:7px 0}
+h2{font:normal 26px/1.23 Georgia,serif;margin:9px 0}
+h3{font:normal 20px Georgia,serif;margin:18px 0 6px}
+p{color:#c1ccc5;line-height:1.55}
+#brand{display:flex;gap:10px;align-items:center}
+nav{display:grid;gap:1px;position:relative;border-block:1px solid var(--rule);padding-block:10px}
+nav button{font:17px/1.2 Georgia,serif;text-align:left;display:flex;align-items:center;gap:13px;padding:10px 9px}
+nav b{color:#bdab87;font:11px Consolas,monospace}
+nav button:after{content:'';margin-left:auto;width:5px;height:5px;border:1px solid #f8d69e70;transform:rotate(45deg)}
+nav button.active:after{background:var(--brass);box-shadow:0 0 9px #e8ae57ab}
+nav button.active{box-shadow:inset 2px 0 var(--brass);color:#ffe1aa}
+#essay{min-height:148px}#journey{display:block;color:var(--brass);background:#263536;border:1px solid #d2b37a77;font:16px Georgia;padding:10px;text-align:left}#journey:hover{background:#364536}#journey span{float:right}#inspect .next{color:var(--brass);padding:8px 0 0}#inspect h2{font-size:21px}#inspect small{letter-spacing:1.5px}
+#essay button,#notes{color:var(--brass);padding:4px 0;border-bottom:1px solid #edc88864;margin-top:9px}
+footer{margin-top:auto;border-top:1px solid var(--rule);padding-top:10px;display:flex;align-items:baseline;justify-content:space-between;font-size:13px}
+a{color:var(--brass);text-underline-offset:4px}
+main{position:relative;flex:1;min-width:0;isolation:isolate;overflow:hidden;background:#192123}
+#surface,#under,#after,#plan{position:absolute;inset:0;overflow:hidden}#surface{touch-action:none;cursor:grab;user-select:none}
+#surface:active{cursor:grabbing}#surface img,#plan svg{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none}
+#under,#after{pointer-events:none}
+#surface img{image-rendering:auto;user-select:none}
+#plan{pointer-events:none}
+.tools,.lens,#inspect,.zoom,#bare,#key{position:absolute;background:#121d1eee;border:1px solid #e8c68a61;box-shadow:0 4px 16px #14100c4a;border-radius:4px}
+.tools{top:19px;left:20px;display:flex;align-items:stretch}
+.tools button,.tools select{padding:10px 14px;border-right:1px solid var(--rule);font-size:13px;font-weight:500}
+select{max-width:170px;background:#152123}option,optgroup{background:#172022}
+#places{max-width:144px}
+.lens{right:22px;bottom:21px;display:flex}
+.zoom{bottom:78px;right:22px;display:grid}
+.zoom button{font:22px/1 Georgia;padding:11px 15px}
+.zoom button+button{border-top:1px solid var(--rule)}
+#scale{position:absolute;left:23px;bottom:21px;color:white;text-align:center;font:13px Georgia;text-shadow:0 1px 3px black,0 0 6px black;pointer-events:none}
+#scale div{height:6px;border:2px solid white;border-top:0;filter:drop-shadow(0 1px 1px #000)}
+#north{position:absolute;right:22px;top:22px;filter:drop-shadow(1px 2px 3px #000);pointer-events:none}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:#ffe5b6;box-shadow:0 0 8px black;cursor:ew-resize;touch-action:none}
+#divider:before{content:'';position:absolute;inset:0 -12px}
+#divider i{position:absolute;top:50%;transform:translate(-48%,-50%);background:#142123;color:var(--brass);font:22px Georgia;letter-spacing:4px;padding:6px 7px 9px 11px;border:1px solid var(--brass);border-radius:50%}
+#divider span{position:absolute;white-space:nowrap;top:calc(50% + 29px);padding:5px 10px;background:#121d1eee;font-size:12px}
+#old{right:3px}#new{left:3px}
+#inspect{bottom:75px;left:22px;width:min(340px,75%);padding:18px 22px;max-height:55%;overflow:auto}
+.close{float:right;font-size:22px;line-height:1;margin:-5px -8px 0 6px}
+#inspect p{font-size:13px}
+#bare{top:15px;left:15px;opacity:.6}
+#key{top:80px;left:20px;font-size:12px;padding:8px 12px}
+#loading{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);padding:12px 18px;background:#132123e3;pointer-events:none}
+dialog{border:1px solid #c4a670;background:#152123;color:inherit;width:min(710px,94vw);max-height:90dvh;padding:26px;box-shadow:0 14px 80px #0009}
+dialog::backdrop{background:#101513a6;backdrop-filter:blur(4px)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:13px 0;font-variant-numeric:tabular-nums}
+td,th{padding:6px 3px;border-bottom:1px solid var(--rule);text-align:right}
+th{color:var(--brass);font-weight:500}td:first-child,th:first-child{text-align:left}
+tfoot{color:var(--brass)}dialog p{margin:8px 0}
+.clean #plan,.clean aside,.clean main>*:not(#surface,#bare,#divider),[hidden]{display:none!important}
+@media(max-height:820px){aside{padding:14px 20px;gap:10px}#journey{padding:7px 9px;font-size:15px}nav button{padding:6px;font-size:16px}h2{font-size:23px}#essay{min-height:0}footer{padding-top:2px}}
+@media(max-width:970px){.tools button,.tools select{padding:10px 8px}#north{display:none}#places{max-width:110px}}
+@media(max-width:800px){#journey{position:absolute;right:12px;top:6px;font-size:13px}#journey span{margin-left:8px}#inspect{max-height:41%;padding:12px}#inspect h2{margin:5px 0;font-size:17px}.tools:has(#base:not([hidden])) #overlay{display:none}body{flex-direction:column-reverse}aside{flex:0 0 auto;height:clamp(189px,31dvh,243px);padding:10px 13px;gap:8px;border-top:1px solid #e8c68a70}
+header{display:flex;align-items:center;gap:12px}#brand,header p{display:none}h1{font-size:23px;margin:0}nav{display:flex;overflow-x:auto;padding:3px 0;flex-shrink:0;scrollbar-width:thin}
+nav button{white-space:nowrap;font-size:14px;gap:7px}nav button:after{display:none}
+#essay{min-height:auto}#essay h2{display:inline;font-size:17px;margin-left:10px}#essay p{font-size:13px;margin-top:4px}
+.tools{inset:9px 9px auto;justify-content:space-between}.tools button,.tools select{font-size:12px;padding:9px 6px;min-width:0}
+.lens{bottom:10px;right:10px;font-size:12px}.lens button{padding:8px}.zoom{right:10px;bottom:57px}
+#scale{bottom:12px;left:10px}#inspect{bottom:53px;left:10px}#key{top:58px;left:9px}#notes{margin:0}dialog{padding:16px}td,th{font-size:11px}#divider span{max-width:40vw;white-space:normal}}
+</style></head>
+<body>
+<aside>
+<header>
+<div id="brand"><svg width="38" height="26" viewBox="0 0 46 32" fill="none" stroke="#e8c68a" stroke-width="1.5" aria-hidden="true"><path d="M2 26 15 10l5 6M12 27 25 3l17 24H2m22-20-2 13 4-3 4 5-4-14M7 22l8-6-2 5m20-8 4-4 8 13M18 30h13"/></svg><small>Tamriel Expanded</small></div>
+<h1>WHITERUN</h1><p>A city for 10,000 on the White River</p>
+</header>
+<nav aria-label="Construction layers"></nav>
+<button id="journey">Follow the grain <span>→</span></button>
+<section id="essay" aria-live="polite"></section>
+<footer><button id="notes">Planning ledger ↗</button><a id="plate" target="_blank">Open plate ↗</a></footer>
+</aside>
+<main>
+<div id="surface">
+<div id="under"></div><div id="after"></div><div id="plan"></div>
+</div>
+<div id="divider" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-label="Comparison split" hidden><i>‹›</i><span id="old"></span><span id="new"></span></div>
+<div class="tools">
+<select aria-label="Find a place" id="places"></select>
+<button id="compare" aria-pressed="false" title="Compare layers (C)">Compare</button>
+<select id="base" aria-label="Compare against" hidden></select>
+<select aria-label="Inspect infrastructure" id="overlay"><option value="">Surface</option><option value="water">Water pipes</option><option value="network">Sewers</option><option value="roads">Original roads</option></select>
+<button id="hide" title="Hide controls (H)">Clean view</button>
+</div>
+<svg id="north" width="52" height="86" viewBox="0 0 52 86" aria-label="North up">
+<text x="26" y="14" fill="#fff6e4" text-anchor="middle" font-family="Georgia">N</text>
+<g stroke="#fff2cf" stroke-width="1" fill="#132326ba"><circle cx="26" cy="48" r="17"/><path d="M3 48 26 44 49 48 26 52Z"/><path d="M26 19 34 57 26 52 18 57Z M26 75 22 56 26 53 30 56Z"/><path fill="#ffe1a6" d="M26 19V52L18 57Z"/></g></svg>
+<div id="key" hidden></div>
+<div id="scale"><span></span><div></div></div>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<div class="lens"><button id="city">City</button><button id="valley">Valley</button><button id="fit">Fit all</button></div>
+<div id="inspect" hidden></div><button id="bare" hidden>Show controls</button>
+<div id="loading">Preparing the valley…</div>
+</main>
+<dialog><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><div id="report"></div></dialog>
+<script>
+const data=__ATLAS__;
+const $=id=>document.getElementById(id), main=document.querySelector('main'), nav=document.querySelector('nav');
+const layers=[
+ ['The bluff','306.7 ha','A hill above two forks','The White River bends past the eastern crags. The two forks of Whiterun Creek leave only a few approaches to the bluff. Start at the western ravine and follow the climb.',[112,210,480],'Western ravine'],
+ ['Water & waste','32 L/s proposed','A spring beneath the hall','Open basins interrupt the descent from the summit. One channel circles the Gildergreen. Another turns two forge wheels. Inspect the buried pipes and the separate route to the reed beds.',[478,350,480],'Follow the cascade'],
+ ['Stone & earth','30.4 ha below 15°','Making room on the slope','Terraces widen the building benches. The western climb threads broken outer walls, crosses the gorge twice and turns back toward the west gate.',[80,184,390],'Walk the switchback'],
+ ['Roads & crossings','26 source routes','Where the wagon stops','The original south road gains 78.8 m over 981.5 m. Even a steady climb would exceed its 6.8% target. Here the road keeps to the bank and an unloading yard sits below the gate.',[518,-113,475],'Find Southbridge'],
+ ['Landmarks & trade','26 landmarks','From farm to counting house','The farm stays below the walls. Pelagia’s proposed counting house faces the market route. Striped awnings frame the well. Above them the stair bends around the Gildergreen.',[462,151,250],'Visit the market'],
+ ['Houses & courts','12 wards','Who can live uphill?','Select a roof to inspect its floor area. The hill falls short of 8,000 residents, so the ledger tests a larger lower town.',[316,169,300],'Inspect the shop rows'],
+ ['Daily life','14 service sites','Bread before market day','A lower granary takes grain off the wagon. Small loads continue to the bakehouse behind the market. Across the upper court, a bathhouse and infirmary share the temple quarter.',[442,357,310],'Visit Kynareth'],
+ ['The wider hold','10,000 residents · scenario','The city below the gate','Beyond the famous climb, teamsters, millers and coopers have a town of their own. Trace the river from Honningbrew to the sawpit, then follow the timber road back toward the city.',[901,-328,540],'Explore the river works']
+];
+const facts=[
+'Two shelters flank the main opening. Look west for the final turn off the drawbridge.',
+'The barracks share the entrance ward with the workshops that repair incoming carts.',
+'The Huntsman stands where the upper ramp leaves the market road. The yard can receive pack loads.',
+'The working fields remain southwest of town. This proposed office handles grain accounts inside the walls.',
+'Striped stalls wrap around a low well. The south approach brings up small consignments from the granary.',
+'The inn backs onto a service lane so deliveries can avoid the well court.',
+'This post marks the change from market traffic to the high eastern terrace.',
+'A rear plot gives the apothecary space for herbs and a service entrance.',
+'Ysolda’s proposed frontage overlooks the south freight quarter, beside the route to the caravan ground.',
+'The arcade faces the market approach. Stock can move between shop and yard without crossing the full square.',
+'The south-facing bench leaves space between the lower wall and the workshops.',
+'Find the gold ridge just off the main street. The everyday roof span sets the scale for the blocks behind it.',
+'The shop moves close to the western channel. A pair of wheels shares its fall with the rest of the forge row.',
+'The flowering crown sits inside a circular watercourse. The stair skirts its western bank.',
+'The temple, infirmary and baths share a terrace. Water arrives before it reaches the lower workshops.',
+'The small house looks toward the public court beside the central stair.',
+'A stone plinth keeps the shrine visible across an open terrace. The forum stays clear of housing.',
+'The long, curved roof has a raised keel and repeated transverse ribs. Its court opens toward the sacred tree.',
+'The hearth holds the exposed spur. A separate landing below takes charcoal and ore off the ceremonial steps.',
+'The Gray-Mane compound faces the road to the sacred court, across the ward from the Battle-Borns.',
+'Small houses front the turn of the upper avenue. Behind them the slope breaks into courts.',
+'A foot stair links this house to the upper clan terrace.',
+'The ramp head shortens the handcart trip from the Wind District to the produce stalls.',
+'The upper clan hall occupies the northern end of the estate loop.',
+'The proposed crypts move to the cool northern edge. The outer path avoids carrying a procession through the market.',
+'A transverse golden roof crosses the long hall. Twin pools mark the entry and a separate landing serves the court.'
+];
+const extras=[
+ ['Whiterun Stables',55,6,'Bulk freight can stop here before the western climb. The turn to the gate is north of the yard.'],
+ ['Drawbridge',104,257,'The approach crosses the western ravine before turning south to the gate. The middle of the crossing needs a deck profile.'],
+ ['Southbridge',465,-126,'The unloading shelter gives porters a shorter route to G2. The steps have no wagon capacity.'],
+ ['Pelagia Farm',128,-411,'These field strips show part of a supply district. Their area cannot establish the harvest for the entire city.'],
+ ['Honningbrew Meadery',754,-462,'The meadery stands upstream of the proposed waste outfall. The maltings share its road.'],
+ ['Mill ridge',687,-106,'Three mills stand near the climb. The river leat and the forge channel are separate sources of power.'],
+ ['Timber boom',1082,-396,'The boom directs floated logs to a slip and seasoning yard. The haul road crosses the creek toward the mills.'],
+ ['Reed beds',1072,-109,'The interceptor ends below the confluence. Water treatment and winter performance still need testing.']
+];
+let layer=8,ref=1,compare=false,split=50,focus=null,scale=1,cx=430,cy=315,mode='city',pending=0;
+const src=n=>'whiterun-atlas/'+n+'.webp';
+const views={city:[438,337,815,928],valley:[510,150,1500,1420],fit:[510,150,1500,1420]};
+const full=n=>String(n).padStart(2,'0');
+const opts=layers.map((l,i)=>'<option value="'+(i+1)+'">'+full(i+1)+' · '+l[0]+'</option>');
+nav.innerHTML=layers.map((l,i)=>'<button data-n="'+(i+1)+'"><b>'+full(i+1)+'</b>'+l[0]+'</button>').join('');
+nav.onclick=e=>{const b=e.target.closest('button');if(b)change(+b.dataset.n)};
+$('places').innerHTML='<option value="">Find a place</option>'+[['City',data.landmarks],['Valley',extras],['Services',data.services]].map(([name,items],k)=>'<optgroup label="'+name+'">'+items.map((t,i)=>'<option value="'+k+'-'+i+'">'+(t.num?full(t.num)+' · ':'')+(t.name||t[0])+'</option>').join('')+'</optgroup>').join('');
+function resetView(key){
+ mode=key;
+ const [x,y,w,h]=views[key],sw=main.clientWidth/w,sh=main.clientHeight/h;
+ scale=(key==='valley'?Math.max:Math.min)(sw,sh);cx=x;cy=y;draw()
+}
+function draw(){
+ let w=main.clientWidth,h=main.clientHeight;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ scale=clamp(scale,Math.min(w/1500,h/1420),8);
+ const hw=Math.min(750,w/scale/2),hh=Math.min(710,h/scale/2);
+ cx=clamp(cx,-240+hw,1260-hw);cy=clamp(cy,-560+hh,860-hh);
+ let x=w/2-(cx+240)*scale,y=h/2-(860-cy)*scale;
+ for(const el of document.querySelectorAll('#surface img,#plan svg')){
+ el.style.width=1500*scale+'px';el.style.height=1420*scale+'px';el.style.transform='translate('+x+'px,'+y+'px)'}
+ $('after').style.clipPath=compare?'inset(0 0 0 '+split+'%)':'none';
+ $('divider').style.left=split+'%';$('divider').setAttribute('aria-valuenow',Math.round(split));
+ const m=[200,100,50,20,10,5].find(n=>n*scale/1.2<=Math.min(145,w*.29))||5;
+ $('scale').style.width=m*scale/1.2+'px';$('scale').firstChild.textContent=m+' m';
+ for(const k of Object.keys(views))$(k).classList.toggle('active',mode===k);
+}
+async function render(){
+ const id=++pending;
+ $('loading').hidden=false;
+ const load=async n=>{let el=new Image();el.src=src(n);el.alt=layers[n-1][0];await el.decode();return el};
+ try{
+ let [a,b]=await Promise.all([load(layer),compare?load(ref):null]);
+ if(id!==pending)return;
+ $('after').replaceChildren(a);$('under').replaceChildren(...(b?[b]:[]));draw();$('loading').hidden=true
+ }catch{if(id===pending)$('loading').textContent='Missing plate. Keep the whiterun-atlas folder beside this file.'}
+}
+function change(n){
+ layer=n;
+ if(ref===n)ref=n===1?8:n-1;
+ const t=layers[n-1];
+ [...nav.children].forEach((b,i)=>{b.classList.toggle('active',i===n-1);b.setAttribute('aria-pressed',i===n-1)});
+ $('essay').innerHTML='<small>'+t[1]+'</small><h2>'+t[2]+'</h2><p>'+t[3]+'</p><button id="visit">'+t[5]+' &nbsp;→</button>';
+ $('visit').onclick=()=>fly(t[4]);
+ $('plate').href=n===8?'whiterun-atlas/Whiterun.png':src(n);
+ $('base').innerHTML=opts.filter((_,i)=>i!==layer-1).join('');$('base').value=ref;
+ $('new').textContent=t[0];$('old').textContent=layers[ref-1][0];
+ closeFocus();render()
+}
+function fly([x,y,span]){cx=x;cy=y;scale=Math.min(main.clientWidth,main.clientHeight)/span;mode='';draw()}
+const stops=[
+ ['Pelagia Farm',[128,-411],367,'A loaf at the Bannered Mare starts on these strips. A farm cart can carry grain as far as the valley road. The harvest still depends on farms beyond this frame.'],
+ ['The mill ridge',[687,-106],320,'Three windmills stand above the river road. A separate mill leat gives the valley another way to grind grain when the wind falls.'],
+ ['Southbridge granary',data.services.find(t=>t.name==='Granary')?.xy||[434,-127],240,'The granary gives teamsters a place to store sacks under cover. The source road to market gains 78.8 metres. Its average climb alone exceeds the 6.8% design limit.'],
+ ['The south gate',[465,-54],178,'Look south for the two sheds and stair. The proposed landing lets porters split the load before the climb. Throughput and winter footing remain open.'],
+ ['The market oven',data.services.find(t=>t.name==='Market bakehouse')?.xy||[506,169],142,'The bakehouse sits behind the stalls. Flour comes up in small consignments, keeping the well court open for exchange.'],
+ ['The Bannered Mare',data.landmarks[5].xy,158,'The last leg is a short walk from oven to inn. A larger Whiterun can keep its familiar market because the bulk of the work happens down the hill.']
+];
+function tour(i){
+ if(layer!==8)change(8);
+ if(compare)$('compare').click();
+ $('overlay').value='';$('places').value='';
+ const [title,p,span,detail]=stops[i];
+ focus=p;overlay();fly([...p,span]);
+ $('inspect').innerHTML='<button aria-label="Close place" class="close">×</button><small>Grain · '+(i+1)+' / '+stops.length+'</small><h2>'+title+'</h2><p>'+detail+'</p><button class="next">'+(i===stops.length-1?'Back to the valley':stops[i+1][0])+' →</button>';
+ $('inspect').hidden=false;$('inspect').querySelector('.close').onclick=closeFocus;
+ $('inspect').querySelector('.next').onclick=()=>i+1<stops.length?tour(i+1):$('fit').click()
+}
+$('journey').onclick=()=>tour(0);
+function house(t){
+ const ward=data.wards[t.ward-1],sqm=t.l*t.w*1.44*t.floors;
+ focus=t.xy;$('places').value='';overlay();fly([...focus,120]);
+ $('inspect').innerHTML='<button aria-label="Close place" class="close">×</button><small>'+ward.id+' · '+(t.rank===4?'Court infill':t.rank%2?'Rear plot':'Street frontage')+'</small><h2>'+(t.l*1.2).toFixed(1)+' × '+(t.w*1.2).toFixed(1)+' m · '+t.floors+(t.floors===1?' floor':' floors')+'</h2><p>'+Math.round(sqm)+' m² gross. About '+Math.round(sqm*.78*ward.housing_share)+' m² contributes to the ward’s housing estimate. Doors and usable rooms remain untested.</p>';
+ $('inspect').hidden=false;$('inspect').querySelector('button').onclick=closeFocus
+}
+function closeFocus(){focus=null;$('inspect').hidden=true;$('places').value='';overlay()}
+function locate(k,i){
+ const level=k===2?7:5;
+ if(layer<level)change(level);if(compare)$('compare').click();
+ let d=[data.landmarks,extras,data.services][k][i];
+ let p=d.xy||d.slice(1,3);
+ let desc=k===0?facts[i]:k===1?d[3]:'A proposed service building in the expanded plan.';
+ $('inspect').innerHTML='<button aria-label="Close place" class="close">×</button><small>'+(k===0?'Landmark '+full(i+1)+' · '+d.district:k===1?'Beyond the walls':'Daily life')+'</small><h2>'+(d.name||d[0])+'</h2><p>'+desc+'</p>'+(d.offset_m?'<p>Roof centre '+d.offset_m+' m from the planning point.</p>':'');
+ $('inspect').querySelector('button').onclick=closeFocus;$('inspect').hidden=false;
+ focus=p;overlay();fly([...p,203]);$('places').value=k+'-'+i
+}
+$('places').onchange=e=>e.target.value?locate(...e.target.value.split('-').map(Number)):closeFocus();
+function overlay(){
+ let k=$('overlay').value;
+ $('key').hidden=!k;
+ $('key').textContent=({water:'Buried supply · Layer 2 proposal',network:'Five sewer trunks · Layer 2 proposal',roads:'Original Layer 4 alignments · before rerouting'})[k]||'';
+ const line=ps=>ps.map(p=>[240+p[0],860-p[1]].join(',')).join(' ');
+ const paths=k?data[k].map(d=>'<polyline points="'+line(d.xy||d)+'"/>').join(''):'';
+ $('plan').innerHTML='<svg viewBox="0 0 1500 1420" fill="none"><g stroke="#152126" stroke-width="4">'+paths+'</g><g stroke="#fff1ba" stroke-width="1.9" stroke-dasharray="6 2">'+paths+'</g>'+(focus?'<circle cx="'+(240+focus[0])+'" cy="'+(860-focus[1])+'" r="19" stroke="#fff1bd" stroke-width="1.1"/>':'')+'</svg>';draw()
+}
+$('overlay').onchange=overlay;
+$('compare').onclick=()=>{compare=!compare;$('base').hidden=$('divider').hidden=!compare;$('compare').setAttribute('aria-pressed',compare);render()};
+$('base').onchange=e=>{ref=+e.target.value;$('old').textContent=layers[ref-1][0];render()};
+const div=$('divider');
+div.onpointerdown=e=>div.setPointerCapture(e.pointerId);
+div.onpointermove=e=>{if(div.hasPointerCapture(e.pointerId)){split=Math.min(98,Math.max(2,100*(e.clientX-main.getBoundingClientRect().left)/main.clientWidth));draw()}};
+div.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){split=Math.min(98,Math.max(2,split+(e.key==='ArrowRight'?3:-3)));draw();e.stopPropagation()}};
+const surface=$('surface');
+function zoom(f,x=0,y=0){mode='';const next=Math.min(8,Math.max(Math.min(main.clientWidth/1500,main.clientHeight/1420),scale*f));cx+=x*(1/scale-1/next);cy-=y*(1/scale-1/next);scale=next;draw()}
+surface.onwheel=e=>{e.preventDefault();const r=main.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0016),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)};
+const fingers=new Map();let moved=0;
+surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);moved=fingers.size>1?99:0};
+surface.onpointermove=e=>{
+ const p=fingers.get(e.pointerId);if(!p)return;
+ const dx=e.clientX-p.clientX,dy=e.clientY-p.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ if(fingers.size===2){const q=[...fingers.values()].find(t=>t!==p);const dist=t=>Math.hypot(q.clientX-t.clientX,q.clientY-t.clientY);zoom(dist(e)/Math.max(1,dist(p)))}
+ else{cx-=dx/scale;cy+=dy/scale;mode='';draw()}fingers.set(e.pointerId,e)
+};
+surface.onpointercancel=e=>fingers.delete(e.pointerId);
+surface.onpointerup=e=>{
+ fingers.delete(e.pointerId);if(moved>5||document.body.classList.contains('clean'))return;
+ const r=main.getBoundingClientRect(),x=cx+(e.clientX-r.left-r.width/2)/scale,y=cy-(e.clientY-r.top-r.height/2)/scale;
+ let best=Math.max(11,16/scale),found;
+ if(layer>=5)[data.landmarks,extras,layer>=7?data.services:[]].forEach((items,k)=>items.forEach((d,i)=>{let [u,v]=d.xy||d.slice(1,3),dist=Math.hypot(u-x,v-y);if(dist<best){best=dist;found=[k,i]}}));
+ const t=layer>=6&&data.homes.find(t=>{
+ const dx=x-t.xy[0],dy=y-t.xy[1],c=Math.cos(t.angle),s=Math.sin(t.angle);
+ return Math.abs(dx*c+dy*s)<t.l/2+.5 && Math.abs(dy*c-dx*s)<t.w/2+.5});
+ if(t){if(compare)$('compare').click();house(t)}else if(found)locate(...found);else closeFocus()
+};
+for(let k of Object.keys(views))$(k).onclick=()=>{closeFocus();resetView(k)};
+$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5);
+$('hide').onclick=$('bare').onclick=()=>{$('bare').hidden=!document.body.classList.toggle('clean');draw()};
+window.onresize=()=>mode?resetView(mode):draw();
+window.onkeydown=e=>{
+ if(document.querySelector('dialog').open||e.target.tagName==='SELECT')return;
+ const k=e.key.toLowerCase();if(k==='h')$('hide').click();if(k==='c')$('compare').click();
+ if(k==='escape'){if(!$('bare').hidden)$('bare').click();else closeFocus()}
+ if(/^[1-8]$/.test(k))change(+k);if(k==='arrowright')change(Math.min(layer+1,8));if(k==='arrowleft')change(Math.max(layer-1,1))
+};
+$('notes').onclick=()=>{
+ const names=['Cloud','Temple','Companions','Wind estates','Arkay','West gate','Plains','Market','South gate','Stables','Southbridge','Mill valley'];
+ const rows=data.wards;
+ function row(name,rs){return '<tr><td>'+name+'</td>'+['roofs','target','people','alternative'].map(k=>'<td>'+rs.reduce((s,r)=>s+r[k],0).toLocaleString('en-US')+'</td>').join('')+'</tr>'}
+ $('report').innerHTML='<small>Planning ledger · review draft</small><h2>How many can stay uphill?</h2><p>Each ordinary roof contributes its footprint × one to three floors. The model reserves 62% of mixed commercial floor space or 80% elsewhere for housing, with 78% usable area, 50 m² per household, 5% vacancy and five people per occupied household. Named buildings earn no housing credit.</p>'+
+ '<table><thead><tr><th>Ward</th><th>Roofs</th><th>Target</th><th>Screen</th><th>Trial</th></tr></thead><tbody>'+rows.map((r,i)=>row(names[i],[r])).join('')+'</tbody><tfoot>'+row('Inside',rows.slice(0,9))+row('Outside',rows.slice(9))+row('Total',rows)+'</tfoot></table>'+
+ '<p>Screen estimates residents from pooled floor area by ward. Trial moves households from short wards into available space. Both are scenarios. Loft clearance, street access, foundations, winter supply and safe occupancy remain open.</p>'+
+ '<h3>Can the road carry a wagon?</h3><p>Original Layer 4 profiles, before atlas rerouting. Sampled peaks measure ground over 18 m, including stream beds under bridges. A design limit alone cannot establish a passable route.</p>'+
+ '<table><tr><th>Route</th><th>Run</th><th>Rise</th><th>Peak</th><th>Target</th></tr>'+data.roads.slice(0,7).map(r=>'<tr><td>'+r.id+'</td><td>'+r.length+' m</td><td>'+r.rise+' m</td><td>'+r.peak+'%</td><td>'+r.limit+'%</td></tr>').join('')+'</table>'+
+ '<h3>Atlas alternatives</h3><p>These seven paths differ from the original splines. Mean grades use the endpoint elevations on the original terrain. Bridges, landings and the new alignments still need vertical profiles.</p>'+
+ '<table><tr><th>Route</th><th>Run</th><th>Rise</th><th>Mean</th><th>Target</th></tr>'+data.screen.map(r=>'<tr><td>'+r.id+'</td><td>'+r.run+' m</td><td>'+r.rise+' m</td><td>'+r.mean+'%</td><td>'+(r.limit?r.limit+'%':'Foot')+'</td></tr>').join('')+'</table>'+
+ '<h3>Historical parallels</h3><p><a href="https://historicengland.org.uk/research/results/reports/4-2011" target="_blank" rel="noreferrer">Byland Abbey</a> used channels to bring spring water back across drained ground. Here, separate channels serve the sacred court and the smiths.</p>'+
+ '<p><a href="https://nmm.pl/en/crane/historia-obiektu/" target="_blank" rel="noreferrer">The Gdańsk crane</a> used treadwheels to lift cargo at the harbour. The two cliff landings borrow that principle. The proposed lifting rates remain untested.</p>'+
+ '<p><a href="https://historicengland.org.uk/research/methods/characterisation/historic-landscape-characterisation/london-thesaurus" target="_blank" rel="noreferrer">Historic England’s burgage plots</a> put houses along the street on deep holdings. That arrangement informs the narrow fronts on the Plains.</p>'+
+ '<h3>Sources &amp; controls</h3><p>The hill and recognizable places follow local survey and image references. The hydraulic system, expanded wards and new roads are design proposals. The final fields illustrate a local supply district only.</p>'+
+ '<p>'+['Layer1-Base','Layer2-Hydrology','Layer3-Fortifications','Layer4-Conveyance','Layer4A-District-Anchors'].map((f,i)=>'<a target="_blank" href="Whiterun-'+f+'.html">'+['Terrain','Water','Walls','Roads','Anchors'][i]+'</a>').join(' · ')+'</p>'+
+ '<p>1–8 switch plates. Drag to pan, scroll to zoom. C compares two stages. H hides the controls. Choose a landmark or click its roof.</p>';
+ document.querySelector('dialog').showModal()
+};
+resetView('city');change(8)
+</script></body></html>
