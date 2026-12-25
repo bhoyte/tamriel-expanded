@@ -373,7 +373,7 @@ heap(26000, 0, 27, 1.5, (1.8, 5.5), (0.022, 0.050), 1.3, "Chewed lining", SHRED)
 q = luck.choice(np.nonzero((mids[:, 1] > 96) & (mids[:, 2] > -8) & (mids[:, 2] < 16))[0], 700)  # A few stalks caught in the walls
 out = room - mids[q]
 out /= np.linalg.norm(out, axis=1, keepdims=True)
-stalks("Caught straw", mids[q] + out * 1.0, luck.normal(size=(700, 3)) * (1, 1, 0.5) + out * 0.4, out, luck.uniform(4, 13, 700), luck.uniform(0.07, 0.14, 700))
+stalks("Caught straw", mids[q] + out * 0.7, luck.normal(size=(700, 3)) * (1, 1, 0.35) + out * 0.15, out, luck.uniform(2.5, 8, 700), luck.uniform(0.04, 0.085, 700), droop=0.45)
 count = 420  # Dropped along her way
 y = np.r_[luck.uniform(8, 92, 150), -4 - np.abs(luck.normal(0, 34, 270))]
 x = np.r_[luck.normal(0, 4.5, 150), luck.normal(0, 21, 270)]
@@ -382,7 +382,7 @@ a = luck.uniform(0, 2 * pi, count)
 stalks("Dropped straw", np.c_[x, y, z], np.c_[np.cos(a), np.sin(a), luck.normal(0, 0.07, count)], np.tile((0.0, 0, 1), (count, 1)), luck.uniform(5, 17, count), luck.uniform(0.07, 0.15, count))
 count = 34  # Hanging from the slipped stone, stirred by the draught
 x = luck.choice((-1, 1), count) * luck.uniform(2, 13, count)
-stalks("Hanging straw", np.c_[x, luck.uniform(-4, 1, count), 25.0 - 0.02 * x * x + 0.14 * x], np.c_[luck.normal(0, 0.45, count), luck.normal(-0.2, 0.3, count), -np.ones(count)], np.tile((0.0, -1, 0), (count, 1)), luck.uniform(5, 10, count), luck.uniform(0.06, 0.12, count))
+stalks("Hanging straw", np.c_[x, luck.uniform(-4, 1, count), 25.0 - 0.02 * x * x + 0.14 * x], np.c_[luck.normal(0, 0.45, count), luck.normal(-0.2, 0.3, count), -np.ones(count)], np.tile((0.0, -1, 0), (count, 1)), luck.uniform(5, 10, count), luck.uniform(0.045, 0.09, count), droop=0.55)
 
 # Chewed sacking and wool, crumpled into the bowl
 weave = Look("Sacking", 0.95)
@@ -410,7 +410,7 @@ long = np.where(mids[q][:, 1] > 98, luck.uniform(3, 11, count), luck.uniform(1.5
 down = np.c_[luck.normal(0, 0.35, (count, 2)), -np.ones(count)]
 ROOT = Look("Root", 0.8)
 ROOT = ROOT.done(ROOT.ramp(ROOT.noise(2, 4), (0.3, (0.050, 0.030, 0.018)), (0.7, (0.17, 0.115, 0.070))))
-stalks("Roots", mids[q] + down * long[:, None] * 0.45, down, np.tile((0.0, 1, 0), (count, 1)), long, luck.uniform(0.03, 0.15, count) * np.sqrt(long / 5), ROOT, 0.35)
+stalks("Roots", mids[q] + down * long[:, None] * 0.45, down, np.tile((0.0, 1, 0), (count, 1)), long, luck.uniform(0.02, 0.09, count) * np.sqrt(long / 5), ROOT, 0.75)
 
 # Barrels: staves, hoops and age
 k = Look("Oak", 0.6)

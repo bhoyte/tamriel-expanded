@@ -28,10 +28,11 @@ sky = next(o for o in scene.objects if o.type == "LIGHT" and o.data.energy > 1e6
 inside.color, inside.shadow_soft_size = (1.0, 0.80, 0.58), 12
 WARM, COOL = (1.0, 0.80, 0.58), (0.66, 0.82, 1.0)
 LAMPS = {  # Name: lamp, then its strength over time. Everything not listed at a time is off
+    "her face at the hole": (light("AREA", (-9, 14, 17), (0, -40, 14), (0.90, 0.90, 1.0), 1, 5), [(39.4, 0), (41, 0.5e4), (42.99, 0.35e4), (43, 0)]),
     "nest warm": (light("AREA", (20, 100, 22), (1, 122, -6), WARM, 1, 8), [(5, 0), (7.5, 1.4e4), (9.5, 2.3e4), (20.99, 2.3e4), (21, 0), (47.59, 0), (47.6, 0.9e4), (51.99, 0.9e4), (52, 2.3e4), (57.4, 2.3e4), (58.2, 0)]),
     "nest cool": (light("AREA", (-26, 138, 16), (0, 124, -4), COOL, 1, 7), [(5, 0), (7.5, 0.8e4), (9.5, 2.0e4), (20.99, 2.0e4), (21, 0), (47.59, 0), (47.6, 2.4e4), (51.99, 2.4e4), (52, 0)]),
     "far wall": (light("AREA", (0, -300, 170), (0, -450, 60), (0.55, 0.75, 1.0), 1, 120), [(30.99, 0), (31, 1.5e6), (42.99, 1.5e6), (43, 4e5), (47.59, 4e5), (47.6, 0)]),
-    "lantern on her": (light("AREA", (-58, -72, 46), (-2, -118, 28), (1.0, 0.76, 0.50), 1, 12), [(30.99, 0), (31, 2.8e4), (39, 2.8e4), (42.5, 0.6e4), (42.99, 0.6e4), (43, 0)]),
+    "lantern on her": (light("AREA", (-58, -72, 46), (-2, -118, 28), (1.0, 0.76, 0.50), 1, 12), [(30.99, 0), (31, 2.8e4), (39, 2.8e4), (41, 1.6e4), (42.99, 1.6e4), (43, 0)]),
     "down the hole": (light("AREA", (1, 6, 20), (0, 60, -20), (0.62, 0.80, 1.0), 1, 14), [(20.99, 0), (21, 9e4), (30.99, 9e4), (31, 1.6e4), (41.5, 1.6e4), (43, 0.3e4), (43.01, 0)]),
     "bend": (light("AREA", (-7, 80, -4), (0, 58, -20), (0.75, 0.85, 1.0), 1, 6), [(20.99, 0), (21, 5e3), (30.99, 3e3), (31, 2.6e3), (42.99, 2.2e3), (43, 0)]),
     "her face below": (light("AREA", (13, 86, 5), (0, 54, -14), (0.86, 0.90, 1.0), 1, 7), [(42.99, 0), (43, 3.2e4), (47.59, 2.6e4), (47.6, 0)]),
@@ -52,8 +53,9 @@ JAWS = V((0, 0.050, 0.512)) * BIG  # Behind her front teeth, so the loose skin h
 NAPE = V((0, 0.50, 0.425)) * SMALL
 CORE = 0.62 * BIG  # From her nose to her middle
 seen = {}
+FOLD = -1.05  # Ears laid back as she ducks into the hole
 TEETH = [o for o in mum.parts if o.name.startswith("Tooth")]
-assert len(TEETH) == 2
+assert len(TEETH) == 4
 
 
 def show(b, yes):
@@ -98,10 +100,10 @@ def settle(p, place, t, i, much, stir=1.0):
 
 def limp(p, k):
     """Carried pups curl up: hind feet to the belly, forelegs to the chest, tail under."""
-    for n, x in (("chest", -0.32), ("neck", -0.32), ("head", -0.35), ("tail1", -0.6), ("tail2", -0.7), ("tail3", -0.6)):
+    for n, x in (("chest", -0.32), ("neck", -0.32), ("head", -0.35), ("tail1", -0.7), ("tail2", -0.8), ("tail3", -0.7)):
         p.bones[n].rotation_euler.x += x * k
     for L, s in (("L", 1), ("R", -1)):
-        for n, x, z in (("fore1", -0.30, -0.5), ("hind1", -0.30, -0.5), ("hind2", 0.20, 0)):
+        for n, x, z in (("fore1", 0.25, -0.45), ("fore2", 0.9, 0), ("fore3", 0.5, 0), ("hind1", 0.70, -0.45), ("hind2", -0.9, 0), ("hind3", 0.4, 0)):
             q = p.bones[n + L].rotation_euler
             q.x, q.z = q.x + x * k, q.z + z * s * k
 
@@ -170,7 +172,7 @@ def outside(t):
     mum.turn("neck", -0.34 + 0.10 * nose - 0.30 * low, 0, 0.10 * nose * math.sin(t * 2.2) - 0.16 * listen * (1 - nose))
     mum.turn("head", 0.10 + 0.20 * nose + 0.025 * nose * math.sin(t * 21) - 0.05 * low, 0, 0)
     for L, q in (("L", 1), ("R", -1)):
-        mum.turn("ear" + L, 0.12 * listen + 0.05 * math.sin(t * 6 + q), 0, -0.10 * listen * q)
+        mum.turn("ear" + L, 0.12 * listen + 0.05 * math.sin(t * 6 + q) + FOLD * low, 0, (-0.10 * listen + 0.35 * low) * q)
     breathe(mum, "spine", t, 0.010, 1.6)
     way = FACES(t)
     mum.arm.scale = (1 - 0.14 * low, 1, 1 - 0.18 * low)
@@ -185,7 +187,7 @@ def reach(goal, pitch, bend, neck, head, look, t, step):
     mum.shift("hips", at + V((0, -2.5 * bend, -6 - 2 * bend)))
     mum.turn("chest", -0.14 * bend), mum.turn("neck", neck, 0, look), mum.turn("head", head, 0, 0.5 * look)
     for L, q in (("L", 1), ("R", -1)):
-        mum.turn("ear" + L, -0.12 + 0.05 * math.sin(t * 5 + q), 0, -0.10 * q)
+        mum.turn("ear" + L, (0.36 if t >= 47.6 else -0.36) + 0.05 * math.sin(t * 5 + q), 0, -0.10 * q)
     breathe(mum, "spine", t, 0.010, 1.8)
     mum.arm.scale = (0.84, 1, 0.80)
     mum.arm.rotation_quaternion = Quaternion((0, 0, 1), pi) @ Quaternion((1, 0, 0), pitch)
@@ -205,7 +207,10 @@ def fetch(t):
         held = ease((t - 45.0) / 0.9)
         for b in pups[0].bones:  # It goes still the moment she has it
             b.rotation_euler = [q * (1 - held) for q in b.rotation_euler]
-        hang(pups[0], goal, -pi / 2 - 0.55 - 0.85 * held + 0.05 * math.sin(t * 7) * held, -0.05 + 1.10 * held, held)
+        sway = held * math.sin((t - 45.6) * 5.2)  # It swings a little with each step she takes
+        hang(pups[0], goal, -pi / 2 - 0.55 - 0.85 * held + 0.10 * sway, 1.05 * held + 0.05 * held * math.sin((t - 45.3) * 5.2), held)
+        pups[0].bones["hips"].rotation_euler.z += 0.07 * held * math.sin((t - 45.9) * 5.2)
+        breathe(pups[0], "chest", t, 0.02, 1.9)
 
 
 def land(t):
@@ -214,7 +219,7 @@ def land(t):
     low = track([(47.9, 0), (49.5, 1), (49.7, 1), (50.8, 0.35), (52, 0.5)], t)
     lick = track([(50.6, 0), (50.9, 1), (51.8, 1)], t)
     goal = LANDED + off
-    reach(goal, 0.30, low, 0.02 - 0.46 * low, 0.02 - 0.22 * low + 0.05 * lick * math.sin(t * 9), 0.06 * math.sin(t * 1.7), t, 18 * ease((t - 47.6) / 1.4))
+    reach(goal, 0.30 - 0.22 * low, low, 0.02 - 0.34 * low, 0.02 - 0.16 * low + 0.05 * lick * math.sin(t * 9), 0.06 * math.sin(t * 1.7), t, 18 * ease((t - 47.6) / 1.4))
     one = pups[0]
     held = 1 - ease((t - 48.8) / 0.7)
     if t < 49.55:
@@ -308,8 +313,8 @@ def before(t):
             keys = [(43, (-7, 88, -5), (0, 48, -11), 29, 40), (45.6, (-7, 89, -2), (0, 52, -9), 30, 30), (47.6, (-7, 98, 8), (0, 64, -1), 28, 28)]
             stop, cam.data.clip_start = 0.4, 10
         else:
-            keys = [(47.6, (16, 153, 27), (0, 101, 0), 29, 58), (49.8, (15, 151, 26), (0, 105, -1), 31, 50), (52, (13, 150, 25), (0, 109, -2), 32, 46)]
-            stop, cam.data.clip_start = 0.4, 24
+            keys = [(47.6, (16, 153, 24), (0, 101, 1), 29, 58), (49.6, (15, 151, 18.5), (0, 105, 3), 31, 50), (52, (13, 150, 21), (0, 109, -1), 32, 46)]
+            stop, cam.data.clip_start = 0.4, 9
         path = lambda j: V([glide([(q[0], q[j][i]) for q in keys], t) for i in range(3)])
         at, look, lens, focus = path(1), path(2), glide([(q[0], q[3]) for q in keys], t), glide([(q[0], q[4]) for q in keys], t)
         shake = V((math.sin(t * 1.1) * 0.15, 0, math.sin(t * 0.83 + 1) * 0.12))

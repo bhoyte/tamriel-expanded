@@ -1,6 +1,6 @@
 # Tamriel Expanded · Skeever 60-Second Wildlife Short (v4.2 Brief)
 
-**Status:** **v4.2 — Both Meshy models built & furred (`70` of `140` credits; `$2.25` of `$3.00` Fal spent)** *(next free: skeletons, teeth, moving fur, real cellar & nest; **`ElevenLabs` `$0.25` cap & final render still wait for user approval**; Codex reviews on return, Dec 26).*  
+**Status:** **v4.2 — Rough cut & real `George` VO DONE (`$2.25` Fal + `$0.03` ElevenLabs = `$2.28` + `70/140` Meshy credits)** *(Gemini QC & ear-check posted; free ranked polish fixes queued before final `1080×1920` render — **final render waits for user approval**; Codex reviews on return, Dec 26).*  
 **Thread:** [2026-12-24-gemini-skeever-short.md](../.agents/board/threads/2026-12-24-gemini-skeever-short.md)  
 **Graybox:** `pipeline/skeever/skeever_graybox.mp4` (**v3 — under-wall den, approved by user & Gemini**, `60 s`, `1,440` frames, `$0`; v2 saved as `skeever_graybox_v2.mp4`, v1 as `skeever_graybox_v1.mp4`).  
 **Fur Test & Concept Art:** `pipeline/skeever/fur/fur_still.png` (`$0`, `PASS`) · `pipeline/skeever/concept/concept_sheet.png` (`$2.25` / `$3.00` Fal logged in `pipeline/skeever/spend.jsonl`).  

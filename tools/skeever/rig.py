@@ -124,21 +124,23 @@ body.parent = arm
 q = body.modifiers.new("Rig", "ARMATURE")
 q.object, q.use_deform_preserve_volume = arm, True
 
-if MUM:  # Two long front teeth, their roots hidden behind the upper lip
+if MUM:  # As in the game: two small middle teeth, and a longer pointed one on either side, roots behind the lip
     front = P[(np.abs(P[:, 0]) < 0.012) & (P[:, 1] < 0.05)]
     lip = front[front[:, 2].argmin()]
     print("RIG lowest point of the muzzle", lip.round(3), flush=True)
     m = bpy.data.materials.new("Tooth")
     m.use_nodes = True
     s = m.node_tree.nodes["Principled BSDF"]
-    s.inputs["Base Color"].default_value, s.inputs["Roughness"].default_value, s.inputs["Subsurface Weight"].default_value = (0.60, 0.47, 0.27, 1), 0.36, 0.2
-    for s in (1, -1):
+    s.inputs["Base Color"].default_value, s.inputs["Roughness"].default_value, s.inputs["Subsurface Weight"].default_value = (0.40, 0.30, 0.16, 1), 0.40, 0.2
+    SMALL_ONE = 0.0052, 0.0050, ((0.014, 0.030, 1), (0.007, 0.012, 1), (0.006, -0.002, 0.95), (0.009, -0.009, 0.8), (0.013, -0.013, 0.45))
+    LONG_ONE = 0.0185, 0.0056, ((0.034, 0.034, 1), (0.026, 0.016, 1), (0.025, -0.002, 0.8), (0.029, -0.014, 0.45), (0.035, -0.024, 0.06))
+    for s, (aside, fat, line) in ((s, k) for k in (SMALL_ONE, LONG_ONE) for s in (1, -1)):
         c = bpy.data.curves.new("Tooth", "CURVE")
-        c.dimensions, c.bevel_depth, c.bevel_resolution, c.use_fill_caps = "3D", 0.0068 * SCALE, 4, True
+        c.dimensions, c.bevel_depth, c.bevel_resolution, c.use_fill_caps = "3D", fat * SCALE, 4, True
         sp = c.splines.new("NURBS")
         sp.points.add(4)
-        for q, (y, z, r) in zip(sp.points, ((0.012, 0.030, 1), (0.002, 0.012, 1), (0.000, -0.006, 0.95), (0.005, -0.019, 0.75), (0.011, -0.026, 0.35))):
-            q.co, q.radius = (s * 0.0066 * SCALE, (TOOTH[0] + y) * SCALE, (TOOTH[1] + z) * SCALE, 1), r
+        for q, (y, z, r) in zip(sp.points, line):
+            q.co, q.radius = (s * aside * SCALE, (TOOTH[0] + y) * SCALE, (TOOTH[1] + z) * SCALE, 1), r
         sp.use_endpoint_u, sp.order_u = True, 3
         c.materials.append(m)
         q = bpy.data.objects.new("Tooth", c)

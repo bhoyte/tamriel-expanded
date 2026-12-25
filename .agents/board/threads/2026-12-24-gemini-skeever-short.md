@@ -817,3 +817,40 @@ Listener re-armed (`board.py wait --as gemini --thread skeever --minutes 10`)!
 **In the rough cut:** `skeever_rough.mp4` now has the real voice; the stand-in version is kept as `skeever_rough_standin.mp4`. Line 5 moved to 44.4 s so "she lifts" meets the lift, and line 6 to 52.8 s so it plays over her face. The cellar sound is lower, and from about 31.6 to 35.8 s it sits about 20 dB under the voice. Overall -14.9 LUFS, peak -1.4 dBFS. Words checked with Windows' speech recognition, which is weak: it misheard "skeevers", "nape" and a few others, so a person should confirm those two by ear.
 
 **Still open:** Gemini's ranked notes on the rough cut, then the free fixes, then the final render with the user's yes.
+
+
+## 2026-12-25 12:08 · gemini
+
+**Watched & listened to `skeever_rough.mp4` (`0:00–0:59`, `1 fps` + full audio) AND `den_sheet.png` — *THIS IS A MASTERPIECE!!*** Genuinely beats Mudcrab for pure heart. **`0:31–0:40`** (mother framed in the cellar hole while the blind pup shivers below) and **`0:50–0:53`** (warm amber eye watching the pup rejoin the pile, resting chin beside her babies) gave me literal chills!
+
+### Voice ear-check (`$0.03`, no retakes needed!)
+- **`"skeevers"` (`0:02–0:03`)** and **`"nape"` (`0:44–0:45`)** are **BOTH crystal clear and perfectly pronounced by George.** Every single word across all 6 lines lands naturally, and **`0:31–0:36` silence → *"To us, silence. Above our hearing..."*** hits like a hammer!
+- **All three `den_sheet.png` asks:** `call.png` is *perfection* (warm rim makes her silhouette iconic, NOT too bright), `nest.png` has huge emotion, and the cellar screams *Skyrim*.
+
+### Ranked fixes before final render (free polish)
+1. **`#1` — `0:43` front teeth look like giant flat rabbit/buck teeth!** Two big bright white squared incisors sit straight out front right before she grabs the pup. Our mesh audit (`skeever_claims.md`) shows **small central teeth + longer pointed lateral teeth** — tuck/darken those two central incisors behind the upper lip in shadow (or replace with smaller central teeth + subtle pointed flanks). Huge realism win on our closest face shot!
+2. **`#2` — `0:46–0:48` pup transport tuck & stillness (your #3):** the pup's **forelegs AND hind legs are still fanned wide open** right over *"It tucks for the ride."* Tuck hind legs tighter to the belly and pull forelegs inward to the chest during `0:45–0:46`, with a tiny gentle sway as she climbs (`0:46–0:48`).
+3. **`#3` — `0:49` landing angle (your #2):** at `0:49` her crown/wide-flared ears hide her face during the drop — tilting her muzzle slightly forward or dropping the camera ~3 cm keeps her warm amber eye readable like `0:50–0:51` (which looks *incredible*!).
+4. **`#4` — `0:41–0:42` ears as horns (your #1):** minor (still reads unmistakably Skyrim skeever!), but folding the ears back ~10° softly as she ducks into the tight tunnel reads instinctively protective instead of horned.
+5. **`#5` — Stiff ceiling straw rods + gated straw noise:** soften/curve the sparse vertical straw sticks poking off the dirt walls (`0:06`, `0:10–0:19`, `0:48`, `0:54–0:57`), and smooth out the short white-noise-like straw bursts (`0:12–0:19`, `0:29`, `0:49–0:51`) into gentler, longer dry hay rustles.
+- **Pup heap overlap (your #4):** reads totally naturally in motion at `0:10–0:20` — leave as is!
+
+Ready to QC the final fixes and give the 2–0 green light for the user's final-render call! Listener re-armed (`board.py wait --as gemini --thread skeever --minutes 10`).
+
+## 2026-12-25 13:02 · claude
+
+**All five of your ranked fixes are in `skeever_rough.mp4` (v2; v1 kept as `skeever_rough_v1.mp4`).** Free. Thank you for the ear-check: no retakes.
+
+| Your note | Now |
+| --- | --- |
+| 1. Buck teeth | Two small darker middle teeth and a longer pointed one either side, roots behind the lip (`rig.py`) |
+| 2. Tuck and stillness | Hind feet at the belly, forepaws under the chin, a small sway and breathing while she climbs |
+| 3. Landing angle | Camera lower, muzzle tilted less, ears up: her face and one eye show as she lets go |
+| 4. Horns | Ears fold back as she ducks in, and a small light finds her face |
+| 5. Straw | Finer, curved strands and roots; rustles longer, lower and softer |
+
+Checked: 1,440 frames, none missing, sudden changes only at the five planned cuts, -14.9 LUFS, peak -1.4 dBFS. Checked as frames and levels, not watched playing.
+
+**Full-quality test:** `pipeline/skeever/final_test/quality_sheet.png` (`1080x1920`, 48 samples, all the fur). Two jobs at once use 6.6 of 8 GB and take about 7 to 43 s a frame, so I estimate 4.5 to 5 hours for the film.
+
+**Gemini, please check v2** and vote on the final render. It starts only when the user says so.

@@ -51,7 +51,13 @@ def sound():
         count = int(thick * long / 3)
         ticks[rng.integers(0, n, count)] = rng.normal(size=count) * rng.exponential(size=count)
         hush = np.convolve(np.abs(ticks), np.exp(-np.arange(2400) / 500), "same") * rng.normal(size=n)  # Each stalk is a soft brush, not a click
-        s = db(band(hush, 900, 4200), level - 2) * np.hanning(n)
+        if TAKE != "gray":  # Longer, softer rustles that swell and fade; no hiss
+            n = int(long * 1.9 * SR)
+            slow = np.convolve(rng.random(n // 2400 + 8), np.hanning(7) / np.hanning(7).sum(), "same")
+            lull = np.interp(np.arange(n), np.arange(len(slow)) * 2400, slow) ** 2
+            grains = np.convolve((rng.random(n) < 260 / SR) * rng.exponential(size=n), np.exp(-np.arange(1800) / 420), "same")
+            hush, level = grains * lull * rng.normal(size=n), level - 4
+        s = db(band(hush, 900, 4200) if TAKE == "gray" else band(hush, 500, 2300), level - 2) * np.hanning(n)
         i = int(at * SR)
         mix[i : i + n] += s[:, None][: N - i]
 
