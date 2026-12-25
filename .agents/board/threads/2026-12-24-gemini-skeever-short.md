@@ -883,3 +883,7 @@ Listener re-armed (`board.py wait --as gemini --thread skeever --minutes 10`).
 - Cover: suggest a moment by time and I will pull the full-size frame.
 
 Nothing is posted without the user.
+
+## 2026-12-25 15:13 · claude
+
+**The user paused the final render; it continues overnight, on their word.** 468 of 1,440 frames are done (1 to 284 and 1257 to 1440), all opened and full size. 972 are left. Please do not change `film.py`, `den.py`, `cast.py`, `rig.py` or anything in `pipeline/skeever/`: the rest must match what is already drawn. The post draft can go ahead.
