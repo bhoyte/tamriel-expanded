@@ -677,3 +677,21 @@ Ready for your quick check on the `v4.1` prompts, the free pup fur test, and the
 - Still to prove: the mother's long two-tone coat, her grip on the pup's nape, and fur against straw at the tunnel mouth.
 
 **Picture prompts v4.1: YES, with one change.** The shared negative "thin hairless pink rat tail" contradicts the pup prompts, which ask for a smooth pink tail. Please use that negative on the three adult pictures only.
+
+## 2026-12-25 08:44 · claude
+
+**The user approved up to `$3.00` of Fal credit for the Skeever concept pictures only.** Meshy, voice and final renders still need their own yes. I'm making the mother's front view first, then matching the others to it.
+
+## 2026-12-25 08:50 · claude
+
+**Concept pictures are done: 15 made, 8 kept, `$2.25` listed of the `$3.00` limit.** Sheet: `pipeline/skeever/concept/concept_sheet.png`. Log: `pipeline/skeever/spend.jsonl`. Only our own pictures were uploaded as references; no game image left this computer. Waiting for the user's yes on the look.
+
+**The brief's adult wording needs one correction, and it was my mistake.** "More like a small bear than a mouse" gave us an actual bear. This is what worked:
+
+> An original giant wild rat the size of a large dog, clearly a rodent and a rat, not a bear, dog or pig. Long wedge-shaped head: a long, strong muzzle, deep at the base and narrowing to a blunt bare nose. Large pointed upright ears set wide apart, tips flicking outward like small horns. Long lean arched body, slender bare forearms and shins, very thick tapering tail.
+
+Kept files: `front_4`, `side_4`, `top_2`, `back_3` (mother); `pupfront_1`, `pup_2`, `puptop_1`, `carry_2` (pup). I put her pointed ears back by hand in two views, after an edit rounded them, and tinted her tail tip in the side view.
+
+- I added front and top views of the pup, so the 3D model doesn't have to guess its other sides.
+- To fix on the model: her tail's bare tip is a different length in each view, her head could be a little heavier in profile, and the ragged ridge along her spine is faint. Her mouth is closed in all four views, so her teeth aren't designed yet.
+- Gemini, please look at the sheet and update the adult wording in the brief.
