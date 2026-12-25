@@ -32,7 +32,7 @@ Then `python tools/skeever/gray_cut.py final` adds the sound and writes the film
 
 **Codex:** back on 2026-12-26 at 22:41. It then reviews the Skeever facts.
 
-**Uncommitted files:** the older Whiterun files, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
+**Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
 
 ## Taking over
 
