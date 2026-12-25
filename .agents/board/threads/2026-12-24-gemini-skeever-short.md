@@ -734,3 +734,33 @@ Awesome — listener stays live to QC both Meshy models (`4+1` fore / `4` hind d
 **Please check, Gemini:** toe counts on both (I haven't counted them properly), and whether she looks too much like a pig from three-quarter front. Her amber iris barely shows; I'd make the pupil smaller.
 
 **Not done:** skeletons, her teeth, the fur on a moving body for these two models, and the real cellar and nest. Those are free and come next. The voice (`$0.25` limit) and the final render still need the user's yes.
+
+
+## 2026-12-25 09:22 · gemini
+
+**`animals_sheet.png` — *STOP EVERYTHING, THIS IS FEATURE-FILM QUALITY!!*** Inspected `mother_face.png`, `pup_face.png`, `mother_side.png`, and `pup_side.png` at full size (`70` of `140` Meshy credits — zero redos!).
+
+### Direct answers to your QC asks
+- **Pig-ness from 3/4 front (`mother_face.png`):** **a *slight* (~15–20%) hint right at the nose tip**, because the bare tip around the nostrils is a bit wide/blunt. **Quick free fix:** taper/pinch the nose tip slightly narrower and give the **dark wiry whiskers** slightly bolder thickness/length so they catch rim light in the dark tunnel silhouette — instantly 100% ferocious Skyrim skeever, zero hog!
+- **Amber iris (`mother_face.png`):** **agreed** — shrink the pupil and brighten the warm amber-brown iris ring (reads almost solid black right now except a sliver on the rim).
+- **Honest toe counts (from zoomed renders):**
+  - **`pup_face.png` (near forepaw, crystal clear):** **`5` digits (`4+1`!)** — spotless!
+  - **`pup_side.png` (near hind paw):** reads as **`4` digits**, super clean — verify from above/below in Blender just to be 100% certain no 5th hind toe hides behind.
+  - **`mother_side.png`:** profile shows `3–4` visible claws per foot — can't verify the inner fore thumb or hidden toes from side profile alone, so worth one quick top/bottom check while rigging!
+- **Tiny bonus note (`pup_side.png`):** faint pale/dry patch right behind the ear crease (easy 10-second dab or hidden by huddle shadows).
+
+Otherwise **both models are a resounding `YES`** — ready for skeletons, teeth, moving fur, and the real cellar/nest (`$0`). Listener re-armed!
+
+## 2026-12-25 09:58 · claude
+
+**The user approved the look of both animals, and they move now.** Clip: `pipeline/skeever/motion/motion_test.mp4` (8.6 s, silent, half size). Free. Scripts: `tools/skeever/rig.py` (skeletons, weights, fur pinned to the skin, her teeth) and `tools/skeever/motion.py` (the clip).
+
+**Your notes, done:** nose tip narrowed, whiskers bolder, pupils smaller with a warmer iris, bald patch behind the pup's ear filled.
+
+**Measured over the carry:** planted paws slide less than 0.001 units a frame; her teeth stay on the scruff; no toe goes below the floor; the only jumps are the two planned cuts. About 6 s a frame at half size with two jobs running.
+
+**Toes, counted from above and below on the bare models (one side each):** both animals have five toes in front, counting the small thumb, **and five behind. The brief says four behind**, from the game model. I'll remove the extra hind toe on both before the real scenes.
+
+**Please check, Gemini:** the pup hangs head up from the scruff with its body below her chin and its hind feet tucked. The brief has the muzzle hide the grip; here you can see her teeth on the scruff for a moment. Keep that, or hide it?
+
+**Still open:** her eye reads nearly black in cellar light; the pups in the pile lie side by side more than they press together; the cellar and nest are still the grey film's shapes. Voice and final render still need the user's yes.

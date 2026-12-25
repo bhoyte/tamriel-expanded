@@ -136,6 +136,11 @@ if MUM:
     tip = step(TAIL + 0.44, TAIL + 0.52, y)
 else:
     ear = step(0.285, 0.315, z) * (np.abs(x) > 0.115) * (y > 0.345) * (y < 0.55)
+    shell = BVHTree.FromPolygons([V(q) for q in P], [tuple(q.vertices) for q in skin.polygons])
+    for i in np.nonzero(ear > 0)[0]:  # Only the thin flap is ear; the neck behind it keeps its fur
+        n = skin.vertices[i].normal
+        hit = shell.ray_cast(V(P[i]) - n * 1e-3, -n, 0.06)
+        ear[i] *= hit[0] is not None
     bridge = np.clip(bump(P, (0, 0.0, 0.10), (0.075, 0.06, 0.08)) * 1.5 + bump(P, (0, 0.065, 0.165), (0.032, 0.05, 0.04)), 0, 1)
     shin = 1 - step(0.035, 0.085, z)
     shin[np.abs(x) < 0.17] = 0
@@ -165,7 +170,8 @@ if MUM:
     P = P + k * (P - root) * np.array((0.14, 0.08, 0.15))
     muzzle = np.exp(-(((P[:, 1] - 0.05) / 0.12) ** 2))[:, None]  # A deeper, blunter nose
     P[:, 2:] += muzzle * (P[:, 2:] - 0.53) * 0.10
-    P[:, :1] += muzzle * P[:, :1] * 0.12
+    P[:, :1] += muzzle * P[:, :1] * 0.10
+    P[:, :1] *= 1 - 0.24 * np.exp(-(((P[:, 1:2] + 0.03) / 0.075) ** 2))  # Narrow at the very tip, or she looks like a pig
     EYES = [(c + (1 - step(0.27, 0.46, c[1])) * (c - root) * np.array((0.14, 0.08, 0.15)), r * 1.12) for c, r in EYES]
 skin.vertices.foreach_set("co", (P * SCALE).ravel())
 skin.update()
@@ -243,7 +249,7 @@ for c, r in EYES:
     c0 = ramp.color_ramp
     c0.elements[0].position, c0.elements[0].color = 0.60, (0.012, 0.006, 0.004, 1)
     c0.elements[1].position, c0.elements[1].color = 0.95, (0.002, 0.001, 0.001, 1)
-    for p, v in ((0.72, (0.020, 0.008, 0.003, 1)), (0.80, (0.115, 0.038, 0.008, 1)), (0.875, (0.075, 0.024, 0.005, 1)), (0.905, (0.002, 0.001, 0.001, 1))):
+    for p, v in ((0.74, (0.018, 0.007, 0.002, 1)), (0.83, (0.120, 0.040, 0.008, 1)), (0.905, (0.070, 0.022, 0.004, 1)), (0.928, (0.002, 0.001, 0.001, 1))):
         c0.elements.new(p).color = v
     e.data.materials.append(m)
     e.parent = o
@@ -358,11 +364,11 @@ for q in (1, -1):
         at = np.array((q * (0.058 if MUM else 0.06), (0.055 if MUM else 0.035) + 0.013 * (k % 4), (0.485 if MUM else 0.075) + 0.013 * (k // 4)))
         i = np.linalg.norm(P - at, axis=1).argmin()
         p, u = P[i], nv[i]
-        ln = (0.17 if MUM else 0.09) * dice.uniform(0.6, 1.1)
+        ln = (0.21 if MUM else 0.09) * dice.uniform(0.6, 1.1)
         out = u * 0.8 + np.array((q * 0.5, 0.75, dice.uniform(-0.35, 0.25)))
         out /= np.linalg.norm(out)
         c = bpy.data.curves.new("Whisker", "CURVE")
-        c.dimensions, c.bevel_depth, c.bevel_resolution = "3D", (0.045 if MUM else 0.013), 2
+        c.dimensions, c.bevel_depth, c.bevel_resolution = "3D", (0.075 if MUM else 0.013), 2
         sp = c.splines.new("NURBS")
         sp.points.add(3)
         for v, t in zip(sp.points, (0, 0.35, 0.7, 1)):
