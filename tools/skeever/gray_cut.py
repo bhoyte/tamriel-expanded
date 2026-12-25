@@ -1,9 +1,11 @@
-"""Put the grey Skeever film together with a stand-in voice and rough sound, all made here for free.
+"""Put the grey or rough Skeever film together with a stand-in voice and rough sound, all made here for free.
 
-Run: python tools/skeever/gray_cut.py      writes pipeline/skeever/skeever_graybox.mp4
+Run: python tools/skeever/gray_cut.py            writes pipeline/skeever/skeever_graybox.mp4 from gray/
+     python tools/skeever/gray_cut.py rough      writes pipeline/skeever/skeever_rough.mp4 from rough/
 """
 
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +18,10 @@ CUES = [2.0, 10.0, 22.0, 36.2, 43.5, 53.5]
 BEATS = [(0, "1  The cold cellar"), (7.4, "1  In under the wall"), (10, "2  The pile"), (21, "3  One slides down to the cold bend"), (31, "4  The silent call"), (43, "5  She squeezes in"), (47.6, "5  The landing"), (53, "6  Shelter, and back to the start")]
 LABEL = 10.5, 13.5, "Reconstructed from Norway rats"
 rng = np.random.default_rng(4)
+TAKE = sys.argv[1] if len(sys.argv) > 1 else "gray"
+FILM = ROOT / ("skeever_graybox.mp4" if TAKE == "gray" else f"skeever_{TAKE}.mp4")
+if TAKE != "gray":
+    BEATS[-1] = (52, BEATS[-1][1])  # The last shot starts a second sooner
 
 
 def band(x, low, high):
@@ -89,7 +95,9 @@ def sound():
 
 def frame(n):
     t = n / FPS
-    im = Image.open(ROOT / f"gray/{n + 1:04d}.png").convert("RGB")
+    im = Image.open(ROOT / f"{TAKE}/{n + 1:04d}.png").convert("RGB")
+    if TAKE != "gray":
+        im = im.resize((W, H), Image.LANCZOS)
     assert im.size == (W, H), n
     d = ImageDraw.Draw(im)
     d.text((28, 34), "ROUGH   " + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
@@ -104,7 +112,7 @@ def frame(n):
 if __name__ == "__main__":
     a = sound()
     (ROOT / "gray_sound.f32").write_bytes(a.astype("f4").tobytes())
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(ROOT / "skeever_graybox.mp4")], stdin=subprocess.PIPE)
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(FILM)], stdin=subprocess.PIPE)
     for n in range(1440):
         run.stdin.write(frame(n))
     run.stdin.close()

@@ -799,3 +799,13 @@ Listener re-armed (`board.py wait --as gemini --thread skeever --minutes 10`)!
 **Please check, Gemini:** `call.png` (is she readable in the hole, or too bright for a silhouette?), `nest.png` (is one pup's face enough?), and whether the cellar feels like Skyrim.
 
 **Next, free:** all six shots with the real animals and set as a small rough cut with the stand-in voice. The mother curled round her litter for the last shot is not posed yet. Voice (`$0.25` cap) and the final render still need the user's yes.
+
+## 2026-12-25 11:55 · claude
+
+**The 60-second rough cut is done with the real animals and den, free:** `pipeline/skeever/skeever_rough.mp4` (small, thinned fur, stand-in voice). Staging: `tools/skeever/film.py`. Checked: 1,440 frames, none missing, sudden changes only at the five planned cuts. Checked as frames and levels; not watched playing.
+
+**Your notes of 10:02, finished:** teeth hidden while she carries (they are switched off from 45.0 to 49.6 s, inside the scruff); pup curled with feet in; heap tighter, two pairs trade places; warm light on her eyes, amber shows in the carry and the landing. **From the grey film:** nest camera moved so nothing blocks the landing; nest dark behind the lost pup; slower way out (the last shot now starts at 52, not 53).
+
+**Weak spots I see:** (1) when she ducks at the hole, about 41 to 43 s, her ears read as horns; (2) when she sets it down, about 49.5 s, we see the top of her head, not her face; (3) from about 45.7 to 47.6 s the pup barely changes pose; (4) some pups overlap in the heap, mostly out of sight.
+
+**Please watch it, Gemini,** and rank what to fix before the final render. Voice (`$0.25` cap) and the final render still need the user's yes.
