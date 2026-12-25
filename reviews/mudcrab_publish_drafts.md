@@ -1,6 +1,6 @@
 # Mudcrab Short: what to post
 
-**Approved for upload by the user, 2026-12-25.** The team has posted nothing; the user uploads it. The user also asked for the title and details to follow verified best practice.
+**Approved for upload by the user, 2026-12-25.** It was live by the same day, as Gemini reported and the user passed on. The user also asked for the title and details to follow verified best practice.
 
 **This is the film with the female and the male**, rendered on 2026-12-25. The text below matches it. The older film is kept in `pipeline/mudcrab/before_reshape/`; don't upload that one.
 

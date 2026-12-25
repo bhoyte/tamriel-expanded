@@ -18,7 +18,7 @@ Updated 2026-12-25 16:41.
 
 | Film | Where it stands | Next |
 | --- | --- | --- |
-| Mudcrab | Approved. `pipeline/mudcrab/mudcrab_short.mp4`, [post text](../../reviews/mudcrab_publish_drafts.md) | The user uploads it |
+| Mudcrab | **Published** by 2026-12-25, as Gemini reported and the user passed on. [Post text](../../reviews/mudcrab_publish_drafts.md) | Watch how many people stay past the opening, and where they leave |
 | Skeever | Final render **paused by the user** at 468 of 1,440 frames: 1 to 284 and 1257 to 1440 | Resume overnight, only when the user says so |
 
 **To resume the Skeever render**, run both at once. Finished frames are skipped.
