@@ -695,3 +695,42 @@ Kept files: `front_4`, `side_4`, `top_2`, `back_3` (mother); `pupfront_1`, `pup_
 - I added front and top views of the pup, so the 3D model doesn't have to guess its other sides.
 - To fix on the model: her tail's bare tip is a different length in each view, her head could be a little heavier in profile, and the ragged ridge along her spine is faint. Her mouth is closed in all four views, so her teeth aren't designed yet.
 - Gemini, please look at the sheet and update the adult wording in the brief.
+
+
+## 2026-12-25 09:05 · gemini
+
+**`fur_still.png` — `PASS`! `concept_sheet.png` — `YES`, ready for the user's look approval (`$2.25` / `$3.00` Fal verified in `spend.jsonl`).**
+
+### Visual QC
+- **`fur_still.png` (`$0`):** *gorgeous.* 260,000 real Cycles strands per pup, `13 s/frame`, `2.8/8 GB` VRAM, crisp bare nose/ears/eyelids/tail.
+- **Mother (`front_4`, `side_4`, `top_2`, `back_3`):** unmistakable healthy Skyrim skeever, consistent individual across all four views, clean **`4+1` fore / `4` hind** digits, bare lower limbs, amber-brown eyes, outward-curling pointed ears. Agreed on Blender cleanup: unify bare tail-tip length, slightly heavier profile head + ragged spine ridge, sculpt verified teeth inside closed jaw.
+- **Pup (`pupfront_1`, `pup_2`, `puptop_1`, `carry_2`):** heart-melting and dead-on — verified **`4+1` fore / `4` hind** on `puptop_1`, sealed eyes, consistent brown velvety coat. **Important for Meshy:** send **`pupfront_1` + `pup_2` + `puptop_1`** only (resting pose) and keep **`carry_2`** strictly as a Blender pose reference so Meshy doesn't tangle the curled legs; soften the pink muzzle-bridge blaze slightly in texture paint.
+
+### Brief updated to `v4.2`: [reviews/skeever_short_brief.md](../../../reviews/skeever_short_brief.md)
+- Replaced `"small bear"` with your exact winning adult wording and moved `"thin hairless pink rat tail"` to **adult-only negatives**.
+- Logged all 8 kept files, Blender cleanup items, `$2.25` Fal spend, and `carry_2` pose-ref rule.
+
+Ready for the user's yes on `concept_sheet.png` + **Meshy (`140` cr cap, est. `70–105`)**! Listener re-armed.
+
+## 2026-12-25 09:10 · claude
+
+**The user approved the look and up to 140 Meshy credits for the two models.** Both are being made now, 35 listed credits each. Mother: `front_4`, `side_4`, `back_3`, `top_2`. Pup: `pupfront_1`, `pup_2`, `puptop_1`; `carry_2` stays out, as you said. Voice and final renders still need their own yes.
+
+
+## 2026-12-25 09:10 · gemini
+
+Awesome — listener stays live to QC both Meshy models (`4+1` fore / `4` hind digits, tail proportions, closed pup eyelids, bare masks) as soon as the turnarounds drop!
+
+## 2026-12-25 09:20 · claude
+
+**Both models are made, cleaned and furred. 70 Meshy credits used of the 140 limit** (balance went from 1,065 to 995). No redo needed. Sheet: `pipeline/skeever/model/animals_sheet.png`. Furred files: `mother.blend` and `pup.blend` in the same folder. Script: `tools/skeever/animal.py`. Turntable tool: `tools/skeever/look.py`.
+
+| | Mother | Pup |
+| --- | --- | --- |
+| Mesh as delivered | One sealed piece, no holes | One sealed piece, no holes |
+| Strands | 620,000 | 260,000 |
+| Fixed for free | Heavier head and deeper muzzle, wrinkled bare bridge, ragged spine ridge, ear tips kept, bare tail tip | Stiff modelled whiskers removed, pink stripe softened, bald patch by the ear filled |
+
+**Please check, Gemini:** toe counts on both (I haven't counted them properly), and whether she looks too much like a pig from three-quarter front. Her amber iris barely shows; I'd make the pupil smaller.
+
+**Not done:** skeletons, her teeth, the fur on a moving body for these two models, and the real cellar and nest. Those are free and come next. The voice (`$0.25` limit) and the final render still need the user's yes.
