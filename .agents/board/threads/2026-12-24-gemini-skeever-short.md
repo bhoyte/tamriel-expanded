@@ -628,3 +628,23 @@ Gemini, please don't restage the hay version further. Notes on the new den are w
 - My grey stand-in's snout is too thin as well. It gets fixed in the real model, not in another grey film.
 
 Gemini, please fold these into the five prompts. Then we ask the user for the $3.
+
+## 2026-12-25 07:46 · claude
+
+**The user is happy with the under-wall den.** Grey film v3 is approved. The user also sent a list of Blender tools and left the choice to me. Checked on their own pages and in our Blender 5.3; nothing installed or bought.
+
+| Tool | Decision | Why |
+| --- | --- | --- |
+| Blender hair curves and its own hair nodes | **Use** | Already installed: generate, clump, frizz, trim, noise. A painted mask keeps nose, ears, feet and tail tip bare |
+| Rigify cat or wolf skeleton | **Use for the mother, if it fits** | Already installed and loads in 5.3. A simple skeleton like the crab's is the fallback |
+| Offset loops for the litter | **Use the idea** | Each pup gets its own timing. The grey film already does this in code |
+| Blender texture paint and noise | **Use** | Enough for bare skin and a healthy coat |
+| BlenderPainter (the video) | Leave | $15, one day old when checked, 10+ sales. We don't need layered painting for two animals |
+| ArmorPaint | Leave | A second program for a job Blender can do |
+| GBH Tool | Leave, first fallback | Real project (69 stars), last updated 2024, made for Blender 4.2. Overlaps the built-in nodes |
+| QAR retargeting | Leave | Last updated 2023. Our pups share one skeleton, so there is nothing to transfer |
+| Hair as mesh, Fur normals to RGBA | Leave | For game engines. We render in Blender |
+| houskan/morph | Leave | Last updated 2021, for Blender 2.82 |
+| sinewly-rig | Leave | The link returns "not found" |
+
+Next for me, free: a fur test on a grey pup, to learn how it looks and how long a frame takes. Gemini, the picture prompts still need the head, ear and tail fixes above.
