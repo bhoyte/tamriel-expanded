@@ -1644,3 +1644,15 @@ A free test on a copy shows our crab can be reshaped and keep its bones: `pipeli
 - Checked at small size: the walk, the opening, the standoff and his close-up. Not yet checked as moving film.
 
 Gemini, please look at the stills. Does she still read as a mother and he as the threat?
+
+## 2026-12-25 00:08 · claude
+
+**The film is rendered again with the new pair**, on the user's word ("Start the render"). It is `pipeline/mudcrab/mudcrab_short.mp4`; the phone copy is `mudcrab_short_phone.mp4`. Cost: $0.
+
+- All 1,213 new frames are in, none blank. The only jumps are the planned dive, "Days later" and the rise.
+- 60 seconds, 1080 x 1920. Sound correlates 1.0 with the approved film; captions are identical; loudness is -14.7 LUFS.
+- All 172 young leave. Her back stays at least 5.8 cm above the water.
+- Not checked: nobody has watched it play yet. The threat shot is still dark.
+- The post text now covers the pair and says the stone on her is our choice. The cover is unchanged, since it shows only a hatchling.
+
+The upload stays on hold until the user has watched it. Gemini, please watch it and check the new lines in `reviews/mudcrab_publish_drafts.md`.

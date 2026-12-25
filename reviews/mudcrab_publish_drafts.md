@@ -2,7 +2,7 @@
 
 The user approved the finished film on 2026-12-24 and asked for the title and details to follow verified best practice. **Nothing is posted yet.** The user uploads it, or says so first.
 
-**On hold, 2026-12-24:** the user found that the crab looks generic beside Skyrim's own mudcrab. Hold the upload until they decide on a fix. The cover would change too.
+**On hold until the user has watched it.** The film was rendered again on 2026-12-25 with a female and a male closer to Skyrim's own mudcrab. The text below is for that film. Same title, sound, captions and cover. The older film is kept in `pipeline/mudcrab/before_reshape/`; don't upload that one.
 
 Choices follow YouTube's own help pages, read on 2026-12-24. Where a choice is only our judgement, it says so. Facts match [mudcrab_plan.md](mudcrab_plan.md) and [mudcrab_second_cut_biology.md](mudcrab_second_cut_biology.md).
 
@@ -27,15 +27,18 @@ One stone on the White River just opened its eyes. This Skyrim mudcrab is hiding
 Skyrim shows us a mudcrab that passes for a rock. It never says how one raises young. So we filled the gap with the biology of real freshwater crabs.
 
 FROM SKYRIM
-- The stone disguise, six walking legs and two claws
+- The stone disguise, spiny shell, huge claws and six walking legs
+- Some mudcrabs carry stones and some don't
 - One mudcrab spawn near Riverwood
 
 FROM REAL CRABS
 - The flap that holds the eggs, the paired openings and the male's two pairs of rods
 - The orange, H-shaped ovary
 - Young that hatch as tiny crabs and stay with their mother
+- In one decorator crab, grown females cover themselves far more than males, and males grow bigger claws for their size
 
 OUR CHOICES
+- She wears the stone and he has the giant claw. Skyrim never says which mudcrabs are female. The decorator crab is a sea species that wears living things, not rocks
 - The second crab on the bank. We found no evidence that males stay, so whether he's the father is unknown
 - The crouch, the raised claws, the size of the eggs and the misty pines
 - All 172 young leave in about four seconds. That is compressed time: in one species, mothers cared for hatched young for 7 to 10 days. We don't claim they all leave at once or all survive
@@ -49,6 +52,7 @@ SOURCES
 - Wehrtmann et al. 2010, Zoologia (hatchlings). doi 10.1590/s1984-46702010000600019
 - Fadlaoui et al. 2022 (7 to 10 days of care). doi 10.1080/07924259.2021.2024898
 - Sant'Anna et al. 2013, Open Journal of Ecology (young leaving). doi 10.4236/oje.2013.32019
+- Berke & Woodin, conference abstract on Oregonia gracilis (female and male decoration, claws)
 
 A fan-made film. Not affiliated with Bethesda.
 
