@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Speech
 $out = Join-Path $PSScriptRoot "..\..\pipeline\skeever\standin"
 $lines = @(
-  "They say skeevers can't stand the cold. Look under the hay.",
+  "They say skeevers can't stand the cold. Look behind the barrels.",
   "Eyes still shut, they fight the cold together. Each one burrows in, and they keep trading places.",
   "One slips clear of the warmth. Out here, heat drains fast.",
   "To us, silence. Above our hearing, a cold pup is calling.",

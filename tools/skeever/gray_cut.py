@@ -13,7 +13,7 @@ from scipy.signal import butter, sosfiltfilt
 ROOT = Path(__file__).resolve().parents[2] / "pipeline/skeever"
 FPS, SR, W, H, N = 24, 48000, 720, 1280, 60 * 48000
 CUES = [2.0, 10.0, 22.0, 36.2, 43.5, 53.5]
-BEATS = [(0, "1  The cold cellar"), (9, "2  Through the hole: the pile"), (21, "3  One crawls out to the doorway"), (31, "4  The silent call"), (43, "5  The carry"), (47.6, "5  The landing (cutaway view)"), (53, "6  Shelter, and back to the start")]
+BEATS = [(0, "1  The cold cellar"), (7.4, "1  In under the wall"), (10, "2  The pile"), (21, "3  One slides down to the cold bend"), (31, "4  The silent call"), (43, "5  She squeezes in"), (47.6, "5  The landing"), (53, "6  Shelter, and back to the start")]
 LABEL = 10.5, 13.5, "Reconstructed from Norway rats"
 rng = np.random.default_rng(4)
 
@@ -35,7 +35,7 @@ def sound():
     noise = noise * 0.6 + noise.mean(1, keepdims=True)
     swell = curve(*[(q, 0.75 + 0.35 * np.sin(q * 0.9) * np.sin(q * 0.37 + 1)) for q in np.arange(0, 60.5, 0.5)])
     open_, dull = db(band(noise, 90, 1100), -24) * swell, db(band(noise, 60, 420), -30)
-    inside = curve((0, 0), (7.8, 0), (9.6, 1), (20.8, 1), (21.6, 0), (47.4, 0), (47.8, 0.85), (55, 1), (56.8, 0), (60, 0))
+    inside = curve((0, 0), (6.6, 0), (9.6, 1), (20.9, 1), (21.2, 0.6), (30.9, 0.6), (31.2, 0.5), (47.4, 0.6), (47.8, 1), (54.6, 1), (57.6, 0), (60, 0))
     mix = open_ * (1 - inside) + dull * inside
 
     def straw(at, long, level, thick=140):
@@ -53,14 +53,21 @@ def sound():
         i = int(at * SR)
         mix[i : i + len(s)] += db(band(s, low, high), level)[:, None]
 
+    def scrape(at, long, level):  # Fur and feet against dry earth, in uneven shoves
+        n = int(long * SR)
+        s = np.arange(n) / SR
+        shove = np.clip(np.sin(s * 7 + 0.8 * np.sin(s * 3.1)), 0, None) ** 1.5
+        i = int(at * SR)
+        mix[i : i + n] += (db(band(rng.normal(size=n), 160, 1500) * shove, level) * np.hanning(n))[:, None]
+
     for at in np.arange(9.3, 20.6, 0.9):
         straw(at + rng.uniform(0, 0.4), rng.uniform(0.5, 1.1), rng.uniform(-39, -34), 90)
-    straw(21.4, 3.2, -31), straw(26.2, 1.0, -37), straw(28.6, 1.2, -38)
+    scrape(22.0, 3.0, -31), straw(24.6, 1.0, -37), straw(28.6, 1.2, -38)
     for q in range(5):
         tap(31.5 + q * 0.34, -34)
-    for q in range(8):
-        tap(39.5 + q * 0.42, -32 + 0.4 * q)
-    straw(44.8, 1.0, -31), straw(46.2, 1.2, -35), straw(49.35, 0.7, -27, 220), tap(49.5, -25), straw(50.4, 2.4, -32), straw(53.1, 1.6, -31, 200)
+    for q in range(7):
+        tap(39.4 + q * 0.42, -33 + 0.5 * q)
+    scrape(42.4, 2.3, -28), straw(44.8, 0.7, -33), scrape(45.9, 1.9, -30), straw(49.35, 0.7, -27, 220), tap(49.5, -25), straw(50.4, 2.4, -32), straw(53.1, 1.6, -31, 200)
     creak = np.arange(int(1.1 * SR)) / SR
     pulse = np.interp(np.cumsum(18 + 16 * np.sin(creak * 2.6)) / SR % 1, (0, 0.04, 0.3, 1), (0, 1, 0, 0))
     i = int(0.9 * SR)
