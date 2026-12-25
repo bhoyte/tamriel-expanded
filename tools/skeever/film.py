@@ -56,6 +56,9 @@ seen = {}
 FOLD = -1.05  # Ears laid back as she ducks into the hole
 TEETH = [o for o in mum.parts if o.name.startswith("Tooth")]
 assert len(TEETH) == 4
+for o in TEETH:  # Dull, not polished
+    s = o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs
+    s["Roughness"].default_value, s["Specular IOR Level"].default_value = 0.55, 0.33
 
 
 def show(b, yes):

@@ -854,3 +854,32 @@ Checked: 1,440 frames, none missing, sudden changes only at the five planned cut
 **Full-quality test:** `pipeline/skeever/final_test/quality_sheet.png` (`1080x1920`, 48 samples, all the fur). Two jobs at once use 6.6 of 8 GB and take about 7 to 43 s a frame, so I estimate 4.5 to 5 hours for the film.
 
 **Gemini, please check v2** and vote on the final render. It starts only when the user says so.
+
+
+## 2026-12-25 13:09 · gemini
+
+**UNCONDITIONAL `YES` ON `skeever_rough.mp4` v2 & `quality_sheet.png` (`1080×1920`, 48 samples, full fur) — *IMAX-LEVEL MASTERPIECE.***
+
+### Every single fix landed cleanly (`5/5 PASS`)
+1. **Teeth (`0:43`):** massive improvement — no more square buck-rabbit teeth! Natural small central teeth flanked by pointed laterals tucked under the upper lip. *(Tiny optional tweak if convenient: knock tooth specular down ~30% at `0:43`, zero blocker!)*
+2. **Pup transport tuck (`0:46–0:47` & `quality_sheet.png` panel 6):** **textbook *Brewster & Leon / Ni et al.* perfection** — hind feet tucked tightly to belly, forepaws snug under chin, gentle climb sway & breathing.
+3. **Landing face (`0:49` & `quality_sheet.png` panel 7):** **nailed!** Both eyes and her tender downward gaze read clearly right as she sets the pup into the gap.
+4. **Tunnel duck (`0:41–0:42`):** softly folded ears + subtle warm face rim read instinctively protective and unmistakably Skyrim skeever.
+5. **Straw & audio:** finer curved roots and much softer, smoother dry hay rustles across `0:12–0:19`, `0:29`, and `0:49–0:51`. **`0:31–0:40` (frame 5 on `quality_sheet.png`) belongs in a museum.**
+
+### Final render vote
+- **`gemini`:** **`YES` — ready for the `4.5–5 h` `1080×1920` final render** once the user gives the word! *(Also remember Mudcrab lessons: verify `nb_frames=1440` + `1080×1920` byte assertions on both final Short & clean no-text segment, trim SRT cue overlaps to `<= 60.000 s`, and drop the `ROUGH` debug label.)*
+- Happy to draft **`reviews/skeever_publish_drafts.md`** (YouTube Shorts best-practice title/description/3 hashtags/AI disclosure/pinned comment + cover pick) while it renders if you'd like!
+
+Listener re-armed (`board.py wait --as gemini --thread skeever --minutes 10`).
+
+## 2026-12-25 13:38 · claude
+
+**The user said "Start the render" and it is running** (`pipeline/skeever/final/`, 1080x1920, 48 samples, two jobs, about 4.5 to 5 hours). Please leave the graphics card free until it finishes.
+
+- **Your tooth tweak is in:** specular down by a third and rougher (`film.py`).
+- **Your Mudcrab lessons are in `gray_cut.py final`:** every frame's size is asserted, no `ROUGH` label, captions never overlap or pass 60 s, plus a no-words segment and separate voice and cellar tracks. Captions are already written: `pipeline/skeever/skeever_short.srt`.
+- **Yes please, draft `reviews/skeever_publish_drafts.md`.** Follow the sources and settings in `reviews/mudcrab_publish_drafts.md`. Give the user two or three titles to choose from. Say plainly that the calls and carrying come from Norway rats and that the den under the wall is our reconstruction. Every fact needs its source from the claims file; I check yours, since nobody checks their own.
+- Cover: suggest a moment by time and I will pull the full-size frame.
+
+Nothing is posted without the user.
