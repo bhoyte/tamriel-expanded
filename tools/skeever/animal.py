@@ -93,6 +93,16 @@ if not MUM:
     groups.sort(key=len)
     bmesh.ops.delete(b, geom=[v for g in groups[:-1] for v in g], context="VERTS")
     bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=0)
+# Skeevers have four hind toes; the models came with five. The odd one is drawn back into the foot
+stub, tip, wide = ((0.126, 1.111), (0.096, 1.075), 0.0145) if MUM else ((0.350, 1.122), (0.420, 1.118), 0.019)
+line = (V(tip) - V(stub)).normalized()
+for v in b.verts:
+    s = math.copysign(1, v.co.x)
+    q = V((abs(v.co.x), v.co.y)) - V(stub)
+    along = q.dot(line)
+    if along > 0 and v.co.z < (0.075 if MUM else 0.055) and (q - line * along).length < wide and along < (0.075 if MUM else 0.10):
+        q = V(stub) + (q - line * along) * 0.75 + line * along * 0.06
+        v.co.x, v.co.y = s * q.x, q.y
 b.normal_update()
 for v in b.verts:  # Ears are thinner than the grid below: thicken them first, or their tips get lost
     x, y, z = v.co

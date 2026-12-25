@@ -131,7 +131,7 @@ if MUM:  # Two long front teeth, their roots hidden behind the upper lip
     m = bpy.data.materials.new("Tooth")
     m.use_nodes = True
     s = m.node_tree.nodes["Principled BSDF"]
-    s.inputs["Base Color"].default_value, s.inputs["Roughness"].default_value, s.inputs["Subsurface Weight"].default_value = (0.36, 0.20, 0.075, 1), 0.34, 0.2
+    s.inputs["Base Color"].default_value, s.inputs["Roughness"].default_value, s.inputs["Subsurface Weight"].default_value = (0.60, 0.47, 0.27, 1), 0.36, 0.2
     for s in (1, -1):
         c = bpy.data.curves.new("Tooth", "CURVE")
         c.dimensions, c.bevel_depth, c.bevel_resolution, c.use_fill_caps = "3D", 0.0068 * SCALE, 4, True
