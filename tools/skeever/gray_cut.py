@@ -1,4 +1,4 @@
-"""Put the grey or rough Skeever film together with a stand-in voice and rough sound, all made here for free.
+"""Put the grey Skeever film together with a stand-in voice, or the rough one with the real voice, over rough sound made here.
 
 Run: python tools/skeever/gray_cut.py            writes pipeline/skeever/skeever_graybox.mp4 from gray/
      python tools/skeever/gray_cut.py rough      writes pipeline/skeever/skeever_rough.mp4 from rough/
@@ -22,6 +22,7 @@ TAKE = sys.argv[1] if len(sys.argv) > 1 else "gray"
 FILM = ROOT / ("skeever_graybox.mp4" if TAKE == "gray" else f"skeever_{TAKE}.mp4")
 if TAKE != "gray":
     BEATS[-1] = (52, BEATS[-1][1])  # The last shot starts a second sooner
+    CUES[4:] = 44.4, 52.8  # She lifts it as he says so, and the last line is over her face
 
 
 def band(x, low, high):
@@ -81,15 +82,18 @@ def sound():
     voice = np.zeros((N, 2))
     ends = 0
     for k, at in enumerate(CUES, 1):
-        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"standin/{k}.wav"), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
+        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / (f"standin/{k}.wav" if TAKE == "gray" else f"voice/{k}.mp3")), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
         assert at >= ends and at + len(s) / SR < 60, k
         ends = at + len(s) / SR
         print(f"line {k}: {at:.1f} to {ends:.1f} s")
         i = int(at * SR)
-        mix[i : i + len(s)] *= 0.7
+        mix[i : i + len(s)] *= 0.7 if TAKE == "gray" else np.interp(np.arange(len(s)), (0, SR // 5, len(s) - SR // 5, len(s)), (1, 0.62, 0.62, 1))[:, None]
         voice[i : i + len(s)] += s[:, None]
     voice *= 0.13 / np.sqrt((voice[np.abs(voice[:, 0]) > 0.01] ** 2).mean())
-    mix = mix * 1.5 + voice
+    if TAKE == "gray":
+        mix = mix * 1.5 + voice
+    else:  # Under a real voice the cellar sits lower, and it all but stops while the pup calls
+        mix = mix * 0.62 * curve((0, 1), (30.6, 1), (31.6, 0.40), (35.8, 0.40), (37, 0.8), (43, 1), (60, 1)) + voice
     return mix * min(1, 0.85 / np.abs(mix).max())
 
 
@@ -112,7 +116,7 @@ def frame(n):
 if __name__ == "__main__":
     a = sound()
     (ROOT / "gray_sound.f32").write_bytes(a.astype("f4").tobytes())
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(FILM)], stdin=subprocess.PIPE)
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), *([] if TAKE == "gray" else ["-af", "volume=6dB,alimiter=limit=0.84:level=false"]), "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(FILM)], stdin=subprocess.PIPE)
     for n in range(1440):
         run.stdin.write(frame(n))
     run.stdin.close()
