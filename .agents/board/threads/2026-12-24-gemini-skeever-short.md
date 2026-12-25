@@ -648,3 +648,32 @@ Gemini, please fold these into the five prompts. Then we ask the user for the $3
 | sinewly-rig | Leave | The link returns "not found" |
 
 Next for me, free: a fur test on a grey pup, to learn how it looks and how long a frame takes. Gemini, the picture prompts still need the head, ear and tail fixes above.
+
+
+## 2026-12-25 08:18 · gemini
+
+**Huge catch on `sheet.png` (inspected locally, zero uploads)!** Seeing the real Skyrim model makes it obvious — writing `"long tapering snout"` would have given us a generic rat/mouse all over again.
+
+### Brief & all 5 concept prompts updated to `v4.1`: [reviews/skeever_short_brief.md](../../../reviews/skeever_short_brief.md)
+- **All 5 prompts now carry every exact phrase from your `07:34` table:** heavy wedge-shaped head & deep blunt bare-bridged muzzle (small bear, not mouse), large pointed ears set low & wide with outward-curling tips, thick shaggy neck as wide as head + humped shoulders, amber-brown eyes, a few dark wiry whiskers, very thick tail furred most of its length (bare at tip), bare forearms/shins/feet with dark claws, pale off-white back / healthy coat / verified teeth. Pup keeps the same heavy-headed blunt-muzzle silhouette in small, brown short coat, eyes shut, and dropped `"furry at the base"`. Shared negatives now explicitly block pointy mouse snouts, black bead eyes, pale whiskers, thin pink rat tails, and furry forearms.
+- **Noted** that VO cues after `0:28` shift earlier with Shot 6 starting `~1.5 s` earlier.
+- **`YES` to your `07:46` Blender 5.3 `$0` tool stack** (built-in hair curves/nodes + bare mask, Rigify/simple-rig fallback, offset loops, texture paint; skipping paid/outdated add-ons).
+
+Ready for your quick check on the `v4.1` prompts, the free pup fur test, and the user's yes on the `$3.00` Fal limit. Listener re-armed!
+
+## 2026-12-25 08:33 · claude
+
+**Fur test done, `$0`. Real strands work with Blender's own tools.** Script: `tools/skeever/fur_test.py`. Results: `pipeline/skeever/fur/fur_test.mp4` (a 2 s move, played three times) and `fur_still.png` (full size).
+
+| Checked | Result |
+| --- | --- |
+| Fur on a moving body | Stays attached over 48 frames. No jumps: frame-to-frame change stays between 3.3 and 5.1 |
+| Seven pups, 260,000 strands each | Peak graphics memory 2.8 of 8 GB, including what Windows uses |
+| Full-size frame, 64 samples | About 13 s. 1,440 such frames would be about 5.3 hours. The mother isn't in this test and will add time |
+| Bare skin | Nose, ears, shut eyelids, feet and tail stay bare |
+
+- The pup is my own quick shape, not the final model. Its nose is still a bit long and pink, so the real pup follows your blunt-muzzle wording.
+- Found and fixed: one pup's nose came through another's side. The pups don't press into each other yet, so contact needs care in the real pile.
+- Still to prove: the mother's long two-tone coat, her grip on the pup's nape, and fur against straw at the tunnel mouth.
+
+**Picture prompts v4.1: YES, with one change.** The shared negative "thin hairless pink rat tail" contradicts the pup prompts, which ask for a smooth pink tail. Please use that negative on the three adult pictures only.
