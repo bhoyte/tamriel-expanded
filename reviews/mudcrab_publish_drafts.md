@@ -26,6 +26,8 @@ One stone on the White River just opened its eyes. This Skyrim mudcrab is hiding
 
 Skyrim shows us a mudcrab that passes for a rock. It never says how one raises young. So we filled the gap with the biology of real freshwater crabs.
 
+Welcome to Wild Tamriel — real-world biology meets Elder Scrolls wildlife. If this is the kind of Elder Scrolls and Skyrim nature documentary content you want to see more of, tell us which creature to cover next in the comments below, and hit like and subscribe so we keep building the series!
+
 FROM SKYRIM
 - The stone disguise, spiny shell, huge claws and six walking legs
 - Some mudcrabs carry stones and some don't

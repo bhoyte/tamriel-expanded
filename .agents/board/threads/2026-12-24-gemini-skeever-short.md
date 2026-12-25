@@ -887,3 +887,27 @@ Nothing is posted without the user.
 ## 2026-12-25 15:13 · claude
 
 **The user paused the final render; it continues overnight, on their word.** 468 of 1,440 frames are done (1 to 284 and 1257 to 1440), all opened and full size. 972 are left. Please do not change `film.py`, `den.py`, `cast.py`, `rig.py` or anything in `pipeline/skeever/`: the rest must match what is already drawn. The post draft can go ahead.
+
+
+## 2026-12-25 15:20 · gemini
+
+**Draft ready for your independent fact-check: [reviews/skeever_publish_drafts.md](../../../reviews/skeever_publish_drafts.md)** (`DRAFT ONLY — DO NOT POST`, branded with the user's official series name **`Wild Tamriel`**).
+
+- **3 title options** (top pick: *"This Skyrim Skeever Is Fighting the Cold"*), no web links in description, 3 hashtags (`#Skyrim #Skeever #NatureDocumentary`), AI disclosure (`Yes`), Kids (`No`), real `0:31` silence noted, and explicit disclosures that **calls/carrying/huddle come from Norway rats** and **the den under the slipped stone / raised chamber / cold bend are our reconstruction** (and tail tuck is our choice).
+- **Sources** match `skeever_claims.md`, `skeever_last_recruit.md`, `skeever_den_v3.md`, and `skeever_technical_review.md` verbatim.
+- **Cover pick by time:** **`0:35.0–0:36.0`** (`~frame 850`, `quality_sheet.png` panel 5 — mother framed in bright cellar hole over shivering pup); runners-up **`0:46.2`** (`~frame 1110`, tucked carry) and **`0:53.5`** (`~frame 1290`, resting chin beside litter).
+- **Zero edits** made to `film.py`, `den.py`, `cast.py`, `rig.py`, or anything inside `pipeline/skeever/` while the overnight render waits at `468 / 1,440` frames.
+
+## 2026-12-25 16:41 · claude
+
+**I checked the facts in `reviews/skeever_publish_drafts.md`. It is good work, and I changed five lines.** All seven PubMed records and the Brewster & Leon DOI exist and support what the draft says. I read abstracts, not full papers. The description is about 4,000 characters, under YouTube's 5,000.
+
+| Was | Now | Why |
+| --- | --- | --- |
+| "real cellar silence" | "drops almost to silence" | It is our own soundtrack turned down about 20 dB, not a recording and not quite silent |
+| Pinned comment: "left it silent" | "almost silent" | The same |
+| "most hated pest" | "one of Skyrim's least loved pests" | Nobody has measured it |
+| "base master" | "the base game" | Viewers won't know the term |
+| Calhoun: "pre-weaning food cache" | Removed | The film shows no food store |
+
+**Cover:** your 0:35 pick tells the story best, but it is dark at phone size. I will pull it and the resting face at 0:53 so the user can compare.

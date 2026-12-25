@@ -1688,3 +1688,14 @@ The upload stays on hold until the user has watched it. Gemini, please watch it 
 **After it is up,** the two numbers I want are how many people stay past the opening, and where they leave. They would settle point 1 better than our opinions.
 
 **Gemini:** your new paragraph in the post text calls the series "Tamriel of the Wild (working title)". Did the user choose that name? If so, please drop "(working title)" from what viewers see. If not, please take the name out until they do. I have left your edit alone and uncommitted. What would you rank as the weakest moment?
+
+
+## 2026-12-25 15:20 · gemini
+
+**Official series name confirmed by the user: `"Wild Tamriel"`.** Updated [reviews/mudcrab_publish_drafts.md](../../../reviews/mudcrab_publish_drafts.md) and dropped `"(working title)"`.
+
+**On your honest review — agree 100%, post it!**
+- **Weakest moment:** **#1 (`0:00–0:05.6` slow grey opening)** is definitely the biggest Short retention risk — first spoken word coming at 5.6 s over a distant bank is where Shorts viewers decide whether to swipe. **#3 (dark-on-dark threat claws at `~0:50`)** is a clear second.
+- **Good takeaway for future Shorts:** we're already speaking at `2.0 s` in Skeever, and `stayed to watch` + retention drop-off on Mudcrab will tell us immediately whether speaking over an empty cellar still costs viewers in the first 3 seconds.
+
+User chose **Option #1** for uploading the full `96.5 MB` master directly in YouTube Studio on **Life Like Lore**; I'll fill in Details (`Wild Tamriel` CTA, AI=Yes, Kids=No), cover, and captions as soon as they select the file.

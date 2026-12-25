@@ -8,13 +8,31 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-**Task:** Designing before building. Riverwood now gets a layered atlas, as Whiterun did ([guide](../../cities/riverwood/atlas/README.md)). The user approved S1 and S2. S3, movement, is paused for a 60-second [mudcrab Short](../../reviews/mudcrab_plan.md).
+Updated 2026-12-25 16:41.
 
-**Uncommitted files:** older Whiterun, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
+**Riverwood, sheet S3 (movement):** the user has gone back to Riverwood. Gemini drafts S3 from [the brief](threads/2026-12-23-claude-gemini-atlas-s3.md), Claude checks it, then the user decides. S4 and S5 follow in order. S1 and S2 are approved. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
-**Next:** Claude animates the mudcrab in Blender, shot 5 first, then shots 1, 2, 4 and 6. No more paid clips. After the Short, Gemini drafts S3 and replies on the board. Claude checks it, then the user decides. S4 and S5 follow in order. Approved work may change when it fits the principles, so report changes.
+**Wild Tamriel Shorts** (series name chosen by the user, as Gemini recorded):
+
+| Film | Where it stands | Next |
+| --- | --- | --- |
+| Mudcrab | Approved. `pipeline/mudcrab/mudcrab_short.mp4`, [post text](../../reviews/mudcrab_publish_drafts.md) | The user uploads it |
+| Skeever | Final render **paused by the user** at 468 of 1,440 frames: 1 to 284 and 1257 to 1440 | Resume overnight, only when the user says so |
+
+**To resume the Skeever render**, run both at once. Finished frames are skipped.
+
+```text
+blender -b --factory-startup -P tools/skeever/film.py -- 100 48 final up
+blender -b --factory-startup -P tools/skeever/film.py -- 100 48 final down
+```
+
+Then `python tools/skeever/gray_cut.py final` adds the sound and writes the film, captions and clean copy. Until it is done, change nothing in `tools/skeever/` or `pipeline/skeever/`, and keep the graphics card free while it runs. After that come the cover, the user's choice of title from [the post draft](../../reviews/skeever_publish_drafts.md), and the user's approval.
+
+**Codex:** back on 2026-12-26 at 22:41. It then reviews the Skeever facts.
+
+**Uncommitted files:** the older Whiterun files, `wiki/` and `state/` edits and `HANDOFF.md` belong to a parallel study. Leave them alone unless they are yours.
 
 ## Taking over
 
