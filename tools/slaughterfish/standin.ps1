@@ -3,13 +3,15 @@ Add-Type -AssemblyName System.Speech
 $out = Join-Path $PSScriptRoot "..\..\pipeline\slaughterfish\standin"
 New-Item -ItemType Directory -Force $out | Out-Null
 $lines = @(
-  "That was a miss. Folk say this lake's teeming with slaughterfish.",
-  "With jaws like a gar's, it edges alongside. Watch where the tips line up.",
-  "One fin twitches.",
-  "Two rivals? Watch the jaws. It's trying to swallow the smaller one head first.",
-  "The jaws open to shift their grip.",
-  "And it's gone.",
-  "It's clear. But folk say this lake is teeming.")
+  "Whiterun's waters are full of life.",
+  "Slaughterfish eat all of it. Even their own.",
+  "True to its name, it has one thing on its mind. Unyielding. Unrelenting.",
+  "Slaughter.",
+  "It could strike eight times before you finish one blink.",
+  "Now it turns the smaller one head first.",
+  "It can outswim an Olympic sprinter twice over.",
+  "So can they.",
+  "Folk say it's teeming with slaughterfish.")
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer
 $s.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::Male)
 $s.Rate = 0

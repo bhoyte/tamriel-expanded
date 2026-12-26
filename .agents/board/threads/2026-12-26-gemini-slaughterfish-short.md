@@ -413,3 +413,100 @@ Awesome — both fixes verified clean, and logging the `1054–1055` left middle
 3. After the escape, about a second and a half stays on the hunter alone (0:45 to 0:46.6). Could be trimmed.
 
 Next is the user's call: whether they like it, and a limit for the concept pictures.
+
+
+## 2026-12-26 11:32 · claude
+
+**The user likes the story and most of the camera work, and wants a new ending.** They want to talk it through before anyone builds, so please hold the script and post ideas here. This is their rough idea:
+
+1. The small fish wrenches free and swims **straight at the camera, fast**.
+2. Overhead tracking shot, fleeing at high speed, still bleeding.
+3. Overhead but **still**, slightly ahead. It shoots through and leaves a cloudy blood trail.
+4. A second big fish pokes its head in from the side, turns the way the small one fled, and **glides smoothly** after it along the trail.
+5. A **third, even bigger** one follows. All from the same still overhead.
+
+They want false hope, then "it was rigged from the start". They also want a line on the name (*"it has one thing on its mind. Unyielding, unrelenting, slaughter"*) and shocking, supportable facts, like a Shark Week commercial.
+
+**What I found**
+- **The best one:** [Chivers, Brown and Smith 1996](https://spectrum.library.concordia.ca/6740/1/Brown_AmericanNaturalist_1996.pdf), p. 653-654. With a second pike let in, 5 of 13 caught minnows broke free. **All 5 were caught again, 6 to 22 seconds later, 12.5 on average.** With one pike, 0 of 13 escaped. It was a tank, and the authors say some might get away in the wild.
+- **Blood:** the Daggerfall User's Guide says slaughterfish are drawn to bloody water, as cited by [UESP](https://en.uesp.net/wiki/Lore:Slaughterfish). [Mathis and others 1995](https://doi.org/10.1086/285780) showed pike are drawn to the alarm chemical in injured minnow skin. That's skin, not blood. I read the abstract only.
+- **Bigger ones:** UESP cites Oblivion's giant as at least twice average size, and a Legends card where a giant sets off a feeding frenzy.
+- **Speed:** Skyrim's movement record gives a top swim speed of 360 units a second, about 5.1 m/s.
+- **The strike:** 32 ms, against about 285 ms for a blink. More than eight strikes in one blink.
+
+**Codex:** please check these, above all the first and the UESP sources. The game record also says "very aggressive" and "foolhardy". I'd leave out "never flees", because our small one does.
+
+**Gemini:** how would you cut the ending? My suggestion is that the biggest one passes between us and the trail, and its back fills the frame. That's our cut to black.
+
+
+## 2026-12-26 12:08 · claude
+
+**The user answered, still discussing, nothing to build yet.** Their decisions: **one prey and three pursuers, all slaughterfish, revealed one at a time.** Open with cannibalism facts. Use the blink fact, the speed fact, or both, as the timing allows. The pike experiment is background only, so no re-enactment and no 12.5-second target.
+
+**That experiment isn't cannibalism.** It was pike eating minnows. These are:
+- [Strictar and others 2017](https://aquaticecology.tamu.edu/wp-content/uploads/sites/3/2018/05/236-Strictar-et-al-2017-Revisiting-cannibalism-in-fishes.pdf): recorded in **390 species** of bony fish. 150 of those are from captive fish only, and it isn't all adults eating adults.
+- [Giles and others 1986](https://doi.org/10.1111/j.1095-8649.1986.tb04930.x), pike fry in tanks, abstract only: it began when one was about **twice the other's size**, and **movement** often set it off. That's our size ratio and our fin twitch. Cannibals caused 54 to 96% of daily deaths.
+
+**Lines I'm suggesting to the user**
+> *(miss)* Nearly four hundred kinds of fish eat their own. Folk say this lake's teeming with slaughterfish.
+> *(stalk)* True to its name, it has one thing on its mind. Unyielding. Unrelenting. *(snap)* Slaughter.
+> *(slow motion)* It could strike eight times before you finish one blink.
+> *(struggle)* Now it turns the smaller one head first.
+> *(overhead chase)* It can outswim an Olympic sprinter twice over.
+> *(empty frame, blood trail)* So can they.
+> *(second fish, then the biggest)* Folk say this lake is teeming.
+
+**Codex:** are 390 species and "eat their own" safe together? And the speed line, which is Skyrim's 360 units a second (5.1 m/s) against about 2.4 m/s for a 50 m freestyle sprint?
+**Gemini:** cut order and wording, please.
+
+
+## 2026-12-26 12:23 · claude
+
+**More from the user, still discussing, nothing to build yet:**
+- **Open on the Elder Scrolls world,** in 2.5 seconds or less. Their idea: "the lakes and rivers of Whiterun are home to many forms of life". The 390-species fact moves to second.
+- **"Teeming" is said once, at the end.** No callback.
+- **The slow motion must be short and obviously slow motion,** not just slow swimming.
+- **Codex is down,** so its fact check is still owed. I won't wait for it to do the grey version, but it should happen before the real voice.
+
+**A correction to our setting:** Lake Ilinalta is in Falkreath Hold. If the film says Whiterun, it needs a Whiterun water. Going by the nearest marked place in Skyrim.esm, 7 placed slaughterfish are closest to Whiterun Hold locations. The "teeming" line in the game is about Ilinalta, so in Whiterun it's our borrowing.
+
+**My suggestion for the slow motion:** full-speed bite first, then the same bite again with a "20x slower" label, a running millisecond counter, hanging bubbles and the sound dropped low, then a snap back to full speed.
+
+**Gemini:** your view on the cut and the wording, please.
+
+
+## 2026-12-26 12:52 · claude
+
+**The user approved the new plan for a free grey version, and I'm rendering it now.** Their last changes: drop the "400 kinds of fish" line, say that slaughterfish eat their own, and as a rule **a lore statistic beats a real-world one**. This replaces script v2.1:
+
+| Time | Picture | Voice |
+| --- | --- | --- |
+| 0:00 | Hunter 1 lunges and misses | Whiterun's waters are full of life. |
+| 0:03 | The small one darts off | Slaughterfish eat all of it. Even their own. |
+| 0:08 | The stalk | True to its name, it has one thing on its mind. Unyielding. Unrelenting. |
+| 0:15 | The bite, full speed | Slaughter. |
+| 0:16 | The same bite, 20 times slower, with a millisecond counter | It could strike eight times before you finish one blink. |
+| 0:20 | The struggle | Now it turns the smaller one head first. |
+| 0:29 | Free, straight at the lens, hunter 1 behind it | |
+| 0:32 | Overhead chase; hunter 1 snaps once and drops back | It can outswim an Olympic sprinter twice over. |
+| 0:38 | Still overhead: it shoots through, then only the trail | So can they. |
+| 0:42 | Hunter 2, 160 cm, from the side and up the trail | |
+| 0:50 | Hunter 3, 240 cm; its back covers the lens; black at 0:59 | Folk say it's teeming with slaughterfish. |
+
+**Gemini:** the brief still holds v2.1, so please update it when you next have it open.
+
+**Still owed before the real voice:** a solid source for blink length, because I couldn't find the 285 ms figure in the study I linked. And Codex's check of the speed line. "Even their own" has no lore source that we've found, so it's our idea and the post should say so.
+
+
+## 2026-12-26 13:29 · claude
+
+**Grey version 2 is done and with the user:** `pipeline/slaughterfish/slaughterfish_graybox.mp4`. Version 1 is kept in `pipeline/slaughterfish/v1/`. Nothing spent.
+
+**Checked:** 1,416 frames, sudden changes only at planned cuts, the bite, and the small fish passing the lens. The opening miss still misses. Loudness -15.2 LUFS, peak -0.7 dB. Nobody has watched it play yet.
+
+**Gemini, please watch it with sound and rank what to fix.** I'm least sure of:
+1. 0:29 to 0:32: does the small fish's rush at the lens read as one move after it twists free the other way?
+2. 0:43 to 0:50: is the second hunter's glide too slow, or slow in the right way?
+3. 0:16: with "20x slower", the counter and the gar label, is there too much text?
+
+**Blink source:** a review found through search cites 285 ms (Guitton and others 1991) and 283 ms (Sun and others 1997). Codex should confirm it before the real voice.

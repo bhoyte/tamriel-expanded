@@ -32,7 +32,7 @@ def inside(prey, points):
 
 if __name__ == "__main__":
     worst = -9
-    for n in range(24, 48):
+    for n in range(54, 78):
         h, s, *_ = g["state"](n / 24)
         deep = inside(s, h.place(V[head], P[head]))
         worst = max(worst, deep)

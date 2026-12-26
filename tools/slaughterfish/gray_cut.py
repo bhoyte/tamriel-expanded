@@ -14,11 +14,11 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import butter, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parents[2] / "pipeline/slaughterfish"
-FPS, SR, W, H, N, END = 24, 48000, 720, 1280, 60 * 48000, 59.2
-CUES = [2.0, 9.0, 19.5, 29.0, 41.5, 47.2, 51.5]
-MISS, HIT, SHIFT, LOOSE, CLEAR = 1.2, 23.55, (33.0, 34.1), 41.7, 44.35  # As in graybox.py
-BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (19, "3  The sideways snap"), (28, "4  Rival or meal?"), (41, "5  The escape"), (46.6, "6  Clear water"), (55.9, "6  The third fish")]
-LABEL = 21.7, 25.2, "Strike reconstructed from Florida gar"
+FPS, SR, W, H, N, END = 24, 48000, 720, 1280, 60 * 48000, 59.0
+CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
+MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
+BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (49.4, "9  The third")]
+LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Swim speed from Skyrim's own data", 1085)]
 rng = np.random.default_rng(7)
 
 
@@ -39,7 +39,7 @@ def sound():
     noise = noise * 0.6 + noise.mean(1, keepdims=True)
     swell = curve(*[(q, 0.8 + 0.3 * np.sin(q * 0.8) * np.sin(q * 0.33 + 1)) for q in np.arange(0, 60.5, 0.5)])
     mix = (db(band(noise, 45, 260), -25) + db(band(noise, 260, 900), -40)) * swell
-    mix *= curve((0, 1), (19, 1), (21.4, 0.55), (23.4, 0.35), (23.6, 1), (28, 1), (44, 1), (47, 0.7), (56, 0.6), (60, 0.6))
+    mix *= curve((0, 1), (11, 1), (13.6, 0.6), (14.95, 0.3), (15.02, 1), (15.85, 1), (15.95, 0.16), (19.3, 0.16), (19.7, 1), (31.9, 1.1), (38, 1.1), (39.3, 0.8), (40, 0.30), (49, 0.34), (58, 0.6), (60, 0.6))
 
     def lay(at, s, level, pan=0.0):
         i = int(at * SR)
@@ -62,14 +62,22 @@ def sound():
         lay(at, np.sin(2 * np.pi * np.cumsum(stop + (start - stop) * np.exp(-q * 5)) / SR) * np.exp(-q * 3.2 / long) * np.clip(q * 200, 0, 1), level)
 
     rush(MISS - 0.06, 1.1, -13, 50, 1100, 0.10, 0.2), boom(MISS, 1.0, -16), clack(MISS + 0.11, -14), rush(MISS + 0.25, 1.8, -24, 80, 1400, 0.2, -0.3)
-    for at in np.arange(8.4, 18.8, 1.05):
+    for at in np.arange(8.4, 13.4, 1.05):
         rush(at + rng.uniform(0, 0.15), 1.3, -31, 40, 300, 0.5, rng.uniform(-0.3, 0.3))
-    rush(19.68, 0.45, -29, 200, 1300, 0.2, -0.3)
-    q = np.arange(int(2.0 * SR)) / SR  # The held breath before the snap
-    lay(HIT - 2.0, np.sin(2 * np.pi * np.cumsum(38 + 14 * (q / 2) ** 2) / SR) * (q / 2) ** 2.5, -23)
-    rush(HIT - 0.62, 0.75, -17, 40, 500, 0.85), clack(HIT, -12, 0.45), boom(HIT, 2.4, -13, 88, 30), rush(HIT + 0.05, 2.4, -20, 40, 380, 0.15)
-    for at in np.arange(25.9, CLEAR, 0.24):  # The thrashing, in step with its bursts
-        burst = 0.35 + 0.65 * abs(np.sin(at * 1.15)) ** 1.5 if at > 28 else 1
+    rush(14.08, 0.45, -29, 200, 1300, 0.2, -0.3)
+    # The bite as it really is: one crack, over before you know it
+    clack(BITE, -9), rush(BITE - 0.03, 0.8, -13, 60, 1500, 0.06), boom(BITE, 0.8, -15)
+    # The same bite slowed: everything drops, a long groan up to the jaws, one huge low knock, then the world snaps back
+    q = np.arange(int(1.4 * SR)) / SR
+    lay(AGAIN - 1.4, np.sin(2 * np.pi * np.cumsum(30 + 16 * (q / 1.4) ** 2) / SR) * (q / 1.4) ** 2, -19)
+    rush(AGAIN - 0.75, 0.9, -18, 35, 260, 0.85), clack(AGAIN, -12, 0.30), boom(AGAIN, 2.2, -11, 70, 24)
+    for k in range(26):  # Hanging bubbles, ringing far too low
+        n = int(0.22 * SR)
+        s = np.sin(2 * np.pi * rng.uniform(170, 420) * np.arange(n) / SR) * np.exp(-np.arange(n) / SR * 22)
+        lay(AGAIN + 0.15 + rng.uniform(0, 1.8), s, rng.uniform(-46, -36), rng.uniform(-0.6, 0.6))
+    rush(RAMP - 0.1, 0.55, -17, 90, 2200, 0.9), rush(RAMP + 0.36, 0.9, -15, 50, 1100, 0.08)
+    for at in np.arange(19.9, FREE, 0.24):  # The thrashing, in step with its bursts
+        burst = 0.35 + 0.65 * abs(np.sin((at + 9.6) * 1.15)) ** 1.5 if at > 20.4 else 1
         if burst > 0.55:
             rush(at + rng.uniform(-0.03, 0.03), 0.34, -33 + 11 * burst, 45, 620, 0.25, rng.uniform(-0.35, 0.35))
     for at, level in ((SHIFT[0], -27), (LOOSE, -26)):  # Jaws easing open
@@ -78,11 +86,23 @@ def sound():
         pulse = np.interp(np.cumsum(26 + 18 * k) / SR % 1, (0, 0.05, 0.3, 1), (0, 1, 0, 0))
         lay(at, band(pulse, 120, 700) * np.hanning(n), level)
     clack(SHIFT[1] - 0.04, -17, 0.8), boom(SHIFT[1] - 0.04, 0.6, -22)
-    rush(CLEAR - 0.02, 1.7, -12, 50, 1200, 0.09, -0.2), boom(CLEAR + 0.05, 1.1, -16, 90, 40), clack(CLEAR + 0.62, -20), rush(CLEAR + 0.7, 2.6, -25, 60, 700, 0.15, 0.3)
-    q = np.arange(int((END - 55.9) * SR)) / SR  # The third one comes in under everything, then nothing
+    rush(FREE - 0.02, 1.0, -12, 50, 1200, 0.09, -0.2), boom(FREE + 0.05, 1.0, -16, 90, 40), clack(RUSH + 0.46, -19)
+    rush(RUSH + 0.25, 1.5, -12, 60, 1500, 0.58), rush(RUSH + 1.3, 1.1, -15, 40, 700, 0.9), clack(CHASE + 1.18, -14)  # Past the lens; the hunter after it; its last snap
+    for at in np.arange(CHASE, 39.3, 1 / 4.6):  # Tail strokes, fast, and nothing else
+        far = np.interp(at, (CHASE, 37.8, 38.0, 38.85, 39.4), (0, 0, -9, 2, -12))
+        rush(at, 0.2, -23 + far, 70, 900, 0.3, 0.2 * (-1) ** int(at * 4.6))
+    rush(38.25, 1.4, -14, 60, 1300, 0.42)  # It goes by
+    q = np.arange(int((END - 41.4) * SR)) / SR  # Under the quiet, something that never stops rising
     k = q / q[-1]
-    lay(55.9, (np.sin(2 * np.pi * np.cumsum(33 + 17 * k**2) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(49.5 + 26 * k**2) / SR)) * k**2.2, -17)
-    rush(56.1, 3.05, -24, 40, 420, 0.95, 0.4)
+    lay(41.4, (np.sin(2 * np.pi * np.cumsum(31 + 15 * k**2) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(46.5 + 23 * k**2) / SR)) * (0.10 + k**2.4), -18)
+    for at in (43.6, 44.0):
+        clack(at, -34, 0.7)
+    for at in np.arange(44.4, 48.6, 1.0):
+        rush(at, 1.6, -27, 40, 330, 0.5, float(np.interp(at, (44, 46), (0.4, 0))))
+    boom(49.6, 2.6, -21, 40, 26)
+    for at, level in ((50.6, -25), (52.9, -23), (55.0, -20)):
+        rush(at, 2.6, level, 30, 260, 0.5)
+    rush(55.6, 3.4, -15, 35, 420, 0.97)
     voice = np.zeros((N, 2))
     ends = 0
     for k, at in enumerate(CUES, 1):
@@ -106,11 +126,21 @@ def frame(n):
     im = Image.open(ROOT / f"gray/{n + 1:04d}.png").convert("RGB")
     assert im.size == (W, H), n
     ImageDraw.Draw(im).text((28, 34), "GREY TEST   " + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
-    k = min(1, max(0, (t - LABEL[0]) / 0.4), max(0, (LABEL[1] - t) / 0.4))
-    if k > 0:
+    def words(text, y, k, font, size):
         over = Image.new("L", (W, H))
-        ImageDraw.Draw(over).text((W / 2, 1000), LABEL[2], 255, ImageFont.truetype("georgiai.ttf", 30), anchor="mm", stroke_width=1)
+        ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=1)
+        soft = Image.new("L", (W, H))
+        ImageDraw.Draw(soft).text((W / 2 + 1, y + 2), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=4)
+        im.paste((8, 14, 14), (0, 0), soft.point(lambda q: int(q * k * 0.55)))
         im.paste((245, 238, 220), (0, 0), over.point(lambda q: int(q * k)))
+
+    for a, b, text, y in LABELS:
+        k = min(1, max(0, (t - a) / 0.25 + (a == 0)), max(0, (b - t) / 0.4))
+        if k > 0:
+            words(text, y, k, "georgiai.ttf", 38 if y == 1000 else 26)
+    if 15.9 <= t < RAMP + 0.4:  # Says plainly that this is slow motion
+        real = min(32, max(0, (t - AGAIN) / 20 * 1000 + 32))
+        words("20× SLOWER", 970, 1, "arialbd.ttf", 46), words(f"{real:4.1f} ms", 1030, 1, "consolab.ttf", 38)
     return im.tobytes()
 
 
