@@ -654,7 +654,7 @@ scene.view_settings.view_transform, scene.view_settings.exposure = "AgX", 0.9
 if REAL:
     for o in (HUNTER, PREY, OTHER, BIGGEST):
         bpy.data.objects.remove(o)
-    HUNTER, PREY = real_fish("Hunter", hide("Hunter skin", "skin_scar.png", 0.85, 1.0)), real_fish("Smaller", hide("Smaller skin", "skin.png", 2.1, 0.62, (0.95, 1.0, 1.0)))
+    HUNTER, PREY = real_fish("Hunter", hide("Hunter skin", "skin_scar.png", 0.85, 1.0)), real_fish("Smaller", hide("Smaller skin", "skin.png", 1.9, 1.05, (0.97, 1.0, 1.0)))
     OTHER, BIGGEST = real_fish("Second", hide("Second skin", "skin.png", 0.80, 0.9, (1, 0.94, 0.84))), real_fish("Giant", hide("Giant skin", "skin.png", 0.62, 0.8))
 
 
