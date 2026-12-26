@@ -234,10 +234,10 @@ def state(t):
         if 41.6 < t < 50.5:
             go = track([(41.8, 0), (43.3, 94), (44.3, 100)], t) + 470 * ease((t - 44.1) / 6.2)
             second = glide(go, t, 0.45 + 0.5 * ease((t - 44.2) / 1.5))
-        if t > 50.0:
-            k = (t - 50.4) / 8.2
+        if t > 48.0:  # Its snout comes in at 50.8, soon after the second has gone
+            k = track([(48.0, 0), (50.8, 0.354), (58.6, 1)], t)
             y = HOLD[1] - 285 + 285 * (0.75 * k + 0.25 * ease(k))
-            giant = F.Pose((X0 + 9 * (1 - ease(k)), min(y, HOLD[1] + 4), track([(50.4, 215), (53.5, 240), (58.4, HOLD[2] - 65)], t)), 90, F.swim(t, 0.55, 0.36), 6, GIANT, 5, 3 * math.sin(math.pi * min(1, max(0, k))))
+            giant = F.Pose((X0 + 9 * (1 - ease(k)), min(y, HOLD[1] + 4), track([(48.0, 215), (51.0, 240), (58.4, HOLD[2] - 65)], t)), 90, F.swim(t, 0.55, 0.36), 6, GIANT, 5, 3 * math.sin(math.pi * min(1, max(0, k))))
         cam, aim, lens = HOLD, None, 40
     return h, s, second, giant, cam, aim, lens
 

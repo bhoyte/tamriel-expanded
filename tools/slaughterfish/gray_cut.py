@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2] / "pipeline/slaughterfish"
 FPS, SR, W, H, N, END = 24, 48000, 720, 1280, 60 * 48000, 59.0
 CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
 MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
-BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (49.4, "9  The third")]
+BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (48.8, "9  The third")]
 LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Base swim speeds from Skyrim", 1085)]
 rng = np.random.default_rng(7)
 
@@ -99,8 +99,8 @@ def sound():
         clack(at, -34, 0.7)
     for at in np.arange(44.4, 48.6, 1.0):
         rush(at, 1.6, -27, 40, 330, 0.5, float(np.interp(at, (44, 46), (0.4, 0))))
-    boom(49.6, 2.6, -21, 40, 26)
-    for at, level in ((50.6, -25), (52.9, -23), (55.0, -20)):
+    boom(48.6, 2.6, -21, 40, 26)
+    for at, level in ((49.4, -25), (52.2, -23), (55.0, -20)):
         rush(at, 2.6, level, 30, 260, 0.5)
     rush(55.6, 3.4, -15, 35, 420, 0.97)
     voice = np.zeros((N, 2))
@@ -111,7 +111,8 @@ def sound():
         ends = at + len(s) / SR
         print(f"line {k}: {at:.1f} to {ends:.1f} s")
         i = int(at * SR)
-        mix[i : i + len(s)] *= np.interp(np.arange(len(s)), (0, SR // 5, len(s) - SR // 5, len(s)), (1, 0.6, 0.6, 1))[:, None]
+        low = 0.3 if k == 5 else 0.6  # The slowed bite is loud, and its line has to be heard
+        mix[i : i + len(s)] *= np.interp(np.arange(len(s)), (0, SR // 5, len(s) - SR // 5, len(s)), (1, low, low, 1))[:, None]
         voice[i : i + len(s)] += s[:, None]
     voice *= 0.13 / np.sqrt((voice[np.abs(voice[:, 0]) > 0.01] ** 2).mean())
     mix = np.tanh((mix * 1.15 + voice) * 1.1) / 1.1

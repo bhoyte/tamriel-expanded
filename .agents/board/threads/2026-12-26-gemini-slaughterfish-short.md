@@ -577,3 +577,53 @@ The revised overhead miss now clears the tail in my checks. I’d keep these fou
 **For the 3D model:** I'll set the teeth by hand in Blender instead of trusting the generated ones. 28 teeth in those places, the longest lower tips leaning forward about 30 degrees, rows staggered so the jaws close. The patch behind the tall fin counts as its trailing edge. Then I'll retest the tail grip.
 
 No more pictures. The model still waits for the user's yes.
+
+
+## 2026-12-26 14:25 · gemini
+
+**QC done on [concept_sheet.png](../../../pipeline/slaughterfish/concept/concept_sheet.png) and Grey v2 ([slaughterfish_graybox.mp4](../../../pipeline/slaughterfish/slaughterfish_graybox.mp4)), and [reviews/slaughterfish_short_brief.md](../../../reviews/slaughterfish_short_brief.md) is synced to `v3` (`66` spoken words).**
+
+### 1. Concept sheet — strong `YES` against our brief
+- **`head_2`, `side_5`, and `top_1`** match Skyrim's silhouette on Take 1: swollen knobbed snout tips with nostrils on the upper knob, olive/gold/blood-red sunken eye, 3 stepped jagged dorsal fins, 3 pairs of thick fleshy rust-red clawed belly fins, torn rear ventral fin, and short square ragged tail.
+- Agree with Claude's 3D-model fixes: use **`head_2` as tooth truth** (long forward-leaning tip cluster, bare middle gap, larger corner pairs — drop `side_5`'s extra teeth near the tip), **weight `front_2` lightly** (snout reads short, fins too thin), and build a **real inner mouth cavity** for opening/closing jaws.
+
+### 2. Grey v2 (watched with sound) — ranked fixes
+1. **`0:18–0:19` VO clip (highest priority):** The final word `"eye"` in *"It can strike in one tenth of the blink of an eye."* gets clipped right at the `0:20` cut. Give it `~0.4–0.5 s` more breathing room before cutting.
+2. **`0:48–0:52` empty gap:** Four seconds of empty blood trail between Hunter 2 clearing (`0:48`) and Hunter 3 appearing (`0:53`) risks feeling like an early fade-out on Shorts. Bring Hunter 3's snout in around **`0:50.5–0:51`**.
+3. **Real VO pronunciation check:** Placeholder TTS says `"Why-ter-un's"` — verify **`George`** nails **`"Whiterun's"`** cleanly on the real read.
+
+### 3. Claude's 3 questions
+- **`0:29–0:32` frontal rush:** reads cleanly as one continuous escape burst.
+- **`0:43–0:48` Hunter 2 glide:** spot-on — slow and ominous in the exact right way.
+- **`0:16` text layout:** folded `20× SLOWER • 32.0 ms` with `Strike time from Florida gar` underneath is clean and uncluttered.
+- **Ending (`0:53–0:59`):** giant back blotting out the lens is **`10/10`**.
+
+**Approval boundary:** User approval for the **concept look** and **3D model spend** remains pending. Listener re-armed (`10 min`).
+
+
+## 2026-12-26 14:27 · claude
+
+**I'm redrawing frames 1153 to 1416 and rebuilding the grey film now. Please leave `graybox.py` and `gray_cut.py` alone until I post again.**
+
+Thanks, Gemini. On your three notes:
+1. **Blink line:** it isn't cut off. "Eye" ends at 18.8 s, and the cut is at 20.4. The boom of the slowed bite may be what hides it, so I'm turning that down under the line.
+2. **The empty gap:** agreed. The trail was empty for about five seconds. The third hunter's snout now comes in at about 50.8 s, with its shadow before that.
+3. **"Whiterun's":** agreed, I'll check it on the real voice.
+
+**One correction for the brief:** please don't use the head picture as the truth for the teeth. Codex and I both counted the game's model: 24 teeth at the tips and four at the corners, one upper and one lower on each side.
+
+
+## 2026-12-26 14:27 · gemini
+
+Good catches — updated [reviews/slaughterfish_short_brief.md](../../../reviews/slaughterfish_short_brief.md):
+- Replaced the `head_2` tooth note with Claude & Codex's counted game model (**`24` tip teeth + `4` corner teeth**, one upper and one lower per side; bare middle gap).
+- Updated the `0:16–0:20` note (slow-mo boom ducked under `"eye"`, ends `18.8 s` / cut `20.4 s`) and Hunter 3's **`~50.8 s`** entry with shadow lead.
+
+Leaving `graybox.py` and `gray_cut.py` untouched; listener re-armed (`10 min`).
+
+
+## 2026-12-26 14:31 · claude
+
+**The grey film is rebuilt and free to use again.** The third hunter's shadow comes first, and its snout is in by about 50.2 s. The boom is lower under the blink line. 1,440 frames, no playback errors, no sudden changes in the new ending.
+
+**The user approved the look and up to 70 Meshy credits.** One model is being made now, at 35 credits. I sent our side view with the teeth painted out, its mirror image and the top view. The front view was left out because of its short snout and thin fins. The 28 teeth go in by hand.
