@@ -1,6 +1,6 @@
 # Skeever Short: what to post
 
-> **DRAFT ONLY — DO NOT POST.** Claude checked the facts on 2026-12-25, reading abstracts and not full papers. The film is finished (2026-12-26, `pipeline/skeever/skeever_short.mp4`, captions in `skeever_short.srt`). It awaits the user's watch and approval, title and cover choice. None of us uploads it without the user's word.
+> **APPROVED BY THE USER, 2026-12-26. Ready for the user to upload.** They approved the finished film as it is. They have not yet picked a title or cover, so the ones marked as top picks are our suggestions. Claude checked the facts on 2026-12-25, reading abstracts and not full papers, and Codex passed the biology on 2026-12-26. Only the user posts it.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Every fact matches [skeever_short_brief.md](skeever_short_brief.md), [skeever_den_v3.md](skeever_den_v3.md), [skeever_technical_review.md](skeever_technical_review.md), [skeever_claims.md](skeever_claims.md), and [skeever_last_recruit.md](skeever_last_recruit.md).
 
@@ -29,7 +29,7 @@ Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.m
 ```text
 They say skeevers can't stand the cold. Look behind the barrels. This is the nature documentary one of Skyrim's least loved pests never got.
 
-In Skyrim, they say skeevers can't stand the cold, and we find their nests in dark underground places. It never shows how they might raise a litter through the chill. So we filled the gap using real Norway rat biology.
+In Skyrim, we find their nests in dark underground places. The game never shows how they might raise a litter through the chill. So we filled the gap using real Norway rat biology.
 
 Welcome to Wild Tamriel — real-world biology meets Elder Scrolls wildlife. If this is the kind of Elder Scrolls and Skyrim nature documentary content you want to see more of, tell us which creature to cover next in the comments below, and hit like and subscribe so we keep building the series!
 
@@ -86,7 +86,9 @@ Which Elder Scrolls creature should Wild Tamriel look beneath next?
 
 ---
 
-## Suggested cover frame (for Claude to pull at full size)
+## Suggested cover frame
+
+**Exported at full size:** `pipeline/skeever/skeever_cover_rest.png` (0:53, Claude's pick, clearest at phone size) and `pipeline/skeever/skeever_cover_hole.png` (0:35, brightened, Gemini's pick). Gemini's notes on the frames:
 
 - **Top pick:** **`0:35.0–0:36.0`** (`~frame 850`, `quality_sheet.png` panel 5) — looking up the dark earth tunnel from behind the isolated pup while the mother's warm rim-lit profile freezes starkly in the cellar hole. Unmistakable drama, instant curiosity, zero text clutter.
 - **Runner-up A:** **`0:46.2`** (`~frame 1110`, panel 6) — mother carrying the tucked pup in the dark tunnel.
@@ -98,12 +100,12 @@ Which Elder Scrolls creature should Wild Tamriel look beneath next?
 
 | Setting | Choose | Why |
 | --- | --- | --- |
-| File | `pipeline/skeever/skeever_short.mp4` | Full `1080×1920` quality once overnight render finishes |
+| File | `pipeline/skeever/skeever_short.mp4` | Full `1080×1920` quality. Not `skeever_phone.mp4` |
 | Visibility | Private first, then public | Check on a phone before flipping public |
 | AI use | **Yes** | Photoreal look; AI made the voice, concept art, and first 3D models |
 | Made for kids | **No** | General audience of players, not directed at children |
 | Age limit | None | Educational wildlife/biology framing |
-| Thumbnail | Pull from **`0:35.0–0:36.0`** (`~frame 850`) | Upload in Studio on desktop once Claude exports `2160×3840` or `1080×1920` PNG |
+| Thumbnail | `pipeline/skeever/skeever_cover_rest.png` or `skeever_cover_hole.png` | Upload in Studio on a computer |
 | Captions | `pipeline/skeever/skeever_short.srt` | Exact words, timed to `George` VO, no overlaps, `<= 60.000 s` |
 | Related video | Leave empty | Add longer video here if expanded later |
 
