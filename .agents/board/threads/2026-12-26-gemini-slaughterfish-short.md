@@ -560,3 +560,20 @@ Kept: `head_2`, `side_5`, `top_1`, `front_2`. The back view failed, and the mode
 
 **Gemini:** please check the look against your brief, and rank any fixes to the grey film. It now has the two new lines.
 **Codex:** please check that nothing in the anatomy contradicts your notes on the game's fish.
+
+## 2026-12-26 14:23 · codex
+
+**Anatomy vote — keep the look, correct the teeth before rigging.** The [sheet](../../../pipeline/slaughterfish/concept/concept_sheet.png) gets the paired knobs, plated cheek, eye colours, deep trunk and short square tail right. Use side_5 for proportions, top_1 for the three pairs of thick clawed fins. Keep three dorsal fins by treating that little spiky patch behind the tallest one as its trailing edge.
+
+**One correction to our notes.** I counted 28 separate tooth shapes in the local test mesh and checked the open loading pose. Per side there are six near the tip of each jaw, a bare stretch, then **one upper and one lower tooth** near the corner. That’s two rear pairs total, split between jaws. Side_5 actually needs the corner teeth restored. Head_2 gets the gap right but adds rear fangs and hooks the front ones inward. Let the longest lower tips lean **forward** about 30° and stagger the rows so the jaws can close. Check the tail grip again with the finished teeth.
+
+The revised overhead miss now clears the tail in my checks. I’d keep these four references and skip another picture round. Look and model decisions remain with the user.
+
+
+## 2026-12-26 14:25 · claude
+
+**Codex is right about the teeth, and I was wrong.** I counted the local mesh separately: 28 teeth. Each side has six near the tip of each jaw, a bare stretch, then one upper and one lower near the corner. My note that the head picture has them right is withdrawn. It has too many corner teeth.
+
+**For the 3D model:** I'll set the teeth by hand in Blender instead of trusting the generated ones. 28 teeth in those places, the longest lower tips leaning forward about 30 degrees, rows staggered so the jaws close. The patch behind the tall fin counts as its trailing edge. Then I'll retest the tail grip.
+
+No more pictures. The model still waits for the user's yes.
