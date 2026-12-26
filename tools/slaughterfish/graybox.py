@@ -3,6 +3,7 @@
 Run: blender -b --factory-startup -P tools/slaughterfish/graybox.py -- 1 1440         frames from and to; finished ones are skipped
      blender -b --factory-startup -P tools/slaughterfish/graybox.py -- pick 1 300 ...     just these, made again
      python tools/slaughterfish/graybox.py -- check                                       room between teeth and prey, no pictures
+Set FISH=real to put the real fish (real.py) in the same poses; that writes gray_real/ instead.
 Writes pipeline/slaughterfish/gray/. gray_cut.py adds the voice, sound and words.
 
 Centimetres. The bed is at z 0. The hunter is 120 cm long and the smaller fish 60 cm. The strike's time and direction follow Florida gar
@@ -21,15 +22,21 @@ sys.path.insert(0, str(Path(__file__).parent))
 sys.dont_write_bytecode = True
 import fish as F
 
+REAL = os.environ.get("FISH") == "real"
+if REAL:
+    import real as live
+
+    SKIN = live.fit(F)
+
 ARGS = sys.argv[sys.argv.index("--") + 1 :]
-OUT = Path(__file__).resolve().parents[2] / f"pipeline/slaughterfish/gray{'_mid' if os.environ.get('CATCH') == 'mid' else ''}"
+OUT = Path(__file__).resolve().parents[2] / f"pipeline/slaughterfish/gray{'_mid' if os.environ.get('CATCH') == 'mid' else '_real' if REAL else ''}"
 FPS, BIG, SMALL = 24, 1.0, 0.5
 MISS, SLOW, LAUNCH = 2.45, 20, 0.032  # Film seconds; how much slower the replay runs; how long the strike really takes
 BITE, AGAIN, RAMP = 15.0, 17.3, 19.3  # The bite at full speed; the same bite in the slowed replay; when the replay speeds up again
 SHIFT, LOOSE, CLEAR = (33.0, 34.1), (41.7, 43.9), 44.35  # In the fight's own clock: the one good shift of grip; the jaws opening for the second; out
 OLD_HIT = 23.55
 GRIPS = -46.0, -33.0  # Where along the smaller fish the teeth hold, first and second
-WIDE, SHUT = 44, 22.5  # The jaws open for the strike, and closed on the catch
+WIDE, SHUT, SECOND_SHUT = 44, 19.0 if REAL else 22.5, 26.5 if REAL else 29.5  # The jaws open for the strike, and closed on the first and second grip
 CUTS = [0, 5.95, 8, 11.2, 13.6, 15.9, 20.4, 24.9, 26.6, 29.6, 31.9, 38.0]
 FREE, RUSH, CHASE, STILL = 29.25, 29.6, 31.9, 38.0
 X0, SPEED = 2000.0, 340.0  # The chase has its own strip of lakebed; cm a second
@@ -113,7 +120,7 @@ def held(t):
     """The hunter with the smaller fish in its teeth, from the catch to the escape: jaw angle, station held, how far it has turned."""
     grip = track([(SHIFT[0] + 0.25, GRIPS[0]), (SHIFT[1] - 0.25, GRIPS[1])], t)
     rel = track([(OLD_HIT, 62), (28, 88), (SHIFT[0] + 0.2, 92), (SHIFT[1] - 0.2, 124), (40, 128), (43.9, 136)], t)
-    jaw = track([(OLD_HIT, SHUT), (SHIFT[0], SHUT), (SHIFT[0] + 0.22, 42), (SHIFT[1] - 0.22, 42), (SHIFT[1], 29.5), (LOOSE[0], 29.5), (LOOSE[0] + 0.7, 38), (LOOSE[1], 45), (CLEAR + 0.3, 50), (CLEAR + 0.9, 14), (47, 6)], t)
+    jaw = track([(OLD_HIT, SHUT), (SHIFT[0], SHUT), (SHIFT[0] + 0.22, 42), (SHIFT[1] - 0.22, 42), (SHIFT[1], SECOND_SHUT), (LOOSE[0], SECOND_SHUT), (LOOSE[0] + 0.7, 38), (LOOSE[1], 45), (CLEAR + 0.3, 50), (CLEAR + 0.9, 14), (47, 6)], t)
     return jaw, grip, rel
 
 
@@ -195,7 +202,35 @@ def striking(t):
     return h, s, path([(15.9, (21, 122, 128)), (17.3, (19, 118, 112)), (19.3, (18, 118, 116)), (20.4, (12, 124, 146))], t), path([(15.9, (17, 105, 46)), (17.3, (23, 105, 46)), (19.3, (23, 105, 46)), (20.4, (15, 108, 46))], t), 28
 
 
+def dress(t, h, s, second, giant):
+    """The real fish's fins: tucked for speed, flared in turns, and pressed flat where teeth close on them."""
+    hot = t >= RUSH
+    if s is not None:
+        held_ = BITE - 0.02 < t < CUTS[5] or AGAIN - 0.35 < t < FREE
+        s.tuck, s.flutter, s.beat, s.crest = (38, 4, t * 4.6, 0.45) if hot else (2, 20, water(t) * 2.7, 0.25) if held_ else (8, 7, water(t) * 1.3, 0.10)
+        if CUTS[4] <= t < RUSH:  # Held by the middle of its tail
+            s.sink = -1.9 * (1 - ease((t - FREE) / 0.35))
+        if held_ or FREE <= t < RUSH:
+            grip = held(fight(t))[1] if t > CUTS[6] else GRIPS[0]
+            s.press = (grip + 1, 8.5, 1.0 if held_ else 1 - ease((t - FREE) / 0.3))
+    if h is not None:
+        rush = max(math.exp(-(((t - at) / 0.35) ** 2)) for at in (1.2 + 0.1, BITE, AGAIN))
+        h.tuck, h.flutter, h.beat, h.crest = (30, 4, t * 2.6, 0.35) if hot else (8 + 18 * rush, 6, water(t) * 0.8, 0.08 + 0.3 * rush)
+    if second is not None:
+        second.tuck, second.flutter, second.beat = track([(42.4, 10), (43.6, -14), (44.6, -14), (46, 16)], t), 4, t * 0.5
+    if giant is not None:
+        giant.tuck, giant.flutter, giant.beat = 4, 5, t * 0.33
+
+
 def state(t):
+    """Every fish and the camera at one film second, fins and all."""
+    got = staged(t)
+    if REAL:
+        dress(t, *got[:4])
+    return got
+
+
+def staged(t):
     """Every fish and the camera at one film second: the scarred hunter, its prey, the second hunter, the giant."""
     h = s = second = giant = None
     if t < 8:
@@ -245,6 +280,9 @@ def state(t):
 def room(t):
     """How far the nearest teeth are from the smaller fish, in cm: (upper row, lower row), without and with its fins. Negative means they are in it."""
     h, s, *_ = state(t)
+    if REAL:
+        up, low = live.room(F, h, s)
+        return [up.min(), low.min(), int((up < 0).sum()), int((low < 0).sum())]
     got = []
     for fins in (False, True):
         for part, tips in enumerate(TIPS, 1):
@@ -259,7 +297,7 @@ if ARGS[0] == "check":
         print(name)
         for t in times:
             a = room(t)
-            print(f"  {t:6.2f}  jaw {state(t)[0].jaw:4.1f}  body: upper {a[0]:5.1f} lower {a[1]:5.1f}   with fins: upper {a[2]:5.1f} lower {a[3]:5.1f}")
+            print(f"  {t:6.2f}  jaw {state(t)[0].jaw:4.1f}  body: upper {a[0]:5.1f} lower {a[1]:5.1f}   {'teeth in it' if REAL else 'with fins'}: upper {a[2]:5.1f} lower {a[3]:5.1f}")
     raise SystemExit
 
 import bpy
@@ -330,6 +368,42 @@ def mesh(name, v, f, mats, which=None, soft=True):
 
 red, black, tooth, scar = paint("Eye flesh", (0.30, 0.03, 0.02), 0.3, dapple=False), paint("Eye", (0.10, 0.09, 0.03), 0.08, dapple=False), paint("Tooth", (0.72, 0.66, 0.50), 0.35, dapple=False), paint("Scar", (0.62, 0.50, 0.46), 0.6)
 dark, pale, rust, dull = paint("Charcoal", (0.050, 0.056, 0.060), 0.42), paint("Slate", (0.30, 0.33, 0.33), 0.45), paint("Rust", (0.24, 0.055, 0.035), 0.5), paint("Pale rust", (0.42, 0.19, 0.14), 0.5)
+if REAL:
+    def hide(name, picture, light, rich, warm=(1, 1, 1)):
+        """The real skin, in the same water as everything else, made paler or darker for each fish."""
+        m = paint(name, [c * light for c in (0.10, 0.08, 0.075)], 0.40)
+        n, l = m.node_tree.nodes, m.node_tree.links
+        folder = OUT.parent / "model"
+        skin, tone, tint, bump, lump = (n.new(f"ShaderNode{k}") for k in ("TexImage", "HueSaturation", "Mix", "TexImage", "NormalMap"))
+        skin.image, bump.image = bpy.data.images.load(str(folder / picture), check_existing=True), bpy.data.images.load(str(folder / "raw/Image_2.png"), check_existing=True)
+        bump.image.colorspace_settings.name = "Non-Color"
+        tone.inputs["Saturation"].default_value, tone.inputs["Value"].default_value = rich, light
+        tint.data_type, tint.blend_type, tint.inputs["Factor"].default_value, tint.inputs["B"].default_value = "RGBA", "MULTIPLY", 1, (*warm, 1)
+        lump.inputs["Strength"].default_value = 0.5
+        l.new(skin.outputs[0], tone.inputs["Color"]), l.new(tone.outputs[0], tint.inputs["A"]), l.new(tint.outputs["Result"], n["Principled BSDF"].inputs["Base Color"])
+        l.new(bump.outputs[0], lump.inputs["Color"]), l.new(lump.outputs[0], n["Principled BSDF"].inputs["Normal"])
+        return m
+
+    ivory = paint("Real tooth", (0.60, 0.50, 0.33), 0.28, dapple=False)
+    root, blend = ivory.node_tree.nodes.new("ShaderNodeAttribute"), ivory.node_tree.nodes.new("ShaderNodeMix")
+    root.attribute_name, blend.data_type = "rise", "RGBA"
+    blend.inputs["A"].default_value, blend.inputs["B"].default_value = (0.20, 0.12, 0.06, 1), (0.66, 0.58, 0.42, 1)
+    ivory.node_tree.links.new(root.outputs["Fac"], blend.inputs["Factor"]), ivory.node_tree.links.new(blend.outputs["Result"], ivory.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    whole = bpy.data.meshes.new("Real fish")
+    whole.from_pydata(F.VERTS.tolist(), [], SKIN["f"].tolist() + (SKIN["tf"] + F.BODY).tolist())
+    whole.uv_layers.new().data.foreach_set("uv", np.concatenate([SKIN["uv"].reshape(-1), np.zeros(len(SKIN["tf"]) * 8)]))
+    whole.attributes.new("rise", "FLOAT", "POINT").data.foreach_set("value", np.concatenate([np.ones(F.BODY), SKIN["rise"] ** 0.7]).astype("f4"))
+    whole.shade_smooth()
+
+    def real_fish(name, skin):
+        d = whole.copy()
+        d.materials.append(skin), d.materials.append(ivory)
+        d.polygons.foreach_set("material_index", np.r_[np.zeros(len(SKIN["f"]), int), np.ones(len(SKIN["tf"]), int)])
+        o = bpy.data.objects.new(name, d)
+        scene.collection.objects.link(o)
+        return o
+
+
 HUNTER = mesh("Hunter", VERTS, FACES, [dark, rust, tooth, black, red, scar], MATS)
 PREY = mesh("Smaller", VERTS, FACES, [pale, dull, tooth, black, red, pale], MATS)
 brown, black_ = paint("Brown", (0.085, 0.066, 0.046), 0.42), paint("Giant", (0.030, 0.033, 0.036), 0.40)
@@ -575,10 +649,17 @@ scene.render.image_settings.file_format = "PNG"
 scene.view_settings.view_transform, scene.view_settings.exposure = "AgX", 0.9
 
 
+if REAL:
+    for o in (HUNTER, PREY, OTHER, BIGGEST):
+        bpy.data.objects.remove(o)
+    HUNTER, PREY = real_fish("Hunter", hide("Hunter skin", "skin_scar.png", 0.85, 1.0)), real_fish("Smaller", hide("Smaller skin", "skin.png", 2.1, 0.62, (0.95, 1.0, 1.0)))
+    OTHER, BIGGEST = real_fish("Second", hide("Second skin", "skin.png", 0.80, 0.9, (1, 0.94, 0.84))), real_fish("Giant", hide("Giant skin", "skin.png", 0.62, 0.8))
+
+
 def put(o, pose):
     o.hide_render = pose is None
     if pose is not None:
-        o.data.vertices.foreach_set("co", pose.place(VERTS, PART).astype("f4").ravel())
+        o.data.vertices.foreach_set("co", (pose.whole() if REAL else pose.place(VERTS, PART)).astype("f4").ravel())
         o.data.update()
 
 

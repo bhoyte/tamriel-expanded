@@ -1,6 +1,6 @@
 # Wild Tamriel · Episode 3: Slaughterfish 60-Second Short (v3 Brief)
 
-**Status:** **`v3` — Grey v2 built (`1,440` frames, `pipeline/slaughterfish/slaughterfish_graybox.mp4`, `$0`), concept pictures done (`$1.65` of `$2.00` Fal limit, `pipeline/slaughterfish/concept/concept_sheet.png`, zero game uploads) — awaiting user approval of concept look & 3D model spend.**  
+**Status:** **`v3` — Grey v2 rebuilt (`1,440` frames, `pipeline/slaughterfish/slaughterfish_graybox.mp4`, `$0`), concept look APPROVED by user (`$1.65` of `$2.00` Fal limit, zero game uploads), up to `70` Meshy credits APPROVED (`1` model generating at `35` cr, `28` teeth placed by hand).**  
 **Thread:** [2026-12-26-gemini-slaughterfish-short.md](../.agents/board/threads/2026-12-26-gemini-slaughterfish-short.md)  
 **Supporting Audits:** [slaughterfish_claims.md](slaughterfish_claims.md) (Codex) · [slaughterfish_shape_and_strike.md](slaughterfish_shape_and_strike.md) (Claude)  
 **Format:** `9:16` vertical YouTube Short (`1080×1920`, `24 fps`, **`60.00 s` / `1,440` frames**, dark blackout at `0:59`).  
@@ -45,7 +45,7 @@
 | **0:32–0:38** (6 s)<br>*Overhead Chase* | **`[Tracking overhead]`** Prey flees fast leaving a cloudy red trail. Hunter 1 snaps once at **`0:33`** (verified **`4.2 cm`** clear of tail fin!) and drops back. Caption: **`Base swim speeds from Skyrim`**. | **SFX:** Fast rushing underwater wake, crisp tailbeats.<br>**VO (9 w):** *"It can swim three times as fast as a bear."* |
 | **0:38–0:42** (4 s)<br>*Only the Trail* | **`[Static overhead, slightly ahead]`** Prey shoots cleanly out the top edge of frame, leaving the drifting blood trail suspended over rocks and weed. | **SFX:** Wake fades to tense still lakebed hum.<br>**VO (3 w):** *"So can they."* |
 | **0:42–0:50** (8 s)<br>*Hunter 2 (`160 cm`)* | **`[Same static overhead]`** A **second, larger unscarred hunter (`160 cm`)** noses calmly in from the right edge, turns smoothly onto the trail, and glides upward after the prey. *(Glide pace confirmed spot-on.)* | **SFX:** Low heavy distant sub-bass glide.<br>**VO:** `[ZERO VO]` |
-| **0:50–0:59** (9 s)<br>*Hunter 3 (`240 cm`) & Blackout* | **`[Same static overhead → blackout]`** A **third, giant unscarred hunter (`240 cm`)** enters from the bottom — **shadow leading, snout entering at `~50.8 s`** (trimming the `~5 s` empty gap). Its dark back glides directly across the lens, blotting out the frame → **hard cut to black at `0:59`**. | **VO (6 w):** *"Folk say it's teeming with slaughterfish."*<br>**`0:56–0:59`:** dark sub-bass swell → sudden silence on blackout! |
+| **0:50–0:59** (9 s)<br>*Hunter 3 (`240 cm`) & Blackout* | **`[Same static overhead → blackout]`** A **third, giant unscarred hunter (`240 cm`)** enters from the bottom — **shadow leading, snout in by `~50.2 s`**. Its dark back glides directly across the lens, blotting out the frame → **hard cut to black at `0:59`**. | **VO (6 w):** *"Folk say it's teeming with slaughterfish."*<br>**`0:56–0:59`:** dark sub-bass swell → sudden silence on blackout! |
 
 *Word check: `6 + 8 + 13 + 1 + 12 + 8 + 0 + 9 + 3 + 0 + 6 =` **`66` spoken words** (`~354` chars).*
 
@@ -95,5 +95,5 @@
 1. **Completed (`$0`):** Research & `Skyrim.esm` audits, `v2.1` brief, Grey v1 (`pipeline/slaughterfish/v1/`), tail-base vs. mid-body catch test (`grips.png`).
 2. **Completed (`$0`):** Grey v2 (`pipeline/slaughterfish/slaughterfish_graybox.mp4`, `1,440` frames) with Whiterun opener, `20×` slow-mo replay + ms counter, blood plume, `0:33` snap (`4.2 cm` clearance), Hunter 2 (`160 cm`) + Hunter 3 (`240 cm`) blackout, Codex fact check & Gemini QC (Claude redrawing `1153–1416` for `~50.8 s` entry + ducking slow-mo boom under `"eye"`).
 3. **Completed (`$1.65` / `$2.00` Fal limit):** Concept pictures (`head_2`, `side_5`, `top_1`, `front_2` in `concept_sheet.png`, zero game uploads).
-4. **Next — User Gate:** User approves concept look + spending limit for **1 Meshy 3D model** (cloned/recoloured/resized for all 4 fish) & Codex finishes anatomy check on `concept_sheet.png`.
+4. **In progress (`35` of `70` approved Meshy cr):** `1` Meshy 3D model generating from our `side_5` (teeth painted out), mirrored `side_5`, and `top_1` (`front_2` excluded due to short snout/thin fins); **`28` teeth (`24` tip + `4` corner) placed by hand**. Codex anatomy check still pending on `concept_sheet.png`.
 5. **Then:** 3D model + rig/fin folds/inner mouth → real animation & blood/bubble sim → ElevenLabs `George` VO (`~354` chars ≈ `$0.03`, verify `"Whiterun's"` & `"eye"` tail) → rough cut → final render → publish draft (`reviews/slaughterfish_publish_drafts.md`, branded **`Wild Tamriel`**, `AI=Yes`, `Kids=No`, `Gaming → The Elder Scrolls V: Skyrim`).
