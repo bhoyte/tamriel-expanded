@@ -1,0 +1,85 @@
+# Wild Tamriel · Episode 3: Slaughterfish 60-Second Short (v2 Brief)
+
+**Status:** **v2.1 — APPROVED by user (2026-12-26) for the free `60 s` Blender graybox only** (`$0` spent · zero game uploads · no paid work authorized yet).  
+**Thread:** [2026-12-26-gemini-slaughterfish-short.md](../.agents/board/threads/2026-12-26-gemini-slaughterfish-short.md)  
+**Supporting Audits:** [slaughterfish_claims.md](slaughterfish_claims.md) (Codex) · [slaughterfish_shape_and_strike.md](slaughterfish_shape_and_strike.md) (Claude)  
+**Format:** `9:16` vertical YouTube Short (`1080×1920`, `24 fps`, **`60.00 s` / `1,440` frames**, dark-water cut to black).  
+**Tagline:** *"Lore is the brick, evolutionary biology is the mortar."*  
+**Agreed Story (3–0, 2026-12-26):** **Cannibalistic feeding ambush at Lake Ilinalta (NOT territorial / NOT egg-guarding).** Near miss at `0:01.2` before the first word → slow gar-like stalk → **`5×` slowed sideways snap** → **crosswise grip shifting one step toward the head** (the reveal!) → **escape on the second try** (*attempted meal*) → **third dark unscarred snout opening ahead across clear water → cut before another strike.**
+
+---
+
+## 1. Locked 3–0 Decisions & Verified Biology Rules
+
+| Pillar | Verified Fact / Source | Rule for the Film |
+| --- | --- | --- |
+| **Setting (`Lake Ilinalta`)** | Local `Skyrim.esm` cell `(−9, −14)` (SW of Ilinalta's Deep, E of Half-Moon Mill): **`3` direct Slaughterfish placements below the explicit water surface** (none disabled; no `Slaughterfish Egg Nest` in cell). Base dialogue `INFO 000DD754`: *"Folk say it's teeming with slaughterfish."* | Murky cold olive-slate lake water with weeds, dim sunbeams, and bottom silt. **No egg cluster**, no unnamed territorial boundary, no venom/heartbeat claims. |
+| **Real-fish analogue: *Florida gar*** | **Porter & Motta (2004)**, *Marine Biology* ([doi 10.1007/s00227-004-1380-0](https://doi.org/10.1007/s00227-004-1380-0), Figs. 1–2 & Table 1): slow stalk ending beside prey → **sideways snap, `25–45 ms` (mean `32 ms`) launch to jaw contact**, jaws open almost immediately, deepest bend at closure *(prey used was `10–20%` of hunter length; ours is `50%`, so borrow the **sideways strike only**; drop `7 s` claim from this row)*. Game attack clips (`attacklcross`, `attackrcross`, `attacklslash`) are directional clues only. | **Drop pike S-coil.** Say **"With jaws like a gar's"** (never claim gar live in cold lakes or *"doesn't chase"*). Label **`Strike reconstructed from Florida gar`** (`21.5–25.0 s`, over the slow-mo strike, `y: 1380 px`). |
+| **Wild gar-eating-gar caveat** | **Robertson et al. (2008)**, Appendix I: *Lepisosteus* found in wild *Atractosteus* stomachs (different genera, eater's age unspecified). Adult same-species cannibalism remains unverified. | **Disclose plainly** in field notes/description that the same-species hunt is our invention (not proven for wild adult gar or Slaughterfish). |
+| **No parental care / eggs** | **USFWS** & **Wisconsin DNR**: northern pike scatter eggs with no parental care. **Case report (2020)** ([doi 10.32598/ijmtfm.v10i3.31548](https://doi.org/10.32598/ijmtfm.v10i3.31548)): human illness from eating gar eggs; **Skyrim** `Slaughterfish Egg` (singular) & `Slaughterfish Scales` share **`Lingering Damage Health`**. | **Keep eggs OUT of the video.** Reserve the gar-egg / `Slaughterfish Egg` parallel strictly for description/pinned comment as *"a match we noticed"* (zero venom claim). Drop captive alligator gar larvae `44% / 19%` stats completely. |
+| **Two individuals & `2:1` escape** | Single species mesh: **`~120 cm` hunter** vs. **`~60 cm` smaller fish** (`2:1` starting ratio). Codex & Claude local checks: small fish's trunk is `~7.8%` of hunter's length (`~90%` of hunter's whole head depth at jaw corner), front teeth lean **forward up to `30°`**. Neighbouring tail slice reaches `~6.6%` depth incl. fins. | **Clearly distinguish both fish** in murky water: **larger = darker charcoal + scar; smaller = paler slate**. Escape happens cleanly when jaws open on the second try to shift toward the head — **one meal, lost**. **Verify vertical gap at both tooth rows through capture & release in graybox** (do NOT claim "zero clipping" until motion test passes!). |
+| **Three-fish ending** | Lake Ilinalta cell `(−9, −14)` places `3` Slaughterfish. | After the escape, keep **clear water between the smaller fish and the original dark hunter** before a **third dark unscarred snout enters opening its jaws → cut before another strike.** Clearly note encounter is invented. |
+| **Pipeline (`Blender first`)** | Fish have no legs → easiest animal yet to rig & animate; contact (teeth, tail base, grip shift) requires exact 3D control. | Reuse `tools/mudcrab/river.py` underwater lighting/caustics + particle bubbles/silt. **Free `60 s` graybox first.** Only consider a paid 5 s Fal V2V test (`Kling O1` `$0.84` / `Wan 2.2` `$0.40–$0.60` listed) *if* the graybox strike looks weak and the user approves. |
+
+### Honest Boundaries & Disclosures
+- **On-screen label:** subtle italic serif safe-zone label **`Strike reconstructed from Florida gar`** (`21.5–25.0 s`, over the slow-mo strike, `y: 1380 px`).
+- **Tooth wording:** `"sharp"` (or `"sharp forward-leaning"` at the front tips — drop `"all swept backwards"`).
+- **No unverified claims:** no territory/boundary defense, no egg guarding, no venom/bleeding/scale-cloud tearing, no exact speed claim for a fictional fish, no claim scars prove prior territorial fights, no claim gar live in cold lakes.
+- **No characters/people on screen (`AGENTS.md`).**
+
+---
+
+## 2. v2.1 60-Second 2-Column AV Script (`61` spoken words · `~24–26 s` VO · `~34–36 s` impact & underwater foley)
+
+*One murky cold mountain lake (`Lake Ilinalta`), zero flashbacks, zero empty establishing shot. Opens inside striking distance with a near miss BEFORE the first word.*
+
+| Time | VIDEO / CAMERA / SOURCE (`1080×1920`, `24 fps`, Blender Cycles) | AUDIO (VO / FOLEY / SILENCE · `-14 LUFS`, zero music) |
+| :--- | :--- | :--- |
+| **0:00.0–0:08.0** (8 s)<br>*The First Miss (Hook!)* | **`[Close underwater — two fish ALREADY inside striking distance]`** Murky olive-slate Lake Ilinalta, shafts of cold light, drifting weed. Larger **`~120 cm` darker charcoal scarred hunter** beside smaller **`~60 cm` paler slate** slaughterfish. At **`0:01.2`** (**no voice!**), knobbed jaws **whip sideways in real time — a vicious near miss!** Weed snaps; silt kicks briefly; smaller fish jets half a body length clear. | **SFX:** Heavy muffled lakebed current (`-23 dBFS`). **`0:01.2`:** violent low-end water whip + sharp jaw clack (`-14 dBFS`).<br>**VO (11 w · `0:02.0–0:07.0`):** *"That was a miss. Folk say this lake's teeming with slaughterfish."* |
+| **0:08.0–0:19.0** (11 s)<br>*Edging Alongside* | **`[Slow side-tracking stalk]`** The dark hunter **edges slowly alongside** the paler smaller fish (no pike S-coil!). Close passes catch **knobbed jaw tips, forward-leaning needle teeth, olive gold-rimmed eye in blood-red flesh, and three pairs of thick clawed fins**. Clear sightline before any silt rises. | **SFX:** Tense hushed underwater glide (`-26 dBFS`), faint muffled pulse of water displacement.<br>**VO (14 w · `0:09.0–0:17.2`):** *"With jaws like a gar's, it edges alongside. Watch where the tips line up."* |
+| **0:19.0–0:28.0** (9 s)<br>*The Sideways Snap (`5×` Slow-Mo)* | **`[Overhead / 3/4 macro → `5×` slow-motion at `0:21.5`]`** Subtle italic label fades in/out (`21.5–25.0 s`, `y: 1380 px`): **`Strike reconstructed from Florida gar`**. Smaller fish gives **one tiny tail correction**. **`5×` slow-mo** (`~4` frame intervals at `24 fps` for a `32 ms` gar-launch analogue): jaws open immediately, head whips **sideways** (deepest bend at closure!), sharp tip teeth catch crosswise *(Claude tests tail-base vs. mid-body catch in graybox!)*. Real-time burst finishes closure; silt kicks only where fins brush the bed. | **VO (3 w · `0:19.5–0:21.2`):** *"One fin twitches."*<br>**`0:21.5–0:27.5` (`6.0 s` ZERO VO):** deep muffled slow-mo bass drop → cracking jaw slam + rushing water surge. |
+| **0:28.0–0:41.0** (13 s)<br>*Rival or Meal? (Step-Shift Reveal)* | **`[Close-up — must read with sound OFF!]`** The paler `60 cm` fish bends its **front half** hard while its tail base is pinned (for a beat, looks like a rival clash). Then the hunter opens and closes its jaws **one fresh grip-shift step toward the head** *(check fins at the new bite point too!)* — clearly revealing the mismatch (`~90%` of hunter's head depth at jaw corner vs. thin jaws). | **SFX:** Heavy muffled thrash, water thumps, strained tension as jaws reposition (`-20 dBFS`).<br>**VO (14 w · `0:29.0–0:37.5`):** *"Two rivals? Watch the jaws. It's trying to swallow the smaller one head first."* *(If no rotation reads in grey, swap to: "Each bite brings the head closer.")* |
+| **0:41.0–0:51.0** (10 s)<br>*The Escape* | **`[Tight on tooth-gap release → wider pull]`** On the **second try to shift toward the head**, the thin jaws ease open — the smaller fish clears **both rows of sharp teeth**, **then delivers the hard tail stroke** and explodes away! Pull wide fast across **clear water** while the **original dark scarred hunter stays clearly visible** behind it. | **VO (7 w · `0:41.5–0:44.5`):** *"The jaws open to shift their grip."*<br>**`0:44.6–0:48.0` (`3.4 s` ZERO VO):** violent water burst, whipping fin slap, receding turbulence.<br>**VO (3 w · `0:48.2–0:50.2`):** *"And it's gone."* |
+| **0:51.0–1:00.0** (9 s)<br>*Teeming (Three-Fish Ending)* | **`[Wide murky frame → sudden foreground reveal]`** Clear water separates the **paler escapee** from the **dark scarred hunter** behind it (two distinct fish clearly counted!). As the escapee rockets right toward the murk, **a THIRD snout — dark charcoal like the hunter, NO scar, knobbed jaw tips and crimson-ringed olive eye — slides in from the right edge, jaws ALREADY opening.** **Cut hard to black at `0:59.2`** before another strike. | **VO (9 w · `0:51.5–0:56.0`):** *"It's clear. But folk say this lake is teeming."*<br>**`0:56.5–0:59.2`:** tense dark sub-bass swell → sudden silence right on hard cut to black! |
+
+*Word check: `11 + 14 + 3 + 14 + 10 + 9 =` **`61` spoken words** (`~335` chars).*
+
+---
+
+## 3. Visual, Lighting, Audio & Combat Spec (`LOOK_BBC_WILDLIFE` — Cold Lake Edition)
+
+- **Underwater look (`tools/mudcrab/river.py` reuse):** cold murky olive-slate *Lake Ilinalta* water, angled pale-teal surface sunbeams / caustics, suspended silt specks, swaying dark pondweed, gravel/mud lakebed (silt rises **only** where fins brush the bed!).
+- **High-speed readability (zero confusion between fish):**
+  - **Hunter (`~120 cm`):** darker **charcoal-black** back, pale **scar mark** behind left jaw corner/gill plate (continuity only — no territorial claim).
+  - **Smaller fish (`~60 cm`):** **lighter weathered slate-grey** back so contrast holds through murk & silt.
+  - **Third fish (`~110–120 cm`, `0:56–0:59`):** **dark charcoal like the hunter, NO scar**, entering cleanly from right edge while **both** original fish remain visible across clear water — unmistakable count of **3** (never mistaken for the pale escapee!).
+- **Audio stems (`48 kHz / 24-bit WAV`, `-14 LUFS`, `-1.0 dBTP`, zero music):** `vo.wav` (ElevenLabs `George`, dry BBC deadpan), `ambience_lake.wav` (muffled cold current), `foley_strike.wav` (sub-bass whip, jaw clack, thrash thumps, escape surge — hard cut at `0:59.2`). Export clean **no-text video copy** alongside the final Short.
+- **Experiment note (Claude's caution):** Mudcrab & Skeever had no fight, so if Ep. 3 beats them we prove the **combat + fast-hook package** works (not one isolated lever). Compare 24 h / 48 h **Stayed to watch %**, **Avg. % viewed**, and **Likes/Subs** at equal age.
+
+---
+
+## 4. Original Separate-View Concept Picture Prompts (`$0` Spent · Wait for User Approval · Zero Game Uploads)
+
+*Built strictly from Claude's local measurements & colour notes ([slaughterfish_shape_and_strike.md](slaughterfish_shape_and_strike.md) + `10:12` eye/tail correction — **zero game images uploaded**). One species mesh scaled & recoloured for all 3 fish! Generate **each view as a separate single-subject image** (never a turnaround sheet).*
+
+*Shared lighting/style suffix on all four:* `"flat shadowless diffused overcast studio lighting, solid neutral mid-grey background, zero cast shadow, zero water, zero bubbles, zero background scenery, zero text, photorealistic natural-history specimen look."`
+
+1. **Side Profile View (Generate FIRST — locks jaws, fins, crests & tail):**
+   > *"Exact straight-on 90-degree lateral side profile of a single original prehistoric freshwater ambush predator fish (`~120 cm` long, deep heavy body about one-fifth as deep as long) facing left, jaws parted open ~35–45° to display tooth layout cleanly. **Long, thin, gar-like narrow jaws (about one-fifth of body length) ending in distinct swollen rounded knobs at both jaw tips**, nostrils perched on the upper knob. **Sharp translucent-ivory needle teeth (1–4 cm) bunched closely at the jaw tips and leaning slightly forward, followed by a bare toothless gap, then two larger pairs of sharp teeth back above the jaw corner.** Small sunken eyes just above the jaw corner: **black pupil, dull olive iris with a thin gold rim, set inside dark blood-red flesh**. Ridged, bony plated cheek. **Charcoal-and-slate armoured back with small tight scales**, transitioning into **deep rust-red throat, belly, and fin undersides**. Humped back carrying **three distinct ragged, spiny dorsal fins** (tall ragged front fin, smaller second fin, low third fin near tail). **Three pairs of thick, fleshy belly fins splitting into claw-like rigid points at their tips** (not soft fan fins). Long torn-looking fin underneath the rear body. **Short, square, ragged-edged tail fin** (NOT forked, NOT a smooth paddle)."*
+2. **Front View (Jaws Open — locks thin snout & 3 fin pairs):**
+   > *"Straight-on eye-level front view of the exact same original charcoal-slate and rust-red prehistoric gar-jawed ambush predator fish swimming directly toward the camera, jaws parted wide (~45–56°). Thin elongated narrow jaws flaring into **knobbed tips crowded with sharp needle teeth**, bare toothless stretch behind, two pairs of teeth visible back near jaw corners. Small sunken eyes (**black pupil, dull olive iris, thin gold rim, blood-red surrounding flesh**). **Three pairs of thick fleshy claw-pointed belly fins splayed visibly outward on both left and right sides**, tall ragged dorsal fin crest peaking straight above the humped back."*
+3. **Top-Down Overhead View:**
+   > *"Exact straight-on 90-degree overhead top-down view of the exact same original charcoal-slate prehistoric gar-jawed fish facing straight up. Long narrow thin snout ending in a **distinct swollen knobbed tip with nostrils**, ridged bony skull broadening into a muscular humped torso tapering to a **short square ragged-edged tail**. Clearly show **three symmetrical pairs of thick, fleshy, swept-back claw-pointed side fins** (three left, three right, never soft rounded fans). Charcoal-slate scaled dorsal colour."*
+4. **Head Close-Up (`3/4` Side, Jaws Slightly Open — locks eye, knob & teeth):**
+   > *"Tight natural-history 3/4 side macro of the head of the exact same original prehistoric gar-jawed ambush fish, jaws parted ~40° showing exact dentition: **swollen rounded knobs at both jaw tips, sharp needle teeth bunched at the tips leaning slightly forward, bare middle gap, and two stout pairs back at the jaw corner**. Crisp ridged bony cheek plates, **small sunken eye with black pupil, dull olive iris, thin gold rim, and dark blood-red flesh**, deep rust-red throat underneath charcoal-slate scaled brow."*
+
+**Shared negative constraints:** *"forked fish tail, broad flat pike snout, alligator head, smooth rounded eel paddle tail, soft transparent goldfish fins, two pairs of belly fins only, four pairs of belly fins, glowing red eyes, cartoon monster, blood gore, water droplets, background plants, bubbles, two fish, turnaround sheet, split panel, text, labels, dramatic rim light, cast shadow."*
+
+---
+
+## 5. Order of Work (`$0` Spent Until User Approves Costed Plan)
+
+1. **`user`:** approve **`v2.1`** (`61` words, 3–0 locked) to start the free `60 s` Blender graybox.
+2. **Free `60 s` Blender graybox** (`claude`): test **tail-base vs. mid-body catch**, verify early near-miss (`0:01.2`), gar sideways snap (`5×` slow-mo), **vertical tooth-row gap & fin clearance through capture/regrip/release**, front-half bend before tail stroke, and **third dark unscarred fish opening jaws**.
+3. **`user`** watches graybox → decides Pure Blender vs. optional 5 s V2V test (`Kling O1` `$0.84` / `Wan 2.2` `$0.40–$0.60` listed) → approves spending caps (Fal concept pictures, Meshy `1` model ≈ `35` cr, ElevenLabs `George` `~335` chars ≈ `$0.03`).
+4. Concept pictures → 1 Meshy model (cloned/recoloured/scarred for all 3 fish!) → rig/animation → rough cut → final render → publish draft.

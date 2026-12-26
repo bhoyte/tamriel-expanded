@@ -1,0 +1,444 @@
+"""Grey version of the Slaughterfish film: one lakebed, three simple fish, all 60 seconds of staging. Free.
+
+Run: blender -b --factory-startup -P tools/slaughterfish/graybox.py -- 1 1440         frames from and to; finished ones are skipped
+     blender -b --factory-startup -P tools/slaughterfish/graybox.py -- pick 1 300 ...     just these, made again
+     python tools/slaughterfish/graybox.py -- check                                       room between teeth and prey, no pictures
+Writes pipeline/slaughterfish/gray/. gray_cut.py adds the voice, sound and words.
+
+Centimetres. The bed is at z 0. The hunter is 120 cm long and the smaller fish 60 cm. The strike's time and direction follow Florida gar
+(Porter and Motta 2004, 32 ms on average); the hunt itself is invented. See reviews/slaughterfish_short_brief.md.
+"""
+
+import math
+import os
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+sys.dont_write_bytecode = True
+import fish as F
+
+ARGS = sys.argv[sys.argv.index("--") + 1 :]
+OUT = Path(__file__).resolve().parents[2] / f"pipeline/slaughterfish/gray{'_mid' if os.environ.get('CATCH') == 'mid' else ''}"
+FPS, BIG, SMALL = 24, 1.0, 0.5
+MISS, HIT, SLOW, LAUNCH = 1.2, 23.55, 20, 0.032  # Film seconds; how much slower the strike runs; how long it really takes
+SHIFT, LOOSE, CLEAR = (33.0, 34.1), (41.7, 43.9), 44.35  # The one good shift of grip; the jaws opening for the second; the moment it is out
+GRIPS = -46.0, -33.0  # Where along the smaller fish the teeth hold, first and second
+WIDE, SHUT = 44, 22.5  # The jaws open for the strike, and closed on the catch
+if os.environ.get("CATCH") == "mid":  # The other test: a catch across the middle of the body
+    GRIPS, WIDE, SHUT = (-4.0, 6.0), 56, 50
+CUTS = [0, 4.7, 8, 12.8, 19, 21.5, 28, 41, 46.6, 51.4]
+NEAR = 36.2, 41.0  # A closer look from its other side while it holds on
+END = 59.2
+A = np.array
+
+
+def ease(k):
+    k = min(1, max(0, k))
+    return k * k * (3 - 2 * k)
+
+
+def track(keys, t):
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t <= b:
+            return x + (y - x) * ease((t - a) / (b - a))
+    return keys[-1][1]
+
+
+def path(keys, t):
+    return A([track([(k[0], k[1][i]) for k in keys], t) for i in range(3)], float)
+
+
+def real(t):
+    """Real seconds since the launch, for the slowed part of the film; ordinary time from 26 s."""
+    start = HIT - LAUNCH * SLOW
+    if t < 25.3:
+        return (t - start) / SLOW
+    base, k = (25.3 - start) / SLOW, min(t, 26.1) - 25.3
+    return base + k / SLOW + (1 - 1 / SLOW) * k * k / 1.6 + max(0, t - 26.1)
+
+
+def snap(u, reach, wind=0.0):
+    """A sideways strike: u runs 0 to 1 from launch to contact, then the bend relaxes."""
+    return F.curl(reach * F.smooth(u), reach * 0.35 * F.smooth(u) + wind)
+
+
+def held(t):
+    """The hunter with the smaller fish in its teeth, from the catch to the escape: jaw angle, station held, how far it has turned."""
+    grip = track([(SHIFT[0] + 0.25, GRIPS[0]), (SHIFT[1] - 0.25, GRIPS[1])], t)
+    rel = track([(HIT, 62), (28, 88), (SHIFT[0] + 0.2, 92), (SHIFT[1] - 0.2, 124), (40, 128), (43.9, 136)], t)
+    jaw = track([(HIT - 0.13, WIDE), (HIT + 0.07, SHUT), (SHIFT[0], SHUT), (SHIFT[0] + 0.22, 42), (SHIFT[1] - 0.22, 42), (SHIFT[1], 29.5), (LOOSE[0], 29.5), (LOOSE[0] + 0.7, 38), (LOOSE[1], 45), (CLEAR + 0.3, 50), (CLEAR + 0.9, 14), (47, 6)], t)
+    return jaw, grip, rel
+
+
+def struggle(t):
+    """The front half thrashes while the tail end is pinned. Bursts, with short rests."""
+    burst = 0.35 + 0.65 * abs(math.sin(t * 1.15)) ** 1.5
+    if 41.2 < t < CLEAR:
+        burst *= 0.55
+    a = burst * math.sin(2 * math.pi * 2.1 * t)
+    return F.smooth((F.GRID + 14) / 40) * (46 * a + 10 * math.sin(t * 5.3))
+
+
+def state(t):
+    """Every fish and the camera at one film second."""
+    third = None
+    fresh = dict(blur=0)
+    if t < 8:  # 1: the first miss
+        u = (t - MISS) / 0.10
+        after = track([(MISS + 0.14, 1), (MISS + 1.2, 0)], t)
+        bend = snap(max(0, u), -58) * (1 if t < MISS + 0.14 else after) + F.swim(t, 0.5, 0.45)
+        jaw = track([(0, 7), (MISS - 0.05, 9), (MISS + 0.03, 46), (MISS + 0.07, 46), (MISS + 0.12, 3), (MISS + 1.5, 6), (5, 10), (8, 6)], t)
+        go = ease((t - MISS + 0.17) / 0.44)  # It is already leaving as the jaws come round
+        h = F.Pose((-2 + 5 * after * ease(u), 2 + 1.6 * t + 3 * ease(u), 46 + math.sin(t) * 0.7), 90, bend, jaw, BIG, 5)
+        flick = math.exp(-max(0, t - MISS) * 2.4) if t > MISS - 0.02 else 0
+        s = F.Pose((19 + 27 * go + 6 * max(0, t - 2), 55 + 47 * go + 2.5 * max(0, t - 2), 46 - 3 * go), 88 - 34 * go * (1 - ease((t - 2) / 3)), F.swim(t, 0.6 + 2.2 * flick, 0.7) + F.swim(t, 2.4 * flick, 4.2), 4, SMALL, 5)
+        if t < CUTS[1]:
+            cam, aim, lens = path([(0, (36, 136, 66)), (4.7, (27, 128, 63))], t), path([(0, (9, 48, 43)), (1.2, (14, 54, 44)), (2, (11, 58, 45))], t), 34
+        else:  # Its face, still turned after the one that got away
+            cam, aim, lens = path([(4.7, (-29, 98, 57)), (8, (-24, 92, 54))], t), path([(4.7, (1, 52, 47)), (8, (1, 55, 47))], t), 30
+    elif t < 19:  # 2: edging alongside
+        y = track([(8, 0), (13, 26), (19, 52)], t)
+        h = F.Pose((0, y, 46 + 0.6 * math.sin(t)), 90 - 1.5 * math.sin(t * 0.6), F.swim(t, 0.55, 0.5), track([(8, 8), (11, 12), (19, 7)], t), BIG, 5)
+        s = F.Pose((19, 127 + 0.9 * (t - 8), 46), 90 + 2 * math.sin(t * 0.8), F.swim(t, 0.55, 0.65), 4, SMALL, 5)
+        if t < CUTS[3]:
+            cam, aim, lens = path([(8, (-37, 100, 54)), (12.8, (-41, 104, 52))], t), path([(8, (3, 62, 46)), (12.8, (3, 64, 46))], t), 30
+        else:
+            cam, aim, lens = path([(12.8, (18, 196, 210)), (19, (13, 172, 176))], t), path([(12.8, (8, 88, 46)), (19, (9, 100, 46))], t), 30
+    elif t < 28:  # 3: the snap, seen from above
+        w = real(t) if t >= CUTS[5] else (t - CUTS[5]) + real(CUTS[5])
+        u = w / LAUNCH
+        reach = -62 * F.smooth(max(0, u)) if u < 1 else -62 + 40 * ease((w - LAUNCH) / 1.6)
+        h = F.Pose((0, 52 + 3 * F.smooth(max(0, u)), 46), 90 - 0.10 * reach * 0, F.curl(reach, -0.35 * reach) + F.swim(w, 0.4, 0.5), 5, BIG, 5)
+        jaw, grip, rel = held(t)
+        jaw = 7 + (WIDE - 7) * F.smooth(u / 0.45) if u < 0.7 else jaw
+        if u < 0:
+            jaw = 7
+        h = F.Pose(h.spot, h.yaw, np.degrees(h.turn) + np.interp(5, F.GRID, np.degrees(h.turn)), jaw, BIG, 5)
+        catch = F.Pose((0, 55, 46), 90, F.curl(-62, 21.7) + F.swim(LAUNCH, 0.4, 0.5), WIDE, BIG, 5)  # The hunter at contact: where the tail has to be
+        if u < 1:
+            tail = catch.bite() - A((0, 9.0 * (LAUNCH - w), 0))
+            tick = math.exp(-((t - 19.75) / 0.11) ** 2) - 0.6 * math.exp(-((t - 20.0) / 0.12) ** 2) if t < CUTS[5] else 0
+            s = F.Pose(tail, 91, F.swim(w, 0.35, 0.6), 4, SMALL, GRIPS[0])
+            if tick:  # One flick of the tail; the rest of it stays still
+                s = F.Pose(s.place([(-10, 0, 0)])[0], 91, F.swim(w, 0.35, 0.6) - 34 * tick * F.smooth((-22 - F.GRID) / 26), 4, SMALL, -10)
+        else:
+            q = w - LAUNCH
+            shock = 1 - math.exp(-q * 16)
+            thrash = F.smooth((F.GRID + 14) / 40) * (58 * math.exp(-q * 1.2) * math.sin(q * 26) + 34 * math.sin(q * 13.2) * shock)
+            start = 91 - catch.facing
+            s = F.Pose(h.bite(), h.facing + start + (88 - start) * ease(q / 1.6), thrash, 5 + 14 * shock, SMALL, GRIPS[0])
+        if t < CUTS[5]:
+            cam, aim, lens = path([(19, (24, 126, 136)), (21.5, (22, 124, 126))], t), A((17, 103, 46.0)), 33
+        else:
+            cam, aim, lens = path([(21.5, (20, 130, 164)), (23.4, (19, 126, 142)), (25.3, (16, 124, 146)), (28, (8, 130, 168))], t), path([(21.5, (16, 109, 46)), (23.4, (18, 109, 46)), (26, (14, 109, 46)), (28, (4, 112, 46))], t), 36
+    elif t < CUTS[8]:  # 4 and 5: in the teeth, the shift, and out
+        shake = 0.6 + 0.4 * math.sin(t * 0.9)
+        jaw, grip, rel = held(t)
+        heave = 9 * shake * math.sin(t * 3.4) - 22 * math.sin(math.pi * ease((t - SHIFT[0]) / (SHIFT[1] - SHIFT[0])))
+        h = F.Pose((2 * math.sin(t * 1.7), 50 + 0.4 * (t - 28), 50 + 1.6 * math.sin(t * 1.3)), 90 + 3 * math.sin(t * 1.1), F.curl(heave, -0.7 * heave) + F.swim(t, 0.7, 0.8), jaw, BIG, 5, 0, 9 * math.sin(t * 1.9))
+        if t < CLEAR:
+            loose = ease((t - LOOSE[0] - 0.9) / (CLEAR - LOOSE[0] - 0.9))
+            reach = 19 + 11.5 * loose  # It works itself out past the tips
+            s = F.Pose(h.bite(reach), h.facing + rel, struggle(t), 7 + 5 * abs(math.sin(t * 2.3)), SMALL, grip, 0, 14 * math.sin(t * 2.6))
+        else:
+            at = state(CLEAR - 1e-4)[1]
+            q = t - CLEAR
+            yaw = at.yaw - 30 * ease(q / 0.12) - 12 * ease((q - 0.10) / 0.5)  # It turns away from the hunter
+            far = 26 * ease(q / 0.25) + 150 * max(0, q - 0.12) ** 1.15
+            way = math.radians(at.yaw - 40)
+            coil = -105 * math.exp(-((q - 0.10) / 0.09) ** 2)
+            s = F.Pose(at.place([(5, 0, 0)])[0] + A((math.cos(way), math.sin(way), 0.10)) * far, yaw, F.curl(coil, coil * 0.5, -5) + F.swim(q, 2.3, 4.5), 6, SMALL, 5)
+        cam = path([(28, (-104, 132, 128)), (34, (-98, 122, 122)), (41, (-92, 112, 118)), (44.2, (-94, 110, 118)), (45.2, (-122, 112, 158))], t)
+        aim, lens = path([(28, (-14, 100, 46)), (34, (-14, 93, 45)), (41, (-14, 90, 45)), (44.2, (-16, 92, 45)), (45.2, (-26, 88, 48))], t), track([(28, 40), (34, 45), (44.2, 45), (45.2, 34)], t)
+        if NEAR[0] <= t < NEAR[1]:
+            cam, aim, lens = path([(36.2, (44, 162, 84)), (41, (38, 152, 78))], t), path([(36.2, (-7, 92, 52)), (41, (-7, 91, 51))], t), 45
+    else:  # 6: across clear water, and a third pair of jaws
+        wide = t >= CUTS[9]
+        q = t - CUTS[8]
+        h = F.Pose((-10 + 0.9 * q, 46 + 1.6 * q, 66), 78 - 6 * ease((t - 48) / 4), F.swim(t, 0.8, 0.55), track([(46.6, 12), (49, 5), (53, 9)], t), BIG, 5)
+        k = track([(46.6, 0), (48.4, 0.42), (51.4, 0.54), (57, 0.70), (60, 0.76)], t)
+        way = lambda k: A((-26 + 44 * k + 5 * math.sin(k * 6), 84 + 118 * k, 58 + 4 * math.sin(k * 6) - 2 * k))
+        d = way(k + 0.01) - way(k)
+        s = F.Pose(way(k), math.degrees(math.atan2(d[1], d[0])), F.swim(t, track([(46.6, 2.2), (50, 0.9)], t), track([(46.6, 2.4), (46.7, 2.0)], t) if t < 48 else 1.0), 5, SMALL, 5)
+        cam, aim, lens = path([(46.6, (22, 292, 88)), (51.4, (18, 296, 84)), (59.2, (14, 290, 82))], t), path([(46.6, (-4, 100, 58)), (51.4, (2, 120, 55)), (59.2, (3, 160, 52))], t), 40
+        if t > 55.6:
+            come = track([(55.9, 0), (57.7, 0.72), (59.2, 1.0)], t)
+            third = F.Pose(A((-80 + 43 * come, 214 + 6 * come, 46 + 4 * come)), 12 - 6 * come, F.swim(t, 0.5, 0.5), track([(56.6, 8), (58.9, 50)], t), 0.98, 5)
+    return h, s, third, cam, aim, lens
+
+
+def room(t):
+    """How far the nearest teeth are from the smaller fish, in cm: (upper row, lower row), without and with its fins. Negative means they are in it."""
+    h, s, *_ = state(t)
+    got = []
+    for fins in (False, True):
+        for part, tips in enumerate(TIPS, 1):
+            got.append(-F.depth_inside(s, h.place(tips, np.full(len(tips), part)), fins).max())
+    return got
+
+
+VERTS, FACES, MATS, PART, TIPS = F.build()
+
+if ARGS[0] == "check":
+    for name, times in (("strike", np.arange(HIT - 0.45, HIT + 0.2, 1 / 24)), ("shift", np.arange(SHIFT[0] - 0.1, SHIFT[1] + 0.15, 1 / 12)), ("release", np.arange(LOOSE[0], CLEAR, 1 / 6))):
+        print(name)
+        for t in times:
+            a = room(t)
+            print(f"  {t:6.2f}  jaw {state(t)[0].jaw:4.1f}  body: upper {a[0]:5.1f} lower {a[1]:5.1f}   with fins: upper {a[2]:5.1f} lower {a[3]:5.1f}")
+    raise SystemExit
+
+import bpy
+from mathutils import Matrix, Vector, noise
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+rng = random.Random(9)
+LOW_FOG, HIGH_FOG = (0.014, 0.034, 0.031), (0.085, 0.165, 0.145)
+
+
+def paint(name, colour, rough=0.6, light=False, dapple=True):
+    """A plain colour that fades into green water with distance. The fade is in the paint, so it costs nothing to render."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p, out = n["Principled BSDF"], n["Material Output"]
+    p.inputs["Base Color"].default_value, p.inputs["Roughness"].default_value = (*colour, 1), rough
+    view, far, geo, ray, split, tone, fog, mix = (n.new(f"ShaderNode{k}") for k in ("CameraData", "Math", "NewGeometry", "SeparateXYZ", "MapRange", "Mix", "Emission", "MixShader"))
+    far.operation, far.inputs[0].default_value = "POWER", 0.9945
+    l.new(view.outputs["View Distance"], far.inputs[1])
+    l.new(geo.outputs["Incoming"], ray.inputs[0]), l.new(ray.outputs["Z"], split.inputs["Value"])
+    split.inputs["From Min"].default_value, split.inputs["From Max"].default_value = 0.75, -0.45
+    tone.data_type = "RGBA"
+    tone.inputs["A"].default_value, tone.inputs["B"].default_value = (*LOW_FOG, 1), (*HIGH_FOG, 1)
+    l.new(split.outputs["Result"], tone.inputs["Factor"]), l.new(tone.outputs["Result"], fog.inputs["Color"])
+    l.new(far.outputs[0], mix.inputs["Fac"]), l.new(fog.outputs[0], mix.inputs[1])
+    if dapple:  # Wandering bright lines from the surface, on whatever faces up
+        warp, add, cell, line, mul, up, side, keep = (n.new(f"ShaderNode{k}") for k in ("TexNoise", "VectorMath", "TexVoronoi", "MapRange", "Mix", "SeparateXYZ", "MapRange", "Math"))
+        warp.noise_dimensions = "4D"
+        warp.inputs["Scale"].default_value = 0.03
+        l.new(geo.outputs["Position"], warp.inputs["Vector"])
+        add.operation, add.inputs[1].default_value = "MULTIPLY_ADD", (34, 34, 0)
+        l.new(warp.outputs["Color"], add.inputs[0]), l.new(geo.outputs["Position"], add.inputs[2]), l.new(add.outputs[0], cell.inputs["Vector"])
+        cell.voronoi_dimensions, cell.feature = "2D", "SMOOTH_F1"
+        cell.inputs["Scale"].default_value = 0.040
+        l.new(cell.outputs["Distance"], line.inputs["Value"])
+        line.inputs["From Min"].default_value, line.inputs["From Max"].default_value, line.inputs["To Min"].default_value, line.inputs["To Max"].default_value = 0.35, 0.85, 0.0, 1.0
+        l.new(geo.outputs["Normal"], up.inputs[0]), l.new(up.outputs["Z"], side.inputs["Value"])
+        keep.operation = "MULTIPLY"
+        l.new(line.outputs["Result"], keep.inputs[0]), l.new(side.outputs["Result"], keep.inputs[1])
+        p.inputs["Emission Color"].default_value = (*[min(1, c * 2.2 + 0.02) for c in colour], 1)
+        l.new(keep.outputs[0], p.inputs["Emission Strength"])
+        WARPS.append(warp.inputs["W"])
+    if light:
+        p.inputs["Emission Color"].default_value, p.inputs["Emission Strength"].default_value = (*colour, 1), 1.0
+    l.new(p.outputs[0], mix.inputs[2]), l.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
+WARPS = []
+
+
+def mesh(name, v, f, mats, which=None, soft=True):
+    d = bpy.data.meshes.new(name)
+    d.from_pydata([tuple(p) for p in v], [], f)
+    for m in mats:
+        d.materials.append(m)
+    if which is not None:
+        d.polygons.foreach_set("material_index", which)
+    if soft:
+        d.shade_smooth()
+    o = bpy.data.objects.new(name, d)
+    scene.collection.objects.link(o)
+    return o
+
+
+red, black, tooth, scar = paint("Eye flesh", (0.30, 0.03, 0.02), 0.3, dapple=False), paint("Eye", (0.10, 0.09, 0.03), 0.08, dapple=False), paint("Tooth", (0.72, 0.66, 0.50), 0.35, dapple=False), paint("Scar", (0.62, 0.50, 0.46), 0.6)
+dark, pale, rust, dull = paint("Charcoal", (0.050, 0.056, 0.060), 0.42), paint("Slate", (0.30, 0.33, 0.33), 0.45), paint("Rust", (0.24, 0.055, 0.035), 0.5), paint("Pale rust", (0.42, 0.19, 0.14), 0.5)
+HUNTER = mesh("Hunter", VERTS, FACES, [dark, rust, tooth, black, red, scar], MATS)
+PREY = mesh("Smaller", VERTS, FACES, [pale, dull, tooth, black, red, pale], MATS)
+THIRD = mesh("Third", VERTS, FACES, [dark, rust, tooth, black, red, dark], MATS)
+
+
+def bed(x, y):
+    return 7 * noise.fractal(Vector((x * 0.008, y * 0.008, 3)), 1, 2, 4) + 0.0007 * max(0, abs(x) - 60) ** 2
+
+
+mud, stone, weed = paint("Mud", (0.115, 0.105, 0.075), 0.9), paint("Stone", (0.16, 0.165, 0.15), 0.85), paint("Weed", (0.060, 0.090, 0.030), 0.6)
+n = 130
+side = [(-520 + 1040 * i / n) for i in range(n + 1)]
+mesh("Bed", [(x, y + 80, bed(x, y + 80)) for y in side for x in side], [(k, k + 1, k + n + 2, k + n + 1) for j in range(n) for k in range(j * (n + 1), j * (n + 1) + n)], [mud])
+v, f = [], []
+base = [(math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)) for b in (-0.9, -0.2, 0.5, 1.1) for a in np.arange(7) * math.tau / 7] + [(0, 0, 1)]
+for k in range(1500):
+    x, y, r = rng.uniform(-330, 330), rng.uniform(-240, 400), min(15, math.exp(rng.gauss(0.7, 0.75)))
+    if r > 6 and abs(x) < 70:
+        continue
+    b = len(v)
+    v += [(x + r * p[0] * rng.uniform(0.8, 1.2), y + r * p[1] * rng.uniform(0.8, 1.2), bed(x, y) + r * 0.62 * p[2]) for p in base]
+    f += [(b + 7 * j + i, b + 7 * j + (i + 1) % 7, b + 7 * j + 7 + (i + 1) % 7, b + 7 * j + 7 + i) for j in range(3) for i in range(7)] + [(b + 21 + i, b + 21 + (i + 1) % 7, b + 28) for i in range(7)]
+mesh("Stones", v, f, [stone], soft=False)
+v, f, root = [], [], []
+for cx, cy, many in ((-62, 60, 26), (58, 20, 24), (-88, 150, 30), (84, 120, 26), (-50, -70, 26), (40, -95, 30), (-120, 10, 30), (125, 40, 26), (66, 215, 12), (-72, 250, 14)):
+    for _ in range(many):
+        x, y, tall, turn = rng.gauss(cx, 13), rng.gauss(cy, 13), rng.uniform(45, 130), rng.uniform(0, 3.14)
+        b = len(v)
+        for s in range(9):
+            w = 1.5 * (1 - (s / 8) ** 3) + 0.1
+            for e in (-1, 1):
+                v.append((x + e * w * math.cos(turn), y + e * w * math.sin(turn), bed(x, y) + tall * s / 8))
+                root.append((x, y, s / 8, tall))
+        f += [(b + 2 * s, b + 2 * s + 1, b + 2 * s + 3, b + 2 * s + 2) for s in range(8)]
+CLEARED = {}  # Reeds that would stand between the lens and the fish, worked out once per shot so none pops in or out
+
+
+def in_the_way(t):
+    every = sorted([*CUTS, *NEAR])
+    cut = max(c for c in every if c <= t)
+    if cut not in CLEARED:
+        gone = np.zeros(len(ROOT), bool)
+        for q in np.linspace(cut, min([c for c in every if c > cut] + [END]) - 0.05, 6):
+            _, _, _, cam, aim, _ = state(q)
+            run = (aim - cam)[:2]
+            k = np.clip(((ROOT[:, :2] - cam[:2]) @ run) / run.dot(run), -0.3, 1)
+            gone |= np.hypot(*(ROOT[:, :2] - cam[:2] - k[:, None] * run).T) < 34
+        CLEARED[cut] = gone
+    return CLEARED[cut]
+
+
+WEED, WEED_AT, ROOT = mesh("Weed", v, f, [weed]), A(v), A(root)
+spot = A([(rng.uniform(-150, 150), rng.uniform(-60, 330), rng.uniform(6, 190)) for _ in range(2600)])
+size = A([0.10 * math.exp(rng.gauss(0, 0.5)) for _ in spot])
+tet = A([(1, 1, 1), (-1, -1, 1), (-1, 1, -1), (1, -1, -1)], float)
+speck = paint("Speck", (0.34, 0.40, 0.33), 1, True, False)
+MOTES = mesh("Specks", (spot[:, None] + tet[None] * size[:, None, None]).reshape(-1, 3), [tuple(4 * i + k for k in q) for i in range(len(spot)) for q in ((0, 1, 2), (0, 3, 1), (0, 2, 3), (1, 3, 2))], [speck], soft=False)
+
+
+def cloud(name, colour, strength):
+    """A soft round puff that always faces the camera."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    n_, l = m.node_tree.nodes, m.node_tree.links
+    n_.remove(n_["Principled BSDF"])
+    uv, dist, ramp, tex, mul, glow, clear, mix, info, k2 = (n_.new(f"ShaderNode{k}") for k in ("TexCoord", "VectorMath", "MapRange", "TexNoise", "Math", "Emission", "BsdfTransparent", "MixShader", "ObjectInfo", "Math"))
+    dist.operation = "LENGTH"
+    l.new(uv.outputs["Object"], dist.inputs[0]), l.new(dist.outputs["Value"], ramp.inputs["Value"])
+    ramp.interpolation_type = "SMOOTHSTEP"
+    ramp.inputs["To Min"].default_value, ramp.inputs["To Max"].default_value = 1, 0
+    tex.inputs["Scale"].default_value, tex.inputs["Detail"].default_value = 1.7, 5
+    l.new(uv.outputs["Object"], tex.inputs["Vector"])
+    mul.operation = k2.operation = "MULTIPLY"
+    l.new(ramp.outputs["Result"], mul.inputs[0]), l.new(tex.outputs["Fac"], mul.inputs[1])
+    l.new(mul.outputs[0], k2.inputs[0]), l.new(info.outputs["Alpha"], k2.inputs[1])
+    glow.inputs["Color"].default_value, glow.inputs["Strength"].default_value = (*colour, 1), strength
+    l.new(k2.outputs[0], mix.inputs["Fac"]), l.new(clear.outputs[0], mix.inputs[1]), l.new(glow.outputs[0], mix.inputs[2]), l.new(mix.outputs[0], n_["Material Output"].inputs["Surface"])
+    m.surface_render_method = "BLENDED"
+    return m
+
+
+silt = cloud("Silt", (0.085, 0.085, 0.062), 1.0)
+PUFFS = []  # start, where, how big, how long, how thick
+for k in range(5):
+    PUFFS.append((MISS + 0.02, (rng.uniform(2, 34), rng.uniform(30, 74), rng.uniform(8, 26)), rng.uniform(16, 26), 4.5, 0.8))
+for k in range(9):
+    PUFFS.append((26.0 + 0.35 * k, (rng.uniform(-32, 22), rng.uniform(70, 124), rng.uniform(4, 20)), rng.uniform(20, 34), 7, 0.6))
+for k in range(8):
+    PUFFS.append((CLEAR + 0.02 * k, (rng.uniform(-60, -4), rng.uniform(70, 124), rng.uniform(8, 40)), rng.uniform(20, 36), 5, 0.9))
+CARDS = [mesh(f"Puff {k}", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], [silt]) for k in range(len(PUFFS))]
+shaft = cloud("Shaft", (0.20, 0.34, 0.28), 1.0)
+SHAFTS = [(mesh(f"Shaft {k}", [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], [shaft]), rng.uniform(-110, 110), rng.uniform(-60, 60), rng.uniform(9, 24)) for k in range(9)]
+
+world = scene.world = bpy.data.worlds.new("Water")
+world.use_nodes = True
+nodes, links = world.node_tree.nodes, world.node_tree.links
+co, part, ramp, lit, seen, pick, back = (nodes.new(f"ShaderNode{k}") for k in ("TexCoord", "SeparateXYZ", "MapRange", "Mix", "LightPath", "MixShader", "Background"))
+links.new(co.outputs["Generated"], part.inputs[0]), links.new(part.outputs["Z"], ramp.inputs["Value"])
+ramp.inputs["From Min"].default_value, ramp.inputs["From Max"].default_value = -0.75, 0.45
+lit.data_type = "RGBA"
+lit.inputs["A"].default_value, lit.inputs["B"].default_value = (*LOW_FOG, 1), (*HIGH_FOG, 1)
+links.new(ramp.outputs["Result"], lit.inputs["Factor"]), links.new(lit.outputs["Result"], back.inputs["Color"])
+nodes["Background"].inputs["Color"].default_value, nodes["Background"].inputs["Strength"].default_value = (0.30, 0.46, 0.42, 1), 0.55
+links.new(seen.outputs["Is Camera Ray"], pick.inputs["Fac"]), links.new(nodes["Background"].outputs[0], pick.inputs[1]), links.new(back.outputs[0], pick.inputs[2]), links.new(pick.outputs[0], nodes["World Output"].inputs["Surface"])
+for name, turn, power, colour in (("Day", (14, -16, 0), 3.4, (0.80, 1, 0.92)), ("Edge", (68, 0, 160), 1.1, (0.62, 0.86, 0.90))):
+    lamp = bpy.data.objects.new(name, bpy.data.lights.new(name, "SUN"))
+    lamp.data.energy, lamp.data.color, lamp.data.angle, lamp.rotation_euler = power, colour, 0.12, [math.radians(q) for q in turn]
+    scene.collection.objects.link(lamp)
+CAM = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+scene.collection.objects.link(CAM)
+scene.camera = CAM
+CAM.data.sensor_fit, CAM.data.sensor_height, CAM.data.clip_start, CAM.data.clip_end = "VERTICAL", 36, 1, 3000
+scene.render.engine = "BLENDER_EEVEE"
+scene.render.resolution_x, scene.render.resolution_y = 720, 1280
+scene.eevee.taa_render_samples = 12
+scene.render.image_settings.file_format = "PNG"
+scene.view_settings.view_transform, scene.view_settings.exposure = "AgX", 0.9
+
+
+def put(o, pose):
+    o.hide_render = pose is None
+    if pose is not None:
+        o.data.vertices.foreach_set("co", pose.place(VERTS, PART).astype("f4").ravel())
+        o.data.update()
+
+
+def draw(frame):
+    t = (frame - 1) / FPS
+    h, s, third, cam, aim, lens = state(t)
+    put(HUNTER, h), put(PREY, s), put(THIRD, third)
+    w = t if not CUTS[5] <= t < 28 else CUTS[5] + real(t) - real(CUTS[5])  # Everything loose in the water slows down too
+    jolt = sum(math.exp(-max(0, t - at) * k) * (t > at) for at, k in ((MISS + 0.08, 5), (CLEAR + 0.12, 4))) + (math.exp(-abs(t - HIT) * 3) * (t > HIT))
+    sway = A([noise.noise(Vector((t * 0.55, k, 0))) for k in (1.5, 7.5, 13.5)])
+    kick = A([noise.noise(Vector((t * 11, k, 5))) for k in (2.5, 8.5, 14.5)]) * jolt
+    pos, to = Vector(cam + sway * 1.6 + kick * 2.2), Vector(aim + sway * 0.8)
+    CAM.location = pos
+    CAM.rotation_euler = (to - pos).to_track_quat("-Z", "Y").to_euler()
+    CAM.data.lens = lens
+    push = ROOT[:, 2] ** 1.6 * ROOT[:, 3] * 0.13
+    x = WEED_AT.copy()
+    x[:, 0] += push * (np.sin(w * 0.9 + ROOT[:, 0] * 0.05 + ROOT[:, 2] * 1.6) + 0.4)
+    x[:, 1] += push * 0.6 * np.sin(w * 0.7 + ROOT[:, 1] * 0.06 + ROOT[:, 2] * 1.3)
+    for at, hub in ((MISS + 0.06, (14, 56)), (CLEAR + 0.1, (-20, 100))):
+        if t > at:
+            far = np.hypot(ROOT[:, 0] - hub[0], ROOT[:, 1] - hub[1])
+            x[:, 0] += push * 2.2 * np.sign(ROOT[:, 0] - hub[0]) * np.exp(-far / 60) * math.exp(-(t - at) * 1.3) * math.sin(min(1.57, (t - at) * 9))
+    x[in_the_way(t), 2] = -300
+    WEED.data.vertices.foreach_set("co", x.astype("f4").ravel())
+    WEED.data.update()
+    close = np.linalg.norm(spot - cam, axis=1) < 55
+    MOTES.data.vertices.foreach_set("co", (spot[:, None] + tet[None] * np.where(close, 0, size)[:, None, None]).astype("f4").ravel())
+    MOTES.data.update()
+    MOTES.location = (3.0 * math.sin(w * 0.4), 4.0 * math.sin(w * 0.23), 3.0 * math.sin(w * 0.31))
+    for q in WARPS:
+        q.default_value = w * 0.35
+    face = CAM.matrix_world.to_quaternion() if False else CAM.rotation_euler.to_quaternion()
+    for o, (at, where, big, last, thick) in zip(CARDS, PUFFS):
+        k = (t - at) / last
+        o.hide_render = not 0 < k < 1 or (at < 8 <= t) or (at < CUTS[8] <= t and at > CUTS[7])
+        if not o.hide_render:
+            r = big * (0.45 + 1.0 * k**0.5)
+            o.matrix_world = Matrix.LocRotScale(Vector(where) + Vector((0, 0, 9 * k)), face, (r, r, r))
+            o.color = (1, 1, 1, thick * min(1, k * 9) * (1 - k) ** 1.2)
+    flat = Vector((to.x - pos.x, to.y - pos.y, 0))
+    steep = flat.length / (to - pos).length
+    flat.normalize()
+    for k, (o, across, deep, r) in enumerate(SHAFTS):
+        o.hide_render = steep < 0.6
+        mid = pos + flat * (190 + deep) + Vector((-flat.y, flat.x, 0)) * across
+        mid.z = 150
+        o.matrix_world = Matrix.Translation(mid) @ Matrix.Rotation(math.radians(13), 4, flat) @ face.to_matrix().to_4x4() @ Matrix.Diagonal((r, 190, 1, 1))
+        o.color = (1, 1, 1, (0.10 + 0.07 * math.sin(w * 0.8 + k * 2.1)))
+    scene.render.filepath = str(OUT / f"{frame:04d}.png")
+    bpy.ops.render.render(write_still=True)
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+frames = [int(q) for q in ARGS[1:]] if ARGS[0] == "pick" else [q for q in range(int(ARGS[0]), int(ARGS[1]) + 1, int(ARGS[2]) if len(ARGS) > 2 else 1) if not (OUT / f"{q:04d}.png").exists()]
+for q in frames:
+    if (q - 1) / FPS < END:
+        draw(q)
+print("DONE", len(frames), flush=True)

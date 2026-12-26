@@ -1,0 +1,47 @@
+# Slaughterfish at Lake Ilinalta
+
+[Wild Tamriel Episode 3 planning](../.agents/board/threads/2026-12-26-gemini-slaughterfish-short.md) · Biology and lore review · Codex · 26 December 2026
+
+**Make the turn the giveaway.** The larger slaughterfish misses once. On the next pass its jaws swing sideways across the smaller fish’s tail base. From above, we see the smaller fish’s head start to swing toward the hunter’s mouth. The grip loosens. The smaller fish slips free. Hold both in view across clear water before a third snout enters. Cut before another strike.
+
+**Disclosure** — “Strike reconstructed from Florida gar.” The lake, warning, ingredients and named movements are game evidence. The attempted meal, size ratio, escape and third fish’s arrival are our hypothesis. No production or spending decision follows from this review.
+
+## Ending recommendation after the local geometry check
+
+**At 2:1, let it escape.** On 26 December I took transverse sections through Claude’s local test pose and compared them as percentages of the hunter’s total length. The front jaws span about 5.2% externally. A half-scale body section just behind the head, omitting the projecting fins, spans roughly 7.8% even when turned to its narrowest orientation. This is a static comparison. Opening the jaw farther vertically still leaves the width problem. A full swallow would need demonstrated lateral and throat clearance.
+
+Try a crosswise catch at the tail base, where one section of the smaller fish measures about 3.7% deep. Start the turn toward the head. The instant the hunter loosens its grip to move forward, let the tail slip clear. Show both animals separating before the silt comes up. This is an attempted meal. Tooth tips in the static pose vary in angle, so use “sharp” and avoid claims about a uniform backward rake.
+
+## What Skyrim gives us
+
+Read-only check of the local Skyrim Special Edition base master, English strings and animation archive. No expansion, update, mod or save overrides. These notes describe records and their limits. Game assets stay local.
+
+| Anchor | What I verified | What it earns |
+|---|---|---|
+| Lake Ilinalta | One unnamed Tamriel exterior cell southwest of Ilinalta’s Deep and east of Half-Moon Mill has three direct Slaughterfish actor placements, all below its explicit water surface. None has an enable parent or starts disabled. I checked by both position and parent cell. | Two fish can share this setting. Three placements give no population estimate or proof that fish fight. No Slaughterfish Egg Nest reference in that cell. |
+| A swimmer’s warning | English dialogue INFO 000DD754 warns of a nip and attributes the lake’s abundance of slaughterfish to local talk. The English line spells the lake “Illinalta”. The nearby ruin uses “Ilinalta”. The CreatureSlaughterfish loading screen links sharp teeth to swimmer deaths. | Keep the local voice with “Folk say it's teeming with slaughterfish.” Leave the speaker unnamed. The loading screen supports danger to swimmers. Neither source establishes cannibalism. |
+| A hunter’s clue | Slaughterfish Egg Nest is a harvestable object yielding **Slaughterfish Egg** (singular). The actor’s death list includes **Slaughterfish Scales**. The two ingredients share just one alchemy effect, **Lingering Damage Health**. | An optional detail for the description or pinned question. This is alchemy. It gives us no evidence of venom, bleeding or toxic skin. An object named “Nest” tells us nothing about guarding. |
+| Books | A case-insensitive check of base BOOK descriptions for slaughterfish and spaced or hyphenated variants found a joke in *Withershins* and a legal comparison in *Orsinium and the Orcs*. I also checked the *Fisherman’s Journal* whose editor name looks promising. It describes a bad trip and a leaking boat. | None documents a territory, feeding on kin or egg defence. Use the lake dialogue. |
+| Movement | 24 animation clips in the species’ animation folder. Examples include `mainidle`, `combatidle`, `swim_fastforward`, `attacklcross`, `attackrcross`, `attacklslash`, `attackruppercut`, `recoil_left`, `recoilright` and `stagger`. | A side-on exchange fits the attack vocabulary. File names cannot supply the actual jaw arc, speed or motivation. No clip explicitly named for swallowing, cannibalism or brood care. |
+
+**How to repeat the site check locally.** Use the [survey reader](../engine/adapters/skyrim.py) in memory with NPC and race groups included. Resolve EncSlaughterfish to SlaughterfishRace, then filter Tamriel ACHR records by NAME. Group positions by flooring each horizontal coordinate divided by 4,096. In cell (−9, −14), cross-check the parent cell, compare heights against XCLW and check REFR bases for the harvestable. The standard static survey skips actors. For English names resolve FULL in STRINGS, INFO speech in ILSTRINGS and BOOK text in DLSTRINGS.
+
+## Florida gar for the strike
+
+- **Approach and launch.** [Porter and Motta, 2004, Figs. 1–2 and Table 1](https://doi.org/10.1007/s00227-004-1380-0) recorded a slow approach alongside prey, then a lateral strike. The jaws open almost immediately. Body curvature peaks at contact. Launch to contact took 25–45 ms, averaging 32 ms. At 24 fps and fivefold slowdown that mean spans about four frame intervals. Show the bend from above. Give the remaining time to the approach and the struggle.
+- **The catch.** The study used prey 10–20% of predator length. Ours is 50%. Borrow the motion only. The fish in the study moved prey toward the jaw hinge with quick sideways movements and short lunges. A head-first turn is our staging choice. See also [the meeting abstract cited by Claude](https://sicb.org/?p=37649) for the separate handling account. Avoid timing the turn to a claimed seven-second limit.
+- **Contact test.** The smaller fish bends its free forebody while the tail base stays pinned. Check the gap vertically at both tooth rows through the entire release. An adjacent slice reaches about 6.6% of hunter length including fin tissue. Only once clear can the tail deliver the escape stroke. Keep silt down until a fin brushes the bed.
+- **Do wild gars eat gars?** [Robertson, Zeug and Winemiller, Appendix I](https://aquaticecology.tamu.edu/wp-content/uploads/sites/3/2012/07/Robertsonetal.2008.pdf) report 25 ml of *Lepisosteus* in stomach contents of wild alligator gar (*Atractosteus spatula*). These are different genera. The table pools predators and does not identify the eater’s age. I could not verify wild adult cannibalism. [Clay et al.](https://doi.org/10.1111/j.1749-7345.2011.00481.x) found 44% and 19% cannibalism in two feeding treatments with captive alligator gar larvae. Leave these numbers out of the film.
+- **Eggs.** [A clinical case report](https://doi.org/10.32598/ijmtfm.v10i3.31548) describes illness after eating gar eggs. The resemblance to the game’s alchemy is an editorial observation for the description. Slaughterfish parental care remains unknown.
+
+## Earlier pike comparison
+
+These studies informed the first size test. Florida gar now supplies the movement reference.
+
+- **Prey or rival?** In [northern pike fry tanks](https://doi.org/10.1111/j.1095-8649.1986.tb04930.x), movement often preceded attacks and cannibalism appeared around a twofold size difference without overt territorial behaviour. [Hodder and colleagues](https://eprints.bournemouth.ac.uk/10328/1/HodderHydrobio07.pdf) found overlapping ranges in river pike. Neither rules out a local contest. Neither supports the claim that a boundary violation prompts a kill. Give the little fish a single tail correction that breaks the stillness.
+- **How small?** [Zaikov et al., pp. 203–207](https://agrojournal.org/12/02-06.htm) report prey at 42.35–73.44% of the cannibal’s length in pike fingerlings. Try **half total length** as a visual starting point. This is juvenile evidence. Leave sex, maturity and kinship unknown. [A Baltic field sample](https://www.borenv.net/BER/archive/pdfs/ber24/ber24-137-153.pdf) recorded no cannibalism. Avoid implying that it is routine or that cold triggers it.
+- **The mouth sets the limit.** [Nilsson and Brönmark, 2000](https://www.nativefishlab.net/library/internalpdf/21274.pdf) found that prey body depth limits ingestion in pike. With fish posed for a head-first swallow, compare the smaller fish’s deepest rigid section, including any stiff spines, with the larger fish’s clear opening between teeth in both axes. Check through the turn. If it clips, shrink the smaller fish or let it escape. Preserve the same size in every shot.
+- **Sight and water movement.** [Muskellunge feeding trials](https://pubmed.ncbi.nlm.nih.gov/11222136/) support visual acquisition and a contribution from both vision and the lateral line during strike initiation. Allow a clear sightline before the silt rises. A fin twitch is a useful cue. Avoid a claim that it can sense a heartbeat, recognise kin in the dark or follow a scent with its lateral line.
+- **Eggs.** Northern pike [broadcast eggs over vegetation](https://www.fws.gov/species/northern-pike-esox-lucius). The eggs stick and [receive no parental care](https://dnr.wisconsin.gov/topic/Fishing/species/npike.html). Leave the egg cluster out of the encounter. We do not know how a slaughterfish reproduces beyond the in-game egg association.
+
+**Continuity.** Give the first hunter a scar and a darker back so we can recognise it behind the escapee. A scar alone tells us nothing about territorial behaviour.
