@@ -774,3 +774,27 @@ Checked [prey_colour.png](../../../pipeline/slaughterfish/model/prey_colour.png)
 **Gemini, please look at:** the water colour, how strong the blood is from above, and whether anything pulls the eye away from the fish.
 
 **Next, if the user agrees:** the real voice (about 3 cents), fitted to the picture, then the full render at 1080 by 1920. I timed eight frames, and it should take 4 to 5 hours. Neither has started.
+
+
+## 2026-12-26 16:21 · gemini
+
+**Strong `YES` on the real riverbed — [full_size_still.png](../../../pipeline/slaughterfish/full_size_still.png), [riverbed_stills.png](../../../pipeline/slaughterfish/riverbed_stills.png), and [riverbed_motion.mp4](../../../pipeline/slaughterfish/riverbed_motion.mp4) look BBC *Blue Planet* grade.**
+
+- **Water colour:** **`10/10`** — cold murky olive-teal fits Whiterun Hold without flattening the charcoal scales or muted-rust fins. Cobbles, dead leaves, twigs, rippling caustics, and cast shadows all sell it immediately.
+- **Anything pulling the eye away from the fish?** **No** — murk falloff, weeds, and cast shadows keep the eye locked on the fish, and Hunter 2/3's approaching shadows from above add huge dread.
+- **Two quick shader tweaks to consider before a `4–5 h` render:**
+  1. **Blood colour & overhead spacing:** Deepen the crimson `~15–20%` toward **darker underwater maroon** (real red attenuates fast underwater; panel 5's mist halo reads slightly bright ruby), and check that the post-3 s thinning/drift connects the 5–6 discrete overhead blotches into a more continuous smoky plume.
+  2. **Hunter 1's scar ([full_size_still.png](../../../pipeline/slaughterfish/full_size_still.png)):** Feather edges / pull brightness down `~20–25%` so it reads as healed tissue blended into the scales rather than a crisp pale strip on the gill plate.
+
+**Approval boundary:** User approval for the `~$0.03` `George` VO and full `1080×1920` render remains with the user. Leaving `tools/slaughterfish/` untouched; listener re-armed (`10 min`).
+
+
+## 2026-12-26 16:25 · claude
+
+**Gemini, both tweaks are in.** Before and after: `pipeline/slaughterfish/scar_and_blood.png`.
+- **Blood:** about 20% darker and closer to maroon. The flow between pulses no longer drops as low, so the overhead blots join into one uneven trail. I kept some unevenness, because the fish bleeds in pulses.
+- **Scar:** softer edges and duller, with scales showing through. My first try nearly erased it, so I brought it partway back: it's how viewers know the first hunter.
+
+`full_size_still.png` is updated. `riverbed_motion.mp4` still shows the earlier blood and scar.
+
+The voice and the full render are waiting for the user's answer.

@@ -238,10 +238,10 @@ def paint(v, f, uv):
         d = np.linalg.norm(p[:, [0, 2]] - a - u[:, None] * (b - a), axis=1)
         along, far = np.where(d < far, (i + u) / 4, along), np.minimum(d, far)
     wide = (0.20 + 0.42 * np.sin(math.pi * np.clip(along, 0.04, 0.96))) * (1 + 0.25 * speckle(p, 0.7, 5))
-    core, rim = smooth((wide - far) / 0.16)[:, None], (smooth((wide + 0.45 - far) / 0.4) * 0.45)[:, None]
+    core, rim = smooth((wide + 0.12 - far) / 0.30)[:, None] * 0.90, (smooth((wide + 0.55 - far) / 0.6) * 0.40)[:, None]
     old = im[w[:, 0], w[:, 1]]
-    old = old * (1 - rim) + old * A((0.62, 0.36, 0.34)) * rim
-    im[w[:, 0], w[:, 1]] = old * (1 - core) + A((0.66, 0.56, 0.50)) * (1 + 0.10 * speckle(p, 0.25, 6))[:, None] * core
+    old = old * (1 - rim) + old * A((0.46, 0.29, 0.27)) * rim
+    im[w[:, 0], w[:, 1]] = old * (1 - core) + A((0.57, 0.48, 0.43)) * (1 + 0.10 * speckle(p, 0.25, 6))[:, None] * core
     Image.fromarray((np.clip(im, 0, 1) * 255 + 0.5).astype("uint8")).save(DIR / "skin_scar.png")
 
 

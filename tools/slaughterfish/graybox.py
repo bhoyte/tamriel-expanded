@@ -585,6 +585,8 @@ for k in range(130):  # What it had already lost before the chase picks it up
     BLEED.append((when, where - A((0, 21, 0)), A([bl.gauss(0, 1) for _ in range(3)]), bl.uniform(4.0, 6.5), 0.62 + 0.38 * math.sin(when * 21)))
 WHEN, WHERE, DRIFT, WIDTH, THICK = (A([b[k] for b in BLEED]) for k in range(5))
 COURSE = WHERE[:, 0] > 900
+if SET:  # From above the pulses read as separate blots, so the flow between them never drops as low
+    THICK = np.where(COURSE, 0.52 + 0.42 * THICK, THICK)
 BLOOD = mesh("Blood", np.zeros((4 * len(BLEED), 3)), [tuple(4 * i + k for k in range(4)) for i in range(len(BLEED))], [ribbon()], soft=False)
 corner = A([(-1, -1), (1, -1), (1, 1), (-1, 1)], float)
 tag = BLOOD.data.attributes.new("spot", "FLOAT_VECTOR", "POINT")

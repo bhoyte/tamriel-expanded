@@ -472,5 +472,5 @@ def wisps(m):
         l.new(total, q.inputs[0]), l.new(v, q.inputs[1])
         total = q.outputs[0]
     l.new(total, mix.inputs["Fac"])
-    red = ramp(n, (0.0, (0.105, 0.012, 0.008)), (0.6, (0.075, 0.004, 0.003)), (1.0, (0.030, 0.001, 0.001)))
+    red = ramp(n, (0.0, (0.080, 0.010, 0.010)), (0.6, (0.058, 0.004, 0.005)), (1.0, (0.024, 0.001, 0.002)))
     l.new(total, red.inputs["Fac"]), l.new(red.outputs["Color"], glow.inputs["Color"])
