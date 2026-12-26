@@ -3,6 +3,7 @@
 Run: python tools/slaughterfish/gray_cut.py          writes pipeline/slaughterfish/slaughterfish_graybox.mp4 from gray/
      python tools/slaughterfish/gray_cut.py sound    the sound only, with its levels
      python tools/slaughterfish/gray_cut.py real 328 766    part of the film from gray_real/ into slaughterfish_real_test.mp4
+     python tools/slaughterfish/gray_cut.py tight    without the first jaw close-up, so the bite lands two seconds sooner: slaughterfish_tight.mp4
 """
 
 import subprocess
@@ -20,6 +21,10 @@ CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
 MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
 BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (48.8, "9  The third")]
 LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Base swim speeds from Skyrim", 1085)]
+TIGHT, DROP = "tight" in sys.argv, (143, 192)  # The frames the tighter opening leaves out (5.96 to 8 s)
+SAVED = (DROP[1] - DROP[0]) / FPS if TIGHT else 0
+if TIGHT:  # From the third line on, everything is earlier; that line is also read a little faster, as the stand-in is slow
+    CUES = [0.1, 3.05, 6.95] + [round(q - SAVED, 2) for q in CUES[3:]]
 rng = np.random.default_rng(7)
 
 
@@ -104,11 +109,17 @@ def sound():
     for at, level in ((49.4, -25), (52.2, -23), (55.0, -20)):
         rush(at, 2.6, level, 30, 260, 0.5)
     rush(55.6, 3.4, -15, 35, 420, 0.97)
+    if TIGHT:
+        a, b, n = int(DROP[0] / FPS * SR), int(DROP[1] / FPS * SR), SR // 12
+        k = np.linspace(0, np.pi / 2, n)[:, None]
+        mix[a : a + n] = mix[a : a + n] * np.cos(k) + mix[b : b + n] * np.sin(k)
+        mix = np.concatenate([mix[: a + n], mix[b + n :], np.zeros((b - a, 2))])
+    over = END - SAVED
     voice = np.zeros((N, 2))
     ends = 0
     for k, at in enumerate(CUES, 1):
-        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"standin/{k}.wav"), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
-        assert at >= ends and at + len(s) / SR < END, k
+        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"standin/{k}.wav"), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse" + (",atempo=1.15" if TIGHT and k == 3 else ""), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
+        assert at >= ends and at + len(s) / SR < over, (k, ends)
         ends = at + len(s) / SR
         print(f"line {k}: {at:.1f} to {ends:.1f} s")
         i = int(at * SR)
@@ -117,7 +128,7 @@ def sound():
         voice[i : i + len(s)] += s[:, None]
     voice *= 0.13 / np.sqrt((voice[np.abs(voice[:, 0]) > 0.01] ** 2).mean())
     mix = np.tanh((mix * 1.15 + voice) * 1.1) / 1.1
-    mix[int(END * SR) :] = 0  # Dead silence on the cut to black
+    mix[int(over * SR) :] = 0  # Dead silence on the cut to black
     return mix * min(1, 0.85 / np.abs(mix).max())
 
 
@@ -151,7 +162,8 @@ def frame(n):
 
 if __name__ == "__main__":
     a = sound()
-    (ROOT / "gray_sound.f32").write_bytes(a.astype("f4").tobytes())
+    track = ROOT / ("tight_sound.f32" if TIGHT else "real_sound.f32" if LIVE else "gray_sound.f32")
+    (ROOT / "gray_sound.f32" if LIVE else track).write_bytes(a.astype("f4").tobytes())
     for x, y in zip([0, *CUES], [*CUES, 60]):
         print(f"{x:5.1f}-{y:4.1f} s  loudest moment {20 * np.log10(np.abs(a[int(x * SR) : int(y * SR)]).max()):.0f} dB, average {20 * np.log10(np.sqrt((a[int(x * SR) : int(y * SR)] ** 2).mean())):.0f} dB")
     if "sound" in sys.argv:
@@ -160,9 +172,12 @@ if __name__ == "__main__":
     if LIVE:
         out, first, last = ROOT / "slaughterfish_real_test.mp4", *map(int, sys.argv[2:4])
         (ROOT / "real_sound.f32").write_bytes(a[int((first - 1) / FPS * SR) : int(last / FPS * SR)].astype("f4").tobytes())
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / ("real_sound.f32" if LIVE else "gray_sound.f32")), "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", str((last - first + 1) / FPS), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+    shown = list(range(first - 1, last))
+    if TIGHT:
+        out, shown = ROOT / "slaughterfish_tight.mp4", [n for n in shown if not DROP[0] <= n < DROP[1]]
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(track), "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", str(len(shown) / FPS), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     with Pool(6) as pool:
-        for b in pool.imap(frame, range(first - 1, last), 8):
+        for b in pool.imap(frame, shown, 8):
             run.stdin.write(b)
     run.stdin.close()
     assert run.wait() == 0
