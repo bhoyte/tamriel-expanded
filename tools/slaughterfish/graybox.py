@@ -4,6 +4,7 @@ Run: blender -b --factory-startup -P tools/slaughterfish/graybox.py -- 1 1440   
      blender -b --factory-startup -P tools/slaughterfish/graybox.py -- pick 1 300 ...     just these, made again
      python tools/slaughterfish/graybox.py -- check                                       room between teeth and prey, no pictures
 Set FISH=real to put the real fish (real.py) in the same poses; that writes gray_real/ instead.
+Add SET=real for the real riverbed, weeds, light and blood (riverbed.py); that writes film/. ENGINE=cycles and SAMPLES=n choose how it's drawn.
 Writes pipeline/slaughterfish/gray/. gray_cut.py adds the voice, sound and words.
 
 Centimetres. The bed is at z 0. The hunter is 120 cm long and the smaller fish 60 cm. The strike's time and direction follow Florida gar
@@ -23,13 +24,14 @@ sys.dont_write_bytecode = True
 import fish as F
 
 REAL = os.environ.get("FISH") == "real"
+SET = REAL and os.environ.get("SET") == "real"
 if REAL:
     import real as live
 
     SKIN = live.fit(F)
 
 ARGS = sys.argv[sys.argv.index("--") + 1 :]
-OUT = Path(__file__).resolve().parents[2] / f"pipeline/slaughterfish/gray{'_mid' if os.environ.get('CATCH') == 'mid' else '_real' if REAL else ''}"
+OUT = Path(__file__).resolve().parents[2] / f"pipeline/slaughterfish/{'film' if SET else 'gray'}{'_mid' if os.environ.get('CATCH') == 'mid' else '_real' if REAL and not SET else ''}"
 FPS, BIG, SMALL = 24, 1.0, 0.5
 MISS, SLOW, LAUNCH = 2.45, 20, 0.032  # Film seconds; how much slower the replay runs; how long the strike really takes
 BITE, AGAIN, RAMP = 15.0, 17.3, 19.3  # The bite at full speed; the same bite in the slowed replay; when the replay speeds up again
@@ -308,7 +310,7 @@ from mathutils import Matrix, Vector, noise
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 rng = random.Random(9)
-LOW_FOG, HIGH_FOG = (0.014, 0.034, 0.031), (0.085, 0.165, 0.145)
+LOW_FOG, HIGH_FOG = ((0.016, 0.030, 0.026), (0.060, 0.135, 0.118)) if SET else ((0.014, 0.034, 0.031), (0.085, 0.165, 0.145))
 
 
 def paint(name, colour, rough=0.6, light=False, dapple=True):
@@ -428,6 +430,7 @@ mesh("Bed", [(x, y + 80, bed(x, y + 80)) for y in side for x in side], [(k, k + 
 LONG = STILL * SPEED - CHASE * SPEED + 900
 gx, gy = np.linspace(-300, 300, 61), np.linspace(-500, LONG, int((LONG + 500) / 10) + 1)
 mesh("Course", [(X0 + x, y, floor(x, y)) for y in gy for x in gx], [(j * 61 + i, j * 61 + i + 1, j * 61 + i + 62, j * 61 + i + 61) for j in range(len(gy) - 1) for i in range(60)], [paint("Dark mud", (0.062, 0.058, 0.044), 0.9)])
+BIG_STONES, LONG_STONES = [], []
 v, f = [], []
 base = [(math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b)) for b in (-0.9, -0.2, 0.5, 1.1) for a in np.arange(7) * math.tau / 7] + [(0, 0, 1)]
 for k in range(1500):
@@ -435,6 +438,7 @@ for k in range(1500):
     if r > 6 and abs(x) < 70:
         continue
     b = len(v)
+    BIG_STONES.append((x, y, r))
     v += [(x + r * p[0] * rng.uniform(0.8, 1.2), y + r * p[1] * rng.uniform(0.8, 1.2), bed(x, y) + r * 0.62 * p[2]) for p in base]
     f += [(b + 7 * j + i, b + 7 * j + (i + 1) % 7, b + 7 * j + 7 + (i + 1) % 7, b + 7 * j + 7 + i) for j in range(3) for i in range(7)] + [(b + 21 + i, b + 21 + (i + 1) % 7, b + 28) for i in range(7)]
 mesh("Stones", v, f, [stone], soft=False)
@@ -444,12 +448,14 @@ for k in range(4600):
     if abs(x) < 48:
         r = min(r, 4)
     b, z = len(v), floor(x, y)
+    LONG_STONES.append((X0 + x, y, r))
     v += [(X0 + x + r * p[0] * rng.uniform(0.8, 1.2), y + r * p[1] * rng.uniform(0.8, 1.2), z + r * 0.62 * p[2]) for p in base]
     f += [(b + 7 * j + i, b + 7 * j + (i + 1) % 7, b + 7 * j + 7 + (i + 1) % 7, b + 7 * j + 7 + i) for j in range(3) for i in range(7)] + [(b + 21 + i, b + 21 + (i + 1) % 7, b + 28) for i in range(7)]
 mesh("Course stones", v, f, [paint("Dark stone", (0.085, 0.090, 0.082), 0.85)], soft=False)
 v, f, root = [], [], []
 beds = [(X0 + side_ * rng.uniform(58, 150), y, rng.randint(14, 34)) for side_ in (-1, 1) for y in np.arange(-300, LONG - 100, 95)]
-for cx, cy, many in (*beds, (-62, 60, 26), (58, 20, 24), (-88, 150, 30), (84, 120, 26), (-50, -70, 26), (40, -95, 30), (-120, 10, 30), (125, 40, 26), (66, 215, 12), (-72, 250, 14)):
+WEED_BEDS = (*beds, (-62, 60, 26), (58, 20, 24), (-88, 150, 30), (84, 120, 26), (-50, -70, 26), (40, -95, 30), (-120, 10, 30), (125, 40, 26), (66, 215, 12), (-72, 250, 14))
+for cx, cy, many in WEED_BEDS:
     for _ in range(many):
         x, y, tall, turn = rng.gauss(cx, 13), rng.gauss(cy, 13), rng.uniform(45, 130), rng.uniform(0, 3.14)
         b, low = len(v), bed(x, y) if x < 900 else floor(x - X0, y)
@@ -478,6 +484,15 @@ def in_the_way(t):
     return CLEARED[cut]
 
 
+if SET:
+    import riverbed as wet
+
+    wet.underwater()
+    for name in ("Bed", "Stones", "Course", "Course stones"):
+        bpy.data.objects.remove(bpy.data.objects[name])
+    HOMES = wet.bed_and_stones(scene, paint, bed, floor, X0, LONG, BIG_STONES, LONG_STONES)
+    v, f, root, OWN = wet.weeds(WEED_BEDS, bed, floor, X0)
+    weed = wet.weed_paint(paint)
 WEED_AT, ROOT = A(v), A(root)
 REEDS = []  # The two sets keep their own reeds, so only the ones in view are redrawn; those by the still camera sway, the rest rush past
 for name, mine in (("Weed", ROOT[:, 0] < 900), ("Course weed, passing", (ROOT[:, 0] > 900) & (np.abs(ROOT[:, 1] - HOLD[1]) >= 260)), ("Course weed, still", (ROOT[:, 0] > 900) & (np.abs(ROOT[:, 1] - HOLD[1]) < 260))):
@@ -485,6 +500,9 @@ for name, mine in (("Weed", ROOT[:, 0] < 900), ("Course weed, passing", (ROOT[:,
     new = np.full(len(ROOT), -1)
     new[which] = np.arange(len(which))
     REEDS.append((mesh(name, WEED_AT[which], [tuple(int(new[q]) for q in face) for face in f if mine[face[0]]], [weed]), which))
+    if SET:
+        for key, vals in (("own", OWN), ("high", ROOT[:, 2])):
+            REEDS[-1][0].data.attributes.new(key, "FLOAT", "POINT").data.foreach_set("value", vals[which].astype("f4"))
 spot = A([(rng.uniform(-150, 150), rng.uniform(-60, 330), rng.uniform(6, 190)) for _ in range(2600)])
 size = A([0.10 * math.exp(rng.gauss(0, 0.5)) for _ in spot])
 tet = A([(1, 1, 1), (-1, -1, 1), (-1, 1, -1), (1, -1, -1)], float)
@@ -605,9 +623,14 @@ def bleed(t, second, giant):
 
 
 ball = A([(0, 0, 1), *[(math.cos(q) * c, math.sin(q) * c, z) for z, c in ((0.5, 0.866), (-0.5, 0.866)) for q in np.arange(8) * math.tau / 8], (0, 0, -1)])
+if SET:  # Rounder, and wobbling out of true the way big bubbles do
+    rings, around = 9, 16
+    ball = A([(math.cos(q) * math.sin(z), math.sin(q) * math.sin(z), 0.86 * math.cos(z)) for z in np.linspace(0.02, math.pi - 0.02, rings) for q in np.arange(around) * math.tau / around])
 skin = [(0, 1 + k, 1 + (k + 1) % 8) for k in range(8)] + [(1 + k, 9 + k, 9 + (k + 1) % 8, 1 + (k + 1) % 8) for k in range(8)] + [(17, 9 + (k + 1) % 8, 9 + k) for k in range(8)]
+if SET:
+    skin = [(16 * i + k, 16 * i + 16 + k, 16 * i + 16 + (k + 1) % 16, 16 * i + (k + 1) % 16) for i in range(rings - 1) for k in range(16)]
 AIR = [(A([bl.gauss(0, 1), bl.gauss(0, 1), bl.gauss(0.3, 1)]), bl.uniform(10, 55), math.exp(bl.gauss(-0.9, 0.55))) for _ in range(120)]
-BUBBLES = mesh("Bubbles", np.zeros((18 * len(AIR), 3)), [tuple(18 * i + k for k in q) for i in range(len(AIR)) for q in skin], [paint("Bubble", (0.55, 0.68, 0.62), 0.08, dapple=False)])
+BUBBLES = mesh("Bubbles", np.zeros((len(ball) * len(AIR), 3)), [tuple(len(ball) * i + k for k in q) for i in range(len(AIR)) for q in skin], [paint("Bubble", (0.55, 0.68, 0.62), 0.08, dapple=False)])
 BURST = striking(BITE)[0].bite()
 
 
@@ -658,6 +681,34 @@ if REAL:
     OTHER, BIGGEST = real_fish("Second", hide("Second skin", "skin.png", 0.80, 0.9, (1, 0.94, 0.84))), real_fish("Giant", hide("Giant skin", "skin.png", 0.62, 0.8))
 
 
+if SET:
+    wet.wisps(BLOOD.active_material), wet.air(BUBBLES.active_material)
+    for name in ("Hunter skin", "Smaller skin", "Second skin", "Giant skin"):  # Water takes most of the shine off a wet fish
+        gloss = bpy.data.materials[name].node_tree.nodes["Principled BSDF"].inputs
+        gloss["Specular IOR Level"].default_value, gloss["Roughness"].default_value = 0.20, 0.46
+    for m in bpy.data.materials:
+        if m.use_nodes:
+            wet.soak(m)
+    if os.environ.get("ENGINE") == "cycles":
+        scene.render.engine = "CYCLES"
+        bpy.context.preferences.addons["cycles"].preferences.compute_device_type = "OPTIX"
+        bpy.context.preferences.addons["cycles"].preferences.get_devices()
+        for d in bpy.context.preferences.addons["cycles"].preferences.devices:
+            d.use = d.type == "OPTIX"
+        scene.cycles.device, scene.cycles.use_denoising, scene.cycles.denoiser = "GPU", True, "OPTIX"
+        scene.cycles.max_bounces, scene.cycles.diffuse_bounces, scene.cycles.glossy_bounces, scene.cycles.transparent_max_bounces = 4, 2, 2, 48
+        scene.render.use_persistent_data = True
+    scene.cycles.samples = int(os.environ.get("SAMPLES", 32))
+    scene.eevee.taa_render_samples = int(os.environ.get("SAMPLES", 24))
+    CAM.data.dof.use_dof = True
+    size *= 0.55
+    scene.view_settings.look, scene.view_settings.exposure = "AgX - Medium High Contrast", 1.05
+    nodes["Background"].inputs["Strength"].default_value = 0.34
+    for lamp in bpy.data.objects:
+        if lamp.type == "LIGHT" and lamp.name == "Day":
+            lamp.data.energy, lamp.data.color, lamp.data.angle = 5.2, (1.0, 0.98, 0.84), 0.07
+
+
 def put(o, pose):
     o.hide_render = pose is None
     if pose is not None:
@@ -690,13 +741,30 @@ def blur(t):
     scene.frame_set(1)
 
 
+def focus(h, s, cam, aim):
+    """What the eye goes to: whichever fish's head is nearest the middle of the picture, the smaller one if it's close."""
+    way = (aim - cam) / np.linalg.norm(aim - cam)
+    best = []
+    for fish, less in ((h, 0.0), (s, 0.06)):
+        if fish is not None:
+            for at in (30, 45, -20):
+                p = fish.place([(at, 0, 0)])[0] - cam
+                if p @ way > 15:
+                    best.append((1 - p @ way / np.linalg.norm(p) - less * 0.2, tuple(cam + p)))
+    return A(min(best)[1]) if best else aim
+
+
 def draw(frame):
     t = (frame - 1) / FPS
     h, s, second, giant, cam, aim, lens = state(t)
     put(HUNTER, h), put(PREY, s), put(OTHER, second), put(BIGGEST, giant)
     w = water(t)
-    for name in ("Bed", "Stones", "Course", "Course stones"):
-        bpy.data.objects[name].hide_render = (t >= CHASE) != name.startswith("Course")
+    if SET:
+        HOMES[0].hide_render, HOMES[1].hide_render = t >= CHASE, t < CHASE
+        wet.LIGHT["clock"].default_value = w * 0.30
+    else:
+        for name in ("Bed", "Stones", "Course", "Course stones"):
+            bpy.data.objects[name].hide_render = (t >= CHASE) != name.startswith("Course")
     above = aim is None
     if above:
         aim = cam - A((0, 0, 100.0))
@@ -711,6 +779,11 @@ def draw(frame):
     if above:
         CAM.location = pos = Vector(cam + sway * (0.8 if t < STILL else 0))
     CAM.data.lens = lens
+    if SET:
+        for q, base in zip(wet.LIGHT["fade"], (0.9992, 0.9999, 0.9996) if above else (0.9976, 0.9996, 0.9988)):
+            q.default_value = base
+        CAM.data.dof.focus_distance = float(np.linalg.norm(cam - (A((*cam[:2], 95.0)) if above else focus(h, s, cam, aim))))
+        CAM.data.dof.aperture_fstop = lens * 0.001 / (0.6 if above else 0.8)  # An opening this many centimetres across
     push = ROOT[:, 2] ** 1.6 * ROOT[:, 3] * 0.13
     x = WEED_AT.copy()
     x[:, 0] += push * (np.sin(w * 0.9 + ROOT[:, 0] * 0.05 + ROOT[:, 2] * 1.6) + 0.4)
@@ -757,6 +830,7 @@ def draw(frame):
     bpy.ops.render.render(write_still=True)
 
 
+OUT = Path(os.environ.get("OUT", OUT)).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 frames = [int(q) for q in ARGS[1:]] if ARGS[0] == "pick" else [q for q in range(int(ARGS[0]), int(ARGS[1]) + 1, int(ARGS[2]) if len(ARGS) > 2 else 1) if not (OUT / f"{q:04d}.png").exists()]
 for q in frames:
