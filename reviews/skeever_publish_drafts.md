@@ -29,7 +29,7 @@ Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.m
 ```text
 They say skeevers can't stand the cold. Look behind the barrels. This is the nature documentary one of Skyrim's least loved pests never got.
 
-Skyrim tells us skeevers can't stand the cold and make their nests in dark underground places. It never shows how they might raise a litter through the chill. So we filled the gap using real Norway rat biology.
+In Skyrim, they say skeevers can't stand the cold, and we find their nests in dark underground places. It never shows how they might raise a litter through the chill. So we filled the gap using real Norway rat biology.
 
 Welcome to Wild Tamriel — real-world biology meets Elder Scrolls wildlife. If this is the kind of Elder Scrolls and Skyrim nature documentary content you want to see more of, tell us which creature to cover next in the comments below, and hit like and subscribe so we keep building the series!
 
@@ -42,7 +42,7 @@ FROM REAL NORWAY RATS
 - In a huddle, active pups burrow downward into the pile and keep trading places, reducing heat loss and oxygen use (Alberts 1978)
 - Cold, separated pups emit ultrasonic distress calls above human hearing, and mothers track both sound and scent to find them (Brunelli et al. 1994; Farrell & Alberts 2002)
 - When a mother lifts a pup by the loose skin of its nape, it stills and tucks its hind feet up with forelegs drawn close (the transport response — Brewster & Leon 1980; de-la-Cruz, Junquera & Russek 1987)
-- When its paws meet a supporting surface on landing, that stillness breaks and movement resumes (Ni et al. 2024)
+- In older rat pups, pressure under the paws can break the stillness of being carried. We borrowed that response for this younger pup (Ni et al. 2024)
 - Real Norway rat burrows can use narrow entrances under foundations (2–4 in), dirt fans, smears, and bolt holes lightly covered with soil (Storer 1948; WDFW; Calhoun summary)
 
 OUR CHOICES
@@ -88,7 +88,7 @@ Which Elder Scrolls creature should Wild Tamriel look beneath next?
 
 ## Suggested cover frame (for Claude to pull at full size)
 
-- **Top pick:** **`0:35.0–0:36.0`** (`~frame 850`, `quality_sheet.png` panel 5) — looking up the dark earth tunnel from behind the shivering pup while the mother's warm rim-lit profile freezes starkly in the cellar hole. Unmistakable drama, instant curiosity, zero text clutter.
+- **Top pick:** **`0:35.0–0:36.0`** (`~frame 850`, `quality_sheet.png` panel 5) — looking up the dark earth tunnel from behind the isolated pup while the mother's warm rim-lit profile freezes starkly in the cellar hole. Unmistakable drama, instant curiosity, zero text clutter.
 - **Runner-up A:** **`0:46.2`** (`~frame 1110`, panel 6) — mother carrying the tucked pup in the dark tunnel.
 - **Runner-up B:** **`0:53.5`** (`~frame 1290`, panel 8) — mother resting her face tenderly beside six sleeping pups.
 
