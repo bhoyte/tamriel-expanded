@@ -2,6 +2,7 @@
 
 Run: python tools/slaughterfish/gray_cut.py          writes pipeline/slaughterfish/slaughterfish_graybox.mp4 from gray/
      python tools/slaughterfish/gray_cut.py sound    the sound only, with its levels
+     python tools/slaughterfish/gray_cut.py real 328 766    part of the film from gray_real/ into slaughterfish_real_test.mp4
 """
 
 import subprocess
@@ -120,13 +121,16 @@ def sound():
     return mix * min(1, 0.85 / np.abs(mix).max())
 
 
+LIVE = "real" in sys.argv
+
+
 def frame(n):
     t = n / FPS
     if t >= END - 1e-6:
         return Image.new("RGB", (W, H)).tobytes()
-    im = Image.open(ROOT / f"gray/{n + 1:04d}.png").convert("RGB")
+    im = Image.open(ROOT / f"{'gray_real' if LIVE else 'gray'}/{n + 1:04d}.png").convert("RGB")
     assert im.size == (W, H), n
-    ImageDraw.Draw(im).text((28, 34), "GREY TEST   " + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
+    ImageDraw.Draw(im).text((28, 34), ("REAL FISH, ROUGH SET   " if LIVE else "GREY TEST   ") + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
     def words(text, y, k, font, size):
         over = Image.new("L", (W, H))
         ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=1)
@@ -152,10 +156,13 @@ if __name__ == "__main__":
         print(f"{x:5.1f}-{y:4.1f} s  loudest moment {20 * np.log10(np.abs(a[int(x * SR) : int(y * SR)]).max()):.0f} dB, average {20 * np.log10(np.sqrt((a[int(x * SR) : int(y * SR)] ** 2).mean())):.0f} dB")
     if "sound" in sys.argv:
         raise SystemExit
-    out = ROOT / "slaughterfish_graybox.mp4"
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / "gray_sound.f32"), "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", "60", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+    out, first, last = ROOT / "slaughterfish_graybox.mp4", 1, 1440
+    if LIVE:
+        out, first, last = ROOT / "slaughterfish_real_test.mp4", *map(int, sys.argv[2:4])
+        (ROOT / "real_sound.f32").write_bytes(a[int((first - 1) / FPS * SR) : int(last / FPS * SR)].astype("f4").tobytes())
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(ROOT / ("real_sound.f32" if LIVE else "gray_sound.f32")), "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", str((last - first + 1) / FPS), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     with Pool(6) as pool:
-        for b in pool.imap(frame, range(1440), 8):
+        for b in pool.imap(frame, range(first - 1, last), 8):
             run.stdin.write(b)
     run.stdin.close()
     assert run.wait() == 0

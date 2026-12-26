@@ -249,7 +249,8 @@ def staged(t):
     elif t < CHASE:  # 6: free, and straight at us, with the hunter coming round behind it
         q = t - RUSH
         go = 60 * q + 70 * q * q
-        s = F.Pose((-13 + 9 * ease(q / 0.9), 122 + go, 47 + 9 * ease(q / 1.0) + 30 * max(0, q - 0.95) ** 1.5), 90 + 7 * math.sin(q * 9) * (1 - ease(q)), F.swim(q, 2.0, 4.2), 8, SMALL, 5, 6 * ease((q - 0.6) / 0.5))
+        veer = ease((q - 0.60) / 0.62)  # Past the lens, not through it: the eye and flank go by on our right
+        s = F.Pose((-13 + 9 * ease(q / 0.9) - 13 * veer, 122 + go, 47 + 9 * ease(q / 1.0) + 6 * veer + 30 * max(0, q - 0.95) ** 1.5), 90 + 7 * math.sin(q * 9) * (1 - ease(q)) + 5 * math.sin(math.pi * np.clip((q - 0.60) / 0.62, 0, 1)), F.swim(q, 2.0, 4.2), 8, SMALL, 5, 6 * ease((q - 0.6) / 0.5))
         surge = max(0, q - 0.7)
         h = F.Pose((1 - 5 * ease(q / 2), 57 + 12 * q + 38 * surge**2, 50 + 5 * ease(q / 2)), 90 + 2 * math.sin(q * 5), F.swim(q, 0.8 + 0.9 * ease(q - 0.6), 0.8 + 0.7 * ease(q - 0.6)), track([(0, 50), (0.35, 50), (0.5, 4), (1.7, 6), (2.2, 48)], q), BIG, 5)
         cam, aim, lens = A((-4, 278, 60.0)), path([(29.6, (-6, 120, 50)), (31.9, (-4, 130, 55))], t), 32
