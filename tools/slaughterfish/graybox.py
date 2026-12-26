@@ -761,7 +761,7 @@ def draw(frame):
     w = water(t)
     if SET:
         HOMES[0].hide_render, HOMES[1].hide_render = t >= CHASE, t < CHASE
-        wet.LIGHT["clock"].default_value = w * 0.30
+        wet.LIGHT["clock"].default_value = w * 0.55 / 0.034  # Blender scales this clock along with the pattern
     else:
         for name in ("Bed", "Stones", "Course", "Course stones"):
             bpy.data.objects[name].hide_render = (t >= CHASE) != name.startswith("Course")
