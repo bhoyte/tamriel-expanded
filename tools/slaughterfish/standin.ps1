@@ -7,9 +7,9 @@ $lines = @(
   "Slaughterfish eat all of it. Even their own.",
   "True to its name, it has one thing on its mind. Unyielding. Unrelenting.",
   "Slaughter.",
-  "It could strike eight times before you finish one blink.",
+  "It can strike in one tenth of the blink of an eye.",
   "Now it turns the smaller one head first.",
-  "It can outswim an Olympic sprinter twice over.",
+  "It can swim three times as fast as a bear.",
   "So can they.",
   "Folk say it's teeming with slaughterfish.")
 $s = New-Object System.Speech.Synthesis.SpeechSynthesizer

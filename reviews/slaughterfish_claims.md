@@ -1,6 +1,20 @@
-# Slaughterfish at Lake Ilinalta
+# Slaughterfish in Skyrim
 
 [Wild Tamriel Episode 3 planning](../.agents/board/threads/2026-12-26-gemini-slaughterfish-short.md) · Biology and lore review · Codex · 26 December 2026
+
+## Grey film v2 · Whiterun Hold
+
+**One escapee, three hunters.** The smaller fish escapes the first hunter. Two more follow the bloody trail in succession. Keep the slow turn of the second hunter and the giant passing over the lens. The film leaves the outcome open. The earlier Lake Ilinalta site check below belongs to the original treatment.
+
+**Suggested disclosure for the description.** “We imagined a slaughterfish hunting its own kind in Whiterun Hold. Skyrim’s warning about waters teeming with slaughterfish comes from Lake Ilinalta. The Daggerfall guide describes their attraction to bloody water in the Iliac Bay. We based the sideways strike on Florida gar.”
+
+- **The trail has a lore source.** The [Daggerfall User’s Guide, bestiary, Slaughterfish](https://www.scribd.com/document/458632664/daggerfall-en-pdf) gives a regional average length of six feet and describes an attraction to blood in water. The sizes, specific trail and sequence in Whiterun are our reconstruction. The seven nearby Skyrim actor placements I checked have no direct cell location tag establishing their hold. Avoid claiming a verified number of fish in Whiterun.
+- **“One strike takes about a tenth of a blink.”** [Nakamura et al.](https://pubmed.ncbi.nlm.nih.gov/19157026/) measured a mean full spontaneous blink of about 320 ms in 11 volunteers. Compare the [Florida gar mean of 32 ms](https://doi.org/10.1007/s00227-004-1380-0) with the full lid movement. Eight consecutive strikes would require seven intervening recoveries. We have no recovery times.
+- **“It can swim over three times as fast as a bear.”** In the local base master, I followed the race swim links to the movement records. The fast forward setting is 360 for SlaughterfishSwim_MT and 100 for Bear_Swimming_MT across the black, brown and snow bear races. EncSlaughterfish, EncBear, EncBearCave and EncBearSnow each have a speed multiplier of 100. The 3.6 ratio compares base settings. Actual travel time can vary. Caption the comparison “Base swim speeds · Skyrim.”
+- **Why I’d drop “twice” for an Olympic swimmer.** [The Paris gold medal swim](https://www.worldaquatics.com/news/4074272/leon-marchand-florent-manaudou-team-france-swimming-paris-2024-olympic-games) averaged 50 m / 21.25 s = 2.35 m/s. Dividing 360 by the [adapter default](../engine/adapters/skyrim.py) of 70 gives 5.14 m/s. Using the [Riverwood door calibration](../cities/riverwood/city.yaml) of 83.81 gives 4.30 m/s. The [grey chase](../tools/slaughterfish/graybox.py) advances at 340 cm/s. Treat that shot as illustrative.
+- **Background only.** [Chivers et al., Table 1 and pp. 653–654](https://spectrum.library.concordia.ca/id/eprint/6740/1/Brown_AmericanNaturalist_1996.pdf) report five escapes in 13 trials with a second pike and none in 13 controls. The five minnows were caught again after 6–22 seconds. The second pike was already there when they escaped. In our story the next hunter appears later. [Pereira et al.](https://aquaticecology.tamu.edu/wp-content/uploads/sites/3/2018/05/236-Strictar-et-al-2017-Revisiting-cannibalism-in-fishes.pdf) report cannibalism for 390 teleost species, 150 known only from captivity in their review. Neither source establishes slaughterfish cannibalism.
+
+## Original Lake Ilinalta treatment
 
 **Make the turn the giveaway.** The larger slaughterfish misses once. On the next pass its jaws swing sideways across the smaller fish’s tail base. From above, we see the smaller fish’s head start to swing toward the hunter’s mouth. The grip loosens. The smaller fish slips free. Hold both in view across clear water before a third snout enters. Cut before another strike.
 

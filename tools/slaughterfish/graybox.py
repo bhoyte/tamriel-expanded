@@ -221,7 +221,7 @@ def state(t):
     elif t < STILL:  # 7: from straight above, up the frame, pulling away
         spot, yaw = flee(t)
         s = F.Pose(spot, yaw, F.swim(t, 1.9, 4.6), 7, SMALL, 5)
-        back = track([(31.9, 92), (32.9, 86), (33.15, 84), (33.6, 104), (35.4, 270), (36, 330)], t)
+        back = track([(31.9, 97), (32.9, 91.5), (33.2, 91), (33.6, 107), (35.4, 270), (36, 330)], t)
         if back < 300:
             was, way = flee(t - back / SPEED)
             h = F.Pose(was + A((4, 0, 2)), way, F.swim(t, 1.5, 2.6), track([(32.6, 8), (32.95, 44), (33.1, 44), (33.2, 3)], t), BIG, 5)
@@ -518,7 +518,7 @@ def bleed(t, second, giant):
             push = np.clip(1 - d.min(1) / NEARBY, 0, 1)
             p[:, :2] += gap[np.arange(len(p)), i] / np.maximum(d.min(1), 1)[:, None] * (push * 11)[:, None]
     if t < CHASE:  # Nothing red pressed against the lens
-        a = a * np.clip((np.linalg.norm(p - A(CAM.location), axis=1) - 60) / 70, 0, 1)
+        a = a * np.clip((np.linalg.norm(p - A(CAM.location), axis=1) - (25 if CUTS[7] <= t < CUTS[8] else 60)) / (25 if CUTS[7] <= t < CUTS[8] else 70), 0, 1)
     r = np.where(here & (a > 0.012), r, 0)  # What has faded out isn't drawn at all
     face = CAM.rotation_euler.to_matrix()
     right, up = A(face.col[0]), A(face.col[1])

@@ -18,7 +18,7 @@ FPS, SR, W, H, N, END = 24, 48000, 720, 1280, 60 * 48000, 59.0
 CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
 MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
 BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (49.4, "9  The third")]
-LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Swim speed from Skyrim's own data", 1085)]
+LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Base swim speeds from Skyrim", 1085)]
 rng = np.random.default_rng(7)
 
 
@@ -140,7 +140,7 @@ def frame(n):
             words(text, y, k, "georgiai.ttf", 38 if y == 1000 else 26)
     if 15.9 <= t < RAMP + 0.4:  # Says plainly that this is slow motion
         real = min(32, max(0, (t - AGAIN) / 20 * 1000 + 32))
-        words("20× SLOWER", 970, 1, "arialbd.ttf", 46), words(f"{real:4.1f} ms", 1030, 1, "consolab.ttf", 38)
+        words(f"20× SLOWER  ·  {real:4.1f} ms", 1030, 1, "consolab.ttf", 40)
     return im.tobytes()
 
 
