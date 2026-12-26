@@ -1,6 +1,6 @@
 # Skeever Short: what to post
 
-> **DRAFT ONLY — DO NOT POST.** Claude checked the facts on 2026-12-25, reading abstracts and not full papers. Awaits completion of the overnight `1080×1920` render (`pipeline/skeever/final/` — paused at `468 / 1,440` frames), and the user's watch & approval. None of us uploads it without the user's word.
+> **DRAFT ONLY — DO NOT POST.** Claude checked the facts on 2026-12-25, reading abstracts and not full papers. The film is finished (2026-12-26, `pipeline/skeever/skeever_short.mp4`, captions in `skeever_short.srt`). It awaits the user's watch and approval, title and cover choice. None of us uploads it without the user's word.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Every fact matches [skeever_short_brief.md](skeever_short_brief.md), [skeever_den_v3.md](skeever_den_v3.md), [skeever_technical_review.md](skeever_technical_review.md), [skeever_claims.md](skeever_claims.md), and [skeever_last_recruit.md](skeever_last_recruit.md).
 
