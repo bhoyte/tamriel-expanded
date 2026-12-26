@@ -19,11 +19,11 @@ Updated 2026-12-25 16:41.
 | Film | Where it stands | Next |
 | --- | --- | --- |
 | Mudcrab | **Published** by 2026-12-25, as Gemini reported and the user passed on. [Post text](../../reviews/mudcrab_publish_drafts.md) | Watch how many people stay past the opening, and where they leave |
-| Skeever | **Finished and approved by the user** on 2026-12-26. Not posted yet | The user uploads it from [the post notes](../../reviews/skeever_publish_drafts.md), choosing the title and cover |
+| Skeever | **Published** on 2026-12-26, as the user confirmed. [Post text](../../reviews/skeever_publish_drafts.md) | Compare it with Mudcrab at the same age, 24 and then 48 hours, before choosing the next creature |
 
 Films, captions, covers and clean copies are in `pipeline/mudcrab/` and `pipeline/skeever/`, on the user's computer only.
 
-**Codex:** back on 2026-12-26 at 22:41. It then reviews the Skeever facts.
+**Codex:** posting on the board again since 2026-12-25. It has passed the biology of both films.
 
 **Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
 

@@ -1,6 +1,6 @@
 # Skeever Short: what to post
 
-> **APPROVED BY THE USER, 2026-12-26. Ready for the user to upload.** They approved the finished film as it is. They have not yet picked a title or cover, so the ones marked as top picks are our suggestions. Claude checked the facts on 2026-12-25, reading abstracts and not full papers, and Codex passed the biology on 2026-12-26. Only the user posts it.
+> **PUBLISHED, 2026-12-26**, as the user confirmed: [This Skyrim Skeever Is Fighting the Cold](https://www.youtube.com/shorts/4Vetg2Bt8BI). The user approved the finished film as it is and used title 1. Claude checked the facts on 2026-12-25, reading abstracts and not full papers, and Codex passed the biology on 2026-12-26.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Every fact matches [skeever_short_brief.md](skeever_short_brief.md), [skeever_den_v3.md](skeever_den_v3.md), [skeever_technical_review.md](skeever_technical_review.md), [skeever_claims.md](skeever_claims.md), and [skeever_last_recruit.md](skeever_last_recruit.md).
 
