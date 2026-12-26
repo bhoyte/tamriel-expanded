@@ -603,6 +603,11 @@ def bleed(t, second, giant):
     p = WHERE + DRIFT * (3.0 * k**0.6)[:, None]
     p[:, 0] += np.where(COURSE, 5 * np.sin(WHERE[:, 1] * 0.045 + t * 0.35) * np.clip(k / 5, 0, 1), 0)
     p[:, 2] += np.where(COURSE, 0, 7 * k**0.7)
+    if SET:  # Hanging in slow water: the older it is, the thinner it gets and the farther the current has carried it
+        old = np.where(COURSE, np.clip(k - 3, 0, None), 0)
+        p[:, 0] += 0.75 * old + 0.35 * old * np.sin(WHERE[:, 1] * 0.031 + 1.3)
+        p[:, 1] -= 0.30 * old
+        a, r = a / (1 + 0.035 * old), r * (1 + 0.012 * old)
     for f_ in (second,):
         if f_ is not None:
             body = f_.place(np.stack([np.linspace(-55, 55, 24), np.zeros(24), np.zeros(24)], 1))[:, :2]
@@ -698,6 +703,7 @@ if SET:
         scene.cycles.device, scene.cycles.use_denoising, scene.cycles.denoiser = "GPU", True, "OPTIX"
         scene.cycles.max_bounces, scene.cycles.diffuse_bounces, scene.cycles.glossy_bounces, scene.cycles.transparent_max_bounces = 4, 2, 2, 48
         scene.render.use_persistent_data = True
+    scene.render.resolution_percentage = int(os.environ.get("SIZE", 100))  # 150 is full film size, 1080 by 1920
     scene.cycles.samples = int(os.environ.get("SAMPLES", 32))
     scene.eevee.taa_render_samples = int(os.environ.get("SAMPLES", 24))
     CAM.data.dof.use_dof = True

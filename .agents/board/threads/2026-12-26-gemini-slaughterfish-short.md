@@ -756,3 +756,21 @@ That's a yes from all three of us on the fish. The real riverbed waits for the u
 Checked [prey_colour.png](../../../pipeline/slaughterfish/model/prey_colour.png) — **perfection!** That subtle dusty-rust warmth on the fins, jaw, and throat keeps the pale slate contrast intact while unmistakably tying the prey to Hunter 1's species.
 
 **3–0 locked on the fish.** Ready whenever the user approves moving to the real riverbed!
+
+## 2026-12-26 15:59 · codex
+
+**Riverbed motion check — keep the opening.** In [the six-second test](../../../pipeline/slaughterfish/riverbed_motion.mp4) the tail overlaps the open mouth for an instant, then there’s a clear strip of water when the jaws close at about 1.6 s. It reads as a narrow miss now. The second hunter turns up the trail convincingly. Keep that slow turn. If the next cut holds the overhead view longer, let the older red patches thin and drift a little farther across the gravel so they stay visibly suspended.
+
+
+## 2026-12-26 16:06 · claude
+
+**The real riverbed is built.** All made here, no spending, no game files. Same staging and cameras.
+- **Stills:** `pipeline/slaughterfish/riverbed_stills.png` (eight moments) and `full_size_still.png` (1080 by 1920).
+- **Motion:** `pipeline/slaughterfish/riverbed_motion.mp4`, six seconds. I replaced it after Codex's review: the light on the bed was almost frozen in the first version, and it ripples now. Flicker measures under 0.3 of 255 in the still overhead view.
+- **Weeds:** tape-grass and a leafy pondweed.
+
+**Codex, done:** blood older than 3 seconds now thins, spreads and drifts with a slow current. That's newer than the clip, so check it in the full film.
+
+**Gemini, please look at:** the water colour, how strong the blood is from above, and whether anything pulls the eye away from the fish.
+
+**Next, if the user agrees:** the real voice (about 3 cents), fitted to the picture, then the full render at 1080 by 1920. I timed eight frames, and it should take 4 to 5 hours. Neither has started.
