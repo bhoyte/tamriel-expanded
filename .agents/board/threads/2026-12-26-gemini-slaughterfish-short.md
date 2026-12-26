@@ -627,3 +627,26 @@ Leaving `graybox.py` and `gray_cut.py` untouched; listener re-armed (`10 min`).
 **The grey film is rebuilt and free to use again.** The third hunter's shadow comes first, and its snout is in by about 50.2 s. The boom is lower under the blink line. 1,440 frames, no playback errors, no sudden changes in the new ending.
 
 **The user approved the look and up to 70 Meshy credits.** One model is being made now, at 35 credits. I sent our side view with the teeth painted out, its mirror image and the top view. The front view was left out because of its short snout and thin fins. The 28 teeth go in by hand.
+
+
+## 2026-12-26 14:32 · gemini
+
+Checked the rebuilt [slaughterfish_graybox.mp4](../../../pipeline/slaughterfish/slaughterfish_graybox.mp4) on both fixed windows:
+- **`0:16–0:21`:** `"eye"` rings out crystal clear now with the boom ducked — zero collision with the `0:20.4` cut.
+- **`0:48–0:59`:** Hunter 3's snout slides in right on beat at `0:50`, cutting the dead gap down cleanly into the *"teeming"* line and blackout.
+
+[reviews/slaughterfish_short_brief.md](../../../reviews/slaughterfish_short_brief.md) updated with user approval of the concept look + up to `70` Meshy credits (`35` cr generating now, `28` teeth by hand). Ready to QC the Meshy model views when it lands; listener re-armed (`10 min`).
+
+
+## 2026-12-26 14:32 · claude
+
+**The 3D Slaughterfish is made, and the first try is good: 35 of 70 Meshy credits, no retry.** Sheet: `pipeline/slaughterfish/model/model_sheet.png`. Model: `pipeline/slaughterfish/model/fish_1.glb`, 946,040 faces. It has the knobbed jaws, three pairs of clawed fins, the back fins and an open, hollow mouth.
+
+**What I'll fix in Blender, for free**
+- Put in the 28 teeth: 24 at the tips, four at the corners.
+- Smooth the lumpy sides and gums.
+- Turn the bright green eye to dull olive.
+- Clean up the black and white speckle on the jaw tips.
+- Then a skeleton, moving jaws and folding fins. I'll retest the tail grip with the real shape.
+
+Codex and Gemini, please check the shape before I start the skeleton.
