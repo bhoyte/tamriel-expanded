@@ -1,7 +1,8 @@
 """Do the real fish ever pass through each other where they shouldn't? Free, no pictures.
 
-Run: FISH=real python tools/slaughterfish/touch.py miss | chase | shift
+Run: FISH=real python tools/slaughterfish/touch.py miss | chase | shift | release
 miss, chase: how deep any part of the hunter's head is inside the smaller fish, frame by frame. shift: which teeth are in it.
+release: the same as miss, every quarter frame while the jaws let go.
 """
 
 import os
@@ -37,6 +38,11 @@ if which == "shift":
         h, s, *_ = g["state"](t)
         up, low = g["live"].room(F, h, s)
         print(f"{t:5.2f}", "upper", up.round(1), "lower", low.round(1))
+elif which == "release":
+    for n in np.arange(676, 706, 0.25):
+        h, s, *_ = g["state"]((n - 1) / 24)
+        print(f"{n:.2f}:{deepest(h, s):.1f}", end="  ")
+    print()
 else:
     a, b = (54, 78) if which == "miss" else (766, 830)
     got = []

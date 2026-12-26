@@ -140,7 +140,7 @@ def missing(t):
     after = track([(M + 0.14, 1), (M + 1.2, 0)], t)
     bend = snap(max(0, u), -58) * (1 if t < M + 0.14 else after) + F.swim(t, 0.5, 0.45)
     jaw = track([(0, 7), (M - 0.05, 9), (M + 0.03, 46), (M + 0.07, 46), (M + 0.12, 3), (M + 1.5, 6), (5, 10), (8, 6)], t)
-    go = ease((t - M + 0.17) / 0.44)  # It is already leaving as the jaws come round
+    go = ease((t - M + (0.225 if REAL else 0.17)) / 0.44)  # It is already leaving as the jaws come round
     h = F.Pose((-2 + 5 * after * ease(u), 2 + 1.6 * t + 3 * ease(u), 46 + math.sin(t) * 0.7), 90, bend, jaw, BIG, 5)
     flick = math.exp(-max(0, t - M) * 2.4) if t > M - 0.02 else 0
     s = F.Pose((19 + 27 * go + 6 * max(0, t - 2), 55 + 47 * go + 2.5 * max(0, t - 2), 46 - 3 * go), 88 - 34 * go * (1 - ease((t - 2) / 3)), F.swim(t, 0.6 + 2.2 * flick, 0.7) + F.swim(t, 2.4 * flick, 4.2), 4, SMALL, 5)
@@ -210,6 +210,7 @@ def dress(t, h, s, second, giant):
         s.tuck, s.flutter, s.beat, s.crest = (38, 4, t * 4.6, 0.45) if hot else (2, 20, water(t) * 2.7, 0.25) if held_ else (8, 7, water(t) * 1.3, 0.10)
         if CUTS[4] <= t < RUSH:  # Held by the middle of its tail
             s.sink = -1.9 * (1 - ease((t - FREE) / 0.35))
+            s.spot = s.spot + A((0, 0, track([(28.2, 0), (28.85, 2.2), (29.35, 2.2), (29.75, 0)], t)))  # Up off the lower teeth as the jaws open
         if held_ or FREE <= t < RUSH:
             grip = held(fight(t))[1] if t > CUTS[6] else GRIPS[0]
             s.press = (grip + 1, 8.5, 1.0 if held_ else 1 - ease((t - FREE) / 0.3))
