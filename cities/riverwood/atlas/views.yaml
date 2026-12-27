@@ -90,10 +90,10 @@ shots:
     view_deg: 38
     seasons: [autumn]
     subjects: [Sawmill]
-    teaches: "The wheel only works if it reaches the river, and the river may be too slow to turn it."
-    differs: "On our wider ground the game's wheel would hang over dry land. We put it back beside the mill, in a short stone pit."
+    teaches: "The river is too slow to turn this wheel, so the water has to come from higher up."
+    differs: "On our wider ground the game's wheel would hang over dry land. We put it back beside the mill, in a short stone pit. The wooden channel is ours. The game shows none."
     caption: "Could this river really cut wood?"
-    notice: ["The wheel stands still", "Saw frame and log carriage on an open deck", "Moving water would need about 2.4 m/s here, and nobody has measured it"]
+    notice: ["The wheel stands still in autumn. The saw runs from March to May", "A 610 m wooden channel pours water on top of the wheel", "The river passes at about 7 cm a second. The wheel would need 2.4 m"]
     search: {window_m: [630, 690, -1500, -1440], tries: 80}
   - id: S06
     shot: RW_S06_BridgeAndTrade

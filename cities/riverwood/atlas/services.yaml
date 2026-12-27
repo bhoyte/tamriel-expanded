@@ -108,8 +108,10 @@ answers:
   - id: SV-near
     need: Homes that could burn together
     where: services.json > fire.close_and_both_burn
-    answer: The Inn and NH-4 stand 5.8 m apart, the closest pair that burns easily. Nothing is stored between them, and their facing walls get no window at roof height.
-    unsure: Nobody has given us a safe distance between timber homes.
+    answer: By heat alone, no home here would light another. A burning Inn would light the stables, NH-2 and NH-4, though their walls stand 9 to 11 m away. So the wall each turns to the Inn gets clay and limewash, about 110 m2 in all. The granary gets the same towards the Trader. Nothing is stored between them.
+    shows: One pale wall on each of the four, facing the danger.
+    unsure: The sum covers heat, not sparks, wind or falling thatch. Doors and shutters are still wood, so they get the first buckets.
+    sources: [RW-HIST-077, RW-HIST-100, RW-REC-050]
   - id: SV-snow
     need: Snow
     where: services.json > snow.cells_m

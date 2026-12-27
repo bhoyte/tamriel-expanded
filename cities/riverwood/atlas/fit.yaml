@@ -33,14 +33,15 @@ needs:
   Meeting and quarrels: {S11: [S11-gathering-green, S11-gerdur-yard-council]}
 
 # What we still don't know, and what a builder does meanwhile
+answered:                          # Were open. S16 lists them with what we decided
+  - {id: wheel, what: "Can the river turn the mill wheel?", answer: "Not on its own. The river passes at 7 cm a second and the wheel needs 2.4 m. A 610 m wooden channel brings water from higher up, from March to May.", sources: [RW-REC-049]}
+  - {id: fire_gap, what: "Are the homes far enough apart?", answer: "By heat alone, yes. Only the Inn would light its neighbours, so four walls get clay and limewash.", sources: [RW-REC-050, RW-HIST-100]}
+  - {id: rockfall, what: "Can rocks reach the village?", answer: "Yes, all of it, by a common rule of thumb. The pines on the slope behind are never felled, because they slow the rocks.", sources: [RW-REC-051, RW-HIST-102, RW-HIST-103]}
+  - {id: hens, what: "What do the hens eat in winter?", answer: "Sweepings and scraps. Three hens need at most 38 kg of grain a year.", sources: [RW-REC-052]}
+  - {id: reed, what: "Where does the thatch reed come from?", answer: "Lake Ilinalta, cut in winter in 7 to 8 days. The bed is our idea, since the game has no reed at all.", sources: [RW-REC-053]}
+  - {id: soil, what: "Is the garden soil any good?", answer: "Good enough for the game: potatoes, cabbages and leeks grow beside the mill. Our beds assume the same soil.", sources: [RW-GAME-011]}
+  - {id: books, what: "Does the village pay its way?", answer: "Only just, and not in a bad year. Boards sold to soldiers could close the gap, but then the new homes wait longer.", sources: [RW-REC-038]}
 open:
-  - {id: wheel, what: "Whether the river can turn the mill wheel", build: "The wheel in its pit, standing still", stops: false}
   - {id: ice, what: "How deep snow lies and whether the river freezes", build: "25 cm of trodden snow and an open river", stops: false}
-  - {id: rockfall, what: "Whether rocks can fall on the rear bench", build: "The homes where S4 puts them. No fallen blocks near them", stops: false}
-  - {id: fire_gap, what: "What distance between timber homes is safe", build: "The 5.8 m gap between the Inn and NH-4, with nothing stored in it", stops: false}
-  - {id: soil, what: "Whether the garden soil is any good", build: "Dark dug beds with dung on them", stops: false}
-  - {id: books, what: "How the village pays its way. S9's trade falls short each year", build: "Nothing changes on the ground", stops: false}
+  - {id: rock_rate, what: "How often rocks fall from the cliffs", build: "The homes where S4 puts them and the wood behind them kept", stops: false}
   - {id: customs, what: "Which customs have a real parallel", build: "Only the marks S11 lists, called ours on screen", stops: false}
-  - {id: reed, what: "Where the thatch reed comes from. A year's patching needs up to 738 bundles, about a hectare of reed bed, and none is known here", build: "Cut bundles on the drying rack, and no reed bed in any view", stops: false}
-  - {id: hens, what: "What the hens eat in winter. S9 sets no feed aside for them", build: "The hen house in the cow pen, with scraps by its door", stops: false}
-  - {id: parts, what: "How the owned building parts look up close", build: "Test on one house first, once 3D is allowed", stops: false}

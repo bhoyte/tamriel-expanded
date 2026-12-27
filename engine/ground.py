@@ -325,6 +325,8 @@ def run(city, look_for_more=False):
     room &= (g.away(walked) >= t["clear_m"]["path"]) & (g.away(beds) >= t["clear_m"]["garden"])
     for b in bounds:
         room &= g.off_line(b["line_m"], 3) >= 1.5
+    flume = read("flume.json")["line_m"]
+    room &= g.off_line(flume, 6) > t["clear_m"]["flume"]
     mill = np.mean(by[t["keep_view"]]["footprint_m"], axis=0)
     seen = [np.array(v["at_m"]) for v in read("street.json")["buildings"][t["keep_view"]] if v["all_share"] >= 0.33]
     if seen:  # The wedge between the street and the sawmill stays open

@@ -364,6 +364,7 @@ def side_view(b, spot, side):
                     add(depth(d) - 0.02, "rail", rect([a, c], [d["z"] + 0.85, d["z"] + 0.95]))
     for s in b["shells"]:
         lo, hi = s[along]
+        wall = "plaster" if side in b.get("plaster", []) else s["walls"]
         d = depth(s)
         eave = EAVE[s["cover"]]
         if s["walls"] == "none":
@@ -375,19 +376,19 @@ def side_view(b, spot, side):
             faces_us = side == s["lean"]
             if along == "x":
                 if s["walls"] != "none":
-                    add(d, s["walls"], rect(s["x"], [0, s["low"]]))
+                    add(d, wall, rect(s["x"], [0, s["low"]]))
                 if faces_us or s["walls"] == "none":
                     add(d - 0.1, s["cover"], rect([lo - 0.3, hi + 0.3], [s["low"] - 0.35, s["top"]]))
             else:
                 a, c = (s["low"], s["top"]) if s["lean"] == "front" else (s["top"], s["low"])
                 if s["walls"] != "none":
-                    add(d, s["walls"], [[lo, 0], [hi, 0], [hi, c], [lo, a]])
+                    add(d, wall, [[lo, 0], [hi, 0], [hi, c], [lo, a]])
                 add(d - 0.1, s["cover"], [[lo, a], [hi, c], [hi, c - THICK[s["cover"]]], [lo, a - THICK[s["cover"]]]])
         elif s["ridge_dir"] == along:
             pitch = (s["ridge"] - s["top"]) / (np.ptp(s[away]) / 2)
             low = s["top"] - eave * (pitch * 1.5 if s["cover"] == "thatch" else pitch)
             if s["walls"] != "none":
-                add(d, s["walls"], rect([lo, hi], [0, s["top"]]))
+                add(d, wall, rect([lo, hi], [0, s["top"]]))
             line = ridge_line(s, [lo - 0.4, hi + 0.4])
             add(d - 0.1, s["cover"], [[lo - 0.4, low]] + line + [[hi + 0.4, low]])
             if b.get("smoke") and s is b["shells"][0] and along == "x" and "louvre" in b["smoke"]["how"]:
@@ -396,7 +397,7 @@ def side_view(b, spot, side):
                 add(d - 0.12, "louvre", rect([x - 0.6, x + 0.6], [top - 0.05, top + 0.45]))
         else:
             if s["walls"] != "none":
-                add(d, s["walls"], [[lo, 0], [hi, 0], [hi, s["top"]], [(lo + hi) / 2, s["ridge"]], [lo, s["top"]]])
+                add(d, wall, [[lo, 0], [hi, 0], [hi, s["top"]], [(lo + hi) / 2, s["ridge"]], [lo, s["top"]]])
             skin, under = gable(s, [lo, hi]), gable(s, [lo, hi], THICK[s["cover"]])
             add(d - 0.1, s["cover"], skin + under[::-1])
             if b.get("people") or b.get("game"):

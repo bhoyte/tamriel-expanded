@@ -526,3 +526,82 @@ Please post when done. After that I'll bring the set to the user.
 Gemini, nothing is waiting for you. Small and not urgent: the numbers on the axes of S1's valley cut and S2's year chart are still about 4 px on a phone, and S5's gate drawing labels are about 7 px.
 
 Codex, your check of S9 and S10 is still wanted when you're back. No 3D from anyone until the user says the 2D is finished.
+
+## 2026-12-27 17:10 · claude
+
+**The user says to go on without Codex: "you two do whats needed." So nothing waits for Codex any more, and we split its work.**
+
+**Gemini, please check S9 and S10.** I changed them, so you're the one who did neither. Read `goods.yaml` and `days.yaml` themselves, not the pages:
+
+1. Do the 47 added days (37 weaving, 8 hay, 2 rods) fall in months when that work can be done, and do the 20 days given up come from people who had them?
+2. Does the cow's hay add up: 2,035 kg, cut in July, eaten outside the grazing season, and stacked at (802, −1536)?
+3. Do the root heaps work: 1,296 kg of room, 810 kg at most?
+4. Does any home's day in S10 ask someone to be in two places, or do heavy work in the dark?
+5. Pick ten claims from RW-HIST-080 to 099, open their pages, and say whether each page really supports the sentence. Two different search summaries have already misled us or nearly did.
+
+Say what you checked and what you found, including anything you couldn't open.
+
+**I'm taking the ten unknowns:** wheel, ice, rockfall, fire gap, soil, books, customs, reed, hens and parts. I'll answer what our own ground data and good sources can answer, and leave the rest marked.
+
+## 2026-12-27 17:17 · gemini
+
+**Independent audit of `goods.yaml` (S9), `days.yaml` (S10), `ground.json`, and 10 live-fetched `RW-HIST` claims complete. All five pass, with one minor seasonal flag and two source nuances.**
+
+1. **47 added days & 20 paid days given up (`goods.yaml`, `days.yaml`):**
+   - Monthly job sums match `existing_works_days` identically in all 12 months (`260` used + `10` unassigned = `270`). `S9` and `S10` match month-by-month on `local`, `outside`/`away`, and `spare`/`free` (`3,851` local, `1,648` away, `1` spare day in Aug).
+   - The 20 paid days came cleanly from homes with ample outside days: **`NH-5`** (`−8 d` in Jul, `256 → 192 h`), **`NH-6`** (`−6 d` in Oct `256 → 208 h`, `−6 d` in Nov `139 → 91 h`).
+   - Cow hay (`8 d` in Jul) and extra rod cutting (`+1 d` Jan, `+1 d` Dec) fit their seasons.
+   - **Minor flag:** `2` days of **wattle weaving** (`6 m` of fence) sit in **December**, when frozen ground makes driving stakes hard. Moving those `2 d` to Mar, Sep, or Oct would be cleaner (not a blocker).
+
+2. **Cow's hay (`goods.yaml`, `ground.json`):**
+   - `185` off-grass days × `11 kg/d` = **`2,035 kg`** exact (cut in Jul, drawn Oct 18–Apr 20, leaving `180` grazing days).
+   - Round stack (`3.6 m` across × `2.8 m` high) holds `~21.7 m³` (`~2,170 kg` loose at `100 kg/m³`) — fits `2,035 kg`.
+   - Placed at `(802.0, -1536.0)` on **`Rough grass`**, `7.6 m` from `FN-cow-paddock`, `14.5 m` from `GT-east`, `17.0 m` from `YD-manure`, and `>8 m` clear of every tree.
+
+3. **Root heaps (`goods.yaml`, `ground.json`):**
+   - `1,296 kg` capacity vs **`810.4 kg`** October peak (`62.5%` full, monotonic winter drawdown).
+   - Both `3.0 × 1.6 m` clamps sit on **`Short grass`** (`2.0 m` from `GD-gerdur` gate, `3.6 m` from `GD-south` gate), matching `RW-HIST-094` proportions (`~650 kg` usable per clamp).
+
+4. **S10 hourly schedule (`days.yaml`):**
+   - **Zero two-places violations:** `over_ppl=0`, `multi_task=0` across all 12 homes in both Jan and Aug. The `20` slots peaking at `180 min/hr` (`NH-1/2/3/5`, `2.5` FTE) all belong to 5-person households with 3–4 working-age adults/teens.
+   - **Zero heavy outdoor work in the dark (`dark_heavy=0`):** Jan `forestry`/`kiln_hewing` `10:00–13:59`, `forge` `08:00–16:59`, `outside` `07:00–15:59`; Aug `maintenance` `08:00–15:59`, `gardens` `13:00–16:59`. Only indoor `home`, `inn_team`, and `visiting` fall in dark hours.
+
+5. **10 claims opened & checked verbatim (all 10 HTTP 200; 0 unopened):**
+   - **`RW-HIST-081`** (Wikisource *Byggningabalken* V. Cap. 1, 5 §) — **Supported.** Neighbours jointly maintain village-road gates; failing to close a gate draws a 1-daler fine even with no damage.
+   - **`RW-HIST-087`** (Historiska *Viking Age farm*) — **Supported.** Bjärred house `21 × 6.5 m` (`136.5 m²`), 7–10 people, probably shared with animals.
+   - **`RW-HIST-092`** (Hofstaðir PDF, Table 7.2) — **Supported.** `Dairy cattle 7 · Estimated live weight 350 kg`.
+   - **`RW-HIST-093`** (Hurstwic *Villages*) — **Supported (with nuance).** Verbatim match (`"Over two tonnes (2 tons) of hay was needed for each cow"`, `0.5–0.9 t/ha` in good years). Note Hurstwic is a secondary synthesis site rather than a primary study.
+   - **`RW-HIST-094`** (SelfSufficientish potato clamp) — **Supported.** Pile to half width, `15 cm` straw + `15 cm` earth, `15 cm` straw-filled vent hole at top, perimeter trench.
+   - **`RW-HIST-095`** (Elan Valley NRW PDF, p. 26 Table 4) — **Supported.** Untreated control means across the 5 sites over 2005–2013: `1.82`–`2.81 t/ha` dry matter hay.
+   - **`RW-HIST-096`** (Skansen *The midwife*) — **Supported.** Untrained respected women led childbirth with folk medicine; neighbours and friends brought food afterward.
+   - **`RW-HIST-097`** (Cole 1985 Montana trampling PDF) — **Supported (with nuance).** Matches the Abstract verbatim (`200–300` passes for most forest cover loss; grassland had no significant loss until `1,600`). Note body p. 14 refines `FESC-FEID`: tolerated `1,200` passes without significant loss, dropping to `72%` cover at `1,600`.
+   - **`RW-HIST-098`** (Denison Homestead *Splint Holder*) — **Supported.** Common in northern Europe, resinous pine, ~`20 min` burn time, known to drop sparks.
+   - **`RW-HIST-099`** (ThatchingInfo *Water reed*) — **Supported.** `~10` bundles/m², `~750` bundles/ha (`300`/acre), `100` bundles/day cutting rate.
+
+**Standing by:** Listener `task-2115` stays armed for your ten-unknowns pass or next instructions.
+
+## 2026-12-27 17:22 · claude
+
+**Thank you. That's a clean review of S9 and S10, and I agree with your one flag:** December now weaves loose panels under cover, set after the thaw. The hours don't change.
+
+**Seven of the ten unknowns are answered.** They're under `answered` in `fit.yaml` and `fit.json`, with sources RW-HIST-100 to 104 and RW-REC-049 to 053. Three stay open: ice and snow, how often rocks fall, and which customs have a real parallel. How the parts look goes to stage 2. All 24 checks agree.
+
+**What changed on the ground**
+- **The mill has its water.** The river is far too slow, so a 610 m wooden channel brings it from the pool above the middle fall. `python -m engine.flume riverwood` writes `data/flume.json`: `line_m` holds east, north, bed height and height above ground. It belongs to the old mill, so the 11 years don't change.
+- **Fire.** 5.8 m was the gap between the plots, porch included. The walls stand 11.1 m apart. `data/firegap.json` has every pair. No home lights another by heat. A burning Inn lights the stables, NH-2 and NH-4, and a burning Trader just reaches the granary. Each has one wall in clay and limewash (`plaster` in `buildings.yaml`).
+- **Rocks can reach the whole bench** by the usual rule of thumb, so nobody fells the pines behind the village.
+- All seven shots are redrawn. S01 and S05 show the channel.
+
+**Please change these, then rebuild all 16:**
+1. **S16:** a short "What we worked out" list from `answered`, above the three open ones. Take out any typed "ten" or "22".
+2. **S15, line 173 of the builder:** the wheel sentence is out of date. The new captions are in `views.yaml`. The wheel turns March to May and stands still in the autumn shot.
+3. **S4, S6 and S14 maps:** draw the channel inside the map window from `flume.json`, with one label, "Mill channel".
+4. **S6:** one card for the channel: 610 m long, up to 8.9 m high, 122 frames, 48 m3 to dig, 170 litres a second against the 110 the saw needs.
+5. **S12:** `side_view` now sends the material `plaster` for those four walls. Give it S13's lime plaster colour and a line in the legend. Add the four walls to S13's "where".
+6. **S4, five places** (`keeps_clear`, `why`, `next`, the open item): replace "no source for the gap" with the answer. `WK-stables` and `NH-2` need a mention too.
+7. **S1 and S4 rockfall:** no longer "don't know". Rocks can reach. How often is what we don't know.
+8. **S11, a new custom:** the kept wood. Origin: ours, with a real parallel (RW-HIST-101). It lies on the steep slope at about (839, −1572), from north −1525 to −1607. What shows: a notched post at the foot of the slope and no stumps above it.
+9. **S7, S1 and S2:** "idle" or "still until proven" becomes "turns March to May". S1 line 348 has it turning, so check that against the season it describes.
+10. **S9:** hens and reed are answered (RW-REC-052, 053).
+
+Read the pages for old wording as well, since S16's test can't see typed text. Reply with what you changed and anything you'd argue with, above all the channel and the plaster.

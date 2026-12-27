@@ -14,6 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.spatial import cKDTree
 from scipy.ndimage import distance_transform_edt, map_coordinates
 
 from engine import rooms
@@ -73,6 +74,8 @@ class Scene:
         self.add_yards(load_yaml(g.land.drafts / "draft/S4.yaml")["buildings"])
         self.add_things()
         self.add_wheel(plan["Sawmill"], self.cfg["wheel"])
+        self.flume = read("flume.json")
+        self.add_flume()
         self.trees = [dict(t, z=float(self.high(*t["at_m"]))) for t in self.ground["trees"]] + self.far_trees()
 
     # ---- ground
@@ -134,6 +137,7 @@ class Scene:
         for s in b["shells"]:
             (x0, x1), (y0, y1) = s["x"], s["y"]
             cover, wall = roof[s["cover"]], wood.get(s["walls"])
+            face = lambda side: "lime_plaster" if side in b.get("plaster", []) else wall
             over = 0.45
             if "lean" in s:
                 front = s["lean"] == "front"
@@ -168,15 +172,15 @@ class Scene:
             if wall:
                 lean = "lean" in s
                 if lean or along:
-                    self.add([at(x0, y0, low), at(x1, y0, low), at(x1, y0, tops["front"]), at(x0, y0, tops["front"])], wall, name)
-                    self.add([at(x0, y1, low), at(x1, y1, low), at(x1, y1, tops["back"]), at(x0, y1, tops["back"])], wall, name)
+                    self.add([at(x0, y0, low), at(x1, y0, low), at(x1, y0, tops["front"]), at(x0, y0, tops["front"])], face("front"), name)
+                    self.add([at(x0, y1, low), at(x1, y1, low), at(x1, y1, tops["back"]), at(x0, y1, tops["back"])], face("back"), name)
                     for x, e in zip((x0, x1), ends):
                         self.add([at(x, y0, low), *[at(x, q, z) for q, z in e], at(x, y1, low)], wall, name)
                 else:
                     for x in (x0, x1):
                         self.add([at(x, y0, low), at(x, y1, low), at(x, y1, s["top"]), at(x, y0, s["top"])], wall, name)
                     for y in (y0, y1):
-                        self.add([at(x0, y, low), *[at(q, y, z) for q, z in gables], at(x1, y, low)], wall, name)
+                        self.add([at(x0, y, low), *[at(q, y, z) for q, z in gables], at(x1, y, low)], face("front" if y == y0 else "back"), name)
                 base = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
                 for (xa, ya), (xb, yb) in zip(base, base[1:] + base[:1]):
                     self.add([at(xa, ya, -2), at(xb, yb, -2), at(xb, yb, 0.05), at(xa, ya, 0.05)], "fieldstone_plinth", name)
@@ -332,6 +336,38 @@ class Scene:
                 self.add([e[0], e[1], e[1] + tip, e[0] + tip], "horizontal_log", "Waterwheel")
         self.box(c - right * 1.0, right, (cfg["wide_m"] + 2.6, 0.35, 0.35), mid_z - 0.17, "horizontal_log", "Waterwheel")
 
+    def add_flume(self):
+        """The mill's wooden channel on its frames, from engine/flume.py."""
+        c = load_yaml(self.g.land.drafts / "flume.yaml")
+        p = np.array(self.flume["line_m"])[:, :3]
+        far = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]
+        at = lambda d: np.array([np.interp(d, far, p[:, k]) for k in range(3)])
+        half, leg, side = c["inside_m"][0] / 2 + c["board_m"], c["leg_m"], c["side_m"]
+        stops = np.append(np.arange(0, far[-1], c["frame_every_m"]), far[-1])
+        for a, b in zip(stops[:-1], stops[1:]):
+            q, r = at(a), at(b)
+            run = (r - q)[:2] / max(np.hypot(*(r - q)[:2]), 1e-6)
+            out = np.array([-run[1], run[0]])
+            edge = lambda e, u, lift: [*(e[:2] + out * u), e[2] + lift]
+            self.add([edge(q, -half, 0), edge(r, -half, 0), edge(r, half, 0), edge(q, half, 0)], "tarred_plank", "Mill channel")
+            for u in (-half, half):
+                self.add([edge(q, u, 0), edge(r, u, 0), edge(r, u, side), edge(q, u, side)], "tarred_plank", "Mill channel")
+            land = float(self.high(*q[:2]))
+            tall = q[2] - land
+            if tall < 0.3:
+                continue
+            lean = c["splay"] * tall
+            for s in (-1, 1):
+                top, foot = q[:2] + out * s * 0.45, q[:2] + out * s * (0.45 + lean)
+                for w in (run, out):  # Two crossed faces read as a round pole from any side
+                    d = w * leg / 2
+                    self.add([[*(top - d), q[2]], [*(top + d), q[2]], [*(foot + d), land], [*(foot - d), land]], "horizontal_log", "Mill channel")
+                if tall > 1.5:
+                    d = np.array([0, 0, leg / 2])
+                    x, y = np.array([*top, q[2] - 0.2]), np.array([*(q[:2] - out * s * (0.45 + lean)), land + 0.3])
+                    self.add([x - d, x + d, y + d, y - d], "horizontal_log", "Mill channel")
+            self.box(q[:2], out, (1.3, leg, leg), q[2] - leg, "horizontal_log", "Mill channel")
+
     def add_fences(self, bounds):
         rings = [(b["line_m"], b["kind"], b.get("height_m") or 1.2, b.get("openings") or [], b["id"]) for b in bounds]
         rings += [(q["line_m"], "fence", 1.2, [dict(at_m=q["gate_m"], width_m=1.2)], q["id"]) for q in self.ground["gardens"]]
@@ -460,6 +496,7 @@ class Scene:
         ok = (land.slope[i, j] > 26) & (land.slope[i, j] < 100) & ~land.wet[i, j] & ~land.rock[i, j]
         ok &= ~((x > g.x[0]) & (x < g.x[-1]) & (y > g.y[-1]) & (y < g.y[0]))
         ok &= distance_transform_edt(~land.wet)[i, j] * land.step > 3
+        ok &= cKDTree(np.array(self.flume["line_m"])[:, :2]).query(np.column_stack([x, y]))[0] > 4  # Points every 4 m
         z = self.high(x[ok], y[ok])
         high = rng.uniform(14, 24, ok.sum())
         return [dict(at_m=[a, b], kind="pine", height_m=round(c, 1), origin="ours", z=float(d)) for a, b, c, d in zip(x[ok], y[ok], high, z)]
@@ -821,7 +858,7 @@ def picture(job):
     Image.fromarray(np.clip(big.img, 0, 255).astype(np.uint8)).resize((1280, 720), Image.LANCZOS).save(sc.g.land.data / "shots" / name, quality=90)
     if not measure:
         return k, season, name, None
-    skip = ("FN", "GT", "GD", "BR", "Stone", "FW", "YD", "Water", "root", "Bridge", "Walk")
+    skip = ("FN", "GT", "GD", "BR", "Stone", "FW", "YD", "Water", "root", "Bridge", "Walk", "Mill channel")
     return k, season, name, dict(
         sees=shown(sc, shot, big, shot["subjects"]),
         upright=upright(big, shot.get("upright_subjects", shot["subjects"][:1]), shot["subjects"]),

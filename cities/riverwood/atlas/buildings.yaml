@@ -503,6 +503,7 @@ buildings:
       loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 24}, {k: chest, at: [0.5, 6.0]}]
       loft_d: [{k: bed1, at: [10.2, 4.0], note: Age 16}, {k: bed1, at: [10.2, 7.6], note: Age 8}]
   NH-2:
+    plaster: [back]            # Clay and limewash, towards the Inn (RW-REC-050)
     base: new_home
     flip: true
     people: 5
@@ -530,6 +531,7 @@ buildings:
       loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 7}]
     stock: [{goods: querns, k: quern, each: 1, need: 2}]
   NH-4:
+    plaster: [front]            # Clay and limewash, towards the Inn (RW-REC-050)
     base: new_home
     flip: true
     people: 5
@@ -589,6 +591,7 @@ buildings:
     stock: [{goods: grease, k: workbench, each: 4}, {goods: pitch, k: workbench, each: 6}]
 
   ST-granary:
+    plaster: [front]            # Clay and limewash, towards the Trader (RW-REC-050)
     size: [5.0, 4.0]
     shells: [{id: body, x: [0, 5.0], y: [0, 4.0], ridge_dir: x, top: 2.6, ridge: 4.6, sag: 0, cover: shingle, walls: plank}]
     rooms:
@@ -622,6 +625,7 @@ buildings:
       - {goods: buy-butter, k: crockrack, each: 400}
       - {goods: buy-cheese, k: cheeserack, each: 450}
   WK-stables:
+    plaster: [front]            # Clay and limewash, towards the Inn (RW-REC-050)
     size: [10.0, 6.0]
     shells: [{id: body, x: [0, 10.0], y: [0, 6.0], ridge_dir: x, top: 2.6, ridge: 5.3, sag: 0, cover: shingle, walls: plank}]
     rooms:

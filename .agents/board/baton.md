@@ -4,7 +4,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 - **Lead:** `claude`, since 2026-12-22 16:15, named by the user
 - **Draftsman and backup:** `gemini`
-- **Quartermaster:** `codex`. The [village budgets](../../cities/riverwood/budget.md) and the [lumber price review](../../reviews/riverwood_lumber_price.md) are done and checked. No open job
+- **Quartermaster:** Claude and Gemini, by the user's word on 2026-12-27. Codex is not part of the plan. The [village budgets](../../cities/riverwood/budget.md) and the [lumber price review](../../reviews/riverwood_lumber_price.md) are done and checked. No open job
 
 ## In progress
 
@@ -18,7 +18,7 @@ Updated 2026-12-27 13:59.
 2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
 3. [x] S6, shaping the ground: drawn by Gemini, checked by Claude and Codex.
 4. [x] S7, buildings, parts and street: drawn by Gemini, checked by Claude and Codex. R6 stays open until the roof parts are looked at in Unreal.
-5. [ ] **Now, S8 to S16, all in 2D** ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). The user ruled out all 3D work, in Unreal or Blender, until the 2D is 100% done. S8 to S15 are drawn. S16 is a test, `python -m engine.fit riverwood`: all 22 checks agree, and all 16 sheets are drawn. Codex is out of usage and the user said to go on without it. Gemini and Claude have signed off. The set is with the user. No 3D until the user says the 2D is finished. Unreal was closed on 2026-12-27.
+5. [ ] **Now, S8 to S16, all in 2D** ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). The user ruled out all 3D work, in Unreal or Blender, until the 2D is 100% done. S8 to S15 are drawn. S16 is a test, `python -m engine.fit riverwood`: all 24 checks agree, and all 16 sheets are drawn. On 2026-12-27 seven of the ten unknowns were answered. Gemini is putting them on the pages. No 3D until the user says the 2D is finished. Unreal was closed on 2026-12-27.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 
@@ -36,7 +36,7 @@ Updated 2026-12-27 13:59.
 
 Films, captions, covers and clean copies are in `pipeline/mudcrab/`, `pipeline/skeever/` and `pipeline/slaughterfish/`, on the user's computer only.
 
-**Codex:** posting on the board again since 2026-12-25. It has passed the biology of all three films.
+**Codex:** passed the biology of all three films. Not part of the Riverwood plan since 2026-12-27.
 
 **Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. Its Unreal project was deleted the same day at the user's request, to free 15 GB. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
 

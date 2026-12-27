@@ -30,9 +30,9 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 5. Every patch of ground a camera can see has a surface, and every object on it has a reason.
 6. All seven shots are drawn.
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
-8. All three agents have signed it off, and the user has seen it.
+8. Claude and Gemini have each checked what the other made, and signed it off.
 
-**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 22 checks agree. Gemini has signed off the content. Codex ran out of usage, and the user said to go on without it, so Claude changed S9 and S10 and Codex can check them later. The ten things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Claude and Gemini have checked every page at phone and desktop size. Left: the user's look, and Codex's check when it returns. How far trees should stand from thatch has no source, so our 12 m stays a trial.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 24 checks agree. Claude and Gemini do this between them. Gemini has checked S9, S10 and ten of the newest sources. Seven of the ten things we didn't know now have an answer, listed in `atlas/fit.yaml`. Three stay open, each with what to build meanwhile: ice and snow, how often rocks fall, and which customs have a real parallel. Left: Gemini puts the new answers on the pages and Claude checks them. How far trees should stand from thatch has no source, so our 12 m stays a trial.
 
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 

@@ -26,8 +26,10 @@ MADE_FROM = {  # Each data file and the layers it must be newer than
     "rooms": ["buildings.yaml", "goods.yaml", "grading"],
     "services": ["services.yaml", "movement"],
     "grading": ["grading.yaml"],
-    "ground": ["ground.yaml", "grading", "services"],
-    "shots": ["views.yaml", "rooms", "ground"],
+    "flume": ["flume.yaml", "views.yaml", "rooms", "grading"],
+    "firegap": ["buildings.yaml", "rooms"],
+    "ground": ["ground.yaml", "grading", "services", "flume"],
+    "shots": ["views.yaml", "rooms", "ground", "flume"],
 }
 
 
@@ -36,7 +38,7 @@ class Layers:
         self.out, self.src = paths(city)
         self.data = self.out / "data"
         read = lambda n: json.loads((self.data / f"{n}.json").read_text(encoding="utf-8"))
-        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots"):
+        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "flume", "firegap"):
             setattr(self, n, read(n))
         for n in ("fit", "goods", "days", "buildings", "views"):
             setattr(self, n + "_y", load_yaml(self.src / f"{n}.yaml"))
@@ -179,6 +181,17 @@ def work_and_wood(L):
     inn6 = L.grading.get("wheel_pit")
     yield "Is the wheel pit on the ground plan?", bool(inn6) and abs(inn6["dig_m3"] - pit["dig_m3"]) < 5, {"S15 dig_m3": pit["dig_m3"], "S6 dig_m3": inn6 and inn6["dig_m3"], "days": round(pit["dig_m3"] / r["dig_m3_day"])}, "S6 and S15"
 
+    f = L.flume
+    race = next(j for j in up["jobs"] if j["name"] == "Mill, race and wheel")
+    built = f["boards_m3"] + f["round_wood_m3"]
+    yield "Can water reach the mill wheel?", not f["problems"] and f["carries_l_s"] >= f["needs_l_s"] and abs(race["annual"] * 20 / built - 1) < 0.1, {"carries_l_s": f["carries_l_s"], "needs_l_s": f["needs_l_s"], "channel wood m3": round(built, 1), "S9 repairs, 20 years m3": round(race["annual"] * 20, 1)}, "S6, S9 and S15"
+
+
+def fire(L):
+    bare = [f"{p['burning']} would light {p['next_to_it']}" for p in L.firegap["pairs"] if p["lights"]]
+    kept = {p["next_to_it"]: p["walls_that_would_light"] for p in L.firegap["pairs"] if p["walls_that_would_light"]}
+    yield "Is every wall that a burning neighbour could light covered?", not bare, {"plastered": kept, "bare": bare}, "Heat only. Sparks and wind are left out"
+
 
 def first_build(L, spare):
     """Wood to put up everything we added, against what the village has spare in a year."""
@@ -225,13 +238,13 @@ def health(L):
 
 def run(city):
     L, g = Layers(city), Grid(city)
-    groups = {"People": people(L), "Places": places(L, g), "Food": food(L), "Work and wood": work_and_wood(L), "Words and colours": words(L), "Loose ends": health(L)}
+    groups = {"People": people(L), "Places": places(L, g), "Food": food(L), "Work and wood": work_and_wood(L), "Fire": fire(L), "Words and colours": words(L), "Loose ends": health(L)}
     checks = [dict(group=k, question=q, ok=bool(ok), values=v, note=n) for k, rows in groups.items() for q, ok, v, n in rows]
     stops = [o for o in L.fit_y["open"] if o["stops"]]
     out = dict(
         note="Compares what the sheets say. It can't tell whether a shared figure is true.",
         first_build=L.first_build, checks=checks, passed=sum(c["ok"] for c in checks), failed=[c["question"] for c in checks if not c["ok"]],
-        open=L.fit_y["open"], stops_a_builder=len(stops), fits=all(c["ok"] for c in checks) and not stops,
+        answered=L.fit_y["answered"], open=L.fit_y["open"], stops_a_builder=len(stops), fits=all(c["ok"] for c in checks) and not stops,
     )
     (L.data / "fit.json").write_text(json.dumps(out, ensure_ascii=False, default=lambda x: x.item()), encoding="utf-8")
     return out

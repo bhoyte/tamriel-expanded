@@ -3570,7 +3570,7 @@ upkeep:
     inside_existing_m3: 0
     additional_m3: 0.2
     rule: Patch one twenty-fourth annually at 1.5 m² per day. Allow 0.2 m³ of spars. At 10 to 11 bundles per m² find
-      671 to 738 bundles. Reed bed and cutting labour remain unsecured.
+      671 to 738 bundles. Cut at Lake Ilinalta in winter in 7 to 8 days by people otherwise on paid work away (RW-REC-053).
     basis: trial
     by_month:
     - 0
@@ -3647,7 +3647,7 @@ upkeep:
     wood_input_m3: 3.29
     inside_existing_m3: 0
     additional_m3: 3.29
-    rule: Reweave a fifth at 3 m per day. Includes rails counted as wattle on S5. Test against wood supply even though
+    rule: Reweave a fifth at 3 m per day. December makes loose panels under cover, set once the ground thaws. Includes rails counted as wattle on S5. Test against wood supply even though
       pliant rods may need a different cutting ground.
     basis: trial
     by_month:
@@ -3858,7 +3858,7 @@ upkeep:
 open_points:
 - S14 places five new gardens. Their soil is unknown, so those roots are a plan, not a harvest in hand.
 - Hay and grain capacities are nominal. Verify loft load, headroom and dry aisles against B2.
-- The cow now has meadow hay of her own. The chickens still have no feed allotment. Visitor and resident horse fodder
+- The cow now has meadow hay of her own. The three hens eat sweepings and scraps, at most 38 kg of grain a year (RW-REC-052). Visitor and resident horse fodder
   is already spoken for.
 - Reed harvest, animal feed beyond two horses and a dark winter for the mill could each break the trial. No named supplier
   is assumed.
