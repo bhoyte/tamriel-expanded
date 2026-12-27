@@ -236,10 +236,10 @@ function originChip(o) {
 const MAP_W = W.east - W.west, MAP_H = W.north - W.south;
 let view = { x: 0, y: 0, w: 300, h: 220 };
 const PRESETS = {
-  village: [620, 845, -1590, -1385],
-  burial: [795, 850, -1465, -1405],
-  shrine: [755, 820, -1435, -1375],
-  green: [770, 835, -1485, -1425],
+  village: [620, 895, -1590, -1320],
+  burial: [835, 900, -1375, -1315],
+  shrine: [760, 820, -1435, -1380],
+  green: [700, 765, -1495, -1435],
   bend: [655, 725, -1545, -1480],
 };
 function setPreset(name) {
@@ -313,15 +313,52 @@ function buildStaticMap() {
 
   // Highlight special ground patches (Burial bench & Moot green)
   const gPatches = el('g', {}, gShapes);
-  const [bx, by] = toSvg(828, -1432);
-  el('circle', { cx: bx, cy: by, r: 8, fill: '#c084fc', 'fill-opacity': 0.18, stroke: '#c084fc', 'stroke-width': 0.8, 'stroke-dasharray': '2,1.5' }, gPatches);
-  const [gx, gy] = toSvg(804, -1452);
-  el('circle', { cx: gx, cy: gy, r: 9, fill: '#e8c468', 'fill-opacity': 0.16, stroke: '#e8c468', 'stroke-width': 0.8, 'stroke-dasharray': '2,1.5' }, gPatches);
+  const [bx, by] = toSvg(868.0, -1344.0);
+  el('circle', { cx: bx, cy: by, r: 9.5, fill: '#c084fc', 'fill-opacity': 0.18, stroke: '#c084fc', 'stroke-width': 0.85, 'stroke-dasharray': '2,1.5' }, gPatches);
+  const [gx, gy] = toSvg(729.6, -1466.1);
+  el('circle', { cx: gx, cy: gy, r: 7.5, fill: '#e8c468', 'fill-opacity': 0.18, stroke: '#e8c468', 'stroke-width': 0.85, 'stroke-dasharray': '2,1.5' }, gPatches);
 
   gLayers = { contours: gCont, kc: gKC, s5: gS5, shapes: gShapes, pins: el('g', { id: 'ly-pins' }, svg), sel: el('g', { id: 'ly-sel' }, svg) };
   renderPins();
   syncLayers();
   document.getElementById('hudStatus').innerHTML = `<b style="color:#56c48a">Green:</b> game &amp; lore &middot; <b style="color:#5cc8d7">Cyan:</b> real practice &middot; <b style="color:#d6b8ff">Purple:</b> ours (village staging)`;
+}
+
+function drawCulturalIcon(g, it, x, y, col) {
+  const grp = el('g', { style: 'cursor:pointer' }, g);
+  el('title', {}, grp).textContent = `${it.name} (${it.origin})`;
+  grp.onclick = () => selectItem(it.id, false, true);
+  if (it.id === 'S11-burial-ground') {
+    // Stacked fieldstone cairn + upright pine marker
+    el('path', { d: `M${x-4.2},${y+2.2} Q${x},${y-3.4} ${x+4.2},${y+2.2} Z`, fill: '#7a828c', stroke: col, 'stroke-width': 0.8 }, grp);
+    el('line', { x1: x-2.2, y1: y-2.4, x2: x-2.2, y2: y+1.2, stroke: '#d6b8ff', 'stroke-width': 0.7 }, grp);
+    el('line', { x1: x+2.2, y1: y-1.8, x2: x+2.2, y2: y+1.4, stroke: '#d6b8ff', 'stroke-width': 0.7 }, grp);
+  } else if (it.id === 'S11-bridge-shrine') {
+    // Roofed timber post-shrine silhouette
+    el('line', { x1: x, y1: y-1.2, x2: x, y2: y+3.0, stroke: col, 'stroke-width': 1.1 }, grp);
+    el('polygon', { points: `${x-3.5},${y-0.8} ${x},${y-4.2} ${x+3.5},${y-0.8}`, fill: '#183344', stroke: col, 'stroke-width': 0.85 }, grp);
+  } else if (it.id === 'S11-gathering-green') {
+    // Stone bonfire ring + warm flame + curved bench marks
+    el('circle', { cx: x, cy: y, r: 3.4, fill: '#2a221c', stroke: '#9aa5b1', 'stroke-width': 0.8, 'stroke-dasharray': '1.2,0.8' }, grp);
+    el('circle', { cx: x, cy: y, r: 1.5, fill: '#f59e0b' }, grp);
+  } else if (it.id === 'S11-birch-bench') {
+    // Golden birch crown + timber bench
+    el('circle', { cx: x, cy: y-1.8, r: 2.8, fill: '#d6a43e', 'fill-opacity': 0.9, stroke: '#0b1116', 'stroke-width': 0.5 }, grp);
+    el('rect', { x: x-2.8, y: y+1.2, width: 5.6, height: 1.5, fill: '#8b5e34', stroke: '#0b1116', 'stroke-width': 0.4 }, grp);
+  } else if (it.id === 'S11-carved-horns-signs') {
+    // Hanging painted trade sign
+    el('line', { x1: x-2.6, y1: y-2.4, x2: x+2.6, y2: y-2.4, stroke: col, 'stroke-width': 0.7 }, grp);
+    el('rect', { x: x-2.2, y: y-1.8, width: 4.4, height: 3.4, rx: 0.4, fill: '#6b2720', stroke: col, 'stroke-width': 0.65 }, grp);
+  } else if (it.id === 'S11-inn-hearth') {
+    // Warm hearth lantern glow
+    el('circle', { cx: x, cy: y, r: 4.2, fill: '#e8c468', 'fill-opacity': 0.25 }, grp);
+    el('rect', { x: x-1.9, y: y-2.4, width: 3.8, height: 4.8, rx: 0.6, fill: '#e8c468', stroke: '#0b1116', 'stroke-width': 0.65 }, grp);
+  } else if (it.id === 'S11-north-gate-custom' || it.id === 'S11-south-gate-watch') {
+    // Timber gate-post frame
+    el('path', { d: `M${x-2.6},${y+2.4} L${x-2.6},${y-2.2} L${x+2.6},${y-2.2} L${x+2.6},${y+2.4}`, fill: 'none', stroke: col, 'stroke-width': 1.0 }, grp);
+  } else {
+    el('circle', { cx: x, cy: y, r: 2.8, fill: col, stroke: '#0b1116', 'stroke-width': 0.7 }, grp);
+  }
 }
 
 function renderPins() {
@@ -331,12 +368,11 @@ function renderPins() {
     if (!it.at_m) return;
     const [x, y] = toSvg(it.at_m[0], it.at_m[1]);
     const col = ORIGIN_COL[it.origin] || '#e8c468';
-    const c = el('circle', { cx: x, cy: y, r: 2.9, fill: col, stroke: '#0b1116', 'stroke-width': 0.7, style: 'cursor:pointer' }, g);
-    el('title', {}, c).textContent = `${it.name} (${it.origin})`;
-    c.onclick = () => selectItem(it.id, false, true);
-    const short = it.name.split('—')[0].split('(')[0].trim().replace('Sleeping Giant Inn', 'Inn').replace("Gerdur's yard & mill porch", "Gerdur's").replace('Wayside timber shrine at the North Bridge', 'Bridge shrine').replace('Village moot & bonfire green behind the Inn', 'Moot green').replace('Burial bench', 'Burial').replace('Quiet birch bench overlooking the mill bend', 'Birch bench').replace('Crossed gable horns & painted wooden trade signs', 'Signs & horns').replace('Shared garden-gate rule & flower borders', 'Garden rule').replace('Forge threshold', 'Forge mark').replace('North Gate boundary custom & cart tally post', 'N Gate custom').replace('South Gate pine edge & wartime muster mark', 'S Gate').replace('Open: exact lore gods, grave law & song titles', '');
+    drawCulturalIcon(g, it, x, y, col);
+    const short = it.name.split('—')[0].split('(')[0].trim().replace('Sleeping Giant Inn', 'Inn').replace("Gerdur's yard & mill porch", "Gerdur's").replace('Wayside timber shrine at the North Bridge', 'Bridge shrine').replace('Village moot & bonfire green', 'Moot green').replace('Burial bench', 'Burial').replace('Quiet birch bench overlooking the mill bend', 'Birch bench').replace('Crossed gable horns & painted wooden trade signs', 'Signs & horns').replace('Shared garden-gate rule & flower borders', 'Garden rule').replace('Forge threshold', 'Forge mark').replace('North Gate boundary custom & cart tally post', 'N Gate custom').replace('South Gate pine edge & wartime muster mark', 'S Gate').replace('Open: exact lore gods, grave law & song titles', '');
     if (short) {
-      const lb = el('text', { x: x, y: y - 4.2, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': 2.8, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.75, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+      const ly = it.id === 'S11-north-gate-custom' ? y - 6.0 : (it.id === 'S11-bridge-shrine' ? y + 6.4 : y - 5.2);
+      const lb = el('text', { x: x, y: ly, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': 2.8, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.75, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
       lb.textContent = short;
     }
   });

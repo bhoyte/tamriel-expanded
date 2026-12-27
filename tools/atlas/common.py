@@ -34,7 +34,9 @@ SHEET_NAV = [
     ("S5", "S5 · Boundaries & Gates", "S5.html"),
     ("S6", "S6 · Shaping the Ground", "S6.html"),
     ("S7", "S7 · Buildings & Street", "S7.html"),
+    ("S8", "S8 · Services", "S8.html"),
     ("S9", "S9 · Goods & Stores", "S9.html"),
+    ("S10", "S10 · Day & Year", "S10.html"),
     ("S11", "S11 · Belief & Custom", "S11.html"),
     ("S13", "S13 · The Look", "S13.html"),
 ]
@@ -286,19 +288,19 @@ SHARED_CSS = """
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--txt);font-family:var(--sans);height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{background:#0d141b;border-bottom:1px solid var(--border);padding:7px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.sbadge{background:var(--gold);color:#14120b;font-weight:900;font-size:11.5px;padding:5px 8px;border-radius:4px;letter-spacing:.08em;flex-shrink:0}
-h1{font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;letter-spacing:.01em;white-space:nowrap}
-.sub{font-size:10.6px;color:var(--muted)}
+header{background:#0d141b;border-bottom:1px solid var(--border);padding:7px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:7px 10px;min-width:0;max-width:100%;flex-wrap:wrap;flex:1 1 auto}
+.sbadge{background:var(--gold);color:#14120b;font-weight:900;font-size:11px;padding:4px 8px;border-radius:4px;letter-spacing:.08em;flex-shrink:0}
+h1{font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;letter-spacing:.01em}
+.sub{font-size:10.3px;color:var(--muted)}
 .status-pill{display:inline-block;background:#262417;border:1px solid #967c35;color:var(--gold);font-size:9px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:7px;text-transform:uppercase;letter-spacing:.06em;vertical-align:middle}
 .status-pill.ok{background:#153124;border-color:#3c8c67;color:#8be3b5}
-.snav-wrap{display:flex;background:#0a0f14;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
-.snav{text-decoration:none;color:var(--muted);padding:4px 9px;font-size:10px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.snav-wrap{display:flex;flex-wrap:wrap;background:#0a0f14;border:1px solid var(--border);border-radius:6px;overflow:hidden;max-width:100%;min-width:0}
+.snav{text-decoration:none;color:var(--muted);padding:3.5px 7px;font-size:9.3px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .snav:hover{color:#fff;background:#16222e}
 .snav.active{background:#24384a;color:var(--gold)}
-.hcontrols{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.seg{display:flex;background:#0a0f14;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.hcontrols{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%;min-width:0}
+.seg{display:flex;flex-wrap:wrap;background:#0a0f14;border:1px solid var(--border);border-radius:6px;overflow:hidden;max-width:100%}
 .seg button{background:none;border:none;color:var(--muted);padding:5px 9px;font-size:10.2px;font-weight:600;cursor:pointer;white-space:nowrap}
 .seg button.active{background:#223446;color:var(--gold)}
 .vpbtn{background:#16222e;border:1px solid var(--border);color:#cfdce8;padding:4px 8px;border-radius:5px;font-size:10.2px;cursor:pointer;white-space:nowrap}

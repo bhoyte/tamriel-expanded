@@ -36,6 +36,8 @@ def build() -> None:
     kit = json.loads((DATA_DIR / "kit.json").read_text(encoding="utf-8"))
     st = json.loads((DATA_DIR / "street.json").read_text(encoding="utf-8"))
     g = json.loads((DATA_DIR / "grading.json").read_text(encoding="utf-8"))
+    bld = json.loads((DATA_DIR / "buildings.json").read_text(encoding="utf-8"))
+    bld_by_name = {b["name"]: b for b in bld["buildings"]}
     s3_yaml = yaml.safe_load((ATLAS_DIR / "draft/S3.yaml").read_text(encoding="utf-8"))
     s4_yaml = yaml.safe_load((ATLAS_DIR / "draft/S4.yaml").read_text(encoding="utf-8"))
     s5_yaml = yaml.safe_load((ATLAS_DIR / "draft/S5.yaml").read_text(encoding="utf-8"))
@@ -170,6 +172,17 @@ def build() -> None:
         for p in kit["parts"]
     ]
 
+    elevations_out = []
+    for ev in s7_yaml["elevations"]:
+        row = dict(ev)
+        src = bld_by_name.get(ev["id"])
+        if src:
+            if src.get("front_outline_m") is not None:
+                row["front_outline_m"] = src["front_outline_m"]
+            if src.get("end_outline_m") is not None:
+                row["end_outline_m"] = src["end_outline_m"]
+        elevations_out.append(row)
+
     payload = {
         "sheet": {
             "id": "S7",
@@ -192,7 +205,7 @@ def build() -> None:
         "s5_lines": s5_lines,
         "street_pts": street_pts,
         "items": s7_yaml["items"],
-        "elevations": s7_yaml["elevations"],
+        "elevations": elevations_out,
         "variation_matrix": s7_yaml["variation_matrix"],
         "overhang_wood": s7_yaml["overhang_wood"],
         "blender_list": s7_yaml["blender_list"],
@@ -294,7 +307,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S7</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Buildings, Parts &amp; Street <span class="status-pill">Drafted</span></h1>
+      <h1>Riverwood &middot; Buildings, Parts &amp; Street <span class="status-pill ok">Checked</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>
@@ -521,7 +534,7 @@ function buildStaticMap() {
   renderSight();
   renderCones();
   syncLayers();
-  document.getElementById('hudStatus').innerHTML = `<b>Gold:</b> known thatch (custom 42–45° gable) &middot; <b style="color:#38bdf8">Cyan:</b> known/work shingles &middot; <b style="color:#56c48a">Green:</b> new 48–50° shingles (fit tall gable)`;
+  document.getElementById('hudStatus').innerHTML = `<b>Gold:</b> known thatch (custom 42–45° roof ends) &middot; <b style="color:#38bdf8">Cyan:</b> known/work shingles &middot; <b style="color:#56c48a">Green:</b> new ~49.5° shingles (owned 49.4–49.5° roof ends)`;
 }
 
 function renderShapes() {

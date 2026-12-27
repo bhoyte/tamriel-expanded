@@ -16,10 +16,10 @@ items:
     name: Burial bench (cairns & plain wooden markers)
     category: death
     origin: ours
-    at_m: [828.0, -1432.0]
-    place_note: 15 m beyond NE kitchen gardens · dry, 0% rock, flood-free, 0.5 h winter sun
+    at_m: [868.0, -1344.0]
+    place_note: Quiet NE bench, 99 m from homes & gardens, 80 m from channels · 0.82 m fall/10 m, 0% rock, flood-free, 3.0 h winter sun
     shows_no_people: Stacked fieldstone cairns, weathered pine posts without carving, occasional dried yarrow or heather sprigs, bare turf mounds in snow.
-    job: Quiet grave plot on the dry northeast bench past the gardens, set downhill of the drinking-water reach and clear of every flood band.
+    job: Quiet grave plot on the dry northeast bench set 99 m clear of every home and garden bed and 80 m clear of every drainage channel, well above every flood band.
     why: Riverwood has no stone Hall of the Dead or priest. A poor timber village uses shallow turf mounds, low fieldstone cairns and simple split-pine markers that weather quietly back into grass.
     basis: design
     sources: [RW-LORE-005]
@@ -28,8 +28,8 @@ items:
     name: Wayside timber shrine at the North Bridge
     category: belief
     origin: real practice
-    at_m: [788.0, -1404.0]
-    place_note: Right beside North Gate Frame · dry, 0% rock, 1.8 h midwinter sun
+    at_m: [788.8, -1407.2]
+    place_note: 2.75 m clear of North Gate east post, 5.14 m off road · dry, 0% rock, 1.64 h midwinter sun
     shows_no_people: Weathered roofed post-shrine with small carved knot/bird symbol, smooth river pebbles laid on the sill, faded cloth ribbons, pine boughs tucked under the cap.
     job: Small wayside shrine beside the bridge head dedicated chiefly to Kyne (wind, sky and travellers' weather) and Mara (hearth and home) — quiet, weathered, un-gilded.
     why: Nords honour the Divines and Kyne especially in outdoor mountain valleys; poor villages historically kept modest timber wayside posts at road crossings. Any Talos token stays private or hidden during the 4E 201 civil war ban.
@@ -37,14 +37,14 @@ items:
     sources: [RW-LORE-005, RW-GAME-023]
 
   - id: S11-gathering-green
-    name: Village moot & bonfire green behind the Inn
+    name: Village moot & bonfire green (river flat)
     category: gathering
     origin: ours
-    at_m: [804.0, -1452.0]
-    place_note: Flat bench east of Inn & NH-4 · 0.30 m fall, 0% rock, flood-free
+    at_m: [729.6, -1466.1]
+    place_note: Open flat 29 m from burnable walls · 14 m across, 1.2 m fall, dry at +3 m, 4 m from path, close to water
     shows_no_people: Ring of blackened hearth stones in the turf, stacked split-log benches pulled back against the grass edge, flat trodden centre.
     job: Open meeting flat large enough for all 44 villagers when the Sleeping Giant Inn's common room is packed — used for storm-watch decisions, harvest/fencing notices, and midsummer or thaw fires.
-    why: The Inn seats travellers and regulars indoors, leaving no single roof large enough for the whole village at once. A level turf green right behind it costs zero timber and drains clean.
+    why: The Inn seats travellers and regulars indoors, leaving no single roof large enough for the whole village at once. Keeping the bonfire ring 29 m from every burnable wall and close to the river cuts ember risk while costing zero timber.
     basis: design
     sources: [RW-REC-044]
 
@@ -166,16 +166,16 @@ feasts:
     story: Marks the moment the frozen river lets logs roll again and the village stops burning winter reserves. Poor version — oat porridge, salted fish, leftover ale, no roasted ox.
   - name: Midsummer Bridge & Hearth Fire
     when: Late June (longest light)
-    where: Village Moot Green behind the Inn
+    where: Village Moot Green (river flat)
     origin: real practice
     marks_left: Blackened ring of a shared bonfire on flat turf, birch-branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
     story: One night when every household pauses garden weeding and hay hauling to share song, dried herbs and road news while the mountain valley glows past midnight.
   - name: Midwinter Hearth & Storm Watch
     when: Late December (shortest sun)
     where: Sleeping Giant Inn + private home hearths
-    origin: game
+    origin: ours
     marks_left: Shuttered glowing windows across all 12 occupied homes, tallow/oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, heavy snow cleared off thresholds.
-    story: Quietest, tightest season — fuel counts double, horses stay at the trough, and the village huddles indoors around stories and music to wait out the deep dark.
+    story: Quietest, tightest season — fuel counts double, horses stay at the trough, and the village huddles indoors around stories and music to wait out the deep dark. Tagged ours pending Elder Scrolls calendar verification (New Life, Harvest's End, etc.).
 
 songs:
   - title: Ballads of road, river & old Nords (Sven's repertoire)
@@ -231,3 +231,4 @@ needs_sources:
   - Verify primary northern-European rural sources for humble timber burial cairns (non-churchyard upland settlements) and wayside post-shrines.
   - Verify historic midsummer / first-thaw / midwinter village bonfire & pine-bough customs (Scandinavia / northern Britain).
   - Verify tally-stick credit and informal village elder dispute resolution before adding them to the claims ledger.
+  - Check Elder Scrolls calendar holidays (such as New Life and Harvest's End) before naming any game feast as canonical.

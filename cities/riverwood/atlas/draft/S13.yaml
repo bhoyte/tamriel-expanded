@@ -1,12 +1,12 @@
 # Riverwood Atlas · Sheet S13 — The Look (Materials, Colour, Plants & Seasons)
-# Drafted by gemini. Feeds Claude's Blender materials and Unreal lighting/weather pass.
+# Riverwood surface palette, wear, plants and seasonal light (2D look reference).
 # Rule R6: muted, desaturated timber/earth/thatch so forge glow, painted signs, lantern pools & river foam lead the eye.
 
 sheet: S13
 title: The look — materials, colour and plants
 status: drafted
 note: >-
-  Every material carries four hex swatches (new, weathered, wet, under snow), roughness guidance for Blender and Unreal,
+  Every material carries four hex swatches (new, weathered, wet, under snow), roughness guidance for look development,
   wear patterns and associated plants. Colours stay deliberately muted so warm forge light, painted signs, lit windows
   and bright river foam catch the viewer's eye in under 2.5 seconds.
 
