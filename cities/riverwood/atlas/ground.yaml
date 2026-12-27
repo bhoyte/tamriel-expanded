@@ -25,7 +25,7 @@ clamps:                            # Roots the cellar can't hold (S9 crop-unplac
   kg_per_m3: 600                   # Trial, loose roots
   size_m: [3.0, 1.6]               # Each heap, with its earth and drip trench
   off_garden_m: 1.0
-wear:                              # Trips a day come from S3 and S4. Widths are trials
+wear:                              # Trips a day come from S3 and S4. 8 a day is 2,900 a year (RW-HIST-097). Widths are trials
   beside_m: 1.0                    # Ways this close count as one
   faint_from: 2                    # Trodden grass
   bare_from: 8                     # No grass left
@@ -70,7 +70,7 @@ near:
   corral: straw                    # S5 FN-stable-corral and FN-cow-paddock
 trees:
   game_kinds: [treepineforest, vinemaple]
-  clear_m: {thatch: 12, building: 6, path: 2.0, garden: 6, channel: 2.5}   # Fire, falling limbs, shade and roots. Trials
+  clear_m: {thatch: 12, building: 6, path: 2.0, garden: 6, channel: 2.5}   # Fire, falling limbs, shade and roots. Trials. No source found for trees near thatch
   pine_gap_m: 5.5                  # Between trunks on the wooded slopes. The game's trees stand 2.75 times further apart here
   maple_gap_m: 14                  # Along the edge of the wood and the river bank
   crown_m: {pine: 2.6, maple: 2.2}

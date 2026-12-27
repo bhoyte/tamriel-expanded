@@ -95,7 +95,8 @@ answers:
     where: each home
     answer: Hearth light first, then split resinous pine burned in an iron clip. Lamp fat is short and unpaid for, so lamps are for the Inn, the forge and sickbeds. One lantern burns outdoors, at the Inn door.
     shows: Dark lanes, warm cracks round shutters, one lantern.
-    unsure: Splint lighting waits for Codex's source.
+    unsure: A splint is said to last about 20 minutes and to drop sparks, so it burns over the hearth stones or a dish of water. The dish is our idea.
+    sources: [RW-HIST-098]
   - id: SV-fire
     need: Fire
     where: each home

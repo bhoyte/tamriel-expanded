@@ -41,4 +41,6 @@ open:
   - {id: soil, what: "Whether the garden soil is any good", build: "Dark dug beds with dung on them", stops: false}
   - {id: books, what: "How the village pays its way. S9's trade falls short each year", build: "Nothing changes on the ground", stops: false}
   - {id: customs, what: "Which customs have a real parallel", build: "Only the marks S11 lists, called ours on screen", stops: false}
+  - {id: reed, what: "Where the thatch reed comes from. A year's patching needs up to 738 bundles, about a hectare of reed bed, and none is known here", build: "Cut bundles on the drying rack, and no reed bed in any view", stops: false}
+  - {id: hens, what: "What the hens eat in winter. S9 sets no feed aside for them", build: "The hen house in the cow pen, with scraps by its door", stops: false}
   - {id: parts, what: "How the owned building parts look up close", build: "Test on one house first, once 3D is allowed", stops: false}
