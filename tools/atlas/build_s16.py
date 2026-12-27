@@ -11,7 +11,10 @@ from __future__ import annotations
 import json
 import re
 
+import yaml
+
 from common import (  # noqa: E402
+    ATLAS_DIR,
     DATA_DIR,
     SHEETS_DIR,
     SHARED_CSS,
@@ -43,10 +46,13 @@ def _clean_obj(obj):
 
 def build() -> None:
     fit = json.loads((DATA_DIR / "fit.json").read_text(encoding="utf-8"))
+    sheets_meta = yaml.safe_load((ATLAS_DIR / "sheets.yaml").read_text(encoding="utf-8")).get("sheets", [])
+    s16_status = next((x.get("status", "drafted") for x in sheets_meta if x.get("id") == "S16"), "drafted")
     payload = _clean_obj(fit)
     payload["sheet"] = {
         "id": "S16",
         "title": "Does it all fit?",
+        "status": s16_status,
         "question": "Do all fifteen sheets agree on people, places, food, wood and words — and is anything left that would stop a builder?",
     }
 
@@ -194,7 +200,7 @@ function renderVerdict(){
   const vb = document.getElementById('verdictBox');
   vb.className = 'verdict ' + (yes ? 'yes' : 'no');
   const pill = document.getElementById('hdrPill');
-  pill.textContent = yes ? 'fits' : 'not yet';
+  pill.textContent = D.sheet.status || (yes ? 'fits' : 'not yet');
   pill.className = 'status-pill' + (yes ? ' ok' : '');
   document.getElementById('hdrQ').textContent = D.sheet.question;
 

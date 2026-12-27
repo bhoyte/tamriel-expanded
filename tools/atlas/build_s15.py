@@ -148,7 +148,7 @@ def build() -> None:
         "sheet": {
             "id": "S15",
             "title": "The shots, drawn",
-            "status": "ready",
+            "status": "drafted",
             "question": "What does each of the seven views show, and what does it teach that you would miss in the game?",
             "note": _clean_prose(shots_data.get("note", "")),
         },
@@ -226,10 +226,11 @@ __SHARED_CSS__
 .pic-head b{color:var(--gold)}
 .pic-box{position:relative;width:100%;aspect-ratio:16/9;background:#05080c;overflow:hidden}
 .pic-box img{width:100%;height:100%;display:block;object-fit:cover}
-.pic-box svg.overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pin-hit{cursor:pointer}
-.pin-hit.hi circle.pin-bg{fill:#e8c468;stroke:#0b1116}
-.pin-hit.hi text.pin-tx{fill:#14120b}
+.pic-box svg.overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cut-badge{position:absolute;top:8px;z-index:3;font-size:12px;font-weight:800;padding:3px 8px;border-radius:5px;border:1.5px solid var(--gold);background:rgba(14,22,30,0.92);color:#e8c468;white-space:nowrap;pointer-events:none}
+.cut-badge.warn{border-color:#eb7260;background:rgba(92,31,26,0.94);color:#ffc6bd}
+.pic-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:rgba(11,17,22,0.90);border:2.2px solid #e8c468;color:#e8c468;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4;padding:0;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+.pic-pin.hi{background:#e8c468;color:#14120b;border-color:#0b1116;transform:translate(-50%,-50%) scale(1.14)}
 
 .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
 .ov-card{background:#0d141b;border:1px solid var(--border);border-radius:7px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
@@ -263,6 +264,15 @@ svg#miniMap{width:100%;height:210px;display:block}
 .toggle-btn.on{background:#2d2614;border-color:var(--gold);color:var(--gold)}
 .toggle-btn:hover{border-color:var(--gold)}
 
+@media (max-width: 700px){
+  .workspace > .center,.workspace > main.center{display:contents!important}
+  .stage{order:1!important;padding:8px!important;overflow:visible!important}
+  .workspace > aside.right{order:2!important}
+  .workspace > aside.left{order:3!important}
+  .bottom{order:4!important}
+  .pic-pin{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:14px!important;padding:0!important}
+  .cut-badge{font-size:13px!important;padding:3px 8px!important}
+}
 @media (max-width: 900px){
   body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
   header{padding:8px 10px}
@@ -284,7 +294,7 @@ svg#miniMap{width:100%;height:210px;display:block}
   <div class="brand">
     <span class="sbadge">S15</span>
     <div>
-      <h1>The shots, drawn <span class="status-pill">ready</span></h1>
+      <h1>The shots, drawn <span class="status-pill">drafted</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
     __SHEET_NAV__
@@ -420,7 +430,7 @@ function renderSidebar(){
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
 }
 
-function buildOverlaySvg(sh, seasonLabel){
+function buildOverlaySvg(sh){
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 1280 720');
   svg.setAttribute('class', 'overlay');
@@ -433,40 +443,45 @@ function buildOverlaySvg(sh, seasonLabel){
     el('rect', { x: x2.toFixed(1), y: 0, width: Math.max(0, 1280 - x2).toFixed(1), height: 720, fill: 'rgba(6,10,15,0.56)' }, svg);
     el('line', { x1: x1.toFixed(1), y1: 0, x2: x1.toFixed(1), y2: 720, stroke: '#e8c468', 'stroke-width': 3, 'stroke-dasharray': '12,8' }, svg);
     el('line', { x1: x2.toFixed(1), y1: 0, x2: x2.toFixed(1), y2: 720, stroke: '#e8c468', 'stroke-width': 3, 'stroke-dasharray': '12,8' }, svg);
-    const keepPct = Math.round((sh.upright.keeps_least ?? 0) * 100);
-    const warn = (sh.upright.keeps_least ?? 1) < (sh.upright_least ?? D.need.upright ?? 0.6);
-    const bx = Math.min(1280 - 156, Math.max(8, x1 + 10));
-    el('rect', { x: bx.toFixed(1), y: 12, width: 148, height: 28, rx: 5, fill: warn ? 'rgba(92,31,26,0.92)' : 'rgba(14,22,30,0.9)', stroke: warn ? '#eb7260' : '#e8c468', 'stroke-width': 1.5 }, svg);
-    const tx = el('text', { x: (bx + 74).toFixed(1), y: 31, 'text-anchor': 'middle', fill: warn ? '#ffc6bd' : '#e8c468', 'font-size': 15, 'font-weight': 800, 'font-family': 'Segoe UI, sans-serif' }, svg);
-    tx.textContent = `9:16 keeps ${keepPct}%`;
-  }
-
-  if (state.showPins && sh.pins && sh.pins.length) {
-    sh.notice.forEach((nText, i) => {
-      const pt = sh.pins[i];
-      if (!pt) return;
-      const cx = (pt[0] / 100) * 1280;
-      const cy = (pt[1] / 100) * 720;
-      const g = el('g', { class: `pin-hit ${state.hiPin === i ? 'hi' : ''}`, 'data-pin': i }, svg);
-      el('title', {}, g).textContent = `${i + 1}. ${nText}`;
-      el('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: state.hiPin === i ? 24 : 20, fill: 'rgba(11,17,22,0.88)', stroke: '#e8c468', 'stroke-width': 3.2, class: 'pin-bg' }, g);
-      const t = el('text', { x: cx.toFixed(1), y: (cy + 7).toFixed(1), 'text-anchor': 'middle', fill: '#e8c468', 'font-size': 21, 'font-weight': 900, 'font-family': 'Segoe UI, sans-serif', class: 'pin-tx' }, g);
-      t.textContent = String(i + 1);
-      g.onmouseenter = () => highlightPin(i);
-      g.onmouseleave = () => highlightPin(-1);
-      g.onclick = () => highlightPin(state.hiPin === i ? -1 : i);
-    });
   }
   return svg;
 }
 
+function appendHtmlOverlays(box, sh){
+  if (state.showUpright && sh.upright && typeof sh.upright.left === 'number' && typeof sh.upright.wide === 'number') {
+    const keepPct = Math.round((sh.upright.keeps_least ?? 0) * 100);
+    const warn = (sh.upright.keeps_least ?? 1) < (sh.upright_least ?? D.need.upright ?? 0.6);
+    const badge = document.createElement('div');
+    badge.className = 'cut-badge' + (warn ? ' warn' : '');
+    const leftPct = Math.min(62, Math.max(2, sh.upright.left * 100 + 1));
+    badge.style.left = leftPct.toFixed(1) + '%';
+    badge.textContent = `9:16 keeps ${keepPct}%`;
+    box.appendChild(badge);
+  }
+  if (state.showPins && sh.pins && sh.pins.length) {
+    sh.notice.forEach((nText, i) => {
+      const pt = sh.pins[i];
+      if (!pt) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pic-pin ${state.hiPin === i ? 'hi' : ''}`;
+      btn.setAttribute('data-pin', i);
+      btn.style.left = pt[0] + '%';
+      btn.style.top = pt[1] + '%';
+      btn.title = `${i + 1}. ${nText}`;
+      btn.textContent = String(i + 1);
+      btn.onmouseenter = () => highlightPin(i);
+      btn.onmouseleave = () => highlightPin(-1);
+      btn.onclick = () => highlightPin(state.hiPin === i ? -1 : i);
+      box.appendChild(btn);
+    });
+  }
+}
+
 function highlightPin(idx){
   state.hiPin = idx;
-  document.querySelectorAll('.pin-hit').forEach(g => {
-    const on = Number(g.getAttribute('data-pin')) === idx;
-    g.classList.toggle('hi', on);
-    const c = g.querySelector('circle.pin-bg');
-    if (c) c.setAttribute('r', on ? '24' : '20');
+  document.querySelectorAll('.pic-pin').forEach(p => {
+    p.classList.toggle('hi', Number(p.getAttribute('data-pin')) === idx);
   });
   document.querySelectorAll('.nrow').forEach(r => r.classList.toggle('hi', Number(r.dataset.pin) === idx));
 }
@@ -538,7 +553,8 @@ function renderStage(){
     img.src = sh.pictures[se];
     img.alt = `${sh.id} ${sh.name} — ${se}`;
     box.appendChild(img);
-    box.appendChild(buildOverlaySvg(sh, se));
+    box.appendChild(buildOverlaySvg(sh));
+    appendHtmlOverlays(box, sh);
     frame.appendChild(box);
     picGrid.appendChild(frame);
   });

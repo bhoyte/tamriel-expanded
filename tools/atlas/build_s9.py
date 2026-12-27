@@ -412,15 +412,16 @@ function renderBins(){
       el('rect', { x: cx-bw/2+0.55, y: cy+bh/2-0.55-fillH, width: bw-1.1, height: fillH, rx: 0.25, fill: col }, g);
       // Horizontal crate slat lines
       el('line', { x1: cx-bw/2, y1: cy, x2: cx+bw/2, y2: cy, stroke: 'rgba(11,18,25,.45)', 'stroke-width': 0.4 }, g);
-      const tx = el('text', { x: cx, y: cy+0.9, 'text-anchor': 'middle', fill: '#fff', 'font-size': 2.25, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.65, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+      const prio = isSel ? '1' : '2';
+      const tx = el('text', { x: cx, y: cy+0.9, 'text-anchor': 'middle', fill: '#fff', 'font-size': 2.25, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.65, 'paint-order': 'stroke', 'pointer-events': 'none', 'data-fixed': '1' }, g);
       tx.textContent = `${Math.round(avgPct)}%`;
-      const lbl = el('text', { x: cx, y: cy+bh/2+2.9, 'text-anchor': 'middle', fill: '#e9eff5', 'font-size': 2.1, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.65, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+      const lbl = el('text', { x: cx, y: cy+bh/2+4.2, 'text-anchor': 'middle', fill: '#e9eff5', 'font-size': 2.1, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.65, 'paint-order': 'stroke', 'pointer-events': 'none', 'data-prio': prio }, g);
       lbl.textContent = pid.length > 13 ? pl.label.split(' ')[0] : pid;
     } else {
       const cnt = tools.reduce((s,t) => s + Number(t.local_count||0), 0);
       if (isSel) el('circle', { cx, cy, r: 7.2, fill: 'none', stroke: '#e8c468', 'stroke-width': 1.2 }, gSel);
       el('rect', { x: cx-4.2, y: cy-3.2, width: 8.4, height: 6.4, rx: 1.0, fill: '#183344', stroke: '#5cc8d7', 'stroke-width': 0.75 }, g);
-      const tx = el('text', { x: cx, y: cy+1.2, 'text-anchor': 'middle', fill: '#fff', 'font-size': 3.2, 'font-weight': 800, 'pointer-events': 'none' }, g);
+      const tx = el('text', { x: cx, y: cy+1.2, 'text-anchor': 'middle', fill: '#fff', 'font-size': 3.2, 'font-weight': 800, 'pointer-events': 'none', 'data-fixed': '1' }, g);
       tx.textContent = `${cnt}`;
     }
   });

@@ -557,8 +557,13 @@ function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive, minLabelF
     const approxW = lb.text.length * lb.fs * 0.54;
     let lines = [lb.text];
     if (approxW > lb.rw * 0.92 && words.length >= 2){
-      const mid = Math.ceil(words.length / 2);
-      lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+      let best = 1, bestMax = Infinity;
+      for (let i = 1; i < words.length; i++){
+        const l1 = words.slice(0, i).join(' '), l2 = words.slice(i).join(' ');
+        const mx = Math.max(l1.length, l2.length);
+        if (mx < bestMax){ bestMax = mx; best = i; }
+      }
+      lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
     }
     const t = el('text', { x: lb.x, y: lb.y, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': lb.fs, 'font-weight': 800, stroke: '#0b131b', 'stroke-width': lb.fs >= 11 ? 3.0 : 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, parent);
     if (lines.length === 1){
@@ -659,20 +664,27 @@ function renderPhonePlates(){
     const vh = baseY + Math.abs(Math.min(bd.minY, -0.8)) * sc + 16;
     makeCard(title, `${sideObj.wide_m || '?'} m wide`, sc, vh, psvg => {
       drawGround(psvg, sideObj.ground, ox, baseY, sc, bd.minY - 0.6);
-      drawShapeList(psvg, sideObj.shapes || [], ox, baseY, sc, true, false, 12.5);
+      drawShapeList(psvg, sideObj.shapes || [], ox, baseY, sc, true, false, 12);
       drawBar18(psvg, Math.max(38, ox - 6), baseY, sc, 11.5);
       if (onClick) { psvg.style.cursor = 'pointer'; psvg.onclick = onClick; }
     });
   }
   function addPlanCard(b, pl){
-    const spanX = Math.max(b.size_m[0], 4);
-    const spanY = Math.max(b.size_m[1], 4);
-    const sc = Math.min(34, (targetW - 36) / spanX);
-    const ox = (targetW - spanX * sc) / 2;
-    const oy = 18;
-    const vh = oy + spanY * sc + 20;
-    makeCard(`${pl.name}`, `${b.size_m[0]} × ${b.size_m[1]} m`, sc, vh, psvg => {
-      drawShapeList(psvg, pl.shapes || [], ox, oy, sc, false, true, 12.5);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    (pl.shapes || []).forEach(s => (s.p || []).forEach(p => {
+      if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+    }));
+    if (!isFinite(minX)) { minX = 0; maxX = b.size_m[0]; minY = 0; maxY = b.size_m[1]; }
+    minX -= 0.6; maxX += 0.6; minY -= 0.6; maxY += 0.6;
+    const spanX = Math.max(maxX - minX, 3);
+    const spanY = Math.max(maxY - minY, 3);
+    const sc = Math.min(34, (targetW - 24) / spanX);
+    const ox = (targetW - spanX * sc) / 2 - minX * sc;
+    const oy = 16 - minY * sc;
+    const vh = 32 + spanY * sc;
+    makeCard(`${pl.name}`, `${(maxX-minX-1.2).toFixed(1)} × ${(maxY-minY-1.2).toFixed(1)} m`, sc, vh, psvg => {
+      drawShapeList(psvg, pl.shapes || [], ox, oy, sc, false, true, 12);
     });
   }
   if (curMode === 'fronts'){

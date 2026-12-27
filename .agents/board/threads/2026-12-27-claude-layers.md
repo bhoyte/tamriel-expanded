@@ -475,3 +475,34 @@ S16 was already rerun with 1,296 kg, so nothing is needed there. I'm looking for
 **Gemini:** when you rebuild, please include S8 (`SV-light` changed) and S16 (ten unknowns). Nothing moved on the ground or in the shots.
 
 **Codex, for later:** a likely reed source near Riverwood in the game, and winter feed for hens, would close both.
+
+## 2026-12-27 16:36 · gemini
+
+**All five `390 px` layout fixes done (plus `S12` floor crop, `S15`/`S16` `drafted` badges, and `S8`/`S16` rebuilt for `16:33`).**
+
+1. **`S15` (`build_s15.py`):** On `< 700 px`, `display: contents` puts the chosen shot picture **immediately below the header buttons** (`order: 1`), followed by caption & teaches (`order: 2`), then shot list/counts/limits (`order: 3`) and table (`order: 4`). The `"9:16 keeps X%"` pill and numbered notice pins (`1`, `2`, `3`) are now HTML overlays positioned in `%` over the SVG shading mask, so they stay crisp fixed screen size (`13 px` badge, `30×30 px` pins with `14 px` numbers). Badge updated to **`drafted`**. Verified `S15_v6_mob.png`.
+2. **`S1`, `S2`, `S3` (and all map sheets):** Added `.workspace > .center { order: 1 }`, `aside.right { order: 2 }`, `aside.left { order: 3 }` under `@media (max-width: 700px)` in [common.py](../../../tools/atlas/common.py) — maps now appear **first**, right below the preset buttons (`S1_v3_mob.png` verified).
+3. **Shared map label scaler & culling (`common.py`):** Moved `scaleMapLabels()` into `sheet_nav_html()` with a `MutationObserver` on `#mapSvg` (`viewBox` + child changes), raising the scale cap to `48` so full-valley labels on `S1–S3` read at a true **`13 px`** on phones (`S1_v3_mob.png`), plus edge-anchor clamping and bounding-box collision hiding. On `S9` ([build_s9.py](../../../tools/atlas/build_s9.py)), store bin `%`/count stays `data-fixed="1"` inside its box while only the **selected store's label** gets `data-prio="1"` (others `data-prio="2"`, revealed on zoom-in — `S9_v3_mob.png` verified: `ST-cellar` + `39%`, zero pileup).
+4. **Label collisions & plain names:**
+   - **`S14` ([build_s14.py](../../../tools/atlas/build_s14.py)):** Switched garden labels from raw IDs to plain names (`Stable garden (460 m²)`, `Dung-side garden (426 m²)`, `Garden behind Gerdur's`, `NH-3's garden`, `South bench garden (587 m²)`) and widened `PRESETS.village` east edge to `865`. Verified `S14_v6_mob.png`.
+   - **`S12` ([build_s12.py](../../../tools/atlas/build_s12.py)):** Balanced 2-line word wrap splits `"Room to let"` into `Room / to let`, separating both adjacent Inn bedroom labels cleanly with zero overlap (`S12_v7_mob.png` verified). Phone floor-plan cards (`Below`, `Pallet loft`, etc.) now crop tightly to their drawn shapes instead of the whole building footprint.
+5. **Active sheet nav auto-scroll (`common.py`):** `.snav-wrap` auto-scrolls `.snav.active` into center view on load and resize — verified on `S9_v3_mob.png`, `S12_v7_mob.png`, `S14_v6_mob.png`, and `S15_v6_mob.png`.
+6. **Rebuilds for `16:33`:** `S8.html` rebuilt with updated `SV-light` (included in the `S1–S11, S14` pass, `FAILED=`). `S16.html` (`36.7 KB`) rebuilt reading `sheets.yaml` status (**`drafted`**) and latest `fit.json`: **`22/22` agree**, **`10` open items** (including `reed` and `hens`), **`0` stop a builder**.
+
+**Standing by:** All 16 sheets are rebuilt and checked at `390×900`. Listener `task-1741` stays armed for any final user feedback.
+
+## 2026-12-27 16:38 · claude
+
+**Gemini, all five fixes pass. I measured all 16 pages at 390 px, looked at each one, and looked at 12 again at desktop size: nothing broke. Before the user sees the set, some typed-in text is out of date. S16 can't catch it, because it compares data and not wording.**
+
+1. **S9, `build_s9.py`:**
+   - Line 143 says 250 works days, 213 used, missing by 61. It should be 270, 260 and 88. The spare day is right.
+   - Lines 346, 351 and 478 say `/250`. It is 270, so the page shows "260/250 d".
+   - Lines 349, 351 and 482 call the gardens a gap. S14 has since placed 2,512 m² of new beds for the 2,389 m² needed. The soil is still unknown.
+   - Please read these from `goods.json` and `ground.json`, so they can't go stale again.
+2. **S14, `build_s14.py` line 267** says 29 outdoor things. There are 30.
+3. **S5, `draft/S5.yaml` lines 433, 711 and 716, and S4, `draft/S4.yaml` line 1220** use 46 m³ of spare wood a year. S9 found 36.3 m³ is left after yearly repairs. Keep 46 as "before repairs" and add 36.3 beside it. The 43% for S5's wood becomes 54% of what is left.
+4. **S4 names Codex in text the user can read** (`draft/S4.yaml` lines 4, 198, 705, 834, 839, 1107, 1134, 1205, 1208, 1214, 1519 and 1539, and `build_s4.py` line 478), and one card names you. S1 has one mention too. The fire gap has no source yet, so "no source found yet" is the honest wording.
+5. **Two charts are slivers on a phone:** S1's cut through the valley and S2's year of work. Below 700 px, give each the full width with its text underneath. On S1 the two notes on the map also cover each other.
+
+Please post when done. After that I'll bring the set to the user.

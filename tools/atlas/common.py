@@ -51,7 +51,102 @@ def sheet_nav_html(active_id: str) -> str:
     for sid, label, href in SHEET_NAV:
         cls = "snav active" if sid == active_id else "snav"
         links.append(f'<a class="{cls}" href="{href}">{label}</a>')
-    return '<nav class="snav-wrap" title="Switch atlas sheet">' + "".join(links) + "</nav>"
+    enable_map_labels = "false" if active_id == "S12" else "true"
+    helper_js = f"""<script>(function(){{
+try{{
+  function scrollNav(){{
+    var w=document.querySelector('.snav-wrap'), a=w&&w.querySelector('.snav.active');
+    if(!w||!a) return;
+    w.scrollLeft=Math.max(0, a.offsetLeft - Math.max(8, (w.clientWidth - a.offsetWidth)/2));
+  }}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scrollNav);
+  else scrollNav();
+  window.addEventListener('load', scrollNav);
+  window.addEventListener('resize', scrollNav);
+  if({enable_map_labels} && typeof MutationObserver!=='undefined'){{
+    var busy=false, raf=null;
+    function scaleMapLabels(){{
+      if(busy) return;
+      var svg=document.getElementById('mapSvg'), mw=document.getElementById('mapWrap');
+      if(!svg||!mw) return;
+      var vbStr=svg.getAttribute('viewBox');
+      if(!vbStr) return;
+      var vb=vbStr.trim().split(/[\\s,]+/).map(Number);
+      if(vb.length!==4||!vb[2]||!isFinite(vb[2])) return;
+      var rect=mw.getBoundingClientRect();
+      var rw=rect.width||window.innerWidth||900, rh=rect.height||500;
+      var pxPerU=rw/vb[2];
+      var targetPx=(window.innerWidth&&window.innerWidth<=700)?13:11.5;
+      var fs=Math.max(1.8, Math.min(48, targetPx/Math.max(pxPerU, 0.15)));
+      var sw=fs*0.28;
+      busy=true;
+      try{{
+        var texts=Array.prototype.slice.call(svg.querySelectorAll('text'));
+        var selG=document.getElementById('ly-sel');
+        var items=texts.filter(function(t){{ return t.getAttribute('data-fixed')!=='1'; }}).map(function(t, idx){{
+          var p=t.getAttribute('data-prio');
+          var inSel=selG&&selG.contains(t);
+          var prio=(inSel||p==='1')?0:(p==='2'?2:1);
+          return {{t:t, prio:prio, idx:idx}};
+        }});
+        items.sort(function(a,b){{ return a.prio-b.prio || a.idx-b.idx; }});
+        var placed=[];
+        items.forEach(function(it){{
+          var t=it.t;
+          if(!t.getAttribute('data-orig-anchor')) t.setAttribute('data-orig-anchor', t.getAttribute('text-anchor')||'start');
+          var orig=t.getAttribute('data-orig-anchor');
+          t.setAttribute('font-size', fs.toFixed(2));
+          if(t.getAttribute('stroke')) t.setAttribute('stroke-width', sw.toFixed(2));
+          var x=parseFloat(t.getAttribute('x')), y=parseFloat(t.getAttribute('y'));
+          if(!isFinite(x)||!isFinite(y)){{ t.style.display=''; return; }}
+          var sx=(x-vb[0])*pxPerU, sy=(y-vb[1])*pxPerU;
+          if(sx<-40||sx>rw+40||sy<-20||sy>rh+20){{ t.style.display='none'; return; }}
+          if(it.prio===2 && pxPerU<3.5){{ t.style.display='none'; return; }}
+          var txt=(t.textContent||'').trim();
+          var tw=Math.max(24, txt.length*targetPx*0.56);
+          var th=targetPx*1.25;
+          var anc=orig;
+          if(orig==='middle'){{
+            if(sx+tw/2>rw-6) anc='end';
+            else if(sx-tw/2<6) anc='start';
+          }}
+          t.setAttribute('text-anchor', anc);
+          var bx0=anc==='end'?sx-tw:(anc==='middle'?sx-tw/2:sx);
+          var bx1=bx0+tw, by0=sy-th*0.8, by1=sy+th*0.25;
+          var hit=false;
+          if(it.prio>0){{
+            for(var i=0;i<placed.length;i++){{
+              var q=placed[i];
+              if(!(bx1+3<q[0]||bx0-3>q[2]||by1+2<q[1]||by0-2>q[3])){{ hit=true; break; }}
+            }}
+          }}
+          if(hit){{ t.style.display='none'; }}
+          else{{ t.style.display=''; placed.push([bx0,by0,bx1,by1]); }}
+        }});
+      }} finally {{ busy=false; }}
+    }}
+    function sched(){{ if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(scaleMapLabels); }}
+    function wire(){{
+      var svg=document.getElementById('mapSvg');
+      if(!svg) return;
+      var obs=new MutationObserver(function(muts){{
+        if(busy) return;
+        for(var i=0;i<muts.length;i++){{
+          var m=muts[i];
+          if(m.type==='childList' || (m.type==='attributes'&&m.attributeName==='viewBox')){{ sched(); return; }}
+        }}
+      }});
+      obs.observe(svg, {{attributes:true, attributeFilter:['viewBox'], childList:true, subtree:true}});
+      setTimeout(scaleMapLabels, 80);
+      setTimeout(scaleMapLabels, 300);
+      window.addEventListener('resize', sched);
+    }}
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wire);
+    else wire();
+  }}
+}}catch(e){{}}
+}})();</script>"""
+    return '<nav class="snav-wrap" title="Switch atlas sheet">' + "".join(links) + "</nav>" + helper_js
 
 
 def png_b64(arr: np.ndarray, mode: str = "RGBA") -> str:
@@ -386,6 +481,9 @@ td{padding:4px 6px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
   h1{font-size:20px!important;line-height:1.25!important}
   h2{font-size:18px!important;line-height:1.25!important}
   .workspace{display:flex!important;flex-direction:column!important;overflow:visible!important;min-height:0!important}
+  .workspace > .center,.workspace > main.center{order:1!important}
+  .workspace > aside.right{order:2!important}
+  .workspace > aside.left{order:3!important}
   aside,aside.right{width:100%!important;max-width:100%!important;border-right:none!important;border-left:none!important;border-bottom:1px solid var(--border)!important;overflow:visible!important;padding:12px!important}
   .center{overflow:visible!important;width:100%!important}
   .mapwrap{min-height:320px!important;height:52vh!important}

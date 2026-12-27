@@ -302,9 +302,9 @@ const ptsStr = pts => pts.map(p => { const [x,y] = toSvg(p[0], p[1]); return `${
 
 let view = { x: 0, y: 0, w: 300, h: 220 };
 const PRESETS = {
-  village: [615, 845, -1615, -1385],
-  gardens: [690, 845, -1620, -1495],
-  east:    [785, 845, -1555, -1495],
+  village: [615, 865, -1615, -1385],
+  gardens: [690, 865, -1620, -1495],
+  east:    [785, 865, -1555, -1495],
   south:   [690, 765, -1625, -1555],
 };
 function setPreset(name){
@@ -316,17 +316,6 @@ function setPreset(name){
   let vw = pw, vh = pw/ar; if (vh < ph) { vh = ph; vw = ph*ar; }
   view = { x: scx-vw/2, y: scy-vh/2, w: vw, h: vh }; applyView();
 }
-function updateMapLabelSizes(){
-  const rect = document.getElementById('mapWrap').getBoundingClientRect();
-  const pxPerM = rect.width ? rect.width/view.w : 2;
-  const targetPx = (window.innerWidth && window.innerWidth <= 700) ? 13 : 11.5;
-  const fs = Math.max(1.8, Math.min(18, targetPx / Math.max(pxPerM, 0.25)));
-  const sw = fs * 0.28;
-  svg.querySelectorAll('text').forEach(t => {
-    t.setAttribute('font-size', fs.toFixed(2));
-    if (t.getAttribute('stroke')) t.setAttribute('stroke-width', sw.toFixed(2));
-  });
-}
 function applyView(){
   svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
   const rect = document.getElementById('mapWrap').getBoundingClientRect();
@@ -334,7 +323,6 @@ function applyView(){
   const nice = [5,10,20,25,50,100].find(m => m*pxPerM >= 55) || 100;
   document.getElementById('scaleBar').style.width = `${Math.round(nice*pxPerM)}px`;
   document.getElementById('scaleLabel').textContent = `${nice} m`;
-  updateMapLabelSizes();
 }
 
 const LAYERS = [
@@ -394,7 +382,7 @@ function buildMap(){
       const cy = gd.line_m.reduce((s,p)=>s+p[1],0)/gd.line_m.length;
       const [sx,sy] = toSvg(cx, cy);
       const t = el('text', { x: sx, y: sy, 'text-anchor': 'middle', fill: '#d2f7c5', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, gG);
-      t.textContent = `${gd.id} (${gd.area_m2} m²)`;
+      t.textContent = `${gd.name} (${gd.area_m2} m²)`;
     }
   });
   D.clamps.forEach(cl => {
@@ -442,7 +430,6 @@ function buildMap(){
   gLayers = { gardens: gG, things: gTh, trees: gT, felled: gF, bldgs: gB };
   syncLayers();
   document.getElementById('hudStatus').innerHTML = `<b>0.5 m painted ground</b> &middot; Toggle trees off to inspect every garden bed &amp; yard surface`;
-  updateMapLabelSizes();
 }
 
 function syncLayers(){
