@@ -86,13 +86,13 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 [Building language](language.md), [where the thatch comes from](../food.md#where-would-the-thatch-come-from), RW-HIST-067, RW-HIST-068, RW-GAME-017, RW-GAME-018, RW-HIST-064, RW-HIST-065. Village shapes: RW-HIST-004 to 006. New plots tried so far: [field study](../fieldwork.md), RW-REC-027.
 
-**House size and spacing: leads to check before S4 starts.** The user wants historical evidence considered here. Another Claude session collected these on 23 December 2026. They are not in the claims ledger, so don't cite them on a sheet yet.
+**House size and spacing checked 27 December 2026.** Keep layout B and the six shingled homes. Three different measurements matter here.
 
-- *Wharram Percy, England:* house plots side by side along a track, about 20 m wide in one row and 18.5 m on average in another ([survey report, p. 55](https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1893-1/dissemination/pdf/englishh2-344817_1.pdf)).
-- *Bjärred, Skåne, 9th century:* one farmhouse of 21 × 6.5 m, for perhaps 7 to 10 people and probably some animals ([Swedish History Museum](https://historiska.se/en/explore-history/history-hub/the-viking-age-farm-in-myth-and-reality/)).
-- *Havrå, Norway:* eight farms with their houses built close together. No distances given ([museum](https://muho.no/havra/en/about-us)).
-- *Ideas to test, not findings:* our 35 to 52 m gaps are about two such plots wide, so new homes and yards could fill some of them without moving every known house. Try plots about 20 m wide, since our 12 × 18 m trial may be too narrow. A 10 m house may be short if animals or a workshop share the roof.
-- *Still missing:* house sizes from a wider survey, measured gaps between Nordic farm buildings, and rules for spacing against fire. Three sites are not an average.
+- **Plot frontage.** The [Wharram Percy survey](https://historicengland.org.uk/research/results/reports/6454/WharramPercyDesertedMedievalVillageNorthYorkshire_ArchaeologicalInvestigationandSurvey_SurveyReport) supports about 20 m across the southern plots and an 18.5 m average farther north (RW-HIST-086). The earlier page 55 citation missed the passages on printed pages 56 and 58. The authors leave the continuation of the pattern through Toft 10 uncertain. One 20 m side is plausible. We have no support here for a standard depth of 25 m. In [plots.yaml](plots.yaml) the 25 × 20 m rectangle tests the ground around a house. At least half must be useful. It does not grant each family a separate 500 m² yard.
+- **House shape.** The [Bjärred house](https://historiska.se/en/explore-history/history-hub/the-viking-age-farm-in-myth-and-reality/) measured 21 × 6.5 m. Seven to ten people and livestock are estimates (RW-HIST-087). At 12.6 × 9.3 m, Sven's footprint is 117 m² against 137 m² at Bjärred, but much shorter and broader. Small lengths occur at Strøby Toftegård. Our width exceeds the 6–8 m in the limited Uppåkra sample (RW-HIST-089, 090). Use the game house as the model and show the separate stable. Neither comparison fixes household size.
+- **Distance between buildings.** [Havrå](https://muho.no/havra/en/about-us) confirms eight holdings in a close cluster (RW-HIST-088). The sources give no measured wall gap. The 4 m trial comes from the game pattern (RW-GAME-018). Sweden’s 1734 law and Uppsala's 1820 rules favour separation against fire. The latter gives a number for new smithies and bathhouses only (RW-HIST-091).
+
+**NH-4 and the inn.** [S4](draft/S4.yaml) and [the infill check](../../../pipeline/cities/riverwood/atlas/data/infill.json) report 5.8 m using sampled wall edges. The shortest distance on the drawn polygons is about 5.71 m, from the inn's eastern corner to the long wall of NH-4. Call it “just under six metres between walls”. Roof projections, sparks and wind remain untested. Keep the passage clear of stored hay and logs and check the eaves in the build. The shingle choice stands. Neither the spacing nor the roof change establishes fire safety.
 
 ## S5 · Boundaries and gates
 
@@ -100,7 +100,17 @@ RW-GAME-016 and [crossing](../crossing.md). **What the game says (25 December 20
 
 **What the land says:** really closing the valley takes about 180 m of wall, or 375 m when the river freezes. The three gate lines can be walked round (RW-REC-046).
 
-**Still missing:** how real villages of this size marked their edge, kept animals in and out of crops, watched for trouble and fought fire. Codex has been asked.
+**What a boundary does depends on what crosses it.** These are historical comparisons. Riverwood's arrangements are our reconstruction.
+
+| Question | Evidence | Use on S5 |
+| --- | --- | --- |
+| Where is the edge? | Havrå had 60 residents in 1900. A cattle lane and a boundary between infields and outfields survive (RW-HIST-080). | Trace the route from pen to pasture. Close gaps where livestock can reach food. A farm boundary gives no case for a ring wall. |
+| Who shuts the gate? | In Sweden's 1734 law, neighbours maintained village road gates. Whoever passed through closed them (RW-HIST-081). | Give each garden gate a household to mend it and make the last person through close it. The open road frames remain landmarks. |
+| How high and for how long? | The Swedish stake fence stood two alnar high, about 1.19 m, with the same spacing between stake pairs. Grain fields closed by sowing and meadows by 1 May, each until harvest (RW-HIST-082, 083). | Try 1.2 m at the gardens while crops are vulnerable. The law gives no timber rate for woven rods and no guarantee against chickens. |
+| What stops a cart? | At Dunkeld Bridge a keeper collected tolls, including for carts, at a gated crossing (RW-HIST-084). | A movable bar can make a cart wait if someone tends it. Who lifts it and when are our choices. Keep tolls out of the budget. |
+| What warning is affordable? | Uppsala's 1820 rules paired farm ladders, hooks and buckets with a watch on stormy evenings (RW-HIST-085). | Show equipment near the inn and a clear way to water. An occasional fire watch gives no evidence for a permanent guard or raised deck. |
+
+**Open:** how often the bar is staffed, the labour that costs, actual fence performance and any warning advantage of a deck. None of these sources establishes a Riverwood toll, garrison or beacon.
 
 ## Who checked what
 
