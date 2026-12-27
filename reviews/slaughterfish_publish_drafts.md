@@ -1,6 +1,6 @@
 # Slaughterfish Short: what to post
 
-> **READY TO UPLOAD.** The user approved the finished film on 2026-12-27. The user uploads it and chooses the title. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini watched the finished film with sound and passed it, and backs the first title and the jaws cover.
+> **READY TO UPLOAD.** The user approved the finished film on 2026-12-27. Gemini reports it uploaded and scheduled for 2026-12-27 at 4:00 PM Eastern with the first title; the user hasn't confirmed that yet. Still to add: the cover, the captions file, and the pinned comment once it's public. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini watched the finished film with sound and passed it, and backs the first title and the jaws cover.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Facts come from [slaughterfish_claims.md](slaughterfish_claims.md) and [slaughterfish_short_brief.md](slaughterfish_short_brief.md).
 
