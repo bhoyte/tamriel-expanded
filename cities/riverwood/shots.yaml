@@ -9,16 +9,16 @@ shots:
   - id: RW_S01_ValleyReveal
     duration_s: 12
     purpose: "Instant 0.5-second nostalgia establishing shot from the southern hillside road."
-    camera_subject: "Full Riverwood valley bend, White River, timber palisade, mountains & smoke plumes."
+    camera_subject: "Full Riverwood valley bend, White River, open timber gates, dark pines, mountains & smoke plumes."
     required_assets: ["UE5 Landscape + Gaea masks", "NordicVillage mountains", "UltraDynamicSky", "Frostscape pines"]
     seasons: ["autumn", "winter"]
     approved: false
 
   - id: RW_S02_SouthGateArrival
     duration_s: 10
-    purpose: "Explain why three timber gates between river and cliff suit a frontier sawmill hamlet better than a ring wall."
-    camera_subject: "South Timber Gate looking north down the dirt/plank main road."
-    required_assets: ["Riverwood timber gate and walkway", "WheelCart", "RopeLantern"]
+    purpose: "Explain why Riverwood has open timber gates and no ring wall: the gates stop nobody, one bar stops carts, and a wall would cost years of spare wood."
+    camera_subject: "South timber gate frame on the pack trail, looking northeast up the street."
+    required_assets: ["Riverwood timber gate frame", "WheelCart", "RopeLantern"]
     seasons: ["autumn"]
     approved: false
 

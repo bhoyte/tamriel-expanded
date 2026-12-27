@@ -269,7 +269,7 @@ items:
   basis: design
   at_m: [785.3, -1402.7]
   sources: [RW-GAME-016, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Confirm whether viewers should see plain frames (13.5 m³ total) or roofed walkways (67 m³ total).
+  next: Plain 7 m timber frames chosen by the user on 27 December 2026 (short roofed walkways turned down).
   game_ref: 0002A748
   moved_m: 3
 - id: S5-BR-north-cart
@@ -336,7 +336,7 @@ items:
   basis: design
   at_m: [748.0, -1580.0]
   sources: [RW-GAME-011, RW-HIST-081, RW-HIST-082, RW-HIST-083, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Extend with matching hurdles if the remaining ~2,360 m² of garden allotments are placed later.
+  next: Extend with matching hurdles if the remaining ~2,390 m² of garden allotments are placed later.
 - id: S5-FN-cow-paddock
   shows: FN-cow-paddock
   name: Cow & Chickens Night Pen
@@ -428,17 +428,16 @@ items:
   job: Compares A (plain frames, cart bar & working fences), B (game lines 206 m) and C (valley-closing wall)
   why: 'Option A (recommended) uses about 20 m³ total (19.6 m³ in the table, plus ~0.6 m³ if 1.2 m garden fences use
     more rods): 6.1 m³ for fences, pens, baffled screens, bank rails and the north cart bar, plus 13.5 m³ for three
-    plain 7 m timber gate frames — about 43% of one year''s 46 m³ spare wood (noting the six new shingle roofs need
-    ~53 m³ first). If the three gates were instead built as short 10–12 m roofed walkways closer to the game, Option
-    A would rise to about 73 m³ (~67 m³ for the three walkways alone, ~1.5 yr spare wood). Option B copies the rough
-    study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and still leaves walks growing
-    only from 217 to 288 m south and 353 to 393 m north. Option C actually closes the valley: 84 m open / 201 m frozen
-    for scramblers, or 179 m open / 375 m frozen for climbers (116–244 m³ log wall).'
+    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 43% of one year''s 46 m³ spare wood
+    (noting the six new shingle roofs need ~53 m³ first). Short 10–12 m roofed walkways were turned down as another
+    53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 73 m³ for all of Option A).
+    Option B copies the rough study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and
+    still leaves walks growing only from 217 to 288 m south and 353 to 393 m north. Option C actually closes the valley:
+    84 m open / 201 m frozen for scramblers, or 179 m open / 375 m frozen for climbers (116–244 m³ log wall).'
   basis: calculated
   at_m: [728.0, -1500.0]
   sources: [RW-GAME-016, RW-LORE-007, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Choose Option A, B or C, and whether the three gates use plain frames (13.5 m³) or short roofed walkways (~67
-    m³).
+  next: 'Plain 7 m timber frames chosen by the user (27 December 2026). Remaining choice: approve Option A as drawn.'
 - id: S5-trouble-and-fire
   name: What the village sees & fire plan
   job: Measures how much of the south road the village sees, plus fire prevention and grain/fuel storage protection
@@ -458,11 +457,12 @@ items:
   - RW-GAME-024
   - RW-LORE-007
   - RW-HIST-085
+  - RW-HIST-091
   - RW-REC-041
   - RW-REC-045
   - pipeline/cities/riverwood/atlas/data/bounds.json
-  next: Keep the 5.8 m gap between shingled NH-4 and thatched Sleeping Giant Inn under review (fire spacing not checked
-    yet).
+  next: Keep the gap between shingled NH-4 and thatched Sleeping Giant Inn (just under six metres between walls) under
+    review; RW-HIST-091 favours separation without giving a numerical clearance for ordinary homes.
 - id: S5-changes-from-game
   name: Everything S5 changes from the game
   job: Honest inventory of every deliberate departure from Skyrim's vanilla gates and fences
@@ -538,18 +538,18 @@ items:
 gate_comparison:
   recommended: frames
   frames:
-    name: Plain Timber Frames (Recommended)
+    name: Plain Timber Frames · Chosen (27 Dec 2026)
     each_m3: 4.5
     total_m3: 13.5
     option_a_total_m3: 19.6
     spare_pct: 29
     ridge_m: 4.3
     deck: No deck (7 m open frame only)
-    pros: 'Option A stays about 20 m³ total (inside one year''s spare wood). Honest: never pretends to be a fighting
-      wall.'
+    pros: 'Chosen by the user on 27 December 2026. Option A stays about 20 m³ total (inside one year''s spare wood).
+      Honest: never pretends to be a fighting wall.'
     cons: Lighter silhouette than Skyrim's heavy roofed gate gantries.
   walkways:
-    name: Short Roofed Walkways (10–12 m, Closer to Skyrim)
+    name: Short Roofed Walkways · Turned Down
     each_m3: 19.7–23.6
     total_m3: 67
     option_a_total_m3: 73.1
@@ -557,8 +557,8 @@ gate_comparison:
     ridge_m: 7.0
     deck: Elevated deck at 3.35 m (buys +3% south road sight)
     pros: Closer silhouette to Skyrim's timber gates.
-    cons: Takes ~67 m³ for all three (~73 m³ for Option A, ~1.5 yr spare wood AFTER ~53 m³ for new roofs) because
-      the deck runs right over each opening.
+    cons: 'Turned down comparison: another 53.5 m³ over plain frames (about 14 months of spare wood; ~67 m³ for all
+      three, about 73 m³ for Option A).'
 options:
   A:
     name: Option A · Plain Frames, Cart Bar & Fences (Recommended)
@@ -626,7 +626,7 @@ protections:
   threat: Forge sparks, embers, lantern fire
   measure: Shingles on Alvor's, Mill & 6 new homes; hay 121.5 m away; stone kerb
   item_id: S5-FN-forge-firebreak
-  left_open: Inn (thatched) ↔ NH-4 (shingled, 5.8 m gap)
+  left_open: Inn (thatched) ↔ NH-4 (shingled, just under six metres between walls)
 - asset: Grain cribs & cool cellar
   threat: Rats, skeevers, damp rot, single fire
   measure: Stone staddle piers + split reserve crib + earth vault
@@ -675,12 +675,13 @@ watch_and_fire:
     note: Soldiers muster 43–51 m outside the south gate in wartime.
   fire_measures: ['Wood shingles on Alvor''s (with plaster above the hearth), the Sawmill and all six new homes (NH-1–NH-6).',
     'Five known homes stay thatched (Sleeping Giant Inn, Riverwood Trader, Gerdur''s, Sven''s, Faendal''s); Inn ↔
-      NH-4 (5.8 m) noted as a gap to check.', 0.4 m dry-laid fieldstone kerb (zero wood/kindling) marks Alvor's 11
-      m spark ring beside a water cask and sand bucket post., 'Dry hay (51.7 m³) sits 121.5 m east of the Forge hearth;
-      grain is split across main pier granary, cool cellar and reserve crib.', 'Bucket routes from the river stay
-      unobstructed; T5 (92 trips/d, 3.3 m clear) gets a low guide rail and proposed shoulder cut.', 'Analogous rural
-      fire rules (RW-HIST-085) pair a ladder, boat hook and water bucket per farm with ad-hoc storm-night watches
-      — no permanent tower or watch assumed.']
+      NH-4 (just under six metres between walls) stays flagged — RW-HIST-091 favours separation without a numerical
+      rule for ordinary homes.', 0.4 m dry-laid fieldstone kerb (zero wood/kindling) marks Alvor's 11 m spark ring
+      beside a water cask and sand bucket post., 'Dry hay (51.7 m³) sits 121.5 m east of the Forge hearth; grain is
+      split across main pier granary, cool cellar and reserve crib.', 'Bucket routes from the river stay unobstructed;
+      T5 (92 trips/d, 3.3 m clear) gets a low guide rail and proposed shoulder cut.', 'Analogous rural fire rules
+      (RW-HIST-085) pair a ladder, boat hook and water bucket per farm with ad-hoc storm-night watches — no permanent
+      tower or watch assumed.']
 changes_from_game:
 - what: Three gate structures
   game: Short roofed wings, no doors, no ring wall
@@ -714,12 +715,14 @@ limits: ['Bare-ground wall lengths read about 5% short, and more in gaps under 6
     (RW-HIST-080 to 085) are verified comparisons only; daytime cow grazing and fire-spacing rules remain open., Cliff
     rockfall runout across the village bench and prevailing wind direction remain open.]
 unknowns:
-- title: Plain gate frames (13.5 m³) or short roofed walkways (~67 m³ for all three)?
+- title: 'Plain gate frames or short roofed walkways? (Decided: frames)'
   item: S5-option-choice
   sure: likely
-  answer: Option A takes about 20 m³ with plain 7 m frames, or about 73 m³ with short 10–12 m roofed walkways.
-  limit: A raised deck at the south gate gains only 3% road visibility (40% → 43%).
-  ask: Pick plain open timber frames, or pay 1.5 years of spare wood for short roofed walkways?
+  answer: User chose plain 7 m timber gate frames on 27 December 2026 (about 20 m³ for Option A). Short roofed walkways
+    were turned down.
+  limit: Roofed walkways would take another 53.5 m³ of wood (about 14 months of spare timber) while adding only 3%
+    south-road sight (40% → 43%).
+  ask: Keep the roofed walkway drawing on screen as the comparison that showed why Riverwood stays open?
 - title: Where does the village cow graze by day?
   item: S5-FN-cow-paddock
   sure: open
@@ -743,8 +746,10 @@ unknowns:
 - title: Will historical village checks shift fence style?
   item: S5-open-village-edges
   sure: open
-  answer: Woven wattle matches the game's 79 fence pieces and low timber cost.
-  limit: Historical small-village edge, night-watch and fire-spacing evidence is not checked yet.
+  answer: Verified parallels (RW-HIST-080 to 091) cover divided infields, shared gates, 1.19 m seasonal fences, hinged
+    crossing bars and storm-night fire watches.
+  limit: What stays open is a safe fire distance between homes (Inn–NH-4 is just under six metres between walls) and
+    where the cow grazes by day.
   ask: Keep low 1.2 m hazel/willow wattle hurdles, or switch horse pens to split rails?
 - title: How dense should forest closure look?
   item: S5-open-trees-snow-climb
@@ -752,8 +757,8 @@ unknowns:
   answer: Bare slopes alone close most steep flanks; dense pines, boulders and scree carry the real visual edge.
   limit: Over-clearing trees would make open flanks look artificially exposed.
   ask: Pack dark conifers tight along steep flanks so viewers see immediately why no wall stands there?
-ready_for_unreal: ['All five sheets drafted (S1–S4 approved; S5 awaiting recheck, gate-look choice and final approval).',
-  Layout B locked with 41 footprints (7 known + 6 shingled new homes + 16 stores/works/yards + 12 home wood racks).,
-  'Option A draws 14 clear boundaries (about 20 m³ total with plain 7 m gate frames, or about 73 m³ with short 10–12
-    m roofed walkways).', 'Open items carried forward: T5 widening cut, remaining ~2,360 m² gardens, daytime cow grazing,
-    historical edge/fire checks, rockfall and wind.']
+ready_for_unreal: ['All five sheets drafted (S1–S4 approved; gate look decided as plain 7 m frames on 27 Dec 2026;
+    S5 checked, waiting for approval).', Layout B locked with 41 footprints (7 known + 6 shingled new homes + 16 stores/works/yards
+    + 12 home wood racks)., Option A draws 14 clear boundaries (about 20 m³ total with plain 7 m gate frames; roofed
+    walkways turned down at about 73 m³)., 'Open items carried forward: T5 widening cut, remaining ~2,390 m² gardens,
+    daytime cow grazing, safe fire spacing for homes (RW-HIST-091 gives no numerical rule), rockfall and wind.']

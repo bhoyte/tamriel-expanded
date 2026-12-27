@@ -301,7 +301,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S5</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Boundaries and Gates <span class="status-pill">Drafted &middot; Awaiting Check</span></h1>
+      <h1>Riverwood &middot; Boundaries and Gates <span class="status-pill">Checked &middot; Waiting for Approval</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>
@@ -817,7 +817,7 @@ function gateComparisonHtml() {
         <rect x="0" y="96" width="360" height="18" fill="#233027"/>
         <line x1="0" y1="96" x2="360" y2="96" stroke="#8be3b5" stroke-width="1.2"/>
         <line x1="178" y1="8" x2="178" y2="96" stroke="#223446" stroke-dasharray="3 3"/>
-        <text x="86" y="12" text-anchor="middle" fill="#8be3b5" font-size="7.2" font-weight="800">PLAIN TIMBER FRAME (7 m · 4.5 m³ each)</text>
+        <text x="86" y="12" text-anchor="middle" fill="#8be3b5" font-size="6.8" font-weight="800">PLAIN FRAME &middot; 13.5 m³ (chosen)</text>
         <rect x="42" y="61" width="6" height="35" fill="#6b4b2b" stroke="#0b1116"/>
         <rect x="116" y="61" width="6" height="35" fill="#6b4b2b" stroke="#0b1116"/>
         <rect x="38" y="59" width="88" height="5" fill="#7f5e3b" stroke="#0b1116"/>
@@ -828,7 +828,7 @@ function gateComparisonHtml() {
         <line x1="146" y1="96" x2="146" y2="75" stroke="#5cc8d7" stroke-width="2.1"/>
         <circle cx="146" cy="72.5" r="2.2" fill="#5cc8d7"/>
         <text x="151" y="87" fill="#5cc8d7" font-size="6">1.8m</text>
-        <text x="270" y="12" text-anchor="middle" fill="#f5cf74" font-size="6.9" font-weight="800">SHORT ROOFED WALKWAY (10–12 m · ~${gc.walkways.total_m3} m³ for all three)</text>
+        <text x="268" y="12" text-anchor="middle" fill="#f5cf74" font-size="6.4" font-weight="800">ROOFED WALKWAY &middot; ~67 m³ (turned down)</text>
         <rect x="206" y="57" width="24" height="39" fill="#5c4028" stroke="#0b1116"/>
         <rect x="302" y="57" width="24" height="39" fill="#5c4028" stroke="#0b1116"/>
         <rect x="204" y="45" width="124" height="12" fill="#6e4e31" stroke="#0b1116"/>

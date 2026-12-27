@@ -8,17 +8,18 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-27 10:18.
+Updated 2026-12-27 10:23.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
-**Riverwood, sheet S5 (boundaries and gates), the last sheet:** S1 to S4 are approved. Gemini revised S5 on 2026-12-27, and it passed Claude's recheck the same day ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)). It is with the user, who has not approved it yet.
+**Riverwood's five sheets are done.** S1 to S4 are approved. For S5, the user chose plain timber gates on 2026-12-27 and left the remaining detail to Claude, who settled it as drawn ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)).
 
-1. [x] Gemini made all 25 changes. It is now marking the gate decision and making two small wording fixes.
-2. [x] Claude rechecked S5: the checker, the lines, the claims, and the page at desktop and phone size.
-3. [ ] The user chose **plain timber frames** for the gates on 2026-12-27. **Now:** they still need to approve the rest of S5 or say what to change.
-4. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
-5. [ ] With all five sheets approved, plan the Unreal build from them and show the user before building.
+1. [x] Gemini made all the S5 changes, and Claude rechecked the sheet.
+2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
+3. [ ] **Now:** the [Unreal build plan](../../cities/riverwood/build_plan.md) is with the user. Build nothing until they say go. Unreal was closed on 2026-12-27.
+4. [ ] Then start with step 0, a copy of the level, and step 1, the ground.
+
+**Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 
 **Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough, the south road stays a pack trail. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
 

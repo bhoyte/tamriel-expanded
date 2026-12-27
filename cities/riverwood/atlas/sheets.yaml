@@ -1,7 +1,7 @@
 # Riverwood's drawing sheets, in order. Claude keeps this file. Only the user sets approved_by_user.
 # waiting: a sheet below it is not approved yet   ready: draw it now   drafted: passes the checker
 # checked: Claude has checked it against the land   approved_by_user: the user said yes to this sheet
-# Nothing new is built in Unreal until the sheet that holds it is approved.
+# Nothing new is built in Unreal until the sheet that holds it is approved, or settled by the lead under the user's delegation of 2026-12-27.
 
 sheets:
   - id: S1
@@ -61,7 +61,7 @@ sheets:
 
   - id: S5
     name: Boundaries and gates
-    status: ready                    # 2026-12-25
+    status: checked                  # 2026-12-27. The user chose plain timber gates and left the remaining detail to Claude, who settled it as drawn
     draws_boundaries: true           # The checker tests every line in boundaries:
     question: What needs protecting, from what, and what is the least the village would build to do it?
     must_answer:
