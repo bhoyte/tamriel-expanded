@@ -1,6 +1,6 @@
 # Plains District in Unreal
 
-**December 19, 2026** · [Studio plates and site map](../pipeline/urban/ue5-plains-pla/Plains.html) · [Blender source](../pipeline/urban/ue5-plains-pla/trims/Plains_Trims.blend) · [Unreal project](../pipeline/unreal/Whiterun/Whiterun.uproject) · [Saved level checks](../pipeline/urban/ue5-plains-pla/R04.json)
+**December 19, 2026** · [Studio plates and site map](../pipeline/urban/ue5-plains-pla/Plains.html) · [Blender source](../pipeline/urban/ue5-plains-pla/trims/Plains_Trims.blend) · Unreal project deleted 2026-12-25 · [Saved level checks](../pipeline/urban/ue5-plains-pla/R04.json)
 
 Open `/Game/WR_Plains/R04/PlainsReview` in the local Whiterun project. The original project startup map is unchanged. Look for **Plains overview**, **Market** and **Gate** in the Outliner. Try **Market** first to see the well and the four groups of daily stalls. Use the **Foundation review** folders under each ward to inspect uneven plots.
 

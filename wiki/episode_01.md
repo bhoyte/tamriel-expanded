@@ -1,6 +1,6 @@
 # Episode 01 · Gate to Market
 
-[Ten Unreal views and site plan](../pipeline/unreal/review/Gate-to-Market.html) · [Launch Whiterun](../Open-Whiterun.cmd) · [Project](../pipeline/unreal/Whiterun/Whiterun.uproject) · [Building register and camera positions](../production/gate_market.json)
+[Ten Unreal views and site plan](../pipeline/unreal/review/Gate-to-Market.html) · Unreal project deleted 2026-12-25 · [Building register and camera positions](../production/gate_market.json)
 
 **How does supper reach a city of 10,000?** Follow a delivery from the west gate through the Plains District to the Bannered Mare. Leave people out of frame. Trace the load using short cuts, a route line and a scale overlay. The population and shipment remain hypotheses. Establish the route before choosing narration or quantities.
 

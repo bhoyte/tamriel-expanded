@@ -45,7 +45,7 @@ Eight registered plates build from the bare bluff to a working valley. Start wit
 
 **December 14, 2026 · 2D Master Floorplan (v0.1 — Parked until Layer 1 locked)** · [Earlier v0.1 Multi-Layer Atlas](../pipeline/urban/Whiterun-Masterplan.html) · [Masterplan Spec](../state/masterplan.json) · [Notes](masterplan.md). Superseded as starting point by pure Layer 1 bare base.
 
-**Episode 01 · Gate to Market (Paused pending 2D Masterplan)** · [Compare Warmaiden’s and follow a handcart through the gate ward](../pipeline/unreal/review/Gate-to-Market.html) · [Open the project](../pipeline/unreal/Whiterun/Whiterun.uproject) · [Ten views, assets and handoff](episode_01.md). Start at Lens_Smith. The wheelwright’s landing still needs a way to transfer heavy loads.
+**Episode 01 · Gate to Market (Paused pending 2D Masterplan)** · [Compare Warmaiden’s and follow a handcart through the gate ward](../pipeline/unreal/review/Gate-to-Market.html) · Unreal project deleted 2026-12-25 · [Ten views, assets and handoff](episode_01.md). Start at Lens_Smith. The wheelwright’s landing still needs a way to transfer heavy loads.
 
 **December 14, 2026 · Architecture** · [Compare 12 views and find a doorway](../pipeline/set/art/facade/Architecture.html) · [Editable set](../pipeline/set/work/WR-craft-05/WR-craft-05.blend) · [Design choices and checks](architecture.md). Craft05 remains the Blender comparison and context source.
 

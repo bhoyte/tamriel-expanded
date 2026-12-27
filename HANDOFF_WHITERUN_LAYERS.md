@@ -10,6 +10,8 @@ Start with the South freight trip, then compare West at B3. The proposed deck is
 
 Run `python tools/build_engineering.py` to publish after an intentional design change. Run `python tools/check_layer_coherence.py` and `python tools/test_engineering.py` to verify. Treat the older layer viewers as source records. Use M1.1 for combined geometry and the associated measurements.
 
+**The Whiterun Unreal project was deleted on 2026-12-25 at the user's request, to free 15 GB.** Links to `pipeline/unreal/Whiterun/` no longer work, and scripts that open it will fail. The plans, data and review images remain.
+
 ---
 
 ## 1. Project Thesis & Non-Negotiable Rules
