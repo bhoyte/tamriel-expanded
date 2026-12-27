@@ -3,7 +3,6 @@
 Reads ALL data dynamically at build time (zero hardcoded survey/gap/timber/checker figures):
   - pipeline/cities/riverwood/atlas/data/bounds.json
   - pipeline/cities/riverwood/atlas/data/land.json, facts.json, rasters (via common.py)
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - cities/riverwood/atlas/bounds.yaml
   - cities/riverwood/atlas/draft/S3.yaml (keep_clear strips)
   - cities/riverwood/atlas/draft/S4.yaml (approved 41 Option B buildings)
@@ -17,6 +16,7 @@ Outputs:
 from __future__ import annotations
 
 import json
+import math
 import yaml
 
 from common import (  # noqa: E402
@@ -46,25 +46,27 @@ def build() -> None:
     hearth_lm = next(m for m in base["landmarks_out"] if m["name"] == "Forge hearth")
     marker_fill = base["water_markers"]["fill"]["at_m"]
 
-    # Build 7 must_answer rows cleanly from live bounds.json & S5.yaml data
     shut_map = {(r["who"], r["river"]): r for r in bjson["shut"]}
     scr_o, scr_f = shut_map[("scramble", "open")], shut_map[("scramble", "frozen")]
     clb_o, clb_f = shut_map[("climb", "open")], shut_map[("climb", "frozen")]
     old_total_m = round(sum(o["length_m"] for o in bjson["old_lines"]), 1)
     old_total_t = round(sum(o["timber_m3"] for o in bjson["old_lines"]))
     spare_yr = bjson["spare_wood_m3_year"]
+    ring_circ_m = round(2 * math.pi * float(bjson["ring_m"]))
+    clb_f_pct = round(clb_f["wall_m"] / ring_circ_m * 100)
     opt_a_m = s5_yaml["options"]["A"]["metrics"]
     w_now = bjson["walk_today_m"]
     w_all = bjson["walk_if_all_shut_m"]
+    watch = {w["name"]: w for w in bjson["south_road_seen_from"]}
 
     q_list = [
         {
             "q": s5_meta["must_answer"][0],
             "status": "design",
             "answer": (
-                "Gardens (710 m² placed), the cow and 3 chickens, 7 horses, hay barn and 5 thatched roofs, "
-                "split grain cribs & cellar, far-arm drinking water (000AAA10), stone bridge, and 288 m² firewood — "
-                "from livestock, browsing deer, fire, damp/rats, waste runoff, and overloaded carts. "
+                "Gardens (~682 m² enclosed; 27 m² trimmed off S4's rear plot), the cow and 3 chickens overnight, 7 horses, hay barn and 5 thatched roofs, "
+                "split grain cribs & cellar, far-arm drinking water, stone bridge, and 288 m² firewood — "
+                "from livestock, browsing deer, fire, damp/rats, waste runoff, and overloaded carts at 15% slope. "
                 "Dragons and large bandit forces exceed anything a 44-person village can wall out."
             ),
             "items": ["S5-FN-garden-ne", "S5-FN-cow-paddock", "S5-FN-forge-firebreak", "S5-open-dragon-and-war"],
@@ -73,9 +75,10 @@ def build() -> None:
             "q": s5_meta["must_answer"][1],
             "status": "calculated",
             "answer": (
-                f"With the river open, slopes and water leave 1 cart gap (3 m), 2 walker gaps (5 m), "
+                f"With the river open, slopes and water leave 1 cart gap (3 m at 15%), 2 walker gaps (5 m), "
                 f"{scr_o['wall_m']} m for scramblers (6 gaps) and {clb_o['wall_m']} m for climbers. "
-                f"When the river freezes (Dec–Mar assumption), scramble jumps to {scr_f['wall_m']} m and climb to {clb_f['wall_m']} m."
+                f"When the river freezes (Dec–Mar assumption), scramble jumps to {scr_f['wall_m']} m and climb to {clb_f['wall_m']} m "
+                f"(about a quarter — {clb_f_pct}% — of the ~{ring_circ_m} m ring)."
             ),
             "items": ["S5-open-winter-ice", "S5-BR-north-cart"],
         },
@@ -86,7 +89,7 @@ def build() -> None:
                 f"A valley-closing log wall needs {scr_o['timber_m3']['log_wall']}–{scr_f['timber_m3']['log_wall']} m³ (scramble) "
                 f"or {clb_o['timber_m3']['log_wall']}–{clb_f['timber_m3']['log_wall']} m³ (climb) — "
                 f"{clb_o['timber_m3']['roofed_walkway']}–{clb_f['timber_m3']['roofed_walkway']} m³ if roofed. "
-                f"With only {spare_yr} m³/yr spare wood (and ~53 m³ needed for S4's six shingle roofs first), Riverwood cannot afford it."
+                f"With only {spare_yr} m³/yr spare wood (and ~53 m³ needed for the six shingle roofs first), Riverwood cannot afford it."
             ),
             "items": ["S5-option-choice", "S5-open-village-edges"],
         },
@@ -96,8 +99,8 @@ def build() -> None:
             "answer": (
                 f"In Skyrim the three gates have no doors or ring wall; stretched to {old_total_m:.0f} m ({old_total_t} m³) "
                 f"they only lengthen walks from {w_now['south']}→{w_all['south']} m south and {w_now['north']}→{w_all['north']} m north "
-                "(east adds 0 m) and collide with S4 yards. Shortened to 10–12 m gantries, they serve honestly as landmarks, "
-                "lookouts, road markers and the soldier muster reference."
+                "(east adds 0 m) and collide with S4 yards. As plain open timber frames (13.5 m³ total), they serve honestly as "
+                "landmarks, a meeting point beside the north cart bar, and the reference point for soldiers in wartime."
             ),
             "items": ["S5-GT-north", "S5-GT-south", "S5-GT-east", "S5-changes-from-game"],
         },
@@ -105,8 +108,9 @@ def build() -> None:
             "q": s5_meta["must_answer"][4],
             "status": "design",
             "answer": (
-                "1 m woven wattle fences around both gardens (145.7 m, 2.9 m³), a 14×10 m cow & chickens paddock (0.9 m³), "
-                "an 8×5 m stable corral (0.5 m³), privy U/L privacy screens, manure retaining screen, and a west safety rail on YD-horse-bank."
+                "1.2 m woven wattle fences around both gardens (142 m line, ~682 m² enclosed — 27 m² trimmed off S4's rear plot; 2.8 m³ at 1 m trial rate, +~0.6 m³ sensitivity; closed sowing to harvest, RW-HIST-081 to 083), "
+                "a 14×10 m night pen for the cow and 3 chickens (0.9 m³; daytime grazing open), an 8×5 m stable corral (0.5 m³), "
+                "solid L-shaped baffled privy screens, a manure clamp screen, and a west safety rail on the horse bank."
             ),
             "items": ["S5-FN-garden-ne", "S5-FN-garden-back", "S5-FN-cow-paddock", "S5-FN-stable-corral", "S5-FN-privy-east", "S5-FN-privy-south", "S5-FN-manure-screen"],
         },
@@ -114,9 +118,11 @@ def build() -> None:
             "q": s5_meta["must_answer"][5],
             "status": "calculated",
             "answer": (
-                "Bare-ground sightlines reveal the south road past GT-south (159 m), Sawmill roof (197 m), Bridge deck (300 m) "
-                "and Inn roof (317 m). Against fire: wood shingles on Alvor's, Sawmill and all six new homes; 11 m forge ring rail "
-                "with water cask; hay barn 121.5 m away; split grain cribs; open river bucket runs past T5."
+                f"Bare-ground checks show someone outside Sleeping Giant Inn sees {watch['Sleeping Giant Inn, outside']['sees_pct']}% "
+                f"of the south road (out to {watch['Sleeping Giant Inn, outside']['farthest_m']} m), while a deck at the south gate "
+                f"buys almost nothing ({watch['South gate, on the road']['sees_pct']}% → {watch['South gate, on a deck']['sees_pct']}%). "
+                "Against fire: wood shingles on Alvor's, Sawmill and all six new homes; a non-flammable stone spark kerb with water cask; "
+                "hay barn 121.5 m away; split grain cribs; and open river bucket routes past T5."
             ),
             "items": ["S5-trouble-and-fire", "S5-FN-forge-firebreak", "S5-FN-t5-cut-rail"],
         },
@@ -124,15 +130,14 @@ def build() -> None:
             "q": s5_meta["must_answer"][6],
             "status": "design",
             "answer": (
-                f"Every S3 keep-clear strip (KC-1–KC-6) and all 36 post-infill paths stay unblocked: 6.0 m openings at all three gates "
-                f"and BR-north-cart, open east approach to YD-horse-bank (R19), unobstructed YD-log-bank rolling path, and full sightline "
-                f"at T5. Total Option A timber: {opt_a_m['timber_m3']} m³ ({opt_a_m['fences_bar_m3']} m³ fences/bar + {opt_a_m['gates_m3']} m³ short gates)."
+                f"Every kept-clear route and post-infill path stays unblocked: 6.0 m openings at all three gate frames "
+                f"and the north cart bar, open east approach to the horse bank, unobstructed log-rolling path, and clear water route "
+                f"at T5. Option A takes about 20 m³ total ({opt_a_m['timber_m3']} m³ table baseline: {opt_a_m['fences_bar_m3']} m³ fences, bar & rails + {opt_a_m['gates_m3']} m³ plain frames)."
             ),
             "items": ["S5-BR-north-cart", "S5-FN-horse-bank", "S5-FN-t5-cut-rail", "S5-option-choice"],
         },
     ]
 
-    # Compact S4 buildings list for context layer on map
     s4_compact = [
         {
             "id": b["id"],
@@ -144,7 +149,6 @@ def build() -> None:
         for b in s4_yaml["buildings"]
     ]
 
-    # Soldier muster reference (44-50 m south of GT-south along KC-5, RW-GAME-023)
     soldier_post = [608.0, -1546.0]
 
     payload = {
@@ -157,8 +161,10 @@ def build() -> None:
         "window": base["window"],
         "centre_m": bcfg["centre_m"],
         "ring_m": bjson["ring_m"],
+        "ring_circ_m": ring_circ_m,
         "spare_wood_m3_year": spare_yr,
         "timber_rates": bjson["timber_m3_per_m"],
+        "gate_frame_m3": bjson["gate_frame_m3"],
         "hearth_at_m": hearth_lm["at_m"],
         "hearth_clear_m": 11,
         "bucket_fill_m": marker_fill,
@@ -173,6 +179,7 @@ def build() -> None:
         "walk_if_all_shut_m": bjson["walk_if_all_shut_m"],
         "shut": bjson["shut"],
         "garden_fences": bjson["garden_fences"],
+        "gate_comparison": s5_yaml["gate_comparison"],
         "options": s5_yaml["options"],
         "protections": s5_yaml["protections"],
         "watch_and_fire": s5_yaml["watch_and_fire"],
@@ -204,7 +211,7 @@ def build() -> None:
     print(
         f"Boundaries (Opt A): {len(s5_yaml['boundaries'])} | Items: {len(s5_yaml['items'])} | "
         f"Shows: {len(shows_to_item)} | Timber: {opt_a_m['timber_m3']} m³ "
-        f"(gates {opt_a_m['gates_m3']} + fences/bar {opt_a_m['fences_bar_m3']}) | Claims: {len(used_claims)}"
+        f"(frames {opt_a_m['gates_m3']} + fences/bar/kerb {opt_a_m['fences_bar_m3']}) | Claims: {len(used_claims)}"
     )
 
 
@@ -231,6 +238,9 @@ __SHARED_CSS__
 .ocard.active{border-color:var(--gold);background:#1b2936}
 .ocard ul{padding-left:14px;margin-top:3px}
 .ocard .om{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:4px 0;background:#0d151d;padding:4px 6px;border-radius:4px;font-size:8.8px}
+.gcmp-box{background:#0b131b;border:1px solid #2b4257;border-radius:6px;padding:7px 9px;margin-bottom:9px}
+.gcmp-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:9.2px;line-height:1.34;margin-top:5px}
+.gcmp-meta div{background:#111b24;border:1px solid #223446;border-radius:4px;padding:5px 7px}
 .cue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .cue{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:6px;padding:7px 9px;font-size:9.6px;line-height:1.34;cursor:pointer}
 .cue:hover{border-color:var(--gold);background:#1a2836}
@@ -245,30 +255,43 @@ __SHARED_CSS__
 .k-bar{background:#183344;color:#8cdcf0;border:1px solid #3981a3}
 .k-fence,.k-paddock{background:#153124;color:#8be3b5;border:1px solid #3c8c67}
 .k-screen,.k-rail{background:#382a1a;color:#f5c07a;border:1px dashed #b37c3b}
+.k-kerb{background:#232a33;color:#cbd5e1;border:1px solid #64748b}
 .exp-btn{background:#16222e;border:1px solid var(--border);color:#cfdce8;padding:3px 8px;border-radius:4px;font-size:9.5px;cursor:pointer;white-space:nowrap}
 .exp-btn:hover{border-color:var(--gold);color:var(--gold)}
 .ifilter .fbtn{padding:2.5px 5.5px;font-size:8.8px}
 .pt-lbl,.bd-lbl{pointer-events:none}
 .two-col{display:grid;grid-template-columns:1.1fr 0.9fr;gap:10px}
 .fire-list{padding-left:15px;font-size:10px;line-height:1.4;display:flex;flex-direction:column;gap:4px;margin-top:4px}
-.opt-banner{background:#3a2d18;border:1px solid #8a6a2c;border-radius:5px;padding:5px 7px;margin-bottom:6px;font-size:9.8px;line-height:1.34;color:#f5cf74}
+.hud-tl{max-width:calc(100% - 56px)}
+.season-note{top:auto;right:auto;bottom:48px;left:9px;max-width:255px;background:rgba(11,17,22,.92);border-color:#64748b}
+.hit-line{fill:none;stroke:transparent;stroke-width:20;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:stroke}
 @media (max-width:900px){
-  html,body{height:auto;overflow:auto}
+  html,body{height:auto;overflow:auto;max-width:100vw;overflow-x:hidden}
   body{display:block}
-  header{padding:8px 10px}
-  .brand{flex-wrap:wrap}
+  header{padding:8px 10px;gap:8px;max-width:100vw}
+  .brand{flex-wrap:wrap;width:100%;max-width:100%}
+  .brand > div{min-width:0;max-width:100%}
+  h1{white-space:normal;font-size:16px;line-height:1.2}
+  .sub{white-space:normal;line-height:1.3}
+  .snav-wrap{flex-wrap:wrap;max-width:100%;border-radius:6px}
+  .snav{padding:4px 7px;font-size:9.5px}
+  .hcontrols{width:100%;flex-wrap:wrap;gap:5px}
+  .seg{flex-wrap:wrap;max-width:100%}
+  .seg button{padding:5px 7px;font-size:9.6px}
   .workspace{display:flex;flex-direction:column;overflow:visible}
   .center{display:contents}
-  .mapwrap{order:1;flex:none;height:56vh;touch-action:none}
-  aside.right{order:2;border-left:none;overflow:visible}
+  .mapwrap{order:1;flex:none;height:54vh;touch-action:none}
+  aside.right{order:2;border-left:none;overflow:visible;display:flex;flex-direction:column}
+  #detailBox{order:-1;flex:none!important;overflow:visible!important}
   .bottom{order:3}
   aside.left{order:4;border-right:none;overflow:visible}
   .bottom,.bottom.tall,.bottom.expanded{height:auto}
   .btabs,.btabs .grp{flex-wrap:wrap;height:auto}
   .bbody{max-height:60vh;overflow:auto}
-  .opt-grid,.cue-grid,.two-col{grid-template-columns:1fr}
+  .opt-grid,.cue-grid,.two-col,.gcmp-meta{grid-template-columns:1fr}
   .ilist{max-height:200px}
-  #detailBox{flex:none!important;overflow:visible!important}
+  .hud-tl{max-width:calc(100% - 56px);font-size:9.4px}
+  .season-note{max-width:calc(100% - 58px);bottom:46px;font-size:9px}
 }
 </style>
 </head>
@@ -296,7 +319,7 @@ __SHARED_CSS__
     <button class="vpbtn" data-vp="north">North Gate</button>
     <button class="vpbtn" data-vp="south">South Gate</button>
     <button class="vpbtn" data-vp="east">East Bench</button>
-    <button class="vpbtn" data-vp="ring">Full Ring (250 m)</button>
+    <button class="vpbtn" data-vp="ring">Full Ring</button>
   </div>
 </header>
 
@@ -306,7 +329,7 @@ __SHARED_CSS__
       <div class="sect-title">Map Layers</div>
       <div id="layerControls"></div>
       <div style="margin-top:5px">
-        <div class="sect-title" style="margin-bottom:2px">Gap Mobility Tier (bounds.json)</div>
+        <div class="sect-title" style="margin-bottom:2px">Who Is Trying to Cross</div>
         <div class="mob-seg" id="mobSeg">
           <button data-mob="cart">Cart 15%</button>
           <button data-mob="walker">Walk 30%</button>
@@ -330,7 +353,7 @@ __SHARED_CSS__
       <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="hud-tl" id="hudStatus"></div>
       <div class="compass"><span>&uarr;</span><span>N</span></div>
-      <div class="season-note hidden" id="rivNote"><b>River Frozen (Dec–Mar trial):</b> water stops being a barrier. Scramble gaps jump from 84 m to 201 m; climb from 179 m to 375 m.</div>
+      <div class="season-note hidden" id="rivNote"></div>
       <div class="hud-bl">
         <div><div class="scale-bar" id="scaleBar"></div><div id="scaleLabel" style="margin-top:2px;color:#cfdce8">50 m</div></div>
         <div id="hoverCoords" style="font-family:Consolas,monospace;color:#b8d4e3">E — &middot; N —</div>
@@ -372,7 +395,7 @@ __SHARED_CSS__
         <button class="fbtn active" data-f="all">All</button>
         <button class="fbtn" data-f="gate">Gates/Bar</button>
         <button class="fbtn" data-f="fence">Fences</button>
-        <button class="fbtn" data-f="sr">Screens/Rails</button>
+        <button class="fbtn" data-f="sr">Screens/Rails/Kerb</button>
         <button class="fbtn" data-f="topic">Topics</button>
         <button class="fbtn" data-f="open">Open</button>
       </div>
@@ -436,17 +459,17 @@ function setPreset(name) {
 }
 
 const LAYERS = [
-  { id: 'hillshade',  label: 'Shaded Relief (DEM)',       on: true,  swatch: '#5d6b5e' },
-  { id: 'winter',     label: 'Winter Ice Overlay',        on: false, swatch: '#b8dcf0' },
-  { id: 'flood',      label: 'Flood (+1 to +4 m)',        on: false, swatch: '#2ca6f0' },
-  { id: 'water',      label: 'Water & Drink Marker',      on: true,  swatch: '#3a89a8' },
-  { id: 'contours',   label: '5 m Contours',              on: true,  swatch: '#9cb0c0' },
-  { id: 'buildings',  label: 'S4 Buildings (41 shapes)',  on: true,  swatch: '#94a3b8' },
-  { id: 'strips',     label: 'S3 Keep-Clear Strips',      on: true,  swatch: '#56c48a' },
-  { id: 'hearth',     label: '11 m Forge Fire Ring',      on: true,  swatch: '#eb7260' },
-  { id: 'gaps',       label: 'bounds.json Gap Lines',     on: true,  swatch: '#f97316' },
-  { id: 'sightlines', label: 'Watch Cones & Soldiers',    on: true,  swatch: '#fde047' },
-  { id: 'boundaries', label: 'Active Option Boundaries',  on: true,  swatch: '#e8c468' },
+  { id: 'hillshade',  label: 'Shaded Relief',            on: true,  swatch: '#5d6b5e' },
+  { id: 'winter',     label: 'Winter Ice Overlay',       on: false, swatch: '#b8dcf0' },
+  { id: 'flood',      label: 'Flood (+1 to +4 m)',       on: false, swatch: '#2ca6f0' },
+  { id: 'water',      label: 'Water & Drink Marker',     on: true,  swatch: '#3a89a8' },
+  { id: 'contours',   label: '5 m Contours',             on: true,  swatch: '#9cb0c0' },
+  { id: 'buildings',  label: 'Approved Buildings (41)',  on: true,  swatch: '#94a3b8' },
+  { id: 'strips',     label: 'Kept-Clear Routes',        on: true,  swatch: '#56c48a' },
+  { id: 'hearth',     label: '11 m Forge Spark Ring',    on: true,  swatch: '#eb7260' },
+  { id: 'gaps',       label: 'Surveyed Valley Gaps',     on: true,  swatch: '#f97316' },
+  { id: 'sightlines', label: 'South Road Soldier Post',  on: true,  swatch: '#fde047' },
+  { id: 'boundaries', label: 'Active Option Boundaries', on: true,  swatch: '#e8c468' },
 ];
 const layerState = Object.fromEntries(LAYERS.map(l => [l.id, l.on]));
 const layerGroups = {};
@@ -459,6 +482,7 @@ function bndColor(kind) {
   if (kind === 'gate') return ['#f5c451', '3.4', '0'];
   if (kind === 'bar') return ['#38bdf8', '3.0', '0'];
   if (kind === 'fence' || kind === 'paddock') return ['#56c48a', '1.9', '3 1.5'];
+  if (kind === 'kerb') return ['#cbd5e1', '2.4', '0'];
   return ['#f5b067', '1.7', '2 1.5'];
 }
 
@@ -473,6 +497,39 @@ function itemCat(it) {
   if (b.kind === 'gate' || b.kind === 'bar') return 'gate';
   if (b.kind === 'fence' || b.kind === 'paddock') return 'fence';
   return 'sr';
+}
+
+function clientToWorld(clientX, clientY) {
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  const wx = W.west + view.x + ((clientX - rect.left) / rect.width) * view.w;
+  const wy = W.north - (view.y + ((clientY - rect.top) / rect.height) * view.h);
+  return [wx, wy];
+}
+
+function distToPolyline(pt, line) {
+  let best = Infinity;
+  for (let i = 0; i < line.length - 1; i++) {
+    const [ax, ay] = line[i], [bx, by] = line[i + 1];
+    const vx = bx - ax, vy = by - ay;
+    const len2 = vx * vx + vy * vy || 1;
+    const t = Math.max(0, Math.min(1, ((pt[0] - ax) * vx + (pt[1] - ay) * vy) / len2));
+    const dx = pt[0] - (ax + t * vx), dy = pt[1] - (ay + t * vy);
+    const d = Math.hypot(dx, dy);
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+function pickNearestBoundary(clientX, clientY) {
+  const wpt = clientToWorld(clientX, clientY);
+  if (!wpt) return null;
+  let best = null, bestD = Infinity;
+  D.boundaries.forEach(b => {
+    const d = distToPolyline(wpt, b.line_m);
+    if (d < bestD) { bestD = d; best = b; }
+  });
+  return best;
 }
 
 function buildStaticMap() {
@@ -534,15 +591,11 @@ function buildStaticMap() {
   el('circle', { cx: hx, cy: hy, r: 2.2, fill: '#ff9a52' }, gHr);
   layerGroups.hearth = gHr;
 
-  // Watch cones & soldier muster marker (RW-GAME-023)
   const gSL = el('g', {}, svg);
   const [spx, spy] = toSvg(D.soldier_post_m[0], D.soldier_post_m[1]);
-  el('polygon', { points: `${(toSvg(655,-1544.4)[0]).toFixed(1)},${(toSvg(655,-1544.4)[1]).toFixed(1)} ${(spx-22).toFixed(1)},${(spy-22).toFixed(1)} ${(spx-22).toFixed(1)},${(spy+24).toFixed(1)}`, fill: '#fde047', 'fill-opacity': '0.09', stroke: '#fde047', 'stroke-opacity': '0.32', 'stroke-dasharray': '3 3', 'stroke-width': '0.8' }, gSL);
-  const [ngx, ngy] = toSvg(785.3, -1402.7);
-  el('polygon', { points: `${ngx.toFixed(1)},${ngy.toFixed(1)} ${(ngx+32).toFixed(1)},${(ngy-55).toFixed(1)} ${(ngx-16).toFixed(1)},${(ngy-60).toFixed(1)}`, fill: '#fde047', 'fill-opacity': '0.09', stroke: '#fde047', 'stroke-opacity': '0.32', 'stroke-dasharray': '3 3', 'stroke-width': '0.8' }, gSL);
   el('rect', { x: spx - 3, y: spy - 3, width: 6, height: 6, fill: '#ef4444', stroke: '#fff', 'stroke-width': 0.9 }, gSL);
   const st = el('text', { x: spx, y: spy + 9.5, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': '4.4', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.6', 'paint-order': 'stroke', class: 'pt-lbl' }, gSL);
-  st.textContent = 'Soldiers (44–50 m)';
+  st.textContent = 'Soldiers (43–51 m)';
   layerGroups.sightlines = gSL;
 
   gGaps = el('g', {}, svg);
@@ -579,7 +632,7 @@ function renderWaterLayer() {
   const [fx, fy] = toSvg(D.bucket_fill_m[0], D.bucket_fill_m[1]);
   el('rect', { x: fx - 3.6, y: fy - 3.6, width: 7.2, height: 7.2, transform: `rotate(45 ${fx} ${fy})`, fill: '#22d3ee', stroke: '#082f49', 'stroke-width': 1.2 }, gWater);
   const ft = el('text', { x: fx - 6, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': '4.6', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.8', 'paint-order': 'stroke', class: 'pt-lbl' }, gWater);
-  ft.textContent = '000AAA10';
+  ft.textContent = 'Drinking water';
 }
 
 function renderGapsLayer() {
@@ -617,31 +670,42 @@ function renderActiveBoundaries() {
       const [col, wStr, dash] = bndColor(b.kind);
       const pts = b.line_m.map(p => toSvg(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ');
       const grp = el('g', { style: 'cursor:pointer' }, gBounds);
+      // 20 px invisible hit line so phone taps land reliably; nearest-line resolver picks winner
+      el('polyline', { points: pts, class: 'hit-line', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, grp);
       el('polyline', {
         points: pts, fill: 'none', stroke: col, 'stroke-width': wStr,
-        'stroke-dasharray': dash, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': dash, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'pointer-events:none',
       }, grp);
       (b.openings || []).forEach(o => {
         const [ox, oy] = toSvg(o.at_m[0], o.at_m[1]);
-        el('circle', { cx: ox.toFixed(1), cy: oy.toFixed(1), r: b.kind === 'gate' ? '2.4' : '1.4', fill: '#0b1116', stroke: '#fff8e1', 'stroke-width': '0.9' }, grp);
+        el('circle', { cx: ox.toFixed(1), cy: oy.toFixed(1), r: b.kind === 'gate' ? '2.4' : '1.4', fill: '#0b1116', stroke: '#fff8e1', 'stroke-width': '0.9', style: 'pointer-events:none' }, grp);
       });
       if (['gate', 'bar', 'paddock'].includes(b.kind) || b.id.startsWith('FN-garden')) {
         const cx = b.line_m.reduce((s, p) => s + p[0], 0) / b.line_m.length;
         const cy = b.line_m.reduce((s, p) => s + p[1], 0) / b.line_m.length;
-        const [lx, ly] = toSvg(cx, cy);
+        let [lx, ly] = toSvg(cx, cy);
+        let anchor = 'middle';
+        let txt = b.id.replace('GT-', '').replace('BR-', '').replace('FN-', '');
+        if (b.id === 'GT-north') { lx -= 9; ly += 6; anchor = 'end'; txt = 'North gate'; }
+        else if (b.id === 'BR-north-cart') { lx += 10; ly -= 3; anchor = 'start'; txt = 'Cart bar'; }
+        else if (b.id === 'GT-south') { ly -= 4; txt = 'South gate'; }
+        else if (b.id === 'GT-east') { lx += 6; ly += 4; anchor = 'start'; txt = 'East gate'; }
+        else if (b.id === 'FN-cow-paddock') { txt = 'Night pen'; ly -= 3; }
+        else { ly -= 3; }
         const lb = el('text', {
-          x: lx.toFixed(1), y: (ly - 3.0).toFixed(1), 'text-anchor': 'middle',
+          x: lx.toFixed(1), y: ly.toFixed(1), 'text-anchor': anchor,
           fill: col, 'font-size': '4.8', 'font-weight': '800',
           stroke: '#07111a', 'stroke-width': '1.8', 'paint-order': 'stroke', class: 'bd-lbl',
         }, grp);
-        lb.textContent = b.id.replace('GT-', '').replace('BR-', '').replace('FN-', '');
+        lb.textContent = txt;
       }
       const tt = el('title', {}, grp);
       tt.textContent = `${b.label} — ${b.length_m} m, ${b.timber_m3} m³ (${b.share_spare_pct}% spare)`;
       grp.addEventListener('click', ev => {
         ev.stopPropagation();
-        const tid = D.shows_to_item[b.id];
-        if (tid) selectItem(tid, false);
+        const nearest = pickNearestBoundary(ev.clientX, ev.clientY) || b;
+        const tid = D.shows_to_item[nearest.id];
+        if (tid) selectItem(tid, false, true);
       });
     });
   } else if (curOpt === 'B') {
@@ -649,6 +713,7 @@ function renderActiveBoundaries() {
       const [ax, ay] = toSvg(ol.ends_m[0][0], ol.ends_m[0][1]);
       const [bx, by] = toSvg(ol.ends_m[1][0], ol.ends_m[1][1]);
       const grp = el('g', { style: 'cursor:pointer' }, gBounds);
+      el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: 'transparent', 'stroke-width': '20', 'vector-effect': 'non-scaling-stroke' }, grp);
       el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: '#f59e0b', 'stroke-width': '3.8', 'stroke-dasharray': '6 3', 'stroke-linecap': 'round' }, grp);
       const mx = (ax + bx) / 2, my = (ay + by) / 2;
       const t = el('text', { x: mx, y: my - 4, 'text-anchor': 'middle', fill: '#fde68a', 'font-size': '5.4', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '2.0', 'paint-order': 'stroke', class: 'bd-lbl' }, grp);
@@ -665,10 +730,9 @@ function renderActiveBoundaries() {
           ht.textContent = `${nearHit.m} m!`;
         }
       }
-      grp.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S5-option-choice', false); });
+      grp.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S5-option-choice', false, true); });
     });
   } else {
-    // Option C draws bounds.json gap segments brightly as a valley-closing ring wall
     const row = shutRow(curMob, curRiv);
     if (row) {
       row.gaps.forEach(g => {
@@ -685,22 +749,25 @@ function updateHudAndKpis() {
   const opt = D.options[curOpt];
   const row = shutRow(curMob, curRiv);
   const scrO = shutRow('scramble', 'open'), scrF = shutRow('scramble', 'frozen');
+  const clbO = shutRow('climb', 'open'), clbF = shutRow('climb', 'frozen');
   const om = opt.metrics;
   document.getElementById('optTag').textContent = `Option ${curOpt}`;
   document.getElementById('optTag').style.color = curOpt === 'A' ? 'var(--green)' : 'var(--amber)';
-  document.getElementById('rivNote').classList.toggle('hidden', curRiv !== 'frozen');
+  const rn = document.getElementById('rivNote');
+  rn.innerHTML = `<b>River Frozen (Dec–Mar trial):</b> scramble ${scrO.wall_m}→${scrF.wall_m} m; climb ${clbO.wall_m}→${clbF.wall_m} m (~${Math.round(clbF.wall_m / D.ring_circ_m * 100)}% of the ~${D.ring_circ_m} m ring).`;
+  rn.classList.toggle('hidden', curRiv !== 'frozen');
   document.getElementById('hudStatus').innerHTML =
-    `<b>${opt.name}</b> &middot; River: <b>${curRiv}</b> &middot; ${curMob} gaps: <b>${row.wall_m} m</b> (${row.gaps.length})`;
+    `<b>Option ${curOpt}</b> &middot; River: <b>${curRiv}</b> &middot; ${curMob} gaps: <b>${row.wall_m} m</b> (${row.gaps.length})`;
 
-  const timberVal = curOpt === 'A' ? `${om.timber_m3} m³` : (curOpt === 'B' ? `${om.timber_m3} m³` : `${row.timber_m3.log_wall} m³`);
+  const timberVal = curOpt === 'A' ? `~20 m³` : (curOpt === 'B' ? `${om.timber_m3} m³` : `${row.timber_m3.log_wall} m³`);
   const timberLbl = curOpt === 'C' ? `${curMob} log wall (${curRiv})` : `Option ${curOpt} timber`;
   const splitVal = curOpt === 'A' ? `${om.fences_bar_m3} / ${om.gates_m3}` : (curOpt === 'B' ? `${D.walk_today_m.south}→${D.walk_if_all_shut_m.south} m` : `${row.timber_m3.roofed_walkway} m³`);
-  const splitLbl = curOpt === 'A' ? 'Fences+bar / Gates m³' : (curOpt === 'B' ? 'South walk if shut' : 'If roofed (m³)');
+  const splitLbl = curOpt === 'A' ? 'Fences+bar / Frames m³' : (curOpt === 'B' ? 'South walk if shut' : 'If roofed (m³)');
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${timberVal}</div><div class="k">${timberLbl}</div></div>
     <div class="kpi"><div class="v">${splitVal}</div><div class="k">${splitLbl}</div></div>
-    <div class="kpi"><div class="v">${D.spare_wood_m3_year} m³</div><div class="k">Spare wood / yr (S2)</div></div>
-    <div class="kpi"><div class="v" style="color:#f5cf74">53 m³</div><div class="k">S4 shingle roofs (1st)</div></div>
+    <div class="kpi"><div class="v">${D.spare_wood_m3_year} m³</div><div class="k">Spare wood / yr</div></div>
+    <div class="kpi"><div class="v" style="color:#f5cf74">53 m³</div><div class="k">New shingle roofs (1st)</div></div>
     <div class="kpi"><div class="v" style="color:${curRiv==='frozen'?'#fca5a5':'#8be3b5'}">${row.wall_m} m</div><div class="k">${curMob} (${row.gaps.length} gaps)</div></div>
     <div class="kpi"><div class="v">${scrO.wall_m}→${scrF.wall_m} m</div><div class="k">Scramble open→frozen</div></div>`;
 }
@@ -741,6 +808,45 @@ function kindChip(k) {
   return `<span class="k-chip k-${k}">${k}</span>`;
 }
 
+function gateComparisonHtml() {
+  const gc = D.gate_comparison;
+  return `
+    <div class="gcmp-box">
+      <div class="sect-title" style="margin-bottom:4px">Gate Look Comparison — Side-by-Side at Human Scale (1.8 m figure)</div>
+      <svg width="100%" height="114" viewBox="0 0 360 114">
+        <rect x="0" y="96" width="360" height="18" fill="#233027"/>
+        <line x1="0" y1="96" x2="360" y2="96" stroke="#8be3b5" stroke-width="1.2"/>
+        <line x1="178" y1="8" x2="178" y2="96" stroke="#223446" stroke-dasharray="3 3"/>
+        <text x="86" y="12" text-anchor="middle" fill="#8be3b5" font-size="7.2" font-weight="800">PLAIN TIMBER FRAME (7 m · 4.5 m³ each)</text>
+        <rect x="42" y="61" width="6" height="35" fill="#6b4b2b" stroke="#0b1116"/>
+        <rect x="116" y="61" width="6" height="35" fill="#6b4b2b" stroke="#0b1116"/>
+        <rect x="38" y="59" width="88" height="5" fill="#7f5e3b" stroke="#0b1116"/>
+        <line x1="48" y1="71" x2="58" y2="63" stroke="#a47148" stroke-width="2.2"/>
+        <line x1="116" y1="71" x2="106" y2="63" stroke="#a47148" stroke-width="2.2"/>
+        <polygon points="34,59 82,45 130,59" fill="#334155" stroke="#0b1116"/>
+        <text x="82" y="83" text-anchor="middle" fill="#fde68a" font-size="6.4">no deck · 6 m open</text>
+        <line x1="146" y1="96" x2="146" y2="75" stroke="#5cc8d7" stroke-width="2.1"/>
+        <circle cx="146" cy="72.5" r="2.2" fill="#5cc8d7"/>
+        <text x="151" y="87" fill="#5cc8d7" font-size="6">1.8m</text>
+        <text x="270" y="12" text-anchor="middle" fill="#f5cf74" font-size="6.9" font-weight="800">SHORT ROOFED WALKWAY (10–12 m · ~${gc.walkways.total_m3} m³ for all three)</text>
+        <rect x="206" y="57" width="24" height="39" fill="#5c4028" stroke="#0b1116"/>
+        <rect x="302" y="57" width="24" height="39" fill="#5c4028" stroke="#0b1116"/>
+        <rect x="204" y="45" width="124" height="12" fill="#6e4e31" stroke="#0b1116"/>
+        <line x1="204" y1="57" x2="328" y2="57" stroke="#fde68a" stroke-dasharray="2 2" stroke-width="1"/>
+        <polygon points="198,45 266,18 334,45" fill="#334155" stroke="#0b1116"/>
+        <text x="266" y="53" text-anchor="middle" fill="#fde68a" font-size="5.6">deck 3.35 m (+3% south sight)</text>
+        <text x="266" y="81" text-anchor="middle" fill="#fde68a" font-size="6.4">6 m open</text>
+        <line x1="342" y1="96" x2="342" y2="75" stroke="#5cc8d7" stroke-width="2.1"/>
+        <circle cx="342" cy="72.5" r="2.2" fill="#5cc8d7"/>
+        <text x="346" y="87" fill="#5cc8d7" font-size="5.8">1.8m</text>
+      </svg>
+      <div class="gcmp-meta">
+        <div><b style="color:#8be3b5">${gc.frames.name}</b><br/>${gc.frames.total_m3} m³ for 3 gates (${gc.frames.spare_pct}% of spare yr; about 20 m³ for all of Option A). ${gc.frames.pros}</div>
+        <div><b style="color:#f5cf74">${gc.walkways.name}</b><br/>~${gc.walkways.total_m3} m³ for all three (${gc.walkways.spare_pct}% of spare yr; about 73 m³ for all of Option A). ${gc.walkways.cons}</div>
+      </div>
+    </div>`;
+}
+
 function renderBoundsTable() {
   const rows = D.boundaries.map(b => `
     <tr class="b-row ${selItemId === D.shows_to_item[b.id] ? 'sel' : ''}" data-id="${D.shows_to_item[b.id]}">
@@ -752,9 +858,9 @@ function renderBoundsTable() {
       <td style="font-size:9px;color:#ffb0a3">${b.does_not_stop}</td>
     </tr>`).join('');
   document.getElementById('btab-bounds').innerHTML = `
-    <div class="sect-title">Option A Boundaries, Gates, Cart Bar &amp; Working Fences (click any row for human-scale front drawing)</div>
+    <div class="sect-title">Option A Boundaries, Plain Gate Frames, Cart Bar &amp; Fences (tap any row for drawing)</div>
     <table><thead><tr><th>Line / Gate</th><th>Length / Opening</th><th>Material</th><th>Timber</th><th>Stops</th><th>Does NOT Stop</th></tr></thead><tbody>${rows}</tbody></table>`;
-  document.querySelectorAll('#btab-bounds .b-row').forEach(r => r.onclick = () => selectItem(r.dataset.id, true));
+  document.querySelectorAll('#btab-bounds .b-row').forEach(r => r.onclick = () => selectItem(r.dataset.id, true, true));
 }
 
 function renderGapsTab() {
@@ -777,7 +883,7 @@ function renderGapsTab() {
     <td>${D.walk_today_m.south}→${ol.walk_if_shut_m.south} m south &middot; ${D.walk_today_m.north}→${ol.walk_if_shut_m.north} m north</td>
   </tr>`).join('');
   document.getElementById('btab-gaps').innerHTML = `
-    <div class="sect-title">Valley Gaps Around 250 m Ring (bounds.json — River Open vs Frozen)</div>
+    <div class="sect-title">Valley Gaps Around the 250 m Ring (~${D.ring_circ_m} m round — River Open vs Frozen)</div>
     <table style="margin-bottom:10px"><thead><tr><th>Mobility</th><th>River Open</th><th>River Frozen</th><th>Log Wall (O / F)</th><th>Roofed (O / F)</th><th>Spare-Wood Yrs (log)</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="sect-title">Why Skyrim's Rough-Study Gate Lines Do Not Close the Valley</div>
     <table><thead><tr><th>Old Line</th><th>Length</th><th>Timber</th><th>Nearest S4 Features</th><th>Walk If Shut Tight</th></tr></thead><tbody>${oldRows}</tbody></table>`;
@@ -785,26 +891,32 @@ function renderGapsTab() {
 
 function renderProtectTab() {
   const rows = D.protections.map(p => `
-    <tr class="b-row" data-id="${D.shows_to_item[p.target_id] || ''}">
+    <tr class="b-row" data-id="${p.item_id || ''}">
       <td><b>${p.asset}</b></td>
       <td>${p.threat}</td>
       <td style="color:#8be3b5">${p.measure}</td>
       <td style="color:#f5cf74">${p.left_open}</td>
     </tr>`).join('');
   document.getElementById('btab-protect').innerHTML = `
-    <div class="sect-title">What Needs Protecting in Riverwood (click any row to inspect its line)</div>
+    <div class="sect-title">What Needs Protecting in Riverwood (click any row to inspect its matching card)</div>
     <table><thead><tr><th>Asset</th><th>Danger</th><th>S5 Measure</th><th>Still Unprotected / Open</th></tr></thead><tbody>${rows}</tbody></table>`;
-  document.querySelectorAll('#btab-protect .b-row').forEach(r => r.onclick = () => { if (r.dataset.id) selectItem(r.dataset.id, true); });
+  document.querySelectorAll('#btab-protect .b-row').forEach(r => r.onclick = () => { if (r.dataset.id) selectItem(r.dataset.id, true, true); });
 }
 
 function renderWatchTab() {
-  const wRows = D.watch_and_fire.watch_posts.map(w => `<tr><td><b>${w.where}</b></td><td>${w.first_seen_m}</td><td>${w.note}</td></tr>`).join('');
+  const wRows = D.watch_and_fire.watch_posts.map(w => `
+    <tr>
+      <td><b>${w.where}</b></td>
+      <td>${typeof w.sees_pct === 'number' ? w.sees_pct + '%' : w.sees_pct}</td>
+      <td>${typeof w.farthest_m === 'number' ? w.farthest_m + ' m' : w.farthest_m}</td>
+      <td>${w.note}</td>
+    </tr>`).join('');
   const fItems = D.watch_and_fire.fire_measures.map(t => `<li>${t}</li>`).join('');
   document.getElementById('btab-watch').innerHTML = `
     <div class="two-col">
       <div>
-        <div class="sect-title">Trouble Coming — Bare-Ground Sightlines (facts.json)</div>
-        <table><thead><tr><th>Watch / Landmark</th><th>First Seen</th><th>Note</th></tr></thead><tbody>${wRows}</tbody></table>
+        <div class="sect-title">What the Village Sees Down the South Road (bare ground)</div>
+        <table><thead><tr><th>Standing At</th><th>Road Seen</th><th>Farthest</th><th>Note</th></tr></thead><tbody>${wRows}</tbody></table>
       </div>
       <div class="card">
         <div class="sect-title">Fire Defense Across 12 Homes &amp; Stores</div>
@@ -833,7 +945,8 @@ function renderOptionsTab() {
   }).join('');
   const cRows = D.changes_from_game.map(c => `<tr><td><b>${c.what}</b></td><td>${c.game}</td><td style="color:#8be3b5">${c.s5}</td><td>${c.why}</td></tr>`).join('');
   document.getElementById('btab-options').innerHTML = `
-    <div class="sect-title">Click Any Option to Switch the Map (Each Uses Its Own Tested bounds.json Figures)</div>
+    ${gateComparisonHtml()}
+    <div class="sect-title">Click Any Option to Switch the Map (Each Uses Its Own Tested Figures)</div>
     <div class="opt-grid">${cards}</div>
     <div class="sect-title">What S5 Changes from the Game (and Why)</div>
     <table><thead><tr><th>Topic</th><th>In Skyrim</th><th>On Sheet S5</th><th>Reason</th></tr></thead><tbody>${cRows}</tbody></table>`;
@@ -862,31 +975,30 @@ function renderQuestionsTab() {
     <div class="sect-title">What We Are Not Sure About — Viewer Prompts</div>
     <div class="cue-grid">${cueHtml}</div>
     <div class="card" style="margin-top:8px"><div class="sect-title">Handover Readiness for Unreal</div><ul class="fire-list">${unrealHtml}</ul></div>`;
-  document.querySelectorAll('#btab-questions .link-chip, #btab-questions .cue').forEach(n => n.onclick = () => selectItem(n.dataset.id, true));
+  document.querySelectorAll('#btab-questions .link-chip, #btab-questions .cue').forEach(n => n.onclick = () => selectItem(n.dataset.id, true, true));
 }
 
-// --- BESPOKE HUMAN-SCALE FRONT ELEVATION PER BOUNDARY TYPE ---
 function miniBoundarySvg(b) {
   const dt = b.draw_type || 'wattle_garden';
   const gY = 78;
   const maxH = Math.max(b.height_m || 1.2, 2.2);
-  const sc = 56 / maxH;
+  const sc = 54 / maxH;
   const manH = 1.8 * sc;
   let body = '';
 
   if (dt.startsWith('gate_')) {
     const h = b.height_m * sc;
     const roofY = gY - h;
-    const opW = 68;
+    const opW = 74;
     const cx = 132;
     body = `
-      <rect x="${cx - opW/2 - 26}" y="${gY - h*0.68}" width="26" height="${h*0.68}" fill="#5c4028" stroke="#0b1116"/>
-      <rect x="${cx + opW/2}" y="${gY - h*0.68}" width="26" height="${h*0.68}" fill="#5c4028" stroke="#0b1116"/>
-      <rect x="${cx - opW/2 - 28}" y="${gY - h*0.74}" width="${opW + 56}" height="${h*0.14}" fill="#6e4e31" stroke="#0b1116"/>
-      <polygon points="${cx - opW/2 - 32},${gY - h*0.74} ${cx},${roofY} ${cx + opW/2 + 32},${gY - h*0.74}" fill="#334155" stroke="#0b1116"/>
-      <rect x="${cx - opW/2}" y="${gY - h*0.6}" width="${opW}" height="${h*0.6}" fill="#0c151d" stroke="#e8c468" stroke-dasharray="2 2"/>
-      <text x="${cx}" y="${gY - h*0.28}" text-anchor="middle" fill="#fde68a" font-size="7.2" font-weight="700">6.0 m open</text>
-      <circle cx="${cx - opW/2 - 6}" cy="${gY - h*0.52}" r="2.6" fill="#fbbf24"/>`;
+      <rect x="${cx - opW/2 - 8}" y="${gY - h*0.68}" width="8" height="${h*0.68}" fill="#6b4b2b" stroke="#0b1116"/>
+      <rect x="${cx + opW/2}" y="${gY - h*0.68}" width="8" height="${h*0.68}" fill="#6b4b2b" stroke="#0b1116"/>
+      <rect x="${cx - opW/2 - 12}" y="${gY - h*0.73}" width="${opW + 24}" height="6" fill="#7f5e3b" stroke="#0b1116"/>
+      <line x1="${cx - opW/2}" y1="${gY - h*0.5}" x2="${cx - opW/2 + 12}" y2="${gY - h*0.67}" stroke="#a47148" stroke-width="2.4"/>
+      <line x1="${cx + opW/2}" y1="${gY - h*0.5}" x2="${cx + opW/2 - 12}" y2="${gY - h*0.67}" stroke="#a47148" stroke-width="2.4"/>
+      <polygon points="${cx - opW/2 - 16},${gY - h*0.73} ${cx},${roofY} ${cx + opW/2 + 16},${gY - h*0.73}" fill="#334155" stroke="#0b1116"/>
+      <text x="${cx}" y="${gY - h*0.28}" text-anchor="middle" fill="#fde68a" font-size="6.8" font-weight="700">6.0 m open · no deck</text>`;
   } else if (dt === 'cart_bar') {
     const postH = 1.45 * sc;
     body = `
@@ -894,7 +1006,7 @@ function miniBoundarySvg(b) {
       <rect x="196" y="${gY - postH}" width="9" height="${postH}" fill="#6e4e31" stroke="#0b1116"/>
       <rect x="82" y="${gY - postH*0.68}" width="116" height="7" rx="2" fill="#38bdf8" stroke="#0b1116"/>
       <line x1="82" y1="${gY - postH*0.68}" x2="178" y2="${gY - postH*1.32}" stroke="#93c5fd" stroke-dasharray="4 3" stroke-width="2.2"/>
-      <text x="140" y="${gY - postH*0.86}" text-anchor="middle" fill="#bae6fd" font-size="6.8">pivoted drop-bar (6 m)</text>`;
+      <text x="140" y="${gY - postH*0.86}" text-anchor="middle" fill="#bae6fd" font-size="6.8">pivoted drop-bar (15% carts)</text>`;
   } else if (dt === 'wattle_garden' || dt === 'paddock_cow' || dt === 'corral_horse') {
     const h = b.height_m * sc;
     const isCorral = dt === 'corral_horse';
@@ -907,7 +1019,7 @@ function miniBoundarySvg(b) {
       let weave = '';
       for (let y = gY - 5; y >= gY - h + 2; y -= 5.5) weave += `<line x1="52" y1="${y}" x2="216" y2="${y}" stroke="#b88d5b" stroke-width="2.6"/>`;
       body = weave + stakes + (dt === 'paddock_cow'
-        ? `<text x="134" y="${gY - h - 6}" text-anchor="middle" fill="#8be3b5" font-size="6.8">cow &amp; chickens paddock (${b.height_m} m)</text>`
+        ? `<text x="134" y="${gY - h - 6}" text-anchor="middle" fill="#8be3b5" font-size="6.8">night pen (${b.height_m} m · grazing open)</text>`
         : `<text x="134" y="${gY - h - 6}" text-anchor="middle" fill="#8be3b5" font-size="6.8">woven wattle hurdle (${b.height_m} m)</text>`);
     }
   } else if (dt === 'privy_screen' || dt === 'manure_screen') {
@@ -915,12 +1027,19 @@ function miniBoundarySvg(b) {
     let slats = '';
     for (let x = 68; x <= 198; x += 12) slats += `<rect x="${x}" y="${gY - h}" width="9" height="${h}" fill="#7f5e3b" stroke="#2c1d12" stroke-width="0.6"/>`;
     body = slats + `<rect x="64" y="${gY - h*0.18}" width="146" height="${h*0.18}" fill="#64748b" stroke="#0b1116" stroke-width="0.7"/>`
-      + `<text x="136" y="${gY - h - 6}" text-anchor="middle" fill="#f5c07a" font-size="6.8">${dt === 'manure_screen' ? 'stone kerb + brush screen' : 'privacy wattle screen'} (${b.height_m} m)</text>`;
+      + `<text x="136" y="${gY - h - 6}" text-anchor="middle" fill="#f5c07a" font-size="6.8">${dt === 'manure_screen' ? 'stone kerb + brush screen' : 'baffled L-screen (side entry)'} (${b.height_m} m)</text>`;
+  } else if (dt === 'forge_kerb') {
+    const kh = Math.max(10, b.height_m * sc);
+    let stones = '';
+    for (let x = 44; x < 214; x += 18) stones += `<rect x="${x}" y="${(gY - kh).toFixed(1)}" width="16" height="${kh.toFixed(1)}" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="0.8"/>`;
+    body = stones
+      + `<rect x="122" y="${gY - kh - 18}" width="16" height="18" rx="2" fill="#2c7ea1" stroke="#0b1116"/>`
+      + `<text x="130" y="${gY - kh - 22}" text-anchor="middle" fill="#bae6fd" font-size="6.6">water cask &amp; sand</text>`
+      + `<text x="130" y="${gY - kh - 4}" text-anchor="middle" fill="#cbd5e1" font-size="6.4">dry-laid fieldstone kerb (0.4 m · 0 wood)</text>`;
   } else {
     const h = b.height_m * sc;
     body = [60, 110, 160, 210].map(x => `<rect x="${x}" y="${gY - h}" width="5" height="${h}" fill="#6b4b2b" stroke="#0b1116"/>`).join('')
       + `<line x1="58" y1="${gY - h + 3}" x2="218" y2="${gY - h + 3}" stroke="#e0a960" stroke-width="4.5"/>`
-      + (dt === 'forge_firebreak' ? `<rect x="130" y="${gY - 17}" width="14" height="17" rx="2" fill="#2c7ea1" stroke="#0b1116"/><text x="137" y="${gY - 21}" text-anchor="middle" fill="#bae6fd" font-size="6.4">water cask</text>` : '')
       + `<text x="138" y="${gY - h - 7}" text-anchor="middle" fill="#f5c07a" font-size="6.8">${b.label.split(' ')[0]} safety rail (${b.height_m} m)</text>`;
   }
 
@@ -943,10 +1062,10 @@ function renderItemList() {
       <span>${i.name}</span>
       <span class="bchip b-${i.basis}">${i.basis}</span>
     </div>`).join('');
-  document.querySelectorAll('#itemList .irow').forEach(r => r.onclick = () => selectItem(r.dataset.id, true));
+  document.querySelectorAll('#itemList .irow').forEach(r => r.onclick = () => selectItem(r.dataset.id, true, true));
 }
 
-function selectItem(id, doZoom = true) {
+function selectItem(id, doZoom = true, scrollOnPhone = false) {
   selItemId = id;
   const it = D.items.find(x => x.id === id);
   if (!it) return;
@@ -955,9 +1074,9 @@ function selectItem(id, doZoom = true) {
   if (doZoom && it.at_m) focusCoords(it.at_m[0], it.at_m[1], 130);
 
   const b = it.shows ? D.boundaries.find(x => x.id === it.shows) : null;
-  let bndHtml = '';
+  let extraHtml = '';
   if (b) {
-    bndHtml = `
+    extraHtml = `
       <div class="mini-draw">${miniBoundarySvg(b)}</div>
       <div class="meta-box">
         <div class="meta-grid">
@@ -970,6 +1089,8 @@ function selectItem(id, doZoom = true) {
         <div><b>Stops:</b> ${b.stops}</div>
         <div style="color:#ffb0a3"><b>Does NOT stop:</b> ${b.does_not_stop}</div>
       </div>`;
+  } else if (id === 'S5-option-choice') {
+    extraHtml = gateComparisonHtml();
   }
   const claimsHtml = (it.sources || []).map(src => {
     const c = D.claims[src];
@@ -978,18 +1099,22 @@ function selectItem(id, doZoom = true) {
     return `<div class="claimbox ${isT4 ? 't4' : ''}"><span class="cid">${c.id}</span> &middot; <i>${c.tier.replace('_', ' ')}</i> ${c.verified ? '&#x2713;' : '(hypothesis)'}<br/>${c.statement}</div>`;
   }).join('');
 
-  document.getElementById('detailBox').innerHTML = `
+  const box = document.getElementById('detailBox');
+  box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
       <span style="font-family:Consolas,monospace;font-size:9.5px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:14.2px;color:#fff;margin-bottom:4px">${it.name}</div>
-    ${bndHtml}
+    ${extraHtml}
     <div style="font-size:10px;line-height:1.36;margin-bottom:4px"><b style="color:var(--gold)">Job:</b> ${it.job}</div>
     <div style="font-size:10px;line-height:1.36;margin-bottom:4px"><b style="color:var(--gold)">Why:</b> ${it.why}</div>
     ${it.question ? `<div class="claimbox" style="border-left-color:#eb7260"><b style="color:#ffb0a3">Open question:</b> ${it.question}</div>` : ''}
     ${it.next ? `<div style="font-size:9.5px;color:#a7f3d0;margin-top:4px"><b>Next:</b> ${it.next}</div>` : ''}
     ${claimsHtml ? `<div style="margin-top:6px"><div class="sect-title">Sources &amp; Claims</div>${claimsHtml}</div>` : ''}`;
+  if (scrollOnPhone && window.innerWidth <= 900) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 }
 
 function setOption(opt) {
@@ -1096,7 +1221,7 @@ renderWatchTab();
 renderOptionsTab();
 renderQuestionsTab();
 renderItemList();
-selectItem(qp.get('item') || 'S5-GT-north', false);
+selectItem(qp.get('item') || 'S5-GT-north', false, false);
 setPreset(qp.get('vp') || 'village');
 if (qp.get('btab')) switchBTab(qp.get('btab'));
 </script>

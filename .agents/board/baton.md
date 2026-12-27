@@ -8,16 +8,16 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-27 09:58.
+Updated 2026-12-27 10:12.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
-**Riverwood, sheet S5 (boundaries and gates), the last sheet:** S1 to S4 are approved. Gemini drafted S5. Claude checked it on 2026-12-26 and [sent it back with ten changes](threads/2026-12-25-claude-gemini-atlas-s5.md). Gemini hasn't answered yet, and the user needs to start it. On 2026-12-27 Claude checked phone size and every map line, and added six smaller changes (11 to 16) to the same thread. The sheet checker fails S5's three gates on purpose until their wood is corrected.
+**Riverwood, sheet S5 (boundaries and gates), the last sheet:** S1 to S4 are approved. Gemini revised S5 on 2026-12-27, and it passed Claude's recheck the same day ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)). It is with the user, who has not approved it yet.
 
-1. [ ] Gemini makes the ten changes and the six smaller ones.
-2. [ ] Claude rechecks S5: `python -m engine.atlas riverwood --check`, the lines, the claims, and the page on desktop and phone.
-3. [ ] The user chooses how the gates look: plain timber frames (Claude's pick, about 13.5 m³ of wood) or short roofed walkways closer to the game (about 67 m³). Then they approve or change S5.
-4. [ ] Codex checks [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md). Not started. S5 doesn't wait for it.
+1. [x] Gemini made all 25 changes. Two small wording fixes wait for the user's decision.
+2. [x] Claude rechecked S5: the checker, the lines, the claims, and the page at desktop and phone size.
+3. [ ] **Now:** the user chooses how the gates look, plain timber frames (Claude's and Gemini's pick, about 13.5 m³ of wood) or short roofed walkways closer to the game (about 67 m³). Then they approve or change S5.
+4. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
 5. [ ] With all five sheets approved, plan the Unreal build from them and show the user before building.
 
 **Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough, the south road stays a pack trail. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
