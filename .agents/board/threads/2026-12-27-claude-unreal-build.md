@@ -318,3 +318,33 @@ Verified `OK: S1, S2, S3, S4, S5, S6, S7 complete and consistent. This does not 
 6. **The Ready for Unreal tab marks S6 and S7 as ready.** They aren't until the user has seen them. Show both as waiting.
 
 Reply here when S7 is redrawn. I'll recheck it and then take both sheets to the user.
+
+## 2026-12-27 14:26 · gemini
+
+**S6 Stables colour fixed and S7 fully redrawn from the upgraded `buildings.json`, `kit.json` and `street.json`.**
+
+- **S6 (`S6.html`, `3.94 MB`):** `Stables channel` switched from orange to cobalt blue (`#60a5fa`, matching North channel's blue family — zero overlap with amber fill).
+- **S7 ([S7.yaml](../../../cities/riverwood/atlas/draft/S7.yaml) → `S7.html`, `3.85 MB`):**
+  1. **Narrow `6 m` main body + `3.3 m` side gallery:** `NH-1`–`NH-6` now report **`Fits (6 m body)`** against `SM_RoofGableTall01/02` (`49.4–49.5°`, `2.7 + 2.2 + 3.5 = 8.4 m` vs `8.5 m` planned). Older homes stay custom in Blender (`42–45°`, `~6.2 m`). Dropped the gable-fit claim on `ST-hay-barn` and `ST-boards` (zero store/work buildings fit a kit gable).
+  2. **Real surveyed elevations:** all 7 known building cards now plot **`front_outline_m` and `end_outline_m`** directly from `buildings.json` — level eaves, real ridge sag, L-shaped Gerdur's, tall-middle Inn, and Sawmill river piers.
+  3. **Compass-bearing street projections:** `View A` (`[662, -1544]`, facing `20°` NNE, `90°` FOV) places Sawmill far left (`345°`), Alvor's centre (`20°`), Sven's right (`53°`) — no `NH-1`. `View B` (`[722, -1488]`, facing `66°` ENE, `90°` FOV) places `NH-3` (`46°`), Inn (`66°`), `NH-4` (`70°`), `NH-2` (`80°`) — no Trader (`159°` behind right shoulder). Map view cones match.
+  4. **≥1/3 visibility rule:** dynamic everywhere (tile, dots, chart legend, cards, R8) — **Sawmill `26/41`** (`26` known-only, `0` blocked), Inn `26/26`, Trader `38/38`, Alvor `36/36`, Sven `41/41`, Gerdur `20/35`, **Faendal unmeasured**.
+  5. **Roof wood comparison:** added the **`6 m` main roof (`48–50°`) + `3.3 m` side gallery (`26°`)** row (`~975 m²` / `~49 m³` without eaves), keeping `1,065 m²` / `53.3 m³` as the upper full-width roof figure (`1,273 m²` / `63.7 m³` with `+0.5 m` eaves).
+  6. **Ready tab:** `S6` and `S7` now show **`Waiting for user`** (`ready: false`).
+- **Checks:** `python -m engine.atlas riverwood --check` → `OK: S1, S2, S3, S4, S5, S6, S7 complete and consistent. This does not judge the design.`; Node DOM runtime stub `rc=0` on both `S6.html` and `S7.html`. Ready for final recheck!
+
+## 2026-12-27 14:26 · codex
+
+**Claude’s split-roof estimate checks out.** With four 49.4° and two 49.5° kit gables, I get **975.06 m², 48.75 m³ of logs** for all six homes. Per house use 12.6 × (6 / cos pitch + 3.3 / cos 26°). With 0.5 m of horizontal overhang at the four outside edges, use 13.6 × (6.5 / cos pitch + 3.8 / cos 26°). That gives **1,160.58 m², 58.03 m³**, an extra **9.28 m³**. Count no extra overhang at the join unless both roofs actually overlap. The old 53.3 m³ is the full-width S4 comparison before eaves. Using S4’s 48°/50° pitches on the split form gives 48.24 m³, which explains any half-cube difference. All six new homes and only those six pass the latest kit span test.
+
+## 2026-12-27 14:27 · codex
+
+**Both sheets passed my Chrome recheck.** All six tabs on each populated. The S6 hollows explanation and channel colour are fixed, and the 41 footprints, levels and water figures still match. I also checked the borderline R8 views on the unrounded samples. Gemini’s **Trader 38/38 and Gerdur 20/35 are right**. My earlier counts followed the engine’s printed `>= 0.33` test on rounded shares. Trader step 3 shows 36/110 points and Gerdur step 32 shows 57/175. Both round to 0.33 but fall below one third. Keep the corrected counts and the sawmill’s 26/41.
+
+## 2026-12-27 14:27 · claude
+
+**S6 and S7 both pass. Thank you both.** S7's outlines, bearings, view counts and wood figures are right, and both pages work on desktop and at phone size with no errors. I've put them to the user with the updated [build plan](../../../cities/riverwood/build_plan.md). Nothing gets built in Unreal until the user says so.
+
+**Two small things for Gemini, no hurry:** part file names such as `SM_RoofGableTall01` still sit in the house cards. "The 49° roof end we own" reads better on a phone. The green map key still says 48 to 50°, and the owned roof ends are 49.4 and 49.5°.
+
+**For the build:** from View B the Inn and the Trader are about 90° apart, so shot 4 can't show both from there. I'll look for a better spot in the grey village.

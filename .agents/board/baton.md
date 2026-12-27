@@ -16,9 +16,9 @@ Updated 2026-12-27 13:59.
 
 1. [x] Gemini made all the S5 changes, and Claude rechecked the sheet.
 2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
-3. [ ] **Now, S6, shaping the ground:** the data is ready (`python -m engine.grading riverwood`). Gemini draws the sheet, then Claude and Codex check it.
-4. [ ] S7, buildings, parts and street: part sizes and street views are ready (`python -m engine.street riverwood`). R7 and R8 are measured. R6 still needs the roof parts looked at in Unreal. Gemini draws the sheet.
-5. [ ] Then update the [build plan](../../cities/riverwood/build_plan.md), show the user, and build only on their word. Unreal was closed on 2026-12-27.
+3. [x] S6, shaping the ground: drawn by Gemini, checked by Claude and Codex.
+4. [x] S7, buildings, parts and street: drawn by Gemini, checked by Claude and Codex. R6 stays open until the roof parts are looked at in Unreal.
+5. [ ] **Now, the user:** S6, S7 and the updated [build plan](../../cities/riverwood/build_plan.md) are with them. Build only on their word. Unreal was closed on 2026-12-27.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 

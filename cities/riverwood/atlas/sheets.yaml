@@ -75,7 +75,7 @@ sheets:
 
   - id: S6
     name: Shaping the ground
-    status: ready                    # 2026-12-27. Added by the user, who paused the Unreal build until S6 and S7 are done
+    status: checked                  # 2026-12-27. Checked by Claude and Codex, waiting for the user. The Unreal build is paused until S6 and S7 are done
     shapes_ground: true              # The checker tests every row in levels:
     question: What has to be dug, filled, drained or put back before anything can stand here?
     must_answer:
@@ -88,7 +88,7 @@ sheets:
 
   - id: S7
     name: Buildings, parts and street
-    status: ready                    # 2026-12-27. Part sizes and street views are in kit.json and street.json. Floors come from S6
+    status: checked                  # 2026-12-27. Checked by Claude and Codex, waiting for the user. How the parts look is still open
     question: What does each building look like, what is it made from, and does the street feel like Riverwood?
     must_answer:
       - What does each of the seven known buildings look like from the front and the side?

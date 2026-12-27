@@ -656,7 +656,7 @@ function renderChannels() {
   if (curRain === 'before') { g.style.opacity = '0.28'; } else { g.style.opacity = '1'; }
   D.rain.drains.forEach(d => {
     const isN = ['North channel', 'East branch', 'Stables channel'].includes(d.name);
-    const col = d.name === 'Stables channel' ? '#f59e0b' : (isN ? '#38bdf8' : '#2dd4bf');
+    const col = d.name === 'Stables channel' ? '#60a5fa' : (isN ? '#38bdf8' : '#2dd4bf');
     const wid = 1.1 + d.wide_m * 0.7;
     el('polyline', { points: ptsStr(d.line_m), fill: 'none', stroke: '#08121a', 'stroke-width': wid + 1.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
     el('polyline', { points: ptsStr(d.line_m), fill: 'none', stroke: col, 'stroke-width': wid, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
