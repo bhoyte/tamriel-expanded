@@ -25,7 +25,7 @@ FPS, SR, W, H, N, END = 24, 48000, int(720 * BIG), int(1280 * BIG), 60 * 48000, 
 CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
 MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
 BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (48.8, "9  The third")]
-LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Base swim speeds from Skyrim", 1085)]
+LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 910), (16.0, 19.9, "Strike time from Florida gar", 922), (33.0, 36.4, "Base swim speeds from Skyrim", 922)]  # Nothing sits below 922 (1,383 px at film size), where the Shorts buttons and title go
 TIGHT, DROP = FILM or "tight" in sys.argv, (143, 192)  # The frames the tighter opening leaves out (5.96 to 8 s)
 SAVED = (DROP[1] - DROP[0]) / FPS if TIGHT else 0
 if TIGHT:  # From the third line on, everything is earlier; that line is also read a little faster, as the stand-in is slow
@@ -155,7 +155,7 @@ def frame(n):
     def words(text, y, k, font, size):
         y, size = y * BIG, int(size * BIG)
         over = Image.new("L", (W, H))
-        ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=round(BIG))
+        ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=1)
         soft = Image.new("L", (W, H))
         ImageDraw.Draw(soft).text((W / 2 + BIG, y + 2 * BIG), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=int(4 * BIG))
         im.paste((8, 14, 14), (0, 0), soft.point(lambda q: int(q * k * 0.55)))
@@ -164,10 +164,10 @@ def frame(n):
     for a, b, text, y in LABELS:
         k = min(1, max(0, (t - a) / 0.25 + (a == 0)), max(0, (b - t) / 0.4))
         if k > 0:
-            words(text, y, k, "georgiai.ttf", 38 if y == 1000 else 26)
+            words(text, y, k, "georgiai.ttf", 38 if y == 910 else 26)
     if 15.9 <= t < RAMP + 0.4:  # Says plainly that this is slow motion
         real = min(32, max(0, (t - AGAIN) / 20 * 1000 + 32))
-        words(f"20× SLOWER  ·  {real:4.1f} ms", 1030, 1, "consolab.ttf", 40)
+        words(f"20× SLOWER  ·  {real:4.1f} ms", 870, 1, "consolab.ttf", 40)
     return im.tobytes()
 
 
