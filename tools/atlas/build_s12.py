@@ -286,6 +286,16 @@ __SHARED_CSS__
 .num-r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hud-tl{max-width:calc(100% - 56px)}
 .mapwrap{background:#0e1720}
+.phone-plates{display:none}
+@media (max-width:700px){
+  .mapwrap{display:none!important}
+  .phone-plates{display:flex!important;flex-direction:column;gap:12px;padding:10px;background:#070c10;order:1;width:100%}
+  .pplate{background:#0b1116;border:1px solid var(--border);border-radius:8px;overflow:hidden;width:100%}
+  .pplate-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#0f1821;border-bottom:1px solid #1e2d3b;font-size:14px!important;font-weight:700;color:var(--gold);flex-wrap:wrap}
+  .pplate svg{width:100%;height:auto;display:block;background:#0e1720}
+  .pplate-scale{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b131b;border-top:1px solid #1c2a38;font-size:13px!important;color:var(--muted)}
+  .pplate-sbar{height:6px;border:1.5px solid #e9eff5;border-top:none}
+}
 @media (max-width:900px){
   html,body{height:auto;overflow:auto;max-width:100vw;overflow-x:hidden}
   body{display:block}
@@ -312,6 +322,7 @@ __SHARED_CSS__
 </style>
 </head>
 <body>
+<svg id="sharedDefsSvg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"></svg>
 <header>
   <div class="brand">
     <div class="sbadge">SHEET S12</div>
@@ -368,6 +379,7 @@ __SHARED_CSS__
         <button class="zbtn" id="btnReset" title="Fit drawing">&#x27F3;</button>
       </div>
     </div>
+    <div id="phonePlates" class="phone-plates"></div>
 
     <div class="bottom tall" id="bottomDeck">
       <div class="btabs">
@@ -496,7 +508,7 @@ function pts(arr, ox, oy, sc, flipY){
   return arr.map(p => `${(ox + p[0]*sc).toFixed(2)},${(oy + (flipY ? -p[1]*sc : p[1]*sc)).toFixed(2)}`).join(' ');
 }
 
-function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive){
+function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive, minLabelFs = 7.2){
   const labels = [];
   shapes.forEach(sh => {
     const st = shapeStyle(sh.m, sh);
@@ -537,12 +549,27 @@ function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive){
       const xs = pArr.map(q=>q[0]), ys = pArr.map(q=>q[1]);
       const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
       const rw = (Math.max(...xs)-Math.min(...xs))*sc;
-      labels.push({ x: ox+cx*sc, y: oy+cy*sc, text: sh.t, fs: Math.min(10.5, Math.max(7.2, rw/11)) });
+      labels.push({ x: ox+cx*sc, y: oy+cy*sc, text: sh.t, rw, fs: Math.max(minLabelFs, Math.min(14, rw/9)) });
     }
   });
   labels.forEach(lb => {
-    const t = el('text', { x: lb.x, y: lb.y, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': lb.fs, 'font-weight': 800, stroke: '#0b131b', 'stroke-width': 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, parent);
-    t.textContent = lb.text;
+    const words = String(lb.text).split(/\s+/);
+    const approxW = lb.text.length * lb.fs * 0.54;
+    let lines = [lb.text];
+    if (approxW > lb.rw * 0.92 && words.length >= 2){
+      const mid = Math.ceil(words.length / 2);
+      lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+    }
+    const t = el('text', { x: lb.x, y: lb.y, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': lb.fs, 'font-weight': 800, stroke: '#0b131b', 'stroke-width': lb.fs >= 11 ? 3.0 : 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, parent);
+    if (lines.length === 1){
+      t.textContent = lines[0];
+    } else {
+      const startDy = -((lines.length - 1) * 0.55);
+      lines.forEach((ln, li) => {
+        const ts = el('tspan', { x: lb.x, dy: li === 0 ? `${startDy.toFixed(2)}em` : '1.1em' }, t);
+        ts.textContent = ln;
+      });
+    }
   });
 }
 
@@ -555,12 +582,12 @@ function drawGround(parent, grPts, ox, oy, sc, bottomZ){
   el('polyline', { points: pts(grPts, ox, oy, sc, true), fill: 'none', stroke: '#6c8a56', 'stroke-width': 1.8 }, parent);
 }
 
-function drawBar18(parent, x, baseY, sc){
+function drawBar18(parent, x, baseY, sc, fs = 7.8){
   const h18 = 1.8 * sc;
   el('line', { x1: x, y1: baseY, x2: x, y2: baseY - h18, stroke: '#e8c468', 'stroke-width': 1.8 }, parent);
   el('line', { x1: x-4, y1: baseY, x2: x+4, y2: baseY, stroke: '#e8c468', 'stroke-width': 1.2 }, parent);
   el('line', { x1: x-4, y1: baseY-h18, x2: x+4, y2: baseY-h18, stroke: '#e8c468', 'stroke-width': 1.2 }, parent);
-  const t = el('text', { x: x-6, y: baseY - h18/2 + 2.5, 'text-anchor': 'end', fill: '#e8c468', 'font-size': 7.8, 'font-weight': 700 }, parent);
+  const t = el('text', { x: x-5, y: baseY - h18/2 + fs*0.35, 'text-anchor': 'end', fill: '#e8c468', 'font-size': fs, 'font-weight': 700 }, parent);
   t.textContent = '1.8 m';
 }
 
@@ -601,10 +628,72 @@ function applyView(){
   document.getElementById('scaleLabel').textContent = `${nice} m`;
 }
 
+function renderPhonePlates(){
+  const wrap = document.getElementById('phonePlates');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const targetW = 360;
+  function makeCard(title, subtitle, sc, vh, drawFn){
+    const card = document.createElement('div');
+    card.className = 'pplate';
+    card.innerHTML = `<div class="pplate-head"><span>${h(title)}</span><span style="color:#b8cbde;font-size:13px">${h(subtitle)}</span></div>`;
+    const psvg = document.createElementNS(SVG_NS, 'svg');
+    psvg.setAttribute('viewBox', `0 0 ${targetW} ${Math.max(120, Math.round(vh))}`);
+    drawFn(psvg);
+    card.appendChild(psvg);
+    const nice = [1, 2, 5, 10].find(m => m * sc >= 48) || 10;
+    const barW = Math.min(180, Math.round(nice * sc));
+    const sdiv = document.createElement('div');
+    sdiv.className = 'pplate-scale';
+    sdiv.innerHTML = `<div class="pplate-sbar" style="width:${barW}px"></div><span>${nice} m</span><span style="margin-left:auto">Full width &middot; own scale</span>`;
+    card.appendChild(sdiv);
+    wrap.appendChild(card);
+  }
+  function addSideCard(title, sideObj, onClick){
+    if (!sideObj || !(sideObj.shapes || []).length) return;
+    const bd = sideBounds(sideObj);
+    const spanX = Math.max(bd.maxX - bd.minX, sideObj.wide_m || 6);
+    const sc = Math.min(34, (targetW - 62) / spanX);
+    const ox = 46 - bd.minX * sc;
+    const baseY = 18 + bd.maxY * sc;
+    const vh = baseY + Math.abs(Math.min(bd.minY, -0.8)) * sc + 16;
+    makeCard(title, `${sideObj.wide_m || '?'} m wide`, sc, vh, psvg => {
+      drawGround(psvg, sideObj.ground, ox, baseY, sc, bd.minY - 0.6);
+      drawShapeList(psvg, sideObj.shapes || [], ox, baseY, sc, true, false, 12.5);
+      drawBar18(psvg, Math.max(38, ox - 6), baseY, sc, 11.5);
+      if (onClick) { psvg.style.cursor = 'pointer'; psvg.onclick = onClick; }
+    });
+  }
+  function addPlanCard(b, pl){
+    const spanX = Math.max(b.size_m[0], 4);
+    const spanY = Math.max(b.size_m[1], 4);
+    const sc = Math.min(34, (targetW - 36) / spanX);
+    const ox = (targetW - spanX * sc) / 2;
+    const oy = 18;
+    const vh = oy + spanY * sc + 20;
+    makeCard(`${pl.name}`, `${b.size_m[0]} × ${b.size_m[1]} m`, sc, vh, psvg => {
+      drawShapeList(psvg, pl.shapes || [], ox, oy, sc, false, true, 12.5);
+    });
+  }
+  if (curMode === 'fronts'){
+    D.buildings.forEach(bd => {
+      addSideCard(`${bd.id}`, bd.sides.front, () => { curMode = 'main'; syncModeBtns(); selectBuilding(bd.id); });
+    });
+    return;
+  }
+  const b = curB();
+  const plansOrd = [...b.plans].sort((a,c) => (Math.abs(a.z)<0.1?-1:0) - (Math.abs(c.z)<0.1?-1:0) || a.z - c.z);
+  addSideCard(`Front — ${b.id}`, b.sides.front);
+  plansOrd.forEach(pl => addPlanCard(b, pl));
+  addSideCard(`Section (front → back)`, b.section);
+  ['back','left','right'].forEach(sd => {
+    if (b.sides[sd]) addSideCard(`${sd[0].toUpperCase()+sd.slice(1)} side`, b.sides[sd]);
+  });
+}
+
 function renderDrawing(){
   const b = curB();
   svg.innerHTML = '';
-  addDefs(svg);
   const root = el('g', {}, svg);
 
   if (curMode === 'fronts'){
@@ -639,6 +728,7 @@ function renderDrawing(){
     plateW = maxX + 30; plateH = yOff - 150;
     document.getElementById('hudStatus').innerHTML = `<b>All 22 Fronts — same metre scale</b> &middot; Gold bar = 1.8 m &middot; Click any facade to open its full sheet`;
     fitPlate();
+    renderPhonePlates();
     return;
   }
 
@@ -673,6 +763,7 @@ function renderDrawing(){
     plateW = maxX + 16; plateH = maxY + 14;
     document.getElementById('hudStatus').innerHTML = `<b>${h(b.id)}</b> &middot; ${b.size_m[0]}×${b.size_m[1]} m &middot; ${h(b.cover)} roof &middot; ${h(b.walls)} walls${b.flipped?' · flipped':''} &middot; S13 weathered palette`;
     fitPlate();
+    renderPhonePlates();
     return;
   }
 
@@ -709,6 +800,7 @@ function renderDrawing(){
   plateW = maxX + 24; plateH = maxY + 20;
   document.getElementById('hudStatus').innerHTML = `<b>${h(b.id)} — Cross-Section &amp; All 4 Sides</b> &middot; Far-to-near order with posts, rails, steps, horns &amp; ground slope`;
   fitPlate();
+  renderPhonePlates();
 }
 
 function renderSidebar(){
@@ -843,6 +935,7 @@ window.addEventListener('resize', applyView);
 const qp = new URLSearchParams(location.search);
 if (qp.get('b') && D.buildings.some(x => x.id === qp.get('b'))) curBId = qp.get('b');
 if (qp.get('m') && ['main','elev','fronts'].includes(qp.get('m'))) curMode = qp.get('m');
+addDefs(document.getElementById('sharedDefsSvg'));
 syncModeBtns();
 renderSidebar();
 renderStaticTabs();

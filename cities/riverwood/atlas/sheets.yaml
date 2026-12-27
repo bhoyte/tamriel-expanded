@@ -170,7 +170,7 @@ sheets:
 
   - id: S16
     name: Does it all fit?
-    status: ready
+    status: drafted
     drawn_from: fit.yaml
     question: Do the layers agree, and is anything left that would stop a builder?
     must_answer:
