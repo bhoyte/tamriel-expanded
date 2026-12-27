@@ -778,8 +778,11 @@ def draw(sc, shot, season, size, dark, light, people=True):
     for t in sc.trees:
         v.tree(t, tints[t["kind"]], light, season == "winter")
     v.air(light)
+    ahead = np.array(shot["look_m"][:2], float) - shot["eye_m"][:2]
+    blows = np.array(sc.cfg["light"][season]["wind_to"])  # East and north. How much of it runs across the picture
+    breeze = float(blows @ [ahead[1], -ahead[0]] / np.hypot(*ahead))
     for s in sc.smoke:
-        v.plume(s["p"], light, 1 if season == "autumn" else 0.5)
+        v.plume(s["p"], light, breeze)
     v.owners = owners
     return v
 

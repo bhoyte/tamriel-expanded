@@ -244,7 +244,7 @@ def run(city):
     out = dict(
         note="Compares what the sheets say. It can't tell whether a shared figure is true.",
         first_build=L.first_build, checks=checks, passed=sum(c["ok"] for c in checks), failed=[c["question"] for c in checks if not c["ok"]],
-        answered=L.fit_y["answered"], open=L.fit_y["open"], stops_a_builder=len(stops), fits=all(c["ok"] for c in checks) and not stops,
+        answered=L.fit_y["answered"], open=L.fit_y["open"], challenge=L.fit_y["challenge"], stops_a_builder=len(stops), fits=all(c["ok"] for c in checks) and not stops,
     )
     (L.data / "fit.json").write_text(json.dumps(out, ensure_ascii=False, default=lambda x: x.item()), encoding="utf-8")
     return out
@@ -255,5 +255,5 @@ if __name__ == "__main__":
     done = run(sys.argv[1])
     for c in done["checks"]:
         print("ok  " if c["ok"] else "FAIL", c["question"], "" if c["ok"] and "-v" not in sys.argv else c["values"])
-    print(f"{done['passed']} of {len(done['checks'])} agree. {len(done['open'])} unknowns, {done['stops_a_builder']} stop a builder.")
+    print(f"{done['passed']} of {len(done['checks'])} agree. {len(done['answered'])} questions settled, {done['stops_a_builder']} left that would stop a builder.")
     sys.exit(not done["fits"])

@@ -32,7 +32,7 @@ needs:
   Belief and burial: {S11: [S11-burial-ground, S11-bridge-shrine]}
   Meeting and quarrels: {S11: [S11-gathering-green, S11-gerdur-yard-council]}
 
-# What we still don't know, and what a builder does meanwhile
+# Our best calls. Riverwood is fiction in a world with magic, so we decide what makes sense and invite people to argue
 answered:                          # Were open. S16 lists them with what we decided
   - {id: wheel, what: "Can the river turn the mill wheel?", answer: "Not on its own. The river passes at 7 cm a second and the wheel needs 2.4 m. A 610 m wooden channel brings water from higher up, from March to May.", sources: [RW-REC-049]}
   - {id: fire_gap, what: "Are the homes far enough apart?", answer: "By heat alone, yes. Only the Inn would light its neighbours, so four walls get clay and limewash.", sources: [RW-REC-050, RW-HIST-100]}
@@ -41,7 +41,16 @@ answered:                          # Were open. S16 lists them with what we deci
   - {id: reed, what: "Where does the thatch reed come from?", answer: "Lake Ilinalta, cut in winter in 7 to 8 days. The bed is our idea, since the game has no reed at all.", sources: [RW-REC-053]}
   - {id: soil, what: "Is the garden soil any good?", answer: "Good enough for the game: potatoes, cabbages and leeks grow beside the mill. Our beds assume the same soil.", sources: [RW-GAME-011]}
   - {id: books, what: "Does the village pay its way?", answer: "Only just, and not in a bad year. Boards sold to soldiers could close the gap, but then the new homes wait longer.", sources: [RW-REC-038]}
-open:
-  - {id: ice, what: "How deep snow lies and whether the river freezes", build: "25 cm of trodden snow and an open river", stops: false}
-  - {id: rock_rate, what: "How often rocks fall from the cliffs", build: "The homes where S4 puts them and the wood behind them kept", stops: false}
-  - {id: customs, what: "Which customs have a real parallel", build: "Only the marks S11 lists, called ours on screen", stops: false}
+  - {id: ice, what: "Does the river freeze?", answer: "Only along the banks, from about 18 December to 15 March. The fast middle stays open, so nobody walks across. Snow lies about 25 cm deep and gets trodden, not cleared.", sources: [RW-REC-054]}
+  - {id: rock_rate, what: "How often do rocks fall?", answer: "Fist-sized stones most springs. A block the size of a barrel about once in a generation, and the village remembers each one.", sources: [RW-REC-055]}
+  - {id: customs, what: "What do they celebrate?", answer: "Tamriel's own holidays, in a poor village's way: New Life, First Planting, Mid Year and Harvest's End. Quarrels get settled at First Planting. The small customs are ours.", sources: [RW-LORE-009]}
+  - {id: wind, what: "Which way does the smoke blow?", answer: "Down the gorge towards the bridge on still nights and mornings, and back up the valley on warm afternoons.", sources: [RW-REC-056]}
+  - {id: magic, what: "Why don't they just use magic?", answer: "Nobody here lives by it. Magic comes as a potion from the Trader or a healer in Whiterun, so the village runs on wood, water and hands.", sources: [RW-REC-057, RW-LORE-008]}
+open: []                           # Only for something that would stop a builder
+challenge:                         # The calls most worth arguing about. S16 shows them, and the videos can ask them
+  - {ask: "Would you build a 610 m water channel to run one saw?", ours: "Yes. The river is too slow, and the mill is why the village exists.", about: wheel}
+  - {ask: "Would you live under this cliff?", ours: "They do, and they never cut the pines above them.", about: rockfall}
+  - {ask: "The Inn could set three neighbours alight. Plaster the walls, or move the buildings?", ours: "Plaster. The Inn was there first.", about: fire_gap}
+  - {ask: "Sell the boards to the soldiers, or build homes with them?", ours: "Homes first, and money stays tight for 11 years.", about: books}
+  - {ask: "Mages exist. Why is anyone carrying water?", ours: "Because nobody here can afford one.", about: magic}
+  - {ask: "Riverwood has no wall. Brave, or foolish?", ours: "Neither. A wall would take over two years of spare wood and wouldn't stop a dragon.", about: wall}

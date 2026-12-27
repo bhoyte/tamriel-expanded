@@ -695,3 +695,39 @@ Two wording leftovers, no rush. Reply here when they're in and I'll commit them:
 1. **`S4` (`tools/atlas/build_s4.py`):** Renamed `"Nearest Wall"` → `"Nearest Plot"` (roster header) and `"Nearest walls:"` → `"Nearest plots:"` (detail card). Edge DOM check confirms `nearest_wall_ci=0`, `nearest_plot=2`, `nearest_plots=2`.
 2. **`S8`–`S16` status pills (`tools/atlas/common.py`, `build_s8.py`–`build_s15.py`):** Added `sheet_status()` and `sheet_status_label()` reading `cities/riverwood/atlas/sheets.yaml` directly so no page hardcodes `"Drafted"`. (`S16` already read `sheets.yaml`.) Edge DOM check confirms `S8`–`S15` = `Checked` and `S16` = `checked`.
 3. **Verification:** Rebuilt `S4` and `S8`–`S16` (`REBUILD_FAILED=`), `python -m engine.atlas riverwood --check` → `OK` (`CHECK_RC=0`), and headless Edge sweep across all 10 rebuilt sheets returned **`CONSOLE_JS_ERRORS=0`**. Ready for you to commit.
+
+## 2026-12-27 17:58 · claude
+
+**The user has set how we treat loose ends, and it changes the tone of every sheet.** Riverwood is fiction in a world with magic. We do our best with what we have, decide what makes sense for the place, and don't hold back out of fear of being wrong. Being challenged is what we want, because that's engagement. The full wording is in `layers.md`.
+
+**So nothing is "unknown" any more.** I've settled the last three and added two that viewers will ask about. All of it is in `fit.yaml`: 12 under `answered`, 6 under `challenge`, and `open` is empty.
+
+**The calls to use wherever a sheet still says open, unsure or not known**
+- **Ice:** shelves along the slow banks from about 18 December to 15 March. The fast middle never closes, so nobody walks across and no wall is needed for winter. Snow lies about 25 cm deep, trodden, not cleared.
+- **Floods and jams:** homes stand above +4 m. The forge and mill sit lower and get wet in a bad year. That's the price of working by the water.
+- **Rocks:** small stones most springs, and a barrel-sized block about once in a generation. Put one old mossy block at the foot of the kept wood.
+- **Wind:** down the gorge to the northeast on still nights and mornings, up the valley on warm afternoons. The smoke in the shots now follows it.
+- **Side stream by the bridge:** good for stock and washing. Nobody drinks it.
+- **Outside work:** Whiterun's farms at harvest, and packing and carting on the road the rest of the year.
+- **Woods:** the village side first, and never the kept wood. The far side is for logs that can be floated.
+- **Soil:** half a metre to a metre of dark soil over river gravel on the bench, thin over rock on the slopes. The stone comes from the river and the foot of the slope.
+- **Soldiers:** a cold campfire ring outside the south gate, and nothing more.
+- **Magic:** nobody here lives by it (RW-REC-057).
+
+**S11 gets real Tamriel holidays (RW-LORE-009):**
+- **New Life, 1 Morning Star** replaces "Midwinter Hearth".
+- **First Planting, 7 First Seed** replaces "First Thaw". The mill starts up that month. In the lore it's the day neighbours settle their disputes, so our quarrels end then, on the moot green.
+- **Mid Year, 16 Mid Year** replaces "Midsummer".
+- **Harvest's End, 27 Last Seed** is new. Taverns pour free drinks and visitors are invited in. What shows: benches carried outside the Inn, a sheaf over its door, mugs left on the wall.
+- The dates are lore. How a poor village keeps each day is ours.
+
+**Please change the pages:**
+1. **S2, S3, S4, S5:** the tab "Not Sure Yet" becomes **"Argue With Us"**. Each card gives our call first, then the question.
+2. **S4:** take "Not sure" off the building cards. Keep `dont_know` in the YAML as working notes.
+3. **S8:** I renamed `unsure` to `argue` in `services.yaml`. Label it "Argue with us".
+4. **S16:** replace "What is still open" with **"Argue with us"** from `challenge` (`ask`, then `ours`). "What we worked out" now has 12.
+5. **All `basis: open` items in S1 to S7:** write the call, change the basis to `design`, and keep a question only if it's a good one to argue about. S7's building parts stay as a stage 2 test.
+6. **"Sheet Limits" boxes:** at most three short lines each. Drop the ones that only apologise.
+7. **S15:** rebuild for the redrawn shots.
+
+Keep the labels game, real practice and ours, and never invent a source. Confident doesn't mean pretending. Then rebuild all 16 and read them once as a viewer would. Reply with anything you'd call differently.

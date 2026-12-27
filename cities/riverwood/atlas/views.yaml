@@ -17,8 +17,8 @@ trees:
   autumn: {pine: "#34493a", maple: "#a85a2c"}
   winter: {pine: "#2b3a35", maple: "#54463c"}
 light:
-  autumn: {sun_dec_deg: -8, hour: 14.5, low: "#e6d3b1", high: "#7f9fbd", smoke: "#c9c6c0", warm: [1.18, 1.0, 0.76], sky: [0.50, 0.55, 0.64], direct: 1.0, cloud: 40, haze_m: 1500, glow: 0}
-  winter: {sun_dec_deg: -21, hour: 15.2, low: "#d9c3bd", high: "#6c86ab", smoke: "#d6d4d6", warm: [1.1, 0.92, 0.78], sky: [0.52, 0.60, 0.76], direct: 0.45, cloud: 30, haze_m: 900, glow: 1.1}
+  autumn: {sun_dec_deg: -8, hour: 14.5, low: "#e6d3b1", high: "#7f9fbd", smoke: "#c9c6c0", warm: [1.18, 1.0, 0.76], sky: [0.50, 0.55, 0.64], direct: 1.0, cloud: 40, haze_m: 1500, glow: 0, wind_to: [-0.7, -0.7]}    # A warm afternoon, so the breeze runs up the valley (RW-REC-056)
+  winter: {sun_dec_deg: -21, hour: 15.2, low: "#d9c3bd", high: "#6c86ab", smoke: "#d6d4d6", warm: [1.1, 0.92, 0.78], sky: [0.52, 0.60, 0.76], direct: 0.45, cloud: 30, haze_m: 900, glow: 1.1, wind_to: [0.35, 0.35]}   # Cold air sinking down the gorge
 shots:
   - id: S01
     shot: RW_S01_ValleyReveal
@@ -123,7 +123,7 @@ shots:
     seasons: [winter]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
     teaches: "Winter is a store problem. What was cut, stacked and dried by autumn has to last."
-    differs: "We don't know how deep the snow gets or whether the river freezes. Both are trials."
+    differs: "The game has no seasons. We give the village a real winter, with 25 cm of snow, ice along the banks and open water down the middle."
     caption: "What they stored has to last."
     notice: ["Main paths trodden, the rest left white", "About 90 hours of work to clear one deep snowfall", "Smoke from every home"]
     upright_subjects: ["Riverwood Trader"]

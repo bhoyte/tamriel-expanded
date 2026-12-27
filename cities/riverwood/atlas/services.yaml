@@ -1,5 +1,5 @@
 # Everyday services for engine/services.py and sheet S8. Claude keeps this file.
-# Every rate is a trial of ours unless a source is named. Codex checks them against village practice.
+# Every rate is our best call unless a source is named.
 people:
   children_known: 2                # RW-GAME data: Alvor's and Gerdur's children
   away_most: 12                    # Most adults away at once, from people.json
@@ -56,12 +56,12 @@ answers:
     answer: The walkway goes under, so people walk upstream along the bank instead, above every drain. They let the water settle in a cask and boil it.
     cost: 120 to 296 m each way at +1 m. The spot moves with the water's edge.
     shows: Two marked stakes on the south bank. Lidded casks under the new shingled roofs, which catch about 360 L from 10 mm of rain.
-    unsure: Boiling is our precaution. Nobody in the game mentions it.
+    argue: Would they know to boil it? We say yes, by habit, because the brewing at the Inn already does.
   - id: SV-ice
     need: Water under ice
     where: [667.5, -1381.2]
-    answer: Open one hole at the same point each morning and cover it with boards and boughs at night.
-    unsure: We don't know how long the river freezes or how thick the ice gets. Waits for Codex's village practice.
+    answer: Only the banks freeze, from about 18 December to 15 March. Break the shelf at the bucket spot each morning and cover the gap with boards and boughs at night.
+    sources: [RW-REC-054]
   - id: SV-washing
     need: Laundry and rinsing
     where: [713.6, -1444.8]
@@ -84,7 +84,7 @@ answers:
     answer: The clamp holds about eight months of rotted dung. Horses leave about 26 t a year, and all the gardens on S14 take 12. The rest goes back to the farms with the pack string, which leaves empty.
     cost: About 14 t a year has to leave, and the string goes home about 44 t light.
     shows: A steaming heap in winter, dark panniers kept apart from the food sacks.
-    unsure: Whether the farms want it, and whether the carrier would take it. This is our idea.
+    argue: Would you carry dung home as return freight? Farmers near Whiterun would pay in straw, and the animals go back empty anyway.
   - id: SV-ash
     need: Wood ash, 385 to 771 kg a year
     where: each home
@@ -95,7 +95,7 @@ answers:
     where: each home
     answer: Hearth light first, then split resinous pine burned in an iron clip. Lamp fat is short and unpaid for, so lamps are for the Inn, the forge and sickbeds. One lantern burns outdoors, at the Inn door.
     shows: Dark lanes, warm cracks round shutters, one lantern.
-    unsure: A splint is said to last about 20 minutes and to drop sparks, so it burns over the hearth stones or a dish of water. The dish is our idea.
+    argue: A splint lasts about 20 minutes and drops sparks, so it burns over the hearth stones or a dish of water. How would you light a wooden house?
     sources: [RW-HIST-098]
   - id: SV-fire
     need: Fire
@@ -110,31 +110,32 @@ answers:
     where: services.json > fire.close_and_both_burn
     answer: By heat alone, no home here would light another. A burning Inn would light the stables, NH-2 and NH-4, though their walls stand 9 to 11 m away. So the wall each turns to the Inn gets clay and limewash, about 110 m2 in all. The granary gets the same towards the Trader. Nothing is stored between them.
     shows: One pale wall on each of the four, facing the danger.
-    unsure: The sum covers heat, not sparks, wind or falling thatch. Doors and shutters are still wood, so they get the first buckets.
+    argue: Plaster stops heat, not sparks. Doors and shutters are still wood, so they get the first buckets.
     sources: [RW-HIST-077, RW-HIST-100, RW-REC-050]
   - id: SV-snow
     need: Snow
     where: services.json > snow.cells_m
     answer: Don't clear it, pack it down. Clearing 1,600 m of daily paths after a 25 cm fall takes about 90 hours of work. Treading them takes about 4. Only doors, steps, privies and channel crossings are dug out.
     shows: Paths that stand higher than the snow beside them, with heaps on the downhill side and never in a channel.
-    unsure: The snowfall and both work rates are trials.
+    argue: Would you clear it or tread it?
   - id: SV-smoke
     need: Smoke
     where: each home
     answer: Every home has one hearth, and its smoke leaves through a small opening at the ridge. How each opening is built comes with S12.
-    unsure: Wind direction is still open since S1.
+    argue: On still mornings the smoke leans down the gorge towards the bridge, so the Inn gets the village's breakfast smoke.
+    sources: [RW-REC-056]
   - id: SV-food
     need: Where food gets made
     where: [querns at the Trader, the Inn and NH-3]
     answer: Grinding on the six shared hand querns. Flat bread on each home's hearth, because it needs no oven and keeps. Brewing at the Inn only. Salting beside the cool cellar.
-    unsure: Whether the village would share one oven. Waits for Codex.
+    argue: One shared oven or a griddle in every home? We chose what saves the most wood.
   - id: SV-sick
     need: Sickness and birth
     where: [each home, Sleeping Giant Inn, Riverwood Trader]
     answer: The sick stay in the warm hall at home, and next door takes over their water, wood and cooking. NH-3's eldest is the one people send for at a birth or a fever. A traveller who falls ill keeps a room at the Inn. Potions come from the Trader. A bad case goes to the Temple of Kynareth in Whiterun.
     cost: Lamp fat for night watches is already short. S9 and S10 set no days aside for illness.
     shows: A lit window long after the others, a second bucket by a door, herbs drying under the eaves.
-    unsure: Which household helps is our idea. The herbs still need a source.
+    argue: Who would you want at your door? We picked the nearest home with an adult free.
     sources: [RW-HIST-096, RW-LORE-008]
   - id: SV-cow
     need: The village cow
@@ -142,5 +143,5 @@ answers:
     answer: She grazes on a tether on the open meadow by day and sleeps in the pen. The meadow is also cut once for about 2 t of winter hay. It stands in a round stack beside the pen, 21 m from any building, because the horses' hay fills the barn on delivery days.
     cost: About 8 days of mowing, turning and carrying each July. The meadow has about 2.9 ha of gentle ground, and she needs 1.6.
     shows: A tether peg in a circle of short grass, and a haystack by the pen that is cut away like a loaf through winter.
-    unsure: Real figures vary a lot. At the lowest Welsh hay yield she needs 2.2 ha, which still fits.
+    argue: At the lowest Welsh hay yield she needs 2.2 ha, and that still fits.
     sources: [RW-HIST-092, RW-HIST-093, RW-HIST-095]
