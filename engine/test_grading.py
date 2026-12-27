@@ -29,6 +29,35 @@ def patch(ground):
     return gr.Patch(ground, [0, n, -n, 0], 0.5)
 
 
+class HorseRamp(unittest.TestCase):
+    CFG = dict(reach_m=18, water_m=-0.3, wide_m=3, path_gap_m=3, fill_most_m=1)
+
+    def bank(self):
+        """River on the east side, a gentle bank, then a short steep rise and level ground."""
+        t = np.maximum(56 - np.arange(61.0), 0)
+        z = np.interp(t, [0, 12, 17, 60], [0, 1.68, 3.38, 3.5])
+        z[57:] = -0.5
+        wet = np.zeros((61, 61), bool)
+        wet[:, 57:] = True
+        return land(np.tile(z, (61, 1)), wet)
+
+    def test_ramp_does_not_stop_at_the_foot_of_a_steeper_rise(self):
+        p = patch(self.bank())
+        yard = [[44, -28], [50, -28], [50, -32], [44, -32]]
+        _, foot, up, long = gr.find_ramp(p, yard, [[0, 0], [5, 0]], self.CFG, EARTH, 16.7)
+        top = foot + up * long
+        self.assertLessEqual(p.at(top + 3 * up) - p.at(top), 3 * 0.167 + 0.06)
+        self.assertGreater(p.at(top), 2.5)  # The rise starts at 1.68
+
+    def test_ramp_stays_off_rock(self):
+        g = self.bank()
+        g.rock[:31, 30:] = True
+        p = patch(g)
+        _, foot, up, long = gr.find_ramp(p, [[44, -26], [50, -26], [50, -36], [44, -36]], [[0, 0], [5, 0]], self.CFG, EARTH, 16.7)
+        q = foot + np.arange(0, long, 0.5)[:, None] * up
+        self.assertLess((q[:, 1] + 1.5).max(), -30)
+
+
 class Water(unittest.TestCase):
     def test_a_pit_fills_to_its_lip_and_every_cell_drains(self):
         z = np.tile(np.arange(9.0)[::-1], (9, 1))

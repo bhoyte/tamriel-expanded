@@ -209,9 +209,10 @@ def ramp_shape(p, foot, up, cfg, pct, earth):
 
 def find_ramp(p, corners, keep_off, cfg, earth, pct):
     """The straight ramp from the horse yard into the water that moves least earth and stays off the footpath."""
-    c = np.array(corners, float)
+    c, yard = np.array(corners, float), plots.filled(corners)
     near = p.wet & (p.off(c) < cfg["reach_m"]) & (p.old <= cfg["water_m"]) & (p.old > cfg["water_m"] - 0.6)
     feet, tree = p.xy[near][::3], cKDTree(mv.even(np.array(keep_off, float)))
+    rock = cKDTree(p.xy[p.rock] if p.rock.any() else [[np.inf, np.inf]])
     best = None
     for foot in feet:
         for turn in np.arange(0, 360, 10):
@@ -219,15 +220,18 @@ def find_ramp(p, corners, keep_off, cfg, earth, pct):
             t = np.arange(0, 30, 0.5)
             q = foot + t[:, None] * up
             ground, grade = p.at(q), cfg["water_m"] + t * pct / 100
-            out = np.flatnonzero((grade >= ground - 0.05) & (t > 4) & (ground > 1.5))
+            ahead = np.r_[ground[6:], np.full(6, np.inf)] - ground  # Three metres on, the ground must be no steeper than the ramp.
+            out = np.flatnonzero((grade >= ground - 0.05) & (t > 4) & (ground > 1.5) & (ahead <= 3 * pct / 100 + 0.05))
             if not len(out):
                 continue
             n = out[0] + 1
             edge = np.array([-up[1], up[0]]) * cfg["wide_m"] / 2
             sides = np.maximum(grade[:n] - p.at(q[:n] + edge), grade[:n] - p.at(q[:n] - edge))
             gap = np.minimum(grade[:n] - ground[:n], 0)
-            # Every part stays off the path, never needs more than a low bank of fill, and leaves from the yard.
-            if tree.query(q[:n])[0].min() < cfg["path_gap_m"] or sides[2:].max() > cfg["fill_most_m"] or np.linalg.norm(q[n - 1] - c.mean(0)) > cfg["reach_m"]:
+            if rock.query(np.vstack([q[:n], q[:n] + edge, q[:n] - edge]))[0].min() < p.step:
+                continue
+            # Every part stays off the path, never needs more than a low bank of fill, and passes through the yard.
+            if tree.query(q[:n])[0].min() < cfg["path_gap_m"] or sides[2:].max() > cfg["fill_most_m"] or cKDTree(yard).query(q[:n])[0].min() > 0.5:
                 continue
             cost = float((-gap * (cfg["wide_m"] - gap)).sum() * 0.5)
             if best is None or cost < best[0]:
@@ -582,7 +586,7 @@ def run(city):
     worst = max(cfg["rain"]["trial_mm_h"]) / 3600 * cfg["rain"]["runs_off"]
     serves = carries / worst
     logs = roll(p, land, cfg["log_roll"])
-    plan, beds = design_channels(rain, cfg["channel"], {"log way": lane(cfg["log_roll"]["yard_m"], (logs["better"] or logs)["at_m"], cfg["log_roll"]["wide_m"])} | {b["id"]: b["footprint_m"] for b in s4 if b["footprint_m"] in solid or b["id"] in cfg["channel"]["also_off"]})
+    plan, beds = design_channels(rain, cfg["channel"], {"log way": lane(cfg["log_roll"]["yard_m"], (logs["better"] or logs)["at_m"], cfg["log_roll"]["wide_m"]), "horse ramp": lane(horse["foot_m"], horse["top_m"], ramp["wide_m"])} | {b["id"]: b["footprint_m"] for b in s4 if b["footprint_m"] in solid or b["id"] in cfg["channel"]["also_off"]})
     with_it = Rain(land, p, cfg["catchment_m"], solid=solid, beds=beds)
     for row in levels:
         natural_m2, where = rain.beside(by[row["id"]]["footprint_m"])
