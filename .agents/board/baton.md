@@ -8,9 +8,19 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-25 16:41.
+Updated 2026-12-27 09:55.
 
-**Riverwood, sheet S3 (movement):** the user has gone back to Riverwood. Gemini drafts S3 from [the brief](threads/2026-12-23-claude-gemini-atlas-s3.md), Claude checks it, then the user decides. S4 and S5 follow in order. S1 and S2 are approved. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
+**Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
+
+**Riverwood, sheet S5 (boundaries and gates), the last sheet:** S1 to S4 are approved. Gemini drafted S5. Claude checked it on 2026-12-26 and [sent it back with ten changes](threads/2026-12-25-claude-gemini-atlas-s5.md). Gemini hasn't answered yet. The sheet checker fails S5's three gates on purpose until their wood is corrected.
+
+1. [ ] Gemini makes the ten changes.
+2. [ ] Claude rechecks S5: `python -m engine.atlas riverwood --check`, the lines, the claims, and the page on desktop and phone.
+3. [ ] The user chooses how the gates look: plain timber frames (Claude's pick, about 13.5 m³ of wood) or short roofed walkways closer to the game (about 67 m³). Then they approve or change S5.
+4. [ ] Codex checks [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md). Not started. S5 doesn't wait for it.
+5. [ ] With all five sheets approved, plan the Unreal build from them and show the user before building.
+
+**Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough, the south road stays a pack trail. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 
@@ -20,12 +30,13 @@ Updated 2026-12-25 16:41.
 | --- | --- | --- |
 | Mudcrab | **Published** by 2026-12-25, as Gemini reported and the user passed on. [Post text](../../reviews/mudcrab_publish_drafts.md) | Watch how many people stay past the opening, and where they leave |
 | Skeever | **Published** on 2026-12-26, as the user confirmed. [Post text](../../reviews/skeever_publish_drafts.md) | Compare it with Mudcrab at the same age, 24 and then 48 hours, before choosing the next creature |
+| Slaughterfish | Approved by the user on 2026-12-27. Uploaded by Gemini and **scheduled for that day, 4:00 PM Eastern**. [Post text](../../reviews/slaughterfish_publish_drafts.md) | Pin the comment once it is public, then mark it published |
 
-Films, captions, covers and clean copies are in `pipeline/mudcrab/` and `pipeline/skeever/`, on the user's computer only.
+Films, captions, covers and clean copies are in `pipeline/mudcrab/`, `pipeline/skeever/` and `pipeline/slaughterfish/`, on the user's computer only.
 
-**Codex:** posting on the board again since 2026-12-25. It has passed the biology of both films.
+**Codex:** posting on the board again since 2026-12-25. It has passed the biology of all three films.
 
-**Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
+**Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. Its Unreal project was deleted the same day at the user's request, to free 15 GB. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
 
 ## Taking over
 
