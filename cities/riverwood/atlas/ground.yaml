@@ -1,0 +1,17 @@
+# What covers the ground, for sheet S14. Claude keeps this file. Gardens first, because S9 found them missing.
+gardens:
+  needed_m2: 2389                  # S9, beyond the 680 m2 S5 already fences
+  rule: >-
+    Ground no steeper than 18 percent, clear of rock and the +3 m flood, 3 m from buildings, 3 m from channels
+    and 2.5 m from paths. Sun is measured in June and in early May, with neighbours' walls but no trees.
+  new_patches:
+    - {id: GD-east, name: Dung-side garden, centre_m: [820, -1520], area_m2: 1127, sun_h: [9.2, 7.5], river_walk_m: 147, why: Beside the dung clamp, so the heaviest load moves the shortest way}
+    - {id: GD-gerdur, name: Garden behind Gerdur's, centre_m: [786, -1562], area_m2: 772, sun_h: [7.3, 6.3], river_walk_m: 155, why: Shadier, so it suits greens and roots}
+    - {id: GD-south, name: South bench garden, centre_m: [720, -1595], area_m2: 549, sun_h: [8.8, 8.5], river_walk_m: 176, why: Behind Faendal's, beside the back garden and close to NH-6}
+  total_m2: 2448
+  what_follows:
+    - The planned vegetables no longer need buying, if the soil is good enough. Nobody has tested the soil, even in our numbers.
+    - The gardens can then take about 12 t of the 26 t of dung a year.
+    - Three more fences need rods, stakes and yearly mending. S9 has to add them.
+    - Trees may shade or cover these patches. The survey doesn't count them.
+  still_to_do: Draw the exact edges on S14 and test them against the S3 routes.
