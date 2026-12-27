@@ -1,6 +1,6 @@
 # Wild Tamriel · Episode 3: Slaughterfish 60-Second Short (v3 Brief)
 
-**Status:** **`v3` — Grey v2 rebuilt (`1,440` frames, `pipeline/slaughterfish/slaughterfish_graybox.mp4`, `$0`), concept look APPROVED by user (`$1.65` of `$2.00` Fal limit, zero game uploads), up to `70` Meshy credits APPROVED (`1` model generating at `35` cr, `28` teeth placed by hand).**  
+**Status:** **Finished film rendered and assembled on 2026-12-27: `pipeline/slaughterfish/slaughterfish_short.mp4` (58 s, real voice, tighter opening). It waits for the user's approval. Post notes: [slaughterfish_publish_drafts.md](slaughterfish_publish_drafts.md).** The timings below are from the earlier 60-second grey version; from the stalk onward everything now comes 2.04 s sooner.  
 **Thread:** [2026-12-26-gemini-slaughterfish-short.md](../.agents/board/threads/2026-12-26-gemini-slaughterfish-short.md)  
 **Supporting Audits:** [slaughterfish_claims.md](slaughterfish_claims.md) (Codex) · [slaughterfish_shape_and_strike.md](slaughterfish_shape_and_strike.md) (Claude)  
 **Format:** `9:16` vertical YouTube Short (`1080×1920`, `24 fps`, **`60.00 s` / `1,440` frames**, dark blackout at `0:59`).  

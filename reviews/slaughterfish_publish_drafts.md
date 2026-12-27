@@ -1,0 +1,90 @@
+# Slaughterfish Short: what to post
+
+> **HOLD: do not upload yet.** The film was finished on 2026-12-27 and waits for the user's approval. Claude drafted these notes. Codex still has to check the facts, and Gemini is welcome to improve the titles.
+
+Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Facts come from [slaughterfish_claims.md](slaughterfish_claims.md) and [slaughterfish_short_brief.md](slaughterfish_short_brief.md).
+
+## Title (3 options, none gives away the ending)
+
+1. *(Claude's pick: names both early and matches the first two films)*
+   ```text
+   This Skyrim Slaughterfish Hunts Its Own Kind
+   ```
+2. ```text
+   Never Bleed in Skyrim's Water
+   ```
+3. ```text
+   How a Skyrim Slaughterfish Lives Up to Its Name
+   ```
+
+Title 1 states our invention as if it were lore, so the description says it's ours in its second sentence.
+
+## Description
+
+```text
+Whiterun's waters are full of life. Slaughterfish eat all of it. We imagined them hunting their own kind, too.
+
+Skyrim never shows a slaughterfish eating another one. We built this hunt from the game's own creature, an old Elder Scrolls guide and a real fish with a very fast sideways bite.
+
+Welcome to Wild Tamriel, where real-world biology meets Elder Scrolls wildlife. Tell us which creature to film next, and like and subscribe if you want more.
+
+FROM THE ELDER SCROLLS
+- "Folk say it's teeming with slaughterfish" is a line about Lake Ilinalta. We borrowed it for Whiterun Hold
+- In Skyrim's own base settings, a slaughterfish's fast swim is 360 and a bear's is 100. Actual speed in play can vary
+- The Daggerfall User's Guide says slaughterfish in the Iliac Bay are drawn to bloody water. We carried that north to Whiterun
+
+FROM REAL ANIMALS
+- The sideways strike comes from the Florida gar. From launch to contact it took 32 milliseconds on average (Porter & Motta 2004)
+- A full human blink took about 320 milliseconds on average in one small study (Nakamura et al. 2008)
+
+OUR CHOICES
+- Slaughterfish eating their own kind, the escape and the hunters that follow the blood are our story
+- The sizes of the fish and this stretch of water are ours
+- The gar in the study ate prey much smaller than ours. We borrowed the movement only
+- The slowed bite runs 20 times slower than a gar's strike
+
+HOW WE MADE IT
+Built and animated in Blender with help from AI agents. The fish began as AI-generated concept art and an AI-generated 3D model, which we reworked, gave new teeth and rigged in Blender. The narrator is an AI voice from ElevenLabs. No game models or footage appear.
+
+SOURCES
+- Porter & Motta 2004, Marine Biology. doi 10.1007/s00227-004-1380-0
+- Nakamura et al. 2008. PubMed 19157026
+- Daggerfall User's Guide, Slaughterfish entry
+
+A fan-made film. Not affiliated with Bethesda.
+
+#Skyrim #Slaughterfish #NatureDocumentary
+```
+
+## Pinned comment
+
+```text
+By Skyrim's own base swim speeds, a slaughterfish is more than three times as fast as a bear. Are you still swimming across?
+
+Which Elder Scrolls creature should Wild Tamriel film next?
+```
+
+## Cover
+
+- **Claude's pick:** `pipeline/slaughterfish/slaughterfish_cover_jaws.png` (0:10). One clear head, all teeth, readable at phone size.
+- **Runner-up:** `pipeline/slaughterfish/slaughterfish_cover_miss.png` (0:02). More action, but the smaller fish is cut off by the edge.
+
+## Upload settings
+
+| Setting | Choose | Why |
+| --- | --- | --- |
+| File | `pipeline/slaughterfish/slaughterfish_short.mp4` | Full quality, 1080 by 1920, 58 s. Not the `_phone` copy |
+| Visibility | Private first, then public | Check on a phone first |
+| AI use | **Yes** | Realistic look; AI made the voice, concept pictures and first 3D model |
+| Made for kids | **No** | General audience, with some blood |
+| Age limit | None | An animal hunt with a little blood in the water |
+| Thumbnail | The cover above | Upload in Studio on a computer |
+| Captions | `pipeline/slaughterfish/slaughterfish_short.srt` | The exact words, timed to the voice |
+| Time | Afternoon or early evening, Eastern | Gemini's suggestion. It's a guess, not a proven slot |
+
+## Rights
+
+- **Voice:** ElevenLabs paid plan, commercial licence included (checked 2026-12-24).
+- **3D model:** Meshy paid plan; the user owns the output.
+- **Riverbed, teeth, movement and sound:** made in our own code. No game models, textures, recordings or music.
+- **Bethesda:** its fan video policy welcomes fan videos on YouTube, as recorded for the first film.
