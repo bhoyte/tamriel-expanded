@@ -84,10 +84,10 @@ shots:
   - id: S05
     shot: RW_S05_SawmillHydropower
     name: The sawmill
-    eye_m: [672, -1483]
-    look_m: [634, -1450.6]
+    eye_m: [662, -1494]               # Moved so the channel no longer cuts across the saw
+    look_m: [635, -1453]
     eye_high_m: 1.6
-    view_deg: 38
+    view_deg: 36
     seasons: [autumn]
     subjects: [Sawmill]
     teaches: "The river is too slow to turn this wheel, so the water has to come from higher up."

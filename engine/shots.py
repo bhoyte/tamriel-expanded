@@ -336,6 +336,10 @@ class Scene:
                 self.add([e[0], e[1], e[1] + tip, e[0] + tip], "horizontal_log", "Waterwheel")
         self.box(c - right * 1.0, right, (cfg["wide_m"] + 2.6, 0.35, 0.35), mid_z - 0.17, "horizontal_log", "Waterwheel")
 
+    def near_water(self, q):
+        """True where the water's surface, not the ground, is what stands under a point."""
+        return bool(self.g.land.wet[self.g.land.near(*q[:2])])
+
     def add_flume(self):
         """The mill's wooden channel on its frames, from engine/flume.py."""
         c = load_yaml(self.g.land.drafts / "flume.yaml")
@@ -356,6 +360,10 @@ class Scene:
             tall = q[2] - land
             if tall < 0.3:
                 continue
+            box = c["crib"]
+            low = float(self.high(*q[:2])) if not self.near_water(q) else -1.0
+            if low < box["flood_m"] and a < stops[-2] - 6:  # The last frames stand on the wheel pit's stone lining
+                self.box(q[:2], out, (*box["size_m"], box["flood_m"] + box["above_flood_m"] - low), low, "fieldstone_plinth", "Mill channel")
             lean = c["splay"] * tall
             for s in (-1, 1):
                 top, foot = q[:2] + out * s * 0.45, q[:2] + out * s * (0.45 + lean)

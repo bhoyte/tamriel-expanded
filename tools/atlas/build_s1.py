@@ -273,7 +273,7 @@ def build() -> None:
             "status": "partial",
             "answer": (
                 f"Upper ({land['water']['falls'][0]['drop_m']:.1f} m drop) and Middle ({land['water']['falls'][1]['drop_m']:.1f} m drop) weirs feed the 0.0 m pool; Lower drops {land['water']['falls'][2]['drop_m']:.1f} m. "
-                f"Bucket-fill 000AAA10 sits at [667.5, -1381.2] (pour [746.7, -1543.7]). "
+                f"The bucket spot sits at [667.5, -1381.2] (trough pour [746.7, -1543.7]). "
                 f"Flood levels: +1 m touches none; +2 m reaches Sawmill ({saw_margin} m) & Alvor's ({alv_margin} m). Storm peaks: {pk0:.2f}–{pk25:.2f} m (10%: {pk10:.2f} m). "
                 "Ice/log jams & freeze dates stay OPEN."
             ),
@@ -685,7 +685,7 @@ function buildMap() {
         fill: '#99f6ff', 'font-size': '8.2', 'font-weight': '700',
         stroke: '#07111a', 'stroke-width': '3', 'paint-order': 'stroke', class: 'wm-lbl',
       }, gw);
-      wt.textContent = wm.label;
+      wt.textContent = kind === 'fill' ? 'Bucket spot' : (wm.label || 'Trough pour').replace(/\s*\(000[0-9A-Fa-f]{5}\)/g, '');
       gw.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S1-drinking-water'); });
     });
   }
@@ -1104,7 +1104,7 @@ function selectItem(id) {
   }).join('');
   document.getElementById('detailBox').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
-      <span style="font-family:Consolas,monospace;font-size:10px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
+      <span style="font-family:Consolas,monospace;font-size:10px;color:var(--cyan)">${it.id}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:16px;color:#fff;margin-bottom:6px">${it.name}</div>
@@ -1124,7 +1124,7 @@ function renderBottomTabs() {
 
   document.getElementById('arrivalGrid').innerHTML = D.arrival_beats.map(b => `
     <div class="beat" data-ref="${b.ref}">
-      <div class="bn">BEAT ${b.beat} &middot; ${b.ref}</div>
+      <div class="bn">BEAT ${b.beat}</div>
       <h4>${b.title}</h4>
       <p>${b.sees}</p>
       <p style="color:#8fa3b5;margin-top:4px">${b.note}</p>

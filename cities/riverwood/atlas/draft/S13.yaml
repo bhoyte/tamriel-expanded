@@ -84,7 +84,7 @@ surfaces:
 
   - id: lime_plaster
     name: Lime plaster & soot-washed hearth soffit
-    where: Underside above Alvor's open forge hearth (RW-REC-041) & interior patches
+    where: Underside above Alvor's open forge hearth (RW-REC-041), interior patches, and four fire-shielded exterior walls (WK-stables front, NH-4 front, NH-2 back, ST-granary front)
     new_hex: "#cdc6b6"
     weathered_hex: "#9c9384"
     wet_hex: "#746d60"

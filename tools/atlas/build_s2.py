@@ -60,7 +60,7 @@ NEW_ROLE_META = {
         "item_id": "S2-new-services",
         "title": "Inn, Trade & Services",
         "work": "Guest meals/beds (10/d season), bucket water haul (20 L/p/d), outside harvest days",
-        "needs": "Close to inn/trader fork and straight walk to bucket-fill 000AAA10",
+        "needs": "Close to inn/trader fork and straight walk to the bucket spot",
     },
 }
 
@@ -296,7 +296,7 @@ def build() -> None:
             "status": "calculated",
             "answer": (
                 "Close: Sawmill ↔ forge repairs, Inn ↔ stables ↔ road fork, Trader ↔ pack apron ↔ stores, Stables ↔ hay barn. "
-                "Apart: Forge/kilns ✕ thatch & the hay barn; stables/manure/quench ✕ bucket-fill 000AAA10; kiln smoke away from the street."
+                "Apart: Forge/kilns ✕ thatch & the hay barn; stables/manure/quench ✕ the bucket spot; kiln smoke away from the street."
             ),
             "items": ["S2-neighbours-rules"],
         },
@@ -612,7 +612,7 @@ function buildMap() {
       'text-anchor': k === 'fill' ? 'end' : 'middle',
       fill: '#99f6ff', 'font-size': '7.2', 'font-weight': '700', stroke: '#07111a', 'stroke-width': '3', 'paint-order': 'stroke', class: 'home-lbl',
     }, gw);
-    wt.textContent = k === 'fill' ? 'Bucket fill (000AAA10)' : 'Trough pour';
+    wt.textContent = k === 'fill' ? 'Bucket spot' : 'Trough pour';
     gw.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S2-water-carrying'); });
   });
   layerGroups.water = gW;
@@ -816,7 +816,7 @@ function renderHomes() {
     const lm = D.landmarks.find(r => r.id === h.ref);
     const itemId = lm ? lm.item_id : '';
     return `<tr style="cursor:pointer" data-item="${itemId}">
-      <td><b>${h.name}</b><br/><span style="color:#8fa3b5;font-size:9px">${h.ref}</span></td>
+      <td><b>${h.name}</b></td>
       <td>${h.residents}${h.children ? ` (${h.children} ch.)` : ''}</td>
       <td>${h.work}</td>
       <td style="font-size:9.6px">${lm ? `Sun ${lm.sun45_h}h / ${lm.dark45_d}d<br/>Flood ${lm.flood_margin_m}m` : '—'}</td>
@@ -1005,7 +1005,7 @@ function selectItem(id) {
   }).join('');
   document.getElementById('detailBox').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
-      <span style="font-family:Consolas,monospace;font-size:9.8px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
+      <span style="font-family:Consolas,monospace;font-size:9.8px;color:var(--cyan)">${it.id}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:15.5px;color:#fff;margin-bottom:5px">${it.name}</div>

@@ -227,7 +227,7 @@ def build() -> None:
             "q": s3_meta["must_answer"][0],
             "status": "partial",
             "answer": (
-                f"Island bucket marker (000AAA10): {min(gm_mins):.1f}–{max(gm_mins):.1f} min round trip (floods +1 m), "
+                f"Island bucket spot: {min(gm_mins):.1f}–{max(gm_mins):.1f} min round trip (floods +1 m), "
                 "on the arm away from forge and mill — proposed for drinking water (untreated). "
                 f"Nearest bank: {min(nb_mins):.1f}–{max(nb_mins):.1f} min (washing & animals, downstream). "
                 f"Upstream south-road bank: {min(up_mins):.1f}–{max(up_mins):.1f} min (floods +1 m). "
@@ -688,8 +688,8 @@ function buildMap() {
     el('path', { d: dStr, fill: '#2c7ea1', 'fill-opacity': '0.78', stroke: '#8edbf0', 'stroke-width': '1.0', 'fill-rule': 'evenodd' }, gW);
   });
   const markers = [
-    { at: D.bucket_marker.at_m, col: '#22d3ee', lbl: 'Bucket fill (000AAA10)', item: 'S3-water-marker', shape: 'diamond', dx: -6, dy: -6, anch: 'end' },
-    { at: D.water.trough_at_m, col: '#7dd3fc', lbl: 'Horse trough (000AAA11)', item: 'S3-water-horses', shape: 'square', dx: 6, dy: 8, anch: 'start' },
+    { at: D.bucket_marker.at_m, col: '#22d3ee', lbl: 'Bucket spot', item: 'S3-water-marker', shape: 'diamond', dx: -6, dy: -6, anch: 'end' },
+    { at: D.water.trough_at_m, col: '#7dd3fc', lbl: 'Horse trough', item: 'S3-water-horses', shape: 'square', dx: 6, dy: 8, anch: 'start' },
   ];
   if (D.water.upstream_point_m) {
     markers.push({ at: D.water.upstream_point_m, col: '#34d399', lbl: 'Upstream bank (+1 m)', item: 'S3-water-upstream', shape: 'circle', dx: -6, dy: -7, anch: 'end' });
@@ -964,7 +964,7 @@ function renderWater() {
       <div>
         <div class="sect-title">Click a Home to Compare All 3 Water Routes on the Map (WHO 5-min guide)</div>
         <table>
-          <thead><tr><th>Known Home</th><th>Game Marker (000AAA10)<br/><span style="color:#22d3ee">Cyan solid</span></th><th>Nearest Bank<br/><span style="color:#56c48a">Green dashed</span></th><th>Upstream Bank<br/><span style="color:#facc15">Yellow dotted</span></th></tr></thead>
+          <thead><tr><th>Known Home</th><th>Bucket Spot<br/><span style="color:#22d3ee">Cyan solid</span></th><th>Nearest Bank<br/><span style="color:#56c48a">Green dashed</span></th><th>Upstream Bank<br/><span style="color:#facc15">Yellow dotted</span></th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
         <div style="margin-top:5px;font-size:9.1px;color:var(--muted)">
@@ -1361,7 +1361,7 @@ function selectItem(id, doZoom = true) {
   }).join('');
   document.getElementById('detailBox').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
-      <span style="font-family:Consolas,monospace;font-size:9.6px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
+      <span style="font-family:Consolas,monospace;font-size:9.6px;color:var(--cyan)">${it.id}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:14.6px;color:#fff;margin-bottom:4px">${it.name}</div>

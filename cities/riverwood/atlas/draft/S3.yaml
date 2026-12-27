@@ -492,8 +492,8 @@ items:
   shows: KC-3
   name: KC-3 · Drinking-water and horse-trough corridor
   job: Protected corridor (3–4 m clear (protect T5 at 3.3 m and T4 at 2.8 m)) derived from R7
-  why: 'Follows R7 from the island bucket marker (000AAA10) over the east timber walkway past Alvor''s and the Trader
-    to the horse trough (000AAA11). Protects: All home water trips across the east walkway, R7 horse trough haul (12/d), T5 (32/d), P1 (38/d), T4
+  why: 'Follows R7 from the island bucket spot over the east timber walkway past Alvor''s and the Trader
+    to the horse trough. Protects: All home water trips across the east walkway, R7 horse trough haul (12/d), T5 (32/d), P1 (38/d), T4
     (14/d), P7 (18/d). Verified 0% water, 0% rock and 0% building on walkable.png.'
   basis: design
   at_m: [721.6, -1464.8]
@@ -536,7 +536,7 @@ items:
   next: S4 must keep parcels, sheds and fences outside this strip.
 - id: S3-water-marker
   name: Island bucket-fill marker (drinking water)
-  job: Game drinking-water draw point on the far arm of the mill island (000AAA10)
+  job: Game drinking-water draw point on the far arm of the mill island
   why: The island splits the river. Forge hearth, waterwheel and nearest village bank share the village arm, while
     the bucket marker sits on the other arm — avoiding forge/mill runoff, though still untreated. Round trips take
     4.5 to 8.9 minutes before any queue, crossing 57 to 64 m of walkway; floods at +1 m.
@@ -549,7 +549,7 @@ items:
   job: Closest walkable bank on the village arm for washing and watering livestock
   why: Round trips take 1.9 to 6.1 minutes (floods at +2 m except Faendal's path at +1 m). Downstream of the forge
     and mill, so use it for washing and animals — keeping it separate from upstream log rolling (R11) and far-arm
-    drinking water (000AAA10).
+    drinking water.
   basis: calculated
   at_m: [713.6, -1444.8]
   sources: [RW-HIST-078, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
@@ -565,7 +565,7 @@ items:
   next: Compare with a protected hillside spring if flood resilience is required.
 - id: S3-water-horses
   name: A working trough & a river path for guests' horses
-  job: The village's 2 horses drink at the trough (000AAA11). Up to 5 visiting horses are led to the river
+  job: The village's 2 horses drink at the horse trough. Up to 5 visiting horses are led to the river
   why: At 60 L per horse, the village pair needs 6 buckets a day (12 passes on R7, 9.9 m climb), the chore the game's
     fill and pour markers show. Doing the same for guests' horses would take 21 buckets and put 44 passes a day through
     the 2.8 m gap at T4. When ice closes the bank, 2 village horses and about 1 visitor need roughly 9 buckets.
@@ -748,8 +748,8 @@ keep_clear:
   width_rule: 3–4 m clear (protect T5 at 3.3 m and T4 at 2.8 m)
   protects: All home water trips across the east walkway, R7 horse trough haul (12/d), T5 (32/d), P1 (38/d), T4
     (14/d), P7 (18/d)
-  why: Follows R7 from the island bucket marker (000AAA10) over the east timber walkway past Alvor's and the Trader
-    to the horse trough (000AAA11).
+  why: Follows R7 from the island bucket spot over the east timber walkway past Alvor's and the Trader
+    to the horse trough.
   path_m: [[669.6, -1382.1], [670.9, -1386.1], [674.9, -1390.1], [678.9, -1392.8], [681.6, -1396.8], [685.6, -1400.8],
     [688.3, -1404.8], [689.6, -1408.8], [690.9, -1412.8], [690.9, -1416.8], [692.3, -1420.8], [692.3, -1424.8],
     [692.3, -1428.8], [694.9, -1432.8], [697.6, -1436.8], [700.3, -1440.8], [702.9, -1444.8], [706.9, -1448.8],
@@ -856,7 +856,7 @@ asks_for_s4: [Hold all six redrawn keep-clear strips (KC-1 to KC-6) clear when p
     35–52 m gaps around the known buildings., 'Reserve a 4-animal pack-string apron beside the Riverwood Trader
     clear of P1 (16.6 m, 38/d), T4 (2.8 m, 14/d) and P5 (8.3 m, 54/d).', 'Keep upstream log rolling (R11) separate
     from the downstream washing/animal bank near Alvor''s ([713.6, -1444.8]) and the island drinking-water marker
-    (000AAA10).', 'Keep a way open to every door. The strips cover the shared ways, not the last 30 to 45 m to Gerdur''s
+    at the island bucket spot.', 'Keep a way open to every door. The strips cover the shared ways, not the last 30 to 45 m to Gerdur''s
     house and the forge.', 'Choose and reserve the log-rolling bank, and the path for leading guests'' horses to the near bank (R19).
     The village''s own horses keep the working trough.', 'Keep permanent house floors, grain stores and hay barns well above the +3 m to +4 m flood envelope
     that cuts the south road and bridge.', Place new homes closer to the walkways and bench spine so daily bucket

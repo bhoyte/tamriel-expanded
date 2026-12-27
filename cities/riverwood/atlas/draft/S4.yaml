@@ -1,7 +1,7 @@
 # Riverwood Atlas · Sheet S4 — Plots and Buildings (Revised Draft)
 # Drafted by gemini (draftsman). Checked by engine/atlas.py --check and engine/infill.py.
 # Chosen by the user on 2026-12-25: Option B (41 shapes: 7 known + 6 village-side homes + 16 stores/work/yards + 12 home wood racks).
-# Options A and C included for comparison. Unchecked external plot-size leads withheld (no source found yet).
+# Options A and C included for comparison. Fire-gap & rockfall settled via RW-REC-050/051, RW-HIST-100..103.
 
 sheet: S4
 title: Plots and buildings
@@ -55,7 +55,7 @@ buildings: &id002
   users: Alvor, Sigrid & Dorthe (3 residents, 1 child); smithy repairs axes & saw blades
   facing: Southeast toward the road and forge hearth (1° off the game road)
   plan_type: forge
-  keeps_clear: 11 m spark ring around Forge hearth (000D6987), KC-3 water walk and downstream wash bank
+  keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
   dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
   role: Village smithy and household (3 residents); known roof switched from thatch to shingles
 - &id009
@@ -73,7 +73,7 @@ buildings: &id002
   facing: Northeast toward its own working yard (89° to the main street)
   plan_type: gerdur
   keeps_clear: Upper-bench access lanes for R4 (water), R13 (mill) and R17 (firewood/hay)
-  dont_know: Cold-air drainage and cliff rockfall runout on the dark rear slope.
+  dont_know: Cliff rockfall frequency on the rear slope (rocks can reach the bench, so slope pines stay unfelled — the kept wood, S11).
   role: Mill-owner's larger dwelling on the high rear bench (3 residents)
 - &id023
   id: Sven's house
@@ -107,7 +107,7 @@ buildings: &id002
   facing: North toward the forest clearing and village bench (36° off main street)
   plan_type: faendal
   keeps_clear: KC-6 foot path starting from door past steep T1 (0.0 m at 30% rule)
-  dont_know: Rockfall runout below the steep southeast mountain wall behind the house.
+  dont_know: Cliff rockfall frequency below the southeast mountain wall (slope pines stay unfelled — the kept wood, S11).
   role: Compact woodland-edge cottage (9.6×9.2 m) with the longest water walk
 - &id013
   id: Sawmill
@@ -123,7 +123,7 @@ buildings: &id002
   users: Owned by Gerdur; worked by Hod, Sven, Faendal & NH-1 mill crew
   facing: Open sides along the mill arm and waterwheel (14° off street axis)
   plan_type: sawmill
-  keeps_clear: Mill arm wheel race, south walkway head (KC-4) and far-arm bucket marker (000AAA10)
+  keeps_clear: Mill arm wheel race, south walkway head (KC-4) and island bucket spot
   dont_know: Peak current velocity, ice-jam crests and spring breakup timing affecting March startup.
   role: Island sash-saw mill cutting 58 local logs/yr (40 shifts, starting with 16 in March)
 - &id014
@@ -193,11 +193,11 @@ buildings: &id002
   roof_deg: 48
   materials: Fieldstone plinth (1.1 m fall), dark planks, 48° split-pine SHINGLES from the village mill
   users: '~5 residents (1 new household): 2 resident + 5 visiting horses, carts & pack harnesses'
-  facing: West-southwest toward Sleeping Giant Inn (5.8 m gap) and WK-stables
+  facing: West-southwest toward Sleeping Giant Inn (5.8 m plot gap incl. porch; 11.1 m wall-to-wall) and WK-stables
   plan_type: new_home
-  keeps_clear: '5.8 m east of the thatched Inn (shingles lower the fire risk; no source found yet for the gap); 120 m from Forge hearth'
+  keeps_clear: '11.1 m wall-to-wall east of Sleeping Giant Inn (5.8 m plot-to-plot incl. porch); NH-4 front wall wears clay & limewash plaster against radiant heat (RW-REC-050, RW-HIST-100); 120 m from Forge hearth'
   dont_know: Horse manure odor drift on rare warm summer evenings beside the Inn.
-  role: New ostler & cartwright home with 0 dark winter days/yr; shingled because the thatched Inn is 5.8 m away
+  role: New ostler & cartwright home with 0 dark winter days/yr; shingled with clay-and-limewash plastered front wall facing the thatched Inn (11.1 m wall gap)
 - &id018
   id: NH-5
   label: NH-5 · Woodland & Hauling (East)
@@ -232,7 +232,7 @@ buildings: &id002
   facing: North-northwest toward the charcoal store (ST-charcoal), south privies and KC-6
   plan_type: new_home
   keeps_clear: 12.0 m east of Faendal's; keeps rear forest tracks unobstructed
-  dont_know: Cliff rockfall runout below the southeast wall and 75 dark winter days/yr shaded by buildings.
+  dont_know: Cliff rockfall frequency below the southeast wall (slope pines stay unfelled — the kept wood, S11) and 75 dark winter days/yr shaded by buildings.
   role: Back-bench forestry home beside Faendal's; ONLY new home shaded darker by neighbouring buildings
 - id: ST-granary
   label: Primary Pier-Raised Granary
@@ -295,7 +295,7 @@ buildings: &id002
   users: NH-4 ostler household, Sleeping Giant Inn (2 resident + 5 visiting horses)
   facing: Northwest toward the Inn yard and R19 horse-leading route to YD-horse-bank
   plan_type: stables
-  keeps_clear: 8.5 m from Inn; 9.7 m from NH-4; clear of Forge hearth and 000AAA10
+  keeps_clear: 8.5 m from Inn; 9.7 m from NH-4; clear of Forge hearth and the bucket spot
   dont_know: Seasonal mud drainage in front of stalls and manure cart rutting to YD-manure.
   role: 7-horse stabling & tack shed (60.0 m² vs S2 trial 56 m²)
 - id: ST-hay-barn
@@ -327,7 +327,7 @@ buildings: &id002
   users: Sawmill workers (Hod, Sven, Faendal & NH-1)
   facing: East directly toward the Sawmill and south walkway head (KC-4 / R12)
   plan_type: boards
-  keeps_clear: 66 m from Forge hearth; dry past +4 m; clear of far-arm drinking marker (000AAA10)
+  keeps_clear: 66 m from Forge hearth; dry past +4 m; clear of island bucket spot
   dont_know: Whether soldiers' war orders would demand far bigger racks outside the village's own 17 m² trial.
   role: Covered drying shed for sawn local boards (22.8 m² vs S2 trial 17 m²)
 - id: ST-charcoal
@@ -359,7 +359,7 @@ buildings: &id002
   users: Inn guests & east-bench homes (NH-2, NH-3, NH-4, NH-5, Gerdur's; ~24 residents + guests)
   facing: South behind wattle screening, away from Inn beds and main street sightlines
   plan_type: privies
-  keeps_clear: '>130 m from 000AAA10; dry past +4 m; clear of granary and gardens'
+  keeps_clear: '>130 m from the bucket spot; dry past +4 m; clear of granary and gardens'
   dont_know: Soil permeability and exact pit depth before hitting valley rock or groundwater.
   role: North/east sanitary privy block serving Inn & east bench (13.5 m²; paired with WK-privies-south)
 - id: WK-privies-south
@@ -375,7 +375,7 @@ buildings: &id002
   users: South-bench households (Sven's, Faendal's, NH-1, NH-6 & Trader; ~17–20 residents)
   facing: North behind wattle screening toward the south bench footpaths
   plan_type: privies
-  keeps_clear: '>140 m from 000AAA10; dry past +4 m; clear of YD-gardens-back and KC-6'
+  keeps_clear: '>140 m from the bucket spot; dry past +4 m; clear of YD-gardens-back and KC-6'
   dont_know: Bedrock depth on the upper south bench and winter path icing.
   role: Second privy block serving south-bench homes (13.5 m²; cuts long walks to WK-privies)
 - id: YD-pack-apron
@@ -423,7 +423,7 @@ buildings: &id002
   users: NH-4 ostlers and Inn guests leading up to 5 visiting horses, and village washing chores
   facing: North onto the village arm of the White River (downstream of mill & forge)
   plan_type: yard_horse
-  keeps_clear: Separated from far-arm drinking water (000AAA10) and upstream log yard (YD-log-bank)
+  keeps_clear: Separated from the island bucket spot and upstream log yard (YD-log-bank)
   dont_know: How many winter days ice closes the ramp. The working trough covers those days.
   role: River landing for visitors' horses and washing (40.0 m²; cut level in plots.yaml)
 - id: YD-firewood
@@ -487,7 +487,7 @@ buildings: &id002
   users: NH-4 ostlers & NH-3 gardeners (seasonal bedding fertilizer)
   facing: East bench uphill of cart track (wind direction still open on S1)
   plan_type: yard_manure
-  keeps_clear: '>140 m from island drinking marker (000AAA10); 57 m walk from WK-stables'
+  keeps_clear: '>140 m from the island bucket spot; 57 m walk from WK-stables'
   dont_know: Prevailing wind direction (still open from S1) and winter freeze solidness.
   role: Dedicated waste clamp isolating horse dung from the White River (20.0 m²)
 - id: FW-Inn
@@ -590,7 +590,7 @@ buildings: &id002
   facing: West edge of Faendal's clearing near the forest rim
   plan_type: fw_rack
   keeps_clear: Dry past +4 m; clear of KC-6 starting footpath
-  dont_know: Rockfall runout reaching the south side of the rack.
+  dont_know: Cliff rockfall frequency reaching the south side of the rack (slope pines stay unfelled — the kept wood, S11).
   role: 18.0 m² covered home fuel rack for Faendal's house (part of 288 m² total firewood)
 - id: FW-NH1
   label: NH-1 Firewood Rack
@@ -657,7 +657,7 @@ buildings: &id002
   users: NH-4 ostler & cartwright household (~5 residents)
   facing: South end of NH-4, open towards the stables
   plan_type: fw_rack
-  keeps_clear: The 5.8 m gap between NH-4 and the Inn stays empty; the rack is over 13 m from the Inn
+  keeps_clear: The 5.8 m plot gap (11.1 m wall-to-wall) between NH-4 and the Inn stays empty; the rack is over 13 m from the Inn
   dont_know: Keep clear of dry hay dust carried from ST-hay-barn.
   role: 18.0 m² covered home fuel rack for NH-4 (part of 288 m² total firewood)
 - id: FW-NH5
@@ -702,7 +702,7 @@ items:
   why: 'Stays on its game footprint (21.8×18.6 m, 5.3 m flood margin, 0.2 h midwinter sun, 0 dark d/yr at 45° N).
     Pulling it toward the street moves it 0.0 m because its door is already 4.8 m from KC-1 (closer than 9.3 m in
     game). Water trips: post-infill 5.9 min to marker; empty bench 5.9 min marker / 3.0 min near bank / 9.1 min upstream.
-    Its corner P5 is now the busiest spot (106 passes/d after infill, 8.3 m clear). NH-4 stands 5.8 m east with a shingle roof, because the Inn keeps its thatch. No source found yet for the gap.'
+    Its corner P5 is now the busiest spot (106 passes/d after infill, 8.3 m clear). By radiant heat alone (RW-REC-050, RW-HIST-100), a burning Inn would reach WK-stables (front), NH-2 (back) and NH-4 (front), so those walls wear clay & limewash plaster. Sparks and wind remain a caution.'
   basis: calculated
   game_ref: 0002D763
   at_m: [783.02, -1460.24]
@@ -828,15 +828,15 @@ items:
 - id: S4-NH-4
   shows: NH-4
   name: NH-4 · Cart Repair & Stabling
-  job: New ostler & cartwright home with 0 dark winter days/yr; shingled because the thatched Inn is 5.8 m away
+  job: New ostler & cartwright home with 0 dark winter days/yr; shingled with clay-and-limewash plastered front wall facing the Inn (11.1 m wall gap)
   why: 'Site H26 (12.6×9.3 m at 120°, 7.2 m elev, 1.1 m fall, 91% useful yard, 0.2 h midwinter sun, 0 dark d/yr at
     45° N (same with buildings standing)). Sits beside the Inn and stables so horses are watched at night, far from
-    Forge sparks (120 m). Its 5.8 m wall gap to Sleeping Giant Inn matches game spacing, but the Inn keeps its thatch. Shingles here mean a fire has one thatched roof to catch, not two. No source found yet for the gap. Water trips: post-infill
+    Forge sparks (120 m). The 5.8 m plot gap to Sleeping Giant Inn includes porches; the walls stand 11.1 m apart. By radiant heat alone (RW-REC-050, RW-HIST-100), no home lights another, except the burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front) — so each wears clay & limewash plaster. Water trips: post-infill
     7.3 min to marker. (Over the 5 min guide at 5 trips/d.)'
   basis: design
   at_m: [808.3, -1456.8]
   sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Review 5.8 m Inn–NH-4 fire gap once a source for historical fire spacing is found.
+  next: Keep clay & limewash plaster on NH-4 front (plus WK-stables front, NH-2 back, ST-granary front); note windborne sparks remain a caution.
 - id: S4-NH-5
   shows: NH-5
   name: NH-5 · Woodland & Hauling (East)
@@ -861,7 +861,7 @@ items:
   basis: design
   at_m: [729.6, -1570.1]
   sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Re-evaluate if rockfall study flags the upper bench.
+  next: Keep the slope pines unfelled behind the upper bench (the kept wood, S11); rockfall frequency stays open.
 - id: S4-ST-granary
   shows: ST-granary
   name: Primary Pier-Raised Granary
@@ -989,7 +989,7 @@ items:
   name: Visitors' Horse-Watering & Wash Bank
   job: River landing for visitors' horses and washing (40.0 m²; cut level in plots.yaml)
   why: The user chose on 2026-12-25 to lead up to five visiting horses here via R19 (20 passes/d trial) while keeping
-    the game's working trough (000AAA11) filled by hand for the village's own two horses (6 buckets, 12 passes/d).
+    the game's working horse trough filled by hand for the village's own two horses (6 buckets, 12 passes/d).
     Filling the trough for all seven would take 21 buckets/d (420 L). plots.json puts this bank 74 m from the Inn
     with only ~2 m steeper than 30%. In winter ice, every horse uses the trough. Floods from +1 m.
   basis: design
@@ -1035,7 +1035,7 @@ items:
   name: Lined Manure & Compost Clamp
   job: Dedicated waste clamp isolating horse dung from the White River (20.0 m²)
   why: Historical river-town rules barred dumping stable dung into drinking streams (RW-HIST-078). Site H30 (7.4 m
-    elev, 0.2 m fall, 99% useful yard, dry past +4 m) sits a 57 m walk from WK-stables and >140 m from 000AAA10. Wind
+    elev, 0.2 m fall, 99% useful yard, dry past +4 m) sits a 57 m walk from WK-stables and >140 m from the bucket spot. Wind
     wording removed until S1 resolves prevailing wind.
   basis: design
   at_m: [813.6, -1519.5]
@@ -1127,7 +1127,7 @@ items:
   shows: FW-NH4
   name: NH-4 Firewood Rack
   job: 18.0 m² individual roofed wood rack beside NH-4 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands at the south end, over 13 m from the Inn. It must not go in the 5.8 m gap between the two roofs, because stacked wood there could carry a fire across."
+  why: "Stands at the south end, over 13 m from the Inn. It must not go in the 5.8 m plot gap (11.1 m wall-to-wall) between the two roofs, because stacked wood there could carry a fire across."
   basis: design
   at_m: [812.6, -1464.2]
   sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
@@ -1182,7 +1182,7 @@ items:
     granary + separate cellar + reserve crib), stables, hay barn, charcoal shed, manure clamp, two privy blocks, moved
     pack apron, 12 home wood racks and a second garden block add physical logistics (note: Skyrim has hay mounds,
     just no dedicated hay barn). 4) A 2 m cobble cut grades YD-horse-bank for up to 5 visiting horses (20 passes/d
-    trial); the village''s own 2 horses still drink at the working trough (000AAA11, 6 buckets/d, 12 passes/d), and
+    trial); the village''s own 2 horses still drink at the working horse trough (6 buckets/d, 12 passes/d), and
     all horses use it in winter ice. 5) The six new homes have 48–50° shingle roofs beside the old 42–45° thatch.
     6) Upstream YD-log-bank stages 174–261 kg logs for floating across the mill arm.'
   basis: design
@@ -1190,28 +1190,26 @@ items:
   sources: [RW-GAME-017, RW-GAME-021, RW-REC-039, RW-REC-041, RW-REC-043]
   next: Surface each major change openly as a talking point in Episode 1.
 - id: S4-open-rockfall
-  name: Cliff rockfall runout across the bench
-  job: Flags unresolved rockfall hazard behind Gerdur's, Faendal's and NH-6
-  why: The first-pass 27.5°/45° slope screen puts the entire 3.0 ha village bench within potential reach of falling
-    rock from the southeast wall, so it cannot yet separate safe rear plots from risky ones.
+  name: Rockfall frequency on the bench (pines kept)
+  job: Notes that rocks can reach the whole bench, so slope pines stay unfelled; only frequency stays open
+  why: By the usual runout rule of thumb (RW-REC-051, RW-HIST-102, RW-HIST-103), falling cliff rock can reach the entire
+    3.0 ha village bench. The pines on the slope behind stay unfelled as a protection belt (the kept wood, S11); how often rocks fall stays open.
   basis: open
   at_m: [740.0, -1590.0]
-  sources: [cities/riverwood/atlas/landfacts.md]
-  question: Which rear plots beneath the southeast cliff face real rockfall runout that would push NH-6, Gerdur's
-    or Faendal's further forward?
-  next: Keep rockfall as an open caution until surveyed on terrain.
+  sources: [RW-REC-051, RW-HIST-101, RW-HIST-102, RW-HIST-103]
+  question: How often do cliff rocks actually fall onto the rear bench behind Gerdur's, Faendal's and NH-6?
+  next: Keep the slope pines unfelled (the kept wood, S11); no relocation stops building.
 - id: S4-open-plot-evidence
-  name: Historical plot width, house size & fire-gap review
-  job: Marks external historical spacing leads with no verified source yet
-  why: Our 12.6×9.3 m house, 25×20 m yard and 4 m wall-gap trials come from game buildings and trial rules. In particular,
-    NH-4 sits 5.8 m from the thatched Sleeping Giant Inn. That is inside game spacing, and NH-4 has shingles, but the gap itself is unchecked.
-    Wider Nordic house-size surveys and historical fire-spacing rules have no verified source yet.
-  basis: open
+  name: Radiant heat fire-gap check & four plastered walls
+  job: Records the settled wall-to-wall fire-gap answer (RW-REC-050, RW-HIST-100)
+  why: The 5.8 m figure was plot-to-plot including porches; the actual walls stand 11.1 m apart. By radiant heat alone
+    (12.6 kW/m² threshold), no home lights another. A burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front),
+    and a burning Trader reaches ST-granary (front) — so those four exterior walls wear clay & limewash plaster. Sparks and wind stay outside the heat calculation.
+  basis: calculated
   at_m: [730.0, -1500.0]
-  sources: [RW-GAME-018, cities/riverwood/atlas/research.md]
-  question: Do verified historical village surveys argue for wider plots, longer multi-use houses, or larger fire
-    gaps than our 4 m, 5.8 m Inn–NH-4 and 11 m hearth trials?
-  next: Fold verified historical spacing sources into S4 if found.
+  sources: [RW-GAME-018, RW-REC-050, RW-HIST-100]
+  question: Does radiant heat from any burning building light a neighbour across our measured wall gaps?
+  next: Show clay & limewash plaster on all four shielded walls (S12, S13); keep spark risk noted honestly.
 - id: S4-roof-material
   name: Six new roofs in split-pine shingles
   job: Settles what the six new homes wear, and what that costs in wood
@@ -1307,7 +1305,7 @@ options:
       users: Alvor, Sigrid & Dorthe (3 residents, 1 child); smithy repairs axes & saw blades
       facing: Southeast toward the road and forge hearth (1° off the game road)
       plan_type: forge
-      keeps_clear: 11 m spark ring around Forge hearth (000D6987), KC-3 water walk and downstream wash bank
+      keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
       dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
       role: Village smithy and household (3 residents); known roof switched from thatch to shingles
       note: Pulled 29.7 m (clear only 29.0 m; touches KC-1)
@@ -1472,7 +1470,7 @@ storage_ledger:
   flood: dry past +4 m
 - what: Stable manure & compost
   need: Off-river clamp
-  placed: YD-manure (20.0 m², 57 m walk from stables, >140 m from 000AAA10)
+  placed: YD-manure (20.0 m², 57 m walk from stables, >140 m from the bucket spot)
   target_id: YD-manure
   flood: dry past +4 m
 - what: Shared privies (2 blocks)
@@ -1490,7 +1488,7 @@ changes_from_game:
   s4: 12 occupied homes (6 known + NH-1–NH-6)
   why: User decision for 44 people in 12 homes (RW-REC-039).
 - what: Horse watering
-  game: Hand-carried buckets to trough (000AAA11)
+  game: Hand-carried buckets to horse trough
   s4: Trough still filled by hand for the village's 2 horses (6 buckets/d, 12 passes/d). Up to 5 visitors' horses
     led down YD-horse-bank via R19 (20 passes/d trial); all use trough in ice.
   why: The game's chore suits 2 horses. For all 7 it would take 21 buckets/d (420 L).
@@ -1513,32 +1511,27 @@ changes_from_game:
 limits: ['Survey heights are 1.33 m apart, so ground falls and plinth heights carry roughly ±1.3 m uncertainty.',
   'Winter sun assumes 45° north with zero trees and zero clouds (corrected counts: NH-1 45, NH-2 23, NH-3 0, NH-4
     0, NH-5 53, NH-6 69 open / 75 with buildings).', 'engine.infill tests all 41 drawn shapes (including 12 wood racks,
-    2nd privy, cellar and back garden); house perimeter fences are visual context only.', All of the 3.0 ha village
-    bench falls within first-pass cliff rockfall reach on paper; that hazard remains open., 'Only 710 m² of S2''s
-    3,070 m² (0.307 ha) kitchen gardens are placed (23%); ~2,360 m² remain unplaced.', Prevailing wind direction stays
-    open from S1; historical plot-width and fire-gap leads have no source found yet.]
+    2nd privy, cellar and back garden); house perimeter fences are visual context only.', 'By the usual rule of thumb (RW-REC-051), cliff rocks can reach the whole 3.0 ha bench, so slope pines stay unfelled (the kept wood, S11); how often rocks fall stays open.', 'S14 now places 2,512 m² of new garden beds against 2,389 m² needed; prevailing wind direction stays open from S1.', 'Radiant heat check (RW-REC-050, RW-HIST-100) shields four walls in clay & limewash plaster (WK-stables front, NH-4 front, NH-2 back, ST-granary front); windborne sparks remain outside that math.']
 unknowns:
-- title: Is the rear bench safe from falling rock?
+- title: How often do rocks fall onto the rear bench?
   item: S4-open-rockfall
   sure: open
-  answer: Gerdur's, Faendal's and NH-6 sit high and dry past +4 m, yet the first-pass slope check puts the whole 3.0
-    ha bench inside rockfall reach.
-  limit: No geotechnical runout or cliff-joint survey has been done.
-  ask: Trust the flat rear bench where Gerdur and Faendal already live, or push new homes closer to the river?
+  answer: By the usual runout rule of thumb, cliff rock can reach the whole 3.0 ha bench (RW-REC-051), so the village keeps the steep slope pines unfelled (the kept wood, S11). How often rocks fall stays open.
+  limit: No historical record or cliff-joint survey establishes rockfall frequency.
+  ask: Keep the standing pines behind Gerdur's, Faendal's and NH-6 as a permanent protection belt.
 - title: Should any home stand on the sunny island?
   item: S4-ST-boards
   sure: likely
-  answer: No homes or waste go on the island — H1–H4 sit beside the drinking-water marker (000AAA10) and walkways
+  answer: No homes or waste go on the island — H1–H4 sit beside the island bucket spot and walkways
     cut at +4 m. Only the sawmill and sunlit board shed (ST-boards) stand there.
   limit: Island plots H1–H4 get 3.5–3.8 h midwinter sun (0 dark d/yr), far sunnier than the dark rear bench.
   ask: Keep the island purely for the mill and clean water, or risk putting one sunny cottage beside it?
-- title: How far should a house stand from a thatched roof (NH-4 ↔ Inn)?
+- title: Radiant heat between buildings (four plastered walls)
   item: S4-open-plot-evidence
-  sure: open
-  answer: NH-4 sits 5.8 m from the Inn. NH-4 has shingles, but the Inn keeps its thatch, so a fire could still cross.
-    External historical fire-gap and plot-size leads have no source found yet.
-  limit: Trial 4 m gap and 11 m hearth ring do not substitute for verified historical fire rules.
-  ask: Is 5.8 m enough between a shingled house and a thatched inn, or should NH-4 move further east?
+  sure: likely
+  answer: 5.8 m was plot-to-plot including porches; the walls stand 11.1 m apart. By radiant heat alone (RW-REC-050, RW-HIST-100), no home lights another, except the burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front), and the burning Trader reaches ST-granary (front). Each wears clay & limewash plaster.
+  limit: Covers radiant heat only — windborne burning thatch sparks can carry farther than heat.
+  ask: Show lime plaster on those four exterior walls and note spark risk plainly.
 - title: Widen T5 water choke & place remaining gardens?
   item: S4-t5-water-cut
   sure: open

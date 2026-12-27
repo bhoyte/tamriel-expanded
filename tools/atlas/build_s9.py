@@ -151,7 +151,8 @@ def build() -> None:
             "Only rows tagged IMPORT count toward the 43.6 t import bill — meal, brew and fuel transfers never double-count.",
             "Hired pack train returns home empty; zero lumber sale is credited to revenue.",
             f"Upkeep fits inside {works_allowed} works days ({works_used} d used, 1 spare day outside it in Aug), but misses by {stress_gap} d at half roof output.",
-            f"S14 places {g_new:,} m² of new garden beds against {g_need:,} m² needed (soil quality still unknown)." if g_new else "Garden fences in S5 hold 680 m²; new ground plots are mapped on S14.",
+            f"S14 places {g_new:,} m² of new garden beds against {g_need:,} m² needed (soil assumed equal to the mill's garden beds).",
+            "Hens eat sweepings and scraps (at most 38 kg grain/yr, RW-REC-052). Thatch reed is cut at Lake Ilinalta in winter (7–8 d, RW-REC-053; our idea, no game reed).",
         ],
     }
 

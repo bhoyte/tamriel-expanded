@@ -48,6 +48,18 @@ items:
     basis: design
     sources: [RW-REC-044]
 
+  - id: S11-kept-wood
+    name: The kept wood (rockfall slope pines)
+    category: custom
+    origin: ours
+    at_m: [839.0, -1572.0]
+    place_note: Steep SE slope behind the bench (north −1525 to −1607) · never felled
+    shows_no_people: A notched boundary post at the foot of the slope, unbroken standing pines above it, and zero cut stumps.
+    job: Village rule forbidding felling on the steep southeast slope behind the houses so standing pines catch and slow falling cliff rock.
+    why: By the usual runout rule of thumb, cliff rock can reach the entire village bench (RW-REC-051). Riverwood keeps a standing protection belt — an invented custom with a strong historic mountain parallel (RW-HIST-101).
+    basis: design
+    sources: [RW-HIST-101, RW-HIST-102, RW-REC-051]
+
   - id: S11-maple-bench
     name: Quiet vine maple bench overlooking the mill bend
     category: songs

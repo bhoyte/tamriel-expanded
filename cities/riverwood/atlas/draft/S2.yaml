@@ -134,7 +134,7 @@ items:
   - id: S2-work-sawmill
     name: What the village itself needs from the saw
     job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-    why: The village's own boards take just 40 half-day shifts (Mar–May). The saw could cut far more, and Gerdur says soldiers buy all of its lumber, so do not show the mill as idle. S1 facts — sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), yet lowest ground sits 1.7 m above pool (wetted at +2 m)
+    why: The village's own boards take just 40 half-day shifts (Mar–May), driven by the 610 m wooden mill channel (170 L/s vs 110 L/s needed; wheel turns March to May and stands still in autumn). The saw could cut far more, and Gerdur says soldiers buy all of its lumber. S1 facts — sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), yet lowest ground sits 1.7 m above pool (wetted at +2 m)
     basis: calculated
     at_m: [632.54, -1453.96]
     sources: ["RW-HIST-019", "RW-HIST-025", "RW-HIST-026", "RW-REC-010", "cities/riverwood/woodland.md", "cities/riverwood/atlas/landfacts.md"]
@@ -175,7 +175,7 @@ items:
   - id: S2-water-carrying
     name: Daily hand-carried water load
     job: Supplies 880 L/d plus 200 L/d for seasonal inn guests from the mill arm
-    why: Bucket-fill marker 000AAA10 [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
+    why: The island bucket spot [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
     basis: calculated
     at_m: [667.5, -1381.2]
     sources: ["RW-GAME-009", "RW-REC-006", "pipeline/cities/riverwood/atlas/data/people.json"]
@@ -184,7 +184,7 @@ items:
   - id: S2-neighbours-rules
     name: Job adjacency synergies and separations
     job: Governs which activities belong beside each other and which must stay separated for fire, hygiene and smoke
-    why: Mill ↔ forge repairs, inn ↔ stables ↔ road fork, and trader ↔ pack apron ↔ stores all save wasted trips. Forge sparks/kilns must stay clear of thatch and the 51.7 m³ hay barn; stables/manure and quench water must stay clear of bucket-fill 000AAA10; kiln smoke must stay away from the street
+    why: Mill ↔ forge repairs, inn ↔ stables ↔ road fork, and trader ↔ pack apron ↔ stores all save wasted trips. Forge sparks/kilns must stay clear of thatch and the 51.7 m³ hay barn; stables/manure and quench water must stay clear of the island bucket spot; kiln smoke must stay away from the street
     basis: calculated
     sources: ["RW-LORE-001", "RW-HIST-065", "cities/riverwood/atlas/landfacts.md"]
     next: S4 turns every close/apart rule into real parcel spacing and fire breaks
@@ -368,7 +368,7 @@ neighbours:
       why: "Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own thatch hangs over it, so his building changes to shingles."
     - pair: "Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood"
       why: "Dry loose hay and 199 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart."
-    - pair: "Stables, manure & forge quench ✕ Bucket-fill 000AAA10"
+    - pair: "Stables, manure & forge quench ✕ Bucket spot"
       why: "Untreated drinking water (~1,080 L/d peak) comes from the far side of the mill island. Keep dung and washing on the village arm."
     - pair: "Charcoal earth-mound kilns ✕ Village street & inn beds"
       why: "Days of dense smouldering smoke belong outside the settlement edge in the working woods."
@@ -436,7 +436,7 @@ strain_cues:
 # Final handoff panel: what the people and work ask of Sheet S3 (Movement)
 asks_for_s3:
   - "Trace an 8-animal pack string (91 loads, Apr–Nov) from the valley yard in the north, over the stone bridge, to the Trader unloading apron without blocking the street or horse tie-ups."
-  - "Solve daily bucket-water trips (880 L residents + 200 L seasonal guests) from marker 000AAA10 [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
+  - "Solve daily bucket-water trips (880 L residents + 200 L seasonal guests) from the island bucket spot [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
   - "Map raw sawlogs (58 per year) from the 85.44 ha working woods onto the river island, and finished dry boards off the island without conflicting with +2 m flood access."
   - "Separate noisy/muddy heavy routes (charcoal haul, manure barrows, hay drops to the 51.7 m³ barn) from clean guest arrival paths to the Sleeping Giant Inn."
   - "Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time (1,668 paid outside days/yr in S2; 1,648 after S9's fence and hay upkeep; 12 away at once) across the bridge and southwest exit."

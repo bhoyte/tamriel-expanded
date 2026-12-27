@@ -32,7 +32,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. Claude and Gemini have each checked what the other made, and signed it off.
 
-**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 24 checks agree. Claude and Gemini do this between them. Gemini has checked S9, S10 and ten of the newest sources. Seven of the ten things we didn't know now have an answer, listed in `atlas/fit.yaml`. Three stay open, each with what to build meanwhile: ice and snow, how often rocks fall, and which customs have a real parallel. Left: Gemini puts the new answers on the pages and Claude checks them. How far trees should stand from thatch has no source, so our 12 m stays a trial.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 24 checks agree. Claude and Gemini do this between them. Gemini has checked S9, S10 and ten of the newest sources. Seven of the ten things we didn't know now have an answer, listed in `atlas/fit.yaml`. Three stay open, each with what to build meanwhile: ice and snow, how often rocks fall, and which customs have a real parallel. The new answers are on the pages, and both have checked all 16 at phone and desktop size with no script errors. **By our own test, stage 1 is done.** Stage 2 waits for the user. How far trees should stand from thatch has no source, so our 12 m stays a trial.
 
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 

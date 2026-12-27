@@ -99,7 +99,7 @@ sheets:
 
   - id: S8
     name: Water, waste, fire, light and snow
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: services.yaml
     question: How does the village stay clean, warm, lit and safe through a year?
     must_answer:
@@ -109,7 +109,7 @@ sheets:
 
   - id: S9
     name: Goods and stores
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: goods.yaml
     question: What comes in, what is stored, and what leaves?
     must_answer:
@@ -118,7 +118,7 @@ sheets:
 
   - id: S10
     name: A day and a year
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: days.yaml
     question: What does each household do, hour by hour and month by month?
     must_answer:
@@ -126,7 +126,7 @@ sheets:
 
   - id: S11
     name: Belief and custom
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     question: What do people here believe, celebrate and argue about, and where?
     must_answer:
       - Which customs come from Elder Scrolls, and which are ours?
@@ -134,7 +134,7 @@ sheets:
 
   - id: S12
     name: Buildings, drawn
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: buildings.yaml
     question: What does every building look like inside and out?
     must_answer:
@@ -143,14 +143,14 @@ sheets:
 
   - id: S13
     name: The look
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     question: What colours, materials and plants make this place Riverwood?
     must_answer:
       - How does each surface look new, worn, wet and under snow?
 
   - id: S14
     name: The whole ground
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: ground.yaml
     question: What covers every square metre, and why?
     must_answer:
@@ -161,7 +161,7 @@ sheets:
 
   - id: S15
     name: The shots, drawn
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: views.yaml
     question: What does each of the seven views show, and what does it teach?
     must_answer:
@@ -170,7 +170,7 @@ sheets:
 
   - id: S16
     name: Does it all fit?
-    status: drafted
+    status: checked                  # 2026-12-27. Checked by Claude and Gemini
     drawn_from: fit.yaml
     question: Do the layers agree, and is anything left that would stop a builder?
     must_answer:

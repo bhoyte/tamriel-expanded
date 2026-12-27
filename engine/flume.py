@@ -90,6 +90,12 @@ def run(city):
 
     frames = np.arange(0, far[-1], c["frame_every_m"])
     highs = np.interp(frames, along, above)
+    crib, foot = c["crib"], np.interp(frames, along, ground)
+    in_river = foot < crib["flood_m"]
+    deep = (crib["flood_m"] + crib["above_flood_m"] - foot[in_river]).clip(0)
+    across = np.array(crib["size_m"])
+    stone = float((across.prod() * deep).sum() * 0.65)  # A third is gaps
+    crib_logs = float((2 * across.sum() * deep / 0.25).sum() / 2 * np.pi * 0.2**2 / 4)  # 20 cm logs, every other course
     boards, round_wood = wood(c, far[-1], highs)
     stress = side_stress(c)
     if stress > 5:
@@ -98,7 +104,7 @@ def run(city):
     result = dict(
         line_m=[[*p, round(float(b), 2), round(float(h), 1)] for p, b, h in zip(q.round(1).tolist(), bed, above)][::4] + [[*q[-1].round(1).tolist(), round(float(bed[-1]), 2), round(float(above[-1]), 1)]],
         length_m=round(float(far[-1])), fall_pct=round(100 * fall, 2), carries_l_s=round(float(carries)), needs_l_s=c["needs_l_s"],
-        highest_m=round(float(above.max()), 1), over_5m_high_m=int((above > 5).sum()), over_water_m=int(wet.sum()), over_rock_m=int(rock.sum()), dug_m=int(((above < 0) & ~wet).sum()), dig_m3=round(float(dig)),
+        highest_m=round(float(above.max()), 1), over_5m_high_m=int((above > 5).sum()), over_water_m=int(wet.sum()), over_rock_m=int(rock.sum()), dug_m=int(((above < 0) & ~wet).sum()), dig_m3=round(float(dig)), cribs=int(in_river.sum()), crib_stone_m3=round(stone), crib_logs_m3=round(crib_logs, 1),
         frames=len(frames), side_stress_n_mm2=round(stress, 1), boards_m3=round(boards, 1), round_wood_m3=round(round_wood, 1), logs_m3=round(boards / c["sawn_share_from_log"] + round_wood, 1),
         crossings=crossings, wheel_m=wheel.round(1).tolist(), months=c["months"], problems=problems,
     )

@@ -116,9 +116,9 @@ items:
   - -1449.6
   job: '15.3 × 8.8 m walls, ridge 6.1 m above floor, raised piers (0.20–2.61 m). Divides into 8 whole 2 m bays (-0.7 m leftover); 45° wood shingles
     roof needs a custom roof end (nearest owned roof end is about 49° at 49.4°). Details: Open timber frame on river piers, split-pine shingles,
-    painted saw sign, idle waterwheel kept still.'
+    painted saw sign, waterwheel turning March to May from the 610 m wooden mill channel (stands still in autumn).'
   why: The only shingled building in the game's seven. Shows clearly from 26 of 41 street steps with zero steps blocked by new homes — making
-    it the village's primary visual landmark along the river reach. The wheel stays still until river drive power is proven. At least one-third
+    it the village's primary visual landmark along the river reach. The wheel turns March to May, fed by the 610 m wooden mill channel (170 L/s vs 110 L/s needed), and stands still in autumn. At least one-third
     visible from 26 of 41 street steps (max share 100%).
   basis: calculated
   sources:
@@ -477,7 +477,7 @@ elevations:
   bays: 8
   leftover_m: -0.7
   gable_fit: custom
-  details: Open timber frame on river piers, split-pine shingles, painted saw sign, idle waterwheel kept still.
+  details: Open timber frame on river piers, split-pine shingles, painted saw sign, waterwheel turning March to May from the 610 m mill channel (still in autumn).
   seen_steps: 26
   seen_known_steps: 26
 - id: NH-1

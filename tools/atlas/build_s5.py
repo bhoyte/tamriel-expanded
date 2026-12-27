@@ -876,7 +876,7 @@ function renderGapsTab() {
     </tr>`;
   }).join('');
   const oldRows = D.old_lines.map(ol => `<tr>
-    <td><b>${ol.name}</b> (${ol.gate})</td>
+    <td><b>${ol.name}</b></td>
     <td>${ol.length_m} m</td>
     <td>${ol.timber_m3} m³</td>
     <td>${ol.nearest.slice(0, 3).map(n => `${n.id} (${n.m} m)`).join(', ')}</td>
@@ -1102,7 +1102,7 @@ function selectItem(id, doZoom = true, scrollOnPhone = false) {
   const box = document.getElementById('detailBox');
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-      <span style="font-family:Consolas,monospace;font-size:9.5px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
+      <span style="font-family:Consolas,monospace;font-size:9.5px;color:var(--cyan)">${it.id}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:14.2px;color:#fff;margin-bottom:4px">${it.name}</div>

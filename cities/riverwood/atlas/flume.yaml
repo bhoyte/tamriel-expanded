@@ -34,6 +34,7 @@ frame_every_m: 5                   # Two legs, a sill, a cap and cross braces. T
 leg_m: 0.16                        # Across
 splay: 0.15                        # Each leg leans out this much for each metre of height
 headroom_m: 2.2
+crib: {size_m: [2.4, 1.6], above_flood_m: 0.3, flood_m: 3}   # Log boxes filled with stones round the legs that stand in the river or its +3 m flood
 keep_trees_m: 2.5
 sawn_share_from_log: 0.5           # Half of each log ends up as board (RW-HIST-026)
 months: [3, 4, 5]                  # The 40 saw shifts. Drained the rest of the year

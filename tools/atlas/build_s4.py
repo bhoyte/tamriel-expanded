@@ -455,8 +455,8 @@ def build() -> None:
             "answer": (
                 "Option B places six village-side homes (NH-1–NH-6, dry past +4 m): "
                 "NH-1 behind Sven's (H8, 45 dark d), NH-2 Trader–Inn gap (H5, 23 d), NH-3 Gardens (H27, 0 d), "
-                "NH-4 Stabling (H26, 0 d, 5.8 m from Inn), NH-5 Woodland east (H15, 53 d, 0.2 m fall) and "
-                "NH-6 Woodland back (H28, 69 d open / 75 d with buildings). Island H1–H4 stay clear of 000AAA10."
+                "NH-4 Stabling (H26, 0 d, 11.1 m wall gap from Inn / 5.8 m plot gap), NH-5 Woodland east (H15, 53 d, 0.2 m fall) and "
+                "NH-6 Woodland back (H28, 69 d open / 75 d with buildings). Island H1–H4 stay clear of the bucket spot."
             ),
             "items": ["S4-NH-1", "S4-NH-2", "S4-NH-3", "S4-NH-4", "S4-NH-5", "S4-NH-6"],
         },
@@ -475,7 +475,7 @@ def build() -> None:
             "status": "partial",
             "answer": (
                 "Every new building keeps >=4 m wall gap (11 m from Forge hearth for anything burning easily), "
-                "with NH-4 shingled because the thatched Inn is 5.8 m away. No source found yet for that gap. "
+                "with NH-4 front, WK-stables front, NH-2 back and ST-granary front in clay & limewash plaster (RW-REC-050, RW-HIST-100: walls stand 11.1 m apart; only radiant heat from the Inn or Trader reaches them). "
                 "Twelve individual home racks (FW-*) and fenced home yards tie the bench together visually."
             ),
             "items": ["S4-NH-2", "S4-NH-4", "S4-YD-pack-apron", "S4-open-plot-evidence"],
@@ -496,7 +496,7 @@ def build() -> None:
             "q": s4_meta["must_answer"][4],
             "status": "calculated",
             "answer": (
-                "The village's 2 own horses drink at the working trough (000AAA11, 6 buckets / 12 passes/d by hand). "
+                "The village's 2 own horses drink at the working trough (6 buckets / 12 passes/d by hand). "
                 "Up to 5 visiting horses are led to YD-horse-bank [714.0, -1447.0] on route R19 (20 passes/d trial; "
                 "2 m cobble cut >30%, floods +1 m). In winter ice, every horse uses the trough. "
                 "Logs enter at [593.6, -1527.5] (~60 m walk from moved YD-log-bank)."
@@ -564,6 +564,12 @@ def build() -> None:
         "useful_dry_m2": plots_raw["useful_dry_ground_village_side_m2"],
         "room_m2_44": room44,
         "keep_clear": s3_yaml["keep_clear"],
+        "flume": (lambda fp: {
+            "line_m": [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in fp.get("line_m", [])],
+            "length_m": fp.get("length_m"), "highest_m": fp.get("highest_m"),
+            "frames": fp.get("frames"), "dig_m3": fp.get("dig_m3"),
+            "carries_l_s": fp.get("carries_l_s"), "needs_l_s": fp.get("needs_l_s"),
+        } if fp else None)(json.loads((DATA_DIR / "flume.json").read_text(encoding="utf-8")) if (DATA_DIR / "flume.json").exists() else None),
         "water_bodies": base["land"]["water"]["bodies"],
         "contours": base["contours_compact"],
         "buildings": b_enriched,
@@ -916,7 +922,7 @@ function buildStaticMap() {
   const [fx, fy] = toSvg(D.bucket_fill_m[0], D.bucket_fill_m[1]);
   el('rect', { x: fx - 3.6, y: fy - 3.6, width: 7.2, height: 7.2, transform: `rotate(45 ${fx} ${fy})`, fill: '#22d3ee', stroke: '#082f49', 'stroke-width': 1.2 }, gW);
   const ft = el('text', { x: fx - 6, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': '5.0', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '2.0', 'paint-order': 'stroke', class: 'home-lbl' }, gW);
-  ft.textContent = '000AAA10';
+  ft.textContent = 'Bucket spot';
   D.log_banks.forEach(lb => {
     const [lx, ly] = toSvg(lb.at_m[0], lb.at_m[1]);
     el('circle', { cx: lx, cy: ly, r: 3.8, fill: '#fb923c', stroke: '#0b1116', 'stroke-width': 1.2 }, gW);
@@ -945,6 +951,19 @@ function buildStaticMap() {
     el('path', { d: dStr, fill: 'none', stroke: '#56c48a', 'stroke-width': '1.0', 'stroke-dasharray': '4 3', 'stroke-opacity': '0.52' }, gSt);
   });
   layerGroups.strips = gSt;
+
+  if (D.flume && D.flume.line_m && D.flume.line_m.length >= 2) {
+    const fStr = D.flume.line_m.map((p, i) => {
+      const [sx, sy] = toSvg(p[0], p[1]);
+      return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+    }).join(' ');
+    el('path', { d: fStr, fill: 'none', stroke: '#8c6239', 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gSt);
+    el('path', { d: fStr, fill: 'none', stroke: '#5cc8d7', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gSt);
+    const lp = D.flume.line_m.find(p => p[0] >= 575 && p[1] >= -1515) || D.flume.line_m[D.flume.line_m.length - 1];
+    const [fx, fy] = toSvg(lp[0], lp[1]);
+    const flb = el('text', { x: fx - 2, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': '3.6', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.2', 'paint-order': 'stroke', 'pointer-events': 'none' }, gSt);
+    flb.textContent = 'Mill channel';
+  }
 
   const gHr = el('g', {}, svg);
   const [hx, hy] = toSvg(D.hearth_at_m[0], D.hearth_at_m[1]);
@@ -1278,11 +1297,12 @@ function renderOptions() {
 
 function renderUnsure() {
   const sure = { likely: ['calculated', 'Fairly sure'], rough: ['source', 'Rough idea'], open: ['open', 'Still open'] };
+  const chip = k => sure[k] || ['source', String(k || 'Note')];
   document.getElementById('btab-unsure').innerHTML = `
     <div class="sect-title">What We Are Not Sure About — Discussion Prompts for Viewers</div>
     <div class="cue-grid">${D.unknowns.map(u => `
       <div class="cue" data-id="${u.item}">
-        <span class="bchip b-${sure[u.sure][0]}" style="float:right">${sure[u.sure][1]}</span>
+        <span class="bchip b-${chip(u.sure)[0]}" style="float:right">${chip(u.sure)[1]}</span>
         <h4>${u.title}</h4>
         <div style="color:#e6eef5;margin-bottom:3px">${u.answer}</div>
         <div style="color:#9eb3c4;margin-bottom:3px"><b>Limit:</b> ${u.limit}</div>
@@ -1580,7 +1600,7 @@ function selectItem(id, doZoom = true) {
 
   document.getElementById('detailBox').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-      <span style="font-family:Consolas,monospace;font-size:9.5px;color:var(--cyan)">${it.id}${it.game_ref ? ' · ' + it.game_ref : ''}</span>
+      <span style="font-family:Consolas,monospace;font-size:9.5px;color:var(--cyan)">${it.id}</span>
       <span class="bchip b-${it.basis}">${it.basis}</span>
     </div>
     <div style="font-family:var(--serif);font-size:14.4px;color:#fff;margin-bottom:4px">${it.name}</div>

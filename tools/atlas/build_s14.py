@@ -53,6 +53,19 @@ def _build_surface_png_b64(g: dict) -> str:
 
 def build() -> None:
     g = json.loads((DATA_DIR / "ground.json").read_text(encoding="utf-8"))
+    flume_path = DATA_DIR / "flume.json"
+    flume_out = None
+    if flume_path.exists():
+        fl = json.loads(flume_path.read_text(encoding="utf-8"))
+        flume_out = {
+            "line_m": [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in fl.get("line_m", [])],
+            "length_m": fl.get("length_m"),
+            "highest_m": fl.get("highest_m"),
+            "frames": fl.get("frames"),
+            "dig_m3": fl.get("dig_m3"),
+            "carries_l_s": fl.get("carries_l_s"),
+            "needs_l_s": fl.get("needs_l_s"),
+        }
     ground_yaml = yaml.safe_load((ATLAS_DIR / "ground.yaml").read_text(encoding="utf-8"))
     s4 = yaml.safe_load((ATLAS_DIR / "draft/S4.yaml").read_text(encoding="utf-8"))
     s5 = yaml.safe_load((ATLAS_DIR / "draft/S5.yaml").read_text(encoding="utf-8"))
@@ -139,6 +152,7 @@ def build() -> None:
         "things": things_out,
         "shapes": shapes,
         "s5_lines": s5_lines,
+        "flume": flume_out,
         "totals": g.get("totals", {}),
         "problems": [_clean_prose(p) for p in (g.get("problems") or [])],
         "limits": [
@@ -363,6 +377,15 @@ function buildMap(){
   const gB = el('g', { id: 'ly-bldgs' }, svg);
   D.shapes.forEach(s => el('polygon', { points: ptsStr(s.footprint_m), fill: 'rgba(30,24,20,.45)', stroke: s.known?'#d6cbb8':'#8a8070', 'stroke-width': 0.7 }, gB));
   D.s5_lines.forEach(b => el('polyline', { points: ptsStr(b.line_m), fill: 'none', stroke: '#c2925b', 'stroke-width': 0.65, 'stroke-opacity': 0.7 }, gB));
+  if (D.flume && D.flume.line_m && D.flume.line_m.length >= 2) {
+    const fPts = ptsStr(D.flume.line_m);
+    el('polyline', { points: fPts, fill: 'none', stroke: '#8c6239', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gB);
+    el('polyline', { points: fPts, fill: 'none', stroke: '#5cc8d7', 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gB);
+    const lp = D.flume.line_m.find(p => p[0] >= 575 && p[1] >= -1515) || D.flume.line_m[D.flume.line_m.length - 1];
+    const [fx, fy] = toSvg(lp[0], lp[1]);
+    const flb = el('text', { x: fx - 2, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, gB);
+    flb.textContent = 'Mill channel';
+  }
 
   const gG = el('g', { id: 'ly-gardens' }, svg);
   const defs = el('defs', {}, svg);

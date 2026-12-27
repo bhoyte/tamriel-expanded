@@ -247,7 +247,7 @@ def build() -> None:
         "buildings": bldgs_out,
         "limits": [
             "Every view is drawn far-to-near from measured building shapes: posts, decks, rails, steps, crossed horns and sloping ground.",
-            "Colours and surface textures come straight from S13's weathered palette (no bright blue shingles).",
+            "Colours and surface textures come straight from S13's weathered palette (no bright blue shingles). Pale clay & limewash plaster covers four fire-shielded exterior walls (WK-stables front, NH-4 front, NH-2 back, ST-granary front).",
             "Sizes, doors, beds, hearths and named furniture of the 7 known buildings come from the game; interior rooms are ours.",
             "No characters appear on screen — life reads through beds, hearths, water casks, tools, sacks and workbenches.",
         ],
@@ -466,6 +466,10 @@ function addDefs(root){
     el('line', { x1:2, y1:5, x2:3, y2:2, stroke:'#628258', 'stroke-width':0.8 }, p);
     el('line', { x1:7, y1:6, x2:8, y2:3, stroke:'#628258', 'stroke-width':0.8 }, p);
   });
+  mkPat('pat-plaster', 12, 10, P.plaster || '#9c9384', p => {
+    el('line', { x1:0, y1:3, x2:12, y2:4, stroke:'#857d70', 'stroke-width':0.55, 'stroke-opacity':0.6 }, p);
+    el('line', { x1:2, y1:8, x2:10, y2:7, stroke:'#b0a798', 'stroke-width':0.55, 'stroke-opacity':0.6 }, p);
+  });
 }
 
 function shapeStyle(m, sh){
@@ -478,6 +482,7 @@ function shapeStyle(m, sh){
     'thatch':        { fill: 'url(#pat-thatch)',stroke: '#3f3524', sw: 0.9 },
     'shingle':       { fill: 'url(#pat-shingle)',stroke:'#26211c', sw: 0.9 },
     'turf':          { fill: 'url(#pat-turf)',  stroke: '#34492f', sw: 0.9 },
+    'plaster':       { fill: 'url(#pat-plaster)', stroke: '#6d665b', sw: 0.8 },
     'post':          { fill: '#5c4630', stroke: '#2b1e12', sw: 0.55 },
     'deck':          { fill: '#6d573d', stroke: '#342718', sw: 0.7 },
     'rail':          { fill: '#7c6447', stroke: '#2f2416', sw: 0.55 },
@@ -907,7 +912,7 @@ function renderStaticTabs(){
   const stRows = D.buildings.filter(b => b.holds && b.holds.length);
   document.getElementById('btab-stock').innerHTML = `<table><thead><tr><th>Building</th><th>Verified stock holds / needs / peak</th></tr></thead><tbody>${stRows.map(b=>`<tr style="cursor:pointer" onclick="selectBuilding('${b.id.replace(/'/g,"\\'")}')"><td><b>${h(b.id)}</b></td><td style="font-size:8.6px">${b.holds.map(x=>`<b>${h(x.goods.join('/'))}</b>: holds ${x.holds} / needs ${x.needs} (peak ${x.most})`).join(' · ')}</td></tr>`).join('')}</tbody></table>`;
 
-  document.getElementById('btab-kinds').innerHTML = `<div class="meta-box"><b>Clearance rules:</b> ${Object.entries(D.rules).map(([k,v])=>`<b>${h(k.replace(/_/g,' '))}:</b> ${h(v)}`).join(' &middot; ')}</div><table><thead><tr><th>Furniture / Fixture</th><th class="num-r">Width m</th><th class="num-r">Depth m</th><th class="num-r">Height m</th><th>Notes</th></tr></thead><tbody>${D.kinds.map(k=>`<tr><td><b>${h(k.label)}</b></td><td class="num-r">${k.size[0]}</td><td class="num-r">${k.size[1]}</td><td class="num-r">${k.size[2]}</td><td>${k.sleeps?`Sleeps ${k.sleeps}`:''}${k.fire?`Fire: ${h(k.fire)}`:''}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('btab-kinds').innerHTML = `<div class="meta-box"><b>Surface key (S13 weathered):</b> <span style="display:inline-block;width:11px;height:11px;background:${P.plaster||'#9c9384'};border:1px solid #6d665b;vertical-align:middle;margin:0 3px"></span><b>Clay &amp; limewash plaster</b> — four fire-shielded exterior walls (WK-stables front, NH-4 front, NH-2 back, ST-granary front; stops radiant heat from a burning Inn or Trader, not windborne sparks). &middot; <b>Clearance rules:</b> ${Object.entries(D.rules).map(([k,v])=>`<b>${h(k.replace(/_/g,' '))}:</b> ${h(v)}`).join(' &middot; ')}</div><table><thead><tr><th>Furniture / Fixture</th><th class="num-r">Width m</th><th class="num-r">Depth m</th><th class="num-r">Height m</th><th>Notes</th></tr></thead><tbody>${D.kinds.map(k=>`<tr><td><b>${h(k.label)}</b></td><td class="num-r">${k.size[0]}</td><td class="num-r">${k.size[1]}</td><td class="num-r">${k.size[2]}</td><td>${k.sleeps?`Sleeps ${k.sleeps}`:''}${k.fire?`Fire: ${h(k.fire)}`:''}</td></tr>`).join('')}</tbody></table>`;
 }
 
 function switchBTab(t){

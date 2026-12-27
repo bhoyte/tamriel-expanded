@@ -36,7 +36,7 @@ NOTICE_PINS = {
     "S02": [[46, 26], [38, 72], [26, 51]],
     "S03": [[34, 67], [43, 62], [15, 65]],
     "S04": [[57, 58], [86, 49], [80, 39]],
-    "S05": [[36, 67], [54, 48], [42, 86]],
+    "S05": [[43, 62], [82, 40], [50, 86]],
     "S06": [[44, 42], [74, 46]],
     "S07": [[50, 78], [74, 72], [52, 58]],
 }
@@ -170,7 +170,7 @@ def build() -> None:
         "limits": [
             "Every picture is flat and calculated directly from sheets S4 through S14 — no 3D program is involved.",
             "Light, haze and plants between measured trees are drawn by rule, not measured on site.",
-            "Sawmill wheel water speed (about 2.4 m/s needed) has not been measured yet, so the wheel stands still.",
+            "A 610 m wooden mill channel feeds the wheel from March to May (170 L/s vs 110 L/s needed); the wheel stands still in the autumn shot.",
             "Snow depth and river freezing are trials until sources settle them.",
         ],
     }
@@ -723,7 +723,7 @@ function renderBottom(){
   document.getElementById('btab-camera').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px">
       <div class="meta-box"><b>Framing rules</b><br/>Seen: &ge;${Math.round((nd.seen??0.5)*100)}% &middot; In frame: &ge;${Math.round((nd.in_frame??0.8)*100)}% &middot; Picture share: &ge;${nd.of_picture_pct??1}% &middot; 9:16 cut: &ge;${Math.round((nd.upright??0.6)*100)}%</div>
-      <div class="meta-box"><b>Sawmill wheel pit (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; Dig: <b>${wp.dig_m3 ?? 66} m³</b> &middot; Deepest: <b>${wp.deepest_m ?? 4.3} m</b> &middot; Rock: ${wp.in_rock_m2 ?? 0} m² &middot; Needs ~2.4 m/s water (unmeasured).</div>
+      <div class="meta-box"><b>Sawmill wheel pit (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; Dig: <b>${wp.dig_m3 ?? 66} m³</b> &middot; Deepest: <b>${wp.deepest_m ?? 4.3} m</b> &middot; Rock: ${wp.in_rock_m2 ?? 0} m² &middot; Fed by the 610 m wooden mill channel (170 L/s vs 110 L/s needed; turns March to May, still in autumn).</div>
       <div class="meta-box"><b>Stone bridge (S06)</b><br/>Crown deck: <b>${(D.bridge_spec||{}).crown_m ?? 6.7} m</b> above usual water &middot; Three arches: 15.5 / 18 / 15.5 m (84 m long — pan or crop main arch for 9:16).</div>
     </div>
     <table>

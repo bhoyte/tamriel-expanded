@@ -240,6 +240,15 @@ def build() -> None:
         "path_t5": g["path_t5"],
         "log_roll": g["log_roll"],
         "wheel_pit": g.get("wheel_pit"),
+        "flume": (lambda fp: {
+            "line_m": [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in fp.get("line_m", [])],
+            "length_m": fp.get("length_m"), "highest_m": fp.get("highest_m"),
+            "frames": fp.get("frames"), "dig_m3": fp.get("dig_m3"),
+            "carries_l_s": fp.get("carries_l_s"), "needs_l_s": fp.get("needs_l_s"),
+            "over_water_m": fp.get("over_water_m"), "over_rock_m": fp.get("over_rock_m"),
+            "logs_m3": fp.get("logs_m3"),
+            "cribs": fp.get("cribs"), "crib_stone_m3": fp.get("crib_stone_m3"), "crib_logs_m3": fp.get("crib_logs_m3"),
+        } if fp else None)(json.loads((DATA_DIR / "flume.json").read_text(encoding="utf-8")) if (DATA_DIR / "flume.json").exists() else None),
         "pads": g["pads"],
         "ways": g["ways"],
         "rain": {
@@ -729,6 +738,17 @@ function renderWorks() {
     const wl = el('text', { x: wx, y: wy - 3.6, 'text-anchor': 'middle', fill: '#9fe6f2', 'font-size': 2.9, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.8, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
     wl.textContent = `Wheel pit (${wp.dig_m3} m³)`;
   }
+  if (D.flume && D.flume.line_m && D.flume.line_m.length >= 2) {
+    const fl = D.flume;
+    const fPts = ptsStr(fl.line_m);
+    el('polyline', { points: fPts, fill: 'none', stroke: '#8c6239', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    const fWater = el('polyline', { points: fPts, fill: 'none', stroke: '#5cc8d7', 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    el('title', {}, fWater).textContent = `Mill channel: ${fl.length_m} m long, up to ${fl.highest_m} m high, ${fl.frames} frames, ${fl.dig_m3} m³ dig, ${fl.carries_l_s} L/s vs ${fl.needs_l_s} L/s needed`;
+    const lp = fl.line_m.find(p => p[0] >= 575 && p[1] >= -1515) || fl.line_m[fl.line_m.length - 1];
+    const [fx, fy] = toSvg(lp[0], lp[1]);
+    const flb = el('text', { x: fx - 2, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+    flb.textContent = 'Mill channel';
+  }
 }
 
 function renderLogRoll() {
@@ -1064,6 +1084,7 @@ function renderEarthworkTab() {
         <tr><td>Optional hollow relief cuts (${hOut.length} trenches, separate)</td><td class="num">${hDig}</td><td class="num">—</td><td class="num">—</td><td class="num">${hDays}</td></tr>
       </tbody></table>
       <div style="font-size:9px;color:var(--muted);margin-top:5px;line-height:1.35"><b>Not included:</b> ${h(t.without)}. NH-3 also overlaps 6 m² of mapped rock where hand digging may be slower.</div>
+      ${D.flume ? `<div class="sec-card" style="margin-top:8px;border-left:3px solid var(--cyan)"><h4><span>Wooden Mill Channel (Old Sawmill)</span><span class="k-chip k-ok">${D.flume.carries_l_s} L/s vs ${D.flume.needs_l_s} L/s</span></h4><div class="sc-note" style="font-size:10px;color:#dbe8f5"><b>${D.flume.length_m} m</b> long &middot; up to <b>${D.flume.highest_m} m</b> high &middot; <b>${D.flume.frames}</b> frames &middot; <b>${D.flume.dig_m3} m³</b> to dig &middot; <b>${D.flume.carries_l_s} L/s</b> against the <b>${D.flume.needs_l_s} L/s</b> the saw needs. <b>${D.flume.cribs ?? 30} stone-filled log footings</b> (about <b>${D.flume.crib_stone_m3 ?? 213} m³</b> stone, <b>${D.flume.crib_logs_m3 ?? 43} m³</b> logs) anchor the bents standing in the river or +3 m flood. Belongs to the old mill (${D.flume.logs_m3} m³ logs already built), so the 11-year new-build wood count does not change.</div></div>` : ''}
     </div>
     <div>
       <div class="sect-title" style="margin-bottom:3px">Existing Ground &amp; Undone Rough Study (0 Village Days)</div>

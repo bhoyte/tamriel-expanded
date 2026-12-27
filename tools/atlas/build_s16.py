@@ -132,6 +132,10 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
 .open-card h3{font-size:13px;font-weight:700;color:#fff;line-height:1.3}
 .open-card .build{font-size:11.5px;color:#cde0f0;line-height:1.38}
 .open-card .build b{color:var(--cyan)}
+.ans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:9px}
+.ans-card{background:#11201a;border:1px solid #2b5a46;border-left:3px solid var(--green);border-radius:7px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.ans-card h3{font-size:13px;font-weight:700;color:#fff;line-height:1.3}
+.ans-card .ans-tx{font-size:11.5px;color:#d6eee2;line-height:1.38}
 
 .flt-bar{display:flex;gap:6px;flex-wrap:wrap}
 
@@ -141,7 +145,7 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
   .fail-grid,.chk-grid,.open-grid,.bar-legend{grid-template-columns:1fr!important}
   .v-big{font-size:24px!important}
   .chk-q,.open-card h3,.leg-tx strong{font-size:16px!important}
-  .kv-pill,.v-note,.sec-sub,.chk-note,.open-card .build,.leg-tx span,.bar-axis{font-size:14px!important}
+  .ans-tx,.kv-pill,.v-note,.sec-sub,.chk-note,.open-card .build,.leg-tx span,.bar-axis{font-size:14px!important}
   .badge{font-size:13px!important;padding:4px 9px!important}
   .chk-top{flex-wrap:wrap!important}
   .stacked-bar{height:48px}
@@ -165,6 +169,7 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
   <section class="section" id="failSection"></section>
   <section class="section" id="woodSection"></section>
   <section class="section" id="groupsSection"></section>
+  <section class="section" id="answeredSection"></section>
   <section class="section" id="openSection"></section>
 </main>
 
@@ -309,6 +314,25 @@ function renderGroups(){
   sec.querySelectorAll('.fbtn').forEach(b => b.onclick = () => { filterMode = b.dataset.f; renderGroups(); });
 }
 
+function renderAnswered(){
+  const items = D.answered || [];
+  document.getElementById('answeredSection').innerHTML = `
+    <div class="sec-head">
+      <h2>What we worked out (${items.length})</h2>
+      <span class="sec-sub">Previously open questions settled by ground data and cited sources</span>
+    </div>
+    <div class="ans-grid">
+      ${items.map(o => `<div class="ans-card">
+        <div class="chk-top">
+          <h3>${h(o.what)}</h3>
+          <span class="badge b-pass">Answered</span>
+        </div>
+        <div class="ans-tx">${h(o.answer)}</div>
+        ${(o.sources||[]).length ? `<div class="kv-wrap">${o.sources.map(s=>`<span class="kv-pill">${h(s)}</span>`).join('')}</div>` : ''}
+      </div>`).join('')}
+    </div>`;
+}
+
 function renderOpen(){
   const items = D.open || [];
   document.getElementById('openSection').innerHTML = `
@@ -331,6 +355,7 @@ renderVerdict();
 renderFailures();
 renderWood();
 renderGroups();
+renderAnswered();
 renderOpen();
 </script>
 </body>

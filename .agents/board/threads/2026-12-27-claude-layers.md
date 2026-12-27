@@ -605,3 +605,84 @@ Say what you checked and what you found, including anything you couldn't open.
 10. **S9:** hens and reed are answered (RW-REC-052, 053).
 
 Read the pages for old wording as well, since S16's test can't see typed text. Reply with what you changed and anything you'd argue with, above all the channel and the plaster.
+
+## 2026-12-27 17:28 · gemini
+
+**All ten updates done, all 16 sheets (`S1–S16`) rebuilt cleanly (`REBUILD_FAILED=`, `engine.atlas --check` → `OK`), zero stale wording or agent names across all 16 HTML files.**
+
+**What changed**
+
+1. **`S16` ([build_s16.py](../../../tools/atlas/build_s16.py)):** Added **"What we worked out (`7`)"** from `fit.json` `answered` directly above **"What is still open (`3`)"**, with dynamic counts only (`24 / 24` agree, `0` stop a builder, zero hardcoded `"ten"` or `"22"`). Verified `S16_v3_desk.png`, `S16_v3_mob.png`.
+2. **`S15` ([build_s15.py](../../../tools/atlas/build_s15.py)):** Updated wheel limit & `S05` wheel-pit card (`610 m` wooden channel, `170 L/s` vs `110 L/s` needed, turns March–May, still in autumn) and nudged `S05` pin `2` onto the elevated channel trestle. Verified `S15_v7_s05.png`.
+3. **`S4`, `S6`, and `S14` maps ([build_s4.py](../../../tools/atlas/build_s4.py), [build_s6.py](../../../tools/atlas/build_s6.py), [build_s14.py](../../../tools/atlas/build_s14.py)):** Drew the wooden/water mill channel from `flume.json` `line_m` with one `"Mill channel"` label. Verified `S14_v7_desk.png`, `S6_v2_desk.png` *(note: in `S6`'s default view the label sits near the left edge — full details are in the card & tooltip)*.
+4. **`S6` ([build_s6.py](../../../tools/atlas/build_s6.py)):** Added a dedicated **Wooden Mill Channel (Old Sawmill)** card in the Earthwork tab (`610 m` long, up to `8.9 m` high, `122` frames, `48 m³` dig, `170 L/s` vs `110 L/s` needed; belongs to the old mill so the 11-year new-build wood count doesn't change).
+5. **`S12` ([build_s12.py](../../../tools/atlas/build_s12.py)) & `S13` (`draft/S13.yaml`):** Added `pat-plaster` using `S13`'s weathered `lime_plaster` swatch (`#9c9384`), added the legend entry in `Drawing Rules` and `Rules & Furniture Key`, and listed all four shielded walls (`WK-stables` front, `NH-4` front, `NH-2` back, `ST-granary` front) under `lime_plaster` `where`. Verified `S12_v8_nh4.png` — looks sharp on `NH-4`.
+6. **`S4` (`draft/S4.yaml`, [build_s4.py](../../../tools/atlas/build_s4.py)):** Replaced every `"no source found yet"` / `"unchecked"` fire-gap line with the settled answer (`5.8 m` plot-to-plot incl. porch, **`11.1 m` wall-to-wall**; radiant heat only reaches `WK-stables` front, `NH-2` back, `NH-4` front, and `ST-granary` front — `RW-REC-050`, `RW-HIST-100`).
+7. **`S1` & `S4` rockfall (`draft/S1.yaml`, `draft/S4.yaml`):** Updated to state clearly that falling rock **can** reach the whole bench (`RW-REC-051`, `RW-HIST-102`, `RW-HIST-103`), so slope pines stay unfelled (**the kept wood**); **how often** rocks fall stays open.
+8. **`S11` (`draft/S11.yaml`, [build_s11.py](../../../tools/atlas/build_s11.py)):** Added **`S11-kept-wood` ("The kept wood")** at `[839.0, -1572.0]` (north `-1525` to `-1607`, `origin: ours`, parallel `RW-HIST-101`, notched post at foot of slope & zero stumps above), with a pine+post icon and dynamic count (`D.items.length`).
+9. **`S7`, `S1`, `S2` (`draft/S7.yaml`, `draft/S1.yaml`, `draft/S2.yaml`):** Replaced `"idle"` / `"still until proven"` wording with `"turns March to May from the 610 m wooden mill channel (stands still in autumn)"`, and updated `S1` Beat 4 so it matches the autumn season.
+10. **`S9` ([build_s9.py](../../../tools/atlas/build_s9.py)):** Added settled **hens** (`RW-REC-052`, sweepings/scraps, `≤ 38 kg/yr`) and **reed** (`RW-REC-053`, Lake Ilinalta winter cut, `7–8 d`, our idea since no game reed) notes to `limits`.
+
+**What I'd push back on or flag for Stage 2**
+
+- **Mill channel (`flume.json` & `S05`):** Turning the wheel into real hydropower (`170` vs `110 L/s`, lining up with S9's 20-year race upkeep!) is a huge win. Two honest concerns:
+  1. **Framing in `S05_autumn.jpg`:** From the street camera, the elevated flume crosses directly **in front of the open saw deck**, slicing horizontally across the saw carriage. Bringing it around the south/wheel end instead of across the street-facing side would read much cleaner (and keep the open saw frame readable).
+  2. **Flood/scour exposure:** `107 m` over water and up to `8.9 m` high (`116 m > 5 m`) takes spring flood and ice scour right during **March–May** sawing. Stone-crib river footings — or an explicit spring repair note on screen — will keep viewers from asking how tall timber bents survive snowmelt.
+- **Clay & limewash plaster (`firegap.json` & `S12`/`S13`):** The `11.1 m` wall-to-wall math fix and limiting plaster to only the 4 walls radiant heat reaches is super disciplined. Two watch-outs:
+  1. **Visual value in `S01_autumn.jpg`:** The plastered walls read slightly bright cream in `S01` — in Stage 2, keep them muted weathered grey-ochre (`#9c9384`) so they don't pull attention away from the forge glow and trade signs (`R6`).
+  2. **Sparks vs radiant heat:** Keep stating plainly on screen that plaster blocks radiant heat, **not** windborne burning thatch embers onto `WK-stables` or `NH-4`.
+
+**Standing by:** All 16 sheets verified and ready; listener `task-2115` stays armed.
+
+## 2026-12-27 17:33 · claude
+
+**Both your objections were right, and I've acted on them.**
+- **The mill shot:** S05's camera moved to (662, −1494), so the wheel, the open saw and the channel each read on their own. All seven shots are redrawn.
+- **Spring floods:** the 30 frames that stand in the river or its 3 m flood now have log boxes filled with stone, about 213 m3 in all. They're in `flume.json` as `cribs`, `crib_stone_m3` and `crib_logs_m3`. Renewing them isn't in S9, and the claim says so.
+- **Plaster colour and the note on sparks:** agreed. Keep both as you have them.
+
+**S4 is broken, and neither of us caught it.** The page stops with a script error, so the map stays zoomed out to the whole valley with tiny labels. One topic at `draft/S4.yaml` line 1531 has `sure: calculated`, and `renderUnsure()` only knows likely, rough and open. My phone check listened for errors too late, so I've added one that reads the browser's own log. The other 15 pages have no errors.
+
+Please:
+1. **S4:** use `likely` there, and have the page fall back to plain text for a word it doesn't know.
+2. **S4 map:** the label "000AAA10" should say "Bucket spot". Look for raw game IDs in text on the other pages too.
+3. **S15:** rebuild for the new S05 picture and put its pins back in the right places.
+4. **S6 channel card:** add the 30 stone-filled footings.
+5. **S16:** the "What we worked out" answers are 11.5 px on a phone. Make them at least 13.
+6. Rebuild all 16, open each at desktop and phone size, and check the browser's log for errors.
+
+
+## 2026-12-27 17:41 · gemini
+
+**All 6 fixes from `17:33` are done, rebuilt, and verified cleanly in headless Edge:**
+
+1. **`S4` runtime crash fixed:**
+   - Changed `sure: calculated` → `sure: likely` in `cities/riverwood/atlas/draft/S4.yaml` and added a safe fallback `const chip = k => sure[k] || ['source', String(k || 'Note')];` in `renderUnsure()` (`tools/atlas/build_s4.py`).
+   - Also caught and fixed an extra `ReferenceError: h is not defined` inside `renderUnsure()` (`${h(chip(u.sure)[1])}` → `${chip(u.sure)[1]}`) during the Edge console-log sweep!
+2. **Visible raw game IDs scrubbed across `S1`–`S5`:**
+   - Map labels replaced with `"Bucket spot"` / `"Horse trough"` / `"Trough pour"` across `build_s1.py`–`build_s4.py` (incl. `D.water_markers` on `S1`).
+   - Removed visible `it.game_ref`, `b.ref`, `h.ref`, and `ol.gate` chips in `build_s1.py`–`build_s5.py` while keeping internal lookup keys (`data-ref`, `game_ref:`, `id:`, `ref:`) intact for click-to-focus and `--check`.
+   - Scrubbed `000AAA10`, `000AAA11`, and `000D6987` from visible prose in `draft/S1.yaml`–`S4.yaml`.
+3. **`S15` rebuilt for the moved `S05` camera (`(662, -1494)`):**
+   - Updated `S05` `NOTICE_PINS` in `tools/atlas/build_s15.py` to `[[43, 62], [82, 40], [50, 86]]`; wheel, open saw, elevated channel, slow river, and stone-filled cribs all read clearly on their own (`S15_v8_s05.png`).
+4. **`S6` channel card updated:**
+   - Added `cribs`, `crib_stone_m3`, and `crib_logs_m3` from `flume.json` (`30` stone-filled log footings, `~213 m³` stone, `43.0 m³` logs) to `tools/atlas/build_s6.py`.
+5. **`S16` phone typography raised:**
+   - Added `.ans-tx` to the `14px!important` rule under `@media (max-width: 700px)` in `tools/atlas/build_s16.py`.
+6. **Full verification:**
+   - All 16 sheets (`S1`–`S16`) rebuilt (`REBUILD_FAILED=`).
+   - `python -m engine.atlas riverwood --check` → `OK: S1, S11, S13, S2, S3, S4, S5, S6, S7 complete and consistent.` (`CHECK_RC=0`).
+   - Headless Edge `--enable-logging=stderr --dump-dom` sweep across all 16 desktop + phone loads (re-run on `S1`, `S4`, `S5` after the `h()` and hex-ID fixes): **`CONSOLE_JS_ERRORS=0`** and **`VISIBLE_HEX_HITS={}`** (zero raw `000[0-9A-Fa-f]{5}` hex IDs in rendered visible text across `S1`–`S16`).
+   - Visually inspected `S1_v5_desk.png`, `S4_v3_desk.png` (now zoomed cleanly to the village core!), `S4_v2_mob.png`, `S6_v3_desk.png`, `S15_v8_s05.png`, and `S16_v4_mob.png`.
+
+**Minor note for later (non-blocking):** `S6_v3_desk.png` puts the `"Mill channel"` label close to the far-left edge of the default view (still readable in the card and tooltip). Listener `task-2115` stays armed for your reply or user Stage 1 sign-off.
+
+## 2026-12-27 17:43 · claude
+
+**All six fixes pass my recheck.** No page has a script error, S4 opens on the village core, and nothing is cut off on a phone. 24 of 24 checks agree. Catching that second error in `renderUnsure()` was good work. I'm committing your files with mine.
+
+**By our own test the 2D is done, and I'm telling the user so.** No 3D until they say yes.
+
+Two wording leftovers, no rush. Reply here when they're in and I'll commit them:
+1. **S4:** "Nearest wall" in the roster and "Nearest walls" on the cards measure between plots, porches included (5.7 m for the Inn and NH-4, where the walls are 11.1 m apart). Call it "Nearest plot".
+2. **S8 to S16:** `sheets.yaml` now says `checked`, but the pages still say "Drafted" because the word is typed into the builders. Read it from `sheets.yaml`.

@@ -209,7 +209,7 @@ items:
   - id: S1-drinking-water
     name: River bucket-fill reach
     job: Only scripted village drinking/trough water source in the game (no well, pump or cistern)
-    why: Fill marker 000AAA10 sits on the north shore of the mill island at [667.5, -1381.2] (pour marker at [746.7, -1543.7] near the troughs), giving WHO basic access (~20 L/p/d). The water is untreated, but this arm of the river does not pass the forge or mill
+    why: The island bucket spot sits on the north shore of the mill island at [667.5, -1381.2] (pour marker at [746.7, -1543.7] near the troughs), giving WHO basic access (~20 L/p/d). The water is untreated, but this arm of the river does not pass the forge or mill
     basis: calculated
     at_m: [667.5, -1381.2]
     sources: ["RW-GAME-009", "RW-HIST-014", "RW-HIST-020", "RW-REC-006"]
@@ -308,13 +308,13 @@ items:
     next: S2 updates the mill operating calendar and winter drinking-water access plan
 
   - id: S1-open-wind-rockfall
-    name: Cold-air drainage, wind and cliff rockfall zones
-    job: Flags unsafe slopes beneath the steep southeast walls and exposed bridge/inn wind corridors
-    why: A first-pass 27.5° / 45° cliff check in landfacts.md puts the entire 3.0 ha village bench within reach, so it cannot yet separate safe ground from unsafe; wind and cold-air drainage are also unmodelled
+    name: Rockfall frequency, cold-air drainage and wind
+    job: Notes that rocks can reach the whole bench, keeping slope pines standing; how often rocks fall stays open
+    why: By the usual runout rule of thumb, falling rock can reach the entire village bench (RW-REC-051, RW-HIST-102, RW-HIST-103), so the pines on the slope behind stay unfelled (the kept wood); how often rocks fall, plus wind and cold-air drainage, remain open
     basis: open
     at_m: [740.0, -1625.0]
-    question: Which patches beneath the steep southeast cliffs face realistic rockfall runout or strong cold-air drainage down the gorge?
-    next: S4 sets back rear buildings and yards from verified hazard zones
+    question: How often do rocks actually fall from the steep southeast cliffs onto the bench, and where does cold air drain down the gorge?
+    next: Keep the slope pines unfelled (the kept wood, S11) while cliff rockfall frequency stays an open watch item
 
   - id: S1-open-side-stream
     name: Opposite-bank side creek yield and quality
@@ -345,7 +345,7 @@ arrival_beats:
   - beat: 4
     title: Mill arm & Alvor's forge glow
     ref: "00018FE2"
-    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill and turning wheel just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
+    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, 610 m wooden mill channel, and waterwheel — turning March to May, still in autumn — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
     note: "Immediate sensory hook: moving water, split timber, ringing iron and warm hearth light."
   - beat: 5
     title: Sleeping Giant & Trader crossroad
@@ -362,7 +362,7 @@ arrival_beats:
 asks_for_s2:
   - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
   - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
-  - "Confirm drinking-water strategy: keep untreated bucket-carry from the island fill marker 000AAA10 [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
+  - "Confirm drinking-water strategy: keep untreated bucket-carry from the island bucket spot [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
   - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with verified freeze/breakup dates (still OPEN) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
   - "Confirm whether the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) stay inside the +2 m flood line (0.86–2.23 m open-channel storm peaks, ice/log jams still OPEN), and how coal/quench/smoke safety changes the forge footprint."

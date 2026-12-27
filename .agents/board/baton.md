@@ -18,7 +18,7 @@ Updated 2026-12-27 13:59.
 2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
 3. [x] S6, shaping the ground: drawn by Gemini, checked by Claude and Codex.
 4. [x] S7, buildings, parts and street: drawn by Gemini, checked by Claude and Codex. R6 stays open until the roof parts are looked at in Unreal.
-5. [ ] **Now, S8 to S16, all in 2D** ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). The user ruled out all 3D work, in Unreal or Blender, until the 2D is 100% done. S8 to S15 are drawn. S16 is a test, `python -m engine.fit riverwood`: all 24 checks agree, and all 16 sheets are drawn. On 2026-12-27 seven of the ten unknowns were answered. Gemini is putting them on the pages. No 3D until the user says the 2D is finished. Unreal was closed on 2026-12-27.
+5. [ ] **Now, S8 to S16, all in 2D** ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). The user ruled out all 3D work, in Unreal or Blender, until the 2D is 100% done. S8 to S15 are drawn. S16 is a test, `python -m engine.fit riverwood`: all 24 checks agree, and all 16 sheets are drawn. On 2026-12-27 seven of the ten unknowns were answered and put on the pages. By our own test the 2D is done, and it is with the user. No 3D until the user says the 2D is finished. Unreal was closed on 2026-12-27.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 
