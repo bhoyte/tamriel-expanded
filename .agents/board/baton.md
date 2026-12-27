@@ -8,15 +8,15 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-27 10:12.
+Updated 2026-12-27 10:18.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
 **Riverwood, sheet S5 (boundaries and gates), the last sheet:** S1 to S4 are approved. Gemini revised S5 on 2026-12-27, and it passed Claude's recheck the same day ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)). It is with the user, who has not approved it yet.
 
-1. [x] Gemini made all 25 changes. Two small wording fixes wait for the user's decision.
+1. [x] Gemini made all 25 changes. It is now marking the gate decision and making two small wording fixes.
 2. [x] Claude rechecked S5: the checker, the lines, the claims, and the page at desktop and phone size.
-3. [ ] **Now:** the user chooses how the gates look, plain timber frames (Claude's and Gemini's pick, about 13.5 m³ of wood) or short roofed walkways closer to the game (about 67 m³). Then they approve or change S5.
+3. [ ] The user chose **plain timber frames** for the gates on 2026-12-27. **Now:** they still need to approve the rest of S5 or say what to change.
 4. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
 5. [ ] With all five sheets approved, plan the Unreal build from them and show the user before building.
 
