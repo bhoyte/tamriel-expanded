@@ -139,7 +139,7 @@ __SHARED_CSS__
     <button class="vpbtn" data-vp="burial">Burial Bench</button>
     <button class="vpbtn" data-vp="shrine">Bridge Shrine</button>
     <button class="vpbtn" data-vp="green">Moot Green</button>
-    <button class="vpbtn" data-vp="bend">Birch Bench</button>
+    <button class="vpbtn" data-vp="bend">Maple Bench</button>
   </div>
 </header>
 
@@ -341,8 +341,8 @@ function drawCulturalIcon(g, it, x, y, col) {
     // Stone bonfire ring + warm flame + curved bench marks
     el('circle', { cx: x, cy: y, r: 3.4, fill: '#2a221c', stroke: '#9aa5b1', 'stroke-width': 0.8, 'stroke-dasharray': '1.2,0.8' }, grp);
     el('circle', { cx: x, cy: y, r: 1.5, fill: '#f59e0b' }, grp);
-  } else if (it.id === 'S11-birch-bench') {
-    // Golden birch crown + timber bench
+  } else if (it.id === 'S11-maple-bench') {
+    // Autumn vine maple crown + timber bench
     el('circle', { cx: x, cy: y-1.8, r: 2.8, fill: '#d6a43e', 'fill-opacity': 0.9, stroke: '#0b1116', 'stroke-width': 0.5 }, grp);
     el('rect', { x: x-2.8, y: y+1.2, width: 5.6, height: 1.5, fill: '#8b5e34', stroke: '#0b1116', 'stroke-width': 0.4 }, grp);
   } else if (it.id === 'S11-carved-horns-signs') {
@@ -369,7 +369,7 @@ function renderPins() {
     const [x, y] = toSvg(it.at_m[0], it.at_m[1]);
     const col = ORIGIN_COL[it.origin] || '#e8c468';
     drawCulturalIcon(g, it, x, y, col);
-    const short = it.name.split('—')[0].split('(')[0].trim().replace('Sleeping Giant Inn', 'Inn').replace("Gerdur's yard & mill porch", "Gerdur's").replace('Wayside timber shrine at the North Bridge', 'Bridge shrine').replace('Village moot & bonfire green', 'Moot green').replace('Burial bench', 'Burial').replace('Quiet birch bench overlooking the mill bend', 'Birch bench').replace('Crossed gable horns & painted wooden trade signs', 'Signs & horns').replace('Shared garden-gate rule & flower borders', 'Garden rule').replace('Forge threshold', 'Forge mark').replace('North Gate boundary custom & cart tally post', 'N Gate custom').replace('South Gate pine edge & wartime muster mark', 'S Gate').replace('Open: exact lore gods, grave law & song titles', '');
+    const short = it.name.split('—')[0].split('(')[0].trim().replace('Sleeping Giant Inn', 'Inn').replace("Gerdur's yard & mill porch", "Gerdur's").replace('Wayside timber shrine at the North Bridge', 'Bridge shrine').replace('Village moot & bonfire green', 'Moot green').replace('Burial bench', 'Burial').replace('Quiet vine maple bench overlooking the mill bend', 'Maple bench').replace('Crossed gable horns & painted wooden trade signs', 'Signs & horns').replace('Shared garden-gate rule & flower borders', 'Garden rule').replace('Forge threshold', 'Forge mark').replace('North Gate boundary custom & cart tally post', 'N Gate custom').replace('South Gate pine edge & wartime muster mark', 'S Gate').replace('Open: exact lore gods, grave law & song titles', '');
     if (short) {
       const ly = it.id === 'S11-north-gate-custom' ? y - 6.0 : (it.id === 'S11-bridge-shrine' ? y + 6.4 : y - 5.2);
       const lb = el('text', { x: x, y: ly, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': 2.8, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.75, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);

@@ -131,10 +131,18 @@ def build() -> None:
     }
 
     raw_all = by.get("buildings", {})
+    nh_open_map = {rm["id"]: bool(rm.get("open_to_roof")) for rm in by.get("new_home", {}).get("rooms", [])}
     bldgs_out = []
     for rb in rj["buildings"]:
         bid = rb["id"]
         raw = raw_all.get(bid, {})
+        ref = raw_all.get(raw["same_as"], {}) if "same_as" in raw else raw
+        if ref.get("base") == "new_home":
+            open_map = dict(nh_open_map)
+            outside_map = {}
+        else:
+            open_map = {rm["id"]: bool(rm.get("open_to_roof")) for rm in ref.get("rooms", [])}
+            outside_map = {rm["id"]: bool(rm.get("outside")) for rm in ref.get("rooms", [])}
         if bid.startswith("NH-"):
             grp = "new_home"
         elif rb.get("people") and bid != "Sawmill":
@@ -171,8 +179,8 @@ def build() -> None:
                 "level": _human_level_name(rm.get("level", ""), float(rm.get("z", 0.0))),
                 "z": float(rm.get("z", 0.0)),
                 "area_m2": rm.get("m2", rm.get("area_m2", 0)),
-                "open_to_roof": bool(rm.get("open_to_roof")),
-                "outside": bool(rm.get("outside")),
+                "open_to_roof": bool(rm.get("open_to_roof") or open_map.get(rm.get("id", ""), False)),
+                "outside": bool(rm.get("outside") or outside_map.get(rm.get("id", ""), False)),
                 "items": items_list,
             })
 
@@ -489,6 +497,7 @@ function pts(arr, ox, oy, sc, flipY){
 }
 
 function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive){
+  const labels = [];
   shapes.forEach(sh => {
     const st = shapeStyle(sh.m, sh);
     const pArr = sh.p || [];
@@ -523,14 +532,17 @@ function drawShapeList(parent, shapes, ox, oy, sc, flipY, interactive){
       el('line', { x1: ox+xm*sc, y1: oy-y0*sc, x2: ox+xm*sc, y2: oy-y1*sc, stroke: '#2c2218', 'stroke-width': 0.55 }, parent);
       el('line', { x1: ox+x0*sc, y1: oy-ym*sc, x2: ox+x1*sc, y2: oy-ym*sc, stroke: '#2c2218', 'stroke-width': 0.55 }, parent);
     }
-    // Room text label on plan
+    // Queue room labels to paint ON TOP of all beds/furniture
     if (!flipY && sh.m === 'room' && sh.t && pArr.length >= 4){
       const xs = pArr.map(q=>q[0]), ys = pArr.map(q=>q[1]);
-      const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = Math.min(...ys) + 0.55;
+      const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
       const rw = (Math.max(...xs)-Math.min(...xs))*sc;
-      const t = el('text', { x: ox+cx*sc, y: oy+cy*sc, 'text-anchor': 'middle', fill: '#f2f5f8', 'font-size': Math.min(10, Math.max(6.5, rw/12)), 'font-weight': 700, stroke: '#0b131b', 'stroke-width': 2.0, 'paint-order': 'stroke', 'pointer-events': 'none' }, parent);
-      t.textContent = sh.t;
+      labels.push({ x: ox+cx*sc, y: oy+cy*sc, text: sh.t, fs: Math.min(10.5, Math.max(7.2, rw/11)) });
     }
+  });
+  labels.forEach(lb => {
+    const t = el('text', { x: lb.x, y: lb.y, 'text-anchor': 'middle', fill: '#f8fafc', 'font-size': lb.fs, 'font-weight': 800, stroke: '#0b131b', 'stroke-width': 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, parent);
+    t.textContent = lb.text;
   });
 }
 
@@ -631,36 +643,34 @@ function renderDrawing(){
   }
 
   if (curMode === 'main'){
-    // BIG Front elevation + Main floor plan side-by-side (plus extra levels cleanly tucked!)
-    const sc = 28; curScale = sc;
+    // BIG Front elevation + Main floor plan (tight packing so drawings dominate the plate!)
+    const sc = 30; curScale = sc;
     const fr = b.sides.front;
     const fbd = sideBounds(fr);
-    const fx = 52, fBaseY = 44 + fbd.maxY * sc;
+    const fx = 42, fBaseY = 30 + fbd.maxY * sc;
     drawElevationBlock(root, `FRONT — ${b.id} (${b.size_m[0]} m wide · ridge ${b.ridge_m} m above floor)`, fr, fx, fBaseY, sc);
 
-    // Put Main floor plan directly below Front (or right beside it if narrow)
-    const wideLayout = b.size_m[0] <= 13.5;
-    let px = wideLayout ? fx + Math.max(fbd.maxX, b.size_m[0])*sc + 84 : 52;
-    let py = wideLayout ? 46 : fBaseY + Math.abs(Math.min(fbd.minY, -1.2))*sc + 58;
-    let maxX = Math.max(px, fx + Math.max(fbd.maxX, b.size_m[0])*sc + 40);
-    let maxY = fBaseY + Math.abs(Math.min(fbd.minY, -1.2))*sc + 40;
-
-    // Order plans: Main first, then others
     const plansOrd = [...b.plans].sort((a,c) => (Math.abs(a.z)<0.1?-1:0) - (Math.abs(c.z)<0.1?-1:0) || a.z - c.z);
+    const wideLayout = b.size_m[0] <= 13.5;
+    let px = wideLayout ? fx + Math.max(fbd.maxX, b.size_m[0])*sc + 56 : 42;
+    let py = wideLayout ? 34 : fBaseY + Math.abs(Math.min(fbd.minY, -1.0))*sc + 34;
+    let maxX = Math.max(px, fx + Math.max(fbd.maxX, b.size_m[0])*sc + 28);
+    let maxY = fBaseY + Math.abs(Math.min(fbd.minY, -1.0))*sc + 24;
+
     plansOrd.forEach((pl, i) => {
-      const pt = el('text', { x: px, y: py - 10, fill: '#e8c468', 'font-size': 10.5, 'font-weight': 800, 'letter-spacing': '0.05em' }, root);
+      const pt = el('text', { x: px, y: py - 8, fill: '#e8c468', 'font-size': 10.5, 'font-weight': 800, 'letter-spacing': '0.05em' }, root);
       pt.textContent = `${pl.name.toUpperCase()} · ${b.size_m[0]} × ${b.size_m[1]} m`;
       drawShapeList(root, pl.shapes || [], px, py, sc, false, true);
-      maxX = Math.max(maxX, px + b.size_m[0]*sc + 36);
-      maxY = Math.max(maxY, py + b.size_m[1]*sc + 34);
+      maxX = Math.max(maxX, px + b.size_m[0]*sc + 24);
+      maxY = Math.max(maxY, py + b.size_m[1]*sc + 24);
       if (i === 0 && plansOrd.length > 1) {
-        if (wideLayout) { py += b.size_m[1]*sc + 46; }
-        else { px += b.size_m[0]*sc + 48; }
+        if (wideLayout) { py += b.size_m[1]*sc + 32; }
+        else { px += b.size_m[0]*sc + 32; }
       } else {
-        px += b.size_m[0]*sc + 48;
+        px += b.size_m[0]*sc + 32;
       }
     });
-    plateW = maxX + 24; plateH = maxY + 20;
+    plateW = maxX + 16; plateH = maxY + 14;
     document.getElementById('hudStatus').innerHTML = `<b>${h(b.id)}</b> &middot; ${b.size_m[0]}×${b.size_m[1]} m &middot; ${h(b.cover)} roof &middot; ${h(b.walls)} walls${b.flipped?' · flipped':''} &middot; S13 weathered palette`;
     fitPlate();
     return;

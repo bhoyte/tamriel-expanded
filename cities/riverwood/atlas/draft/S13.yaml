@@ -19,7 +19,7 @@ value_hierarchy:
     role: Weathered sedge/straw thatch, packed earth, dry fieldstone bases and wattle fences keep the street grounded and honest.
   - tier: Story accents (high value / saturation)
     hex: ["#f59e0b", "#b4432a", "#d8eef5"]
-    role: Reserved ONLY for Alvor's forge fire, painted trade signs (oxblood/ochre), lantern pools, golden autumn birch and river foam.
+    role: Reserved ONLY for Alvor's forge fire, painted trade signs (oxblood/ochre), lantern pools, autumn vine maple and river foam.
 
 surfaces:
   - id: fieldstone_plinth
@@ -199,11 +199,11 @@ plants:
     colour_hex: "#1f3428"
     origin: game
 
-  - id: golden_birch
-    name: Silver / golden birch
-    where: Quiet bench overlooking mill bend & Inn road fork edge
-    season_shift: Bright chartreuse spring → green summer → warm gold autumn → stark white bark in winter.
-    visual_job: Sole bright foliage contrast against dark pines (humble beauty cue).
+  - id: vine_maple
+    name: Vine maple (autumn accent)
+    where: Valley flanks, riverside edges & quiet bench overlooking mill bend
+    season_shift: Pale green spring → soft green summer → bright gold-amber autumn → bare mossy twigs in winter.
+    visual_job: Sole bright foliage contrast against dark pines (matches game tree survey — no birch near Riverwood).
     colour_hex: "#c99732"
     origin: game
 
@@ -290,7 +290,7 @@ seasons:
     village_cues: Lush kitchen gardens & yarrow flowers along wattle fences, linen drying lines behind NH-2, low smoke plumes (cooking only).
   - season: Golden autumn (Sep – Nov · Shots S01–S06)
     light: Low amber afternoon sun (14:30), long soft shadows raking across plank walls and sagging roofs, subtle valley mist.
-    snow_and_water: Frost on morning roof thatch; cold clear water with crisp white rapids; golden birch peaking against dark pines.
+    snow_and_water: Frost on morning roof thatch; cold clear water with crisp white rapids; vine maple peaking against dark pines.
     village_cues: Full firewood racks (288 m²), hay barn packed, ST-boards stocked, forge glowing warmly against cool air.
   - season: Deep winter (Dec – Mar · Shot S07)
     light: Very low pale blue-gold sun (0–2 h on village floor, 85 dark days behind back bench), cool blue sky shadows vs warm orange lantern/window glow.

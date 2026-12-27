@@ -51,7 +51,7 @@ def build() -> None:
     total_parts = sum(kit["counts"].values())
     n_steps = len(st["views"])
     saw_rows = st["buildings"]["Sawmill"]
-    thr = 1.0 / 3.0
+    thr = 0.33
     saw_seen = sum(1 for r in saw_rows if r["all_share"] >= thr)
     saw_known = sum(1 for r in saw_rows if r["known_share"] >= thr)
     tr_seen = sum(1 for r in st["buildings"]["Riverwood Trader"] if r["all_share"] >= thr)
@@ -87,7 +87,7 @@ def build() -> None:
             "status": "measured",
             "answer": (
                 f"We measured {total_parts} part boxes across 5 owned packs (2 m wall bays, 0.90 × 1.87 m doors, 35.6–35.7° and 49.4–49.5° gables, staddle piers). "
-                "Eight pieces must be built in Blender: 42–45° gables/horns, split-pine shingle strips (the kit's tile is clay/slate, not pine), stone plinths, 3 plain 7 m gate frames, wattle fences, ST-cellar vault, horse trough, and plank crossings."
+                "Eight pieces must be made (no 3D yet): 42–45° gables/horns, split-pine shingle strips (the kit's tile is clay/slate, not pine), stone plinths, 3 plain 7 m gate frames, wattle fences, ST-cellar vault, horse trough, and plank crossings."
             ),
             "items": ["S7-kit-inventory", "S7-blender-list", "S7-roof-overhang-wood"],
         },
@@ -105,7 +105,7 @@ def build() -> None:
             "status": "design",
             "answer": (
                 "Layout B's 35–52 m neighbour gaps are dressed with 1.5–3 m working threshold skirts (cobbles, firewood racks, chopping blocks, barrels, herbs), "
-                "low 1.2 m woven wattle garden fences, golden riverside birch beside dark pines, worn dirt paths, and painted trade signs — quiet enough that the seven landmarks lead the eye."
+                "low 1.2 m woven wattle garden fences, autumn vine maple beside dark pines, worn dirt paths, and painted trade signs — quiet enough that the seven landmarks lead the eye."
             ),
             "items": ["S7-wide-gaps-r7", "S7-beauty-with-reason"],
         },
@@ -358,10 +358,10 @@ __SHARED_CSS__
         <div class="grp">
           <button class="btab active" data-btab="questions">1 &middot; 5 Questions</button>
           <button class="btab" data-btab="elevations">2 &middot; Elevations &amp; Variations</button>
-          <button class="btab" data-btab="kit">3 &middot; Parts &amp; Blender</button>
+          <button class="btab" data-btab="kit">3 &middot; Parts to Make</button>
           <button class="btab" data-btab="views">4 &middot; Street Views (R8)</button>
           <button class="btab" data-btab="rules">5 &middot; Gaps &amp; R1–R8</button>
-          <button class="btab" data-btab="ready">6 &middot; Ready for Unreal</button>
+          <button class="btab" data-btab="ready">6 &middot; Stage 1 Status</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
       </div>
@@ -474,11 +474,11 @@ function renderLayerControls() {
   wrap.querySelectorAll('input').forEach(cb => cb.onchange = () => { layerState[cb.dataset.ly] = cb.checked; syncLayers(); });
 
   const totalParts = Object.values(D.kit_counts).reduce((a, b) => a + b, 0);
-  const sawSeen = D.street_pts.filter(p => p.saw >= 1/3).length;
+  const sawSeen = D.street_pts.filter(p => p.saw >= 0.33).length;
   const rivMax = Math.max(...D.street_pts.map(p => p.riv));
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${totalParts}</div><div class="k">Owned part boxes (5 packs)</div></div>
-    <div class="kpi"><div class="v">${D.blender_list.length}</div><div class="k">Custom Blender pieces</div></div>
+    <div class="kpi"><div class="v">${D.blender_list.length}</div><div class="k">Pieces to make</div></div>
     <div class="kpi"><div class="v" style="color:var(--green)">${sawSeen}/${D.street_pts.length}</div><div class="k">Steps seeing Sawmill</div></div>
     <div class="kpi"><div class="v" style="color:var(--cyan)">≤${rivMax}°</div><div class="k">Widest open river view</div></div>`;
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
@@ -779,7 +779,7 @@ function renderKitTab() {
       <table><thead><tr><th>Building</th><th class="num">Size m</th><th class="num">Bays (rem)</th><th class="num">Roof</th><th>Nearest Gable</th><th>Status</th></tr></thead><tbody>${fitRows}</tbody></table>
     </div>
     <div>
-      <div class="sect-title" style="margin-bottom:3px">Must-Make in Blender (${D.blender_list.length} Pieces · No Stretching)</div>
+      <div class="sect-title" style="margin-bottom:3px">Must-Make Pieces (${D.blender_list.length} Pieces · No 3D Yet)</div>
       <table><thead><tr><th>Piece</th><th>Used For</th><th>Why</th></tr></thead><tbody>${blRows}</tbody></table>
       <div class="sect-title" style="margin:9px 0 3px">Roof Wood Overhang Sensitivity (No Gate Double-Count)</div>
       <table><thead><tr><th>Scope</th><th class="num">Area</th><th class="num">Logs</th><th>Note</th></tr></thead><tbody>${ohRows}</tbody></table>

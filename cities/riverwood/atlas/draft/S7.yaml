@@ -284,7 +284,7 @@ items:
   - RW-GAME-004
   - RW-GAME-017
 - id: S7-blender-list
-  name: Custom Blender build list (no stretching)
+  name: Pieces that must be made (no 3D yet) (no stretching)
   group: kit
   at_m:
   - 742.0
@@ -335,7 +335,7 @@ items:
   - 752.0
   - -1490.0
   job: Because Layout B freezes known landmarks, neighbours stand 35–52 m apart in places. We bridge that emptiness with 1.5–3 m working threshold
-    skirts (drip cobbles, chopping blocks, barrels, herb edges, firewood racks), wattle garden fences, golden riverside birch, and worn dirt footpaths.
+    skirts (drip cobbles, chopping blocks, barrels, herb edges, firewood racks), wattle garden fences, autumn vine maple, and worn dirt footpaths.
     Inn to NH-4 is the tightest new gap (5.71 m wall to wall, leaving 2.71 m clear between two 1.5 m skirts).
   why: Prevents the 'model box resting on flat dirt' look and keeps every doorway swing (0.9 m) and roof drip line (0.5 m) clear. Keeps NH-1..NH-6
     quieter than the iconic landmarks so the village reads lived-in rather than stretched.
@@ -350,7 +350,7 @@ items:
   - 772.0
   - -1468.0
   job: Carved crossed gable horns on the Inn and Gerdur's house, painted wooden trade signs on iron hooks (anvil, mug, balance/claw, saw), warm
-    oil lanterns along the Inn porch and bridge neck, golden birch beside a split-log bench overlooking the mill reach, and hardy wildflowers
+    oil lanterns along the Inn porch and bridge neck, autumn vine maple beside a split-log bench overlooking the mill reach, and hardy wildflowers
     with hanging herbs along wattle fences.
   why: Carries forward the show's rule that ordinary places still make things lovely with what they have — without inventing rich stone plazas
     or crowds.

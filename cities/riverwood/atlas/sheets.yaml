@@ -150,7 +150,7 @@ sheets:
 
   - id: S14
     name: The whole ground
-    status: ready
+    status: drafted
     drawn_from: ground.yaml
     question: What covers every square metre, and why?
     must_answer:
@@ -161,7 +161,8 @@ sheets:
 
   - id: S15
     name: The shots, drawn
-    status: waiting
+    status: ready
+    drawn_from: views.yaml
     question: What does each of the seven views show, and what does it teach?
     must_answer:
       - Does the Inn fit in one picture with the Trader?

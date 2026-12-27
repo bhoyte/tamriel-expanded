@@ -1,0 +1,129 @@
+# The seven shots as drawings, for sheet S15. Claude keeps this file. engine/shots.py reads it.
+# Lengths and words for the edit stay in ../shots.yaml. Camera spots here are places to stand, in metres.
+version: 1
+far_m: 3200
+far_tree_gap_m: 7
+bridge: {crown_m: 6.7}             # Deck at the middle: 5.3 m arch, 1 m ring, 0.4 m fill (crossing.md)
+walkway_wide_m: 2
+wheel:                             # Size and place beside the mill from the game's wheel (hydrology.md). The pit is ours
+  middle_m: [10.0, 1.6]            # In S12's frame for the sawmill
+  across_m: 6.11
+  wide_m: 1.48
+  rim_low_m: -0.9                  # Below the river's usual level
+  bed_m: -1.3
+  to_river_m: 3
+need: {seen: 0.5, in_frame: 0.8, of_picture_pct: 1.0, upright: 0.6}
+trees:
+  autumn: {pine: "#34493a", maple: "#a85a2c"}
+  winter: {pine: "#2b3a35", maple: "#54463c"}
+light:
+  autumn: {sun_dec_deg: -8, hour: 14.5, low: "#e6d3b1", high: "#7f9fbd", smoke: "#c9c6c0", warm: [1.18, 1.0, 0.76], sky: [0.50, 0.55, 0.64], direct: 1.0, cloud: 40, haze_m: 1500, glow: 0}
+  winter: {sun_dec_deg: -21, hour: 15.2, low: "#d9c3bd", high: "#6c86ab", smoke: "#d6d4d6", warm: [1.1, 0.92, 0.78], sky: [0.52, 0.60, 0.76], direct: 0.45, cloud: 30, haze_m: 900, glow: 1.1}
+shots:
+  - id: S01
+    shot: RW_S01_ValleyReveal
+    name: The valley opens
+    eye_m: [672, -1628]
+    look_m: [722, -1490]
+    eye_high_m: 26
+    shift: -0.2
+    view_deg: 64
+    seasons: [autumn]
+    subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
+    teaches: "People built on the flat bench between the river and the cliff. Everything steeper stays forest."
+    differs: "The game shows 7 buildings here. We draw 12 homes for 44 people, on ground 2.75 times wider."
+    caption: "44 people. 12 homes. No wall."
+    notice: ["Smoke only from lived-in homes", "Gardens on the sunny side by the stables", "Worn paths, widest where most trips go"]
+    upright_subjects: ["Riverwood Trader"]
+    least_pct: 0.4
+    search: {window_m: [540, 760, -1720, -1600], tries: 80}
+  - id: S02
+    shot: RW_S02_SouthGateArrival
+    name: Through the south gate
+    eye_m: [633, -1548]
+    look_m: [682, -1539.5]
+    eye_high_m: 1.6
+    view_deg: 55
+    seasons: [autumn]
+    subjects: [GT-south]
+    teaches: "The gate marks the edge of the village. It has no doors and stops nobody."
+    differs: "The game puts a roofed walkway on a wall here. A wall that kept climbers out would take 116 m3 of wood."
+    caption: "A wall would cost over two years of spare wood."
+    notice: ["Sagging shingle roof and crossed ends, like the houses", "A pack trail, not a cart road", "Sven's wood rack before Sven's door"]
+    search: {window_m: [625, 645, -1552, -1540], tries: 40}
+  - id: S03
+    shot: RW_S03_AlvorsForge
+    name: Alvor's forge
+    eye_m: [673, -1487]
+    look_m: [686, -1470.5]
+    eye_high_m: 1.6
+    view_deg: 55
+    seasons: [autumn]
+    subjects: ["Alvor's house and forge"]
+    teaches: "A smithy is the biggest fire risk in a wooden village, so everything round it is stone, clay or ash."
+    differs: "In the game the forge burns under thatch. We give it wood shingles and a clay hood."
+    caption: "Open fire. Wooden village."
+    notice: ["Water cask, sand box and buckets within reach", "No firewood near the hearth", "River water takes 3 to 6 minutes to arrive, so the cask matters"]
+    search: {window_m: [665, 715, -1500, -1450], tries: 80}
+  - id: S04
+    shot: RW_S04_SleepingGiantCrossroad
+    name: Inn and Trader
+    eye_m: [690.5, -1484]
+    look_m: [740, -1489.5]
+    eye_high_m: 1.6
+    view_deg: 56
+    seasons: [autumn, winter]
+    subjects: ["Sleeping Giant Inn", "Riverwood Trader"]
+    teaches: "Travellers feed this village. Loads stop at the Trader and people sleep at the Inn."
+    differs: "Our ground is 2.75 times wider, so the two only share a picture from the pack yard to the west."
+    caption: "10 guest beds, 44 villagers."
+    notice: ["Packs set down on rammed gravel", "A weighing beam by the Trader", "In winter, lit windows and trodden snow"]
+    upright_subjects: ["Riverwood Trader"]
+    search: {window_m: [680, 760, -1500, -1430], tries: 160}
+  - id: S05
+    shot: RW_S05_SawmillHydropower
+    name: The sawmill
+    eye_m: [672, -1483]
+    look_m: [634, -1450.6]
+    eye_high_m: 1.6
+    view_deg: 38
+    seasons: [autumn]
+    subjects: [Sawmill]
+    teaches: "The wheel only works if it reaches the river, and the river may be too slow to turn it."
+    differs: "On our wider ground the game's wheel would hang over dry land. We put it back beside the mill, in a short stone pit."
+    caption: "Could this river really cut wood?"
+    notice: ["The wheel stands still", "Saw frame and log carriage on an open deck", "Moving water would need about 2.4 m/s here, and nobody has measured it"]
+    search: {window_m: [630, 690, -1500, -1440], tries: 80}
+  - id: S06
+    shot: RW_S06_BridgeAndTrade
+    name: The bridge
+    eye_m: [723.5, -1301.5]
+    look_m: [796.7, -1296.7]
+    eye_high_m: 1.6
+    view_deg: 63
+    upright_least: 0.45              # The bridge is 84 m long
+    upright_note: "A vertical picture can't hold the whole bridge. Show the main arch, or pan along it."
+    least_pct: 3
+    seasons: [autumn, winter]
+    subjects: [Stone bridge]
+    teaches: "The bridge brings in the grain that the village cannot grow."
+    differs: "Same stone bridge, with a longer reach over a wider river."
+    caption: "No grain grows here. It has to come in."
+    notice: ["Wide enough for one cart", "Pack animals go home empty, so they could carry dung to the farms"]
+    search: {window_m: [690, 785, -1390, -1270], tries: 110}
+  - id: S07
+    shot: RW_S07_WinterWrap
+    name: The same valley in winter
+    eye_m: [672, -1628]
+    look_m: [722, -1490]
+    eye_high_m: 26
+    shift: -0.2
+    view_deg: 64
+    seasons: [winter]
+    subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
+    teaches: "Winter is a store problem. What was cut, stacked and dried by autumn has to last."
+    differs: "We don't know how deep the snow gets or whether the river freezes. Both are trials."
+    caption: "What they stored has to last."
+    notice: ["Main paths trodden, the rest left white", "About 90 hours of work to clear one deep snowfall", "Smoke from every home"]
+    upright_subjects: ["Riverwood Trader"]
+    least_pct: 0.4

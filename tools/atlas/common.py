@@ -40,6 +40,7 @@ SHEET_NAV = [
     ("S11", "S11 · Belief & Custom", "S11.html"),
     ("S12", "S12 · Buildings Drawn", "S12.html"),
     ("S13", "S13 · The Look", "S13.html"),
+    ("S14", "S14 · Whole Ground", "S14.html"),
 ]
 
 
