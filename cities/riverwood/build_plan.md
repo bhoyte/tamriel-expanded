@@ -62,7 +62,7 @@ Three rules carry over from Whiterun: use whole bays, never stretch a part in on
 
 ## Risks
 
-- **Disk space:** 39 GB is free on this computer. The project takes 13 GB. Check before step 5.
+- **Disk space:** solved for now. A clean-up on 27 December 2026 took the free space from 39 GB to more than 180 GB. The project takes 13 GB.
 - **The packs may look too clean or too log-cabin.** Step 3 tests that on one house before twelve depend on it.
 - **The wide spacing may feel empty.** Neighbours stand 35 to 52 m apart in places. Step 2 tests it from the cameras.
 - **Still open from the sheets:** rockfall, flood height, wind, ice dates and a safe fire distance between homes. None blocks the build. Don't state any of them as fact on screen.
