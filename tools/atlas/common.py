@@ -46,6 +46,20 @@ SHEET_NAV = [
 ]
 
 
+def sheet_status(active_id: str) -> str:
+    """Read a sheet's status string from cities/riverwood/atlas/sheets.yaml."""
+    sheets_meta = yaml.safe_load((ATLAS_DIR / "sheets.yaml").read_text(encoding="utf-8")).get("sheets", [])
+    return next((str(x.get("status", "drafted")) for x in sheets_meta if x.get("id") == active_id), "drafted")
+
+
+def sheet_status_label(active_id: str) -> str:
+    """Human-readable label for the sheet header pill, derived from sheets.yaml."""
+    st = sheet_status(active_id)
+    if st == "approved_by_user":
+        return "Approved"
+    return st.replace("_", " ").capitalize()
+
+
 def sheet_nav_html(active_id: str) -> str:
     links = []
     for sid, label, href in SHEET_NAV:

@@ -26,6 +26,8 @@ from common import (  # noqa: E402
     SHEETS_DIR,
     SHARED_CSS,
     sheet_nav_html,
+    sheet_status,
+    sheet_status_label,
 )
 
 OUT_HTML = SHEETS_DIR / "S15.html"
@@ -148,7 +150,7 @@ def build() -> None:
         "sheet": {
             "id": "S15",
             "title": "The shots, drawn",
-            "status": "drafted",
+            "status": sheet_status("S15"),
             "question": "What does each of the seven views show, and what does it teach that you would miss in the game?",
             "note": _clean_prose(shots_data.get("note", "")),
         },
@@ -177,6 +179,7 @@ def build() -> None:
 
     html = HTML_TEMPLATE.replace("__SHARED_CSS__", SHARED_CSS)
     html = html.replace("__SHEET_NAV__", sheet_nav_html("S15"))
+    html = html.replace("__STATUS_LABEL__", sheet_status_label("S15"))
     html = html.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     SHEETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -294,7 +297,7 @@ svg#miniMap{width:100%;height:210px;display:block}
   <div class="brand">
     <span class="sbadge">S15</span>
     <div>
-      <h1>The shots, drawn <span class="status-pill">drafted</span></h1>
+      <h1>The shots, drawn <span class="status-pill">__STATUS_LABEL__</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
     __SHEET_NAV__

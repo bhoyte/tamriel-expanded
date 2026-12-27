@@ -22,6 +22,8 @@ from common import (  # noqa: E402
     SHARED_CSS,
     load_base_atlas_data,
     sheet_nav_html,
+    sheet_status,
+    sheet_status_label,
 )
 
 OUT_HTML = SHEETS_DIR / "S9.html"
@@ -123,7 +125,7 @@ def build() -> None:
     g_need = int(ground_totals.get("needed_m2", 0))
     payload = {
         "sheet": {
-            "id": "S9", "title": goods["title"], "status": "drafted", "case": goods["case"],
+            "id": "S9", "title": goods["title"], "status": sheet_status("S9"), "case": goods["case"],
             "question": "What does Riverwood keep, use, buy, mend and store each month — and does its upkeep fit the wood and labour left?",
         },
         "snapshot_months": goods["snapshot_months"],
@@ -158,6 +160,7 @@ def build() -> None:
 
     html = HTML_TEMPLATE.replace("__SHARED_CSS__", SHARED_CSS)
     html = html.replace("__SHEET_NAV__", sheet_nav_html("S9"))
+    html = html.replace("__STATUS_LABEL__", sheet_status_label("S9"))
     html = html.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     SHEETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -230,7 +233,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S9</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Goods and Stores <span class="status-pill">Drafted</span></h1>
+      <h1>Riverwood &middot; Goods and Stores <span class="status-pill">__STATUS_LABEL__</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

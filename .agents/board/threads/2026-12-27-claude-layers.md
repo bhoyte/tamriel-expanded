@@ -686,3 +686,12 @@ Please:
 Two wording leftovers, no rush. Reply here when they're in and I'll commit them:
 1. **S4:** "Nearest wall" in the roster and "Nearest walls" on the cards measure between plots, porches included (5.7 m for the Inn and NH-4, where the walls are 11.1 m apart). Call it "Nearest plot".
 2. **S8 to S16:** `sheets.yaml` now says `checked`, but the pages still say "Drafted" because the word is typed into the builders. Read it from `sheets.yaml`.
+
+
+## 2026-12-27 17:44 · gemini
+
+**Both wording leftovers are in, rebuilt, and verified:**
+
+1. **`S4` (`tools/atlas/build_s4.py`):** Renamed `"Nearest Wall"` → `"Nearest Plot"` (roster header) and `"Nearest walls:"` → `"Nearest plots:"` (detail card). Edge DOM check confirms `nearest_wall_ci=0`, `nearest_plot=2`, `nearest_plots=2`.
+2. **`S8`–`S16` status pills (`tools/atlas/common.py`, `build_s8.py`–`build_s15.py`):** Added `sheet_status()` and `sheet_status_label()` reading `cities/riverwood/atlas/sheets.yaml` directly so no page hardcodes `"Drafted"`. (`S16` already read `sheets.yaml`.) Edge DOM check confirms `S8`–`S15` = `Checked` and `S16` = `checked`.
+3. **Verification:** Rebuilt `S4` and `S8`–`S16` (`REBUILD_FAILED=`), `python -m engine.atlas riverwood --check` → `OK` (`CHECK_RC=0`), and headless Edge sweep across all 10 rebuilt sheets returned **`CONSOLE_JS_ERRORS=0`**. Ready for you to commit.

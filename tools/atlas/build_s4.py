@@ -1193,7 +1193,7 @@ function renderRoster() {
   document.getElementById('btab-roster').innerHTML = `
     <div class="sect-title">All ${D.buildings.length} Option B Shapes (live engine.infill metrics — click any row for bespoke plan/front drawing)</div>
     ${sumStrip}
-    <table><thead><tr><th>Building / Yard</th><th>Job</th><th>Materials</th><th>Sun (45° N)</th><th>Flood</th><th>Water Walk</th><th>Nearest Wall</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <table><thead><tr><th>Building / Yard</th><th>Job</th><th>Materials</th><th>Sun (45° N)</th><th>Flood</th><th>Water Walk</th><th>Nearest Plot</th></tr></thead><tbody>${rows}</tbody></table>`;
   document.querySelectorAll('#btab-roster .b-row').forEach(r => r.onclick = () => selectItem(r.dataset.id, true));
 }
 
@@ -1587,7 +1587,7 @@ function selectItem(id, doZoom = true) {
         <div><b>Water walk:</b> ${b.water_txt}</div>
         <div><b>Keeps clear:</b> ${b.keeps_clear}</div>
         <div><b>Not sure:</b> ${b.dont_know}</div>
-        <div style="margin-top:3px"><b>Nearest walls:</b> ${nns}</div>
+        <div style="margin-top:3px"><b>Nearest plots:</b> ${nns}</div>
       </div>`;
   }
 

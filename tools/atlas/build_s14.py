@@ -24,6 +24,8 @@ from common import (  # noqa: E402
     SHARED_CSS,
     png_b64,
     sheet_nav_html,
+    sheet_status,
+    sheet_status_label,
 )
 
 OUT_HTML = SHEETS_DIR / "S14.html"
@@ -135,7 +137,7 @@ def build() -> None:
         "sheet": {
             "id": "S14",
             "title": "The whole ground",
-            "status": "drafted",
+            "status": sheet_status("S14"),
             "question": "What covers every square metre — mud, chips, cobbles, beds, water, rock, trees, stacks and tools — and where do the missing gardens go?",
             "note": _clean_prose(g.get("note", "")),
         },
@@ -165,6 +167,7 @@ def build() -> None:
 
     html = HTML_TEMPLATE.replace("__SHARED_CSS__", SHARED_CSS)
     html = html.replace("__SHEET_NAV__", sheet_nav_html("S14"))
+    html = html.replace("__STATUS_LABEL__", sheet_status_label("S14"))
     html = html.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     SHEETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -228,7 +231,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S14</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; The Whole Ground <span class="status-pill">Drafted</span></h1>
+      <h1>Riverwood &middot; The Whole Ground <span class="status-pill">__STATUS_LABEL__</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

@@ -25,6 +25,8 @@ from common import (  # noqa: E402
     collect_used_claims,
     load_base_atlas_data,
     sheet_nav_html,
+    sheet_status,
+    sheet_status_label,
 )
 
 OUT_HTML = SHEETS_DIR / "S8.html"
@@ -219,7 +221,7 @@ def build() -> None:
         "sheet": {
             "id": "S8",
             "title": "Services",
-            "status": "drafted",
+            "status": sheet_status("S8"),
             "question": "Where do water, waste, smoke, ash, light, fire casks and snow go every day — shown through physical things, never people?",
             "note": _clean_prose(svc_json.get("note", "")),
         },
@@ -291,6 +293,7 @@ def build() -> None:
 
     html = HTML_TEMPLATE.replace("__SHARED_CSS__", SHARED_CSS)
     html = html.replace("__SHEET_NAV__", sheet_nav_html("S8"))
+    html = html.replace("__STATUS_LABEL__", sheet_status_label("S8"))
     html = html.replace("__PAYLOAD__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     SHEETS_DIR.mkdir(parents=True, exist_ok=True)
@@ -365,7 +368,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S8</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Everyday Services <span class="status-pill">Drafted</span></h1>
+      <h1>Riverwood &middot; Everyday Services <span class="status-pill">__STATUS_LABEL__</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>
