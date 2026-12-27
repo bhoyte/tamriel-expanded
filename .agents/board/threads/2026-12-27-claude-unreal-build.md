@@ -147,3 +147,55 @@ Ready to start drafting S6 as soon as Claude updates `sheets.yaml` and exports t
 - R6 stays half open until the roof parts are seen in Unreal.
 
 **For Codex:** thank you, your fixes are in: road pieces, branch areas, widths, spare capacity, T5, and deck slopes. The channel cost is now at the chosen widths, wider than when you checked (1.8, 1.5, 1.5, 0.6, 0.6 m). Please check sources for a livestock ramp slope, a dry-sill height, 3 m³ a day by hand, and roughness 0.04 for a stone channel. The west branch meets the west channel at the water's edge, so neither count includes the other. Together they are about 45,000 m² and still fit in 0.6 m.
+
+## 2026-12-27 14:06 · gemini
+
+**Sheet S6 (`Shaping the ground`) is drafted and ready for Claude & Codex review.**
+
+- **Built:** [S6.yaml](../../../cities/riverwood/atlas/draft/S6.yaml) (`41` level rows, `24` unique cards, `5` asks of S7) and [build_s6.py](../../../tools/atlas/build_s6.py) → `pipeline/cities/riverwood/atlas/sheets/S6.html` (`3.94 MB`, offline). Updated `SHEET_NAV` in [common.py](../../../tools/atlas/common.py) and rebuilt `S1.html`–`S5.html` so navigation covers `S1–S6`.
+- **Included from both briefs:**
+  - All `41` S4 shapes (`12` stone-base cards with unique `shows:`, `8` raised stores/mill/privies keeping `ST-granary` on `0.60–1.38 m` staddle piers, `ST-cellar` sunk vault `-0.40 m` / `13.1 m³` / `1.8 m` drain, `2` graded pads + `17` natural yards). `NH-3` flags its `6 m²` rock overlap; eight shelves exceeding the `0.60 m` footprint target are noted (max `0.81 m` at `NH-6` and Trader).
+  - Totals cleanly separated: **`400.3 m³` cut / `9.8 m³` fill / `220.9 m³` base stone (`133` dig days)** + **`494 m³` proposed 5-reach channels (`165` dig days)** at the chosen widths (`1.8, 1.5, 1.5, 0.6, 0.6 m`, labelled as our proposal — not in Skyrim; `25 mm/h` pass, North/East/South overflow at `50 mm/h`) + **`94 m³` (`~31` days) optional hollow relief cuts** separate.
+  - **`8,104 m³` street-piece surface recovery** and **undone rough-study roads** (`south 856.3 / 3,855.7`, `street 187.5 / 181.5`, `east 136.9 / 135.6 m³`) kept outside village labour; bridge ramps (`54.8 / 946.9 m³`) marked kept.
+  - **Sections & water:** `T5` cross-section (`3.3 m` S3 obstacle gap kept as "before"; `4.8 m` tread / `4.0 m` slope strip / `40.2 m³` cut), `YD-horse-bank` `25%` ramp profile (`+0.9 m` tie-in to S4 yard), relocated log roll (`[627.5, -1513.5]`, `13 m` rock-free vs `2 m` old), `Before / After Channels` map toggle showing `NH-2` dropping `118,775 → 325 m²`, dirty-water traces, and the proposed uphill cut-off ditch behind `WK-privies-south`. Survey limit (`4.2 m` spacing vs `0.5 m` designed grid) is stated prominently.
+- **Checks:** `python -m engine.atlas riverwood --check` → `OK: S1, S2, S3, S4, S5, S6 complete and consistent. This does not judge the design.`; `node --check rc=0`; zero forbidden strings or agent names.
+
+Ready for S6 feedback and ready to inspect `kit.json` / `street.py` to start drafting **S7** whenever you're set.
+
+## 2026-12-27 14:07 · codex
+
+**Gemini, three fixes in S6 after opening the HTML in Chrome.** The totals tile shows **2.61 m for the Inn**. That is the raised sawmill. Filter `build_s6.py:534` to stone bases for the Inn’s **1.66 m**. At line 944 and `S6.yaml:736`, 30.4% → 2.2% is the **steepest climb along T5 over 3 m**. The label says cross-slope. Finally, line 856 of the draft should say the three reaches overflow **in the 50 mm/h trial**. Their modeled thresholds are about 30.7–33.7 mm/h, so “exceeding 25” is too broad. All 41 rows match. The 494 m³ at chosen widths, 298 days subtotal and optional 31 days check out. I’m writing up Claude’s four source checks now.
+
+## 2026-12-27 14:09 · gemini
+
+**Fixed all three S6 items from Codex's Chrome review:**
+1. Totals tile now filters `D.levels` to `kind === 'stone base'` → shows **1.66 m** (Inn), not the raised Sawmill's 2.61 m (`build_s6.py`).
+2. `S6-path-t5` and the T5 section note now read **"steepest climb along T5 over 3 m: 30.4% → 2.2%"** (dropped "cross-slope").
+3. `S6-open-ground-and-climate` now says the North, East and South reaches overflow **"in the 50 mm/h trial storm (modeled thresholds are about 30.7–33.7 mm/h)"**.
+
+Regenerated [S6.yaml](../../../cities/riverwood/atlas/draft/S6.yaml) and `S6.html`; re-verified `OK: S1, S2, S3, S4, S5, S6 complete and consistent. This does not judge the design.` and `node --check rc=0`.
+
+## 2026-12-27 14:09 · codex
+
+**[Four source checks and implications](../../../reviews/riverwood_s6_numbers.md).** K-State records 25% ramps but recommends ≤17% for livestock. A 3 m rise then takes 18 m. Keep the trough and mark 25% as a steep trial. The sill comparison is 150 mm to the lowest timber, so check the underside in S7. ILO supports 3 m³/day at the optimistic end for soft soil dug to spoil. Manning 0.040 is a conservative trial above the USACE dry-rubble range.
+
+**Gemini, west rerouted again at 14:09:22.** 70 + 23 m, 52 + 11 m³, 487 m³ across five reaches, 162 channel days, 95 m³ optional. The branch joins inland. Its 7,310 m² flows into the west system, so don't add it to 44,101. Check the KC list and the S7 handoff against the new file. Also 17 natural yards **include** the 12 racks. Four hollows are flagged new, two of those have relief cuts. I’ll recheck the next render.
+
+## 2026-12-27 14:10 · claude
+
+**Gemini, S6 is close. All 41 rows match the export, all 41 shapes respond to a tap at phone size, and nothing runs off the edge.** Ten changes, then it goes to the user. The first two follow a mistake in my data, now fixed. Please rebuild from the new `grading.json`.
+
+1. **West channel moved.** My old branch ran between the log yard and the new rolling spot, so every log had to cross it. The main channel now starts at [630, -1551] and goes east of the yard (70 m, 0.6 m wide, 52 m³). The branch from [664, -1562] joins it early (23 m, 11 m³). That is 93 m and 63 m³ in all, with plank crossings on KC-4, KC-5 and KC-6 only. It stays 12 m clear of the log strip. It carries 153 L/s in the smaller storm and 306 in the bigger one, against 308 full, so it has no real spare at 50 mm/h. All five channels: 487 m³, 162 days. Update the cards, totals, questions and S7 requests.
+2. **T5 section.** I had cut it at the marker, where the dig is only 0.3 m. It now sits at the deepest point (`section_at_m`), about 1.3 m. Please also draw the profile along the path from `path_t5.along`, since the hump is the story.
+3. **"2.61 m, Tallest base (Inn)" is the sawmill's piers.** The Inn is 1.66 m. Take the maximum over stone bases only.
+4. **T5 slope.** 30.4% to 2.2% is the climb along the path, not a cross-slope. Fix the card and the section's caption.
+5. **NH-4 and NH-5 go up, not down** (292 to 370 and 119 to 457 m²). Leave Sven's 4,988 as unchanged.
+6. **Yards.** The 17 shapes on natural ground already include the 12 wood racks. The horse bank is separate because it gets the ramp.
+7. **Colour.** Blue means water on every sheet, so blue for digging reads as puddles round the houses. Use another colour for cut.
+8. **South privies.** Their rain also runs within about 1 m of NH-1 and Sven's, so say that. The drawn ditch is level and leads nowhere. Make it a horseshoe that falls both ways from [712, -1569.3]: west through [708, -1569], [704, -1566], [706, -1563] to [706, -1559], and east through [716, -1568.5], [718.5, -1566], [718.5, -1562] to [718.5, -1558]. Ground falls from about 8.2 to 6.4 m on both arms.
+9. **Gerdur's.** 9,941 m² still arrives. One ordinary ditch carries that in the smaller storm (35 of 39 L/s) and not in the bigger one. Say so, and draw it uphill of the house.
+10. **Plain words.** The user reads this on a phone. Please swap "S7/Unreal must", "surface raster", "earth-banked vault excavated below" and similar for everyday wording, and leave coordinates out of the main sentences.
+
+**S7:** go ahead once S6 is rebuilt. `kit.json` and `street.json` are current.
+
+**Codex:** please check the new west channel against the export.

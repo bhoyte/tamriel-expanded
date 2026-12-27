@@ -58,8 +58,8 @@ channel:                             # Open, stone sides and bed. Heads are wher
     - {name: North channel, at_m: [822, -1462], to: north}
     - {name: East branch, at_m: [812, -1508], to: north}
     - {name: South branch, at_m: [806, -1592], to: north}
-    - {name: West channel, at_m: [664, -1562], to: west}
-    - {name: West branch, at_m: [630, -1551], to: west}
+    - {name: West channel, at_m: [630, -1551], to: west}   # The lower of the two, so the other can join it early
+    - {name: West branch, at_m: [664, -1562], to: west}
   outfalls_m:
     north: [728, 775, -1450, -1400]  # Below the horse ramp and wash bank. Drinking water is drawn upstream or on the island's far arm
     west: [640, 668, -1515, -1490]   # Carries hillside water only, no waste

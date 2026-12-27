@@ -194,8 +194,8 @@ def widen_path(p, strips, cfg, earth):
     climb = grades(p, pts, 3)["steepest_pct"]
     want = tread[k]
     p.z[on] = np.clip(p.z, want - off / earth["fill_run"], want + off / earth["cut_run"])[on]
-    here = cKDTree(pts).query(at)[1]
-    return dict(p.moved(before), tread_m=2 * edge, length_m=round(float(mv.chain(pts)[-1]), 1), clear_after_m=narrow(), note="Clear width here means ground under 30 percent. S3 measured 3.3 m between obstacles, a different thing", climb_before_pct=climb, climb_after_pct=grades(p, pts, 3)["steepest_pct"], line_m=pts[::8].round(1).tolist(), section=cross_section(p, pts[here], across(here)),
+    here = int((p.at(pts, old=True) - p.at(pts)).argmax())  # Where the cut is deepest, not at the marker
+    return dict(p.moved(before), tread_m=2 * edge, length_m=round(float(mv.chain(pts)[-1]), 1), clear_after_m=narrow(), note="Clear width here means ground under 30 percent. S3 measured 3.3 m between obstacles, a different thing", climb_before_pct=climb, climb_after_pct=grades(p, pts, 3)["steepest_pct"], line_m=pts[::8].round(1).tolist(), section=cross_section(p, pts[here], across(here)), section_at_m=pts[here].round(1).tolist(),
                 along=dict(along_m=mv.chain(pts)[::4].round(1).tolist(), before_m=p.at(pts, old=True)[::4].round(2).tolist(), after_m=p.at(pts)[::4].round(2).tolist()))
 
 
@@ -498,6 +498,13 @@ def outlet(rain, hollow, cfg):
     return dug_line(rain, *found, cfg) if found else None
 
 
+def lane(a, b, wide):
+    """Corners of a straight strip between two points."""
+    a, b = np.array(a, float), np.array(b, float)
+    side = np.array([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a) * wide / 2
+    return [a + side, b + side, b - side, a - side]
+
+
 def design_channels(rain, cfg, shapes):
     """Stone-lined channels from where the hillside water arrives to the river below the places people and horses drink."""
     flat, wet = rain.xy.reshape(-1, 2), rain.wet.ravel()
@@ -574,7 +581,8 @@ def run(city):
     flow = lambda m2: {f"litres_s_at_{mm}_mm_h": round(m2 * mm / 3600 * cfg["rain"]["runs_off"], 1) for mm in cfg["rain"]["trial_mm_h"]}
     worst = max(cfg["rain"]["trial_mm_h"]) / 3600 * cfg["rain"]["runs_off"]
     serves = carries / worst
-    plan, beds = design_channels(rain, cfg["channel"], {b["id"]: b["footprint_m"] for b in s4 if b["footprint_m"] in solid or b["id"] in cfg["channel"]["also_off"]})
+    logs = roll(p, land, cfg["log_roll"])
+    plan, beds = design_channels(rain, cfg["channel"], {"log way": lane(cfg["log_roll"]["yard_m"], (logs["better"] or logs)["at_m"], cfg["log_roll"]["wide_m"])} | {b["id"]: b["footprint_m"] for b in s4 if b["footprint_m"] in solid or b["id"] in cfg["channel"]["also_off"]})
     with_it = Rain(land, p, cfg["catchment_m"], solid=solid, beds=beds)
     for row in levels:
         natural_m2, where = rain.beside(by[row["id"]]["footprint_m"])
@@ -631,7 +639,7 @@ def run(city):
     move = max(dug.values())
     result = dict(
         note="Design trials on the game's survey ground. No soil, bedrock or loose stone is known. Rain is a trial, not Riverwood's climate.",
-        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, log_roll=roll(p, land, cfg["log_roll"]), pads=pads,
+        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, log_roll=logs, pads=pads,
         undone=dropped, ways=[dict(id=k["id"], **grades(p, k["path_m"], deck=deck)) for k in strips],
         rain=dict(dirty_water=dirty, ditch_carries_litres_s=round(carries, 1), ditch_serves_m2=round(serves), drains=drains, before_channel=[dict(area_m2=k["area_m2"], line_m=k["line_m"]) for k in unplanned.streams(cfg["ditch_joins_m2"])], streams=streams, crossings=crossings, hollows=hollows, hollows_before=len(old_hollows), litres_s_per_1000_m2=flow(1000)),
         totals=dict(dug, stone_m3=round(sum(r.get("stone_m3", 0) for r in levels), 1), person_days=round(move / cfg["dig_m3_day"]), channels_m3=sum(o["dig_m3"] for o in drains), channels_person_days=round(sum(o["dig_m3"] for o in drains) / cfg["dig_m3_day"]), without="Bridge ramps, garden soil, privy pits, ditches, outlets from hollows, channel stone and the stone itself"),

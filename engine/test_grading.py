@@ -69,6 +69,10 @@ class Water(unittest.TestCase):
         after = gr.Rain(g, p, 0, solid=[house], beds=beds)
         self.assertLess(after.beside(house)[0], 0.6 * rain.beside(house)[0])
 
+    def test_a_lane_is_as_wide_as_asked_and_joins_its_ends(self):
+        c = np.array(gr.lane([0, 0], [10, 0], 4))
+        self.assertTrue(np.allclose([c[:, 0].min(), c[:, 0].max(), c[:, 1].min(), c[:, 1].max()], [0, 10, -2, 2]))
+
     def test_channel_flow_matches_manning_by_hand(self):
         # 1 m wide, 0.5 m deep, 1%, n 0.04: area 0.5, radius 0.25, speed 0.992 m/s
         self.assertAlmostEqual(gr.channel_flow(1, 0.5, 1, 0.04), 496, delta=2)
