@@ -189,7 +189,7 @@ boundaries:
   share_spare_pct: 0.4
   who_opens: Open baffled side entry from the west (no lock)
   stops: Direct sightlines from Gerdur's yard and the east lane into the south-facing privy doors
-  does_not_stop: Smell (wind direction is still open) or straying off the path at night
+  does_not_stop: Smell (morning breeze drifts northeast down the gorge, RW-REC-056) or straying off the path at night
   role: Solid south-and-east L-screen giving a true baffled side entrance
 - id: FN-privy-south
   label: South Privy Privacy Screen
@@ -223,7 +223,7 @@ boundaries:
   share_spare_pct: 0.9
   who_opens: NH-4 ostlers & NH-3 gardeners hauling barrows (2.0 m west gap)
   stops: Livestock trampling compost, scattered straw and direct lane sightlines
-  does_not_stop: Surface runoff if ditches are misgraded or odor (wind direction is still open)
+  does_not_stop: Surface runoff if ditches are misgraded or odor (morning breeze drifts northeast, RW-REC-056)
   role: Perimeter screen framing the clay-lined stone-kerbed manure clamp
 - id: FN-t5-cut-rail
   label: T5 Water-Path Shoulder Rail
@@ -480,61 +480,53 @@ items:
   sources: [RW-GAME-016, RW-GAME-024, RW-LORE-007, RW-REC-046]
   next: Present both the plain frames and the roofed walkways openly when asking for final gate approval.
 - id: S5-open-winter-ice
-  name: Winter vulnerability when the river freezes
-  job: Flags the seasonal loss of the water barrier (Dec–Mar assumption) and daytime cow grazing
-  why: Around a 250 m ring (about 1571 m circumference), a frozen river increases scramble gaps from 84 m to 201 m
-    and climb gaps from 179 m to 375 m (about a quarter — 24% — of the ring). Without a wall, winter safety depends
-    on dogs, watchfulness and latched doors, yet ice-closure dates remain an assumption.
-  basis: open
+  name: Winter river ice stays open in the middle
+  job: Confirms no winter wall is needed because the fast middle never freezes
+  why: Ice shelves grow along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so no wall is built for winter (RW-REC-054).
+  basis: design
   at_m: [704.3, -1445.5]
-  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-046]
-  question: How many winter nights is the White River solid enough to cross on foot, and would villagers mark frozen
+  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-046, RW-REC-054]
+  question: Would you still fence the river bank in winter for peace of mind?
     landings with brush or lanterns?
   next: Keep winter ice dates clearly labelled as assumptions in narration.
 - id: S5-open-village-edges
-  name: Remaining edge, grazing & fire-spacing questions
-  job: Notes verified historical comparisons now linked and what still remains open
-  why: 'Verified historical analogies now cover divided infields and a livestock lane (RW-HIST-080), shared gate upkeep
-    and 1.19 m seasonal crop fences (RW-HIST-081 to 083), hinged bridge gates (RW-HIST-084, no toll assumed), and
-    storm-night fire watches with buckets, ladders and boat hooks (RW-HIST-085, no permanent watch). Still open: exact
-    timber allowance for 1.2 m woven rods (+0.56 m³ sensitivity), daytime cow grazing, and fire-spacing rules.'
-  basis: open
+  name: Woven garden fences, cow meadow & fire plaster
+  job: Locks in 1.2 m hazel/willow fences, daytime meadow grazing and four plastered walls
+  why: Verified parallels cover divided infields, shared gates, 1.19 m crop fences, hinged crossing bars and storm-night fire watches (RW-HIST-080 to 085). Our call keeps 1.2 m wattle fences (+0.56 m³, Option A stays ~20 m³), daytime grazing on the 2.9 ha gentle meadow (RW-HIST-092 to 095) and plaster on the four radiant-heat walls (RW-REC-050).
+  basis: design
   at_m: [785.0, -1520.0]
-  sources: [RW-HIST-080, RW-HIST-081, RW-HIST-082, RW-HIST-083, RW-HIST-084, RW-HIST-085, cities/riverwood/atlas/research.md]
-  question: Should Riverwood's garden allowance include the +0.56 m³ sensitivity for 1.2 m fences, and where should
+  sources: [RW-HIST-080, RW-HIST-081, RW-HIST-082, RW-HIST-083, RW-HIST-084, RW-HIST-085, RW-HIST-092, RW-REC-050]
+  question: Keep low 1.2 m woven hurdles, or switch horse pens to heavier split rails?
     daytime cow grazing sit?
   next: Pair with fire-spacing findings once remaining historical checks finish.
 - id: S5-open-dragon-and-war
-  name: Dragons and civil-war soldiers outside the gates
-  job: Separates story threats (dragon, wartime garrison) from everyday physical village boundaries
-  why: Alvor and Gerdur call Riverwood defenseless against a dragon, and six civil-war soldiers appear 43–51 m outside
-    the south gate once the story switches them on. No wooden fence, bar or walkway stops a dragon.
-  basis: open
+  name: Cold campfire ring outside the south gate
+  job: Marks wartime tension with one cold ring outside the south gate and nothing more
+  why: Alvor and Gerdur call Riverwood defenseless against a dragon — no timber wall stops one. Our call shows the soldiers only as a cold campfire ring outside the south gate, and nothing more.
+  basis: design
   at_m: [612.0, -1546.0]
   sources: [RW-LORE-007, RW-GAME-023]
-  question: Should Episode 1 depict Riverwood purely in everyday peacetime, or show quiet road-side camp traces outside
+  question: Riverwood has no wall — brave, or foolish?
     the south gate?
   next: Confirm framing before Episode 1 scene assembly.
 - id: S5-open-rockfall
-  name: Cliff rockfall hazard behind the south bench
-  job: Carries forward the unresolved rockfall screen along the rear edge
-  why: The first-pass slope screen puts the entire village bench within potential reach of rock falling off the southeast
-    wall. A garden fence marks crops, not falling rock.
-  basis: open
+  name: Kept wood pines behind the south bench
+  job: Treats the standing pines behind the gardens as the village's real rockfall edge
+  why: Small stones come down most springs and a barrel-sized block about once a generation (RW-REC-055). A garden fence marks crops, not rock — the kept wood pines stop most of both (RW-REC-051).
+  basis: design
   at_m: [740.0, -1590.0]
-  sources: [cities/riverwood/atlas/landfacts.md]
-  question: Does a closer terrain check confirm real rockfall runout across the rear garden, Faendal's, Gerdur's or
+  sources: [RW-REC-051, RW-REC-055]
+  question: Would you trust standing pines over a stone catch-bank behind Gerdur's?
     NH-6?
   next: Keep rockfall noted as an open caution in cliff dressing.
 - id: S5-open-trees-snow-climb
-  name: 'Survey limits: trees, snow drifts & ~5% short gap math'
-  job: Flags natural barriers (dense pines, deadfall, snowpack) not counted by bare-ground testing
-  why: 'Bare-ground wall lengths read about 5% short (and more under 6 m: the 4.5 m bridge deck reads 3.1 m), and
-    omit standing pine thickets, deep winter snow drifts, climbing over walls, and cutting straight through wattle.'
-  basis: open
+  name: Pines, scree & 25 cm trodden snow
+  job: Dresses steep flanks with dense conifers, deadfall and scree so the natural edge reads visually
+  why: Bare-ground wall lengths read about 5% short, while real flank closure comes from thick pines, boulders, scree and 25 cm of trodden winter snow (RW-REC-054).
+  basis: design
   at_m: [820.0, -1400.0]
-  sources: [pipeline/cities/riverwood/atlas/data/bounds.json]
-  question: How thickly should pines, fallen trunks and rocky scree dress the steep flanks so viewers immediately
+  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-054]
+  question: Pack dark conifers tight along steep flanks, or keep wider mountain sightlines?
     see why no wall stands there?
   next: Use steep slopes plus dense conifers to show natural closure visually.
 gate_comparison:
@@ -648,7 +640,7 @@ protections:
   threat: Hearth sparks, casual theft, wet ground
   measure: Stone dunnage racks split across 12 homes + 72 m² bulk yard
   item_id: S5-trouble-and-fire
-  left_open: Drying wind speed (still open)
+  left_open: Morning breeze drains northeast; warm afternoons blow up-valley (RW-REC-056)
 watch_and_fire:
   watch_posts:
   - where: South gate, on the road
@@ -709,56 +701,38 @@ changes_from_game:
   game: None
   s5: Still none — ring wall shown only for comparison
   why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood before repairs (36.3 m³/yr left after yearly repairs).
-limits: ['Bare-ground wall lengths read about 5% short, and more in gaps under 6 m (the 4.5 m bridge deck reads 3.1
-    m).', 'Timber rates (0.02 m³/m wattle for ~1 m, 0.65 m³/m log wall, 1.97 m³/m roofed walkway, 4.5 m³ per frame)
-    are planning trials; scaling +20% for 1.2 m garden fences adds ~0.6 m³ (Option A stays about 20 m³).', 'Standing
-    pines, dense brush, winter snow drifts, ladders, cutting through wattle and dragons are not counted.', The six
-    new wood-shingle roofs need ~53 m³ before spare-wood gate work; yearly spare wood is 46 m³ before repairs (36.3 m³ left after yearly repairs)., Historical analogies
-    (RW-HIST-080 to 085) are verified comparisons only; daytime cow grazing and fire-spacing rules remain open., Cliff
-    rockfall runout across the village bench and prevailing wind direction remain open.]
+limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames + fences/bar take ~20 m³ (19.6 m³ table baseline) of 46 m³/yr spare wood before repairs.', 'Ice forms on slow banks only (~18 Dec–15 Mar); the fast middle stays open (RW-REC-054).']
 unknowns:
-- title: 'Plain gate frames or short roofed walkways? (Decided: frames)'
+- title: 'Plain gate frames or short roofed walkways?'
   item: S5-option-choice
   sure: likely
-  answer: User chose plain 7 m timber gate frames on 27 December 2026 (about 20 m³ for Option A). Short roofed walkways
-    were turned down.
-  limit: Roofed walkways would take another 53.5 m³ of wood (about 14 months of spare timber) while adding only 3%
-    south-road sight (40% → 43%).
-  ask: Keep the roofed walkway drawing on screen as the comparison that showed why Riverwood stays open?
+  answer: Plain 7 m timber gate frames (~20 m³ total for Option A). Roofed walkways would burn another 53.5 m³ for just +3% south-road sight.
+  ask: Keep the roofed walkway drawing as the comparison that proved why Riverwood stays open?
 - title: Where does the village cow graze by day?
   item: S5-FN-cow-paddock
-  sure: open
-  answer: The 140 m² wattle pen holds one cow and three chickens overnight, keeping them off gardens and drinking
-    water.
-  limit: It is not pasture — daytime grazing ground has not been mapped yet.
-  ask: Keep her tethered on unfenced bench grass outside the gardens, or map a day meadow later?
+  sure: likely
+  answer: The 2.9 ha gentle meadow west and south of the plots, then the 140 m² wattle pen overnight so crops and clean water stay safe.
+  ask: Tether her beside the road, or drive her out to the meadow each morning?
 - title: What about winter when the river freezes?
   item: S5-open-winter-ice
-  sure: open
-  answer: Climb gaps rise from 179 m to 375 m (about a quarter of the ~1571 m ring).
-  limit: Ice duration (Dec–Mar) is an assumption; no affordable timber wall closes frozen flanks.
-  ask: Show Riverwood relying on watchfulness, lanterns and dogs in winter, or add seasonal brush?
+  sure: likely
+  answer: No wall needed. Ice shelves form along slow banks (~18 Dec–15 Mar), while the fast middle never closes, so nobody walks across (RW-REC-054).
+  ask: Riverwood has no wall even in winter — brave, or foolish?
 - title: Show wartime soldiers outside the south gate?
   item: S5-open-dragon-and-war
-  sure: open
-  answer: The game places six soldiers 43–51 m outside the south gate once triggered; Alvor and Gerdur worry about
-    a dragon.
-  limit: With no characters on screen, a wartime presence reads best as quiet camp traces if shown at all.
-  ask: Keep Episode 1 purely peacetime, or place subtle camp traces outside the south gate?
-- title: Will historical village checks shift fence style?
+  sure: likely
+  answer: One cold campfire ring outside the south gate, and nothing more. No wood wall stops a dragon.
+  ask: Is a single cold campfire ring enough to hint at the war without putting people on screen?
+- title: Low woven hurdles or heavier split rails?
   item: S5-open-village-edges
-  sure: open
-  answer: Verified parallels (RW-HIST-080 to 091) cover divided infields, shared gates, 1.19 m seasonal fences, hinged
-    crossing bars and storm-night fire watches.
-  limit: What stays open is a safe fire distance between homes (Inn–NH-4 is just under six metres between walls) and
-    where the cow grazes by day.
-  ask: Keep low 1.2 m hazel/willow wattle hurdles, or switch horse pens to split rails?
+  sure: likely
+  answer: 1.2 m woven hazel/willow hurdles around gardens and stock (+0.56 m³ total), plus clay-limewash plaster on the four radiant-heat walls.
+  ask: Keep humble woven wattle hurdles, or switch horse pens to split rails?
 - title: How dense should forest closure look?
   item: S5-open-trees-snow-climb
-  sure: open
-  answer: Bare slopes alone close most steep flanks; dense pines, boulders and scree carry the real visual edge.
-  limit: Over-clearing trees would make open flanks look artificially exposed.
-  ask: Pack dark conifers tight along steep flanks so viewers see immediately why no wall stands there?
+  sure: likely
+  answer: Pack dark conifers, boulders and scree tight along steep flanks so viewers immediately see why no wall stands there.
+  ask: Tight forest flank closure, or open grassy shoulders for clearer sightlines?
 ready_for_unreal: ['All five sheets drafted (S1–S4 approved; gate look decided as plain 7 m frames on 27 Dec 2026;
     S5 checked, waiting for approval).', Layout B locked with 41 footprints (7 known + 6 shingled new homes + 16 stores/works/yards
     + 12 home wood racks)., Option A draws 14 clear boundaries (about 20 m³ total with plain 7 m gate frames; roofed

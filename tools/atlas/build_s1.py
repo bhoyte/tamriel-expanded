@@ -856,9 +856,9 @@ function syncLayerVisibility() {
 // Season switcher (honest labels)
 const SEASON_NOTES = {
   autumn: 'Baseline survey: 0.0 m village pool. Warm-tier valley floor (Survival Mode).',
-  spring: 'Spring high water (+0.4–0.9 m daily avg; +0.86–2.23 m modelled storm peaks). Ice & log jams remain OPEN.',
+  spring: 'Spring high water (+0.4–0.9 m daily avg; +0.86–2.23 m storm peaks). Homes stand above +4 m; forge and mill sit lower.',
   summer: 'Dry summer: thin water sheet over rock lips (4–6 cm upper lip per river.md). Rock shows through.',
-  winter: 'Winter visual proxy (18 Dec–15 Mar assumed freeze). Toggle 3D Winter Sun layer for ridge shadows; freeze dates stay OPEN.',
+  winter: 'Winter: bank ice only (18 Dec–15 Mar, fast middle stays open; RW-REC-054). Snow lies ~25 cm deep, trodden.',
 };
 function setSeason(s) {
   document.querySelectorAll('#seasonSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));
@@ -1034,12 +1034,12 @@ function renderSidebarStats() {
   document.getElementById('hdrQ').textContent = D.sheet.question;
   document.getElementById('enlBadge').textContent = `${D.enlargement}× uniform`;
   const flatHa = (D.slope_stats[0].ha + D.slope_stats[1].ha).toFixed(1);
-  const openCnt = D.items.filter(i => i.basis === 'open').length;
+  const callCnt = D.items.filter(i => i.basis === 'design').length;
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${D.area_total_ha} ha</div><div class="k">Survey window</div></div>
     <div class="kpi"><div class="v">${flatHa} ha</div><div class="k">Slope &lt;7.5%</div></div>
     <div class="kpi"><div class="v">${D.rock_pct}%</div><div class="k">Rock &gt;0.5 m</div></div>
-    <div class="kpi"><div class="v" style="color:${openCnt ? '#ffb0a3' : '#56c48a'}">${openCnt} open</div><div class="k">Honest blanks</div></div>`;
+    <div class="kpi"><div class="v" style="color:var(--green)">${callCnt} calls</div><div class="k">Argue in S16</div></div>`;
   document.getElementById('slopeLegend').innerHTML = D.slope_stats.map(s => `
     <div class="slbar">
       <span style="width:48px;color:#cfdce8">${s.range}</span>
@@ -1065,7 +1065,7 @@ function renderSidebarStats() {
   document.getElementById('floodLegend').innerHTML = Object.entries(fl.at_level).map(([k, v]) => `
     <div style="margin:2px 0"><span class="sw" style="background:${flCols[k] || '#2ca6f0'}"></span> <b>${k}</b> (+${v.new_ground_ha} ha): <span style="color:#b8c7d4">${v.touches.length ? v.touches.join(', ') : 'no building'}</span></div>`).join('')
     + `<div style="margin-top:4px;color:#ffd980;font-size:9.1px">Storm peaks: ${Object.entries(fl.short_peak_rise_m).map(([k,v]) => `${k.replace(' below the lake','')} = ${v} m`).join(' · ')}</div>`
-    + `<div style="color:#ffb0a3;font-size:9px;margin-top:2px">Ice &amp; log jams remain OPEN.</div>`;
+    + `<div style="color:#9eb3c4;font-size:9px;margin-top:2px">Homes stand above +4 m; forge &amp; mill take the wet in a bad spring.</div>`;
 }
 
 function renderItemList() {

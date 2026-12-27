@@ -266,11 +266,9 @@ def build() -> None:
             "hollows_before": g["rain"]["hollows_before"],
         },
         "limits": [
-            "Survey spacing is 4.2 m interpolated onto a 0.5 m grading grid; 1 m shoulders and ditches are designed geometry, not surveyed detail.",
-            "No soil depth, bedrock, or loose stone survey exists. NH-3 hits 6 m² of mapped rock.",
-            "25 and 50 mm/h storms are design trials, not Riverwood's climate. Only the North channel overflows at 50 mm/h; Stables & West run full.",
-            "The five stone-lined channels are our proposal; Skyrim shows no such channels.",
-            "16.7% (6 to 1) follows general livestock guidance, not horses on wet cobbles; 3 m³/day hand digging is optimistic for soft soil; 0.04 roughness is conservative.",
+            "Sections sit on a 0.5 m grid interpolated from a 4.2 m survey.",
+            "Bench soil runs 0.5–1.0 m over gravel; stone comes from the river and slope foot.",
+            "Only the North channel overflows in the 50 mm/h trial storm.",
         ],
     }
 

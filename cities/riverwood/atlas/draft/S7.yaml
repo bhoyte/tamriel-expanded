@@ -363,13 +363,10 @@ items:
   at_m:
   - 636.0
   - -1455.0
-  question: Do the owned kit meshes actually match Riverwood's sagging ridges, crossed gable horns, weathered planks and sawmill wheel once inspected
-    inside Unreal?
-  job: Bounding boxes show part widths and heights, not actual ridge curves, wood grain, wear or whether the Lumber_Mill wheel/saw assemblies
-    look believable next to the NordicVillage kit.
-  why: Rule R6 (sagging ridges, gable horns and muted value hierarchy) stays honestly half-open until we look directly at real meshes in Unreal
-    — starting with Sven's house before building the other eleven homes.
-  basis: open
+  question: Do the owned kit meshes match Riverwood's sagging ridges, crossed gable horns, weathered planks and sawmill wheel once inspected in Stage 2?
+  job: Stage 2 visual test — bounding boxes show widths and heights, not ridge curves, wood grain, wear or how the mill wheel sits beside the timber kit.
+  why: Kept deliberately as our first Stage 2 mesh check inside Unreal — inspect Sven's house and the wheel assembly before dressing the other eleven homes.
+  basis: design
   sources:
   - RW-GAME-003
   - RW-GAME-017

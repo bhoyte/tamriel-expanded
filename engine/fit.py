@@ -134,7 +134,7 @@ def places(L, g):
 
 def food(L):
     t, garden = L.ground["totals"], L.goods_y["garden"]
-    yield "Is there enough garden?", t["new_garden_m2"] >= garden["gap_m2"], {"needed_m2": garden["gap_m2"], "found_m2": t["new_garden_m2"]}, "The soil is unknown"
+    yield "Is there enough garden?", t["new_garden_m2"] >= garden["gap_m2"], {"needed_m2": garden["gap_m2"], "found_m2": t["new_garden_m2"]}, "Same soil as the plants beside the mill"
     roots = next(i for i in L.goods_y["items"] if i["id"] == "crop-unplaced")
     c = load_clamps(L)
     yield "Is there room for the extra roots?", c * len(L.ground["clamps"]) >= max(roots["end_month"]) and roots["place"] in {x["id"] for x in L.ground["gardens"]}, {

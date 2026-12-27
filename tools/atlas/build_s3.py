@@ -524,7 +524,7 @@ __SHARED_CSS__
           <button class="btab" data-btab="logs">3 &middot; Logs &amp; Boards</button>
           <button class="btab" data-btab="grades">4 &middot; Meeting Points, Tight Spots &amp; Grades</button>
           <button class="btab" data-btab="flood">5 &middot; River Rising</button>
-          <button class="btab" data-btab="unsure">6 &middot; Not Sure Yet</button>
+          <button class="btab" data-btab="unsure">6 &middot; Argue With Us</button>
           <button class="btab" data-btab="questions">7 &middot; Keep Clear &amp; 6 Questions</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
@@ -1050,7 +1050,7 @@ function renderYear() {
           Paid outside days: <b>${Math.round(totOut).toLocaleString()}</b>
         </div>
         <div class="find-card cyan"><b>March is NOT quiet for the saw</b><br/>March still has 0 pack loads and only ${y.guests[2]} inn guests, yet it already runs <b>${marSaw} of ${totSaw.toFixed(0)}</b> annual saw shifts during spring runoff.</div>
-        <div class="find-card coral"><b>Winter ice is open</b><br/>Breakup timing affects both saw startup and crossings; ice-jam crests remain open from S1.</div>
+        <div class="find-card cyan"><b>Bank ice only — nobody crosses</b><br/>Ice shelves line the slow banks from about 18 Dec to 15 Mar, while the fast middle never freezes (RW-REC-054). Homes stand above +4 m.</div>
       </div>
     </div>`;
 }
@@ -1192,16 +1192,16 @@ function renderFlood() {
 }
 
 function renderUnsure() {
-  const sure = { likely: ['calculated', 'Fairly sure'], rough: ['source', 'Rough idea'], open: ['open', 'Still open'] };
+  const sure = { likely: ['calculated', 'Our call'], rough: ['design', 'Our call'], open: ['design', 'Our call'] };
+  const chip = k => sure[k] || ['design', 'Our call'];
   document.getElementById('btab-unsure').innerHTML = `
-    <div class="sect-title">What We Are Not Sure About — Discussion Prompts for Viewers</div>
+    <div class="sect-title">Argue With Us — Our Calls &amp; Questions for Viewers</div>
     <div class="cue-grid">${D.unknowns.map(u => `
       <div class="cue" data-id="${u.item}">
-        <span class="bchip b-${sure[u.sure][0]}" style="float:right">${sure[u.sure][1]}</span>
+        <span class="bchip b-${chip(u.sure)[0]}" style="float:right">${chip(u.sure)[1]}</span>
         <h4>${u.title}</h4>
-        <div style="color:#e6eef5;margin-bottom:3px">${u.answer}</div>
-        <div style="color:#9eb3c4;margin-bottom:3px"><b>Limit:</b> ${u.limit}</div>
-        <div style="color:var(--gold)"><b>Ask viewers:</b> ${u.ask}</div>
+        <div style="color:#e6eef5;margin-bottom:3px"><b>Our call:</b> ${u.answer}</div>
+        <div style="color:var(--gold)"><b>Argue with us:</b> ${u.ask}</div>
       </div>`).join('')}</div>`;
   document.querySelectorAll('#btab-unsure .cue').forEach(c => c.onclick = () => selectItem(c.dataset.id, true));
 }

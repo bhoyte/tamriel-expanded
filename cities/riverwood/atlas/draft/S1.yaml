@@ -288,42 +288,42 @@ items:
     sources: ["cities/riverwood/atlas/README.md"]
     next: S3 tests where heavy ox/horse wagons stop versus where handcarts take over
 
-  # --- HONEST OPEN QUESTIONS (zero invented numbers!) ---
+  # --- SETTLED CALLS (decided for Riverwood; invite viewers to argue) ---
   - id: S1-open-flood
-    name: Ice-jam and log-jam crest line
-    job: Flags the unresolved upper hazard above open-channel storm peaks (0.86–2.23 m)
-    why: Open-channel floods are now mapped (+1 m to +4 m) and short storm peaks modelled in landfacts.md, but winter ice jams and sawmill log jams can back water higher than any open-channel estimate
-    basis: open
+    name: Floods, ice jams and low workshops
+    job: Sets dry home levels above +4 m while accepting occasional wet workshops below
+    why: Homes stand above +4 m, clear of storm peaks and jam surges. The forge and mill sit lower and get wet in a bad year — the price of working right beside the water.
+    basis: design
     at_m: [650.0, -1445.0]
-    question: How high could an ice jam or log jam back up the White River above the 0.86 to 2.23 m open-channel storm-peak estimate?
-    next: S4 keeps permanent floors and dry island access above any agreed jam allowance
+    question: Would you raise the forge and mill above +4 m, or accept wet floors in a bad spring?
+    next: S4 keeps every home floor above +4 m and logs the flood risk on the mill and forge
 
   - id: S1-open-freeze
-    name: River freeze, breakup and winter water access
-    job: Sets when the mill pauses, when the pool can be crossed on ice, and where unfrozen water stays safe to draw
-    why: 18 December to 15 March is currently an unverified assumption inherited from the seasonal study
-    basis: open
+    name: River freeze, bank shelves and winter snow
+    job: Fixes winter ice shelves (18 Dec to 15 Mar), open centre current and 25 cm trodden snow
+    why: Ice shelves form along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so no wall is needed for winter. Snow lies about 25 cm deep and gets trodden, not cleared (RW-REC-054).
+    basis: design
     at_m: [650.0, -1440.0]
-    question: When does the village pool actually freeze and break up, and where can villagers safely draw unfrozen water all winter?
-    next: S2 updates the mill operating calendar and winter drinking-water access plan
+    sources: ["RW-REC-054"]
+    next: S2, S3 and S5 use the same open-middle winter rule and trodden snow paths
 
   - id: S1-open-wind-rockfall
-    name: Rockfall frequency, cold-air drainage and wind
-    job: Notes that rocks can reach the whole bench, keeping slope pines standing; how often rocks fall stays open
-    why: By the usual runout rule of thumb, falling rock can reach the entire village bench (RW-REC-051, RW-HIST-102, RW-HIST-103), so the pines on the slope behind stay unfelled (the kept wood); how often rocks fall, plus wind and cold-air drainage, remain open
-    basis: open
+    name: Rockfall pace, kept wood and valley wind
+    job: Sets spring rockfall pace, protects slope pines and fixes daily wind direction
+    why: Fist-sized stones fall most springs and a barrel-sized block reaches the bench about once a generation (RW-REC-055), so the slope pines stay unfelled (RW-REC-051, RW-HIST-102, RW-HIST-103). Cold air slides down the gorge northeast on still nights and mornings, and warm afternoons blow back up the valley (RW-REC-056).
+    basis: design
     at_m: [740.0, -1625.0]
-    question: How often do rocks actually fall from the steep southeast cliffs onto the bench, and where does cold air drain down the gorge?
-    next: Keep the slope pines unfelled (the kept wood, S11) while cliff rockfall frequency stays an open watch item
+    sources: ["RW-REC-051", "RW-REC-055", "RW-REC-056", "RW-HIST-102", "RW-HIST-103"]
+    question: Would you live under this cliff if the pines above you were never cut?
+    next: S11 marks the kept wood and one old mossy block at its foot; S15 aims smoke with the wind
 
   - id: S1-open-side-stream
-    name: Opposite-bank side creek yield and quality
-    job: Checks whether the small side waterfall joining above the stone bridge offers clean drinking water or extra flow
-    why: It is mapped visibly on the far bank in Water notes, but its source catchment, year-round flow and potability are unmeasured
-    basis: open
+    name: Opposite-bank side creek (stock and washing)
+    job: Assigns the small bridge-side creek to stock and washing, not drinking
+    why: The side stream above the stone bridge serves animals and washing; nobody drinks from it. Drinking water stays on the clean far arm of the mill island.
+    basis: design
     at_m: [735.0, -1285.0]
-    question: What is the source, seasonal flow and drinking quality of the small side creek joining above the stone bridge?
-    next: S2 tests whether it is a viable clean supply alternative or strictly scenic
+    next: S3 and S8 keep drinking buckets on the island arm and wash/stock water apart
 
 # Ordered arrival narrative (southern Helgen fork -> stone bridge)
 arrival_beats:
@@ -363,6 +363,6 @@ asks_for_s2:
   - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
   - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
   - "Confirm drinking-water strategy: keep untreated bucket-carry from the island bucket spot [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
-  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with verified freeze/breakup dates (still OPEN) to lock the sawmill calendar and firewood demand."
+  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with bank ice only (18 Dec–15 Mar, fast middle stays open; RW-REC-054) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
-  - "Confirm whether the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) stay inside the +2 m flood line (0.86–2.23 m open-channel storm peaks, ice/log jams still OPEN), and how coal/quench/smoke safety changes the forge footprint."
+  - "Confirm that homes stand above +4 m while the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) take the wet in a bad spring (bank ice only, RW-REC-054), and how coal/quench/smoke safety changes the forge footprint."

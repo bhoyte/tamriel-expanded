@@ -575,13 +575,12 @@ items:
   next: S4 places the stables, keeps the trough reachable and cuts the short steep part of the bank.
 - id: S3-open-flood-water
   name: Flood-time drinking water
-  job: Flags the gap when a +1 m rise covers both drinking-water spots
-  why: Both the island bucket marker and the upstream village bank flood at +1 m, and the nearest village bank floods
-    at +2 m. S1 open-channel storm peaks reach 0.86 to 2.23 m before any ice or log jam.
-  basis: open
+  job: Keeps homes above +4 m while high-water drawing shifts uphill along the clean bank
+  why: Homes stand above +4 m. When a bad spring pushes the river over +1 m to +2 m, water is drawn higher up the clean bank while the forge and mill sit lower and take the wet — the price of working by the river.
+  basis: design
   at_m: [667.5, -1381.2]
-  sources: [RW-REC-042, cities/riverwood/atlas/landfacts.md, pipeline/cities/riverwood/atlas/data/movement.json]
-  question: Where do villagers and horses draw water when a +1 m to +2 m river rise submerges the island marker,
+  sources: [RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  question: Would you dig a hillside spring, or keep drawing higher up the river bank in flood?
     upstream bank, and nearest bank?
   next: Decide whether high-water dipping steps, stored cisterns, or a hillside spring cover floods.
 - id: S3-log-float
@@ -605,13 +604,12 @@ items:
   next: S4 keeps both walkway heads unobstructed by plots or firewood piles.
 - id: S3-open-woods-bridge
   name: Which working woods need the bridge?
-  job: Flags unverified river crossings between the 85.7 ha working forest and the village
-  why: Straight-line directions place 22.5 ha north, 17.4 ha south, 15.1 ha south-west and 13.1 ha north-west (959
-    m median distance). Because the raw survey shows no water on the falls, crossing counts remain open.
-  basis: open
+  job: "Sets cutting priority: village side first, never the kept wood, far side for floated logs"
+  why: Riverwood cuts firewood and timber on the village side first and never touches the kept wood behind the bench (RW-REC-051). The far bank serves sawlogs that float down to the mill arm.
+  basis: design
   at_m: [796.77, -1296.64]
-  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
-  question: Which parts of the 85.7 ha working woods lie across the White River and require hauling timber over
+  sources: [RW-REC-051, pipeline/cities/riverwood/atlas/data/movement.json]
+  question: Haul winter firewood across the stone bridge, or take it from the village side first?
     the stone bridge?
   next: Once river arms and falls are traced regionally, split timber hauls by bank.
 - id: S3-grades-unbuilt
@@ -657,15 +655,13 @@ items:
   sources: [RW-HIST-040, RW-HIST-049, pipeline/cities/riverwood/atlas/data/movement.json]
   next: S4 places covered wood racks near doors to shorten winter fuel trips.
 - id: S3-open-winter-ice
-  name: Winter river ice & jam crests
-  job: Flags unmodelled winter crossing behaviour and ice-jam flood heights
-  why: S1 assumed pool freezing between 18 December and 15 March without verified freeze/breakup dates or ice-jam
-    backwater heights. Note that March already runs 16 of 40 saw shifts in the model, so breakup timing directly
-    affects saw startup as well as crossings.
-  basis: open
+  name: Winter river ice & bank shelves
+  job: Keeps winter crossings on the bridge while ice shelves line only the slow banks
+  why: Ice shelves grow along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so winter foot and cart traffic stays on the bridge and walkways (RW-REC-054). Snow lies ~25 cm deep and gets trodden.
+  basis: design
   at_m: [740.0, -1350.0]
-  sources: [cities/riverwood/atlas/landfacts.md, pipeline/cities/riverwood/atlas/data/movement.json]
-  question: When the village pool freezes, do people cross the ice or stay on the icy bridge and walkways, and how
+  sources: [RW-REC-054, pipeline/cities/riverwood/atlas/data/movement.json]
+  question: Would you ever trust bank ice for a winter shortcut when the middle stays open?
     much higher could an ice jam raise floodwater?
   next: Keep permanent flood allowances open until ice-jam evidence is available.
 log_journey:
@@ -798,60 +794,38 @@ keep_clear:
     [648.3, -1508.8], [646.9, -1504.8], [642.9, -1500.8], [640.3, -1496.8], [636.3, -1494.1], [632.3, -1491.5],
     [628.3, -1488.8], [625.6, -1484.8], [624.3, -1480.8], [624.3, -1476.8], [624.3, -1472.8], [624.3, -1468.8],
     [624.3, -1464.8], [625.6, -1460.8], [628.3, -1456.8], [632.3, -1454.1]]
-limits: ['Lines are walking routes on the game''s ground before any digging, routed to avoid steep side slopes.
-    rough_study.json holds the paused cart roads and is labelled as a rough study when turned on.', 'Survey heights
-    are 1.33 m apart, so clear widths can be off by roughly that much. Trees, fences and small loose rocks are not
-    counted. Two width methods agree within 1 m at every T point except T1.', Trips from new homes are missing because
-    S4 has not placed them yet. Daily passes cover the 13 people in the six known homes., 'Passes for boards, logs,
-    charcoal, firewood and workers are trial counts. Water, guests and pack loads come from S2.', Which parts of
-    the 85.7 ha working woods need the stone bridge is open because the survey shows no water on the falls.]
+limits: ['Routes sit on the game ground before digging; survey spacing is 1.33 m.', 'Village-side woods are cut first (never the kept wood); far-bank timber floats.', 'Ice forms along slow banks only (~18 Dec–15 Mar), so nobody walks across.']
 unknowns:
 - title: Where does drinking water come from in a flood?
   item: S3-open-flood-water
-  sure: open
-  answer: At +1 m both the island bucket marker and the upstream south-road bank go under. At +2 m the nearest village
-    bank goes under too, while storm peaks reach 0.86 to 2.23 m.
-  limit: No cistern, protected spring, or high-water dipping step exists in the game.
+  sure: likely
+  answer: Homes stand above +4 m. When spring water covers the low bank (+1 to +2 m), buckets fill higher up the clean bank — while forge and mill take the wet.
   ask: If the river rises two metres every bad spring, would you dig a hillside spring or build high-water steps?
 - title: Where should the horses drink?
   item: S3-water-horses
   sure: likely
-  answer: 'Both. The village''s {horses_own} horses drink at the trough, which takes {horse_trips} buckets a day ({horse_l} L). Up
-    to {horses_led} visiting horses walk 74 m from the Inn to the river. Filling the trough for all of them would take 21 buckets
-    through a {t4_w} m gap.'
-  limit: The game marks where a bucket is filled and poured, not whose horses drink. Two river visits a day is a trial
-    count, and ice can close the bank in winter.
+  answer: 'Both. The village''s {horses_own} horses drink at the trough ({horse_trips} buckets/d, {horse_l} L). Up to {horses_led} visiting horses walk 74 m to the river so nobody hauls 21 buckets through a {t4_w} m gap.'
   ask: When the river bank ices over, would you still take in guests with horses?
 - title: Float the logs, or build a wider ramp?
   item: S3-log-float
-  sure: rough
-  answer: Each 3.6 m green log weighs {kg_lo} to {kg_hi} kg ({logs_yr}/yr at 44 people). Floating it across the
-    mill arm from the upstream bank beats carrying it over a 2 m walkway during spring high water.
-  limit: This is a trial idea inspired by Garland Mill (RW-HIST-079). Current speed, eddies and log jams are not
-    modelled.
+  sure: likely
+  answer: Float them. Each 3.6 m green log weighs {kg_lo} to {kg_hi} kg ({logs_yr}/yr), so floating across the mill arm beats carrying logs over a 2 m walkway.
   ask: Roll heavy logs into the river to float them over, or spend scarce timber on a cart-wide island bridge?
 - title: Which woods need the stone bridge?
   item: S3-open-woods-bridge
-  sure: open
-  answer: Straight lines place {north_ha} ha north, {south_ha} ha south and {sw_ha} ha south-west ({med_m} m median).
-    Which stands sit across the White River is not yet separated.
-  limit: The regional survey shows no water on the falls, so automated crossing counts are missing.
+  sure: likely
+  answer: Cut the village side first and never the kept wood. The far side ({north_ha} ha north, {sw_ha} ha SW) is for sawlogs that can be floated to the mill.
   ask: Would you haul winter firewood across the stone bridge, or restrict felling to the village side?
 - title: Keep pack animals, or dig real cart roads?
   item: S3-grades-unbuilt
-  sure: rough
-  answer: No unbuilt south-road route avoids ~{south_pct}% slope or the ~2.5 m neck near (545.6, -1546.1) (1.3–4.0
-    m range at 25%–35%). The bridge side hits {bridge_inn}%–{bridge_forge}% with a ~6.7 m neck.
-  limit: The paused rough study fits 7.5% cart roads with up to 3.31 m of cut or fill, at major earthwork cost.
+  sure: likely
+  answer: Stay a pack-mule village. No unbuilt south-road route avoids ~{south_pct}% slope or the ~2.5 m neck; the bridge side hits {bridge_inn}%–{bridge_forge}%.
   ask: Should Riverwood stay a pack-mule village, or carve deep cart roads into the gorge?
 - title: What happens when the river freezes?
   item: S3-open-winter-ice
-  sure: open
-  answer: Dec–Feb is quiet (0 pack loads, 0 saw shifts, 56–70 inn guests/mo). In March, pack loads stay 0 and guests
-    stay low (62/mo), yet the sawmill already runs 16 of its 40 shifts.
-  limit: Freeze and breakup dates are still assumptions from S1, and ice jams could raise floodwater past open-channel
-    storm peaks.
-  ask: Would villagers risk shortcutting across winter ice, or stick to the slick bridge and walkways?
+  sure: likely
+  answer: Ice shelves form along slow banks (~18 Dec–15 Mar), but the fast middle never closes. Nobody walks across; winter snow (~25 cm) gets trodden on the bridge and paths.
+  ask: Would you build a winter wall anyway, or trust the open middle of the river?
 asks_for_s4: [Hold all six redrawn keep-clear strips (KC-1 to KC-6) clear when placing the six new homes into the
     35–52 m gaps around the known buildings., 'Reserve a 4-animal pack-string apron beside the Riverwood Trader
     clear of P1 (16.6 m, 38/d), T4 (2.8 m, 14/d) and P5 (8.3 m, 54/d).', 'Keep upstream log rolling (R11) separate

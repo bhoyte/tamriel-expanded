@@ -5,10 +5,10 @@
 
 sheet: S11
 title: Belief and custom
-status: drafted
+status: checked
 note: >-
-  Every entry is tagged plainly as game (from Skyrim's own village and lore), real practice (historic northern rural custom,
-  flagged for source verification where not yet in the ledger), or ours (grounded staging chosen for a poor 44-person village).
+  Every entry is tagged plainly as game (from Skyrim's own village and lore), real practice (historic northern rural custom),
+  or ours (grounded staging chosen for a poor 44-person village).
   No grand stone temples, rich processions or jarl's courts exist here. Life shows only through what people leave behind.
 
 items:
@@ -54,11 +54,11 @@ items:
     origin: ours
     at_m: [839.0, -1572.0]
     place_note: Steep SE slope behind the bench (north −1525 to −1607) · never felled
-    shows_no_people: A notched boundary post at the foot of the slope, unbroken standing pines above it, and zero cut stumps.
+    shows_no_people: A notched boundary post at the foot of the slope, unbroken standing pines above it, zero cut stumps, and one old mossy barrel-sized boulder resting against the bottom trunks.
     job: Village rule forbidding felling on the steep southeast slope behind the houses so standing pines catch and slow falling cliff rock.
-    why: By the usual runout rule of thumb, cliff rock can reach the entire village bench (RW-REC-051). Riverwood keeps a standing protection belt — an invented custom with a strong historic mountain parallel (RW-HIST-101).
+    why: Fist-sized stones come most springs and a barrel-sized block about once a generation (RW-REC-055). Keeping the slope pines unfelled protects the whole bench (RW-REC-051, RW-HIST-101).
     basis: design
-    sources: [RW-HIST-101, RW-HIST-102, RW-REC-051]
+    sources: [RW-HIST-101, RW-HIST-102, RW-REC-051, RW-REC-055]
 
   - id: S11-maple-bench
     name: Quiet vine maple bench overlooking the mill bend
@@ -102,9 +102,9 @@ items:
     origin: game
     at_m: [655.0, -1544.4]
     place_note: South pack trail entry · open frame, soldiers off camera on ordinary days
-    shows_no_people: Bare pack-worn earth between posts, carved road arrow on the southbound frame post, no camp or flags on a normal day.
-    job: Recognisable southern threshold marking the transition from Helgen mountain forest into village land; in wartime, Skyrim places three soldiers from each side nearby.
-    why: Episode 1 shows an ordinary working day, so soldiers stay off camera — keeping the frame bare and quiet reflects how tense changes arrive later without inventing fortifications.
+    shows_no_people: Bare pack-worn earth between posts, carved road arrow on the southbound frame post, and one cold campfire ring outside the south gate — nothing more.
+    job: Recognisable southern threshold marking the transition from Helgen mountain forest into village land; wartime tension reads only through a single cold campfire ring outside the gate.
+    why: Episode 1 shows an ordinary working day with no characters or flags — one cold campfire ring outside the south gate nods to the civil war without building fortifications.
     basis: source
     sources: [RW-GAME-016, RW-GAME-023]
 
@@ -157,37 +157,43 @@ items:
     sources: [RW-HIST-065, RW-HIST-085, RW-REC-041]
 
   - id: S11-open-religion-and-customs
-    name: "Open: exact lore gods, grave law & song titles"
-    category: open
-    origin: ours
+    name: Magic & Tamriel's four village holidays
+    category: belief
+    origin: game
     at_m: [758.0, -1492.0]
-    place_note: Village-wide research note
-    question: Which historical Nordic rural burial, feast and dispute sources should verify our real-practice entries in the claims ledger?
-    shows_no_people: Unmarked gaps left honestly open instead of inventing fake museum citations or grand monuments.
-    job: Tracks every belief, feast and dispute entry that needs primary-source citations from historical research before narration states them as documented parallels.
-    why: Keeps the show's honesty rule intact — game lore stays tagged as game, historic parallels wait for real sources, and invented staging is labelled ours.
-    basis: open
-    sources: [RW-LORE-005]
+    place_note: Village-wide calendar & lore call
+    question: Mages exist in Skyrim — why is nobody in Riverwood carrying less water?
+    shows_no_people: Real Tamriel holiday marks (benches carried outside the Inn, grain sheaf over its door, mugs on the wall, evergreen boughs), and zero arcane shrines or mage wards.
+    job: "Fixes how magic and the Tamriel calendar touch daily life here: four real lore holidays (New Life, First Planting, Mid Year, Harvest's End) kept in a poor village's way, and no resident mage."
+    why: Tamriel's dates are lore (RW-LORE-009); how a poor village keeps them is ours. Nobody here lives by magic — it arrives as a Trader potion or a healer in Whiterun (RW-REC-057, RW-LORE-008).
+    basis: design
+    sources: [RW-LORE-005, RW-LORE-008, RW-LORE-009, RW-REC-057]
 
 feasts:
-  - name: First Thaw & Mill Opening
-    when: Late March – April (river ice breaks)
-    where: Sawmill bank & Village Moot Green
-    origin: real practice
-    marks_left: Fresh pine boughs tied to the North Gate & mill post; damp ash ring of a small morning warming fire; sharpened saw wedges stacked clean on the deck.
-    story: Marks the moment the frozen river lets logs roll again and the village stops burning winter reserves. Poor version — oat porridge, salted fish, leftover ale, no roasted ox.
-  - name: Midsummer Bridge & Hearth Fire
-    when: Late June (longest light)
-    where: Village Moot Green (river flat)
-    origin: real practice
-    marks_left: Blackened ring of a shared bonfire on flat turf, vine-maple branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
-    story: One night when every household pauses garden weeding and hay hauling to share song, dried herbs and road news while the mountain valley glows past midnight.
-  - name: Midwinter Hearth & Storm Watch
-    when: Late December (shortest sun)
+  - name: New Life · 1 Morning Star
+    when: 1 Morning Star (deep winter)
     where: Sleeping Giant Inn + private home hearths
-    origin: ours
-    marks_left: Shuttered glowing windows across all 12 occupied homes, tallow/oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, heavy snow cleared off thresholds.
-    story: Quietest, tightest season — fuel counts double, horses stay at the trough, and the village huddles indoors around stories and music to wait out the deep dark. Tagged ours pending Elder Scrolls calendar verification (New Life, Harvest's End, etc.).
+    origin: game
+    marks_left: Shuttered glowing windows across all 12 occupied homes, oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, trodden snow paths.
+    story: Date is Tamriel lore (RW-LORE-009); our poor-village keeping stays quiet and tight — fuel counts double, horses stay at the trough, and neighbours share warmth indoors around music and stories.
+  - name: First Planting · 7 First Seed
+    when: 7 First Seed (mill starts up this month)
+    where: Village Moot Green & sawmill bank
+    origin: game
+    marks_left: Fresh pine boughs tied to the North Gate & mill post, damp ash ring of a morning warming fire, sharpened saw wedges stacked clean, chalked dispute marks wiped off the plank.
+    story: Date is Tamriel lore (RW-LORE-009). The mill channel opens for spring sawing, and — following lore tradition — neighbours settle their quarrels on this day at the moot green.
+  - name: Mid Year · 16 Mid Year
+    when: 16 Mid Year (longest light)
+    where: Village Moot Green (river flat)
+    origin: game
+    marks_left: Blackened ring of a shared bonfire on flat turf, vine-maple branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
+    story: Date is Tamriel lore (RW-LORE-009). One night when every household pauses weeding and hay hauling for song, dried herbs and road news while the mountain valley glows late.
+  - name: Harvest's End · 27 Last Seed
+    when: 27 Last Seed (late harvest)
+    where: Sleeping Giant Inn porch & road fork
+    origin: game
+    marks_left: Benches carried outside the Inn, a bound grain sheaf hung over its door, and clay mugs left along the low stone wall.
+    story: "Date is Tamriel lore (RW-LORE-009) — taverns pour free drinks and visitors are invited in. Our poor-village version keeps it simple: ale on the porch, harvest bread and welcome to road travellers."
 
 songs:
   - title: Ballads of road, river & old Nords (Sven's repertoire)
@@ -202,22 +208,22 @@ songs:
 quarrels:
   - topic: Saw-turn & board-stack priority (including wartime soldiers' orders)
     between: Gerdur's mill vs local builders & new homes waiting on repair boards
-    settled_by: Gerdur (as mill owner, speaking with Alvor on ironwear/nails)
+    settled_by: Settled at First Planting (7 First Seed) on the moot green with Gerdur & Alvor (RW-LORE-009)
     origin: game
     mark: Chalk tallies and notched board ends stacked separately in ST-boards.
   - topic: Unlatched garden gates & stray animals in cabbage beds
     between: Neighbouring households sharing the NE and back-bench wattle loops
-    settled_by: Shared fence-line duty (whoever breaks or leaves open pays the repair days)
+    settled_by: Shared fence duty, finalized at First Planting (7 First Seed) on the moot green
     origin: real practice
     mark: Twisted willow latches and fresh-patched vertical stakes along weak corners.
   - topic: Forge sparks, firewood clearance & road-fork cart noise
     between: Alvor's smithy, nearby thatched homes (Sven's) & Inn guests
-    settled_by: Village elders around the Inn hearth or moot green (Alvor + Gerdur + Lucan)
+    settled_by: Village elders on the moot green at First Planting (7 First Seed) — Alvor, Gerdur & Lucan
     origin: ours
     mark: The 0.4 m stone spark kerb, water cask, and 16.8 m shifted firewood rack (FW-Alvor).
   - topic: Credit & delayed autumn grain orders
     between: Riverwood Trader (Lucan) vs cash-short households in a bad year
-    settled_by: Tally-stick debt records kept at the Trader's counter (no court bailiff in village)
+    settled_by: Settled at First Planting (7 First Seed) via tally sticks at the Trader's counter (RW-LORE-009)
     origin: ours
     mark: Notched tally sticks / slate hanging inside the Trader's double-door front entry.
 
@@ -240,7 +246,6 @@ carvings_and_marks:
     meaning: Humble folk-safety mark against spark, rot and winter bad luck.
 
 needs_sources:
-  - Verify primary northern-European rural sources for humble timber burial cairns (non-churchyard upland settlements) and wayside post-shrines.
-  - Verify historic midsummer / first-thaw / midwinter village bonfire & pine-bough customs (Scandinavia / northern Britain).
-  - Verify tally-stick credit and informal village elder dispute resolution before adding them to the claims ledger.
-  - Check Elder Scrolls calendar holidays (such as New Life and Harvest's End) before naming any game feast as canonical.
+  - Holiday dates come straight from Tamriel's calendar (RW-LORE-009); how a poor timber village keeps them is ours.
+  - Magic arrives only as Trader potions or a Whiterun healer (RW-REC-057, RW-LORE-008) — daily life runs on wood, water and hands.
+  - Historic northern parallels remain tagged real practice; invented customs stay tagged ours.

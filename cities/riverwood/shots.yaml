@@ -33,15 +33,15 @@ shots:
   - id: RW_S04_SleepingGiantCrossroad
     duration_s: 10
     purpose: "Inn + Trader anchoring the main crossroad stop between Helgen and Whiterun."
-    camera_subject: "Sleeping Giant Inn porch across from Riverwood Trader with lanterns & trade signs."
+    camera_subject: "Sleeping Giant Inn and Riverwood Trader together, seen from the pack yard to the west, with lanterns & trade signs."
     required_assets: ["NordicVillage longhouse & shop", "barrels/crates/benches", "hanging signs"]
     seasons: ["autumn", "winter"]
     approved: false
 
   - id: RW_S05_SawmillHydropower
     duration_s: 14
-    purpose: "Show how water could power the mill. Keep the wheel idle until the drive, water level and load are supported."
-    camera_subject: "Low riverside angle on idle waterwheel, sawn lumber stacks & river foam."
+    purpose: "Show why the mill needs a 610 m wooden channel: the river is too slow to turn the wheel. It runs March to May, so in autumn the wheel stands still."
+    camera_subject: "Still waterwheel in its stone pit, the dry wooden channel, sawn lumber stacks."
     required_assets: ["Lumber_Mill", "waterwheel and saw mechanism", "NordicVillage lumber/planks", "water plane/foam"]
     seasons: ["autumn"]
     approved: false

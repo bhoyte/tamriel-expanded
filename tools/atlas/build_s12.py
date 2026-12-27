@@ -248,10 +248,9 @@ def build() -> None:
         "plain_names": PLAIN_NAMES,
         "buildings": bldgs_out,
         "limits": [
-            "Every view is drawn far-to-near from measured building shapes: posts, decks, rails, steps, crossed horns and sloping ground.",
-            "Colours and surface textures come straight from S13's weathered palette (no bright blue shingles). Pale clay & limewash plaster covers four fire-shielded exterior walls (WK-stables front, NH-4 front, NH-2 back, ST-granary front).",
-            "Sizes, doors, beds, hearths and named furniture of the 7 known buildings come from the game; interior rooms are ours.",
-            "No characters appear on screen — life reads through beds, hearths, water casks, tools, sacks and workbenches.",
+            "Every plate draws measured posts, decks, rails, steps, crossed horns and sloping ground far-to-near.",
+            "Clay & limewash plaster covers the four radiant-heat walls; colours match S13's weathered palette.",
+            "Known building shells come from the game; interior room layouts are ours.",
         ],
     }
 

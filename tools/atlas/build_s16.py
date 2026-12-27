@@ -222,7 +222,7 @@ function renderVerdict(){
     <div class="vkpis">
       <div class="vkpi"><div class="v" style="color:var(--green)">${D.passed} / ${total}</div><div class="k">Checks agree</div></div>
       <div class="vkpi"><div class="v" style="color:${fails ? 'var(--coral)' : 'var(--green)'}">${fails}</div><div class="k">Disagreement${fails === 1 ? '' : 's'}</div></div>
-      <div class="vkpi"><div class="v" style="color:${D.stops_a_builder ? 'var(--coral)' : 'var(--green)'}">${D.stops_a_builder}</div><div class="k">Stop a builder</div></div>
+      <div class="vkpi"><div class="v" style="color:var(--gold)">${(D.challenge || []).length}</div><div class="k">Argue with us</div></div>
       <div class="vkpi"><div class="v" style="color:var(--cyan)">${Number(D.first_build?.years ?? 0).toFixed(1)} yr</div><div class="k">First-build wood (${fmtVal(D.first_build?.all_m3)} m³)</div></div>
     </div>
     <div class="v-note">${h(D.note)}</div>`;
@@ -319,7 +319,7 @@ function renderAnswered(){
   document.getElementById('answeredSection').innerHTML = `
     <div class="sec-head">
       <h2>What we worked out (${items.length})</h2>
-      <span class="sec-sub">Previously open questions settled by ground data and cited sources</span>
+      <span class="sec-sub">Calls settled by ground data, cited sources and village logic</span>
     </div>
     <div class="ans-grid">
       ${items.map(o => `<div class="ans-card">
@@ -333,20 +333,20 @@ function renderAnswered(){
     </div>`;
 }
 
-function renderOpen(){
-  const items = D.open || [];
+function renderChallenge(){
+  const items = D.challenge || [];
   document.getElementById('openSection').innerHTML = `
     <div class="sec-head">
-      <h2>What is still open (${items.length})</h2>
-      <span class="sec-sub">${D.stops_a_builder ? `${D.stops_a_builder} stop a builder` : 'None stop a builder — each has a plan meanwhile'}</span>
+      <h2>Argue with us (${items.length})</h2>
+      <span class="sec-sub">Our boldest calls — tell us where you&rsquo;d do it differently</span>
     </div>
     <div class="open-grid">
       ${items.map(o => `<div class="open-card">
         <div class="chk-top">
-          <h3>${h(o.what)}</h3>
-          <span class="badge ${o.stops ? 'b-fail' : 'b-pass'}">${o.stops ? 'Stops build' : 'Can build'}</span>
+          <h3>${h(o.ask)}</h3>
+          <span class="badge b-pass">Our call</span>
         </div>
-        <div class="build"><b>Meanwhile:</b> ${h(o.build)}</div>
+        <div class="build"><b>Our call:</b> ${h(o.ours)}</div>
       </div>`).join('')}
     </div>`;
 }
@@ -356,7 +356,7 @@ renderFailures();
 renderWood();
 renderGroups();
 renderAnswered();
-renderOpen();
+renderChallenge();
 </script>
 </body>
 </html>

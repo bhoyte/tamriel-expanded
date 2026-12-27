@@ -208,12 +208,12 @@ items:
 
   - id: S2-open-ordinary-sales
     name: Lumber sales before the war
-    job: Tests how much of the yearly loss lumber could have covered
-    why: The mill once sold lumber for houses and furniture, and our budget counts no sales. At prices from one castle's accounts, the spare boards might have earned almost nothing or covered the whole loss. The price decides it
-    basis: open
-    sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-040"]
-    question: What would a village mill like Riverwood's have earned from boards in an ordinary year?
-    next: Say openly that the loss is our estimate and leaves out lumber sales
+    job: "Sets our call: build homes first before selling boards to soldiers"
+    why: Our call puts the village's own homes ahead of wartime board sales, keeping money tight for about 11 years (RW-REC-038). Castle price parallels vary wildly, so we count zero steady lumber profit.
+    basis: design
+    sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-038", "RW-REC-040"]
+    question: Sell the boards to the soldiers, or build homes with them?
+    next: Carry homes-first through S9 and S16 as one of the sharpest village arguments
 
   - id: S2-forge-clear
     name: A safer roof for the forge
@@ -233,55 +233,54 @@ items:
 
   - id: S2-open-outside-employers
     name: Who hires Riverwood's workers?
-    job: Tests whether enough outside work exists
-    why: The five nearest farm areas would need about 83 days of reaping. Riverwood hopes to sell 411 days at harvest, which would take about 100 ha of farmland. The game map is far smaller than the real place would be, so the work could exist farther away. Winter work would need 135 to 405 ha of other people's forest
-    basis: open
-    sources: ["RW-HIST-075", "RW-REC-040", "cities/riverwood/livelihood.md", "engine/unknowns.py"]
-    question: Who would hire this many people, and how far would they have to travel?
-    next: S3 allows for workers staying away for days at a time
+    job: Fixes outside work on Whiterun's farms at harvest and road haulage year-round
+    why: Workers go to Whiterun's farms at harvest, then pack and cart along the road the rest of the year. The game map compresses farm sizes, so real work lives down the road beyond the bridge.
+    basis: design
+    sources: ["RW-HIST-075", "RW-REC-040", "cities/riverwood/livelihood.md"]
+    question: If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?
+    next: S3 keeps bridge and road departures clear for workers away days at a time
 
   - id: S2-open-thatch-supply
     name: Where does the thatch come from?
-    job: Finds a source for 2,504 m² of roofing over time
-    why: The game shows thatched roofs, but its plant list has no reeds. Keeping the roofs going would take 1.0 to 4.6 ha of reedbed a year. About 1.4 ha of the lake is shallow enough at our scale, so good reeds could just about do it. Straw from Whiterun's farms is the other choice
-    basis: open
-    sources: ["RW-GAME-020", "RW-GAME-017", "RW-HIST-067", "RW-HIST-068", "RW-HIST-076", "RW-REC-040", "engine/unknowns.py"]
-    question: Did the thatch come from lake reeds or from farm straw?
-    next: Keep the thatched roofs. S3 brings bundles in from the lake or the north
+    job: Places winter reed cutting at Lake Ilinalta (7 to 8 days a year)
+    why: The village cuts thatch reed at Lake Ilinalta in winter in 7 to 8 days (RW-REC-053). The reed bed is our call because Skyrim has no reed plants — keeping the known homes thatched while new homes get mill shingles.
+    basis: design
+    sources: ["RW-GAME-020", "RW-GAME-017", "RW-HIST-067", "RW-HIST-068", "RW-HIST-076", "RW-REC-040", "RW-REC-053"]
+    question: Riverwood has a sawmill — why keep the oldest homes thatched instead of switching every roof to shingles?
+    next: Keep the known thatched roofs and bring winter reed bundles up from Lake Ilinalta
 
-# What we are not sure about. Numbers in braces come from unknowns.json.
-# sure: likely, rough or open. ask: a question to put to viewers.
+# Our calls & prompts for viewers to argue with. Numbers in braces come from unknowns.json.
 unknowns:
   - title: "Should a forge have a thatched roof?"
     item: S2-forge-clear
     sure: likely
-    answer: "No. In the game Alvor's hearth burns right under thatch. We give his building shingles from the village mill, with plaster above the hearth. Hay and firewood stay {forge_clear} m away. Other homes keep their thatch."
-    limit: "London allowed shingles in 1212, but they still burn. The {forge_clear} m is a modern rule for welding sparks."
+    answer: "No. Alvor gets wood shingles from the mill with plaster above the hearth, and hay and firewood stay {forge_clear} m away. The other five known homes keep their thatch."
+    limit: "London allowed shingles in 1212, though sparks still matter."
     ask: "Keep Alvor's thatch because it is lore, or change it so he survives the night?"
   - title: "How much food spoils over winter?"
     item: S2-winter-spoilage
-    sure: rough
-    answer: "In a normal year, {grain} days of grain and {hay} days of hay out of {held}. The {reserve}-day reserve covers it. One bad grain store could lose {unlucky} days and use up the reserve."
-    limit: "The figures come from modern farms. We have none for vegetables or dairy."
+    sure: likely
+    answer: "We split grain across raised piers, a cool cellar and a reserve crib so one bad store never wipes out the {reserve}-day buffer (normal loss: {grain} d grain, {hay} d hay out of {held})."
+    limit: "One spoiled bin could still take {unlucky} days of grain."
     ask: "Would you keep all the grain in one good store or split it between homes?"
   - title: "Where does the thatch come from?"
     item: S2-open-thatch-supply
-    sure: rough
-    answer: "Good lake reeds could just about do it: {reed_cut} ha cut a year, with about {shallow} ha of shallows at our scale. Farm straw is the other choice. Shingles would need only about {shingle} m³ of logs a year."
-    limit: "The game has no reed plants. The shingle figure is our own trial."
-    ask: "Riverwood has a sawmill. Why do you think its homes are thatched?"
+    sure: likely
+    answer: "Lake Ilinalta reed cut in winter (7–8 d/yr; {reed_cut} ha of {shallow} ha shallows). The reed bed is our call since the game has no reed; new homes take mill shingles instead."
+    limit: "Reeds beat buying straw from Whiterun on a tight budget."
+    ask: "Riverwood has a sawmill. Why do you think its oldest homes are thatched?"
   - title: "Who hires Riverwood's workers?"
     item: S2-open-outside-employers
-    sure: open
-    answer: "Not the nearest farms alone. They need about {near} days of reaping, and the village hopes to sell {harvest}. That would take about {farmland} ha of farmland."
-    limit: "The game shrinks its farms, so we cannot tell how much land really lies around Whiterun."
-    ask: "If you lived here, where would you go to find work?"
-  - title: "What did lumber earn before the war?"
+    sure: likely
+    answer: "Whiterun's farms at harvest ({harvest} d across ~{farmland} ha of real farmland beyond the shrunk game map), then packing and carting on the road the rest of the year."
+    limit: "Workers stay away for days at a time."
+    ask: "If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?"
+  - title: "Sell boards to the soldiers, or build homes?"
     item: S2-open-ordinary-sales
-    sure: open
-    answer: "Anything from almost nothing to the whole yearly loss of {loss}d. Poplar prices would earn about {poplar}d, and imported wainscot prices about {wainscot}d."
-    limit: "The prices come from one English castle, and we assume its boards were the size of ours."
-    ask: "Is Riverwood a poor village, or have we missed its best trade?"
+    sure: likely
+    answer: "Homes first, keeping money tight for 11 years. We count no steady wartime profit rather than inventing a rich patron."
+    limit: "Castle prices swing from almost nothing to the full {loss}d gap."
+    ask: "Sell the boards to the soldiers, or build homes with them?"
 
 # Structured job ground requirements (S2 Tab 3 — integrates S1 winter sun & flood margins)
 job_needs:
@@ -331,7 +330,7 @@ job_needs:
     sun_s1: "Cool shady slope acceptable for mound burning"
     flood_s1: "Well above river flood reaches"
     access: "Pack/skid track to forge charcoal store (7.9 m³/yr)"
-    hazard: "Heavy smoke, embers, carbon monoxide — outside the village (wind is still open on S1)"
+    hazard: "Heavy smoke, embers, carbon monoxide — outside the village (morning breeze drains northeast, RW-REC-056)"
     open_flag: false
   - job: Kitchen gardens & hand-grinding
     space: "0.307 ha candidate gardens + porch/yard hand-quern corners"

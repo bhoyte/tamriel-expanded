@@ -751,7 +751,7 @@ __SHARED_CSS__
           <button class="btab" data-btab="sections">2 &middot; Street Sections (A–C)</button>
           <button class="btab" data-btab="storage">3 &middot; Where Everything Is Kept</button>
           <button class="btab" data-btab="options">4 &middot; Options A / B / C &amp; Changes</button>
-          <button class="btab" data-btab="unsure">5 &middot; Not Sure Yet</button>
+          <button class="btab" data-btab="unsure">5 &middot; Argue With Us</button>
           <button class="btab" data-btab="questions">6 &middot; 7 Questions &amp; S5</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
@@ -1296,17 +1296,16 @@ function renderOptions() {
 }
 
 function renderUnsure() {
-  const sure = { likely: ['calculated', 'Fairly sure'], rough: ['source', 'Rough idea'], open: ['open', 'Still open'] };
-  const chip = k => sure[k] || ['source', String(k || 'Note')];
+  const sure = { likely: ['calculated', 'Our call'], rough: ['design', 'Our call'], open: ['design', 'Our call'] };
+  const chip = k => sure[k] || ['design', 'Our call'];
   document.getElementById('btab-unsure').innerHTML = `
-    <div class="sect-title">What We Are Not Sure About — Discussion Prompts for Viewers</div>
+    <div class="sect-title">Argue With Us — Our Calls &amp; Questions for Viewers</div>
     <div class="cue-grid">${D.unknowns.map(u => `
       <div class="cue" data-id="${u.item}">
         <span class="bchip b-${chip(u.sure)[0]}" style="float:right">${chip(u.sure)[1]}</span>
         <h4>${u.title}</h4>
-        <div style="color:#e6eef5;margin-bottom:3px">${u.answer}</div>
-        <div style="color:#9eb3c4;margin-bottom:3px"><b>Limit:</b> ${u.limit}</div>
-        <div style="color:var(--gold)"><b>Ask viewers:</b> ${u.ask}</div>
+        <div style="color:#e6eef5;margin-bottom:3px"><b>Our call:</b> ${u.answer}</div>
+        <div style="color:var(--gold)"><b>Argue with us:</b> ${u.ask}</div>
       </div>`).join('')}</div>`;
   document.querySelectorAll('#btab-unsure .cue').forEach(c => c.onclick = () => selectItem(c.dataset.id, true));
 }
@@ -1586,7 +1585,6 @@ function selectItem(id, doZoom = true) {
         <div><b>Facing:</b> ${b.facing}</div>
         <div><b>Water walk:</b> ${b.water_txt}</div>
         <div><b>Keeps clear:</b> ${b.keeps_clear}</div>
-        <div><b>Not sure:</b> ${b.dont_know}</div>
         <div style="margin-top:3px"><b>Nearest plots:</b> ${nns}</div>
       </div>`;
   }

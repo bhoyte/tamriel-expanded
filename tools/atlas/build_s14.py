@@ -158,10 +158,9 @@ def build() -> None:
         "totals": g.get("totals", {}),
         "problems": [_clean_prose(p) for p in (g.get("problems") or [])],
         "limits": [
-            "Every 0.5 m pixel carries one of 21 real ground surfaces (zero empty grey background).",
-            "Game tree locations stay strictly local in this offline HTML sheet — never committed to tracked YAML.",
-            "Soil quality of the new gardens has not been tested; trees are toggleable so beds & paths show cleanly.",
-            "No characters appear on screen — ground wear, chopping blocks, tubs, targets and clamps show the life.",
+            "Every 0.5 m pixel carries one of 21 real ground surfaces (zero grey fill).",
+            "Game tree locations stay strictly offline in this HTML sheet.",
+            "No people on screen — ground wear, chopping blocks, tubs, targets and clamps show the life.",
         ],
     }
 

@@ -854,15 +854,11 @@ items:
   at_m:
   - 790.0
   - -1515.0
-  question: How deep are the soil and bedrock, what storms actually hit Riverwood, and can the village quarry and lay stone for the bases and
-    channels?
+  question: Would you quarry hillside rock for deeper channels, or gather river stone and keep digging light?
   job: Total village digging is 440.5 m³ (147 days) for buildings/pads/T5/ramp plus 438 m³ (146 days) for the five proposed channels, plus 220.9
-    m³ of base stone — excluding bridge ramps, channel stone lining, masonry labour, crossings, privy pits, garden soil and optional hollow cuts.
-  why: 'All sections sit on a 0.5 m grid drawn from a 4.2 m survey, so narrow shoulders and ditches are designed shapes, not surveyed detail.
-    Source checks on the trials: 16.7% (6 to 1) follows Kansas State''s general livestock guidance (not horses on wet cobbles); 0.20 m clears
-    the 150 mm dry-sill rule (check floor underside in S7); 3 m³/day by hand is optimistic for soft soil; and 0.04 roughness is conservative for
-    stone channels. In the 50 mm/h trial storm, only the North channel overflows; Stables and West run full to the brim.'
-  basis: open
+    m³ of base stone — plus 213 m³ of river stone filling the 30 mill-channel log footings.
+  why: 'Our soil call: half a metre to a metre of dark soil over river gravel on the bench, thin over rock on the slopes. Stone comes from the river and the foot of the slope. All sections sit on a 0.5 m grid drawn from a 4.2 m survey; 16.7% ramp slope follows general livestock guidance, 0.20 m clears the 150 mm dry-sill rule, and only the North channel overflows in the 50 mm/h trial storm.'
+  basis: design
   sources:
   - RW-HIST-015
   - RW-HIST-020

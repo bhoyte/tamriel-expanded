@@ -38,7 +38,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 
-Models first, then one assembled village, then the handover to Unreal. The plan for it gets written when stage 1 is done.
+The [build plan](build_plan.md) is written and waits for the user's yes. It starts with one finished house.
 
 ## How we work
 

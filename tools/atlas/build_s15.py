@@ -170,10 +170,9 @@ def build() -> None:
         "need": views_yaml.get("need", {}),
         "problems": problems_out,
         "limits": [
-            "Every picture is flat and calculated directly from sheets S4 through S14 — no 3D program is involved.",
-            "Light, haze and plants between measured trees are drawn by rule, not measured on site.",
-            "A 610 m wooden mill channel feeds the wheel from March to May (170 L/s vs 110 L/s needed); the wheel stands still in the autumn shot.",
-            "Snow depth and river freezing are trials until sources settle them.",
+            "Every shot is drawn flat from sheets S4–S14 — zero 3D tools yet.",
+            "Smoke follows the valley breeze (northeast on still mornings, up-valley on warm afternoons).",
+            "A 610 m channel drives the wheel Mar–May (170 vs 110 L/s); it stands still in autumn.",
         ],
     }
 

@@ -219,11 +219,9 @@ def build() -> None:
         "questions": q_list,
         "claims": used_claims,
         "limits": [
-            "Part sizes come from mesh bounding boxes without opening Unreal — boxes do not show ridge curves, wear or textures.",
-            "Roof tile in the village pack is clay/slate tile, not split pine. Do not substitute it silently for wood shingles.",
-            "Street sightlines omit trees, fences, rocks and smoke, so real eye-height views will be narrower.",
-            "Rule R6 (sagging ridge silhouette & Lumber_Mill wheel fit) stays open until visually inspected inside Unreal.",
-            "Dry-sill clearance must be verified against the underside of floor joists (≥150 mm above grade) during placement.",
+            "Kit mesh curves and wear get their visual check in Stage 2 (starting with Sven's house).",
+            "Village pack tile is clay/slate, not split pine — keep wood shingles on new roofs.",
+            "Floor sills sit ≥150 mm above grade during placement.",
         ],
     }
 

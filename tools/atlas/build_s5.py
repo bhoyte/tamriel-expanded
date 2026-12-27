@@ -373,7 +373,7 @@ __SHARED_CSS__
           <button class="btab" data-btab="protect">3 &middot; What Needs Protecting</button>
           <button class="btab" data-btab="watch">4 &middot; Trouble Coming &amp; Fire</button>
           <button class="btab" data-btab="options">5 &middot; Options A / B / C &amp; Changes</button>
-          <button class="btab" data-btab="questions">6 &middot; 7 Questions &amp; Unsure</button>
+          <button class="btab" data-btab="questions">6 &middot; Questions &amp; Argue With Us</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
       </div>
@@ -960,19 +960,20 @@ function renderQuestionsTab() {
     <td>${q.answer}</td>
     <td>${q.items.map(id => `<span class="link-chip" data-id="${id}">${id}</span>`).join('')}</td>
   </tr>`).join('');
-  const sure = { likely: ['calculated', 'Fairly sure'], open: ['open', 'Still open'] };
+  const sure = { likely: ['calculated', 'Our call'], rough: ['design', 'Our call'], open: ['design', 'Our call'] };
+  const chip = k => sure[k] || ['design', 'Our call'];
   const cueHtml = D.unknowns.map(u => `
     <div class="cue" data-id="${u.item}">
-      <span class="bchip b-${sure[u.sure][0]}" style="float:right">${sure[u.sure][1]}</span>
+      <span class="bchip b-${chip(u.sure)[0]}" style="float:right">${chip(u.sure)[1]}</span>
       <h4>${u.title}</h4>
-      <div style="color:#e6eef5;margin-bottom:2px">${u.answer}</div>
-      <div style="color:var(--gold)"><b>Ask viewers:</b> ${u.ask}</div>
+      <div style="color:#e6eef5;margin-bottom:2px"><b>Our call:</b> ${u.answer}</div>
+      <div style="color:var(--gold)"><b>Argue with us:</b> ${u.ask}</div>
     </div>`).join('');
   const unrealHtml = D.ready_for_unreal.map(t => `<li>${t}</li>`).join('');
   document.getElementById('btab-questions').innerHTML = `
     <div class="sect-title">Sheet S5 Seven Questions</div>
     <table style="margin-bottom:8px"><thead><tr><th>Question</th><th>State</th><th>Answer</th><th>Items</th></tr></thead><tbody>${qRows}</tbody></table>
-    <div class="sect-title">What We Are Not Sure About — Viewer Prompts</div>
+    <div class="sect-title">Argue With Us — Viewer Prompts</div>
     <div class="cue-grid">${cueHtml}</div>
     <div class="card" style="margin-top:8px"><div class="sect-title">Handover Readiness for Unreal</div><ul class="fire-list">${unrealHtml}</ul></div>`;
   document.querySelectorAll('#btab-questions .link-chip, #btab-questions .cue').forEach(n => n.onclick = () => selectItem(n.dataset.id, true, true));

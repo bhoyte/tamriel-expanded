@@ -180,7 +180,7 @@ def build() -> None:
             "cost": _clean_prose(ans.get("cost")),
             "move": _clean_prose(ans.get("move")),
             "shows": _clean_prose(ans.get("shows")),
-            "unsure": _clean_prose(ans.get("unsure")),
+            "argue": _clean_prose(ans.get("argue") or ans.get("unsure")),
             "sources": ans.get("sources") or [],
             "is_open": str(ans.get("where", "")).strip().lower() == "open",
         })
@@ -284,10 +284,9 @@ def build() -> None:
         ],
         "claims": used_claims,
         "limits": [
-            "Every rate (dung, ash, slops, fire runs, snow) is a trial pending primary-source village-practice review.",
-            "River water takes minutes to arrive: every home relies on its own 200 L cask first.",
-            "No characters appear on screen — services read through casks, docks, heaps, privies and trodden paths.",
-            "Sickness and birth care (SV-sick) relies on home nursing, NH-3's eldest, Trader potions and Whiterun; lamp fat and sick-day slack remain tight.",
+            "No people appear on screen — services read through casks, heaps, privies and paths.",
+            "Every home leans on its own 200 L cask first while river water runs arrive.",
+            "Magic arrives only as Trader potions or a Whiterun healer (RW-REC-057).",
         ],
     }
 
@@ -720,7 +719,7 @@ function renderDetail(){
       ${a.cost ? `<div class="meta-box"><b>Cost:</b> ${h(a.cost)}</div>` : ''}
       ${a.move ? `<div class="meta-box" style="border-left:3px solid var(--green)"><b>Move:</b> ${h(a.move)}</div>` : ''}
       ${a.shows ? `<div class="meta-box" style="border-left:3px solid var(--cyan)"><b>Visible mark (no people):</b> ${h(a.shows)}</div>` : ''}
-      ${a.unsure ? `<div class="meta-box" style="border-left:3px solid var(--amber)"><b>Unsure:</b> ${h(a.unsure)}</div>` : ''}`;
+      ${a.argue ? `<div class="meta-box" style="border-left:3px solid var(--amber)"><b>Argue with us:</b> ${h(a.argue)}</div>` : ''}`;
   } else {
     const sh = D.shapes.find(x => x.id === selId);
     const fb = D.fire.buildings.find(x => x.id === selId);
@@ -744,8 +743,8 @@ function renderTabs(){
   document.getElementById('btab-fire').innerHTML = `<div class="two-col" style="margin-bottom:8px"><div class="meta-box"><b>Closest burnable pairs:</b> ${f.close_and_both_burn.map(p=>`${h(p.a)} ↔ ${h(p.b)} (<b>${p.gap_m} m</b>)`).join(' · ')}</div><div class="meta-box" style="border-left:3px solid var(--green)"><b>Chain reality:</b> River water arrives in <b>${f.fw_min}–${f.fw_max} min</b>; chains need <b>${f.chain_min}–${f.chain_max} people</b> for every home except Alvor's (${f.alv_chain}). Ladders/hooks move from ST-boards to the <b>Trader's end wall</b>.</div></div><table><thead><tr><th>Building</th><th>Ignites</th><th class="num-r">River m</th><th class="num-r">Climb m</th><th class="num-r">Steep</th><th class="num-r">Chain</th><th class="num-r">Night L/min</th><th class="num-r">Harvest</th><th class="num-r">1st water</th></tr></thead><tbody>${f.buildings.map(b => `<tr style="cursor:pointer" onclick="selectBuilding('${b.id.replace(/'/g,"\\'")}')"><td><b>${h(b.id)}</b></td><td>${b.burns_easily?'<span class="l-chip l-fire">Easy</span>':'<span class="l-chip l-daily">Harder</span>'}</td><td class="num-r">${b.length_m}</td><td class="num-r">${b.climb_m}</td><td class="num-r">${b.steepest_pct}%</td><td class="num-r">${b.line_would_take}</td><td class="num-r">${b.night.litres_a_minute}</td><td class="num-r">${b.harvest_day.litres_a_minute}</td><td class="num-r">${b.night.first_water_min} min</td></tr>`).join('')}</tbody></table>`;
   const dg = D.dung, ash = D.ash, pb = D.privy.blocks;
   document.getElementById('btab-waste').innerHTML = `<div class="two-col" style="margin-bottom:8px"><div class="meta-box"><b>Dung (${dg.rotted_t} t rotted from ${dg.fresh_t} t fresh):</b><div class="big-bar"><div class="big-seg" style="width:${(dg.fenced_beds_take_t/dg.rotted_t*100).toFixed(1)}%;background:#56c48a">${dg.fenced_beds_take_t}t</div><div class="big-seg" style="width:${((dg.all_garden_would_take_t-dg.fenced_beds_take_t)/dg.rotted_t*100).toFixed(1)}%;background:#5cc8d7">Beds</div><div class="big-seg" style="width:${((dg.rotted_t-dg.all_garden_would_take_t)/dg.rotted_t*100).toFixed(1)}%;background:#e29a4b">${dg.left_over_t}t left</div></div>Clamp holds <b>${dg.clamp_holds_months} mo</b> · Pack string returns <b>${dg.pack_string_goes_home_empty_t} t empty</b>.</div><div class="meta-box"><b>Privies (${D.privy.pit_m.join('×')} m pits):</b> East fills in <b>${pb['WK-privies'].fills_in_years} yr</b> (${pb['WK-privies'].users_a_stall}/stall) · South in <b>${pb['WK-privies-south'].fills_in_years} yr</b> (${pb['WK-privies-south'].users_a_stall}/stall). Ash: <b>${ash.kg_year[0]}–${ash.kg_year[1]} kg/yr</b> (${ash.privy_cover_needs_m3} m³ cover needed).</div></div><table><thead><tr><th>Home</th><th>Privy block</th><th class="num-r">Walk m</th><th class="num-r">Climb m</th><th class="num-r">Steep</th></tr></thead><tbody>${Object.entries(D.privy.homes).map(([id,ph]) => `<tr style="cursor:pointer" onclick="selectBuilding('${id.replace(/'/g,"\\'")}')"><td><b>${h(id)}</b></td><td>${h(ph.block)}</td><td class="num-r">${ph.length_m}</td><td class="num-r">${ph.climb_m}</td><td class="num-r">${ph.steepest_pct}%</td></tr>`).join('')}</tbody></table>`;
-  const sn = D.snow, opens = D.answers.filter(a => a.unsure || a.is_open);
-  document.getElementById('btab-snow').innerHTML = `<div class="two-col"><div class="meta-box"><b>Snow (${sn.fresh_m*100} cm fall · ${fmt0(sn.ways_m)} m paths):</b><div class="big-bar"><div class="big-seg" style="width:${(sn.treading_hours/sn.clearing_hours*100).toFixed(1)}%;background:#56c48a"></div><div class="big-seg" style="width:${(100-sn.treading_hours/sn.clearing_hours*100).toFixed(1)}%;background:#26394c;color:#dbeafe">${sn.clearing_hours} h shovel vs ${sn.treading_hours} h tread</div></div><b>Food making:</b> ${D.food_spots.map(s=>`${h(s.id)} (${h(s.note)})`).join(' · ')} · Flat bread on every home hearth.</div><div class="meta-box" style="border-left:3px solid var(--amber)"><b>Open &amp; unsure (${opens.length} · plus ${D.not_housed} unhoused):</b><ul style="padding-left:14px;margin-top:4px">${opens.map(a=>`<li><b>${h(a.id)}:</b> ${h(a.unsure||a.answer)}</li>`).join('')}</ul></div></div>`;
+  const sn = D.snow, opens = D.answers.filter(a => a.argue);
+  document.getElementById('btab-snow').innerHTML = `<div class="two-col"><div class="meta-box"><b>Snow (${sn.fresh_m*100} cm fall · ${fmt0(sn.ways_m)} m paths):</b><div class="big-bar"><div class="big-seg" style="width:${(sn.treading_hours/sn.clearing_hours*100).toFixed(1)}%;background:#56c48a"></div><div class="big-seg" style="width:${(100-sn.treading_hours/sn.clearing_hours*100).toFixed(1)}%;background:#26394c;color:#dbeafe">${sn.clearing_hours} h shovel vs ${sn.treading_hours} h tread</div></div><b>Food making:</b> ${D.food_spots.map(s=>`${h(s.id)} (${h(s.note)})`).join(' · ')} · Flat bread on every home hearth.</div><div class="meta-box" style="border-left:3px solid var(--amber)"><b>Argue with us (${opens.length}):</b><ul style="padding-left:14px;margin-top:4px">${opens.map(a=>`<li><b>${h(a.id)}:</b> ${h(a.argue)}</li>`).join('')}</ul></div></div>`;
 }
 
 function switchBTab(t){

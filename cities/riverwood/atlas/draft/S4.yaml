@@ -1190,14 +1190,13 @@ items:
   sources: [RW-GAME-017, RW-GAME-021, RW-REC-039, RW-REC-041, RW-REC-043]
   next: Surface each major change openly as a talking point in Episode 1.
 - id: S4-open-rockfall
-  name: Rockfall frequency on the bench (pines kept)
-  job: Notes that rocks can reach the whole bench, so slope pines stay unfelled; only frequency stays open
-  why: By the usual runout rule of thumb (RW-REC-051, RW-HIST-102, RW-HIST-103), falling cliff rock can reach the entire
-    3.0 ha village bench. The pines on the slope behind stay unfelled as a protection belt (the kept wood, S11); how often rocks fall stays open.
-  basis: open
+  name: Rockfall pace & kept wood pines
+  job: Sets spring stone pace and protects the slope pines behind the bench
+  why: Fist-sized stones fall most springs and a barrel-sized block reaches the bench about once a generation (RW-REC-055). The kept wood stays unfelled to slow them (RW-REC-051, RW-HIST-101, RW-HIST-102, RW-HIST-103), with one old mossy block left at its foot.
+  basis: design
   at_m: [740.0, -1590.0]
-  sources: [RW-REC-051, RW-HIST-101, RW-HIST-102, RW-HIST-103]
-  question: How often do cliff rocks actually fall onto the rear bench behind Gerdur's, Faendal's and NH-6?
+  sources: [RW-REC-051, RW-REC-055, RW-HIST-101, RW-HIST-102, RW-HIST-103]
+  question: Would you live under this cliff if the pines above you were never cut?
   next: Keep the slope pines unfelled (the kept wood, S11); no relocation stops building.
 - id: S4-open-plot-evidence
   name: Radiant heat fire-gap check & four plastered walls
@@ -1222,15 +1221,13 @@ items:
   sources: [RW-REC-045, RW-GAME-017, RW-GAME-020, RW-HIST-077]
   next: Show one roof half finished in Episode 1, with the shingles stacked beside it.
 - id: S4-open-post-infill-walks
-  name: 'Remaining gaps: gardens (~2,360 m²), tree shade & wind'
-  job: Summarizes what engine.infill checked and what stays open after placing all 41 shapes
-  why: 'engine.infill tests walking, doors, tight spots and building-on-building sun with all 41 shapes standing (including
-    12 wood racks, 2nd privy, cellar and back garden). Still open: ~2,360 m² (0.236 ha) of S2''s 0.307 ha kitchen
-    gardens are NOT placed yet, tree/cloud shade is excluded, and prevailing wind direction stays open from S1.'
-  basis: open
+  name: 'Gardens (2,512 m²) & gorge wind'
+  job: Records the full S14 garden placement and daily valley wind direction
+  why: S14 places 2,512 m² of new garden beds against 2,389 m² needed across the free gentle ground. On still nights and mornings cold air drains northeast down the gorge; warm afternoons blow back up the valley (RW-REC-056).
+  basis: design
   at_m: [725.6, -1491.5]
-  sources: [pipeline/cities/riverwood/atlas/data/infill.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  question: Should S4 place the remaining ~0.236 ha of kitchen gardens on the free ~1.9 ha gentle ground, or keep
+  sources: [RW-REC-056, pipeline/cities/riverwood/atlas/data/infill.json, pipeline/cities/riverwood/atlas/data/plots.json]
+  question: Keep gardens woven inside the village bench, or move bigger plots out toward the flat bend?
     them as off-sheet allotments?
   next: Place the remaining gardens and settle the T5 widening before Unreal builds here.
 options:
@@ -1508,42 +1505,33 @@ changes_from_game:
   game: 42–45° sagging thatch on 5 homes; shingles on Mill
   s4: 48–50° split-pine shingles on NH-1–NH-6
   why: The village has a sawmill and no local straw or reeds in the game data. New roofs look newer, and shingles catch fire less easily than thatch (RW-REC-045, RW-HIST-077).
-limits: ['Survey heights are 1.33 m apart, so ground falls and plinth heights carry roughly ±1.3 m uncertainty.',
-  'Winter sun assumes 45° north with zero trees and zero clouds (corrected counts: NH-1 45, NH-2 23, NH-3 0, NH-4
-    0, NH-5 53, NH-6 69 open / 75 with buildings).', 'engine.infill tests all 41 drawn shapes (including 12 wood racks,
-    2nd privy, cellar and back garden); house perimeter fences are visual context only.', 'By the usual rule of thumb (RW-REC-051), cliff rocks can reach the whole 3.0 ha bench, so slope pines stay unfelled (the kept wood, S11); how often rocks fall stays open.', 'S14 now places 2,512 m² of new garden beds against 2,389 m² needed; prevailing wind direction stays open from S1.', 'Radiant heat check (RW-REC-050, RW-HIST-100) shields four walls in clay & limewash plaster (WK-stables front, NH-4 front, NH-2 back, ST-granary front); windborne sparks remain outside that math.']
+limits: ['Survey heights are 1.33 m apart (±1.3 m on ground falls and plinths).', 'Radiant heat shields four walls in clay & limewash plaster (RW-REC-050); windborne sparks remain outside that math.', 'S14 places all 2,512 m² of new garden beds against 2,389 m² needed.']
 unknowns:
-- title: How often do rocks fall onto the rear bench?
+- title: Would you live under this cliff?
   item: S4-open-rockfall
-  sure: open
-  answer: By the usual runout rule of thumb, cliff rock can reach the whole 3.0 ha bench (RW-REC-051), so the village keeps the steep slope pines unfelled (the kept wood, S11). How often rocks fall stays open.
-  limit: No historical record or cliff-joint survey establishes rockfall frequency.
-  ask: Keep the standing pines behind Gerdur's, Faendal's and NH-6 as a permanent protection belt.
+  sure: likely
+  answer: They do, and they never cut the pines above them. Small stones come most springs and a barrel-sized block once a generation (RW-REC-055); one old mossy block sits at the foot of the kept wood.
+  ask: Would you live under this cliff, or move the back row of homes closer to the road?
 - title: Should any home stand on the sunny island?
   item: S4-ST-boards
   sure: likely
-  answer: No homes or waste go on the island — H1–H4 sit beside the island bucket spot and walkways
-    cut at +4 m. Only the sawmill and sunlit board shed (ST-boards) stand there.
-  limit: Island plots H1–H4 get 3.5–3.8 h midwinter sun (0 dark d/yr), far sunnier than the dark rear bench.
-  ask: Keep the island purely for the mill and clean water, or risk putting one sunny cottage beside it?
-- title: Radiant heat between buildings (four plastered walls)
+  answer: No homes or waste go on the island — H1–H4 sit beside the island bucket spot and walkways flood at +4 m. Only the sawmill and sunlit board shed stand there.
+  ask: Keep the island purely for the mill and clean water, or risk one sunny cottage beside it?
+- title: Plaster the four walls, or move the buildings?
   item: S4-open-plot-evidence
   sure: likely
-  answer: 5.8 m was plot-to-plot including porches; the walls stand 11.1 m apart. By radiant heat alone (RW-REC-050, RW-HIST-100), no home lights another, except the burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front), and the burning Trader reaches ST-granary (front). Each wears clay & limewash plaster.
-  limit: Covers radiant heat only — windborne burning thatch sparks can carry farther than heat.
-  ask: Show lime plaster on those four exterior walls and note spark risk plainly.
-- title: Widen T5 water choke & place remaining gardens?
+  answer: Plaster. The Inn was there first, and walls stand 11.1 m apart (5.8 m was plot-to-plot). Four walls get clay and limewash against radiant heat (RW-REC-050, RW-HIST-100).
+  ask: The Inn could set three neighbours alight — plaster the walls, or move the buildings?
+- title: Cut a passing bay at T5?
   item: S4-t5-water-cut
-  sure: open
-  answer: T5 carries ~92 water trips/day through 3.3 m clear ground, and ~2,360 m² (0.236 ha) of S2's kitchen gardens
-    remain unplaced outside YD-gardens + YD-gardens-back (710 m²).
-  limit: All 6 new homes walk 5.5–8.1 min to drinking water (over the 5 min guide).
-  ask: Cut a 1–1.5 m shoulder bay at T5, and keep extra gardens as off-village allotments?
+  sure: likely
+  answer: Yes — shave a 1–1.5 m shoulder bay at T5 for the 92 daily water passes through 3.3 m clear ground, and keep the remaining 2,512 m² of gardens placed by S14.
+  ask: Widen T5 into a gentle passing bay, or leave the village narrow as the game drew it?
 asks_for_s5: ['Decide what actually needs protecting now that all 12 homes, stables, hay barn, separated granary/cellar/reserve
     crib and 2 privy blocks are placed on S4.', 'Test whether the three game gates (south, north, east) close real
     gaps between steep cliffs and river without blocking YD-log-bank, YD-horse-bank (R19) or KC-1–KC-6.', 'Check whether
     the south-road neck (T2, ~2.8 m) or bridge ramp (P8, 4.5 m) offers a simpler control point than long timber walls.',
   'Review privacy and screening around WK-privies, WK-privies-south, YD-manure and ST-hay-barn without closing river
-    sightlines (prevailing wind still open).', 'Confirm fire-fighting access around Alvor''s 11 m hearth ring, ST-hay-barn
+    sightlines (morning breeze drains northeast down the gorge, RW-REC-056).', 'Confirm fire-fighting access around Alvor''s 11 m hearth ring, ST-hay-barn
     (121.5 m away), the 5 thatched known homes (especially the Inn, 5.8 m from NH-4). The six new homes, Alvor''s and the Sawmill wear shingles.', 'Mark T5 (92 water trips/day, 3.3 m clear) for a small widening cut or passing bay,
     and keep S5 timber honest against the 310.5 m³ forest ceiling.']

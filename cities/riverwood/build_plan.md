@@ -1,102 +1,105 @@
-# Building Riverwood in Unreal
+# Building Riverwood in 3D
 
-**Status, 27 December 2026: parked by the user. Nothing here gets built.** Every layer is finished in 2D first, following [layers.md](layers.md), and no 3D work starts in any program before that. This plan gets rewritten afterwards. The [atlas sheets](atlas/README.md) say what goes where. This page says in what order it gets built, how each step is checked and what the user sees.
+**Status, 27 December 2026: a plan on paper. Nothing gets modelled or built, in Unreal, Blender or anything else, until the user has read this and said go.** The 2D is finished: 16 [atlas sheets](atlas/README.md), 24 of 24 cross-checks agreeing. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
 
-**The rule for every choice:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the small calls with that rule and reports them (user, 27 December 2026).
+**How choices get made:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the calls and reports them. Where nobody can know, we choose what makes sense for the place and invite people to argue.
 
-**The limit:** build what the seven [shots](shots.yaml) can see, and no more.
+**Two rules for the whole stage**
+1. **No design work in 3D.** If a model needs an answer the sheets don't have, the answer goes on the sheet first.
+2. **Build what the seven shots can see, and no more.** Rooms get built only where a camera looks through a door or a lit window.
 
 ## Order of work
 
-| Step | What gets built | Done when |
-| --- | --- | --- |
-| 0. Keep the old | A copy of today's level, `L_Riverwood_RoughStudy`, before anything changes | The copy opens |
-| 1. Ground | The southern cart road and its digging come out, so the game's ground and pack trail return. The street and east branch lose their digging too. Then S6 goes in: 12 house floors, the stable and pack yard pads, the horse ramp, the water path and five rain channels | Heights match `finished_16bit.png`, rain still runs clear of the floors, and S5's cart test still finds one way in |
-| 2. Grey village | All 41 building, yard and store shapes at true size in plain grey, with S5's 14 lines and the seven cameras | Every shape sits where S4 and S5 put it. **The user sees all seven shots** |
-| 3. One finished house | Sven's house, from stone base to thatch, in its yard | It reads as Riverwood at eye height. **The user sees it** |
-| 4. The landmarks | Inn, Trader, Alvor's forge, sawmill, Gerdur's and Faendal's | Each matches its S4 card |
-| 5. The rest of the village | Six new homes, then stores, stables, wood racks and privies | Doors, paths and water trips stay open |
-| 6. Edges | Three gate frames, the cart bar, fences, pens, screens, rails and the forge's stone kerb | Each opening is as wide as S5 says |
-| 7. Life and light | Trees, smoke, lanterns, tools and firewood, then autumn and winter light | **The user sees all seven finished shots** |
+| Step | What happens | Where it comes from | Done when |
+| --- | --- | --- | --- |
+| 0. Keep the old | Copy today's level to `L_Riverwood_RoughStudy`. Photograph the building parts we own, in Unreal, in S13's light | S7, S13 | The copy opens, and each of S7's 382 parts is marked use, repaint or skip |
+| 1. One finished house | Sven's house, stone base to thatch, in its own yard with its woodpile, path and lit window | S12, S13, S14 | It reads as Riverwood at eye height. **The user sees it** |
+| 2. Ground and water | The shaped ground, river, five rain channels, wheel pit and mill channel, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and only one way in suits a cart |
+| 3. Grey village | All 22 buildings, the racks, fences and gates in plain grey on that ground, with the seven cameras | S4, S5, S12, S15 | Each camera matches its S15 drawing. **The user sees all seven** |
+| 4. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and channel, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
+| 5. The rest | Six new homes, then stores, stables, barn and privies | S9, S12 | Every door, path and water trip stays open |
+| 6. Edges | Three gate frames, cart bar, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
+| 7. Signs of life | The 30 placed things, stores at the right fill for the season, holiday traces, the small customs | S8 to S11, S14 | Every object has a reason on a sheet |
+| 8. Light and seasons | 793 trees, smoke, wind, lamps, then autumn and winter | S13, S15 | **The user sees all seven finished shots** |
 
-Step 2 comes before any detail because it is the cheapest place to find out that a view is dull or a street feels empty.
+One house comes first because it answers the biggest question cheaply: do the parts we own look like Riverwood up close? The grey village no longer has to find the views, because S15 already drew them. It only has to prove that the 3D matches.
 
-Sven's house comes first because the six new homes share its shape: a main body about 6 m wide with a gallery along one side, 12.6 × 9.3 m in all. Once it works, most of seven homes is solved. Only the roof ends and finishes differ.
+**If a step fails its check, the next one waits.** The user can stop or change direction at any of the three looks.
+
+## What the sheets hand over
+
+| Need | File |
+| --- | --- |
+| Building plans, sections, sides, rooms, steps, smoke outlets | `data/rooms.json` |
+| Ground heights and channels | `data/finished_16bit.png`, `data/grading.json` |
+| Ground surfaces, trees, gardens and placed things | `data/surface.png`, `data/ground.json` |
+| Mill channel: line, heights, frames, stone footings | `data/flume.json` |
+| Which walls get plaster | `data/firegap.json` |
+| Cameras, light, wind and captions | `atlas/views.yaml`. Where it differs from `shots.yaml`, `views.yaml` wins |
+| Materials and colours: new, weathered, wet and under snow | `atlas/draft/S13.yaml` |
+
+The data files are in `pipeline/cities/riverwood/atlas/`, on this computer only, because they hold shapes measured from the game. A script reads them, so positions are never typed by hand.
 
 ## Choices already made
 
 | Question | Choice | Why |
 | --- | --- | --- |
-| The gates | Dark timber frames, 7 m wide, with a small sagging shingle roof and crossed gable ends | The village's own roof shape keeps them recognisable. The wood stays at about 4.5 m³ each |
-| The southern road | A pack trail on the game's ground | S3 settled it. The rough study needed up to 3.3 m of cut or fill for a cart road |
-| The bridge | Keep the three-arched stone bridge. Keep its approach only if the cart test still passes | It is the game's own bridge, enlarged. The approach came from the rough study |
-| The narrow water path (T5) | An even 4.8 m path cut 18 m through the hump, up to 1.3 m deep, with the low rail | About 92 passes a day (46 round trips) squeeze through 3.3 m, by our estimate |
-| Old homes and new homes | Five old ones keep thatch at 42 to 45°. Alvor's gets shingles at 42°. New ones get shingles at about 49°, the angle of the roof ends we own | You can see which came later |
-| Alvor's forge | Shingles, plaster over the hearth, a stone kerb, a water cask and a sand bucket | His hearth burns under thatch in the game. This is a talking point |
-| The mill wheel | Built, but still | We haven't shown that the river can drive it |
-| Soldiers | None, and no camp | Episode 1 shows an ordinary day |
+| Old and new homes | Five old buildings keep thatch at 42 to 45°. Alvor's has shingles. The six new homes have shingles at about 49° | You can see which came later |
+| Storeys | Most homes have one floor and a loft. The Inn and Trader are the tall ones | S12 measured the game's own buildings |
+| Alvor's forge | Shingles, a clay hood, a stone kerb, a water cask and a sand box | In the game his hearth burns under thatch |
+| Fire walls | Lime plaster on one wall each of the stables, the granary, NH-2 and NH-4 | A burning Inn or Trader would light them |
+| The mill | The wheel stands in a stone pit. A 610 m wooden channel feeds it from March to May | The river is far too slow to turn it. In autumn and winter the channel is dry and the wheel still |
+| Winter | 25 cm of snow, trodden paths, ice along the banks, open water down the middle | S8 and S13 |
+| Wind | Smoke leans up the valley on autumn afternoons and down the gorge in winter | S13 and `views.yaml` |
+| The cliff | The kept wood stands unfelled behind the village, with one old mossy block at its foot | Rocks reach the bench, so nobody cuts there |
+| Gates | Plain dark timber frames, 7 m wide, with a small shingle cap | They mark the edge and stop nobody |
+| South road | A pack trail on the game's ground | S3 settled it |
+| Soldiers | One cold campfire ring outside the south gate | Episode 1 shows an ordinary day |
 | Signs of life | Smoke, lit windows, tools, washing, worn paths. No people | The show has no characters |
-| The unplaced gardens and the cow's pasture | Left out of shot | Both are still open on the sheets |
-| Hills without walls | Dense dark pines on the steep banks | They dress the slopes. The banks narrow the ways in, but walkers can get round the gates |
-
-## To carry in from S4 to S7
-
-- The horse ramp is 3 m wide and 21.5 m long at 16.7%, and runs along the bank. It closes when the river ices over.
-- Logs roll into the river at [627.5, -1513.5], where 13 m is free of rock. No channel crosses their way.
-- The back garden is 532 m².
-- The granary stands on piers and has no cellar. The cool cellar is a separate, half-sunk building.
-- The Trader has two street doors, one above the other, and no rear door.
-- The game's bare ground dips up to 3 m under its road pieces. Lay the street surface before judging any dip.
-- Five stone-lined channels, 481 m in all, carry the hillside's rain past the houses. They need plank crossings on KC-1, KC-2 (twice), KC-4, KC-5 and KC-6, and a sled-wide one on the way to the east gate.
-- The east gate stands 2 m southeast of where S5 first drew it, clear of the main channel.
-- Rain from Alvor's forge reaches the river 14 m upstream of the horse ramp. Keep ash and slag inside the stone kerb.
-- The sawmill is the view to protect. At least a third of it shows from 26 of 41 steps along the street. The river hardly shows at all.
+| An extra shot | Harvest's End: benches outside the Inn, a sheaf over the door, mugs on the wall | Gemini's idea for a closing card. It reuses shot 4, so it costs little. Built only if step 8 goes well |
 
 ## Parts
 
 We already own most of what this needs. Nothing has to be bought or downloaded to start.
 
-- **Sizes:** 382 parts measured from their files on 27 December 2026. Wall panels are 2 m long and 2.2 or 2.7 m high, the door is 0.9 × 1.87 m, and gables span 6 m at 36° or 49°
-- **NordicVillage:** log and plank walls, doors, windows, thatch and tile roofs, raised store pillars, fences, barrels, carts
-- **Lumber_Mill:** beams, roof and mill parts. Their fit with S4's sawmill hasn't been checked
+- **NordicVillage:** walls, doors, windows, thatch and tile roofs, store pillars, fences, barrels, carts
+- **Lumber_Mill:** beams, roof and mill parts
 - **Legendary_Forge:** forge, anvil, bellows, charcoal
 - **Frostscape and Runic_Forest:** trees, rocks, plants
 - **UltraDynamicSky:** weather, snow and light
 
-Three rules carry over from Whiterun: use whole bays, never stretch a part in one direction, and never paint a part flat. If the packs can't make a shape, our own code builds it, as it did for the bridge.
+Three rules carry over from Whiterun: use whole bays, never stretch a part in one direction, and never paint a part flat.
 
-### To make ourselves
-
-S7 lists eight things the packs don't have, as far as their names and sizes show:
-
-1. Sagging roof ends for the older homes and the sawmill, at 42 to 45°. The stores and sheds need their own too, because no owned roof end fits them
+**To make ourselves**, as far as names and sizes show. Step 0 may shorten the list:
+1. Roof ends for the older homes, the sawmill, stores and sheds
 2. Split-pine shingles
-3. Stepped fieldstone bases, 0.2 to 1.66 m high
-4. The three gate frames
-5. Woven fences, 1.2 m high
-6. The half-sunk cellar
+3. Stepped fieldstone bases
+4. Gate frames
+5. Woven fences
+6. The half-sunk, turf-roofed cellar
 7. The horse trough
 8. Plank crossings
+9. The mill channel: trough, frames and stone-filled log footings
+10. The wheel's stone pit
 
-Look at the owned parts in Unreal before making any of these.
+These are modelled outside Unreal by script from the same data, then brought in. The trial models from 27 December stay parked: they gave every house two full floors, and S12 found that most have one.
 
 ## Checks at every step
 
-- **Position:** read each piece back from Unreal and compare it with the sheet. More than 0.25 m off fails.
+- **Position:** read each piece back and compare it with the sheet. More than 0.25 m off fails.
 - **Ground:** no floating floors, no buried doors.
-- **Ways:** no wall or prop inside S3's kept-clear routes.
-- **Eyes:** a lit frame from the real camera, looked at before the step is called done.
-- **Second opinion:** Gemini reviews the frames for look. Codex checks claims and counts.
-- `python -m engine.atlas riverwood --check` and the engine tests still pass.
+- **Ways:** nothing stands in S3's kept-clear routes.
+- **Eyes:** a lit frame from the real camera beside its S15 drawing, looked at before the step is called done.
+- **Second opinion:** Gemini reviews every frame for look. Whoever built a thing doesn't sign it off.
+- **Data:** `python -m engine.fit riverwood` still agrees, and the engine tests pass.
 
-## Risks
+## What could go wrong, and what we do
 
-- **Disk space:** solved for now. A clean-up on 27 December 2026 took the free space from 39 GB to more than 180 GB. The project takes 13 GB.
-- **The packs may look too clean or too log-cabin.** We have measured the parts but not looked at them. Step 3 tests that on one house before twelve depend on it.
-- **The wide spacing may feel empty.** Neighbours stand 35 to 52 m apart in places. Step 2 tests it from the cameras.
-- **The Inn and the Trader may not share a picture.** From the crossroads they are about 90° apart, and shot 4 asks for both. Step 2 looks for a spot that shows them together, or splits the shot.
-- **The main rain channel overflows in the bigger test storm.** The storms are trials, not Riverwood's weather.
-- **Still open from the sheets:** rockfall, flood height, wind, ice dates and a safe fire distance between homes. None blocks the build. Don't state any of them as fact on screen.
+- **The parts look too clean or too log-cabin.** Step 1 tests that on one house. If they fail, we repaint first, then make our own walls from S13's materials.
+- **The village feels empty.** Homes stand 35 to 52 m apart in places. S14's paths, racks and gardens are there to fill it, and step 3 shows whether they do.
+- **The mill channel steals the shot.** It is long and new. If it fights the mill for attention, the camera moves, not the channel.
+- **It runs slowly.** Trees, thatch and shingles are the heavy parts. Distant ones get simpler versions, and we measure at step 3 and step 8.
+- **Disk space.** The project takes 13 GB and C had about 190 GB free on 27 December. We check again before step 4.
 
 ## Not in this plan
 

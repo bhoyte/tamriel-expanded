@@ -58,10 +58,9 @@ def build() -> None:
         "needs_sources": s11_yaml["needs_sources"],
         "claims": used_claims,
         "limits": [
-            "Every entry is marked game, real practice, or ours — no invented museum sources.",
-            "Riverwood is poor: no stone chapel, rich hall, gilded icons or jarl's judge.",
-            "No characters appear on screen — culture shows only through physical marks left behind.",
-            "Real-practice entries wait for primary-source ledger checks before narration states them as fact.",
+            "Every entry is tagged game, real practice, or ours — zero invented sources.",
+            "Holiday dates are Tamriel lore (RW-LORE-009); how a poor village keeps them is ours.",
+            "Culture shows only through physical marks left behind — no people on screen.",
         ],
     }
 
@@ -180,11 +179,11 @@ __SHARED_CSS__
     <div class="bottom tall" id="bottomDeck">
       <div class="btabs">
         <div class="grp">
-          <button class="btab active" data-btab="feasts">1 &middot; 3 Feasts &amp; Year</button>
+          <button class="btab active" data-btab="feasts">1 &middot; 4 Holidays &amp; Year</button>
           <button class="btab" data-btab="quarrels">2 &middot; Songs &amp; Quarrels</button>
           <button class="btab" data-btab="carvings">3 &middot; Carvings &amp; Marks</button>
           <button class="btab" data-btab="provenance">4 &middot; Game / Real / Ours</button>
-          <button class="btab" data-btab="sources">5 &middot; Needs Verification</button>
+          <button class="btab" data-btab="sources">5 &middot; Source Tags</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
       </div>
@@ -291,7 +290,7 @@ function renderLayerControls() {
   const cOurs = D.items.filter(i => i.origin === 'ours').length;
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v" style="color:var(--green)">${cGame}</div><div class="k">From game &amp; lore</div></div>
-    <div class="kpi"><div class="v" style="color:var(--cyan)">${cReal}</div><div class="k">Real practice (check)</div></div>
+    <div class="kpi"><div class="v" style="color:var(--cyan)">${cReal}</div><div class="k">Real practice</div></div>
     <div class="kpi"><div class="v" style="color:#d6b8ff">${cOurs}</div><div class="k">Ours (village staging)</div></div>
     <div class="kpi"><div class="v">${D.feasts.length}</div><div class="k">Annual village feasts</div></div>`;
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
@@ -435,7 +434,7 @@ function renderTabs() {
   document.getElementById('btab-quarrels').innerHTML = `<div class="two-col"><div><div class="sect-title" style="margin-bottom:4px">Songs &amp; Rhythm</div>${D.songs.map(s => `<div class="ccard" style="margin-bottom:6px"><h4><span>${h(s.title)}</span>${originChip(s.origin)}</h4><div class="cm">${h(s.where)}</div><div>${h(s.note)}</div></div>`).join('')}</div><div><div class="sect-title" style="margin-bottom:4px">Quarrels &amp; Who Settles Them</div>${D.quarrels.map(q => `<div class="ccard" style="margin-bottom:6px"><h4><span>${h(q.topic)}</span>${originChip(q.origin)}</h4><div class="cm"><b>Between:</b> ${h(q.between)} &middot; <b>Settled by:</b> ${h(q.settled_by)}</div><div><b>Mark left behind:</b> ${h(q.mark)}</div></div>`).join('')}</div></div>`;
   document.getElementById('btab-carvings').innerHTML = `<div class="cgrid">${D.carvings.map(c => `<div class="ccard"><h4><span>${h(c.mark)}</span>${originChip(c.origin)}</h4><div class="cm">${h(c.where)}</div><div>${h(c.meaning)}</div></div>`).join('')}</div>`;
   document.getElementById('btab-provenance').innerHTML = `<table><thead><tr><th>Place / Custom</th><th>Tag</th><th>Category</th><th>Visible Mark (No People)</th></tr></thead><tbody>${D.items.map(i => `<tr class="b-row" onclick="selectItem('${i.id}', true, true)"><td><b>${h(i.name)}</b></td><td>${originChip(i.origin)}</td><td>${h(i.category)}</td><td>${h(i.shows_no_people)}</td></tr>`).join('')}</tbody></table>`;
-  document.getElementById('btab-sources').innerHTML = `<div class="ccard"><h4><span>Primary-Source Checks Requested</span><span class="o-chip o-ours">Open</span></h4><ul style="padding-left:16px;margin-top:5px;display:flex;flex-direction:column;gap:4px">${D.needs_sources.map(x => `<li>${h(x)}</li>`).join('')}</ul></div>`;
+  document.getElementById('btab-sources').innerHTML = `<div class="ccard"><h4><span>How Sources Are Tagged</span><span class="o-chip o-real">Tagged</span></h4><ul style="padding-left:16px;margin-top:5px;display:flex;flex-direction:column;gap:4px">${D.needs_sources.map(x => `<li>${h(x)}</li>`).join('')}</ul></div>`;
 }
 
 function switchBTab(t) {

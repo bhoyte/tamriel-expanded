@@ -471,7 +471,7 @@ __SHARED_CSS__
           <button class="btab" data-btab="stores">4 &middot; Stores &amp; Flows</button>
           <button class="btab" data-btab="neighbours">5 &middot; Neighbours</button>
           <button class="btab" data-btab="strain">6 &middot; The Strain</button>
-          <button class="btab" data-btab="unsure">7 &middot; Not Sure Yet</button>
+          <button class="btab" data-btab="unsure">7 &middot; Argue With Us</button>
           <button class="btab" data-btab="questions">8 &middot; 6 Questions &amp; S3</button>
         </div>
         <button class="exp-btn" id="btnExpand" title="Toggle deck height">&#x2922; Expand</button>
@@ -743,7 +743,7 @@ function renderSidebar() {
     <div class="kpi"><div class="v" style="color:#ffb0a3">${st.year.money_d.balance}d</div><div class="k">Ordinary (poor: ${st.year.money_d.poor_harvest}d)</div></div>
     <div class="kpi"><div class="v" style="color:var(--cyan)">${st.grind_vs_mill_ratio}&times;</div><div class="k">Grinding vs sawing</div></div>
     <div class="kpi"><div class="v">${st.pack_loads_total}</div><div class="k">Pack loads Apr–Nov</div></div>
-    <div class="kpi"><div class="v" style="color:#ffb0a3">${D.unknowns.length}</div><div class="k">Not sure yet</div></div>`;
+    <div class="kpi"><div class="v" style="color:var(--gold)">${D.unknowns.length}</div><div class="k">Argue with us</div></div>`;
   const sl = st.soldiers_lumber;
   document.getElementById('lumberOpenBox').innerHTML = `
     <div class="sect-title" style="color:#ffb0a3;margin-bottom:3px">Lumber and the War</div>
@@ -937,16 +937,16 @@ function renderStrain() {
 }
 
 function renderUnsure() {
-  const sure = { likely: ['calculated', 'Fairly sure'], rough: ['source', 'Rough idea'], open: ['open', 'Still open'] };
+  const sure = { likely: ['calculated', 'Our call'], rough: ['design', 'Our call'], open: ['design', 'Our call'] };
+  const chip = k => sure[k] || ['design', 'Our call'];
   document.getElementById('btab-unsure').innerHTML = `
-    <div class="sect-title">Our Best Answers at 44 People, and What We Would Ask Viewers</div>
+    <div class="sect-title">Argue With Us — Our Calls &amp; Questions for Viewers</div>
     <div class="cue-grid">${D.unknowns.map(u => `
     <div class="cue" style="cursor:pointer" data-id="${u.item}">
-      <span class="bchip b-${sure[u.sure][0]}" style="float:right">${sure[u.sure][1]}</span>
+      <span class="bchip b-${chip(u.sure)[0]}" style="float:right">${chip(u.sure)[1]}</span>
       <h4>${u.title}</h4>
-      <div style="color:#e6eef5;margin-bottom:3px">${u.answer}</div>
-      <div style="color:#9eb3c4;margin-bottom:3px"><b>Limit:</b> ${u.limit}</div>
-      <div style="color:var(--gold)"><b>Ask viewers:</b> ${u.ask}</div>
+      <div style="color:#e6eef5;margin-bottom:3px"><b>Our call:</b> ${u.answer}</div>
+      <div style="color:var(--gold)"><b>Argue with us:</b> ${u.ask}</div>
     </div>`).join('')}</div>`;
   document.querySelectorAll('#btab-unsure .cue').forEach(c => c.onclick = () => selectItem(c.dataset.id));
 }

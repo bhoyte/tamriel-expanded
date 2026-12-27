@@ -105,10 +105,9 @@ def build() -> None:
         } for m in days["months"]],
         "homes": homes_out,
         "limits": [
-            "Never multiply a sample day by 31 — each sample sits inside its month's real ledger.",
-            "Saw shifts run March–May only (40 shifts total, zero in January & August).",
-            "No invented names for the 30 added residents — only ages and family shape.",
-            "Embry sleeps in the Sleeping Giant Inn's pallet loft (Orgnar gets a box bed in the kitchen; neither has a game bed — see S12's 54 beds).",
+            "Each sample day sits inside its month's real ledger (never × 31).",
+            "Saw shifts run March–May only (40 shifts total).",
+            "The 30 added residents carry ages and family shapes, not invented names.",
         ],
     }
 

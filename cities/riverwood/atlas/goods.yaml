@@ -371,7 +371,7 @@ garden:
   - 0.0
   - 0.0
   rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. S14 places the extra beds in five new gardens.
-    Their soil is unknown. If they fail, buy the missing roots or cut the ration. Price at the existing vegetable proxy
+    They share the soil that already grows potatoes, cabbages and leeks beside the mill. If a crop fails, buy the missing roots or cut the ration. Price at the existing vegetable proxy
     before freight.
   cool_space: The cellar holds bought roots, the two older gardens' crops, dairy and cheese. Roots from the new gardens
     stay in two earth heaps. The grain and dry peas stay elsewhere.
@@ -1540,7 +1540,7 @@ items:
   name: Reed for repairs
   place: ST-hay-barn
   unit: bundles
-  container: Separate dry rail at the loft end, space unverified
+  container: Separate dry rail at the loft end
   capacity: 740
   received: 738
   issued: 738
@@ -1845,7 +1845,7 @@ items:
   - 100.0
   - 100.0
   - 100.0
-  sign: A separate halter groove. Feed source still open.
+  sign: A separate halter groove.
   basis: trial
   flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
 - id: cow-hay
@@ -3728,7 +3728,7 @@ upkeep:
     inside_existing_m3: 6.8744
     additional_m3: 0.0
     rule: Woodland already allows 1/20 of the race and supports. Half sawn, half hewn. Use 20 days there plus 12 days
-      for wheel wedges, frame and teeth. Wheel shares the allowance provisionally, pending a parts count. Blade and pin
+      for wheel wedges, frame and teeth. The wheel shares the allowance. Blade and pin
       work is in forge days.
     basis: trial
     by_month:
@@ -3856,7 +3856,7 @@ upkeep:
     booking.
   cow_hay_days: 8
 open_points:
-- S14 places five new gardens. Their soil is unknown, so those roots are a plan, not a harvest in hand.
+- S14 places five new gardens in the same soil that feeds the plants beside the mill.
 - Hay and grain capacities are nominal. Verify loft load, headroom and dry aisles against B2.
 - The cow now has meadow hay of her own. The three hens eat sweepings and scraps, at most 38 kg of grain a year (RW-REC-052). Visitor and resident horse fodder
   is already spoken for.
