@@ -106,7 +106,7 @@ def build() -> None:
             "Never multiply a sample day by 31 — each sample sits inside its month's real ledger.",
             "Saw shifts run March–May only (40 shifts total, zero in January & August).",
             "No invented names for the 30 added residents — only ages and family shape.",
-            "Embry has an evening cup at the Inn and no assigned bed.",
+            "Embry sleeps in the Sleeping Giant Inn's pallet loft (Orgnar gets a box bed in the kitchen; neither has a game bed — see S12's 54 beds).",
         ],
     }
 
@@ -308,7 +308,7 @@ function renderSidebar(){
     <div class="kpi"><div class="v" style="color:var(--gold)">${fmt0(t.available_days)} d</div><div class="k">${fmt0(t.local_days)} + ${fmt0(t.outside_days)} + ${t.spare_days} sp</div></div>
     <div class="kpi"><div class="v" style="color:var(--amber)">${t.saw_shifts}</div><div class="k">Saw shifts (Mar–May)</div></div>
     <div class="kpi"><div class="v" style="color:var(--cyan)">${fmt0(t.guest_days)}</div><div class="k">Guest-d · ${t.pack_turns} pack turns</div></div>`;
-  document.getElementById('embrySide').innerHTML = `<b>Embry (bed unknown):</b> ${h(D.embry[curSeason])}`;
+  document.getElementById('embrySide').innerHTML = `<b>Embry (Inn loft pallet):</b> ${h(D.embry[curSeason])} Orgnar sleeps in a kitchen box bed (neither has a game bed; see S12).`;
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
 }
 
@@ -370,7 +370,7 @@ function renderHomes(){
   });
   const hh = String(curHour).padStart(2,'0') + ':00';
   document.getElementById('clockLbl').textContent = hh;
-  document.getElementById('embrySide').innerHTML = `<b>Embry (bed unknown):</b> ${h(D.embry[curSeason])}`;
+  document.getElementById('embrySide').innerHTML = `<b>Embry (Inn loft pallet):</b> ${h(D.embry[curSeason])} Orgnar sleeps in a kitchen box bed (neither has a game bed; see S12).`;
   document.getElementById('hudStatus').innerHTML = `<b>${curSeason==='january'?'Jan 17':'Aug 17'} &middot; ${hh}</b> — <b>${totMin}</b> person-min across ${actCnt}/12 homes${(curHour>=17||curHour<=2)?' &middot; <span style="color:#f7a7d5">Embry cup at Inn</span>':''}<div style="font-size:8.6px;color:#b8cbde;margin-top:2px">${snippets.join(' &middot; ')}</div>`;
 }
 
@@ -407,7 +407,7 @@ function renderHoursTab(){
   document.getElementById('btab-hours').innerHTML = `<div class="matrix-wrap"><table><thead><tr><th>Home</th>${hdrs}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function renderOtherTabs(){
-  document.getElementById('btab-homes').innerHTML = `<div class="cgrid">${D.homes.map(hm=>`<div class="hcard ${hm.known?'known':''}" onclick="selectHome('${hm.id.replace(/'/g,"\\'")}')"><h4><span>${h(hm.id)}</span><span class="h-chip ${hm.known?'h-known':'h-added'}">${hm.known?'Known':'Added'} · ${hm.people}</span></h4><div style="font-size:8.4px;color:#dbe8f5">${hm.names.length?'<b>Names:</b> '+h(hm.names.join(', ')):'<b>Ages (no names):</b> '+h(hm.ages.join(', '))}</div><div style="color:#b8cbde;margin-top:2px">${h(hm.shape)}</div></div>`).join('')}<div class="hcard embry"><h4><span>Embry (Unassigned)</span><span class="h-chip h-unass">Bed unknown</span></h4><div>${h(D.population.note)}</div></div></div>`;
+  document.getElementById('btab-homes').innerHTML = `<div class="cgrid">${D.homes.map(hm=>`<div class="hcard ${hm.known?'known':''}" onclick="selectHome('${hm.id.replace(/'/g,"\\'")}')"><h4><span>${h(hm.id)}</span><span class="h-chip ${hm.known?'h-known':'h-added'}">${hm.known?'Known':'Added'} · ${hm.people}</span></h4><div style="font-size:8.4px;color:#dbe8f5">${hm.names.length?'<b>Names:</b> '+h(hm.names.join(', ')):'<b>Ages (no names):</b> '+h(hm.ages.join(', '))}</div><div style="color:#b8cbde;margin-top:2px">${h(hm.shape)}</div></div>`).join('')}<div class="hcard embry"><h4><span>Embry (Unassigned)</span><span class="h-chip h-unass">Inn loft pallet</span></h4><div>${h(D.population.note)} Sleeps on a pallet in the Inn's loft (Orgnar in a kitchen box bed) — see S12's 54 beds.</div></div></div>`;
   const maxC = Math.max(...D.months.map(m=>m.capacity_days), 1);
   const bars = D.months.map(m=>`<div style="display:flex;flex-direction:column;align-items:center;flex:1;gap:2px"><div style="font-size:7.2px;color:#ffd089">${m.saw_shifts?m.saw_shifts+' saw':''}</div><div style="height:82px;display:flex;flex-direction:column;justify-content:flex-end;width:72%;gap:1px">${m.free_days?`<div style="height:${Math.max(2,m.free_days/maxC*76).toFixed(1)}px;background:#ffd166"></div>`:''}<div style="height:${(m.away_days/maxC*76).toFixed(1)}px;background:#5cc8d7"></div><div style="height:${(m.local_days/maxC*76).toFixed(1)}px;background:#56c48a"></div></div><div style="font-size:7.8px;color:#cbd8e5">${m.month.slice(0,3)}</div></div>`).join('');
   document.getElementById('btab-year').innerHTML = `<div class="meta-box"><b>Total: ${fmt0(D.totals.local_days)} local (green) + ${fmt0(D.totals.outside_days)} away (cyan) + ${D.totals.spare_days} spare (gold) = ${fmt0(D.totals.available_days)} d</b><div style="display:flex;gap:3px;align-items:flex-end;margin-top:6px">${bars}</div></div><table><thead><tr><th>Month</th><th class="num-r">Cap d</th><th class="num-r">Local d</th><th class="num-r">Away d</th><th class="num-r">Spare</th><th class="num-r">Saw</th><th class="num-r">Pack</th><th class="num-r">Guests</th><th>Work &amp; trace</th></tr></thead><tbody>${D.months.map(m=>`<tr><td><b>${h(m.month)}</b></td><td class="num-r">${m.capacity_days}</td><td class="num-r">${m.local_days}</td><td class="num-r">${m.away_days}</td><td class="num-r" style="${m.free_days?'color:#ffd166;font-weight:800':''}">${m.free_days}</td><td class="num-r">${m.saw_shifts?`<span class="h-chip h-saw">${m.saw_shifts}</span>`:'0'}</td><td class="num-r">${m.pack_turns}</td><td class="num-r">${m.guests}</td><td style="font-size:8.2px">${h(m.work)} <i>${h(m.trace)}</i></td></tr>`).join('')}</tbody></table>`;

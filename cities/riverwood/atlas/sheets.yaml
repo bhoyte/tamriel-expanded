@@ -96,3 +96,81 @@ sheets:
       - Which building parts do we already own, what size are they, and what must we make?
       - What do you see at eye height along the street, and where does the river show through?
       - What fills the wide gaps between neighbours?
+
+  - id: S8
+    name: Water, waste, fire, light and snow
+    status: drafted
+    drawn_from: services.yaml
+    question: How does the village stay clean, warm, lit and safe through a year?
+    must_answer:
+      - Where does clean water come from, and where does dirty water go?
+      - What happens in the first minutes of a fire?
+      - Who clears the snow, and from where?
+
+  - id: S9
+    name: Goods and stores
+    status: drafted
+    drawn_from: goods.yaml
+    question: What comes in, what is stored, and what leaves?
+    must_answer:
+      - Does every store hold what the year needs?
+      - What must be bought, and what does the village grow?
+
+  - id: S10
+    name: A day and a year
+    status: drafted
+    drawn_from: days.yaml
+    question: What does each household do, hour by hour and month by month?
+    must_answer:
+      - Does all the work fit into the people and daylight there are?
+
+  - id: S11
+    name: Belief and custom
+    status: drafted
+    question: What do people here believe, celebrate and argue about, and where?
+    must_answer:
+      - Which customs come from Elder Scrolls, and which are ours?
+      - What marks do they leave when nobody is on screen?
+
+  - id: S12
+    name: Buildings, drawn
+    status: drafted
+    drawn_from: buildings.yaml
+    question: What does every building look like inside and out?
+    must_answer:
+      - Can people reach every room, and does everyone have a bed?
+      - What stands in each room, and why?
+
+  - id: S13
+    name: The look
+    status: drafted
+    question: What colours, materials and plants make this place Riverwood?
+    must_answer:
+      - How does each surface look new, worn, wet and under snow?
+
+  - id: S14
+    name: The whole ground
+    status: ready
+    drawn_from: ground.yaml
+    question: What covers every square metre, and why?
+    must_answer:
+      - Where do the missing gardens go, and do they get enough sun?
+      - Which ground is walked bare, and by how many trips a day?
+      - Where do trees stand, and which had to go?
+      - What is each thing left outdoors for?
+
+  - id: S15
+    name: The shots, drawn
+    status: waiting
+    question: What does each of the seven views show, and what does it teach?
+    must_answer:
+      - Does the Inn fit in one picture with the Trader?
+      - What does each view teach that you would miss in the game?
+
+  - id: S16
+    name: Does it all fit?
+    status: waiting
+    question: Do the layers agree, and is anything left that would stop a builder?
+    must_answer:
+      - Do numbers and places match across every sheet?
+      - What is still unknown, and does it matter to a builder?

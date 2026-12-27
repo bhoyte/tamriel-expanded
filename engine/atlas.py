@@ -219,6 +219,10 @@ def check(city):
     bad, seen = [], set()
     for sheet in register["sheets"]:
         file = drafts / "draft" / f"{sheet['id']}.yaml"
+        if sheet.get("drawn_from"):  # Drawn straight from a data file, which has its own engine and tests
+            if not (drafts / sheet["drawn_from"]).exists():
+                bad.append(f"{sheet['id']}: {sheet['drawn_from']} is missing")
+            continue
         if not file.exists():
             if sheet["status"] not in ("waiting", "ready"):
                 bad.append(f"{sheet['id']}: status is {sheet['status']} but {file.name} is missing")

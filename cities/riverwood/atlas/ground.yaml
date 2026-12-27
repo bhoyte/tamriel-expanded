@@ -1,17 +1,97 @@
-# What covers the ground, for sheet S14. Claude keeps this file. Gardens first, because S9 found them missing.
+# What covers the ground, for sheet S14. Claude keeps this file. engine/ground.py reads it.
+# Widths, spacings and distances are trials unless a source is named.
+version: 2
 gardens:
   needed_m2: 2389                  # S9, beyond the 680 m2 S5 already fences
   rule: >-
     Ground no steeper than 18 percent, clear of rock and the +3 m flood, 3 m from buildings, 3 m from channels
-    and 2.5 m from paths. Sun is measured in June and in early May, with neighbours' walls but no trees.
-  new_patches:
-    - {id: GD-east, name: Dung-side garden, centre_m: [820, -1520], area_m2: 1127, sun_h: [9.2, 7.5], river_walk_m: 147, why: Beside the dung clamp, so the heaviest load moves the shortest way}
-    - {id: GD-gerdur, name: Garden behind Gerdur's, centre_m: [786, -1562], area_m2: 772, sun_h: [7.3, 6.3], river_walk_m: 155, why: Shadier, so it suits greens and roots}
-    - {id: GD-south, name: South bench garden, centre_m: [720, -1595], area_m2: 549, sun_h: [8.8, 8.5], river_walk_m: 176, why: Behind Faendal's, beside the back garden and close to NH-6}
-  total_m2: 2448
-  what_follows:
-    - The planned vegetables no longer need buying, if the soil is good enough. Nobody has tested the soil, even in our numbers.
-    - The gardens can then take about 12 t of the 26 t of dung a year.
-    - Three more fences need rods, stakes and yearly mending. S9 has to add them.
-    - Trees may shade or cover these patches. The survey doesn't count them.
-  still_to_do: Draw the exact edges on S14 and test them against the S3 routes.
+    and 2.5 m from paths. An edge is only drawn where a garden is at least 6 m across.
+  slope_pct: 18
+  flood_m: 3
+  clear_m: {building: 3, channel: 3, path: 2.5}
+  across_m: 6
+  simplify_m: 1.0
+  least_sun_h: 6                   # In June, with neighbours' roofs and trees standing. Trial
+  gate_m: 1.2
+  patches:
+    - {id: GD-east, name: Dung-side garden, seed_m: [820, -1520], reach_m: 32, grows: "Peas, cabbage and leeks, which want the most dung", why: Beside the dung clamp, so the heaviest load moves the shortest way}
+    - {id: GD-gerdur, name: Garden behind Gerdur's, seed_m: [786, -1562], reach_m: 26, grows: Greens and roots, why: The shadiest patch, so it gets the crops that mind least}
+    - {id: GD-south, name: South bench garden, seed_m: [720, -1595], reach_m: 24, grows: Potatoes, why: "Behind Faendal's, beside the back garden and close to NH-6"}
+    - {id: GD-stable, name: Stable garden, seed_m: [824, -1497], reach_m: 26, grows: "Peas and cabbage", why: "Between the hay barn and the dung clamp, the shortest barrow run of all"}
+    - {id: GD-north, name: NH-3's garden, seed_m: [809, -1416], reach_m: 22, grows: "Leeks, herbs and flax for cord", why: Behind the home of the family who garden for the village}
+clamps:                            # Roots the cellar can't hold (S9 crop-unplaced). Straw and earth heaped over them
+  kg: 1400
+  kg_per_m3: 600                   # Trial, loose roots
+  size_m: [3.0, 1.6]               # Each heap, with its earth and drip trench
+  off_garden_m: 1.0
+wear:                              # Trips a day come from S3 and S4. Widths are trials
+  beside_m: 1.0                    # Ways this close count as one
+  faint_from: 2                    # Trodden grass
+  bare_from: 8                     # No grass left
+  half_width_m: {2: 0.35, 8: 0.6, 25: 0.9, 60: 1.3, 100: 1.8}
+  street_half_m: 2.5               # KC-1's packed middle. The rest of its 8 m stays open grass
+surfaces:                          # In painting order. A later one covers an earlier one
+  - {id: forest, name: Needle floor, colour: "#3b3a28", why: "Under the pines, where the slope is too steep to mow or graze"}
+  - {id: meadow, name: Rough grass, colour: "#6b7042", why: Cut for hay once or grazed by the cow}
+  - {id: yard_grass, name: Short grass, colour: "#7d8050", why: "Within 12 m of a home, where hens, feet and the cow keep it down"}
+  - {id: sedge, name: Sedge and damp grass, colour: "#5d6b3c", why: Flat ground near slow water}
+  - {id: shingle, name: River stones, colour: "#77766c", why: The river moves them every flood}
+  - {id: rock, name: Bare rock, colour: "#6a6965", why: The game's own rocks and cliffs}
+  - {id: water, name: Water, colour: "#2f5a63", why: The White River}
+  - {id: faint, name: Trodden grass, colour: "#8a7f56", why: 2 to 7 trips a day}
+  - {id: bare, name: Bare earth path, colour: "#7a6248", why: 8 trips a day or more}
+  - {id: street, name: Packed street, colour: "#6f5a45", why: Every route in the village shares it}
+  - {id: chips, name: Bark and wood chips, colour: "#8f6f4a", why: Where wood is split and stacked}
+  - {id: straw, name: Straw and dung, colour: "#857347", why: Where animals stand}
+  - {id: ash, name: Ash and slag, colour: "#3d3b3a", why: "Round the forge, where nothing that burns may lie"}
+  - {id: gravel, name: Rammed gravel, colour: "#85806f", why: Loaded animals would churn bare earth here}
+  - {id: mud, name: Mud after rain, colour: "#4c3b2c", why: "S6 found a hollow here, and feet cross it"}
+  - {id: cobbles, name: River cobbles, colour: "#7c7c74", why: "Wet feet, hooves or a steep cut would tear up earth"}
+  - {id: beds, name: Garden beds, colour: "#54402b", why: S9 needs them to feed the village}
+  - {id: drip, name: Drip strip, colour: "#8d8b80", why: "0.6 m of stones where the roof's rain lands"}
+  - {id: channel, name: Stone channel, colour: "#8e949a", why: Hill rain passes through here (S6)}
+  - {id: planks, name: Planks or bridge deck, colour: "#a08058", why: A way over water or a channel}
+  - {id: building, name: Building, colour: "#40352c", why: S4 and S12}
+yards:                             # What S4's open yards are made of
+  YD-pack-apron: gravel
+  YD-log-bank: chips
+  YD-horse-bank: cobbles
+  YD-firewood: chips
+  YD-manure: straw
+  FW: chips                        # Every home's wood rack
+near:
+  yard_grass_m: 12
+  forest_from_pct: 30
+  sedge: {water_m: 5, slope_pct: 12}
+  shingle_m: 2.5
+  drip_m: 0.6
+  ash_m: 2.5                       # Round the forge, on the hearth side
+  corral: straw                    # S5 FN-stable-corral and FN-cow-paddock
+trees:
+  game_kinds: [treepineforest, vinemaple]
+  clear_m: {thatch: 12, building: 6, path: 2.0, garden: 6, channel: 2.5}   # Fire, falling limbs, shade and roots. Trials
+  pine_gap_m: 5.5                  # Between trunks on the wooded slopes. The game's trees stand 2.75 times further apart here
+  maple_gap_m: 14                  # Along the edge of the wood and the river bank
+  crown_m: {pine: 2.6, maple: 2.2}
+  height_m: {pine: [14, 24], maple: [4, 7]}
+  thin_for_sun_m: 30               # Trees this close may be left out to give a garden its sun
+  keep_view: Sawmill               # S7. Nothing may stand between the street and the sawmill
+things:                            # Each has a job from another sheet. beside: a building or yard; side: front, back, left, right
+  - {id: chop, name: Chopping block and axe, beside: "FW-*", side: front, off_m: 1.2, why: "Every home splits its own wood (S9)"}
+  - {id: rail, name: Hitching rail, beside: Sleeping Giant Inn, side: front, off_m: 2.5, why: Guests' horses wait here before the stable (S3)}
+  - {id: inn-bench, name: Two benches, beside: Sleeping Giant Inn, side: front, off_m: 1.2, along: 0.8, why: "Evening light and talk (S10)"}
+  - {id: trader-scale, name: Weighing beam, beside: Riverwood Trader, side: front, off_m: 1.4, along: 0.8, why: Pack loads are weighed as they come in (S9)}
+  - {id: grindstone, name: Grindstone, beside: "Alvor's house and forge", side: front, off_m: 1.5, along: 0.85, why: Axes are sharpened where they are mended (S9)}
+  - {id: linen, name: Drying lines, beside: NH-2, side: back, off_m: 3.5, why: "Inn bedding dries here (S9, S10)"}
+  - {id: tally, name: Tally post, beside: "Gerdur's house", side: front, off_m: 2, along: 0.8, why: "The mill's logs and boards are counted (S9)"}
+  - {id: nets, name: Net rack, beside: NH-3, side: back, off_m: 3, why: "Fish are part of the year's food (S9)"}
+  - {id: hens, name: Hen house, beside: NH-5, side: left, off_m: 2.5, why: "Shut at night against foxes (S5)"}
+  - {id: bow, name: Straw target, beside: "Faendal's house", side: back, off_m: 5, why: "Faendal hunts and practises, facing the slope"}
+  - {id: lute, name: Bench by the door, beside: "Sven's house", side: front, off_m: 1.0, along: 0.8, why: "Sven plays outside in summer (S11)"}
+  - {id: sawhorse, name: Sawhorse, beside: NH-1, side: back, off_m: 3, why: "The sawyer's home work (S12)"}
+  - {id: stakes, name: Hazel rods and stakes, beside: NH-6, side: left, off_m: 2, why: "Fences are mended every spring (S5)"}
+  - {id: ashtub, name: Ash tub, beside: WK-privies, side: left, off_m: 0.8, why: "Covers each use (S8)"}
+  - {id: ashtub-south, name: Ash tub, beside: WK-privies-south, side: left, off_m: 0.8, why: "Covers each use (S8)"}
+  - {id: sand, name: Sand box and two buckets, beside: "Alvor's house and forge", side: front, off_m: 1.5, along: 0.15, why: "First minutes of a fire (S8)"}
+  - {id: snowrack, name: Snow shovels, beside: Riverwood Trader, side: front, off_m: 0.6, along: 0.15, why: "The street is cleared first (S8)"}
+  - {id: drying-reed, name: Reed drying rack, beside: ST-hay-barn, side: back, off_m: 2.0, why: "Reed dries before it goes under the loft (S9)"}

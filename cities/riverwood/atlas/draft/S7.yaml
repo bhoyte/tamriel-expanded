@@ -12,7 +12,7 @@ items:
   at_m:
   - 783.0
   - -1460.2
-  job: '21.8 × 18.6 m walls, ridge 11.7 m above floor, 0.20–1.66 m stone base (7 steps). Divides into 11 whole 2 m bays (-0.2 m leftover); 45°
+  job: '21.8 × 18.6 m walls, ridge 10.0 m above floor, 0.20–1.66 m stone base (7 steps). Divides into 11 whole 2 m bays (-0.2 m leftover); 45°
     thatch roof needs a custom roof end (nearest owned roof end is about 49° at 49.4°). Details: Carved crossed gable horns, hanging painted mug
     sign on wrought-iron hook, warm porch lantern.'
   why: Largest landmark at the road fork and the tallest stone base in the village. Its 45° sagging thatch sits between the kit's 35.6° and 49.4°
@@ -45,7 +45,7 @@ items:
   at_m:
   - 689.0
   - -1469.8
-  job: '18.7 × 9.2 m walls, ridge 9.5 m above floor, 0.20–1.47 m stone base (5 steps). Divides into 9 whole 2 m bays (+0.7 m leftover); 42° wood
+  job: '18.7 × 9.2 m walls, ridge 7.7 m above floor, 0.20–1.47 m stone base (5 steps). Divides into 9 whole 2 m bays (+0.7 m leftover); 42° wood
     shingles roof needs a custom roof end (nearest owned roof end is about 36° at 35.7°). Details: Dark split-pine shingles (changed from thatch),
     plastered hearth underside, 0.4 m stone spark kerb, water cask & sand bucket, painted anvil sign.'
   why: The open hearth burns right under the roof in Skyrim, so Riverwood swaps the whole building to wood shingles with plaster over the fire.
@@ -81,7 +81,7 @@ items:
   at_m:
   - 685.3
   - -1526.5
-  job: '12.6 × 9.3 m walls, ridge 9.3 m above floor, 0.20–0.84 m stone base (2 steps). Divides into 6 whole 2 m bays (+0.6 m leftover); 42° thatch
+  job: '12.6 × 9.3 m walls, ridge 7.0 m above floor, 0.20–0.84 m stone base (2 steps). Divides into 6 whole 2 m bays (+0.6 m leftover); 42° thatch
     roof needs a custom roof end (nearest owned roof end is about 36° at 35.7°). Details: Simple 2-step stoop, weathered planks, herb edge beside
     the path, low wattle yard border.'
   why: Visible from every single step of the main street (41 of 41). Sets the calm 12.6 × 9.3 m template size borrowed by all six new homes, while
@@ -98,7 +98,7 @@ items:
   at_m:
   - 710.2
   - -1586.3
-  job: '9.6 × 9.2 m walls, ridge 9.3 m above floor, 0.20–0.69 m stone base (2 steps). Divides into 5 whole 2 m bays (-0.4 m leftover); 43° thatch
+  job: '9.6 × 9.2 m walls, ridge 7.0 m above floor, 0.20–0.69 m stone base (2 steps). Divides into 5 whole 2 m bays (-0.4 m leftover); 43° thatch
     roof needs a custom roof end (nearest owned roof end is about 49° at 49.4°). Details: Compact 5-bay body (9.6 × 9.2 m), turned toward the
     back croft, woodcutter chopping block & firewood rack.'
   why: Smallest occupied dwelling, tucked high on the quiet south-east slope. Its 43° gable needs custom shaping rather than squashing the kit's
@@ -378,7 +378,7 @@ elevations:
   known: true
   long_m: 21.8
   deep_m: 18.6
-  ridge_m: 11.7
+  ridge_m: 10.0
   plinth_m: 1.66
   steps: 7
   roof_deg: 45
@@ -408,7 +408,7 @@ elevations:
   known: true
   long_m: 18.7
   deep_m: 9.2
-  ridge_m: 9.5
+  ridge_m: 7.7
   plinth_m: 1.47
   steps: 5
   roof_deg: 42
@@ -424,7 +424,7 @@ elevations:
   known: true
   long_m: 18.9
   deep_m: 15.8
-  ridge_m: 7.3
+  ridge_m: 7.4
   plinth_m: 0.48
   steps: 3
   roof_deg: 43
@@ -439,7 +439,7 @@ elevations:
   known: true
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 9.3
+  ridge_m: 7.0
   plinth_m: 0.84
   steps: 2
   roof_deg: 42
@@ -454,7 +454,7 @@ elevations:
   known: true
   long_m: 9.6
   deep_m: 9.2
-  ridge_m: 9.3
+  ridge_m: 7.0
   plinth_m: 0.69
   steps: 2
   roof_deg: 43
@@ -484,7 +484,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 0.87
   steps: 3
   roof_deg: 48
@@ -499,7 +499,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 1.03
   steps: 3
   roof_deg: 48
@@ -514,7 +514,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 0.55
   steps: 2
   roof_deg: 48
@@ -529,7 +529,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 1.23
   steps: 2
   roof_deg: 48
@@ -544,7 +544,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 0.57
   steps: 2
   roof_deg: 50
@@ -559,7 +559,7 @@ elevations:
   known: false
   long_m: 12.6
   deep_m: 9.3
-  ridge_m: 8.5
+  ridge_m: 6.8
   plinth_m: 0.44
   steps: 2
   roof_deg: 50

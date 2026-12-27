@@ -177,10 +177,11 @@ def build() -> None:
         row = dict(ev)
         src = bld_by_name.get(ev["id"])
         if src:
+            fl = float(src.get("floor_above_origin_m") or 0.0)
             if src.get("front_outline_m") is not None:
-                row["front_outline_m"] = src["front_outline_m"]
+                row["front_outline_m"] = [[p[0], round(max(0.0, float(p[1]) - fl), 2)] for p in src["front_outline_m"]]
             if src.get("end_outline_m") is not None:
-                row["end_outline_m"] = src["end_outline_m"]
+                row["end_outline_m"] = [[p[0], round(max(0.0, float(p[1]) - fl), 2)] for p in src["end_outline_m"]]
         elevations_out.append(row)
 
     payload = {

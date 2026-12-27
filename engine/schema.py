@@ -30,7 +30,17 @@ def load_yaml(path: Path) -> dict[str, Any]:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError(f"Expected mapping in {path}")
+    if found := yes_no_keys(data):
+        raise ValueError(f"YAML reads on, off, yes and no as true or false. Rename these keys in {path}: {found}")
     return data
+
+
+def yes_no_keys(data: Any, where: str = "") -> list[str]:
+    """Settings whose name YAML turned into true or false."""
+    if isinstance(data, dict):
+        here = [f"{where}/{k}" for k in data if isinstance(k, bool)]
+        return here + [f for k, v in data.items() for f in yes_no_keys(v, f"{where}/{k}")]
+    return [f for n, v in enumerate(data) for f in yes_no_keys(v, f"{where}[{n}]")] if isinstance(data, list) else []
 
 
 def validate_city_spec(city_yaml: Path) -> list[str]:
