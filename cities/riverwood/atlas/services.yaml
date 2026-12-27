@@ -131,11 +131,13 @@ answers:
     answer: The sick stay in the warm hall at home, and next door takes over their water, wood and cooking. NH-3's eldest is the one people send for at a birth or a fever. A traveller who falls ill keeps a room at the Inn. Potions come from the Trader. A bad case goes to the Temple of Kynareth in Whiterun.
     cost: Lamp fat for night watches is already short. S9 and S10 set no days aside for illness.
     shows: A lit window long after the others, a second bucket by a door, herbs drying under the eaves.
-    unsure: The helpers are our idea. What the temple and the Trader offer in the game waits for Codex, and so do the herbs.
+    unsure: Which household helps is our idea. The herbs still need a source.
+    sources: [RW-HIST-096, RW-LORE-008]
   - id: SV-cow
     need: The village cow
-    where: [FN-cow-paddock, ST-hay-barn]
-    answer: She grazes on a tether on the open meadow by day and sleeps in the pen. The meadow is also cut once for about 2 t of winter hay. Most fits in the barn, and the last 280 kg stands beside the pen and is eaten first.
+    where: FN-cow-paddock
+    answer: She grazes on a tether on the open meadow by day and sleeps in the pen. The meadow is also cut once for about 2 t of winter hay. It stands in a round stack beside the pen, 21 m from any building, because the horses' hay fills the barn on delivery days.
     cost: About 8 days of mowing, turning and carrying each July. The meadow has about 2.9 ha of gentle ground, and she needs 1.6.
-    shows: A tether peg in a circle of short grass, and a haycock by the pen that shrinks through autumn.
-    unsure: What she eats and what the meadow yields are our trial figures.
+    shows: A tether peg in a circle of short grass, and a haystack by the pen that is cut away like a loaf through winter.
+    unsure: Real figures vary a lot. At the lowest Welsh hay yield she needs 2.2 ha, which still fits.
+    sources: [RW-HIST-092, RW-HIST-093, RW-HIST-095]

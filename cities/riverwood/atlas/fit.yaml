@@ -1,19 +1,21 @@
 # S16: does it all fit? Claude keeps this file. engine/fit.py reads it, tests the layers against each other and writes fit.json.
 version: 1
 rules:
-  works_days: 250                  # S9's yearly allowance for upkeep
+  works_days: 270                  # S9's yearly allowance for upkeep. 20 of them came home from paid work
   weave_m_day: 3                   # S9's rate for wattle
   weave_share: 0.2                 # S9 reweaves a fifth a year
   wattle_m3_m: 0.02                # S5's trial rate
   dig_m3_day: 3                    # S6's rate
   place_clear_m: {building: 3, tree: 2}
   floor_slack_m: 0.02
-cow:                               # Our trial figures. All need sources
+cow:                               # Checked against RW-HIST-092, 093 and 095. Mowing speed is a trial
   days_on_grass: 180
   dry_kg_day: 11
   gentle_meadow_ha: 2.9           # Meadow under 25% slope that she can walk to, measured on S14
-  meadow_kg_ha: 2500               # Dry hay weight from one rough cut or a season's grazing
+  meadow_kg_ha: 2500               # Dry hay. Unmanured Welsh upland meadows gave 1,800 to 2,800
   mow_ha_day: 0.3
+  stack_m3: 20                    # Round, 3.6 m across and 2.8 m high
+  hay_kg_m3: 100                  # S9's figure for loose hay
   turn_and_carry: 2                # Days of drying and carrying for each day of mowing
 
 # Every daily need, and the entry that answers it. {file: [id, ...]}

@@ -285,7 +285,7 @@ def build() -> None:
             "Every rate (dung, ash, slops, fire runs, snow) is a trial pending primary-source village-practice review.",
             "River water takes minutes to arrive: every home relies on its own 200 L cask first.",
             "No characters appear on screen — services read through casks, docks, heaps, privies and trodden paths.",
-            "Sickness and birth care (SV-sick) remains open; 1 villager (Embry) has no assigned bed.",
+            "Sickness and birth care (SV-sick) relies on home nursing, NH-3's eldest, Trader potions and Whiterun; lamp fat and sick-day slack remain tight.",
         ],
     }
 

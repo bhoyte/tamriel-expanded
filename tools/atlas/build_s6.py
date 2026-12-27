@@ -239,6 +239,7 @@ def build() -> None:
         "horse_ramp": g["horse_ramp"],
         "path_t5": g["path_t5"],
         "log_roll": g["log_roll"],
+        "wheel_pit": g.get("wheel_pit"),
         "pads": g["pads"],
         "ways": g["ways"],
         "rain": {
@@ -716,6 +717,18 @@ function renderWorks() {
   const hrHit = el('polyline', { points: ptsStr(rpts), class: 'hit-line' }, g);
   el('title', {}, hrHit).textContent = `Horse ramp: ${hr.slope_pct}% (6 to 1), ${hr.wide_m}×${hr.length_m} m along bank`;
   hrHit.onclick = () => selectItem('S6-horse-ramp', false, true);
+
+  // Sawmill wheel pit (from S15, left out of ground raster)
+  if (D.wheel_pit && D.wheel_pit.ring_m && D.wheel_pit.ring_m.length >= 3) {
+    const wp = D.wheel_pit;
+    const wpPoly = el('polygon', { points: ptsStr(wp.ring_m), fill: 'rgba(92,200,215,0.22)', stroke: '#5cc8d7', 'stroke-width': 1.2, 'stroke-dasharray': '2.2,1.4' }, g);
+    el('title', {}, wpPoly).textContent = `Sawmill wheel pit (S15): ${wp.dig_m3} m³ dig, ${wp.stone_m3} m³ stone, ${wp.deepest_m} m deepest (${wp.person_days} d)`;
+    const cx = wp.ring_m.reduce((a, p) => a + p[0], 0) / wp.ring_m.length;
+    const cy = wp.ring_m.reduce((a, p) => a + p[1], 0) / wp.ring_m.length;
+    const [wx, wy] = toSvg(cx, cy);
+    const wl = el('text', { x: wx, y: wy - 3.6, 'text-anchor': 'middle', fill: '#9fe6f2', 'font-size': 2.9, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.8, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+    wl.textContent = `Wheel pit (${wp.dig_m3} m³)`;
+  }
 }
 
 function renderLogRoll() {
@@ -1047,6 +1060,7 @@ function renderEarthworkTab() {
         <tr><td><b>12 homes, pads, cellar, T5 &amp; horse ramp</b></td><td class="num">${t.cut_m3.toFixed(1)}</td><td class="num">${t.fill_m3.toFixed(1)}</td><td class="num">${t.stone_m3.toFixed(1)}</td><td class="num"><b>${t.person_days}</b></td></tr>
         <tr><td>Proposed channels (5 reaches, chosen widths)</td><td class="num">${t.channels_m3}</td><td class="num">—</td><td class="num">not priced</td><td class="num"><b>${t.channels_person_days}</b></td></tr>
         <tr><td><i>Subtotal (buildings + proposed channels)</i></td><td class="num"><i>${(t.cut_m3 + t.channels_m3).toFixed(1)}</i></td><td class="num"><i>${t.fill_m3.toFixed(1)}</i></td><td class="num"><i>${t.stone_m3.toFixed(1)}+</i></td><td class="num"><i>${t.person_days + t.channels_person_days}</i></td></tr>
+        ${D.wheel_pit ? `<tr><td>Sawmill wheel pit (S15, deepest ${D.wheel_pit.deepest_m} m; left out of ground raster)</td><td class="num">${D.wheel_pit.dig_m3}</td><td class="num">—</td><td class="num">${D.wheel_pit.stone_m3}</td><td class="num">${D.wheel_pit.person_days}</td></tr>` : ''}
         <tr><td>Optional hollow relief cuts (${hOut.length} trenches, separate)</td><td class="num">${hDig}</td><td class="num">—</td><td class="num">—</td><td class="num">${hDays}</td></tr>
       </tbody></table>
       <div style="font-size:9px;color:var(--muted);margin-top:5px;line-height:1.35"><b>Not included:</b> ${h(t.without)}. NH-3 also overlaps 6 m² of mapped rock where hand digging may be slower.</div>

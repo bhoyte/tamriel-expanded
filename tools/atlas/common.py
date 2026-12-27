@@ -42,6 +42,7 @@ SHEET_NAV = [
     ("S13", "S13 · The Look", "S13.html"),
     ("S14", "S14 · Whole Ground", "S14.html"),
     ("S15", "S15 · Shots Drawn", "S15.html"),
+    ("S16", "S16 · Does It Fit?", "S16.html"),
 ]
 
 
@@ -376,4 +377,35 @@ td{padding:4px 6px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
 .ask{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:5px;padding:7px 9px;font-size:10.6px;line-height:1.38}
 .link-chip{display:inline-block;background:#192836;border:1px solid #2f465c;color:#9edcf0;font-size:9px;padding:1px 5px;border-radius:4px;margin:2px 3px 0 0;cursor:pointer;font-family:Consolas,monospace}
 .link-chip:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Phone-first rules below 700px: readable text & 44px touch targets on every sheet */
+@media (max-width: 700px){
+  body{height:auto!important;min-height:100vh!important;overflow-y:auto!important;overflow-x:hidden!important;font-size:15px!important}
+  header{padding:10px!important;gap:8px!important}
+  .brand{gap:8px!important;width:100%!important}
+  h1{font-size:20px!important;line-height:1.25!important}
+  h2{font-size:18px!important;line-height:1.25!important}
+  .workspace{display:flex!important;flex-direction:column!important;overflow:visible!important;min-height:0!important}
+  aside,aside.right{width:100%!important;max-width:100%!important;border-right:none!important;border-left:none!important;border-bottom:1px solid var(--border)!important;overflow:visible!important;padding:12px!important}
+  .center{overflow:visible!important;width:100%!important}
+  .mapwrap{min-height:320px!important;height:52vh!important}
+  .bottom,.bottom.tall{height:auto!important;min-height:240px!important}
+  .bbody{overflow-x:auto!important;padding:10px!important}
+  .btabs{flex-wrap:wrap!important;gap:6px!important;padding:8px!important}
+  .btabs .grp{flex-wrap:wrap!important;overflow-x:visible!important;gap:6px!important}
+  .snav-wrap{flex-wrap:nowrap!important;overflow-x:auto!important;width:100%!important;border-radius:6px;-webkit-overflow-scrolling:touch;gap:4px!important;padding:4px!important}
+  .snav{flex:0 0 auto!important;white-space:nowrap!important;border-radius:4px!important}
+  .hcontrols,.seg,.ifilter{flex-wrap:wrap!important;gap:6px!important}
+  .ask-list,.kpi-grid{grid-template-columns:1fr!important;gap:8px!important}
+  .ilist,.slist{max-height:360px!important}
+  body,p,li,td,.card,.ask,.meta-box,.lim-box,.alert-box,.ok-box,.claimbox,.irow,.nrow,.scard,.srow,.lrow,.find-card,.story-box,.intro,.item-card,.pcard,.rcard,.ocard,.ccard,.hcard,.gcard,.secard,.tcard,.kc-card,.fl-card,.open-box,.open-card .build,.beat p,.cue,.lstep,.elev-card,.sketch-card{font-size:15px!important;line-height:1.45!important}
+  .sub,.sect-title,th,.kpi .k,.vkpi .k,.bchip,.b-chip,.bchip-g,.mpill,.tag-open,.tag-rough,.status-pill,.sbadge,.sid-badge,.hud-tl,.hud-bl,.season-note,.mini-cap,.pic-head,.scard-sub,.scard-name,.subj-row,.link-chip,.slbar,.area,.srow .area,.sm,.k-chip,.l-chip,.o-chip,.p-chip,.c-tag,.h-chip,.opt-chip,.opt-note,.exag-badge,.map-note-pill,.sc-note,.sec-card .sc-note,.sec-side,.sec-sub,.v-kicker,.v-note,.badge,.bar-axis,.bar-seg,.beat .bn,.big-seg,.brow,.cap-card .lbl,.ccard .cm,.chk-note,.clock-time,.cue .cm,.cue .cn,.elev-card .em,.fill-bar,.fire-list,.gcell,.gcmp-meta,.grp-title,.hr-row,.ist,.ist b,.leg-tx span,.leg-tx strong,.legend-bar,.legend-row,.lstep .sm,.lstep .sn,.matrix-wrap td,.matrix-wrap th,.nb-item,.nnum,.not-placed,.ocard .om,.ov-cap .quote,.ov-cap .top,.rcard .cnt,.sketch-card .sn,.smeta,.stage-title .id,.swbox .hx,.swbox .lbl,.thick-key,.beat h4,.ccard h4,.cue h4,.elev-card h4,.gcard h4,.hcard h4,.item-card h5,.lstep h4,.rcard h4,.scard h4,.sec-card h4,.secard h4,.sketch-card h4,.tcard h3,[style*="font-size:7"],[style*="font-size:8"],[style*="font-size:9"],[style*="font-size:10"],[style*="font-size:11"],[style*="font-size:12"],[style*="font-size: 7"],[style*="font-size: 8"],[style*="font-size: 9"],[style*="font-size: 10"],[style*="font-size: 11"],[style*="font-size: 12"]{font-size:13px!important;line-height:1.35!important}
+  .kpi .v,.vkpi .v{font-size:18px!important}
+  .hud-tl{max-width:calc(100% - 56px)!important}
+  .season-note{max-width:calc(100% - 18px)!important}
+  button,.seg button,.mob-seg button,.mini-btns button,.vpbtn,.btab,.fbtn,.ifilter .fbtn,.zbtn,.snav,.exp-btn,.toggle-btn,.meta-btn,.sec-btn{min-height:44px!important;min-width:44px!important;padding:8px 12px!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  label.lrow,.irow,.scard,.nrow,.srow{min-height:44px!important;padding:8px 10px!important}
+  table{display:block!important;overflow-x:auto!important;max-width:100%!important}
+  th,td{padding:8px 10px!important}
+}
 """

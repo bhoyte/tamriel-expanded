@@ -81,8 +81,8 @@ tasks:
   spare: Unbooked time
 totals:
   available_days: 5500
-  local_days: 3831
-  outside_days: 1668
+  local_days: 3851
+  outside_days: 1648
   spare_days: 1
   day_hours: 8
   saw_shifts: 40
@@ -150,11 +150,11 @@ months:
   pack_turns: 13
   guests: 300
 - month: July
-  work: Prepare for harvest absences and inspect the barns.
-  trace: Bare hooks show how much tackle has gone down the hill.
+  work: Mow, turn and stack the cow's hay. Prepare for harvest absences and inspect the barns.
+  trace: A fresh round haystack by the pen. Bare hooks show how much tackle has gone down the hill.
   capacity_days: 500
-  local_days: 319
-  away_days: 181
+  local_days: 327
+  away_days: 173
   free_days: 0
   saw_shifts: 0
   pack_turns: 12
@@ -181,10 +181,10 @@ months:
   guests: 300
 - month: October
   work: Finish the roots and mend weak fencing before the first winter runs.
-  trace: Crates fill the dark wall and cut rods lie by the latch.
+  trace: Straw and turf close the two root heaps, and cut rods lie by the latch.
   capacity_days: 475
-  local_days: 318
-  away_days: 157
+  local_days: 324
+  away_days: 151
   free_days: 0
   saw_shifts: 0
   pack_turns: 9
@@ -193,8 +193,8 @@ months:
   work: Last pack turns. Winter hauling begins.
   trace: The bright wear line rises in the hay loft as the shutters close.
   capacity_days: 400
-  local_days: 316
-  away_days: 84
+  local_days: 322
+  away_days: 78
   free_days: 0
   saw_shifts: 0
   pack_turns: 13
@@ -2885,7 +2885,7 @@ homes:
     - 0.0
     - 0.0
     - 8.0
-    - 61.333333
+    - 125.333333
     - 49.333333
     - 32.0
     - 2.666667
@@ -2898,7 +2898,7 @@ homes:
     - 256.0
     - 256.0
     - 256.0
-    - 256.0
+    - 192.0
     - 288.0
     - 288.0
     - 256.0
@@ -3156,6 +3156,32 @@ homes:
     - 41.333333
     - 76.66
     - 49.066667
+    maintenance:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 48.0
+    - 48.0
+    - 0.0
+    outside:
+    - 192.0
+    - 146.715627
+    - 192.0
+    - 256.0
+    - 256.0
+    - 256.0
+    - 256.0
+    - 288.0
+    - 288.0
+    - 208.0
+    - 90.9656
+    - 112.096555
     rounding:
     - 0.0
     - 0.0
@@ -3169,19 +3195,6 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    outside:
-    - 192.0
-    - 146.715627
-    - 192.0
-    - 256.0
-    - 256.0
-    - 256.0
-    - 256.0
-    - 288.0
-    - 288.0
-    - 256.0
-    - 138.9656
-    - 112.096555
   january:
     hours:
     - hour: 0

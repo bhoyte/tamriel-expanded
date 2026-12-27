@@ -32,7 +32,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. All three agents have signed it off, and the user has seen it.
 
-**Where that stands, 27 December 2026.** `python -m engine.fit riverwood` tests point 7. 18 of 21 checks agree. The other three wait for Codex's yes in S9: the ladders, the extra roots, and 45 days of fence mending and haymaking. The eight things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Also left: sheets that can be read on a phone, sources for our trial figures, and the three sign-offs.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 22 checks agree. Codex ran out of usage, and the user said to go on without it, so Claude changed S9 and S10. Codex can check those changes when it returns. The eight things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Left: small labels on phones, sources for some trial figures, Gemini's sign-off and the user's look.
 
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 

@@ -46,13 +46,18 @@ class Fit(unittest.TestCase):
         v["shots"][3]["caption"] = "20 guest beds."
         self.assertFalse(self.result(self.changed(views_y=v), fit.words, "captions"))
 
-    def test_booking_the_new_fences_stops_counting_them_twice(self):
+    def test_unbooked_fence_work_is_noticed(self):
+        ask = "yearly upkeep"
+        self.assertTrue(self.result(self.layers, fit.work_and_wood, ask))
         g = copy.deepcopy(self.layers.goods_y)
-        before = {q: v for q, _, v, _ in fit.work_and_wood(self.layers)}["Does the yearly upkeep fit the days set aside?"]
-        next(j for j in g["upkeep"]["jobs"] if j["name"] == "Wattle")["where"].append("GD-north")
-        after = {q: v for q, _, v, _ in fit.work_and_wood(self.changed(goods_y=g))}["Does the yearly upkeep fit the days set aside?"]
-        self.assertGreater(before["new garden fences"], 0)
-        self.assertEqual(after["new garden fences"], 0)
+        wattle = next(j for j in g["upkeep"]["jobs"] if j["name"] == "Wattle")
+        wattle["where"] = [n for n in wattle["where"] if not n.startswith("GD-")]
+        self.assertFalse(self.result(self.changed(goods_y=g), fit.work_and_wood, ask))
+
+    def test_a_lost_working_day_is_noticed(self):
+        d = copy.deepcopy(self.layers.days_y)
+        d["homes"][6]["monthly_hours"]["outside"][0] -= 8
+        self.assertFalse(self.result(self.changed(days_y=d), fit.people, "year's work"))
 
 
 if __name__ == "__main__":

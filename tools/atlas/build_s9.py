@@ -17,6 +17,7 @@ import yaml
 
 from common import (  # noqa: E402
     ATLAS_DIR,
+    DATA_DIR,
     SHEETS_DIR,
     SHARED_CSS,
     load_base_atlas_data,
@@ -67,6 +68,19 @@ def build() -> None:
     s5_yaml = yaml.safe_load((ATLAS_DIR / "draft/S5.yaml").read_text(encoding="utf-8"))
     goods = yaml.safe_load((ATLAS_DIR / "goods.yaml").read_text(encoding="utf-8"))
     places = _build_places_map(s4_yaml, s5_yaml)
+    ground_path = DATA_DIR / "ground.json"
+    if ground_path.exists():
+        gj = json.loads(ground_path.read_text(encoding="utf-8"))
+        for gd in gj.get("gardens", []):
+            pts = gd.get("line_m") or []
+            if pts:
+                places[gd["id"]] = {
+                    "id": gd["id"],
+                    "label": gd.get("name") or gd["id"],
+                    "kind": "garden",
+                    "known": False,
+                    "at_m": _centroid(pts),
+                }
 
     missing = set()
     for it in goods["items"]:

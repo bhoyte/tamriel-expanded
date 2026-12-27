@@ -146,11 +146,11 @@ calendar:
   - 339
   - 348
   - 320
-  - 319
+  - 327
   - 308
   - 305
-  - 318
-  - 316
+  - 324
+  - 322
   - 321
   outside:
   - 135
@@ -159,11 +159,11 @@ calendar:
   - 111
   - 127
   - 155
-  - 181
+  - 173
   - 216
   - 195
-  - 157
-  - 84
+  - 151
+  - 78
   - 79
   spare:
   - 0
@@ -303,11 +303,11 @@ calendar:
     - 26
     - 37
     - 34
-    - 31
+    - 39
     - 21
     - 18
-    - 24
-    - 19
+    - 30
+    - 25
     - 12
     deliveries:
     - 0.0
@@ -331,10 +331,10 @@ trade:
     inn: 5380
     stable: 2690.0
     repair: 273.727
-  outside_days: 1668
+  outside_days: 1648
   outside_net_d_per_day: 3.0893
-  outside_d: 5152.9489
-  balance_d: -2409.528
+  outside_d: 5091.1629
+  balance_d: -2471.314
   currency: Historical comparison pence. Not septims. Gate costs before freight.
   sold_services:
     guest_days: 2690
@@ -345,7 +345,7 @@ trade:
     hunt or fish credited.
   open: Clothing, rent, taxes, animals, lamp fuel, soap, pitch and reed procurement are unpriced. Neither the garden
     shortfall nor further wages are included in the base bill.
-  sales_note: Inn 5380d, stabling 2690d and outside forge work 273.73d. Paid absences add 5152.95d. No sale of timber
+  sales_note: Inn 5380d, stabling 2690d and outside forge work 273.73d. Paid absences add 5091.16d. No sale of timber
     or grain.
 garden:
   required_gross_m2: 3069.36
@@ -370,10 +370,11 @@ garden:
   - 0.4
   - 0.0
   - 0.0
-  rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. Keep the extra beds unplaced. If unavailable,
-    buy the missing roots or cut the ration. Price at the existing vegetable proxy before freight.
-  cool_space: The cellar allocation combines bought roots, garden food, dairy and cheese. Test shelving and aisle clearance
-    in B2. The grain and dry peas stay elsewhere.
+  rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. S14 places the extra beds in five new gardens.
+    Their soil is unknown. If they fail, buy the missing roots or cut the ration. Price at the existing vegetable proxy
+    before freight.
+  cool_space: The cellar holds bought roots, the two older gardens' crops, dairy and cheese. Roots from the new gardens
+    stay in two earth heaps. The grain and dry peas stay elsewhere.
 items:
 - id: buy-wheat
   name: Bread and brew wheat
@@ -836,11 +837,11 @@ items:
   source_plot: YD-gardens-back
   required_gross_m2: 531.93
 - id: crop-unplaced
-  name: Extra beds still to locate
-  place: ST-cellar
+  name: Roots from the five new gardens
+  place: GD-gerdur
   unit: kg
-  container: 56 crate spaces of 25 kg
-  capacity: 1400
+  container: Two straw-lined earth heaps of about 650 kg, one by GD-gerdur and one by GD-south
+  capacity: 1296
   received: 1337.8568
   issued: 1337.8568
   stock:
@@ -849,10 +850,10 @@ items:
   - 14.3418
   - 810.4201
   full_pct:
-  - 35.1
-  - 13.0
-  - 1.0
-  - 57.9
+  - 37.9
+  - 14.0
+  - 1.1
+  - 62.5
   end_month:
   - 490.7616
   - 398.8597
@@ -866,9 +867,9 @@ items:
   - 810.4201
   - 694.8293
   - 592.51
-  sign: Slatted bins against the cool wall. Leave a walking aisle.
+  sign: A low turf hump with a straw vent. One end is open by midwinter.
   basis: conditional
-  source_plot: null
+  source_plot: S14
   required_gross_m2: 2389.03
 - id: fuel-FW-Inn
   name: Covered household fuel
@@ -1608,31 +1609,31 @@ items:
   place: YD-gardens-back
   unit: m of fence
   container: Tied bundles by the garden gate
-  capacity: 60
-  received: 53.04
-  issued: 53.04
+  capacity: 165
+  received: 164.64
+  issued: 164.64
   stock:
   - 0.0
-  - 41.2533
-  - 29.4667
-  - 8.84
+  - 110.7578
+  - 86.8102
+  - 38.9149
   full_pct:
   - 0.0
-  - 68.8
-  - 49.1
-  - 14.7
+  - 67.1
+  - 52.6
+  - 23.6
   end_month:
   - 0.0
   - 0.0
-  - 53.04
-  - 41.2533
-  - 29.4667
-  - 29.4667
-  - 29.4667
-  - 29.4667
-  - 17.68
-  - 8.84
-  - 0.0
+  - 164.64
+  - 110.7578
+  - 86.8102
+  - 86.8102
+  - 86.8102
+  - 86.8102
+  - 74.8364
+  - 38.9149
+  - 5.9869
   - 0.0
   sign: Fresh willow colour at the foot of the oldest panels.
   basis: trial
@@ -1847,6 +1848,39 @@ items:
   sign: A separate halter groove. Feed source still open.
   basis: trial
   flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: cow-hay
+  name: The cow's winter hay
+  place: FN-cow-paddock
+  unit: kg
+  container: One round stack beside the pen, 3.6 m across and 2.8 m high
+  capacity: 2040
+  received: 2035
+  issued: 2035
+  stock:
+  - 869
+  - 0
+  - 2035
+  - 1881
+  full_pct:
+  - 42.6
+  - 0.0
+  - 99.8
+  - 92.2
+  end_month:
+  - 869
+  - 561
+  - 220
+  - 0
+  - 0
+  - 0
+  - 2035
+  - 2035
+  - 2035
+  - 1881
+  - 1551
+  - 1210
+  sign: A stack cut down one side like a loaf. A bare ring in spring.
+  basis: trial
 - id: hens
   name: Chickens
   place: FN-cow-paddock
@@ -2337,10 +2371,10 @@ tools:
     NH-5: 1
     NH-6: 1
 - id: ladders
-  place: ST-boards
+  place: Riverwood Trader
   name: Fire ladders and long hooks
   owned: 4
-  container: Outside wall under the long eave
+  container: Under the eaves of the end wall, in the middle of the village
   stock:
   - 4
   - 4
@@ -3516,7 +3550,7 @@ upkeep:
     known_thatch_m2: 1609.5373
     new_shingle_m2: 1160.5796
     other_shingle_m2: 878.1185
-    wattle_m: 265.2
+    wattle_m: 823.2
     channel_m: 481
   geometry: Six split roofs using the kit pitches and a 26 degree gallery, 0.5 m horizontal overhang at the four outer
     edges. Other buildings use rectangular S4 envelopes with the same allowance. Replace those approximations with B1
@@ -3602,12 +3636,17 @@ upkeep:
     - FN-privy-south
     - FN-manure-screen
     - FN-t5-cut-rail
-    annual: 53.04
+    - GD-north
+    - GD-stable
+    - GD-east
+    - GD-gerdur
+    - GD-south
+    annual: 164.64
     unit: m
-    person_days: 18
-    wood_input_m3: 1.06
+    person_days: 55
+    wood_input_m3: 3.29
     inside_existing_m3: 0
-    additional_m3: 1.06
+    additional_m3: 3.29
     rule: Reweave a fifth at 3 m per day. Includes rails counted as wattle on S5. Test against wood supply even though
       pliant rods may need a different cutting ground.
     basis: trial
@@ -3615,15 +3654,15 @@ upkeep:
     - 0
     - 0
     - 0
-    - 4
-    - 4
+    - 18
+    - 8
     - 0
     - 0
     - 0
     - 4
-    - 3
-    - 3
-    - 0
+    - 12
+    - 11
+    - 2
   - name: Gate frames
     where:
     - GT-north
@@ -3741,6 +3780,30 @@ upkeep:
     - 2
     - 2
     - 2
+  - name: Cow's hay
+    where:
+    - FN-cow-paddock
+    annual: 2035
+    unit: kg
+    person_days: 8
+    wood_input_m3: 0
+    inside_existing_m3: 0
+    additional_m3: 0
+    rule: One cut of about 0.8 ha at 0.3 ha a day, with two days of turning and carrying for each day of mowing.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 8
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
   existing_works_days:
   - 7
   - 7
@@ -3748,53 +3811,54 @@ upkeep:
   - 26
   - 37
   - 34
-  - 31
+  - 39
   - 21
   - 18
-  - 24
-  - 19
+  - 30
+  - 25
   - 12
   additional_forest_days:
+  - 4
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   - 3
-  - 0
-  - 1
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 1
-  - 2
   unassigned_works_days:
+  - 0
+  - 0
+  - 0
   - 1
-  - 0
-  - 0
-  - 15
-  - 5
+  - 1
   - 2
   - 4
   - 0
   - 1
-  - 4
-  - 2
-  - 3
-  works_used: 213
-  additional_wood_m3: 7.5147
+  - 1
+  - 0
+  - 0
+  works_used: 260
+  additional_wood_m3: 9.7467
   headroom_before_m3: 46.0584
-  headroom_after_m3: 38.5437
-  stress_days: 312
-  stress_gap_days: 61
-  verdict: Fits only within the existing 250 works days. Leave the remainder for paths, stone, bridge and unscheduled
-    repairs. The seven extra cutting and handling days use the same allowance. There is just one open day outside it.
-    At half the assumed roof output the upkeep cannot fit without displacing other work.
+  headroom_after_m3: 36.3117
+  stress_days: 359
+  stress_gap_days: 88
+  verdict: Fits the 270 works days with 10 to spare. That took 20 days of paid work away from home. The remainder covers
+    paths, stone, bridge and unscheduled repairs. There is just one open day outside it. At half the assumed roof output
+    the upkeep misses by 88 days.
   forge_note: Tool mends tagged forge use the 120 local smith days. Those tagged works are in the repair row. No double
     booking.
+  cow_hay_days: 8
 open_points:
-- Only two garden plots are fenced. The remaining roots are a need, not a harvest in hand.
+- S14 places five new gardens. Their soil is unknown, so those roots are a plan, not a harvest in hand.
 - Hay and grain capacities are nominal. Verify loft load, headroom and dry aisles against B2.
-- One cow and chickens have a pen in S5 but no separate feed allotment here. Visitor and resident horse fodder is already
-  spoken for.
+- The cow now has meadow hay of her own. The chickens still have no feed allotment. Visitor and resident horse fodder
+  is already spoken for.
 - Reed harvest, animal feed beyond two horses and a dark winter for the mill could each break the trial. No named supplier
   is assumed.

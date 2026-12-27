@@ -295,7 +295,7 @@ def run(city, look_for_more=False):
 
     # Earth heaps for the roots, beside each gate
     c, clamps = cfg["clamps"], []
-    each = c["size_m"][0] * 0.5 * 1.2 * 0.8  # A ridge 1.2 m wide and 0.8 m high inside its cover
+    each = 0.5 * np.prod(c["core_m"])  # A ridge of roots inside its cover
     count = int(np.ceil(c["kg"] / c["kg_per_m3"] / each))
     heap = g.empty()
     share = np.argsort([-q["mask"].sum() for q in gardens])

@@ -67,6 +67,10 @@ def people(L):
     yield "How many people live here?", same(total), total, ""
     odd = sorted(n for n in set(homes) | set(lives) | set(rooms) if not homes.get(n) == lives.get(n) == rooms.get(n))
     yield "Does each home hold the same people on every sheet?", not odd, {"homes": len(homes), "differ": odd}, "S8, S10 and S12"
+    c, t = L.goods_y["calendar"], L.days_y["totals"]
+    hours = {k: round(sum(sum(h["monthly_hours"].get(k, [0])) for h in L.days_y["homes"]) / 8) for k in ("maintenance", "outside")}
+    got = {"S9 local": sum(c["local"]), "S10 local": t["local_days"], "S9 paid work": sum(c["outside"]), "S10 paid work": t["outside_days"], "S10 homes, paid work": hours["outside"], "S9 upkeep": sum(c["task_days"]["maintenance"]), "S10 homes, upkeep": hours["maintenance"]}
+    yield "Does the year's work add up the same way?", got["S9 local"] == got["S10 local"] and got["S9 paid work"] == got["S10 paid work"] == hours["outside"] and got["S9 upkeep"] == hours["maintenance"], got, "S9 and S10"
     guests = sum(b.get("guests") or 0 for b in L.rooms["buildings"])
     yield "Does everyone have a bed?", L.rooms["totals"]["beds"] >= total["S2"] + guests, {"beds": L.rooms["totals"]["beds"], "people": total["S2"], "guests": guests}, ""
 
@@ -138,18 +142,19 @@ def food(L):
     graze = cow["days_on_grass"] * cow["dry_kg_day"] / cow["meadow_kg_ha"]
     hay_kg = (365 - cow["days_on_grass"]) * cow["dry_kg_day"]
     cut = hay_kg / cow["meadow_kg_ha"]
-    barn = next(i for i in L.goods_y["items"] if i["id"] == "buy-hay")
-    over = hay_kg - (barn["capacity"] - max(barn["end_month"]))
-    cock = any(t["id"] == "haycock" for t in L.ground["things"])
-    yield "Can the village feed its cow?", graze + cut <= cow["gentle_meadow_ha"] <= meadow and (over <= 0 or cock and over < 400), {
-        "grazing_ha": round(graze, 2), "hay_ha": round(cut, 2), "gentle_meadow_ha": cow["gentle_meadow_ha"], "winter_hay_kg": round(hay_kg), "outside the barn_kg": round(max(over, 0))}, "Trial figures"
+    booked = next((i for i in L.goods_y["items"] if i["id"] == "cow-hay"), dict(received=0))
+    stack = cow["stack_m3"] * cow["hay_kg_m3"] if any(t["id"] == "haystack" for t in L.ground["things"]) else 0
+    yield "Can the village feed its cow?", graze + cut <= cow["gentle_meadow_ha"] <= meadow and abs(booked["received"] - hay_kg) < 50 and stack >= 0.95 * hay_kg, {
+        "grazing_ha": round(graze, 2), "hay_ha": round(cut, 2), "gentle_meadow_ha": cow["gentle_meadow_ha"], "winter_hay_kg": round(hay_kg), "S9 books_kg": booked["received"], "stack_holds_kg": stack}, "Trial figures"
     d = L.services["dung"]
     yield "Does all the dung go somewhere?", d["all_garden_would_take_t"] + d["pack_string_goes_home_empty_t"] >= d["rotted_t"], {
         "made_t": d["rotted_t"], "gardens_take_t": d["all_garden_would_take_t"], "must_leave_t": round(d["rotted_t"] - d["all_garden_would_take_t"], 1)}, "S8 and S14"
 
 
 def load_clamps(L):
-    return load_yaml(L.src / "ground.yaml")["clamps"]["kg"]
+    """What one root heap holds, in kg."""
+    c = load_yaml(L.src / "ground.yaml")["clamps"]
+    return round(0.5 * float(np.prod(c["core_m"])) * c["kg_per_m3"])
 
 
 def work_and_wood(L):
@@ -161,8 +166,8 @@ def work_and_wood(L):
     hay = (365 - cow["days_on_grass"]) * cow["dry_kg_day"] / cow["meadow_kg_ha"] / cow["mow_ha_day"] * (1 + cow["turn_and_carry"])
     hay = 0 if up.get("cow_hay_days") else hay
     need = up["works_used"] + weave + hay
-    yield "Does the yearly upkeep fit the days set aside?", need <= r["works_days"], {
-        "S9 books": up["works_used"], "new garden fences": round(weave), "cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, "No slack for bad luck"
+    yield "Does the yearly upkeep fit the days set aside?", need <= r["works_days"] == sum(up["existing_works_days"]), {
+        "S9 books": up["works_used"], "not booked, garden fences": round(weave), "not booked, cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, "Ten days to spare. If roofing goes at half speed, it misses by 88"
 
     mend = 0 if booked else t["new_fence_m"] * r["weave_share"] * r["wattle_m3_m"]
     spare = up["headroom_after_m3"] - mend

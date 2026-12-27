@@ -802,7 +802,7 @@ function renderYear() {
   document.getElementById('yearFindings').innerHTML = `
     <div class="find-card"><b>Grinding is ~${st.grind_vs_mill_ratio}&times; sawing</b><br/>Hand-grinding takes <b>${st.annual_tasks.grinding.toFixed(0)} d/yr</b> vs <b>${st.annual_tasks.mill.toFixed(0)} d/yr</b> sawing. The mill is the landmark, not the main daily chore.</div>
     <div class="find-card coral"><b>The village needs little sawing</b><br/>Local orders take just <b>${st.saw_shifts_total.toFixed(0)} half-day shifts</b> (${st.year.wood_m3.sawlogs} logs) in ${st.saw_window}. The mill can cut far more, and soldiers now buy the rest.</div>
-    <div class="find-card cyan"><b>Almost zero slack</b><br/><b>${st.days_local_total.toFixed(0)} d</b> local + <b>${st.days_outside_total.toFixed(0)} d</b> paid outside fills all <b>${st.days_available_total.toFixed(0)} d</b> available. Every spare day is sold outside.</div>`;
+    <div class="find-card cyan"><b>Almost zero slack</b><br/><b>${st.days_local_total.toFixed(0)} d</b> local + <b>${st.days_outside_total.toFixed(0)} d</b> paid outside fills all <b>${st.days_available_total.toFixed(0)} d</b> available. Every spare day is sold outside. <i>(Later updated in S9 to 1,648 paid outside days after 20 days moved home for new garden fence and cow-hay upkeep.)</i></div>`;
 }
 
 function renderHomes() {

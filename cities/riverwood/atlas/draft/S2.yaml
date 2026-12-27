@@ -143,7 +143,7 @@ items:
   - id: S2-work-calendar
     name: Zero-slack annual labour calendar
     job: Balances 5,500 worker-days/yr across 25 full-time equivalents (12 away at once)
-    why: Every spare day is sold outside the village — 1,668 paid outside days. Home needs the largest share of the days in Nov–Dec (80%) and the most days in Apr–May. Outside work peaks Jul–Sep. Almost zero slack remains for illness, storms or construction
+    why: Every spare day is sold outside the village — 1,668 paid outside days in S2 (later reduced to 1,648 in S9 after 20 days moved home for new garden fence and cow-hay upkeep). Home needs the largest share of the days in Nov–Dec (80%) and the most days in Apr–May. Outside work peaks Jul–Sep. Almost zero slack remains for illness, storms or construction
     basis: calculated
     sources: ["RW-REC-015", "RW-HIST-036", "RW-HIST-037", "RW-HIST-038", "cities/riverwood/livelihood.md", "pipeline/cities/riverwood/atlas/data/people.json"]
     next: S3 minimizes wasted walking/hauling minutes so daily labour stays feasible
@@ -439,5 +439,5 @@ asks_for_s3:
   - "Solve daily bucket-water trips (880 L residents + 200 L seasonal guests) from marker 000AAA10 [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
   - "Map raw sawlogs (58 per year) from the 85.44 ha working woods onto the river island, and finished dry boards off the island without conflicting with +2 m flood access."
   - "Separate noisy/muddy heavy routes (charcoal haul, manure barrows, hay drops to the 51.7 m³ barn) from clean guest arrival paths to the Sleeping Giant Inn."
-  - "Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time (1,668 paid outside days/yr, 12 away at once) across the bridge and southwest exit."
+  - "Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time (1,668 paid outside days/yr in S2; 1,648 after S9's fence and hay upkeep; 12 away at once) across the bridge and southwest exit."
   - "Test whether loaded carts can climb any reach or whether Riverwood is permanently pack-mule and handcart territory inside the village street."

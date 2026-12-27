@@ -10,6 +10,7 @@ are projected onto one picture. Upright lines stay upright. Pictures use game gr
 
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -288,7 +289,7 @@ class Scene:
         shape["lute"] = [(0, 0, 1.6, 0.4, 0.45, 0, sawn)]
         shape["trader-scale"] = [(0, 0, 0.16, 0.16, 1.9, 0, wood), (0, 0, 1.5, 0.1, 0.1, 1.75, sawn), (-0.7, 0, 0.5, 0.5, 0.06, 0.8, wood), (0.7, 0, 0.5, 0.5, 0.06, 0.8, wood)]
         shape["drying-reed"] = [(0, 0, 3, 0.8, 1.6, 0, "reed_thatch")]
-        shape["haycock"] = [(0, 0, 2.2, 2.2, 1.0, 0, "reed_thatch"), (0, 0, 1.3, 1.3, 0.8, 1.0, "reed_thatch")]
+        shape["haystack"] = [(0, 0, 3.6, 3.6, 1.6, 0, "reed_thatch"), (0, 0, 2.6, 2.6, 0.6, 1.6, "reed_thatch"), (0, 0, 1.3, 1.3, 0.6, 2.2, "reed_thatch")]
         shape["ashtub"] = shape["ashtub-south"] = [(0, 0, 0.5, 0.5, 0.5, 0, sawn)]
         middle = {}
         for f in self.faces:
@@ -802,28 +803,48 @@ def find(sc, shot, count=8):
     return sorted(best, key=lambda r: -r[0])[:count]
 
 
-def run(city, only=()):
+WORK = {}  # Each worker keeps its own scene
+
+
+def get_ready(city):
     sc = Scene(city)
-    out = sc.g.land.data / "shots"
-    out.mkdir(exist_ok=True)
-    result, problems = [], []
     lights = {k: light_for(c) for k, c in sc.cfg["light"].items()}
-    dark = {k: shadow_map(sc, l["up"], l["way"]) for k, l in lights.items()}
-    for shot in sc.cfg["shots"]:
-        if only and shot["id"] not in only:
-            continue
-        row = {k: shot[k] for k in ("id", "name", "shot", "eye_m", "look_m", "eye_high_m", "view_deg", "subjects", "teaches", "differs", "caption", "notice", "upright_note") if k in shot}
-        row["pictures"] = {}
-        for season in shot["seasons"]:
-            big = draw(sc, shot, season, (1920, 1080), dark[season], lights[season])
-            pic = Image.fromarray(np.clip(big.img, 0, 255).astype(np.uint8)).resize((1280, 720), Image.LANCZOS)
-            name = f"{shot['id']}_{season}.jpg"
-            pic.save(out / name, quality=90)
-            row["pictures"][season] = f"shots/{name}"
-        row["sees"] = shown(sc, shot, big, shot["subjects"])
-        row["upright"] = upright(big, shot.get("upright_subjects", shot["subjects"][:1]), shot["subjects"])
-        row["buildings_seen"] = int(sum((big.ids == c).mean() > 0.0003 for n, c in big.owners.items() if n and not n.startswith(("FN", "GT", "GD", "BR", "Stone", "FW", "YD", "Water", "root", "Bridge", "Walk")) and n in sc.known))
-        need = sc.cfg["need"]
+    WORK.update(sc=sc, lights=lights, dark={k: shadow_map(sc, l["up"], l["way"]) for k, l in lights.items()})
+
+
+def picture(job):
+    """Draw one shot in one season. The last season also measures what it shows."""
+    k, season, measure = job
+    sc, shot = WORK["sc"], WORK["sc"].cfg["shots"][k]
+    big = draw(sc, shot, season, (1920, 1080), WORK["dark"][season], WORK["lights"][season])
+    name = f"{shot['id']}_{season}.jpg"
+    Image.fromarray(np.clip(big.img, 0, 255).astype(np.uint8)).resize((1280, 720), Image.LANCZOS).save(sc.g.land.data / "shots" / name, quality=90)
+    if not measure:
+        return k, season, name, None
+    skip = ("FN", "GT", "GD", "BR", "Stone", "FW", "YD", "Water", "root", "Bridge", "Walk")
+    return k, season, name, dict(
+        sees=shown(sc, shot, big, shot["subjects"]),
+        upright=upright(big, shot.get("upright_subjects", shot["subjects"][:1]), shot["subjects"]),
+        buildings_seen=int(sum((big.ids == c).mean() > 0.0003 for n, c in big.owners.items() if n and not n.startswith(skip) and n in sc.known)),
+    )
+
+
+def run(city, only=(), workers=4):
+    get_ready(city)
+    sc = WORK["sc"]
+    (sc.g.land.data / "shots").mkdir(exist_ok=True)
+    plan = [(k, s) for k, s in enumerate(sc.cfg["shots"]) if not only or s["id"] in only]
+    jobs = [(k, season, season == s["seasons"][-1]) for k, s in plan for season in s["seasons"]]
+    if len(jobs) > 1:
+        with ProcessPoolExecutor(min(workers, len(jobs)), initializer=get_ready, initargs=(city,)) as pool:
+            done = list(pool.map(picture, jobs))
+    else:
+        done = [picture(j) for j in jobs]
+    result, problems, need = [], [], sc.cfg["need"]
+    for k, shot in plan:
+        row = {n: shot[n] for n in ("id", "name", "shot", "eye_m", "look_m", "eye_high_m", "view_deg", "subjects", "teaches", "differs", "caption", "notice", "upright_note") if n in shot}
+        row["pictures"] = {season: f"shots/{name}" for i, season, name, _ in done if i == k}
+        row.update(next(m for i, _, _, m in done if i == k and m))
         for n, r in row["sees"].items():
             if r["seen"] < need["seen"] or r["in_frame"] < need["in_frame"] or r["of_picture_pct"] < shot.get("least_pct", need["of_picture_pct"]):
                 problems.append(f"{shot['id']} shows {n} poorly: {r}")
