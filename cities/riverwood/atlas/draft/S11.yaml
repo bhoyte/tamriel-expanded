@@ -1,0 +1,233 @@
+# Riverwood Atlas · Sheet S11 — Belief and Custom
+# Content & layout drafted by gemini. Every item is honestly tagged: game, real practice, or ours.
+# Ties every custom, feast, song, burial, shrine and dispute to a real place on S4 / surveyed terrain.
+# Zero characters on screen: shows culture through physical marks left outdoors.
+
+sheet: S11
+title: Belief and custom
+status: drafted
+note: >-
+  Every entry is tagged plainly as game (from Skyrim's own village and lore), real practice (historic northern rural custom,
+  flagged for source verification where not yet in the ledger), or ours (grounded staging chosen for a poor 44-person village).
+  No grand stone temples, rich processions or jarl's courts exist here. Life shows only through what people leave behind.
+
+items:
+  - id: S11-burial-ground
+    name: Burial bench (cairns & plain wooden markers)
+    category: death
+    origin: ours
+    at_m: [828.0, -1432.0]
+    place_note: 15 m beyond NE kitchen gardens · dry, 0% rock, flood-free, 0.5 h winter sun
+    shows_no_people: Stacked fieldstone cairns, weathered pine posts without carving, occasional dried yarrow or heather sprigs, bare turf mounds in snow.
+    job: Quiet grave plot on the dry northeast bench past the gardens, set downhill of the drinking-water reach and clear of every flood band.
+    why: Riverwood has no stone Hall of the Dead or priest. A poor timber village uses shallow turf mounds, low fieldstone cairns and simple split-pine markers that weather quietly back into grass.
+    basis: design
+    sources: [RW-LORE-005]
+
+  - id: S11-bridge-shrine
+    name: Wayside timber shrine at the North Bridge
+    category: belief
+    origin: real practice
+    at_m: [788.0, -1404.0]
+    place_note: Right beside North Gate Frame · dry, 0% rock, 1.8 h midwinter sun
+    shows_no_people: Weathered roofed post-shrine with small carved knot/bird symbol, smooth river pebbles laid on the sill, faded cloth ribbons, pine boughs tucked under the cap.
+    job: Small wayside shrine beside the bridge head dedicated chiefly to Kyne (wind, sky and travellers' weather) and Mara (hearth and home) — quiet, weathered, un-gilded.
+    why: Nords honour the Divines and Kyne especially in outdoor mountain valleys; poor villages historically kept modest timber wayside posts at road crossings. Any Talos token stays private or hidden during the 4E 201 civil war ban.
+    basis: design
+    sources: [RW-LORE-005, RW-GAME-023]
+
+  - id: S11-gathering-green
+    name: Village moot & bonfire green behind the Inn
+    category: gathering
+    origin: ours
+    at_m: [804.0, -1452.0]
+    place_note: Flat bench east of Inn & NH-4 · 0.30 m fall, 0% rock, flood-free
+    shows_no_people: Ring of blackened hearth stones in the turf, stacked split-log benches pulled back against the grass edge, flat trodden centre.
+    job: Open meeting flat large enough for all 44 villagers when the Sleeping Giant Inn's common room is packed — used for storm-watch decisions, harvest/fencing notices, and midsummer or thaw fires.
+    why: The Inn seats travellers and regulars indoors, leaving no single roof large enough for the whole village at once. A level turf green right behind it costs zero timber and drains clean.
+    basis: design
+    sources: [RW-REC-044]
+
+  - id: S11-birch-bench
+    name: Quiet birch bench overlooking the mill bend
+    category: songs
+    origin: ours
+    at_m: [688.0, -1512.0]
+    place_note: West bank overlooking mill arm · 0% rock, floods at +4 m (bench is movable)
+    shows_no_people: Rough split-log bench under golden birch, whittled shavings in the grass, small clay cup left beside a post.
+    job: Informal evening edge for quiet songs, whittling and watching the river ice break — away from the smoke of the forge and noise of the inn yard.
+    why: Ordinary villages keep at least one calm edge that has no job except looking at water. Placing a movable timber bench respects the +4 m flood envelope.
+    basis: design
+    sources: [RW-GAME-003]
+
+  - id: S11-inn-hearth
+    name: Sleeping Giant Inn — winter hall & bard's corner
+    category: songs
+    origin: game
+    at_m: [776.5, -1460.6]
+    place_note: Central road fork · tallest landmark, warm lantern light
+    shows_no_people: Warm glowing shuttered windows, lute resting by the hearth bench (or painted lute/mug sign outside), hearth smoke plume rising cleanly against dark pines.
+    job: Indoor heart of winter social life — hot stew, rumours from the road, outside trade bargains, and Sven's evening ballads in exchange for board and goodwill.
+    why: Skyrim places Orgnar, Delphine and Sven's bard role squarely at the Inn. In a cold mountain valley, the tavern hearth doubles as Riverwood's news wire and winter parlour.
+    basis: source
+    sources: [RW-LORE-001, RW-LORE-005]
+
+  - id: S11-north-gate-custom
+    name: North Gate boundary custom & cart tally post
+    category: custom
+    origin: ours
+    at_m: [785.3, -1402.7]
+    place_note: Beside BR-north-cart drop-bar · bridge arrival
+    shows_no_people: Knife-cut tally notches in the gate post, faded chalk/charcoal marks, small bundle of dried juniper or pine tied to the crossbar at thaw.
+    job: Unwritten boundary ritual where incoming haulers pause at the bar to drop tolls/greetings or mark seasonal cart loads before crossing into the village street.
+    why: Historic toll and parish-boundary gates accumulated notches, weather charms and local notices because every loaded wagon stopped there naturally.
+    basis: design
+    sources: [RW-GAME-016, RW-HIST-084]
+
+  - id: S11-south-gate-watch
+    name: South Gate pine edge & wartime muster mark
+    category: custom
+    origin: game
+    at_m: [655.0, -1544.4]
+    place_note: South pack trail entry · open frame, soldiers off camera on ordinary days
+    shows_no_people: Bare pack-worn earth between posts, carved road arrow on the southbound frame post, no camp or flags on a normal day.
+    job: Recognisable southern threshold marking the transition from Helgen mountain forest into village land; in wartime, Skyrim places three soldiers from each side nearby.
+    why: Episode 1 shows an ordinary working day, so soldiers stay off camera — keeping the frame bare and quiet reflects how tense changes arrive later without inventing fortifications.
+    basis: source
+    sources: [RW-GAME-016, RW-GAME-023]
+
+  - id: S11-gerdur-yard-council
+    name: Gerdur's yard & mill porch — village settlement
+    category: quarrels
+    origin: game
+    at_m: [773.1, -1558.0]
+    place_note: High rear bench · mill-owner household
+    shows_no_people: Chopping block, neatly tallied board stack slate/plank, chalked work marks on the sawmill post.
+    job: Informal voice of authority for local quarrels over mill turns, timber debts and winter board priorities — backed by Alvor (smithy/road) and Lucan (outside trade), with no jarl's magistrate resident.
+    why: Dialogue establishes Gerdur as the mill owner directing workers and speaking for Riverwood's safety to Whiterun. Small Nordic timber villages settled ordinary friction by neighbour elders before ever climbing to a distant hold court.
+    basis: source
+    sources: [RW-LORE-001, RW-LORE-007]
+
+  - id: S11-carved-horns-signs
+    name: Crossed gable horns & painted wooden trade signs
+    category: craft
+    origin: real practice
+    at_m: [727.7, -1505.0]
+    place_note: Inn, Gerdur's, Trader, Alvor's & Sawmill
+    shows_no_people: Weathered ochre/oxblood painted wood signs (anvil, mug, claw/balance, sawblade) swinging on wrought-iron hooks; carved dragon-prow or crossed-plank finials on Inn & Gerdur's.
+    job: Humble decoration that carries real function — naming shops for illiterate travellers while echoing Skyrim's iconic Nordic roof silhouettes.
+    why: Rural northern Europe carved horse-heads or dragon horns along roof ridges for lineage and luck, and hung simple pictograph signs so tired strangers read the street at a glance.
+    basis: design
+    sources: [RW-GAME-017]
+
+  - id: S11-garden-rule-custom
+    name: Shared garden-gate rule & flower borders
+    category: custom
+    origin: real practice
+    at_m: [813.6, -1436.8]
+    place_note: Both kitchen-garden wattle loops (NE & back bench)
+    shows_no_people: Simple wooden peg latches kept closed with twisted willow ties, bundles of dried thyme/chives hung along fence rails, wildflower edges against dark wattle.
+    job: Neighbour custom keeping both shared fences tight and latched from spring sowing until autumn harvest, with each household mending its own measured section.
+    why: Adapts Sweden's 1734 rural fence code directly to Riverwood's two small garden loops — showing community discipline through latched gates and tended rails rather than armed walls.
+    basis: design
+    sources: [RW-HIST-081, RW-HIST-082, RW-HIST-083]
+
+  - id: S11-alvor-hearth-custom
+    name: Forge threshold — spark kerb & iron-blessing marks
+    category: craft
+    origin: ours
+    at_m: [685.6, -1479.7]
+    place_note: Main street forge apron · stone kerb, water cask & sand bucket
+    shows_no_people: Chalk/soot protective rune-cross above smithy lintel (faded, humble), tidy quench tub, sand bucket, iron tongs hanging neatly by size.
+    job: Daily smithy safety ritual — clearing shavings, checking the water cask, banking the evening coals and sweeping ash before nightfall — paired with traditional Nordic blacksmith care marks.
+    why: In a wooden village with five thatched roofs still standing, fire discipline is a moral duty as much as an engineering rule.
+    basis: design
+    sources: [RW-HIST-065, RW-HIST-085, RW-REC-041]
+
+  - id: S11-open-religion-and-customs
+    name: "Open: exact lore gods, grave law & song titles"
+    category: open
+    origin: ours
+    at_m: [758.0, -1492.0]
+    place_note: Village-wide research note
+    question: Which historical Nordic rural burial, feast and dispute sources should verify our real-practice entries in the claims ledger?
+    shows_no_people: Unmarked gaps left honestly open instead of inventing fake museum citations or grand monuments.
+    job: Tracks every belief, feast and dispute entry that needs primary-source citations from historical research before narration states them as documented parallels.
+    why: Keeps the show's honesty rule intact — game lore stays tagged as game, historic parallels wait for real sources, and invented staging is labelled ours.
+    basis: open
+    sources: [RW-LORE-005]
+
+feasts:
+  - name: First Thaw & Mill Opening
+    when: Late March – April (river ice breaks)
+    where: Sawmill bank & Village Moot Green
+    origin: real practice
+    marks_left: Fresh pine boughs tied to the North Gate & mill post; damp ash ring of a small morning warming fire; sharpened saw wedges stacked clean on the deck.
+    story: Marks the moment the frozen river lets logs roll again and the village stops burning winter reserves. Poor version — oat porridge, salted fish, leftover ale, no roasted ox.
+  - name: Midsummer Bridge & Hearth Fire
+    when: Late June (longest light)
+    where: Village Moot Green behind the Inn
+    origin: real practice
+    marks_left: Blackened ring of a shared bonfire on flat turf, birch-branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
+    story: One night when every household pauses garden weeding and hay hauling to share song, dried herbs and road news while the mountain valley glows past midnight.
+  - name: Midwinter Hearth & Storm Watch
+    when: Late December (shortest sun)
+    where: Sleeping Giant Inn + private home hearths
+    origin: game
+    marks_left: Shuttered glowing windows across all 12 occupied homes, tallow/oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, heavy snow cleared off thresholds.
+    story: Quietest, tightest season — fuel counts double, horses stay at the trough, and the village huddles indoors around stories and music to wait out the deep dark.
+
+songs:
+  - title: Ballads of road, river & old Nords (Sven's repertoire)
+    origin: game
+    where: Sleeping Giant Inn hearth & birch bench
+    note: Skyrim explicitly casts Sven as Riverwood's bard. Keep actual copyrighted game song lyrics out of narration; describe the role — news-carrying, memory-keeping and cheap entertainment.
+  - title: Work-timing chants & sawing rhythm
+    origin: real practice
+    where: Log-rolling bank, sawmill deck & winter felling woods
+    note: Simple steady call-and-response rhythm used historically by two-person crosscut and log-rolling crews to move heavy timber safely together without crushing hands or feet.
+
+quarrels:
+  - topic: Saw-turn & board-stack priority (including wartime soldiers' orders)
+    between: Gerdur's mill vs local builders & new homes waiting on repair boards
+    settled_by: Gerdur (as mill owner, speaking with Alvor on ironwear/nails)
+    origin: game
+    mark: Chalk tallies and notched board ends stacked separately in ST-boards.
+  - topic: Unlatched garden gates & stray animals in cabbage beds
+    between: Neighbouring households sharing the NE and back-bench wattle loops
+    settled_by: Shared fence-line duty (whoever breaks or leaves open pays the repair days)
+    origin: real practice
+    mark: Twisted willow latches and fresh-patched vertical stakes along weak corners.
+  - topic: Forge sparks, firewood clearance & road-fork cart noise
+    between: Alvor's smithy, nearby thatched homes (Sven's) & Inn guests
+    settled_by: Village elders around the Inn hearth or moot green (Alvor + Gerdur + Lucan)
+    origin: ours
+    mark: The 0.4 m stone spark kerb, water cask, and 16.8 m shifted firewood rack (FW-Alvor).
+  - topic: Credit & delayed autumn grain orders
+    between: Riverwood Trader (Lucan) vs cash-short households in a bad year
+    settled_by: Tally-stick debt records kept at the Trader's counter (no court bailiff in village)
+    origin: ours
+    mark: Notched tally sticks / slate hanging inside the Trader's double-door front entry.
+
+carvings_and_marks:
+  - mark: Crossed gable horns (dragon/serpent timber finials)
+    where: Sleeping Giant Inn & Gerdur's house
+    origin: game
+    meaning: Classic Nordic skyline mark echoing Skyrim's architecture; tells travellers which roofs anchor the village.
+  - mark: Painted pictograph trade signs
+    where: Trader (claw/balance), Inn (mug), Forge (anvil), Sawmill (sawblade)
+    origin: real practice
+    meaning: Faded oxblood, ochre and charcoal pigment on split pine — readable in low light without literacy.
+  - mark: Tally notches & boundary sprigs
+    where: North Gate post & South Gate frame
+    origin: ours
+    meaning: Practical cart counts, thaw markers and quiet boundary respect.
+  - mark: Hearth soot-cross / protective notch
+    where: Alvor's smithy lintel & cellar doorway
+    origin: real practice
+    meaning: Humble folk-safety mark against spark, rot and winter bad luck.
+
+needs_sources:
+  - Verify primary northern-European rural sources for humble timber burial cairns (non-churchyard upland settlements) and wayside post-shrines.
+  - Verify historic midsummer / first-thaw / midwinter village bonfire & pine-bough customs (Scandinavia / northern Britain).
+  - Verify tally-stick credit and informal village elder dispute resolution before adding them to the claims ledger.

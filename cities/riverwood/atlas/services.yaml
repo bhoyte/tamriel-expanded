@@ -1,0 +1,131 @@
+# Everyday services for engine/services.py and sheet S8. Claude keeps this file.
+# Every rate is a trial of ours unless a source is named. Codex checks them against village practice.
+people:
+  children_known: 2                # RW-GAME data: Alvor's and Gerdur's children
+  away_most: 12                    # Most adults away at once, from people.json
+  helpers_share: 0.8               # Of those at home, how many can carry buckets
+water:
+  drink_and_cook_l: 6              # Of the 20 L each. The rest is washing up, washing and animals
+  clear_of_mouths_m: 15            # Flood water is drawn at least this far south of every dirty outlet and the log strip
+  bank_reach_m: 3
+  bank_most_pct: 40
+  rises_m: [1, 2, 3]
+  log_strip_m: [627.5, -1513.5]    # S6's rolling bank
+privy:
+  blocks: {WK-privies: 3, WK-privies-south: 3}      # Stalls in each
+  solids_m3_person_year: 0.06      # What stays in the pit after it drains and settles
+  cover_share: 0.3                 # Ash and earth thrown in, as a share of the solids
+  pit_m: [3.9, 1.0, 1.2]           # Inside length, width and usable depth of each lined pit
+dung:
+  kg_horse_day: 25                 # Dung, urine and bedding from one working horse
+  heap_kg_m3: 700
+  rots_to: 0.5                     # Weight left after months in the heap
+  heap_high_m: 1.2
+  garden_t_ha_year: 40
+ash:
+  dry_wood_kg_m3: 400
+  share: [0.005, 0.01]
+  heap_kg_m3: 600
+fire:
+  bucket_l: 10
+  buckets_each: 2
+  walk_m_s: [1.4, 1.1]             # Empty, then full
+  fill_s: 10
+  rouse_s: 120                     # From the shout to people with buckets
+  cask_l: 200
+  chain_gap_m: 1.6                 # Between people passing full buckets
+snow:
+  fresh_m: 0.25
+  path_m: 1.2
+  street_m: 2.5
+  clear_m3_hour: 6
+  tread_m2_hour: 600               # Packing it down with feet, skis or a drag instead of clearing it
+roof_rain_mm: 10
+
+# What the village does about each need. Ours unless a source is named. {braces} are read from services.json.
+answers:
+  - id: SV-drink
+    need: Drinking water
+    where: [667.5, -1381.2]
+    answer: Everyone draws from the game's own bucket point. It is on the far arm, and nothing from the village drains into that arm.
+    cost: Round trips take 4.5 to 8.4 minutes, more than WHO's 5-minute mark for all but one home.
+    shows: A worn board at the water's edge, a peg for the dipper, wet drips along the walkway.
+  - id: SV-flood
+    need: Drinking water when the river is up 1 m or more
+    where: services.json > water.flood_spot
+    answer: The walkway goes under, so people walk upstream along the bank instead, above every drain. They let the water settle in a cask and boil it.
+    cost: 120 to 296 m each way at +1 m. The spot moves with the water's edge.
+    shows: Two marked stakes on the south bank. Lidded casks under the new shingled roofs, which catch about 470 L from 10 mm of rain.
+    unsure: Boiling is our precaution. Nobody in the game mentions it.
+  - id: SV-ice
+    need: Water under ice
+    where: [667.5, -1381.2]
+    answer: Open one hole at the same point each morning and cover it with boards and boughs at night.
+    unsure: We don't know how long the river freezes or how thick the ice gets. Waits for Codex's village practice.
+  - id: SV-washing
+    need: Laundry and rinsing
+    where: [713.6, -1444.8]
+    answer: On the village bank beside the horse ramp, downstream of the bucket point's arm. Not after heavy rain, when the drains run into this arm.
+    shows: A flat beating stone and a drying line in the yards.
+  - id: SV-slops
+    need: Used water, about 756 L a day
+    where: each home, on its downhill side
+    answer: Each home tips it on its beds in summer and into a gravelled soak in winter, at least 3 m from the stone base. Never on a path, where it freezes.
+    shows: A darker, greener patch below each kitchen door.
+  - id: SV-privy
+    need: Privies
+    where: [WK-privies, WK-privies-south]
+    answer: Two blocks of three stalls. Ash and earth go in after each use. The east pit fills in about 1.9 years and the south one in 3.3, so one is dug out each autumn, when the ground is dry.
+    cost: The Inn's block serves about 11 people a stall, the south one 6. Up to 107 m each way in the dark, so homes keep a lidded pot at night.
+    shows: A trodden path, a bucket of ash with a scoop, a pot upside down on a post.
+  - id: SV-dung
+    need: Horse dung
+    where: YD-manure
+    answer: The clamp holds about eight months of rotted dung. The fenced beds can use only 2.7 t of about 26 t a year. All the planned gardens would take 12. The rest goes back to the farms with the pack string, which leaves empty.
+    cost: Up to 23 t a year has to leave, and the string goes home about 44 t light.
+    shows: A steaming heap in winter, dark panniers kept apart from the food sacks.
+    unsure: Whether the farms want it, and whether the carrier would take it. This is our idea.
+  - id: SV-ash
+    need: Wood ash, 385 to 771 kg a year
+    where: each home
+    answer: It cools in a lidded stone box away from the wall. Most goes into the privies, which could use about 0.9 m3 a year. The rest goes on the beds, icy steps and into lye for soap.
+    shows: A grey stone box by each back door.
+  - id: SV-light
+    need: Light
+    where: each home
+    answer: Hearth light first, then split resinous pine burned in an iron clip. Lamp fat is short and unpaid for, so lamps are for the Inn, the forge and sickbeds. One lantern burns outdoors, at the Inn door.
+    shows: Dark lanes, warm cracks round shutters, one lantern.
+    unsure: Splint lighting waits for Codex's source.
+  - id: SV-fire
+    need: Fire
+    where: each home
+    answer: The river can't put out the first flames. Water from it takes 3 to 6 minutes to arrive, and a line of people passing buckets would need 45 to 94 people for every home but Alvor's. So every home keeps a full 200 L cask, indoors in winter. After that, everyone who can runs with two buckets.
+    cost: 35 helpers bring about 170 to 340 L a minute at night, and 830 at Alvor's by the river. 26 bring a quarter less at harvest, when up to 12 adults are away.
+    move: The ladders and long hooks move from the board shed, which is on the island, to the Trader's end wall in the middle of the village.
+    shows: A cask by every door, hooks and ladder under the Trader's eaves, a bell or iron bar to strike.
+    sources: [RW-HIST-085]
+  - id: SV-near
+    need: Homes that could burn together
+    where: services.json > fire.close_and_both_burn
+    answer: The Inn and NH-4 stand 5.8 m apart, the closest pair that burns easily. Nothing is stored between them, and their facing walls get no window at roof height.
+    unsure: Nobody has given us a safe distance between timber homes.
+  - id: SV-snow
+    need: Snow
+    where: services.json > snow.cells_m
+    answer: Don't clear it, pack it down. Clearing 1,600 m of daily paths after a 25 cm fall takes about 90 hours of work. Treading them takes about 4. Only doors, steps, privies and channel crossings are dug out.
+    shows: Paths that stand higher than the snow beside them, with heaps on the downhill side and never in a channel.
+    unsure: The snowfall and both work rates are trials.
+  - id: SV-smoke
+    need: Smoke
+    where: each home
+    answer: Every home has one hearth, and its smoke leaves through a small opening at the ridge. How each opening is built comes with S12.
+    unsure: Wind direction is still open since S1.
+  - id: SV-food
+    need: Where food gets made
+    where: [querns at the Trader, the Inn and NH-3]
+    answer: Grinding on the six shared hand querns. Flat bread on each home's hearth, because it needs no oven and keeps. Brewing at the Inn only. Salting beside the cool cellar.
+    unsure: Whether the village would share one oven. Waits for Codex.
+  - id: SV-sick
+    need: Sickness and birth
+    where: open
+    answer: Nothing in our layers covers this yet. S10 and S11 should say who helps, and with what.

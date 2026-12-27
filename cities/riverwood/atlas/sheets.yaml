@@ -1,7 +1,7 @@
 # Riverwood's drawing sheets, in order. Claude keeps this file. Only the user sets approved_by_user.
 # waiting: a sheet below it is not approved yet   ready: draw it now   drafted: passes the checker
 # checked: Claude has checked it against the land   approved_by_user: the user said yes to this sheet
-# Nothing new is built in Unreal until the sheet that holds it is approved, or settled by the lead under the user's delegation of 2026-12-27.
+# No 3D work in any program until every 2D layer is done (user, 2026-12-27). See ../layers.md
 
 sheets:
   - id: S1
@@ -75,7 +75,7 @@ sheets:
 
   - id: S6
     name: Shaping the ground
-    status: checked                  # 2026-12-27. Checked by Claude and Codex, waiting for the user. The Unreal build is paused until S6 and S7 are done
+    status: checked                  # 2026-12-27. Checked by Claude and Codex
     shapes_ground: true              # The checker tests every row in levels:
     question: What has to be dug, filled, drained or put back before anything can stand here?
     must_answer:
@@ -88,7 +88,7 @@ sheets:
 
   - id: S7
     name: Buildings, parts and street
-    status: checked                  # 2026-12-27. Checked by Claude and Codex, waiting for the user. How the parts look is still open
+    status: checked                  # 2026-12-27. Checked by Claude and Codex. How the parts look is still open
     question: What does each building look like, what is it made from, and does the street feel like Riverwood?
     must_answer:
       - What does each of the seven known buildings look like from the front and the side?

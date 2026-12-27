@@ -1,6 +1,6 @@
 # Building Riverwood in Unreal
 
-**Status, 27 December 2026: waiting for the user. Nothing here is built yet.** All seven sheets are drawn and checked. S6, shaping the ground, and S7, buildings, parts and street, are with the user. Building starts when they say so. The [atlas sheets](atlas/README.md) say what goes where. This page says in what order it gets built, how each step is checked and what the user sees.
+**Status, 27 December 2026: parked by the user. Nothing here gets built.** Every layer is finished in 2D first, following [layers.md](layers.md), and no 3D work starts in any program before that. This plan gets rewritten afterwards. The [atlas sheets](atlas/README.md) say what goes where. This page says in what order it gets built, how each step is checked and what the user sees.
 
 **The rule for every choice:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the small calls with that rule and reports them (user, 27 December 2026).
 

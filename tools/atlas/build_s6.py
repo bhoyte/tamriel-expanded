@@ -347,7 +347,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S6</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Shaping the Ground <span class="status-pill">Drafted</span></h1>
+      <h1>Riverwood &middot; Shaping the Ground <span class="status-pill ok">Checked</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

@@ -1,0 +1,298 @@
+# Riverwood Atlas · Sheet S13 — The Look (Materials, Colour, Plants & Seasons)
+# Drafted by gemini. Feeds Claude's Blender materials and Unreal lighting/weather pass.
+# Rule R6: muted, desaturated timber/earth/thatch so forge glow, painted signs, lantern pools & river foam lead the eye.
+
+sheet: S13
+title: The look — materials, colour and plants
+status: drafted
+note: >-
+  Every material carries four hex swatches (new, weathered, wet, under snow), roughness guidance for Blender and Unreal,
+  wear patterns and associated plants. Colours stay deliberately muted so warm forge light, painted signs, lit windows
+  and bright river foam catch the viewer's eye in under 2.5 seconds.
+
+value_hierarchy:
+  - tier: Dark frame & flanks (low value)
+    hex: ["#18241d", "#241d17", "#362c24"]
+    role: Steep pines, tarred upright planks, dark split-pine shingles and shadowed valley cliffs frame the village without shouting.
+  - tier: Quiet midtones (ground & thatch)
+    hex: ["#7c6947", "#5c5346", "#646a6f"]
+    role: Weathered sedge/straw thatch, packed earth, dry fieldstone bases and wattle fences keep the street grounded and honest.
+  - tier: Story accents (high value / saturation)
+    hex: ["#f59e0b", "#b4432a", "#d8eef5"]
+    role: Reserved ONLY for Alvor's forge fire, painted trade signs (oxblood/ochre), lantern pools, golden autumn birch and river foam.
+
+surfaces:
+  - id: fieldstone_plinth
+    name: Fieldstone plinths & kerbs
+    where: 12 stone-base buildings, entry steps, spark kerb, bridge & cellar walls
+    new_hex: "#7f827c"
+    weathered_hex: "#5f635c"
+    wet_hex: "#3d423c"
+    snow_hex: "#ced7df"
+    roughness: "0.78–0.92 (0.40–0.55 when wet)"
+    wear: Dark splash-band algae in bottom 0.35 m, white lime/salt streaks near cellar, soot ring beside forge kerb.
+    plants: [moss_plinth, lichen_crust, hardy_yarrow]
+    origin: game
+
+  - id: tarred_plank
+    name: Upright dark planks (tarred / weathered pine)
+    where: Known homes, new homes (NH-1..NH-6), privy screens & gate frames
+    new_hex: "#4b3827"
+    weathered_hex: "#322820"
+    wet_hex: "#1f1914"
+    snow_hex: "#b6c2cc"
+    roughness: "0.72–0.88 (0.45–0.60 when wet)"
+    wear: Pale silvering on sunny south faces, dark damp rot stain near bottom 0.25 m sill, bleached streaks under dripping eaves.
+    plants: [roof_moss, herb_bundles]
+    origin: game
+
+  - id: horizontal_log
+    name: Horizontal weathered logs (heavy posts & lower courses)
+    where: Lower courses on NH-2/NH-5, corner posts, sawmill frame & stables
+    new_hex: "#6a4f34"
+    weathered_hex: "#483b2e"
+    wet_hex: "#2d251d"
+    snow_hex: "#c2ced8"
+    roughness: "0.76–0.90 (0.48–0.62 when wet)"
+    wear: Deep end-grain checks, pitch weeping on south beams, pale greying on rain-beaten upper shoulders.
+    plants: [lichen_crust]
+    origin: game
+
+  - id: reed_thatch
+    name: Sedge / river-reed & straw thatch (old homes)
+    where: Inn, Trader, Gerdur's, Sven's, Faendal's (5 known homes, 42–45°)
+    new_hex: "#9c824c"
+    weathered_hex: "#6e5f42"
+    wet_hex: "#473c29"
+    snow_hex: "#d5dfe8"
+    roughness: "0.88–0.96 (0.72–0.82 when wet)"
+    wear: Heavier grey-green moss carpet on shaded north slopes, darkened smoke-stain around ridge vents, tucked eaves patches.
+    plants: [roof_moss, river_sedge]
+    origin: real practice
+
+  - id: pine_shingle
+    name: Split-pine wood shingles (new homes & work roofs)
+    where: Alvor's, Sawmill, NH-1..NH-6, 3 plain gate caps & outbuildings
+    new_hex: "#73583b"
+    weathered_hex: "#4b433b"
+    wet_hex: "#2e2a26"
+    snow_hex: "#ccd6e0"
+    roughness: "0.74–0.88 (0.42–0.58 when wet)"
+    wear: Silver-slate ageing within 2–4 seasons, cupped lower edges, velvet moss patches in valleys and shaded north pitches.
+    plants: [roof_moss, lichen_crust]
+    origin: game
+
+  - id: lime_plaster
+    name: Lime plaster & soot-washed hearth soffit
+    where: Underside above Alvor's open forge hearth (RW-REC-041) & interior patches
+    new_hex: "#cdc6b6"
+    weathered_hex: "#9c9384"
+    wet_hex: "#746d60"
+    snow_hex: "#dce4ea"
+    roughness: "0.82–0.94 (0.68–0.78 when wet)"
+    wear: Heavy warm brown-black soot gradient radiating directly above the open hearth fire; hairline shrinkage cracks.
+    plants: []
+    origin: real practice
+
+  - id: packed_earth
+    name: Packed dirt & worn village street
+    where: Main street (KC-1), pack apron, yards & south pack trail
+    new_hex: "#6e5a44"
+    weathered_hex: "#58493a"
+    wet_hex: "#362b21"
+    snow_hex: "#d2dce4"
+    roughness: "0.86–0.96 (0.35–0.55 puddle mud)"
+    wear: Compacted pale wheel/hoof ruts on dry crests, dark glossy mud in low spots, scattered pine needles on shaded shoulders.
+    plants: [hardy_yarrow, wildflower_edge, bracken_fern]
+    origin: game
+
+  - id: river_cobble
+    name: River cobbles & stone channel lining
+    where: YD-horse-bank ramp, T5 edge, 5 proposed drainage channels & drip aprons
+    new_hex: "#6f7473"
+    weathered_hex: "#555a58"
+    wet_hex: "#2d3332"
+    snow_hex: "#c4d0da"
+    roughness: "0.68–0.86 (0.18–0.32 wet slick)"
+    wear: Dark waterline biofilm, sand-silt pockets inside channel bends, pale dry mineral crust above summer high-water mark.
+    plants: [moss_plinth, river_sedge]
+    origin: real practice
+
+  - id: wrought_iron
+    name: Forged ironwork, straps, hooks & barrel hoops
+    where: Door hinges, sign brackets, forge tools, cask hoops & gate pins
+    new_hex: "#3c4044"
+    weathered_hex: "#4a382e"
+    wet_hex: "#292320"
+    snow_hex: "#b9c5cf"
+    roughness: "0.42–0.65 (0.28–0.45 wet, 0.80 rust)"
+    wear: Matte dark forge scale on protected iron, soft orange-brown rust streaks bleeding down vertical wood beneath bolt heads.
+    plants: []
+    origin: game
+
+  - id: painted_sign
+    name: Painted timber trade signs (muted mineral pigment)
+    where: Inn mug, Trader claw/balance, Forge anvil & Sawmill sawblade
+    new_hex: "#9e3c28"
+    weathered_hex: "#783a2c"
+    wet_hex: "#56271d"
+    snow_hex: "#c8d0d6"
+    roughness: "0.70–0.86 (0.45–0.60 when wet)"
+    wear: Faded oxblood red & warm ochre gold (`#c99438`) flaking lightly along raised wood grain — humble, never glossy shop-front paint.
+    plants: []
+    origin: real practice
+
+  - id: wattle_fence
+    name: Woven hazel / willow wattle fences
+    where: Both kitchen gardens, night pen, stable corral & T5 safety rail (S5)
+    new_hex: "#846841"
+    weathered_hex: "#5a4d3b"
+    wet_hex: "#382f24"
+    snow_hex: "#ccd6df"
+    roughness: "0.84–0.94 (0.65–0.78 when wet)"
+    wear: Bleached silver-grey outer canes, darkened soil-contact bottoms needing stake patching every few seasons.
+    plants: [wildflower_edge, herb_bundles, hardy_yarrow]
+    origin: game
+
+  - id: cut_lumber
+    name: Fresh-sawn & stickered pine lumber
+    where: Sawmill deck, ST-boards drying rack & YD-log-bank roll chute
+    new_hex: "#b89564"
+    weathered_hex: "#887354"
+    wet_hex: "#614e34"
+    snow_hex: "#d6e0e8"
+    roughness: "0.72–0.84 (0.50–0.62 when wet)"
+    wear: Bright golden sapwood on freshly cut board ends (major visual cue in S05!), mellowing rapidly to warm tan-grey in rain.
+    plants: []
+    origin: game
+
+  - id: charcoal_ash
+    name: Charcoal dust, slag & hearth ash apron
+    where: Inside Alvor's 0.4 m stone kerb & ST-charcoal dry pad
+    new_hex: "#2a2b2d"
+    weathered_hex: "#3a3836"
+    wet_hex: "#1c1c1e"
+    snow_hex: "#adb8c2"
+    roughness: "0.90–0.98 (0.72–0.84 when wet)"
+    wear: Fine grey wood-ash drifts near hearth post, matte black crunching gravel near anvil, dark footprints bleeding outward onto dirt.
+    plants: []
+    origin: ours
+
+  - id: river_water
+    name: White River water, rapids & ice margin
+    where: Both river arms, mill race & three falls
+    new_hex: "#265a6e"
+    weathered_hex: "#1f4959"
+    wet_hex: "#d8eef5"
+    snow_hex: "#bdd6e6"
+    roughness: "0.05–0.14 (foam 0.65, ice 0.18–0.32)"
+    wear: Deep cold teal pools turning crisp frothy white over cobble lips and wheel piers; cloudy milky shelf ice Dec–Mar along slow banks.
+    plants: [river_sedge, alder_willow]
+    origin: game
+
+plants:
+  - id: scots_pine
+    name: Tall mountain / Scots pine
+    where: Steep valley flanks, rocky bluffs & edge behind South/East gates
+    season_shift: Dark blue-green year-round; snow pillows sit heavily on flat boughs in deep winter.
+    visual_job: Frames the village tightly and explains visually why no ring wall was built.
+    colour_hex: "#1f3428"
+    origin: game
+
+  - id: golden_birch
+    name: Silver / golden birch
+    where: Quiet bench overlooking mill bend & Inn road fork edge
+    season_shift: Bright chartreuse spring → green summer → warm gold autumn → stark white bark in winter.
+    visual_job: Sole bright foliage contrast against dark pines (humble beauty cue).
+    colour_hex: "#c99732"
+    origin: game
+
+  - id: alder_willow
+    name: Riverside alder & willow scrub
+    where: Damp bank edges away from log roll, horse ramp & drinking spot
+    season_shift: Fresh green spring/summer → dull yellow autumn → dark twig thickets in winter.
+    visual_job: Anchors water margins visually and marks soft flood-prone banks.
+    colour_hex: "#4c663d"
+    origin: real practice
+
+  - id: river_sedge
+    name: River sedge & reed clumps
+    where: Calm shallow pools & Lake Ilinalta margin (old thatch source cue)
+    season_shift: Olive-green summer → pale tan autumn → flattened straw under bank ice.
+    visual_job: Quietly tells the viewer where thatch could be cut without grain fields.
+    colour_hex: "#7c7748"
+    origin: real practice
+
+  - id: roof_moss
+    name: Shaded-slope roof moss
+    where: North-facing thatch & weathered shingle slopes, damp valleys
+    season_shift: Bright velvety green in rain/thaw → olive-brown in summer dry spells → hidden under snow.
+    visual_job: Signals age, humidity and low winter sun (S1).
+    colour_hex: "#4f6233"
+    origin: real practice
+
+  - id: moss_plinth
+    name: Base-course wall moss
+    where: Bottom 0.35 m of fieldstone plinths, stone kerb & river cobbles
+    season_shift: Deep damp green spring/autumn; crisp frost rims in late November.
+    visual_job: Glues stone plinths visually into the hillside (kills the floating-box look, Rule R4).
+    colour_hex: "#435830"
+    origin: real practice
+
+  - id: lichen_crust
+    name: Pale rock & timber lichen
+    where: Dry fieldstone kerbs, east gate posts, old log end-grain & burial cairns
+    season_shift: Unchanged year-round — muted sage-grey crust.
+    visual_job: Adds honest age and surface breakup in close-up eye-height shots.
+    colour_hex: "#8e9684"
+    origin: real practice
+
+  - id: hardy_yarrow
+    name: Yarrow, chamomile & roadside turf weeds
+    where: Wattle fence bottoms, threshold skirts (R7) & unmown yard corners
+    season_shift: Creamy white blooms in summer → dry bronze stalks in autumn → buried under snow.
+    visual_job: Breaks up the line where walls and fences meet bare dirt.
+    colour_hex: "#b5af8e"
+    origin: real practice
+
+  - id: wildflower_edge
+    name: Hardy mountain wildflowers & fireweed
+    where: Kitchen garden fence edges & quiet burial-bench borders
+    season_shift: Muted rose-purple/yellow summer flecks → dead rust stems autumn.
+    visual_job: Humble domestic care without inventing rich castle gardens.
+    colour_hex: "#9e5c6f"
+    origin: ours
+
+  - id: bracken_fern
+    name: Understory fern & bracken
+    where: Shaded rocky flanks behind Faendal's, Gerdur's & South Gate trail
+    season_shift: Fresh bright green spring → copper-rust autumn mat → snow-flattened.
+    visual_job: Deep foreground texture framing arrival shots along the pack trail.
+    colour_hex: "#7d532d"
+    origin: game
+
+  - id: herb_bundles
+    name: Kitchen herbs (thyme, chives, leek, dried bundles)
+    where: Two kitchen-garden loops (NE & back bench) & hanging under porch eaves
+    season_shift: Green beds May–September → bare dark soil & hanging dried bunches Oct–Mar.
+    visual_job: Proves lived-in domestic life right at eye height with zero characters.
+    colour_hex: "#587042"
+    origin: real practice
+
+seasons:
+  - season: Spring thaw (late Mar – May)
+    light: Crisp pale blue sky, soft mid-high sun, wet specular sheen on cobbles and mud.
+    snow_and_water: Slushy snow patches clinging to shaded rear slopes; White River swollen (+1 to +2 m), muddy bank margins, ice broken at mill arm.
+    village_cues: Fresh pine boughs on North Gate, open stickered board rack filling, garden fences freshly latched, damp puddles in hollows.
+  - season: Late summer (Jul – Aug)
+    light: Clear warm sun reaching upper bench longest; cool deep shadows under pines.
+    snow_and_water: No snow except distant peaks; clear teal-green river, dry dusty ruts on pack trail, horse ramp fully open.
+    village_cues: Lush kitchen gardens & yarrow flowers along wattle fences, linen drying lines behind NH-2, low smoke plumes (cooking only).
+  - season: Golden autumn (Sep – Nov · Shots S01–S06)
+    light: Low amber afternoon sun (14:30), long soft shadows raking across plank walls and sagging roofs, subtle valley mist.
+    snow_and_water: Frost on morning roof thatch; cold clear water with crisp white rapids; golden birch peaking against dark pines.
+    village_cues: Full firewood racks (288 m²), hay barn packed, ST-boards stocked, forge glowing warmly against cool air.
+  - season: Deep winter (Dec – Mar · Shot S07)
+    light: Very low pale blue-gold sun (0–2 h on village floor, 85 dark days behind back bench), cool blue sky shadows vs warm orange lantern/window glow.
+    snow_and_water: Heavy snow pillows on roofs/pines, swept narrow footpaths, stacked cleared snow banks along edges, **frozen river margins (trial)** closing horse bank (all horses use trough).
+    village_cues: Smoke rising across all 12 occupied homes, ST-boards drawn down, firewood stacks lowered, lanterns glowing along Inn porch & bridge neck.

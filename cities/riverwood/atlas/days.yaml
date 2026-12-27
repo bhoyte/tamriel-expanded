@@ -1,0 +1,3372 @@
+sheet: S10
+title: A day and a year
+case: The same 44-person busy inn and pack year as S9. Early Riverwood with the original inn staff.
+evidence:
+  roster:
+  - RW-LORE-002
+  - RW-GAME-019
+  - people.json and S4
+  routine_check: Local Skyrim.esm. Read the fourteen town faction members and all 91 linked daily package entries in
+    priority order. Compared time windows and noted conditions. No quest progression, pathfinding or game simulation
+    assumed.
+  economy: goods.yaml calendar, 25 worker equivalents. Annual work is an allocation of the existing case, including maintenance.
+    Never add these examples on top of S9.
+  basis: Named routines summarize the game. Family ages, labour pooling, timing of chores, outside crews, seasonal traces
+    and room use are ours. No visible people.
+population:
+  total: 44
+  homes: 12
+  named: 14
+  known_housed: 13
+  added: 30
+  unassigned: Embry
+  note: One villager without an assigned house. He is included in food. Neither a thirteenth home nor an extra full-time
+    labourer is inferred. His evening trace is an extra cup at the inn.
+named_routines:
+  Orgnar: Inn duty has no fixed clock. A watch at the counter does not mean round-the-clock labour.
+  Delphine: Before later quest changes, service can run from 06 to midnight, with meals at 06 and 18 and sleep from midnight.
+    Later travel is excluded.
+  Lucan Valerius: Breakfast at 06, trade window 07 to 20. The evening inn visit depends on conditions.
+  Camilla Valerius: Breakfast 07, shop 08 to 18, inn 18 to 22, village walk 22 to midnight.
+  Alvor: Forge window 08 to 20, family supper at 20, tavern from 21 to 23. Quest activity can replace work.
+  Sigrid: Garden and forge visits alternate from 08 through 11 with sweeping and garden work in the same period. Supper
+    at 20.
+  Dorthe: Conditional daytime play, forge help 16 to 19 and supper at 20. No heavy labour assigned.
+  Gerdur: Mill work window 07 to 19 interrupted by short morning and afternoon returns, lunch at noon, evening meal at
+    19. The forge visit is conditional.
+  Hod: Yard 08 to 19, then inn until 22. Loading and sawing have conditions. Time near the wheel does not establish production.
+  Frodnar: Play window 07 to 19 and a noon meal marker. These overlap. No work credit.
+  Hilde: Outdoor routines compete over 08 to 20. An evening meal and sleep from 22 appear separately. The opening incident
+    is excluded.
+  Sven: Sleep 02 to 09, breakfast at 09 and inn music from 10 until 02. No second full mill shift credited.
+  Faendal: Hunting from 04 overlaps mill work from 07. Wood carries start at 07, 11 and 15. Evening meal at 22. A quest
+    can change the morning.
+  Embry: Sleep from midnight, breakfast 07, idle circuit 08 to 17, then the inn. Evening and sleep windows overlap. No
+    house is assigned.
+embry:
+  place: Sleeping Giant Inn
+  home: null
+  january: Snow is beaten flat on the way to the inn after 17. An extra cup dries there overnight.
+  august: A dusty bench edge and an extra cup in the evening. His bed remains unknown.
+reading:
+- Use homes[].id as an S4 key. January and August show one selected workday each, the seventeenth. Each list starts at
+  00 and ends at 23. A trace may outlast the task that made it. Show only the traces.
+- work_min gives pooled person-minutes in the hour. Two hands working for an hour count as 120. A blank hour carries
+  no booked work. It need not imply sleep. Work at a neighbour’s quern is charged to the household lending the hand.
+- The clock describes household work, never a claim that a particular named villager did every chore. Read named_routines
+  separately as activity windows. Overlaps, game conditions and travel can interrupt them. No song, crowd or on-screen
+  character is required.
+- monthly_hours gives person-hours in January to December order. In January and August, sample hours plus other_days_hours
+  equal the monthly allocation by task. Never multiply a sample by 31. Months may contain fractional contributions. Outside
+  hiring may separate households for weeks.
+- Each home receives its daily care allowance. I distributed remaining pooled hours by trade preference, capped monthly
+  capacity and twelve outside earners. First call goes to the smith, two service sites, horses and local work. Outside
+  work draws from the mill-owner household and six new houses. No child labour required.
+- Rounding is the remainder of rounding local tasks up once per month. Spare is the only genuinely unbooked time. No
+  saw shifts in the two sampled months. A mill routine can mean stacking, checking orders or tending the yard.
+tasks:
+  home: Household care, cooking and water
+  inn_team: Inn, store and resident horses
+  visiting: Guest and visiting-horse service
+  grinding: Turn hand querns
+  forge: Forge work and repair
+  forestry: Local felling, hauling and splitting
+  mill: Two hands on a four-hour saw shift
+  kiln_hewing: Charcoal or hewing
+  gardens: Growing and preserving
+  maintenance: Works allowance including upkeep in S9
+  deliveries: Unload the pack train
+  outside: Paid work away, distinct from local woodcutting
+  rounding: Fractional day reserve already booked
+  spare: Unbooked time
+totals:
+  available_days: 5500
+  local_days: 3831
+  outside_days: 1668
+  spare_days: 1
+  day_hours: 8
+  saw_shifts: 40
+  guest_days: 2690
+  pack_turns: 91
+months:
+- month: January
+  work: Two winter guests. Felling, short sled runs and hearth work. No bulk deliveries.
+  trace: Chalk marks descend on the wheat sacks and feed chests.
+  capacity_days: 450
+  local_days: 315
+  away_days: 135
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 0
+  guests: 62
+- month: February
+  work: The two horses still skid timber. Air the remaining hay and fit spare saw teeth.
+  trace: A broad hollow shows under the loft fork.
+  capacity_days: 400
+  local_days: 287
+  away_days: 113
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 0
+  guests: 56
+- month: March
+  work: Sixteen four-hour saw shifts in this replay. Finish the last winter wheat before the road opens.
+  trace: The log bed shrinks and fresh boards fill the drying rack.
+  capacity_days: 450
+  local_days: 335
+  away_days: 115
+  free_days: 0
+  saw_shifts: 16
+  pack_turns: 0
+  guests: 62
+- month: April
+  work: First pack loads after the valley transfer. Eighteen saw shifts.
+  trace: A wet turning patch appears at the apron and chalk tallies restart.
+  capacity_days: 450
+  local_days: 339
+  away_days: 111
+  free_days: 0
+  saw_shifts: 18
+  pack_turns: 13
+  guests: 300
+- month: May
+  work: Six remaining saw shifts. Patch roofs and put in garden beds.
+  trace: Fresh split pine darkens on the first wet afternoon.
+  capacity_days: 475
+  local_days: 348
+  away_days: 127
+  free_days: 0
+  saw_shifts: 6
+  pack_turns: 13
+  guests: 310
+- month: June
+  work: First trial greens and long repair days.
+  trace: Quern grit on the benches and reed ties beside the ladder.
+  capacity_days: 475
+  local_days: 320
+  away_days: 155
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 13
+  guests: 300
+- month: July
+  work: Prepare for harvest absences and inspect the barns.
+  trace: Bare hooks show how much tackle has gone down the hill.
+  capacity_days: 500
+  local_days: 319
+  away_days: 181
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 12
+  guests: 310
+- month: August
+  work: Twelve people can be hired out for eighteen days apiece. One unbooked person-day remains.
+  trace: A quiet wheel, long washing lines and more horses than in winter.
+  capacity_days: 525
+  local_days: 308
+  away_days: 216
+  free_days: 1
+  saw_shifts: 0
+  pack_turns: 9
+  guests: 310
+- month: September
+  work: Bring in the heavier roots while valley work continues.
+  trace: The cellar threshold carries soil from crates.
+  capacity_days: 500
+  local_days: 305
+  away_days: 195
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 9
+  guests: 300
+- month: October
+  work: Finish the roots and mend weak fencing before the first winter runs.
+  trace: Crates fill the dark wall and cut rods lie by the latch.
+  capacity_days: 475
+  local_days: 318
+  away_days: 157
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 9
+  guests: 310
+- month: November
+  work: Last pack turns. Winter hauling begins.
+  trace: The bright wear line rises in the hay loft as the shutters close.
+  capacity_days: 400
+  local_days: 316
+  away_days: 84
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 13
+  guests: 300
+- month: December
+  work: No pack loads. Five months of winter rations include a thirty-day cushion.
+  trace: Fresh splits wait under cover behind last year’s dry billets.
+  capacity_days: 400
+  local_days: 321
+  away_days: 79
+  free_days: 0
+  saw_shifts: 0
+  pack_turns: 0
+  guests: 70
+homes:
+- id: Sleeping Giant Inn
+  people: 2
+  known: true
+  names:
+  - Orgnar
+  - Delphine
+  ages: []
+  shape: Two innkeepers in the early village, before the later departure. Two winter guests and ten in the open season
+    count separately.
+  equivalents: 2.0
+  firewood: FW-Inn
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    inn_team:
+    - 124.0
+    - 112.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    visiting:
+    - 1.0
+    - 0.0
+    - -0.0
+    - 49.8904
+    - 69.166667
+    - 104.0
+    - 113.333333
+    - 127.333333
+    - 120.0
+    - 13.7
+    - 0.0
+    - 3.438933
+    grinding:
+    - 80.333333
+    - 69.333333
+    - 81.333333
+    - 38.1096
+    - 28.166667
+    - 0.0
+    - 0.0
+    - 2.0
+    - 0.0
+    - 83.633333
+    - 56.0
+    - 45.8944
+  january:
+    hours:
+    - hour: 0
+      trace: The last door light burns
+      work_min: {}
+    - hour: 1
+      trace: The last door light burns
+      work_min: {}
+    - hour: 2
+      trace: The last door light burns
+      work_min: {}
+    - hour: 3
+      trace: The last door light burns
+      work_min: {}
+    - hour: 4
+      trace: Two damp cloaks by the hearth
+      work_min: {}
+    - hour: 5
+      trace: Two damp cloaks by the hearth
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Thin chimney plume and two bowls
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Thin chimney plume and two bowls
+      work_min:
+        inn_team: 60
+    - hour: 8
+      trace: Thin chimney plume and two bowls
+      work_min:
+        inn_team: 60
+    - hour: 9
+      trace: Boot prints from the stable
+      work_min:
+        inn_team: 60
+    - hour: 10
+      trace: Boot prints from the stable
+      work_min:
+        inn_team: 60
+    - hour: 11
+      trace: Boot prints from the stable
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: A small pot kept warm
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: A small pot kept warm
+      work_min: {}
+    - hour: 14
+      trace: A small pot kept warm
+      work_min: {}
+    - hour: 15
+      trace: Shutters close against blowing snow
+      work_min: {}
+    - hour: 16
+      trace: Shutters close against blowing snow
+      work_min: {}
+    - hour: 17
+      trace: Shutters close against blowing snow
+      work_min:
+        visiting: 60
+    - hour: 18
+      trace: Two lamps and a swept step
+      work_min: {}
+    - hour: 19
+      trace: Two lamps and a swept step
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Two lamps and a swept step
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Two lamps and a swept step
+      work_min: {}
+    - hour: 22
+      trace: The last door light burns
+      work_min: {}
+    - hour: 23
+      trace: The last door light burns
+      work_min: {}
+    person_hours: 9.666667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      grinding: 78.333333
+  august:
+    hours:
+    - hour: 0
+      trace: The lantern burns low
+      work_min: {}
+    - hour: 1
+      trace: The lantern burns low
+      work_min: {}
+    - hour: 2
+      trace: The lantern burns low
+      work_min: {}
+    - hour: 3
+      trace: The lantern burns low
+      work_min: {}
+    - hour: 4
+      trace: Linen already airing
+      work_min: {}
+    - hour: 5
+      trace: Linen already airing
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Ten bowls, five lead ropes
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Ten bowls, five lead ropes
+      work_min:
+        inn_team: 60
+    - hour: 8
+      trace: Ten bowls, five lead ropes
+      work_min:
+        inn_team: 60
+    - hour: 9
+      trace: Wet sheets along the rear rail
+      work_min:
+        inn_team: 60
+    - hour: 10
+      trace: Wet sheets along the rear rail
+      work_min:
+        inn_team: 60
+    - hour: 11
+      trace: Wet sheets along the rear rail
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: Crusts swept from the step
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: Crusts swept from the step
+      work_min: {}
+    - hour: 14
+      trace: Crusts swept from the step
+      work_min: {}
+    - hour: 15
+      trace: A barrel rolls off the cool wall
+      work_min: {}
+    - hour: 16
+      trace: A barrel rolls off the cool wall
+      work_min: {}
+    - hour: 17
+      trace: A barrel rolls off the cool wall
+      work_min:
+        visiting: 60
+    - hour: 18
+      trace: Steam at the door and five occupied guest stalls
+      work_min:
+        visiting: 60
+    - hour: 19
+      trace: Steam at the door and five occupied guest stalls
+      work_min:
+        home: 30
+        visiting: 60
+    - hour: 20
+      trace: Steam at the door and five occupied guest stalls
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Steam at the door and five occupied guest stalls
+      work_min: {}
+    - hour: 22
+      trace: The lantern burns low
+      work_min: {}
+    - hour: 23
+      trace: The lantern burns low
+      work_min: {}
+    person_hours: 11.666667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      visiting: 124.333333
+- id: Riverwood Trader
+  people: 2
+  known: true
+  names:
+  - Lucan Valerius
+  - Camilla Valerius
+  ages: []
+  shape: Adult siblings sharing the shop, grain tally and front room.
+  equivalents: 2.0
+  firewood: FW-Trader
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    inn_team:
+    - 124.0
+    - 112.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    grinding:
+    - 81.333333
+    - 69.333333
+    - 81.333333
+    - 88.0
+    - 97.333333
+    - 104.0
+    - 113.333333
+    - 129.333333
+    - 120.0
+    - 97.333333
+    - 56.0
+    - 49.333333
+  january:
+    hours:
+    - hour: 0
+      trace: One set of prints returning late
+      work_min: {}
+    - hour: 1
+      trace: One set of prints returning late
+      work_min: {}
+    - hour: 2
+      trace: One set of prints returning late
+      work_min: {}
+    - hour: 3
+      trace: One set of prints returning late
+      work_min: {}
+    - hour: 4
+      trace: Frost on both shutters
+      work_min: {}
+    - hour: 5
+      trace: Frost on both shutters
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Quern dust on the lower sill
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Quern dust on the lower sill
+      work_min:
+        inn_team: 60
+    - hour: 8
+      trace: Quern dust on the lower sill
+      work_min:
+        inn_team: 60
+    - hour: 9
+      trace: Grain sack unlashed at the front
+      work_min:
+        inn_team: 60
+    - hour: 10
+      trace: Grain sack unlashed at the front
+      work_min:
+        inn_team: 60
+    - hour: 11
+      trace: Grain sack unlashed at the front
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: A wool curtain keeps heat in
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: A wool curtain keeps heat in
+      work_min: {}
+    - hour: 14
+      trace: A wool curtain keeps heat in
+      work_min: {}
+    - hour: 15
+      trace: Pea scoop hangs back on its peg
+      work_min: {}
+    - hour: 16
+      trace: Pea scoop hangs back on its peg
+      work_min: {}
+    - hour: 17
+      trace: Pea scoop hangs back on its peg
+      work_min: {}
+    - hour: 18
+      trace: Shop bar drops and a lamp leaves for the inn
+      work_min: {}
+    - hour: 19
+      trace: Shop bar drops and a lamp leaves for the inn
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Shop bar drops and a lamp leaves for the inn
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Shop bar drops and a lamp leaves for the inn
+      work_min: {}
+    - hour: 22
+      trace: One set of prints returning late
+      work_min: {}
+    - hour: 23
+      trace: One set of prints returning late
+      work_min: {}
+    person_hours: 8.666667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      grinding: 79.333333
+  august:
+    hours:
+    - hour: 0
+      trace: A faint path lamp on the lane
+      work_min: {}
+    - hour: 1
+      trace: A faint path lamp on the lane
+      work_min: {}
+    - hour: 2
+      trace: A faint path lamp on the lane
+      work_min: {}
+    - hour: 3
+      trace: A faint path lamp on the lane
+      work_min: {}
+    - hour: 4
+      trace: Both street doors open early
+      work_min: {}
+    - hour: 5
+      trace: Both street doors open early
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Measure laid beside the sack
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Measure laid beside the sack
+      work_min:
+        inn_team: 60
+    - hour: 8
+      trace: Measure laid beside the sack
+      work_min:
+        inn_team: 60
+    - hour: 9
+      trace: Cart-free apron swept ready for the next pack loads
+      work_min:
+        inn_team: 60
+    - hour: 10
+      trace: Cart-free apron swept ready for the next pack loads
+      work_min:
+        inn_team: 60
+    - hour: 11
+      trace: Cart-free apron swept ready for the next pack loads
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: Loose beans caught in the threshold
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: Loose beans caught in the threshold
+      work_min: {}
+    - hour: 14
+      trace: Loose beans caught in the threshold
+      work_min: {}
+    - hour: 15
+      trace: A second set of scales in the shade
+      work_min: {}
+    - hour: 16
+      trace: A second set of scales in the shade
+      work_min: {}
+    - hour: 17
+      trace: A second set of scales in the shade
+      work_min: {}
+    - hour: 18
+      trace: One shutter stays open for late returns
+      work_min: {}
+    - hour: 19
+      trace: One shutter stays open for late returns
+      work_min:
+        home: 30
+    - hour: 20
+      trace: One shutter stays open for late returns
+      work_min:
+        home: 50
+    - hour: 21
+      trace: One shutter stays open for late returns
+      work_min: {}
+    - hour: 22
+      trace: A faint path lamp on the lane
+      work_min: {}
+    - hour: 23
+      trace: A faint path lamp on the lane
+      work_min: {}
+    person_hours: 8.666667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      grinding: 127.333333
+- id: Alvor's house and forge
+  people: 3
+  known: true
+  names:
+  - Alvor
+  - Sigrid
+  - Dorthe
+  ages: []
+  shape: Two adults and their daughter. Her forge-hour traces are small errands, never an adult hammer shift.
+  equivalents: 2.0
+  firewood: FW-Alvor
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    visiting:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 16.5
+    - 6.5
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    grinding:
+    - 15.8856
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 53.5096
+    - 56.833333
+    - 65.673333
+    - 32.0
+    - 48.533333
+    - 37.7096
+    - 0.0
+    forge:
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    - 120.0
+    forestry:
+    - 67.796533
+    - 50.209813
+    - 66.869333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 51.790933
+    kiln_hewing:
+    - 0.0
+    - 3.47872
+    - 0.0
+    - 33.1096
+    - 30.573333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.34
+    - 0.0
+    gardens:
+    - 0.0
+    - 0.0
+    - 17.6
+    - 52.8
+    - 70.4
+    - 48.4
+    - 44.0
+    - 52.8
+    - 88.0
+    - 52.8
+    - 13.2
+    - 0.0
+    rounding:
+    - 1.6512
+    - 7.6448
+    - 0.864
+    - 2.0904
+    - 0.36
+    - 2.0904
+    - 0.0
+    - 0.36
+    - 0.0
+    - 0.0
+    - 1.7504
+    - 1.5424
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 8.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+  january:
+    hours:
+    - hour: 0
+      trace: One tavern lantern across the lane
+      work_min: {}
+    - hour: 1
+      trace: One tavern lantern across the lane
+      work_min: {}
+    - hour: 2
+      trace: One tavern lantern across the lane
+      work_min: {}
+    - hour: 3
+      trace: One tavern lantern across the lane
+      work_min: {}
+    - hour: 4
+      trace: Cold stone apron
+      work_min: {}
+    - hour: 5
+      trace: Cold stone apron
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Short plume over the forge
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Short plume over the forge
+      work_min: {}
+    - hour: 8
+      trace: Short plume over the forge
+      work_min:
+        forge: 60
+    - hour: 9
+      trace: An axe held in the repair block
+      work_min:
+        forge: 60
+    - hour: 10
+      trace: An axe held in the repair block
+      work_min:
+        forge: 60
+    - hour: 11
+      trace: An axe held in the repair block
+      work_min:
+        forge: 60
+    - hour: 12
+      trace: Shavings swept inside the kerb
+      work_min: {}
+    - hour: 13
+      trace: Shavings swept inside the kerb
+      work_min:
+        forge: 60
+    - hour: 14
+      trace: Shavings swept inside the kerb
+      work_min:
+        forge: 60
+    - hour: 15
+      trace: Small broom propped against the rail
+      work_min:
+        forge: 60
+    - hour: 16
+      trace: Small broom propped against the rail
+      work_min:
+        forge: 60
+    - hour: 17
+      trace: Small broom propped against the rail
+      work_min: {}
+    - hour: 18
+      trace: Hammer quiet and the ash lid down
+      work_min: {}
+    - hour: 19
+      trace: Hammer quiet and the ash lid down
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Hammer quiet and the ash lid down
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Hammer quiet and the ash lid down
+      work_min: {}
+    - hour: 22
+      trace: One tavern lantern across the lane
+      work_min: {}
+    - hour: 23
+      trace: One tavern lantern across the lane
+      work_min: {}
+    person_hours: 10.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 15.8856
+      forge: 112.0
+      forestry: 67.796533
+      rounding: 1.6512
+  august:
+    hours:
+    - hour: 0
+      trace: The kerb holds the last ash
+      work_min: {}
+    - hour: 1
+      trace: The kerb holds the last ash
+      work_min: {}
+    - hour: 2
+      trace: The kerb holds the last ash
+      work_min: {}
+    - hour: 3
+      trace: The kerb holds the last ash
+      work_min: {}
+    - hour: 4
+      trace: Water pails filled
+      work_min: {}
+    - hour: 5
+      trace: Water pails filled
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Shoeing iron on the stone block
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Shoeing iron on the stone block
+      work_min: {}
+    - hour: 8
+      trace: Shoeing iron on the stone block
+      work_min:
+        forge: 60
+    - hour: 9
+      trace: Sparks caught on bare gravel
+      work_min:
+        forge: 60
+    - hour: 10
+      trace: Sparks caught on bare gravel
+      work_min:
+        forge: 60
+    - hour: 11
+      trace: Sparks caught on bare gravel
+      work_min:
+        forge: 60
+    - hour: 12
+      trace: Garden soil on the broom
+      work_min: {}
+    - hour: 13
+      trace: Garden soil on the broom
+      work_min:
+        forge: 60
+    - hour: 14
+      trace: Garden soil on the broom
+      work_min:
+        forge: 60
+    - hour: 15
+      trace: A small bucket beside the quench tub
+      work_min:
+        forge: 60
+    - hour: 16
+      trace: A small bucket beside the quench tub
+      work_min:
+        forge: 60
+    - hour: 17
+      trace: A small bucket beside the quench tub
+      work_min: {}
+    - hour: 18
+      trace: Three bowls drying at the sill
+      work_min: {}
+    - hour: 19
+      trace: Three bowls drying at the sill
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Three bowls drying at the sill
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Three bowls drying at the sill
+      work_min: {}
+    - hour: 22
+      trace: The kerb holds the last ash
+      work_min: {}
+    - hour: 23
+      trace: The kerb holds the last ash
+      work_min: {}
+    person_hours: 10.666667
+    other_days_hours:
+      home: 80.0
+      visiting: 6.5
+      grinding: 65.673333
+      forge: 112.0
+      gardens: 52.8
+      rounding: 0.36
+      spare: 8.0
+- id: Gerdur's house
+  people: 3
+  known: true
+  names:
+  - Gerdur
+  - Hod
+  - Frodnar
+  ages: []
+  shape: Mill owners and their son. Wet rope drying outside belongs to the yard even when the wheel is still.
+  equivalents: 2.0
+  firewood: FW-Gerdur
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    grinding:
+    - 2.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 4.0
+    - 72.0
+    - 40.0
+    - 135.5
+    - 73.333333
+    - 0.0
+    - 0.0
+    forestry:
+    - 179.333333
+    - 181.333333
+    - 138.666667
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 55.5912
+    - 173.333333
+    mill:
+    - 0.0
+    - 0.0
+    - 66.666667
+    - 80.0
+    - -0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    maintenance:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 128.0
+    - 221.333333
+    - 220.0
+    - 125.333333
+    - 69.333333
+    - 80.0
+    - 148.0
+    - 120.4088
+    - 0.0
+    outside:
+    - 24.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 40.0
+    - 144.0
+    - 24.5
+    - 0.0
+    - 0.0
+    - 0.0
+  january:
+    hours:
+    - hour: 0
+      trace: No spray from the wheel
+      work_min: {}
+    - hour: 1
+      trace: No spray from the wheel
+      work_min: {}
+    - hour: 2
+      trace: No spray from the wheel
+      work_min: {}
+    - hour: 3
+      trace: No spray from the wheel
+      work_min: {}
+    - hour: 4
+      trace: A short path brushed through snow
+      work_min: {}
+    - hour: 5
+      trace: A short path brushed through snow
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Rope stiff on the yard rail
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Rope stiff on the yard rail
+      work_min: {}
+    - hour: 8
+      trace: Rope stiff on the yard rail
+      work_min:
+        grinding: 60
+    - hour: 9
+      trace: Hod’s track stops at the frozen wheel
+      work_min:
+        grinding: 60
+    - hour: 10
+      trace: Hod’s track stops at the frozen wheel
+      work_min:
+        forestry: 60
+    - hour: 11
+      trace: Hod’s track stops at the frozen wheel
+      work_min:
+        forestry: 60
+    - hour: 12
+      trace: A small sled rests by the gate
+      work_min:
+        forestry: 60
+    - hour: 13
+      trace: A small sled rests by the gate
+      work_min:
+        forestry: 60
+    - hour: 14
+      trace: A small sled rests by the gate
+      work_min: {}
+    - hour: 15
+      trace: Greased runner marks lead to the log bank
+      work_min: {}
+    - hour: 16
+      trace: Greased runner marks lead to the log bank
+      work_min: {}
+    - hour: 17
+      trace: Greased runner marks lead to the log bank
+      work_min: {}
+    - hour: 18
+      trace: A tether left looped for tomorrow
+      work_min: {}
+    - hour: 19
+      trace: A tether left looped for tomorrow
+      work_min:
+        home: 30
+    - hour: 20
+      trace: A tether left looped for tomorrow
+      work_min:
+        home: 50
+    - hour: 21
+      trace: A tether left looped for tomorrow
+      work_min: {}
+    - hour: 22
+      trace: No spray from the wheel
+      work_min: {}
+    - hour: 23
+      trace: No spray from the wheel
+      work_min: {}
+    person_hours: 8.666667
+    other_days_hours:
+      home: 80.0
+      forestry: 175.333333
+      outside: 24.0
+  august:
+    hours:
+    - hour: 0
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    - hour: 1
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    - hour: 2
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    - hour: 3
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    - hour: 4
+      trace: Rope dries in the first light
+      work_min: {}
+    - hour: 5
+      trace: Rope dries in the first light
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Order sticks hang above the door
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Order sticks hang above the door
+      work_min:
+        outside: 60
+    - hour: 8
+      trace: Order sticks hang above the door
+      work_min:
+        grinding: 60
+        outside: 60
+    - hour: 9
+      trace: Pale offcuts under a still saw frame
+      work_min:
+        grinding: 60
+        outside: 60
+    - hour: 10
+      trace: Pale offcuts under a still saw frame
+      work_min:
+        outside: 60
+    - hour: 11
+      trace: Pale offcuts under a still saw frame
+      work_min: {}
+    - hour: 12
+      trace: Fresh prints between home and yard
+      work_min:
+        outside: 60
+    - hour: 13
+      trace: Fresh prints between home and yard
+      work_min:
+        outside: 60
+    - hour: 14
+      trace: Fresh prints between home and yard
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: A hoop lies by the gate
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: A hoop lies by the gate
+      work_min: {}
+    - hour: 17
+      trace: A hoop lies by the gate
+      work_min: {}
+    - hour: 18
+      trace: The inn path takes a second set of prints
+      work_min: {}
+    - hour: 19
+      trace: The inn path takes a second set of prints
+      work_min:
+        home: 30
+    - hour: 20
+      trace: The inn path takes a second set of prints
+      work_min:
+        home: 50
+    - hour: 21
+      trace: The inn path takes a second set of prints
+      work_min: {}
+    - hour: 22
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    - hour: 23
+      trace: The wheel stays idle in this ledger
+      work_min: {}
+    person_hours: 12.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 38.0
+      maintenance: 69.333333
+      outside: 136.0
+- id: Sven's house
+  people: 2
+  known: true
+  names:
+  - Hilde
+  - Sven
+  ages: []
+  shape: An older mother and adult son. The late tavern routine makes the house slow to wake.
+  equivalents: 1.0
+  firewood: FW-Sven
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    grinding:
+    - 61.333333
+    - 53.333333
+    - 61.333333
+    - 64.0
+    - 69.333333
+    - 72.0
+    - 77.333333
+    - 85.333333
+    - 80.0
+    - 69.333333
+    - 48.0
+    - 45.333333
+  january:
+    hours:
+    - hour: 0
+      trace: A late pair of prints is still missing
+      work_min: {}
+    - hour: 1
+      trace: A late pair of prints is still missing
+      work_min: {}
+    - hour: 2
+      trace: A late pair of prints is still missing
+      work_min: {}
+    - hour: 3
+      trace: A late pair of prints is still missing
+      work_min: {}
+    - hour: 4
+      trace: Inn light reflected on snow
+      work_min: {}
+    - hour: 5
+      trace: Inn light reflected on snow
+      work_min: {}
+    - hour: 6
+      trace: No early saw track from this door
+      work_min: {}
+    - hour: 7
+      trace: No early saw track from this door
+      work_min: {}
+    - hour: 8
+      trace: No early saw track from this door
+      work_min: {}
+    - hour: 9
+      trace: Loose snow swept off the bench
+      work_min:
+        home: 60
+    - hour: 10
+      trace: Loose snow swept off the bench
+      work_min:
+        home: 20
+    - hour: 11
+      trace: Loose snow swept off the bench
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: A stool stands in winter sun
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: A stool stands in winter sun
+      work_min: {}
+    - hour: 14
+      trace: A stool stands in winter sun
+      work_min: {}
+    - hour: 15
+      trace: One trail joins the inn lane
+      work_min: {}
+    - hour: 16
+      trace: One trail joins the inn lane
+      work_min: {}
+    - hour: 17
+      trace: One trail joins the inn lane
+      work_min: {}
+    - hour: 18
+      trace: One lit window and one dark room
+      work_min: {}
+    - hour: 19
+      trace: One lit window and one dark room
+      work_min:
+        home: 30
+    - hour: 20
+      trace: One lit window and one dark room
+      work_min:
+        home: 50
+    - hour: 21
+      trace: One lit window and one dark room
+      work_min: {}
+    - hour: 22
+      trace: A late pair of prints is still missing
+      work_min: {}
+    - hour: 23
+      trace: A late pair of prints is still missing
+      work_min: {}
+    person_hours: 4.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 59.333333
+  august:
+    hours:
+    - hour: 0
+      trace: The rear room alone goes dark
+      work_min: {}
+    - hour: 1
+      trace: The rear room alone goes dark
+      work_min: {}
+    - hour: 2
+      trace: The rear room alone goes dark
+      work_min: {}
+    - hour: 3
+      trace: The rear room alone goes dark
+      work_min: {}
+    - hour: 4
+      trace: Dew on the empty bench
+      work_min: {}
+    - hour: 5
+      trace: Dew on the empty bench
+      work_min: {}
+    - hour: 6
+      trace: Fresh sweepings at the sill
+      work_min: {}
+    - hour: 7
+      trace: Fresh sweepings at the sill
+      work_min: {}
+    - hour: 8
+      trace: Fresh sweepings at the sill
+      work_min: {}
+    - hour: 9
+      trace: A hanging instrument cover at the inn
+      work_min:
+        home: 60
+    - hour: 10
+      trace: A hanging instrument cover at the inn
+      work_min:
+        home: 20
+    - hour: 11
+      trace: A hanging instrument cover at the inn
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: A stool follows the shade
+      work_min:
+        grinding: 60
+    - hour: 13
+      trace: A stool follows the shade
+      work_min: {}
+    - hour: 14
+      trace: A stool follows the shade
+      work_min: {}
+    - hour: 15
+      trace: Dry herbs strung under the eave
+      work_min: {}
+    - hour: 16
+      trace: Dry herbs strung under the eave
+      work_min: {}
+    - hour: 17
+      trace: Dry herbs strung under the eave
+      work_min: {}
+    - hour: 18
+      trace: The lane stays lit towards the inn
+      work_min: {}
+    - hour: 19
+      trace: The lane stays lit towards the inn
+      work_min:
+        home: 30
+    - hour: 20
+      trace: The lane stays lit towards the inn
+      work_min:
+        home: 50
+    - hour: 21
+      trace: The lane stays lit towards the inn
+      work_min: {}
+    - hour: 22
+      trace: The rear room alone goes dark
+      work_min: {}
+    - hour: 23
+      trace: The rear room alone goes dark
+      work_min: {}
+    person_hours: 4.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 83.333333
+- id: Faendal's house
+  people: 1
+  known: true
+  names:
+  - Faendal
+  ages: []
+  shape: One adult. A pair of spare mittens over the hearth marks a dawn start.
+  equivalents: 1.0
+  firewood: FW-Faendal
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    visiting:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 26.5
+    - 0.0
+    - 0.0
+    - 0.0
+    grinding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 6.573333
+    - 72.0
+    - 77.333333
+    - 85.333333
+    - 51.4096
+    - 68.973333
+    - 0.0
+    - 0.0
+    forestry:
+    - 61.333333
+    - 53.333333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 48.0
+    - 45.333333
+    mill:
+    - 0.0
+    - 0.0
+    - 61.333333
+    - 64.0
+    - 48.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    kiln_hewing:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 14.76
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    rounding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 2.0904
+    - 0.36
+    - 0.0
+    - 0.0
+  january:
+    hours:
+    - hour: 0
+      trace: A late supper lamp
+      work_min: {}
+    - hour: 1
+      trace: A late supper lamp
+      work_min: {}
+    - hour: 2
+      trace: A late supper lamp
+      work_min: {}
+    - hour: 3
+      trace: A late supper lamp
+      work_min: {}
+    - hour: 4
+      trace: One fresh boot line leaves before dawn
+      work_min: {}
+    - hour: 5
+      trace: One fresh boot line leaves before dawn
+      work_min: {}
+    - hour: 6
+      trace: A light bundle arrives at the rack
+      work_min: {}
+    - hour: 7
+      trace: A light bundle arrives at the rack
+      work_min: {}
+    - hour: 8
+      trace: A light bundle arrives at the rack
+      work_min:
+        home: 60
+    - hour: 9
+      trace: Bark chips lead down the mill path
+      work_min:
+        home: 20
+    - hour: 10
+      trace: Bark chips lead down the mill path
+      work_min:
+        forestry: 60
+    - hour: 11
+      trace: Bark chips lead down the mill path
+      work_min:
+        forestry: 60
+    - hour: 12
+      trace: A small covered bowl by a stump
+      work_min:
+        forestry: 60
+    - hour: 13
+      trace: A small covered bowl by a stump
+      work_min:
+        forestry: 60
+    - hour: 14
+      trace: A small covered bowl by a stump
+      work_min: {}
+    - hour: 15
+      trace: A second short stack of billets
+      work_min: {}
+    - hour: 16
+      trace: A second short stack of billets
+      work_min: {}
+    - hour: 17
+      trace: A second short stack of billets
+      work_min: {}
+    - hour: 18
+      trace: Dark house until the return
+      work_min: {}
+    - hour: 19
+      trace: Dark house until the return
+      work_min: {}
+    - hour: 20
+      trace: Dark house until the return
+      work_min: {}
+    - hour: 21
+      trace: Dark house until the return
+      work_min:
+        home: 60
+    - hour: 22
+      trace: A late supper lamp
+      work_min:
+        home: 20
+    - hour: 23
+      trace: A late supper lamp
+      work_min: {}
+    person_hours: 6.666667
+    other_days_hours:
+      home: 80.0
+      forestry: 57.333333
+  august:
+    hours:
+    - hour: 0
+      trace: The late lamp goes out
+      work_min: {}
+    - hour: 1
+      trace: The late lamp goes out
+      work_min: {}
+    - hour: 2
+      trace: The late lamp goes out
+      work_min: {}
+    - hour: 3
+      trace: The late lamp goes out
+      work_min: {}
+    - hour: 4
+      trace: A narrow track in wet grass
+      work_min: {}
+    - hour: 5
+      trace: A narrow track in wet grass
+      work_min: {}
+    - hour: 6
+      trace: Cord laid out at the wood rack
+      work_min: {}
+    - hour: 7
+      trace: Cord laid out at the wood rack
+      work_min: {}
+    - hour: 8
+      trace: Cord laid out at the wood rack
+      work_min:
+        home: 60
+    - hour: 9
+      trace: A bundle on the mill path
+      work_min:
+        home: 20
+    - hour: 10
+      trace: A bundle on the mill path
+      work_min: {}
+    - hour: 11
+      trace: A bundle on the mill path
+      work_min: {}
+    - hour: 12
+      trace: A bow case drying below the eaves
+      work_min: {}
+    - hour: 13
+      trace: A bow case drying below the eaves
+      work_min: {}
+    - hour: 14
+      trace: A bow case drying below the eaves
+      work_min: {}
+    - hour: 15
+      trace: Bark curls swept to the side
+      work_min: {}
+    - hour: 16
+      trace: Bark curls swept to the side
+      work_min: {}
+    - hour: 17
+      trace: Bark curls swept to the side
+      work_min: {}
+    - hour: 18
+      trace: A single bucket at the threshold
+      work_min: {}
+    - hour: 19
+      trace: A single bucket at the threshold
+      work_min: {}
+    - hour: 20
+      trace: A single bucket at the threshold
+      work_min: {}
+    - hour: 21
+      trace: A single bucket at the threshold
+      work_min:
+        home: 60
+    - hour: 22
+      trace: The late lamp goes out
+      work_min:
+        home: 20
+    - hour: 23
+      trace: The late lamp goes out
+      work_min: {}
+    person_hours: 2.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 85.333333
+- id: NH-1
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 51
+  - 44
+  - 24
+  - 16
+  - 8
+  shape: Two timber workers, an adult apprentice, a teenager and a child. The long bench serves three sets of hands.
+  equivalents: 2.5
+  firewood: FW-NH1
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    forestry:
+    - 6.096555
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    kiln_hewing:
+    - 70.836779
+    - 44.933333
+    - 120.0
+    - 62.8904
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 30.933333
+    maintenance:
+    - 8.4
+    - 8.4
+    - 16.8
+    - 31.2
+    - 44.4
+    - 44.0
+    - 61.333333
+    - 49.333333
+    - 32.0
+    - 41.333333
+    - 22.8
+    - 14.4
+    outside:
+    - 192.0
+    - 192.0
+    - 140.533333
+    - 185.9096
+    - 252.933333
+    - 256.0
+    - 256.0
+    - 288.0
+    - 288.0
+    - 256.0
+    - 217.2
+    - 192.0
+  january:
+    hours:
+    - hour: 0
+      trace: The bench is covered
+      work_min: {}
+    - hour: 1
+      trace: The bench is covered
+      work_min: {}
+    - hour: 2
+      trace: The bench is covered
+      work_min: {}
+    - hour: 3
+      trace: The bench is covered
+      work_min: {}
+    - hour: 4
+      trace: Adze wrapped against frost
+      work_min: {}
+    - hour: 5
+      trace: Adze wrapped against frost
+      work_min:
+        home: 30
+    - hour: 6
+      trace: A pair of sleds leave the bank
+      work_min:
+        home: 50
+    - hour: 7
+      trace: A pair of sleds leave the bank
+      work_min:
+        outside: 60
+    - hour: 8
+      trace: A pair of sleds leave the bank
+      work_min:
+        outside: 60
+    - hour: 9
+      trace: Frosted dogs on the log bed
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: Frosted dogs on the log bed
+      work_min:
+        forestry: 60
+        outside: 60
+    - hour: 11
+      trace: Frosted dogs on the log bed
+      work_min:
+        forestry: 60
+    - hour: 12
+      trace: A split wedge under the awning
+      work_min:
+        forestry: 60
+        outside: 60
+    - hour: 13
+      trace: A split wedge under the awning
+      work_min:
+        forestry: 60
+        outside: 60
+    - hour: 14
+      trace: A split wedge under the awning
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: Two wet leashes on pegs
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: Two wet leashes on pegs
+      work_min: {}
+    - hour: 17
+      trace: Two wet leashes on pegs
+      work_min: {}
+    - hour: 18
+      trace: Pine chips in the dry doorway
+      work_min: {}
+    - hour: 19
+      trace: Pine chips in the dry doorway
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Pine chips in the dry doorway
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Pine chips in the dry doorway
+      work_min: {}
+    - hour: 22
+      trace: The bench is covered
+      work_min: {}
+    - hour: 23
+      trace: The bench is covered
+      work_min: {}
+    person_hours: 14.666667
+    other_days_hours:
+      home: 80.0
+      forestry: 2.096555
+      kiln_hewing: 70.836779
+      maintenance: 8.4
+      outside: 184.0
+  august:
+    hours:
+    - hour: 0
+      trace: Clamped joints left to set
+      work_min: {}
+    - hour: 1
+      trace: Clamped joints left to set
+      work_min: {}
+    - hour: 2
+      trace: Clamped joints left to set
+      work_min: {}
+    - hour: 3
+      trace: Clamped joints left to set
+      work_min: {}
+    - hour: 4
+      trace: A spare cot rolled up for harvest
+      work_min: {}
+    - hour: 5
+      trace: A spare cot rolled up for harvest
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Repair plank set on trestles
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Repair plank set on trestles
+      work_min:
+        outside: 120
+    - hour: 8
+      trace: Repair plank set on trestles
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 9
+      trace: A new wedge on the frame
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 10
+      trace: A new wedge on the frame
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 11
+      trace: A new wedge on the frame
+      work_min: {}
+    - hour: 12
+      trace: Sawdust at the bench but none at the wheel
+      work_min:
+        outside: 120
+    - hour: 13
+      trace: Sawdust at the bench but none at the wheel
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 14
+      trace: Sawdust at the bench but none at the wheel
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 15
+      trace: A bright line of new shingles
+      work_min:
+        maintenance: 60
+        outside: 120
+    - hour: 16
+      trace: A bright line of new shingles
+      work_min: {}
+    - hour: 17
+      trace: A bright line of new shingles
+      work_min: {}
+    - hour: 18
+      trace: Boards under cover before dew
+      work_min: {}
+    - hour: 19
+      trace: Boards under cover before dew
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Boards under cover before dew
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Boards under cover before dew
+      work_min: {}
+    - hour: 22
+      trace: Clamped joints left to set
+      work_min: {}
+    - hour: 23
+      trace: Clamped joints left to set
+      work_min: {}
+    person_hours: 24.666667
+    other_days_hours:
+      home: 80.0
+      maintenance: 43.333333
+      outside: 272.0
+- id: NH-2
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 57
+  - 36
+  - 33
+  - 10
+  - 4
+  shape: An older relative, a couple and two children. Day care travels with the inn linen.
+  equivalents: 2.5
+  firewood: FW-NH2
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    visiting:
+    - 35.766667
+    - 42.0
+    - 46.5
+    - 175.1096
+    - 163.333333
+    - 95.0
+    - 61.333333
+    - 47.333333
+    - 40.5
+    - 191.466667
+    - 225.0
+    - 49.061067
+    grinding:
+    - 49.566667
+    - 11.333333
+    - 38.833333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 2.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    outside:
+    - 192.0
+    - 192.0
+    - 192.0
+    - 104.8904
+    - 134.0
+    - 205.0
+    - 256.0
+    - 288.0
+    - 279.5
+    - 105.866667
+    - 15.0
+    - 188.272267
+  january:
+    hours:
+    - hour: 0
+      trace: A small wick in the back room
+      work_min: {}
+    - hour: 1
+      trace: A small wick in the back room
+      work_min: {}
+    - hour: 2
+      trace: A small wick in the back room
+      work_min: {}
+    - hour: 3
+      trace: A small wick in the back room
+      work_min: {}
+    - hour: 4
+      trace: Two tubs beside the yard fire
+      work_min: {}
+    - hour: 5
+      trace: Two tubs beside the yard fire
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Two guest sheets bundled up
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Two guest sheets bundled up
+      work_min:
+        outside: 60
+    - hour: 8
+      trace: Two guest sheets bundled up
+      work_min:
+        outside: 60
+    - hour: 9
+      trace: Steam rises above the wash board
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: Steam rises above the wash board
+      work_min:
+        grinding: 60
+        outside: 60
+    - hour: 11
+      trace: Steam rises above the wash board
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: Pails drain on clean hooks
+      work_min:
+        outside: 60
+    - hour: 13
+      trace: Pails drain on clean hooks
+      work_min:
+        outside: 60
+    - hour: 14
+      trace: Pails drain on clean hooks
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: Ice knocked off the line
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: Ice knocked off the line
+      work_min: {}
+    - hour: 17
+      trace: Ice knocked off the line
+      work_min: {}
+    - hour: 18
+      trace: Folded sheets go under cover
+      work_min: {}
+    - hour: 19
+      trace: Folded sheets go under cover
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Folded sheets go under cover
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Folded sheets go under cover
+      work_min: {}
+    - hour: 22
+      trace: A small wick in the back room
+      work_min: {}
+    - hour: 23
+      trace: A small wick in the back room
+      work_min: {}
+    person_hours: 12.666667
+    other_days_hours:
+      home: 80.0
+      visiting: 35.766667
+      grinding: 47.566667
+      outside: 184.0
+  august:
+    hours:
+    - hour: 0
+      trace: A clean basket at the door
+      work_min: {}
+    - hour: 1
+      trace: A clean basket at the door
+      work_min: {}
+    - hour: 2
+      trace: A clean basket at the door
+      work_min: {}
+    - hour: 3
+      trace: A clean basket at the door
+      work_min: {}
+    - hour: 4
+      trace: Three lines sag with guest linen
+      work_min: {}
+    - hour: 5
+      trace: Three lines sag with guest linen
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Wet apron over the tub
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Wet apron over the tub
+      work_min:
+        visiting: 60
+        outside: 120
+    - hour: 8
+      trace: Wet apron over the tub
+      work_min:
+        visiting: 60
+        outside: 120
+    - hour: 9
+      trace: A spare sheet shields the cradle corner
+      work_min:
+        visiting: 60
+        outside: 120
+    - hour: 10
+      trace: A spare sheet shields the cradle corner
+      work_min:
+        grinding: 60
+        outside: 120
+    - hour: 11
+      trace: A spare sheet shields the cradle corner
+      work_min:
+        grinding: 60
+    - hour: 12
+      trace: Drying racks fill the yard
+      work_min:
+        outside: 120
+    - hour: 13
+      trace: Drying racks fill the yard
+      work_min:
+        outside: 120
+    - hour: 14
+      trace: Drying racks fill the yard
+      work_min:
+        outside: 120
+    - hour: 15
+      trace: Fresh straw at the inn step
+      work_min:
+        outside: 120
+    - hour: 16
+      trace: Fresh straw at the inn step
+      work_min: {}
+    - hour: 17
+      trace: Fresh straw at the inn step
+      work_min: {}
+    - hour: 18
+      trace: Last linen folded before dew
+      work_min: {}
+    - hour: 19
+      trace: Last linen folded before dew
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Last linen folded before dew
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Last linen folded before dew
+      work_min: {}
+    - hour: 22
+      trace: A clean basket at the door
+      work_min: {}
+    - hour: 23
+      trace: A clean basket at the door
+      work_min: {}
+    person_hours: 23.666667
+    other_days_hours:
+      home: 80.0
+      visiting: 44.333333
+      outside: 272.0
+- id: NH-3
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 62
+  - 41
+  - 38
+  - 20
+  - 7
+  shape: Grandparent, two growers, an adult child and a younger sibling. One room doubles as a cool sorting floor.
+  equivalents: 2.5
+  firewood: FW-NH3
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    grinding:
+    - 85.333333
+    - 136.085867
+    - 112.952267
+    - 236.8
+    - 239.733333
+    - 121.4
+    - 25.333333
+    - 6.133333
+    - 0.0
+    - 0.0
+    - 229.2
+    - 237.333333
+    gardens:
+    - 0.0
+    - 0.0
+    - 14.4
+    - 43.2
+    - 57.6
+    - 39.6
+    - 36.0
+    - 43.2
+    - 72.0
+    - 43.2
+    - 10.8
+    - 0.0
+    outside:
+    - 192.0
+    - 109.247467
+    - 149.981067
+    - 0.0
+    - 0.0
+    - 139.0
+    - 256.0
+    - 288.0
+    - 248.0
+    - 254.133333
+    - 0.0
+    - 0.0
+  january:
+    hours:
+    - hour: 0
+      trace: A straw mat covers the hatch
+      work_min: {}
+    - hour: 1
+      trace: A straw mat covers the hatch
+      work_min: {}
+    - hour: 2
+      trace: A straw mat covers the hatch
+      work_min: {}
+    - hour: 3
+      trace: A straw mat covers the hatch
+      work_min: {}
+    - hour: 4
+      trace: Frost kept outside the root bins
+      work_min: {}
+    - hour: 5
+      trace: Frost kept outside the root bins
+      work_min:
+        home: 30
+    - hour: 6
+      trace: A wicker tray for the cellar
+      work_min:
+        home: 50
+    - hour: 7
+      trace: A wicker tray for the cellar
+      work_min:
+        grinding: 60
+        outside: 60
+    - hour: 8
+      trace: A wicker tray for the cellar
+      work_min:
+        grinding: 60
+        outside: 60
+    - hour: 9
+      trace: Soft roots sorted out
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: Soft roots sorted out
+      work_min:
+        outside: 60
+    - hour: 11
+      trace: Soft roots sorted out
+      work_min: {}
+    - hour: 12
+      trace: Low steam under the kitchen vent
+      work_min:
+        outside: 60
+    - hour: 13
+      trace: Low steam under the kitchen vent
+      work_min:
+        outside: 60
+    - hour: 14
+      trace: Low steam under the kitchen vent
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: Salt crock back on the high shelf
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: Salt crock back on the high shelf
+      work_min: {}
+    - hour: 17
+      trace: Salt crock back on the high shelf
+      work_min: {}
+    - hour: 18
+      trace: Lids weighted against mice
+      work_min: {}
+    - hour: 19
+      trace: Lids weighted against mice
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Lids weighted against mice
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Lids weighted against mice
+      work_min: {}
+    - hour: 22
+      trace: A straw mat covers the hatch
+      work_min: {}
+    - hour: 23
+      trace: A straw mat covers the hatch
+      work_min: {}
+    person_hours: 12.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 83.333333
+      outside: 184.0
+  august:
+    hours:
+    - hour: 0
+      trace: Garden gate barred
+      work_min: {}
+    - hour: 1
+      trace: Garden gate barred
+      work_min: {}
+    - hour: 2
+      trace: Garden gate barred
+      work_min: {}
+    - hour: 3
+      trace: Garden gate barred
+      work_min: {}
+    - hour: 4
+      trace: Dew on the back plot
+      work_min: {}
+    - hour: 5
+      trace: Dew on the back plot
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Cut greens in shallow trays
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Cut greens in shallow trays
+      work_min:
+        grinding: 60
+        outside: 120
+    - hour: 8
+      trace: Cut greens in shallow trays
+      work_min:
+        grinding: 60
+        outside: 120
+    - hour: 9
+      trace: A damp basket line to the cellar
+      work_min:
+        grinding: 60
+        outside: 120
+    - hour: 10
+      trace: A damp basket line to the cellar
+      work_min:
+        grinding: 60
+        outside: 120
+    - hour: 11
+      trace: A damp basket line to the cellar
+      work_min: {}
+    - hour: 12
+      trace: Root tops stacked by the fence
+      work_min:
+        outside: 120
+    - hour: 13
+      trace: Root tops stacked by the fence
+      work_min:
+        gardens: 60
+        outside: 120
+    - hour: 14
+      trace: Root tops stacked by the fence
+      work_min:
+        gardens: 60
+        outside: 120
+    - hour: 15
+      trace: Shaded sorting boards
+      work_min:
+        gardens: 60
+        outside: 120
+    - hour: 16
+      trace: Shaded sorting boards
+      work_min:
+        gardens: 60
+    - hour: 17
+      trace: Shaded sorting boards
+      work_min: {}
+    - hour: 18
+      trace: Crocks cooling in a row
+      work_min: {}
+    - hour: 19
+      trace: Crocks cooling in a row
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Crocks cooling in a row
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Crocks cooling in a row
+      work_min: {}
+    - hour: 22
+      trace: Garden gate barred
+      work_min: {}
+    - hour: 23
+      trace: Garden gate barred
+      work_min: {}
+    person_hours: 26.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 2.133333
+      gardens: 39.2
+      outside: 272.0
+- id: NH-4
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 46
+  - 43
+  - 22
+  - 14
+  - 6
+  shape: Two parents, an adult ostler and two younger children. The harness bench stays outside the food room.
+  equivalents: 2.5
+  firewood: FW-NH4
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    inn_team:
+    - 124.0
+    - 112.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    visiting:
+    - 9.733333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 26.0
+    - 41.333333
+    - 51.333333
+    - 38.0
+    - 27.333333
+    - -0.0
+    - 0.0
+    maintenance:
+    - 47.6
+    - 47.6
+    - 95.2
+    - 48.8
+    - 30.266667
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 8.7912
+    - 81.6
+    deliveries:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 26.0
+    - 26.0
+    - 26.0
+    - 24.0
+    - 18.0
+    - 18.0
+    - 18.0
+    - 26.0
+    - 0.0
+    outside:
+    - 96.0
+    - 85.733333
+    - 58.133333
+    - 85.2
+    - 117.066667
+    - 128.0
+    - 128.0
+    - 144.0
+    - 144.0
+    - 128.0
+    - 85.2088
+    - 31.733333
+  january:
+    hours:
+    - hour: 0
+      trace: Feed hatch fastened
+      work_min: {}
+    - hour: 1
+      trace: Feed hatch fastened
+      work_min: {}
+    - hour: 2
+      trace: Feed hatch fastened
+      work_min: {}
+    - hour: 3
+      trace: Feed hatch fastened
+      work_min: {}
+    - hour: 4
+      trace: Resident tack on two pegs
+      work_min: {}
+    - hour: 5
+      trace: Resident tack on two pegs
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Three occupied stalls
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Three occupied stalls
+      work_min:
+        inn_team: 60
+        outside: 60
+    - hour: 8
+      trace: Three occupied stalls
+      work_min:
+        inn_team: 60
+        outside: 60
+    - hour: 9
+      trace: Hoof marks stop by the trough
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: Hoof marks stop by the trough
+      work_min:
+        outside: 60
+    - hour: 11
+      trace: Hoof marks stop by the trough
+      work_min:
+        visiting: 30
+    - hour: 12
+      trace: A cracked runner on blocks
+      work_min:
+        outside: 60
+    - hour: 13
+      trace: A cracked runner on blocks
+      work_min:
+        outside: 60
+    - hour: 14
+      trace: A cracked runner on blocks
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: One guest rope dries on a peg
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: One guest rope dries on a peg
+      work_min: {}
+    - hour: 17
+      trace: One guest rope dries on a peg
+      work_min:
+        inn_team: 60
+    - hour: 18
+      trace: The lamp is outside the hay room
+      work_min:
+        inn_team: 60
+    - hour: 19
+      trace: The lamp is outside the hay room
+      work_min:
+        home: 30
+    - hour: 20
+      trace: The lamp is outside the hay room
+      work_min:
+        home: 50
+    - hour: 21
+      trace: The lamp is outside the hay room
+      work_min: {}
+    - hour: 22
+      trace: Feed hatch fastened
+      work_min: {}
+    - hour: 23
+      trace: Feed hatch fastened
+      work_min: {}
+    person_hours: 15.166667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      visiting: 9.233333
+      maintenance: 47.6
+      outside: 88.0
+  august:
+    hours:
+    - hour: 0
+      trace: Hay door latched
+      work_min: {}
+    - hour: 1
+      trace: Hay door latched
+      work_min: {}
+    - hour: 2
+      trace: Hay door latched
+      work_min: {}
+    - hour: 3
+      trace: Hay door latched
+      work_min: {}
+    - hour: 4
+      trace: Five spare hooks emptied
+      work_min: {}
+    - hour: 5
+      trace: Five spare hooks emptied
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Seven stalls in use
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Seven stalls in use
+      work_min:
+        inn_team: 60
+        outside: 60
+    - hour: 8
+      trace: Seven stalls in use
+      work_min:
+        inn_team: 60
+        outside: 60
+    - hour: 9
+      trace: A damp trail along the ramp
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: A damp trail along the ramp
+      work_min:
+        outside: 60
+    - hour: 11
+      trace: A damp trail along the ramp
+      work_min:
+        visiting: 30
+    - hour: 12
+      trace: Summer tack airing under the eaves
+      work_min:
+        visiting: 60
+        outside: 60
+    - hour: 13
+      trace: Summer tack airing under the eaves
+      work_min:
+        outside: 60
+    - hour: 14
+      trace: Summer tack airing under the eaves
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: A barrow rut goes only to the clamp
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: A barrow rut goes only to the clamp
+      work_min: {}
+    - hour: 17
+      trace: A barrow rut goes only to the clamp
+      work_min:
+        inn_team: 60
+    - hour: 18
+      trace: Trough filled again
+      work_min:
+        inn_team: 60
+    - hour: 19
+      trace: Trough filled again
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Trough filled again
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Trough filled again
+      work_min: {}
+    - hour: 22
+      trace: Hay door latched
+      work_min: {}
+    - hour: 23
+      trace: Hay door latched
+      work_min: {}
+    person_hours: 16.166667
+    other_days_hours:
+      home: 80.0
+      inn_team: 120.0
+      visiting: 49.833333
+      deliveries: 18.0
+      outside: 136.0
+- id: NH-5
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 49
+  - 45
+  - 27
+  - 19
+  - 12
+  shape: A pair of cutters, two adult children and a school-age relative. One dry bunk takes the returning crew.
+  equivalents: 2.5
+  firewood: FW-NH5
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    forestry:
+    - 85.333333
+    - 67.02976
+    - 89.981067
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 24.3744
+    - 129.435488
+    kiln_hewing:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 24.0
+    - 41.333333
+    - 36.0
+    - 0.0
+    - -0.0
+    - -0.0
+    - 38.666667
+    - 0.0
+    - 0.0
+    maintenance:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 8.0
+    - 61.333333
+    - 49.333333
+    - 32.0
+    - 2.666667
+    - 0.0
+    - 0.0
+    outside:
+    - 192.0
+    - 178.303573
+    - 187.352267
+    - 256.0
+    - 256.0
+    - 256.0
+    - 256.0
+    - 288.0
+    - 288.0
+    - 256.0
+    - 215.6256
+    - 107.897845
+  january:
+    hours:
+    - hour: 0
+      trace: Axes racked above the sill
+      work_min: {}
+    - hour: 1
+      trace: Axes racked above the sill
+      work_min: {}
+    - hour: 2
+      trace: Axes racked above the sill
+      work_min: {}
+    - hour: 3
+      trace: Axes racked above the sill
+      work_min: {}
+    - hour: 4
+      trace: Sled runners faced to the road
+      work_min: {}
+    - hour: 5
+      trace: Sled runners faced to the road
+      work_min:
+        home: 30
+    - hour: 6
+      trace: Two wedges away from the rack
+      work_min:
+        home: 50
+    - hour: 7
+      trace: Two wedges away from the rack
+      work_min:
+        outside: 120
+    - hour: 8
+      trace: Two wedges away from the rack
+      work_min:
+        outside: 120
+    - hour: 9
+      trace: A twin rut starts beneath the pines
+      work_min:
+        outside: 120
+    - hour: 10
+      trace: A twin rut starts beneath the pines
+      work_min:
+        forestry: 60
+        outside: 120
+    - hour: 11
+      trace: A twin rut starts beneath the pines
+      work_min:
+        forestry: 60
+    - hour: 12
+      trace: The rack fills from the back
+      work_min:
+        forestry: 60
+        outside: 120
+    - hour: 13
+      trace: The rack fills from the back
+      work_min:
+        forestry: 60
+        outside: 120
+    - hour: 14
+      trace: The rack fills from the back
+      work_min:
+        outside: 120
+    - hour: 15
+      trace: A dragging chain groove ends at the gate
+      work_min:
+        outside: 120
+    - hour: 16
+      trace: A dragging chain groove ends at the gate
+      work_min: {}
+    - hour: 17
+      trace: A dragging chain groove ends at the gate
+      work_min: {}
+    - hour: 18
+      trace: Snow melts below wool coats
+      work_min: {}
+    - hour: 19
+      trace: Snow melts below wool coats
+      work_min:
+        home: 30
+    - hour: 20
+      trace: Snow melts below wool coats
+      work_min:
+        home: 50
+    - hour: 21
+      trace: Snow melts below wool coats
+      work_min: {}
+    - hour: 22
+      trace: Axes racked above the sill
+      work_min: {}
+    - hour: 23
+      trace: Axes racked above the sill
+      work_min: {}
+    person_hours: 22.666667
+    other_days_hours:
+      home: 80.0
+      forestry: 81.333333
+      outside: 176.0
+  august:
+    hours:
+    - hour: 0
+      trace: The spare bunk is still rolled
+      work_min: {}
+    - hour: 1
+      trace: The spare bunk is still rolled
+      work_min: {}
+    - hour: 2
+      trace: The spare bunk is still rolled
+      work_min: {}
+    - hour: 3
+      trace: The spare bunk is still rolled
+      work_min: {}
+    - hour: 4
+      trace: An empty hook for the harvest bag
+      work_min: {}
+    - hour: 5
+      trace: An empty hook for the harvest bag
+      work_min:
+        home: 30
+    - hour: 6
+      trace: The long carry straps are gone
+      work_min:
+        home: 50
+    - hour: 7
+      trace: The long carry straps are gone
+      work_min:
+        outside: 120
+    - hour: 8
+      trace: The long carry straps are gone
+      work_min:
+        outside: 120
+    - hour: 9
+      trace: Pine splits in a sunny corner
+      work_min:
+        outside: 120
+    - hour: 10
+      trace: Pine splits in a sunny corner
+      work_min:
+        outside: 120
+    - hour: 11
+      trace: Pine splits in a sunny corner
+      work_min: {}
+    - hour: 12
+      trace: The shed is quiet
+      work_min:
+        outside: 120
+    - hour: 13
+      trace: The shed is quiet
+      work_min:
+        outside: 120
+    - hour: 14
+      trace: The shed is quiet
+      work_min:
+        outside: 120
+    - hour: 15
+      trace: A half-mended basket waits
+      work_min:
+        outside: 120
+    - hour: 16
+      trace: A half-mended basket waits
+      work_min: {}
+    - hour: 17
+      trace: A half-mended basket waits
+      work_min: {}
+    - hour: 18
+      trace: A bundle of cut stalks at the lane
+      work_min: {}
+    - hour: 19
+      trace: A bundle of cut stalks at the lane
+      work_min:
+        home: 30
+    - hour: 20
+      trace: A bundle of cut stalks at the lane
+      work_min:
+        home: 50
+    - hour: 21
+      trace: A bundle of cut stalks at the lane
+      work_min: {}
+    - hour: 22
+      trace: The spare bunk is still rolled
+      work_min: {}
+    - hour: 23
+      trace: The spare bunk is still rolled
+      work_min: {}
+    person_hours: 18.666667
+    other_days_hours:
+      home: 80.0
+      maintenance: 49.333333
+      outside: 272.0
+- id: NH-6
+  people: 5
+  known: false
+  names: []
+  ages:
+  - 53
+  - 37
+  - 35
+  - 17
+  - 5
+  shape: An older sibling, a couple, a teenager and a small child. The coal coats stay under the outside eave.
+  equivalents: 2.5
+  firewood: FW-NH6
+  monthly_hours:
+    home:
+    - 82.666667
+    - 74.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 82.666667
+    - 80.0
+    - 82.666667
+    - 80.0
+    - 82.666667
+    grinding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 18.973333
+    - 25.333333
+    - 8.0
+    - 0.0
+    - 0.0
+    - 0.0
+    forestry:
+    - 76.170112
+    - 67.02976
+    - 85.333333
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 24.3744
+    - 76.170112
+    kiln_hewing:
+    - 9.163221
+    - 31.587947
+    - -0.0
+    - 24.0
+    - 41.333333
+    - 44.0
+    - 40.0
+    - 24.0
+    - 24.0
+    - 41.333333
+    - 76.66
+    - 49.066667
+    rounding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 2.36
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    outside:
+    - 192.0
+    - 146.715627
+    - 192.0
+    - 256.0
+    - 256.0
+    - 256.0
+    - 256.0
+    - 288.0
+    - 288.0
+    - 256.0
+    - 138.9656
+    - 112.096555
+  january:
+    hours:
+    - hour: 0
+      trace: One coat remains outside
+      work_min: {}
+    - hour: 1
+      trace: One coat remains outside
+      work_min: {}
+    - hour: 2
+      trace: One coat remains outside
+      work_min: {}
+    - hour: 3
+      trace: One coat remains outside
+      work_min: {}
+    - hour: 4
+      trace: Covered baskets under the outside eave
+      work_min: {}
+    - hour: 5
+      trace: Covered baskets under the outside eave
+      work_min:
+        home: 30
+    - hour: 6
+      trace: A black path goes toward dry fuel
+      work_min:
+        home: 50
+    - hour: 7
+      trace: A black path goes toward dry fuel
+      work_min:
+        outside: 60
+    - hour: 8
+      trace: A black path goes toward dry fuel
+      work_min:
+        outside: 60
+    - hour: 9
+      trace: No kiln burns among the houses
+      work_min:
+        outside: 60
+    - hour: 10
+      trace: No kiln burns among the houses
+      work_min:
+        kiln_hewing: 60
+        outside: 60
+    - hour: 11
+      trace: No kiln burns among the houses
+      work_min:
+        kiln_hewing: 60
+    - hour: 12
+      trace: Two shovel blades drying
+      work_min:
+        kiln_hewing: 60
+        outside: 60
+    - hour: 13
+      trace: Two shovel blades drying
+      work_min:
+        kiln_hewing: 60
+        outside: 60
+    - hour: 14
+      trace: Two shovel blades drying
+      work_min:
+        outside: 60
+    - hour: 15
+      trace: Dust swept away from the clean pail
+      work_min:
+        outside: 60
+    - hour: 16
+      trace: Dust swept away from the clean pail
+      work_min: {}
+    - hour: 17
+      trace: Dust swept away from the clean pail
+      work_min: {}
+    - hour: 18
+      trace: A sealed coal chest
+      work_min: {}
+    - hour: 19
+      trace: A sealed coal chest
+      work_min:
+        home: 30
+    - hour: 20
+      trace: A sealed coal chest
+      work_min:
+        home: 50
+    - hour: 21
+      trace: A sealed coal chest
+      work_min: {}
+    - hour: 22
+      trace: One coat remains outside
+      work_min: {}
+    - hour: 23
+      trace: One coat remains outside
+      work_min: {}
+    person_hours: 14.666667
+    other_days_hours:
+      home: 80.0
+      forestry: 76.170112
+      kiln_hewing: 5.163221
+      outside: 184.0
+  august:
+    hours:
+    - hour: 0
+      trace: Black coats stay by the door
+      work_min: {}
+    - hour: 1
+      trace: Black coats stay by the door
+      work_min: {}
+    - hour: 2
+      trace: Black coats stay by the door
+      work_min: {}
+    - hour: 3
+      trace: Black coats stay by the door
+      work_min: {}
+    - hour: 4
+      trace: Fresh grass caught in the skid runners
+      work_min: {}
+    - hour: 5
+      trace: Fresh grass caught in the skid runners
+      work_min:
+        home: 30
+    - hour: 6
+      trace: One crew away at harvest
+      work_min:
+        home: 50
+    - hour: 7
+      trace: One crew away at harvest
+      work_min:
+        outside: 120
+    - hour: 8
+      trace: One crew away at harvest
+      work_min:
+        outside: 120
+    - hour: 9
+      trace: An ash-dark basket under the awning
+      work_min:
+        outside: 120
+    - hour: 10
+      trace: An ash-dark basket under the awning
+      work_min:
+        outside: 120
+    - hour: 11
+      trace: An ash-dark basket under the awning
+      work_min: {}
+    - hour: 12
+      trace: Cold tools beside a clean patch of bench
+      work_min:
+        outside: 120
+    - hour: 13
+      trace: Cold tools beside a clean patch of bench
+      work_min:
+        outside: 120
+    - hour: 14
+      trace: Cold tools beside a clean patch of bench
+      work_min:
+        outside: 120
+    - hour: 15
+      trace: The kiln route is quiet
+      work_min:
+        outside: 120
+    - hour: 16
+      trace: The kiln route is quiet
+      work_min: {}
+    - hour: 17
+      trace: The kiln route is quiet
+      work_min: {}
+    - hour: 18
+      trace: A patched strap hangs in the sun
+      work_min: {}
+    - hour: 19
+      trace: A patched strap hangs in the sun
+      work_min:
+        home: 30
+    - hour: 20
+      trace: A patched strap hangs in the sun
+      work_min:
+        home: 50
+    - hour: 21
+      trace: A patched strap hangs in the sun
+      work_min: {}
+    - hour: 22
+      trace: Black coats stay by the door
+      work_min: {}
+    - hour: 23
+      trace: Black coats stay by the door
+      work_min: {}
+    person_hours: 18.666667
+    other_days_hours:
+      home: 80.0
+      grinding: 25.333333
+      kiln_hewing: 24.0
+      outside: 272.0

@@ -1,0 +1,3800 @@
+sheet: S9
+title: Goods and stores
+version: 1
+case: 44 residents in 12 homes. Busy inn, ordinary year, valley pack route. No soldier income.
+read_me:
+- Use stock and full_pct in snapshot_months order at the end of each month. In end_month and all monthly work arrays,
+  January comes first.
+- A unit is a count, a mass or a volume. Divide kg by the package size to draw full containers and a part-filled last
+  one. Capacity is a storage proposal, subject to interior fit.
+- Only rows with commodity count as imports. Other rows can be transfers or transformed goods. Never add bread meal,
+  brew grain or repair stock to imports.
+- pack means calculated from the S2 pack case. trial means our design. conditional needs ground or a supplier. unfunded
+  shows desired stock if supply can be arranged. Every vessel size, tool life, seasonal workshop batch and maintenance
+  rate is ours unless sourced.
+- Use S4 place IDs for stock. For tools with distributed, divide the named sets among those places. The other tools stay
+  at their listed place between uses. A missing sale is not surplus income.
+- The pen uses S5 ID FN-cow-paddock. Horses count typical occupied places with visitors. The hired string goes home each
+  day. Fixed goods have no issue series.
+snapshot_months:
+- January
+- April
+- July
+- October
+month_order:
+- Jan
+- Feb
+- Mar
+- Apr
+- May
+- Jun
+- Jul
+- Aug
+- Sep
+- Oct
+- Nov
+- Dec
+evidence:
+  pack: pipeline/cities/riverwood/options.json > stages.44.pack.busy and production. Food masses from food.json > stages.44.cases.contract.
+    Use pack carriage and the 25-worker pack calendar, not the cart bill.
+  rules:
+  - cities/riverwood/city.yaml > provisioning, woodland, livelihood, access_options
+  - engine/food.py year
+  - engine/livelihood.py allocate
+  - engine/options.py dispatch and balance
+  - engine/woodland.py
+  - S4 footprints, S5 net lengths and fenced areas, S6 five channel rows, S7 kit gables
+  - RW-HIST-024 firewood conversion
+  - RW-HIST-034 quern comparison
+  - RW-HIST-068 reed yield comparison
+  - RW-REC-045 roof choice
+  - RW-LORE-006 soldiers buy lumber, excluded from revenue
+calendar:
+  month_days:
+  - 31
+  - 28
+  - 31
+  - 30
+  - 31
+  - 30
+  - 31
+  - 31
+  - 30
+  - 31
+  - 30
+  - 31
+  guests:
+  - 62
+  - 56
+  - 62
+  - 300
+  - 310
+  - 300
+  - 310
+  - 310
+  - 300
+  - 310
+  - 300
+  - 70
+  resident_horses: 2
+  visitor_horse_days:
+  - 31.0
+  - 28.0
+  - 31.0
+  - 150.0
+  - 155.0
+  - 150.0
+  - 155.0
+  - 155.0
+  - 150.0
+  - 155.0
+  - 150.0
+  - 35.0
+  loads:
+  - 0
+  - 0
+  - 0
+  - 13
+  - 13
+  - 13
+  - 12
+  - 9
+  - 9
+  - 9
+  - 13
+  - 0
+  contracts: 7
+  opening: April 1
+  batch_interval_days: 35
+  pack_offsets_days:
+    dense:
+    - 4
+    - 6
+    - 8
+    - 12
+    - 14
+    - 16
+    hay:
+    - 4
+    - 6
+    - 8
+    - 12
+    - 14
+    - 16
+    - 17
+  stock_rule: Begin April 1 with 30 closed-season days on hand. Each order supplies one seventh of the year, evenly divided
+    among six dense and seven hay loads on the listed offsets. Deliver before use. Draw summer demand over 245 days and
+    winter demand over 120. March 31 returns to the same buffer.
+  workers: 25
+  available:
+  - 450
+  - 400
+  - 450
+  - 450
+  - 475
+  - 475
+  - 500
+  - 525
+  - 500
+  - 475
+  - 400
+  - 400
+  local:
+  - 315
+  - 287
+  - 335
+  - 339
+  - 348
+  - 320
+  - 319
+  - 308
+  - 305
+  - 318
+  - 316
+  - 321
+  outside:
+  - 135
+  - 113
+  - 115
+  - 111
+  - 127
+  - 155
+  - 181
+  - 216
+  - 195
+  - 157
+  - 84
+  - 79
+  spare:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  task_days:
+    home:
+    - 124.0
+    - 112.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 124.0
+    - 120.0
+    - 124.0
+    - 120.0
+    - 124.0
+    inn_team:
+    - 46.5
+    - 42.0
+    - 46.5
+    - 45.0
+    - 46.5
+    - 45.0
+    - 46.5
+    - 46.5
+    - 45.0
+    - 46.5
+    - 45.0
+    - 46.5
+    visiting:
+    - 5.8125
+    - 5.25
+    - 5.8125
+    - 28.125
+    - 29.0625
+    - 28.125
+    - 29.0625
+    - 29.0625
+    - 28.125
+    - 29.0625
+    - 28.125
+    - 6.5625
+    grinding:
+    - 46.9732
+    - 42.4274
+    - 46.9732
+    - 53.3637
+    - 55.1425
+    - 53.3637
+    - 55.1425
+    - 55.1425
+    - 53.3637
+    - 55.1425
+    - 53.3637
+    - 47.2368
+    forge:
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    - 15.0
+    forestry:
+    - 59.5079
+    - 52.367
+    - 47.6063
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 19.0425
+    - 59.5079
+    mill:
+    - 0.0
+    - 0.0
+    - 16.0
+    - 18.0
+    - 6.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    kiln_hewing:
+    - 10
+    - 10
+    - 15
+    - 18
+    - 16
+    - 10
+    - 5
+    - 3
+    - 3
+    - 10
+    - 10
+    - 10
+    gardens:
+    - 0
+    - 0
+    - 4
+    - 12
+    - 16
+    - 11
+    - 10
+    - 12
+    - 20
+    - 12
+    - 3
+    - 0
+    maintenance:
+    - 7
+    - 7
+    - 14
+    - 26
+    - 37
+    - 34
+    - 31
+    - 21
+    - 18
+    - 24
+    - 19
+    - 12
+    deliveries:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.25
+    - 3.25
+    - 3.25
+    - 3.0
+    - 2.25
+    - 2.25
+    - 2.25
+    - 3.25
+    - 0.0
+  rule: Round the sum of local tasks up once each month. Maintenance and forge details below subdivide those days. They
+    are not additional shifts.
+trade:
+  import_kg: 43602.254
+  bill_d: 15906.204
+  receipts_d:
+    inn: 5380
+    stable: 2690.0
+    repair: 273.727
+  outside_days: 1668
+  outside_net_d_per_day: 3.0893
+  outside_d: 5152.9489
+  balance_d: -2409.528
+  currency: Historical comparison pence. Not septims. Gate costs before freight.
+  sold_services:
+    guest_days: 2690
+    horse_days: 1345
+    paid_smith_days: 60
+  board_sales_m3: 0
+  war: Current orders mentioned in the game. No quantity, price or continuing sale credited. No farm surplus, milk, eggs,
+    hunt or fish credited.
+  open: Clothing, rent, taxes, animals, lamp fuel, soap, pitch and reed procurement are unpriced. Neither the garden
+    shortfall nor further wages are included in the base bill.
+  sales_note: Inn 5380d, stabling 2690d and outside forge work 273.73d. Paid absences add 5152.95d. No sale of timber
+    or grain.
+garden:
+  required_gross_m2: 3069.36
+  fenced_gross_m2:
+  - 148.4
+  - 531.93
+  gross_kg: 1718.8416
+  fenced_kg: 380.9848
+  unsited_kg: 1337.8568
+  gap_m2: 2389.03
+  extra_gate_cost_if_bought_d: 335.3925
+  harvest_share:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.04
+  - 0.1
+  - 0.15
+  - 0.31
+  - 0.4
+  - 0.0
+  - 0.0
+  rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. Keep the extra beds unplaced. If unavailable,
+    buy the missing roots or cut the ration. Price at the existing vegetable proxy before freight.
+  cool_space: The cellar allocation combines bought roots, garden food, dairy and cheese. Test shelving and aisle clearance
+    in B2. The grain and dry peas stay elsewhere.
+items:
+- id: buy-wheat
+  name: Bread and brew wheat
+  place: ST-granary
+  unit: kg
+  container: 84 sacks on raised slats, 40 kg each
+  capacity: 3360
+  received: 6881.9887
+  issued: 6881.9887
+  stock:
+  - 1502.6593
+  - 895.0518
+  - 2021.0238
+  - 2163.8545
+  full_pct:
+  - 44.7
+  - 26.6
+  - 60.1
+  - 64.4
+  end_month:
+  - 1502.6593
+  - 1029.9125
+  - 506.5144
+  - 895.0518
+  - 1263.7691
+  - 1652.3065
+  - 2021.0238
+  - 2062.0273
+  - 2122.851
+  - 2163.8545
+  - 2552.392
+  - 2026.0575
+  sign: A chalk notch for each sack sent to the querns.
+  basis: pack
+  commodity: wheat
+  buffer_kg: 506.5144
+  peak_before_use_kg: 2909.1543
+  least_kg: 427.2339
+  design_peak_kg: 3226.2763
+  gate_cost_d: 2398.4091
+- id: buy-wheat-reserve
+  name: Second wheat lot
+  place: ST-grain-reserve
+  unit: kg
+  container: 70 sacks behind a separate latch, 40 kg each
+  capacity: 2800
+  received: 5630.718
+  issued: 5630.718
+  stock:
+  - 1229.4485
+  - 732.3151
+  - 1653.5649
+  - 1770.4264
+  full_pct:
+  - 43.9
+  - 26.2
+  - 59.1
+  - 63.2
+  end_month:
+  - 1229.4485
+  - 842.6557
+  - 414.4208
+  - 732.3151
+  - 1033.9929
+  - 1351.8871
+  - 1653.5649
+  - 1687.1133
+  - 1736.8781
+  - 1770.4264
+  - 2088.3207
+  - 1657.6834
+  sign: Air gap behind the last row. Never put both lots under one roof.
+  basis: pack
+  commodity: wheat
+  buffer_kg: 414.4208
+  peak_before_use_kg: 2380.2171
+  least_kg: 349.555
+  design_peak_kg: 2639.6806
+  gate_cost_d: 1962.3347
+- id: buy-peas
+  name: Dry peas
+  place: Riverwood Trader
+  unit: kg
+  container: 30 tied sacks, 25 kg each
+  capacity: 750
+  received: 1562.5
+  issued: 1562.5
+  stock:
+  - 341.1667
+  - 203.2143
+  - 458.8571
+  - 491.2857
+  full_pct:
+  - 45.5
+  - 27.1
+  - 61.2
+  - 65.5
+  end_month:
+  - 341.1667
+  - 233.8333
+  - 115.0
+  - 203.2143
+  - 286.9286
+  - 375.1429
+  - 458.8571
+  - 468.1667
+  - 481.9762
+  - 491.2857
+  - 579.5
+  - 460.0
+  sign: A scoop hung mouth down beside the pea bin.
+  basis: pack
+  commodity: peas
+  buffer_kg: 115.0
+  peak_before_use_kg: 660.5
+  least_kg: 97.0
+  design_peak_kg: 732.5
+  gate_cost_d: 391.7091
+- id: buy-butter
+  name: Butter
+  place: ST-cellar
+  unit: kg
+  container: 40 lidded crocks, 10 kg each
+  capacity: 400
+  received: 833.3333
+  issued: 833.3333
+  stock:
+  - 181.9556
+  - 108.381
+  - 244.7238
+  - 262.019
+  full_pct:
+  - 45.5
+  - 27.1
+  - 61.2
+  - 65.5
+  end_month:
+  - 181.9556
+  - 124.7111
+  - 61.3333
+  - 108.381
+  - 153.0286
+  - 200.0762
+  - 244.7238
+  - 249.6889
+  - 257.054
+  - 262.019
+  - 309.0667
+  - 245.3333
+  sign: Small crocks low in the dark, empty crocks nested at the door.
+  basis: pack
+  commodity: butter
+  buffer_kg: 61.3333
+  peak_before_use_kg: 352.2667
+  least_kg: 51.7333
+  design_peak_kg: 390.6667
+  gate_cost_d: 2072.1393
+- id: buy-cheese
+  name: Cheese
+  place: ST-cellar
+  unit: kg
+  container: 90 cheeses on slatted shelves, 5 kg each
+  capacity: 450
+  received: 937.5
+  issued: 937.5
+  stock:
+  - 204.7
+  - 121.9286
+  - 275.3143
+  - 294.7714
+  full_pct:
+  - 45.5
+  - 27.1
+  - 61.2
+  - 65.5
+  end_month:
+  - 204.7
+  - 140.3
+  - 69.0
+  - 121.9286
+  - 172.1571
+  - 225.0857
+  - 275.3143
+  - 280.9
+  - 289.1857
+  - 294.7714
+  - 347.7
+  - 276.0
+  sign: Cloth circles left where cheeses came off the shelf.
+  basis: pack
+  commodity: cheese
+  buffer_kg: 69.0
+  peak_before_use_kg: 396.3
+  least_kg: 58.2
+  design_peak_kg: 439.5
+  gate_cost_d: 1138.9491
+- id: buy-vegetables
+  name: Bought roots and greens
+  place: ST-cellar
+  unit: kg
+  container: 40 vented crates, 25 kg each
+  capacity: 1000
+  received: 2031.1584
+  issued: 2031.1584
+  stock:
+  - 443.4967
+  - 264.1667
+  - 596.4874
+  - 638.6426
+  full_pct:
+  - 44.3
+  - 26.4
+  - 59.6
+  - 63.9
+  end_month:
+  - 443.4967
+  - 303.9696
+  - 149.4933
+  - 264.1667
+  - 372.9903
+  - 487.6637
+  - 596.4874
+  - 608.5892
+  - 626.5408
+  - 638.6426
+  - 753.316
+  - 597.973
+  sign: Count the bought crates separately from the garden harvest.
+  basis: pack
+  commodity: vegetables
+  buffer_kg: 149.4933
+  peak_before_use_kg: 858.6113
+  least_kg: 126.0943
+  design_peak_kg: 952.2071
+  gate_cost_d: 509.1989
+- id: buy-salt
+  name: Salt
+  place: Riverwood Trader
+  unit: kg
+  container: 8 small covered kegs, 10 kg each
+  capacity: 80
+  received: 150.0
+  issued: 150.0
+  stock:
+  - 32.752
+  - 19.5086
+  - 44.0503
+  - 47.1634
+  full_pct:
+  - 40.9
+  - 24.4
+  - 55.1
+  - 59.0
+  end_month:
+  - 32.752
+  - 22.448
+  - 11.04
+  - 19.5086
+  - 27.5451
+  - 36.0137
+  - 44.0503
+  - 44.944
+  - 46.2697
+  - 47.1634
+  - 55.632
+  - 44.16
+  sign: White crust at the scoop. Separate from wet hides.
+  basis: pack
+  commodity: salt
+  buffer_kg: 11.04
+  peak_before_use_kg: 63.408
+  least_kg: 9.312
+  design_peak_kg: 70.32
+  gate_cost_d: 46.9225
+- id: buy-iron
+  name: Iron stock
+  place: Alvor's house and forge
+  unit: kg
+  container: 26 bar equivalents in a dry rack, 5 kg each
+  capacity: 130
+  received: 250.0
+  issued: 250.0
+  stock:
+  - 60.9589
+  - 35.7143
+  - 79.8434
+  - 88.2583
+  full_pct:
+  - 46.9
+  - 27.5
+  - 61.4
+  - 67.9
+  end_month:
+  - 60.9589
+  - 41.7808
+  - 20.5479
+  - 35.7143
+  - 50.1957
+  - 65.362
+  - 79.8434
+  - 82.4201
+  - 85.6817
+  - 88.2583
+  - 103.4247
+  - 82.1918
+  sign: Stub ends saved in a box beneath the anvil.
+  basis: pack
+  commodity: iron
+  buffer_kg: 20.5479
+  peak_before_use_kg: 115.7534
+  least_kg: 17.8082
+  design_peak_kg: 126.7123
+  gate_cost_d: 1011.6498
+- id: buy-oats
+  name: Horse oats
+  place: WK-stables
+  unit: kg
+  container: 120 sack equivalents in raised feed chests, 25 kg each
+  capacity: 3000
+  received: 10157.5556
+  issued: 10157.5556
+  stock:
+  - 1032.4
+  - 725.746
+  - 1787.4286
+  - 1398.0317
+  full_pct:
+  - 34.4
+  - 24.2
+  - 59.6
+  - 46.6
+  end_month:
+  - 1032.4
+  - 707.6
+  - 348.0
+  - 725.746
+  - 1067.7143
+  - 1445.4603
+  - 1787.4286
+  - 1645.7037
+  - 1539.7566
+  - 1398.0317
+  - 1775.7778
+  - 1392.0
+  sign: Worn lip where the daily scoop rests.
+  basis: pack
+  commodity: oats
+  buffer_kg: 348.0
+  peak_before_use_kg: 2419.7778
+  least_kg: 204.8889
+  design_peak_kg: 2992.2222
+  gate_cost_d: 2065.3405
+- id: buy-hay
+  name: Loose hay
+  place: ST-hay-barn
+  unit: kg
+  container: 52 cubic metres in the loft at 100 kg per cubic metre, 100 kg each
+  capacity: 5200
+  received: 15167.5
+  issued: 15167.5
+  stock:
+  - 2012.3889
+  - 1320.119
+  - 2834.2687
+  - 2800.7143
+  full_pct:
+  - 38.7
+  - 25.4
+  - 54.5
+  - 53.9
+  end_month:
+  - 2012.3889
+  - 1379.2778
+  - 678.3333
+  - 1320.119
+  - 1911.0714
+  - 2552.8571
+  - 2834.2687
+  - 2806.1395
+  - 2828.8435
+  - 2800.7143
+  - 3442.5
+  - 2713.3333
+  sign: Sweepings under the loft hatch. In spring the fork reaches the floor.
+  basis: pack
+  commodity: hay
+  buffer_kg: 678.3333
+  peak_before_use_kg: 4306.6667
+  least_kg: 475.0
+  design_peak_kg: 5170.8333
+  gate_cost_d: 833.9105
+- id: crop-east
+  name: East garden inside S5
+  place: ST-cellar
+  unit: kg
+  container: 4 crate spaces of 25 kg
+  capacity: 100
+  received: 83.104
+  issued: 83.104
+  stock:
+  - 30.4848
+  - 11.2756
+  - 0.8909
+  - 50.3411
+  full_pct:
+  - 30.5
+  - 11.3
+  - 0.9
+  - 50.3
+  end_month:
+  - 30.4848
+  - 24.7761
+  - 18.4557
+  - 11.2756
+  - 3.856
+  - 0.0
+  - 0.8909
+  - 5.9369
+  - 24.519
+  - 50.3411
+  - 43.1609
+  - 36.8051
+  sign: Slatted bins against the cool wall. Leave a walking aisle.
+  basis: trial
+  source_plot: YD-gardens
+  required_gross_m2: 148.4
+- id: crop-back
+  name: Rear garden inside S5
+  place: ST-cellar
+  unit: kg
+  container: 14 crate spaces of 25 kg
+  capacity: 350
+  received: 297.8808
+  issued: 297.8808
+  stock:
+  - 109.2706
+  - 40.4165
+  - 3.1933
+  - 180.4443
+  full_pct:
+  - 31.2
+  - 11.5
+  - 0.9
+  - 51.6
+  end_month:
+  - 109.2706
+  - 88.8082
+  - 66.1534
+  - 40.4165
+  - 13.8217
+  - 0.0
+  - 3.1933
+  - 21.2806
+  - 87.8868
+  - 180.4443
+  - 154.7074
+  - 131.9254
+  sign: Slatted bins against the cool wall. Leave a walking aisle.
+  basis: trial
+  source_plot: YD-gardens-back
+  required_gross_m2: 531.93
+- id: crop-unplaced
+  name: Extra beds still to locate
+  place: ST-cellar
+  unit: kg
+  container: 56 crate spaces of 25 kg
+  capacity: 1400
+  received: 1337.8568
+  issued: 1337.8568
+  stock:
+  - 490.7616
+  - 181.5204
+  - 14.3418
+  - 810.4201
+  full_pct:
+  - 35.1
+  - 13.0
+  - 1.0
+  - 57.9
+  end_month:
+  - 490.7616
+  - 398.8597
+  - 297.1112
+  - 181.5204
+  - 62.0766
+  - 0.0
+  - 14.3418
+  - 95.5765
+  - 394.7213
+  - 810.4201
+  - 694.8293
+  - 592.51
+  sign: Slatted bins against the cool wall. Leave a walking aisle.
+  basis: conditional
+  source_plot: null
+  required_gross_m2: 2389.03
+- id: fuel-FW-Inn
+  name: Covered household fuel
+  place: FW-Inn
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-Trader
+  name: Covered household fuel
+  place: FW-Trader
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-Alvor
+  name: Covered household fuel
+  place: FW-Alvor
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-Gerdur
+  name: Covered household fuel
+  place: FW-Gerdur
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-Sven
+  name: Covered household fuel
+  place: FW-Sven
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-Faendal
+  name: Covered household fuel
+  place: FW-Faendal
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH1
+  name: Covered household fuel
+  place: FW-NH1
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH2
+  name: Covered household fuel
+  place: FW-NH2
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH3
+  name: Covered household fuel
+  place: FW-NH3
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH4
+  name: Covered household fuel
+  place: FW-NH4
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH5
+  name: Covered household fuel
+  place: FW-NH5
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-FW-NH6
+  name: Covered household fuel
+  place: FW-NH6
+  unit: stacked m3
+  container: One roofed 6 by 3 m bay, 70% usable, 1.5 m high
+  capacity: 18.9
+  received: 22.9592
+  issued: 22.9592
+  stock:
+  - 15.2966
+  - 17.3486
+  - 15.4831
+  - 12.8715
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 15.2966
+  - 16.9755
+  - 18.6544
+  - 17.3486
+  - 16.4159
+  - 15.8562
+  - 15.4831
+  - 15.11
+  - 14.3639
+  - 12.8715
+  - 12.1253
+  - 13.6177
+  sign: Pale split ends behind the dark dry course. Take the oldest billets first.
+  basis: trial
+  flow: Issue to the hearth. The inn draws a second share directly from the common stack.
+- id: fuel-common
+  name: Shared firewood
+  place: YD-firewood
+  unit: stacked m3
+  container: Four narrow runs with aisles, 70% usable, 1.5 m high
+  capacity: 75.6
+  received: 298.4701
+  issued: 298.4701
+  stock:
+  - 61.1864
+  - 69.3943
+  - 61.9325
+  - 51.4861
+  full_pct:
+  - 80.9
+  - 91.8
+  - 81.9
+  - 68.1
+  end_month:
+  - 61.1864
+  - 67.9019
+  - 74.6175
+  - 69.3943
+  - 65.6634
+  - 63.4249
+  - 61.9325
+  - 60.4402
+  - 57.4555
+  - 51.4861
+  - 48.5014
+  - 54.4708
+  sign: A low empty lane appears by autumn. Keep the drying course apart from the seasoned stock.
+  basis: trial
+  flow: Transfer account. Twelve shares go to racks and one to the inn. Count the hearth issues only once.
+- id: sawlogs
+  name: Sawlogs
+  place: YD-log-bank
+  unit: logs
+  container: Two chocked bunks of 29 logs, 3.6 m by 0.32 m
+  capacity: 58
+  received: 58
+  issued: 58
+  stock:
+  - 33.0
+  - 9.0
+  - 0.0
+  - 0.0
+  full_pct:
+  - 56.9
+  - 15.5
+  - 0.0
+  - 0.0
+  end_month:
+  - 33.0
+  - 46.0
+  - 35.0
+  - 9.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 5.0
+  - 19.0
+  sign: Deep parallel drags on the way to the bank.
+  basis: trial
+  monthly_in:
+  - 14
+  - 13
+  - 12
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 5
+  - 14
+  monthly_sawn:
+  - 0
+  - 0
+  - 23
+  - 26
+  - 9
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+- id: boards
+  name: Local planks
+  place: ST-boards
+  unit: boards
+  container: Stickered piles of 3.4 by 0.21 by 0.032 m boards
+  capacity: 350
+  received: 348
+  issued: 344
+  stock:
+  - 40.0
+  - 258.0
+  - 163.0
+  - 82.0
+  full_pct:
+  - 11.4
+  - 73.7
+  - 46.6
+  - 23.4
+  end_month:
+  - 40
+  - 28
+  - 144
+  - 258
+  - 260
+  - 211
+  - 163
+  - 131
+  - 106
+  - 82
+  - 66
+  - 54
+  sign: Four spare planks carry over. No paid lumber sale in the ledger.
+  basis: pack
+  opening: 50
+  monthly_issue:
+  - 10
+  - 12
+  - 22
+  - 42
+  - 52
+  - 49
+  - 48
+  - 32
+  - 25
+  - 24
+  - 16
+  - 12
+  board_m3: 0.0228
+  sold: 0
+- id: charcoal
+  name: Smithing charcoal
+  place: ST-charcoal
+  unit: kg
+  container: 18 lidded bins holding 100 kg apiece
+  capacity: 1800
+  received: 2160
+  issued: 2160
+  stock:
+  - 360.0
+  - 360.0
+  - 540.0
+  - 720.0
+  full_pct:
+  - 20.0
+  - 20.0
+  - 30.0
+  - 40.0
+  end_month:
+  - 360.0
+  - 180.0
+  - 180.0
+  - 360.0
+  - 540.0
+  - 540.0
+  - 540.0
+  - 540.0
+  - 540.0
+  - 720.0
+  - 720.0
+  - 540.0
+  sign: Covered baskets go to the smithy. Black dust marks the sill.
+  basis: trial
+  monthly_in:
+  - 0
+  - 0
+  - 180
+  - 360
+  - 360
+  - 180
+  - 180
+  - 180
+  - 180
+  - 360
+  - 180
+  - 0
+  issue_rule: 12 kg × 15 forge days each month
+- id: meal
+  name: Meal after grinding
+  place: Sleeping Giant Inn
+  unit: kg
+  container: Three 25 kg covered flour boxes
+  capacity: 75
+  received: 9882.1674
+  issued: 9882.1674
+  stock:
+  - 24.2443
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  full_pct:
+  - 32.3
+  - 37.9
+  - 37.9
+  - 37.9
+  end_month:
+  - 24.2443
+  - 24.2443
+  - 24.2443
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 28.4606
+  - 24.3803
+  sign: A pale dust ring on the quern shelf.
+  basis: trial
+  flow: One day of village demand shown at the inn as a staging trial. Drawn from wheat above, never another purchase.
+- id: brew
+  name: Grain set aside for brewing
+  place: Sleeping Giant Inn
+  unit: kg
+  container: One four-kilo brew measure
+  capacity: 4
+  received: 281.25
+  issued: 281.25
+  stock:
+  - 0.69
+  - 0.81
+  - 0.81
+  - 0.81
+  full_pct:
+  - 17.2
+  - 20.2
+  - 20.2
+  - 20.2
+  end_month:
+  - 0.69
+  - 0.69
+  - 0.69
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.81
+  - 0.6939
+  sign: A damp draining board beside the tun.
+  basis: trial
+  flow: One day of village demand shown at the inn as a staging trial. Drawn from wheat above, never another purchase.
+- id: reed
+  name: Reed for repairs
+  place: ST-hay-barn
+  unit: bundles
+  container: Separate dry rail at the loft end, space unverified
+  capacity: 740
+  received: 738
+  issued: 738
+  stock:
+  - 0.0
+  - 738.0
+  - 180.4
+  - 0.0
+  full_pct:
+  - 0.0
+  - 99.7
+  - 24.4
+  - 0.0
+  end_month:
+  - 0.0
+  - 0.0
+  - 738.0
+  - 738.0
+  - 557.6
+  - 360.8
+  - 180.4
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  sign: Cut ends turn pale on the south side.
+  basis: conditional
+  flow: Intermediate material for the upkeep row. No second wood charge.
+- id: shingles
+  name: Split pine roof patches
+  place: ST-boards
+  unit: m2
+  container: Banded bundles under the board shed roof
+  capacity: 90
+  received: 81.5479
+  issued: 81.5479
+  stock:
+  - 0.0
+  - 81.5479
+  - 40.0326
+  - 0.0
+  full_pct:
+  - 0.0
+  - 90.6
+  - 44.5
+  - 0.0
+  end_month:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 81.5479
+  - 66.721
+  - 53.3768
+  - 40.0326
+  - 26.6884
+  - 13.3442
+  - 0.0
+  - 0.0
+  - 0.0
+  sign: Fresh pale rectangles on weathered shingles.
+  basis: trial
+  flow: Intermediate material for the upkeep row. No second wood charge.
+- id: wattle
+  name: Green rods for wattle
+  place: YD-gardens-back
+  unit: m of fence
+  container: Tied bundles by the garden gate
+  capacity: 60
+  received: 53.04
+  issued: 53.04
+  stock:
+  - 0.0
+  - 41.2533
+  - 29.4667
+  - 8.84
+  full_pct:
+  - 0.0
+  - 68.8
+  - 49.1
+  - 14.7
+  end_month:
+  - 0.0
+  - 0.0
+  - 53.04
+  - 41.2533
+  - 29.4667
+  - 29.4667
+  - 29.4667
+  - 29.4667
+  - 17.68
+  - 8.84
+  - 0.0
+  - 0.0
+  sign: Fresh willow colour at the foot of the oldest panels.
+  basis: trial
+  flow: Intermediate material for the upkeep row. No second wood charge.
+- id: lamp-fat
+  name: Lamp fat
+  place: Sleeping Giant Inn
+  unit: kg
+  container: Covered crock away from the hearth
+  capacity: 12
+  received: 36
+  issued: 36
+  stock:
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  full_pct:
+  - 75.0
+  - 50.0
+  - 75.0
+  - 50.0
+  end_month:
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  - 9.0
+  - 6.0
+  sign: Short wick ends. No separate fat import in the paid bill.
+  basis: unfunded
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+- id: soap
+  name: Wash soap
+  place: Sleeping Giant Inn
+  unit: kg
+  container: Wrapped bars on a dry shelf
+  capacity: 15
+  received: 60
+  issued: 60
+  stock:
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  full_pct:
+  - 66.7
+  - 33.3
+  - 66.7
+  - 33.3
+  end_month:
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  - 10.0
+  - 5.0
+  sign: A small chipped bar above the wash tub.
+  basis: unfunded
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+- id: grease
+  name: Bearing and runner grease
+  place: Sawmill
+  unit: kg
+  container: Sealed pot on the mill bench
+  capacity: 4
+  received: 12
+  issued: 12
+  stock:
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  full_pct:
+  - 75.0
+  - 50.0
+  - 75.0
+  - 50.0
+  end_month:
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  - 3.0
+  - 2.0
+  sign: Blackened rag on a peg.
+  basis: unfunded
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+- id: pitch
+  name: Pitch for joints and buckets
+  place: Sawmill
+  unit: kg
+  container: Lidded pot in the cold shed
+  capacity: 6
+  received: 18
+  issued: 18
+  stock:
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  full_pct:
+  - 75.0
+  - 50.0
+  - 75.0
+  - 50.0
+  end_month:
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  - 4.5
+  - 3.0
+  sign: Dark seams at the joint.
+  basis: unfunded
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+- id: linen
+  name: Linen for repairs
+  place: Riverwood Trader
+  unit: m
+  container: Folded bolts on the high shelf
+  capacity: 12
+  received: 24
+  issued: 24
+  stock:
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  full_pct:
+  - 83.3
+  - 66.7
+  - 83.3
+  - 66.7
+  end_month:
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  - 10.0
+  - 8.0
+  sign: Patch squares cut from the end of a bolt.
+  basis: unfunded
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+- id: horses
+  name: Resident horses
+  place: WK-stables
+  unit: head
+  container: Two home stalls and five visitor spaces
+  capacity: 7
+  owned: 2
+  stock:
+  - 3
+  - 7
+  - 7
+  - 7
+  full_pct:
+  - 42.9
+  - 100.0
+  - 100.0
+  - 100.0
+  sign: Two permanent head ropes. Five more hooks wear smooth in summer.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: cow
+  name: Village cow
+  place: FN-cow-paddock
+  unit: head
+  container: Night pen
+  capacity: 1
+  owned: 1
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  sign: A separate halter groove. Feed source still open.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: hens
+  name: Chickens
+  place: FN-cow-paddock
+  unit: birds
+  container: Roost in the pen
+  capacity: 3
+  owned: 3
+  stock:
+  - 3
+  - 3
+  - 3
+  - 3
+  full_pct:
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  sign: Three hollows in the litter. No eggs in the ration.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: pack
+  name: Hired pack train
+  place: YD-pack-apron
+  unit: animals
+  container: Eight tie places
+  capacity: 8
+  owned: 0
+  stock:
+  - 0
+  - 0
+  - 0
+  - 0
+  full_pct:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  sign: No stock overnight. Mark two turns of eight on a delivery day.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: anvil
+  name: Anvil
+  place: Alvor's house and forge
+  unit: pieces
+  container: Oak stump
+  capacity: 1
+  owned: 1
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  sign: Dark hammer scale against the kerb.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+- id: mill-wheel
+  name: Saw wheel
+  place: Sawmill
+  unit: pieces
+  container: Axle between piers
+  capacity: 1
+  owned: 1
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100.0
+  - 100.0
+  - 100.0
+  - 100.0
+  sign: A high water stain. No assumption of continuous turning.
+  basis: trial
+  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+tools:
+- id: saw
+  place: Sawmill
+  name: Long blades
+  owned: 2
+  container: One in the frame and one in a dry sleeve
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 10
+  days_each: 0.25
+  days: 5.0
+  charged_to: forge
+  sign: Regular bright tooth tips beside the dull spare.
+  basis: trial
+- id: mill-iron
+  place: Sawmill
+  name: Wheel pin and bearing sets
+  owned: 2
+  container: Axle and spare shelf
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 2
+  days_each: 1
+  days: 4
+  charged_to: forge
+  sign: Grease pot beneath a squared pin.
+  basis: trial
+- id: axes
+  place: YD-log-bank
+  name: Felling and splitting axes
+  owned: 12
+  container: Wedged rack under the skid shelter
+  stock:
+  - 12
+  - 12
+  - 12
+  - 12
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 12
+  unit: pieces
+  mends_each_year: 3
+  days_each: 0.25
+  days: 9.0
+  charged_to: forge
+  sign: New wedges among worn handles.
+  basis: trial
+- id: dogs
+  place: YD-log-bank
+  name: Timber dogs and peaveys
+  owned: 8
+  container: Hook rail
+  stock:
+  - 8
+  - 8
+  - 8
+  - 8
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 8
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.25
+  days: 4.0
+  charged_to: forge
+  sign: Bent iron set aside from the sharp hooks.
+  basis: trial
+- id: adzes
+  place: ST-boards
+  name: Adzes, augers and broad axes
+  owned: 8
+  container: Tool chest under the drying stack
+  stock:
+  - 8
+  - 8
+  - 8
+  - 8
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 8
+  unit: pieces
+  mends_each_year: 3
+  days_each: 0.25
+  days: 6.0
+  charged_to: forge
+  sign: Scalloped offcuts.
+  basis: trial
+- id: garden
+  place: NH-3
+  name: Hoes, sickles and digging forks
+  owned: 12
+  container: Hanging rail at the garden door
+  stock:
+  - 12
+  - 12
+  - 12
+  - 12
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 12
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.25
+  days: 6.0
+  charged_to: forge
+  sign: Dried earth flakes on the threshold.
+  basis: trial
+- id: shoe
+  place: WK-stables
+  name: Shoes on two resident horses
+  owned: 8
+  container: Fitted, with offcuts at the forge
+  stock:
+  - 8
+  - 8
+  - 8
+  - 8
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 8
+  unit: pieces
+  mends_each_year: 6
+  days_each: 0.25
+  days: 12.0
+  charged_to: forge
+  sign: Punchings collected in a shallow tray.
+  basis: trial
+- id: sled
+  place: WK-stables
+  name: Sled runner pairs
+  owned: 2
+  container: One fitted, one laid flat
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 2
+  days_each: 1
+  days: 4
+  charged_to: forge
+  sign: An iron shoe midway through patching.
+  basis: trial
+- id: forge
+  place: Alvor's house and forge
+  name: Hammers and tongs
+  owned: 12
+  container: Peg rail by the anvil
+  stock:
+  - 12
+  - 12
+  - 12
+  - 12
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 12
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.25
+  days: 3.0
+  charged_to: forge
+  sign: Handles dark with use.
+  basis: trial
+- id: pots
+  place: Sleeping Giant Inn
+  name: Cooking pots and irons
+  owned: 6
+  container: Hearth rack
+  stock:
+  - 6
+  - 6
+  - 6
+  - 6
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 6
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.5
+  days: 3.0
+  charged_to: forge
+  sign: A bright rivet in a black bail.
+  basis: trial
+- id: drain
+  place: YD-pack-apron
+  name: Spades and mattocks
+  owned: 8
+  container: Covered maintenance rack
+  stock:
+  - 8
+  - 8
+  - 8
+  - 8
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 8
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.25
+  days: 4.0
+  charged_to: forge
+  sign: Pale silt on blade tips.
+  basis: trial
+- id: tools
+  place: Riverwood Trader
+  name: Quern picks
+  owned: 6
+  container: Locked tool bench
+  stock:
+  - 6
+  - 6
+  - 6
+  - 6
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 6
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.25
+  days: 3.0
+  charged_to: forge
+  sign: Stone dust under the points.
+  basis: trial
+- id: querns
+  place: Riverwood Trader
+  name: Hand querns
+  owned: 6
+  container: Two at each site. Use distributed for actual positions.
+  stock:
+  - 6
+  - 6
+  - 6
+  - 6
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 6
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.5
+  days: 6.0
+  charged_to: works
+  sign: Meal dust and redressed grooves.
+  basis: trial
+  distributed:
+    Riverwood Trader: 2
+    Sleeping Giant Inn: 2
+    NH-3: 2
+- id: casks
+  place: Sleeping Giant Inn
+  name: Ale casks
+  owned: 8
+  container: Taproom stillage
+  stock:
+  - 8
+  - 8
+  - 8
+  - 8
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 8
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.25
+  days: 2.0
+  charged_to: works
+  sign: Two fresh hoops in the row.
+  basis: trial
+- id: tack
+  place: WK-stables
+  name: Pack saddles and harness sets
+  owned: 2
+  container: Dry pegs above the tack bench
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 4
+  days_each: 0.25
+  days: 2.0
+  charged_to: works
+  sign: New stitching on worn pads.
+  basis: trial
+- id: barrows
+  place: YD-manure
+  name: Dedicated muck barrows
+  owned: 2
+  container: Downhill lean-to
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 2
+  days_each: 0.5
+  days: 2.0
+  charged_to: works
+  sign: Dark wheel tracks stop at the clamp.
+  basis: trial
+- id: buckets
+  place: Sleeping Giant Inn
+  name: Fire buckets
+  owned: 12
+  container: One hook at each home, indexed from the inn
+  stock:
+  - 12
+  - 12
+  - 12
+  - 12
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 12
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.25
+  days: 3.0
+  charged_to: works
+  sign: A clear hook beside each door.
+  basis: trial
+  distributed:
+    Sleeping Giant Inn: 1
+    Riverwood Trader: 1
+    Alvor's house and forge: 1
+    Gerdur's house: 1
+    Sven's house: 1
+    Faendal's house: 1
+    NH-1: 1
+    NH-2: 1
+    NH-3: 1
+    NH-4: 1
+    NH-5: 1
+    NH-6: 1
+- id: ladders
+  place: ST-boards
+  name: Fire ladders and long hooks
+  owned: 4
+  container: Outside wall under the long eave
+  stock:
+  - 4
+  - 4
+  - 4
+  - 4
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 4
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.5
+  days: 2.0
+  charged_to: works
+  sign: No stack against their lifting end.
+  basis: trial
+- id: pail-1
+  place: Sleeping Giant Inn
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-1
+  place: Sleeping Giant Inn
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-1
+  place: Sleeping Giant Inn
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-2
+  place: Riverwood Trader
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-2
+  place: Riverwood Trader
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-2
+  place: Riverwood Trader
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-2
+  place: Riverwood Trader
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-3
+  place: Alvor's house and forge
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-3
+  place: Alvor's house and forge
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-3
+  place: Alvor's house and forge
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-3
+  place: Alvor's house and forge
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-4
+  place: Gerdur's house
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-4
+  place: Gerdur's house
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-4
+  place: Gerdur's house
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-4
+  place: Gerdur's house
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-5
+  place: Sven's house
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-5
+  place: Sven's house
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-5
+  place: Sven's house
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-5
+  place: Sven's house
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-6
+  place: Faendal's house
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-6
+  place: Faendal's house
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-6
+  place: Faendal's house
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-6
+  place: Faendal's house
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-7
+  place: NH-1
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-7
+  place: NH-1
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-7
+  place: NH-1
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-7
+  place: NH-1
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-8
+  place: NH-2
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-8
+  place: NH-2
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-8
+  place: NH-2
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-8
+  place: NH-2
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-9
+  place: NH-3
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-9
+  place: NH-3
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-9
+  place: NH-3
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-9
+  place: NH-3
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-10
+  place: NH-4
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-10
+  place: NH-4
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-10
+  place: NH-4
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-10
+  place: NH-4
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-11
+  place: NH-5
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-11
+  place: NH-5
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-11
+  place: NH-5
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-11
+  place: NH-5
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: pail-12
+  place: NH-6
+  name: Water pails
+  owned: 2
+  container: Clean door pegs
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: lamp-12
+  place: NH-6
+  name: Oil lamps
+  owned: 1
+  container: One hearth shelf
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: cook-12
+  place: NH-6
+  name: Hearth pot
+  owned: 1
+  container: Iron crook
+  stock:
+  - 1
+  - 1
+  - 1
+  - 1
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 1
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.125
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+- id: chest-12
+  place: NH-6
+  name: Clothes and linen chests
+  owned: 2
+  container: Against the dry inner wall
+  stock:
+  - 2
+  - 2
+  - 2
+  - 2
+  full_pct:
+  - 100
+  - 100
+  - 100
+  - 100
+  capacity: 2
+  unit: pieces
+  mends_each_year: 1
+  days_each: 0.125
+  days: 0.25
+  charged_to: works
+  sign: Repair patch facing the doorway.
+  basis: trial
+smith:
+  days: 180
+  paid_repairs: 60
+  local_tool_days: 63.0
+  other_local_days: 57.0
+  iron_kg: 250
+  iron_trial_kg:
+    outside_repairs: 70
+    shoes_and_runner_straps: 48
+    edges_and_mill_pins: 56
+    building_nails_and_hinges: 56
+    scale_and_loss: 20
+  note: Iron is one annual import. These trial shares divide it. The 60 fee days sit inside 180. Spare smith time is
+    for fitting, nails and urgent breaks.
+wood:
+  cap_m3: 310.5381
+  base_m3: 264.4797
+  fire_solid_m3: 192.66
+  fire_stacked_m3: 298.4701
+  monthly_fuel_use_share:
+  - 0.16
+  - 0.13
+  - 0.11
+  - 0.07
+  - 0.05
+  - 0.03
+  - 0.02
+  - 0.02
+  - 0.04
+  - 0.08
+  - 0.12
+  - 0.17
+  monthly_harvest_share:
+  - 0.25
+  - 0.22
+  - 0.2
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.08
+  - 0.25
+  slabs_reused_m3: 4.1982
+  charcoal_wood_m3: 26.5574
+  round_other_m3: 32.6678
+  sawlog_m3: 16.7927
+  orders_boards: 344
+  sawn_boards: 348
+  monthly_shifts:
+  - 0
+  - 0
+  - 16
+  - 18
+  - 6
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  storage: Solid fire demand includes the slab credit. Multiply by 488/315 for stacked volume. Winter cutting and illustrative
+    monthly burn form a rolling stock peaking at one year in March. Carry seasoned stock across years. The common yard
+    and twelve racks total one stock.
+  in_progress: Roundwood outside the saw is issued directly to repairs and hewing. No additional offcut sale. Keep salt
+    dry, iron at the forge, charcoal in its own shed.
+upkeep:
+  scope: Annual averages for a standing village. First construction and exceptional flood losses excluded. Works days
+    already appear in the budget. Spare days cover no more than one further day of unbooked work.
+  areas:
+    known_thatch_m2: 1609.5373
+    new_shingle_m2: 1160.5796
+    other_shingle_m2: 878.1185
+    wattle_m: 265.2
+    channel_m: 481
+  geometry: Six split roofs using the kit pitches and a 26 degree gallery, 0.5 m horizontal overhang at the four outer
+    edges. Other buildings use rectangular S4 envelopes with the same allowance. Replace those approximations with B1
+    takeoffs. Cellar turf, minor covers and bridge repairs are outside these roof sums.
+  jobs:
+  - name: Reed thatch
+    where:
+    - Sleeping Giant Inn
+    - Riverwood Trader
+    - Gerdur's house
+    - Sven's house
+    - Faendal's house
+    annual: 67.0641
+    unit: m2
+    person_days: 45
+    wood_input_m3: 0.2
+    inside_existing_m3: 0
+    additional_m3: 0.2
+    rule: Patch one twenty-fourth annually at 1.5 m² per day. Allow 0.2 m³ of spars. At 10 to 11 bundles per m² find
+      671 to 738 bundles. Reed bed and cutting labour remain unsecured.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 11
+    - 12
+    - 11
+    - 11
+    - 0
+    - 0
+    - 0
+    - 0
+  - name: Split pine shingles
+    where:
+    - NH-1
+    - NH-2
+    - NH-3
+    - NH-4
+    - NH-5
+    - NH-6
+    - Alvor's house and forge
+    - Sawmill
+    - ST-granary
+    - ST-grain-reserve
+    - WK-stables
+    - ST-hay-barn
+    - ST-boards
+    - ST-charcoal
+    - WK-privies
+    - WK-privies-south
+    annual: 81.5479
+    unit: m2
+    person_days: 55
+    wood_input_m3: 4.0774
+    inside_existing_m3: 0
+    additional_m3: 4.0774
+    rule: Twenty-five-year renewal trial. Split and lay 1.5 m² per day at 0.05 m³ of logs per m². Keep this extra until
+      boards and shingles can be reconciled post by post.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 10
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 0
+    - 0
+  - name: Wattle
+    where:
+    - FN-garden-ne
+    - FN-garden-back
+    - FN-cow-paddock
+    - FN-stable-corral
+    - FN-horse-bank
+    - FN-privy-east
+    - FN-privy-south
+    - FN-manure-screen
+    - FN-t5-cut-rail
+    annual: 53.04
+    unit: m
+    person_days: 18
+    wood_input_m3: 1.06
+    inside_existing_m3: 0
+    additional_m3: 1.06
+    rule: Reweave a fifth at 3 m per day. Includes rails counted as wattle on S5. Test against wood supply even though
+      pliant rods may need a different cutting ground.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 0
+    - 4
+    - 4
+    - 0
+    - 0
+    - 0
+    - 4
+    - 3
+    - 3
+    - 0
+  - name: Gate frames
+    where:
+    - GT-north
+    - GT-south
+    - GT-east
+    annual: 0.15
+    unit: frame equivalents
+    person_days: 6
+    wood_input_m3: 1.2273
+    inside_existing_m3: 0
+    additional_m3: 1.2273
+    rule: Annual share of three 4.5 m³ frames over 20 years, 55% hewn recovery. Inspect post feet and renew caps first.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 2
+    - 2
+    - 2
+    - 0
+  - name: Channels and crossing decks
+    where:
+    - Stables channel
+    - North channel
+    - East branch
+    - West channel
+    - West branch
+    annual: 23.745
+    unit: m3 of silt
+    person_days: 24
+    wood_input_m3: 0.6
+    inside_existing_m3: 0
+    additional_m3: 0.6
+    rule: One 5 cm clean-out over the five beds at 3 m³/day, plus 16 days resetting stones and crossing boards. 0.6 m³
+      round input for plank repairs. Excludes first excavation, lining and major floods.
+    basis: trial
+    by_month:
+    - 0
+    - 0
+    - 4
+    - 4
+    - 4
+    - 4
+    - 0
+    - 0
+    - 0
+    - 4
+    - 4
+    - 0
+  - name: Mill, race and wheel
+    where:
+    - Sawmill
+    annual: 3.4983
+    unit: m3 of replacement wood in place
+    person_days: 32
+    wood_input_m3: 6.8744
+    inside_existing_m3: 6.8744
+    additional_m3: 0.0
+    rule: Woodland already allows 1/20 of the race and supports. Half sawn, half hewn. Use 20 days there plus 12 days
+      for wheel wedges, frame and teeth. Wheel shares the allowance provisionally, pending a parts count. Blade and pin
+      work is in forge days.
+    basis: trial
+    by_month:
+    - 0
+    - 6
+    - 6
+    - 0
+    - 0
+    - 5
+    - 5
+    - 0
+    - 0
+    - 0
+    - 5
+    - 5
+  - name: Household kit, tack and fire gear
+    where:
+    - Sleeping Giant Inn
+    - Riverwood Trader
+    - Alvor's house and forge
+    - Gerdur's house
+    - Sven's house
+    - Faendal's house
+    - NH-1
+    - NH-2
+    - NH-3
+    - NH-4
+    - NH-5
+    - NH-6
+    annual: 25.875
+    unit: repair days
+    person_days: 26
+    wood_input_m3: 0.35
+    inside_existing_m3: 0
+    additional_m3: 0.35
+    rule: Sum of tools tagged works, rounded up. Renew handles and short rails from 0.35 m³ of round stock. Tool sharpening
+      tagged forge stays inside smith days.
+    basis: trial
+    by_month:
+    - 3
+    - 1
+    - 3
+    - 3
+    - 3
+    - 2
+    - 2
+    - 1
+    - 2
+    - 2
+    - 2
+    - 2
+  existing_works_days:
+  - 7
+  - 7
+  - 14
+  - 26
+  - 37
+  - 34
+  - 31
+  - 21
+  - 18
+  - 24
+  - 19
+  - 12
+  additional_forest_days:
+  - 3
+  - 0
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
+  - 2
+  unassigned_works_days:
+  - 1
+  - 0
+  - 0
+  - 15
+  - 5
+  - 2
+  - 4
+  - 0
+  - 1
+  - 4
+  - 2
+  - 3
+  works_used: 213
+  additional_wood_m3: 7.5147
+  headroom_before_m3: 46.0584
+  headroom_after_m3: 38.5437
+  stress_days: 312
+  stress_gap_days: 61
+  verdict: Fits only within the existing 250 works days. Leave the remainder for paths, stone, bridge and unscheduled
+    repairs. The seven extra cutting and handling days use the same allowance. There is just one open day outside it.
+    At half the assumed roof output the upkeep cannot fit without displacing other work.
+  forge_note: Tool mends tagged forge use the 120 local smith days. Those tagged works are in the repair row. No double
+    booking.
+open_points:
+- Only two garden plots are fenced. The remaining roots are a need, not a harvest in hand.
+- Hay and grain capacities are nominal. Verify loft load, headroom and dry aisles against B2.
+- One cow and chickens have a pen in S5 but no separate feed allotment here. Visitor and resident horse fodder is already
+  spoken for.
+- Reed harvest, animal feed beyond two horses and a dark winter for the mill could each break the trial. No named supplier
+  is assumed.
