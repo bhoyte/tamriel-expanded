@@ -347,7 +347,7 @@ def build() -> None:
             "name": s1_meta["name"],
             "question": s1_meta["question"],
             "status": "approved_by_user",
-            "draft_note": "Corrected draft following Claude's engineering check & landfacts.md. Rough study roads stay faint & OFF by default.",
+            "draft_note": "Corrected draft following land-data engineering checks. Rough study roads stay faint & OFF by default.",
         },
         "window": w,
         "enlargement": land["enlargement"],
@@ -410,6 +410,12 @@ __SHARED_CSS__
 .sec-btn.active{background:#24384a;border-color:var(--gold);color:var(--gold);font-weight:700}
 .exag-badge{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:4px;background:#3a2b16;border:1px solid #a87e34;color:#ffd980}
 .exag-badge.true1{background:#173528;border-color:#3d946c;color:#93e6ba}
+@media (max-width:700px){
+  .sec-wrap{flex-direction:column!important;height:auto!important}
+  .sec-side{width:100%!important}
+  .sec-svg-box{width:100%!important;min-height:220px!important}
+  .season-note{top:auto!important;bottom:48px!important;right:9px!important;left:9px!important;max-width:none!important}
+}
 </style>
 </head>
 <body>

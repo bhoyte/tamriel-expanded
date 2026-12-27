@@ -112,6 +112,15 @@ def build() -> None:
         "sign": tl.get("sign", ""), "basis": tl.get("basis", "trial"),
     } for tl in goods["tools"]]
 
+    ground_totals = {}
+    if ground_path.exists():
+        ground_totals = json.loads(ground_path.read_text(encoding="utf-8")).get("totals", {})
+    uk_data = goods["upkeep"]
+    works_used = int(uk_data.get("works_used", 0))
+    works_allowed = int(uk_data.get("works_allowed", 270 if "270" in str(uk_data.get("verdict", "")) else 250))
+    stress_gap = int(uk_data.get("stress_gap_days", 0))
+    g_new = int(ground_totals.get("new_garden_m2", 0))
+    g_need = int(ground_totals.get("needed_m2", 0))
     payload = {
         "sheet": {
             "id": "S9", "title": goods["title"], "status": "drafted", "case": goods["case"],
@@ -135,13 +144,14 @@ def build() -> None:
         "garden": goods["garden"],
         "smith": goods["smith"],
         "wood": goods["wood"],
-        "upkeep": goods["upkeep"],
+        "upkeep": {**uk_data, "works_allowed": works_allowed},
+        "ground_totals": ground_totals,
         "open_points": goods["open_points"],
         "limits": [
             "Only rows tagged IMPORT count toward the 43.6 t import bill — meal, brew and fuel transfers never double-count.",
             "Hired pack train returns home empty; zero lumber sale is credited to revenue.",
-            "Upkeep fits inside 250 works days (213 d used, 1 spare day in Aug), but misses by 61 d at half roof output.",
-            "Garden fences in S5 hold 680 m² of 3,069 m² needed; new ground plots are being added on S14.",
+            f"Upkeep fits inside {works_allowed} works days ({works_used} d used, 1 spare day outside it in Aug), but misses by {stress_gap} d at half roof output.",
+            f"S14 places {g_new:,} m² of new garden beds against {g_need:,} m² needed (soil quality still unknown)." if g_new else "Garden fences in S5 hold 680 m²; new ground plots are mapped on S14.",
         ],
     }
 
@@ -340,15 +350,16 @@ function applyView(){
 function renderSidebar(){
   document.getElementById('hdrQ').textContent = D.sheet.question;
   const comm = D.items.filter(i => i.commodity);
-  const uk = D.upkeep, g = D.garden;
+  const uk = D.upkeep, g = D.garden, gt = D.ground_totals || {};
+  const worksCap = uk.works_allowed || 270;
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v" style="color:var(--green)">${fmt(D.trade.import_kg/1000,1)} t</div><div class="k">${comm.length} imports · ${fmt0(D.trade.bill_d)}d bill</div></div>
-    <div class="kpi"><div class="v" style="color:var(--cyan)">${uk.works_used}/250 d</div><div class="k">Upkeep · 1 spare Aug</div></div>
+    <div class="kpi"><div class="v" style="color:var(--cyan)">${uk.works_used}/${worksCap} d</div><div class="k">Upkeep · ${worksCap-uk.works_used} d spare</div></div>
     <div class="kpi"><div class="v" style="color:var(--amber)">+${fmt(uk.additional_wood_m3,2)}</div><div class="k">Upkeep m³ (${fmt(uk.headroom_after_m3,1)} left)</div></div>
     <div class="kpi"><div class="v" style="color:var(--coral)">-${uk.stress_gap_days} d</div><div class="k">Half-speed roofs</div></div>
-    <div class="kpi"><div class="v" style="color:#ffd089">${fmt0(g.gap_m2)} m²</div><div class="k">Garden gap (S5)</div></div>
+    <div class="kpi"><div class="v" style="color:var(--green)">${fmt0(gt.new_garden_m2 || 0)} m²</div><div class="k">S14 beds / ${fmt0(gt.needed_m2 || 0)} needed</div></div>
     <div class="kpi"><div class="v">${D.tools.length}</div><div class="k">Tool sets (${fmt(D.tools.reduce((s,t)=>s+Number(t.days||0),0),0)} d/yr)</div></div>`;
-  document.getElementById('stressAlert').innerHTML = `<b>Garden &amp; upkeep check:</b> S5 fences hold ${fmt0(g.fenced_gross_m2.reduce((a,b)=>a+b,0))} of ${fmt0(g.required_gross_m2)} m². Upkeep takes ${uk.works_used}/250 works days and fails by <b>${uk.stress_gap_days} d</b> at half roof output.`;
+  document.getElementById('stressAlert').innerHTML = `<b>Garden &amp; upkeep check:</b> S14 places ${fmt0(gt.new_garden_m2 || 0)} m² of new beds against ${fmt0(gt.needed_m2 || 0)} m² needed (soil unknown). Upkeep takes ${uk.works_used}/${worksCap} works days and misses by <b>${uk.stress_gap_days} d</b> at half roof output.`;
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
   const mSeg = document.getElementById('monthSeg');
   mSeg.innerHTML = D.snapshot_months.map((m,i) => `<button data-mi="${i}" class="${i===curMonth?'active':''}">${h(m.slice(0,3))}</button>`).join('');
@@ -475,11 +486,13 @@ function renderStockTab(){
 function renderOtherTabs(){
   const uk = D.upkeep, sm = D.smith, g = D.garden, tr = D.trade, w = D.wood, c = D.calendar;
   const totJ = uk.jobs.reduce((s,j)=>s+j.person_days,0), totF = uk.additional_forest_days.reduce((a,b)=>a+b,0), totL = uk.unassigned_works_days.reduce((a,b)=>a+b,0);
-  document.getElementById('btab-upkeep').innerHTML = `<div class="two-col" style="margin-bottom:8px"><div class="meta-box"><b>250 works days:</b><div class="big-bar"><div class="big-seg" style="width:${(totJ/250*100).toFixed(1)}%;background:#56c48a">${totJ}d jobs</div><div class="big-seg" style="width:${(totF/250*100).toFixed(1)}%;background:#e29a4b">${totF}d</div><div class="big-seg" style="width:${(totL/250*100).toFixed(1)}%;background:#3a5875;color:#eef">${totL}d left</div></div>${h(uk.verdict)}</div><div class="meta-box"><b>Wood headroom (+${fmt(uk.additional_wood_m3,2)} m³):</b><div class="big-bar"><div class="big-seg" style="width:${(uk.additional_wood_m3/uk.headroom_before_m3*100).toFixed(1)}%;background:#e29a4b">${fmt(uk.additional_wood_m3,1)}</div><div class="big-seg" style="width:${(uk.headroom_after_m3/uk.headroom_before_m3*100).toFixed(1)}%;background:#5cc8d7">${fmt(uk.headroom_after_m3,2)} m³ left</div></div>Half-speed roofs need <b>${uk.stress_days} d</b> (miss by <b>${uk.stress_gap_days} d</b>).</div></div><table><thead><tr><th>Job</th><th class="num-r">Annual</th><th class="num-r">Days</th><th class="num-r">Add. m³</th><th>Rule</th></tr></thead><tbody>${uk.jobs.map(j=>`<tr><td><b>${h(j.name)}</b></td><td class="num-r">${fmt(j.annual,1)} ${h(j.unit)}</td><td class="num-r">${j.person_days}</td><td class="num-r">${fmt(j.additional_m3,2)}</td><td style="font-size:8.2px">${h(j.rule)}</td></tr>`).join('')}</tbody></table>`;
+  const worksCap = uk.works_allowed || 270;
+  document.getElementById('btab-upkeep').innerHTML = `<div class="two-col" style="margin-bottom:8px"><div class="meta-box"><b>${worksCap} works days:</b><div class="big-bar"><div class="big-seg" style="width:${(totJ/worksCap*100).toFixed(1)}%;background:#56c48a">${totJ}d jobs</div><div class="big-seg" style="width:${(totF/worksCap*100).toFixed(1)}%;background:#e29a4b">${totF}d</div><div class="big-seg" style="width:${(Math.max(0,totL)/worksCap*100).toFixed(1)}%;background:#3a5875;color:#eef">${totL}d left</div></div>${h(uk.verdict)}</div><div class="meta-box"><b>Wood headroom (+${fmt(uk.additional_wood_m3,2)} m³):</b><div class="big-bar"><div class="big-seg" style="width:${(uk.additional_wood_m3/uk.headroom_before_m3*100).toFixed(1)}%;background:#e29a4b">${fmt(uk.additional_wood_m3,1)}</div><div class="big-seg" style="width:${(uk.headroom_after_m3/uk.headroom_before_m3*100).toFixed(1)}%;background:#5cc8d7">${fmt(uk.headroom_after_m3,2)} m³ left</div></div>Half-speed roofs need <b>${uk.stress_days} d</b> (miss by <b>${uk.stress_gap_days} d</b>).</div></div><table><thead><tr><th>Job</th><th class="num-r">Annual</th><th class="num-r">Days</th><th class="num-r">Add. m³</th><th>Rule</th></tr></thead><tbody>${uk.jobs.map(j=>`<tr><td><b>${h(j.name)}</b></td><td class="num-r">${fmt(j.annual,1)} ${h(j.unit)}</td><td class="num-r">${j.person_days}</td><td class="num-r">${fmt(j.additional_m3,2)}</td><td style="font-size:8.2px">${h(j.rule)}</td></tr>`).join('')}</tbody></table>`;
   const ironParts = Object.entries(sm.iron_trial_kg), iSum = ironParts.reduce((s,[,v])=>s+v,0), iCols=['#eb7260','#e29a4b','#5cc8d7','#56c48a','#8e9aad'];
   document.getElementById('btab-tools').innerHTML = `<div class="two-col" style="margin-bottom:8px"><div class="meta-box"><b>Smith (${sm.days} d):</b> ${sm.paid_repairs}d paid · ${sm.local_tool_days}d tools · ${sm.other_local_days}d other local.</div><div class="meta-box"><b>Iron (${sm.iron_kg} kg trial):</b><div class="big-bar">${ironParts.map(([k,v],i)=>`<div class="big-seg" style="width:${(v/iSum*100).toFixed(1)}%;background:${iCols[i%5]}">${v}</div>`).join('')}</div></div></div><table><thead><tr><th>Tool</th><th>Where</th><th class="num-r">Owned</th><th class="num-r">Mends/yr</th><th class="num-r">Days</th><th>Charged</th></tr></thead><tbody>${D.tools.map(t=>`<tr><td><b>${h(t.name)}</b></td><td style="font-size:8.2px">${h(t.distributed&&typeof t.distributed==='object'?Object.entries(t.distributed).map(([k,v])=>`${k} (${v})`).join(', '):t.place)}</td><td class="num-r">${t.owned}</td><td class="num-r">${t.mends_each_year}</td><td class="num-r">${fmt(t.days,2)}</td><td>${h(t.charged_to)}</td></tr>`).join('')}</tbody></table>`;
   const fenced = g.fenced_gross_m2.reduce((a,b)=>a+b,0);
-  document.getElementById('btab-economy').innerHTML = `<div class="two-col"><div class="meta-box"><b>Garden gap (${fmt0(g.gap_m2)} m²):</b><div class="big-bar"><div class="big-seg" style="width:${(fenced/g.required_gross_m2*100).toFixed(1)}%;background:#56c48a">${fmt0(fenced)}</div><div class="big-seg" style="width:${(g.gap_m2/g.required_gross_m2*100).toFixed(1)}%;background:#eb7260">${fmt0(g.gap_m2)} m² gap</div></div>${fmt0(g.unsited_kg)} kg missing (~${fmt0(g.extra_gate_cost_if_bought_d)}d before freight).</div><div class="meta-box"><b>Trade balance (${fmt0(tr.balance_d)}d):</b> Bill -${fmt0(tr.bill_d)}d vs Inn +${fmt0(tr.receipts_d.inn)}d, stable +${fmt0(tr.receipts_d.stable)}d, forge +${fmt0(tr.receipts_d.repair)}d, outside +${fmt0(tr.outside_d)}d. Board sales: ${tr.board_sales_m3} m³.</div></div><div class="meta-box"><b>Wood (m³ solid):</b> Cap ${fmt(w.cap_m3,1)} · Base ${fmt(w.base_m3,1)} · Firewood ${fmt(w.fire_solid_m3,1)} (${fmt(w.fire_stacked_m3,1)} stacked) · Sawlogs ${fmt(w.sawlog_m3,1)} (${w.sawn_boards} boards) · Charcoal ${fmt(w.charcoal_wood_m3,1)}.</div>`;
+  const gt = D.ground_totals || {};
+  document.getElementById('btab-economy').innerHTML = `<div class="two-col"><div class="meta-box"><b>Gardens (S14 resolved):</b><div class="big-bar"><div class="big-seg" style="width:${Math.min(100,((gt.new_garden_m2||fenced)/(gt.needed_m2||g.required_gross_m2)*100)).toFixed(1)}%;background:#56c48a">${fmt0(gt.new_garden_m2||fenced)} m² new beds</div></div>S5 fenced ${fmt0(fenced)} m²; S14 now places <b>${fmt0(gt.new_garden_m2||0)} m²</b> across 5 beds vs <b>${fmt0(gt.needed_m2||0)} m²</b> needed (soil quality still unknown).</div><div class="meta-box"><b>Trade balance (${fmt0(tr.balance_d)}d):</b> Bill -${fmt0(tr.bill_d)}d vs Inn +${fmt0(tr.receipts_d.inn)}d, stable +${fmt0(tr.receipts_d.stable)}d, forge +${fmt0(tr.receipts_d.repair)}d, outside +${fmt0(tr.outside_d)}d. Board sales: ${tr.board_sales_m3} m³.</div></div><div class="meta-box"><b>Wood (m³ solid):</b> Cap ${fmt(w.cap_m3,1)} · Base ${fmt(w.base_m3,1)} · Firewood ${fmt(w.fire_solid_m3,1)} (${fmt(w.fire_stacked_m3,1)} stacked) · Sawlogs ${fmt(w.sawlog_m3,1)} (${w.sawn_boards} boards) · Charcoal ${fmt(w.charcoal_wood_m3,1)}.</div>`;
   document.getElementById('btab-calendar').innerHTML = `<div class="meta-box" style="border-left:3px solid var(--amber)"><b>Open limits:</b> ${D.open_points.map(h).join(' · ')}</div><table><thead><tr><th>Month</th><th class="num-r">Days</th><th class="num-r">Guests</th><th class="num-r">Pack loads</th><th class="num-r">Avail d</th><th class="num-r">Local d</th><th class="num-r">Away d</th><th class="num-r">Spare d</th></tr></thead><tbody>${D.month_order.map((m,i)=>`<tr><td><b>${m}</b></td><td class="num-r">${c.month_days[i]}</td><td class="num-r">${c.guests[i]}</td><td class="num-r">${c.loads[i]}</td><td class="num-r">${c.available[i]}</td><td class="num-r">${c.local[i]}</td><td class="num-r">${c.outside[i]}</td><td class="num-r" style="${c.spare[i]?'color:#56c48a;font-weight:800':''}">${c.spare[i]}</td></tr>`).join('')}</tbody></table>`;
 }
 

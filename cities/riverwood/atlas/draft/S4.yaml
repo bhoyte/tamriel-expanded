@@ -1,7 +1,7 @@
 # Riverwood Atlas · Sheet S4 — Plots and Buildings (Revised Draft)
 # Drafted by gemini (draftsman). Checked by engine/atlas.py --check and engine/infill.py.
 # Chosen by the user on 2026-12-25: Option B (41 shapes: 7 known + 6 village-side homes + 16 stores/work/yards + 12 home wood racks).
-# Options A and C included for comparison. Unchecked external plot-size leads withheld pending Codex.
+# Options A and C included for comparison. Unchecked external plot-size leads withheld (no source found yet).
 
 sheet: S4
 title: Plots and buildings
@@ -195,7 +195,7 @@ buildings: &id002
   users: '~5 residents (1 new household): 2 resident + 5 visiting horses, carts & pack harnesses'
   facing: West-southwest toward Sleeping Giant Inn (5.8 m gap) and WK-stables
   plan_type: new_home
-  keeps_clear: '5.8 m east of the thatched Inn (shingles lower the fire risk; gap still pending Codex); 120 m from Forge hearth'
+  keeps_clear: '5.8 m east of the thatched Inn (shingles lower the fire risk; no source found yet for the gap); 120 m from Forge hearth'
   dont_know: Horse manure odor drift on rare warm summer evenings beside the Inn.
   role: New ostler & cartwright home with 0 dark winter days/yr; shingled because the thatched Inn is 5.8 m away
 - &id018
@@ -702,7 +702,7 @@ items:
   why: 'Stays on its game footprint (21.8×18.6 m, 5.3 m flood margin, 0.2 h midwinter sun, 0 dark d/yr at 45° N).
     Pulling it toward the street moves it 0.0 m because its door is already 4.8 m from KC-1 (closer than 9.3 m in
     game). Water trips: post-infill 5.9 min to marker; empty bench 5.9 min marker / 3.0 min near bank / 9.1 min upstream.
-    Its corner P5 is now the busiest spot (106 passes/d after infill, 8.3 m clear). NH-4 stands 5.8 m east with a shingle roof, because the Inn keeps its thatch. Codex still has to check the gap.'
+    Its corner P5 is now the busiest spot (106 passes/d after infill, 8.3 m clear). NH-4 stands 5.8 m east with a shingle roof, because the Inn keeps its thatch. No source found yet for the gap.'
   basis: calculated
   game_ref: 0002D763
   at_m: [783.02, -1460.24]
@@ -831,12 +831,12 @@ items:
   job: New ostler & cartwright home with 0 dark winter days/yr; shingled because the thatched Inn is 5.8 m away
   why: 'Site H26 (12.6×9.3 m at 120°, 7.2 m elev, 1.1 m fall, 91% useful yard, 0.2 h midwinter sun, 0 dark d/yr at
     45° N (same with buildings standing)). Sits beside the Inn and stables so horses are watched at night, far from
-    Forge sparks (120 m). Its 5.8 m wall gap to Sleeping Giant Inn matches game spacing, but the Inn keeps its thatch. Shingles here mean a fire has one thatched roof to catch, not two. Codex still has to check old rules for the gap. Water trips: post-infill
+    Forge sparks (120 m). Its 5.8 m wall gap to Sleeping Giant Inn matches game spacing, but the Inn keeps its thatch. Shingles here mean a fire has one thatched roof to catch, not two. No source found yet for the gap. Water trips: post-infill
     7.3 min to marker. (Over the 5 min guide at 5 trips/d.)'
   basis: design
   at_m: [808.3, -1456.8]
   sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Review 5.8 m Inn–NH-4 fire gap once Codex finishes plot-evidence check.
+  next: Review 5.8 m Inn–NH-4 fire gap once a source for historical fire spacing is found.
 - id: S4-NH-5
   shows: NH-5
   name: NH-5 · Woodland & Hauling (East)
@@ -1104,7 +1104,7 @@ items:
   basis: design
   at_m: [709.6, -1544.2]
   sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Compare the 9 m to the charcoal store with Codex's fire-spacing findings."
+  next: "Compare the 9 m to the charcoal store once a fire-spacing source is found."
 - id: S4-FW-NH2
   shows: FW-NH2
   name: NH-2 Firewood Rack
@@ -1131,7 +1131,7 @@ items:
   basis: design
   at_m: [812.6, -1464.2]
   sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Check the 10 m to the stables against Codex's fire-spacing findings."
+  next: "Check the 10 m to the stables once a fire-spacing source is found."
 - id: S4-FW-NH5
   shows: FW-NH5
   name: NH-5 Firewood Rack
@@ -1153,7 +1153,7 @@ items:
 - id: S4-gap-choice
   name: Why the known buildings stay put
   job: Compares Option A (pull-in), Option B (infill + yards, chosen) and Option C (linear ribbon)
-  why: 'Earlier in language.md Gemini preferred Option A. Testing real footprints in plots.json changed that view:
+  why: 'Earlier drafts preferred Option A. Testing real footprints in plots.json changed that view:
     Sven''s can only move 1.0 m and the Trader 2.0 m before hitting S3 strips, the Inn is already closer than in the
     game, and gaps remain 35.5 m (Sven–Trader) and 51.0 m (Trader–Inn). Moving Alvor''s 29 m drops it 7.8 m from the
     Trader and cuts it off from the river. Option B keeps every surveyed landmark locked: NH-2 genuinely fills the
@@ -1202,23 +1202,23 @@ items:
   next: Keep rockfall as an open caution until surveyed on terrain.
 - id: S4-open-plot-evidence
   name: Historical plot width, house size & fire-gap review
-  job: Marks external historical spacing leads pending Codex's source check
+  job: Marks external historical spacing leads with no verified source yet
   why: Our 12.6×9.3 m house, 25×20 m yard and 4 m wall-gap trials come from game buildings and trial rules. In particular,
     NH-4 sits 5.8 m from the thatched Sleeping Giant Inn. That is inside game spacing, and NH-4 has shingles, but the gap itself is unchecked.
-    Wider Nordic house-size surveys and historical fire-spacing rules are under review by Codex.
+    Wider Nordic house-size surveys and historical fire-spacing rules have no verified source yet.
   basis: open
   at_m: [730.0, -1500.0]
   sources: [RW-GAME-018, cities/riverwood/atlas/research.md]
   question: Do verified historical village surveys argue for wider plots, longer multi-use houses, or larger fire
     gaps than our 4 m, 5.8 m Inn–NH-4 and 11 m hearth trials?
-  next: Fold Codex's verified ledger entries into S4 revision if needed.
+  next: Fold verified historical spacing sources into S4 if found.
 - id: S4-roof-material
   name: Six new roofs in split-pine shingles
   job: Settles what the six new homes wear, and what that costs in wood
   why: The user chose shingles on 2026-12-25. The village owns a sawmill, while the game data lists no local wheat or
     reeds (RW-GAME-020). The five old thatched homes stay as they are, so new and old can be told apart at a glance. The
     six roofs cover about 1,065 m² and take roughly 53 m³ of logs once. That is more than the 46 m³ of wood the village
-    has spare in a year, so they would go on over two or more years. After that, upkeep is about 1.3 m³ a year.
+    has spare in a year before repairs (36.3 m³/yr left after yearly repairs), so they would go on over two or more years. After that, upkeep is about 1.3 m³ a year.
   basis: design
   at_m: [765.0, -1480.0]
   sources: [RW-REC-045, RW-GAME-017, RW-GAME-020, RW-HIST-077]
@@ -1516,7 +1516,7 @@ limits: ['Survey heights are 1.33 m apart, so ground falls and plinth heights ca
     2nd privy, cellar and back garden); house perimeter fences are visual context only.', All of the 3.0 ha village
     bench falls within first-pass cliff rockfall reach on paper; that hazard remains open., 'Only 710 m² of S2''s
     3,070 m² (0.307 ha) kitchen gardens are placed (23%); ~2,360 m² remain unplaced.', Prevailing wind direction stays
-    open from S1; historical plot-width and fire-gap leads wait on Codex.]
+    open from S1; historical plot-width and fire-gap leads have no source found yet.]
 unknowns:
 - title: Is the rear bench safe from falling rock?
   item: S4-open-rockfall
@@ -1536,7 +1536,7 @@ unknowns:
   item: S4-open-plot-evidence
   sure: open
   answer: NH-4 sits 5.8 m from the Inn. NH-4 has shingles, but the Inn keeps its thatch, so a fire could still cross.
-    External historical fire-gap and plot-size leads wait on Codex.
+    External historical fire-gap and plot-size leads have no source found yet.
   limit: Trial 4 m gap and 11 m hearth ring do not substitute for verified historical fire rules.
   ask: Is 5.8 m enough between a shingled house and a thatched inn, or should NH-4 move further east?
 - title: Widen T5 water choke & place remaining gardens?

@@ -430,7 +430,7 @@ items:
   job: Compares A (plain frames, cart bar & working fences), B (game lines 206 m) and C (valley-closing wall)
   why: 'Option A (recommended) uses about 20 m³ total (19.6 m³ in the table, plus ~0.6 m³ if 1.2 m garden fences use
     more rods): 6.1 m³ for fences, pens, baffled screens, bank rails and the north cart bar, plus 13.5 m³ for three
-    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 43% of one year''s 46 m³ spare wood
+    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 43% of one year''s 46 m³ spare wood before repairs (54% of the 36.3 m³ left after yearly repairs)
     (noting the six new shingle roofs need ~53 m³ first). Short 10–12 m roofed walkways were turned down as another
     53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 73 m³ for all of Option A).
     Option B copies the rough study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and
@@ -576,7 +576,7 @@ options:
       years_spare_wood: 0.43
       closes_valley: No (carts at 15% stopped by north bar; stock & gardens enclosed)
     pros: ['Fences, pens, screens, rails, stone kerb & cart bar take just 6.1 m³ (13% of spare yearly wood).', 'All
-        14 lines together use about 20 m³ (19.6 m³ table baseline, about 43% of one year''s spare wood).', 'Zero collisions
+        14 lines together use about 20 m³ (19.6 m³ table baseline, about 43% of one year''s 46 m³ spare wood before repairs, or 54% of the 36.3 m³ left after yearly repairs).', 'Zero collisions
         with kept-clear routes, approved buildings, gardens or river views.']
     cons: ['Open frames stop nobody on foot or wheels; villagers remain open to bandits, wolves or dragons.', Short
         roofed walkways matching Skyrim's look would push gate timber from 13.5 m³ to ~67 m³.]
@@ -708,12 +708,12 @@ changes_from_game:
 - what: Ring wall
   game: None
   s5: Still none — ring wall shown only for comparison
-  why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood.
+  why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood before repairs (36.3 m³/yr left after yearly repairs).
 limits: ['Bare-ground wall lengths read about 5% short, and more in gaps under 6 m (the 4.5 m bridge deck reads 3.1
     m).', 'Timber rates (0.02 m³/m wattle for ~1 m, 0.65 m³/m log wall, 1.97 m³/m roofed walkway, 4.5 m³ per frame)
     are planning trials; scaling +20% for 1.2 m garden fences adds ~0.6 m³ (Option A stays about 20 m³).', 'Standing
     pines, dense brush, winter snow drifts, ladders, cutting through wattle and dragons are not counted.', The six
-    new wood-shingle roofs need ~53 m³ before spare-wood gate work; yearly spare wood is 46 m³., Historical analogies
+    new wood-shingle roofs need ~53 m³ before spare-wood gate work; yearly spare wood is 46 m³ before repairs (36.3 m³ left after yearly repairs)., Historical analogies
     (RW-HIST-080 to 085) are verified comparisons only; daytime cow grazing and fire-spacing rules remain open., Cliff
     rockfall runout across the village bench and prevailing wind direction remain open.]
 unknowns:

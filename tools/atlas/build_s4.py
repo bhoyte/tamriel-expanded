@@ -475,7 +475,7 @@ def build() -> None:
             "status": "partial",
             "answer": (
                 "Every new building keeps >=4 m wall gap (11 m from Forge hearth for anything burning easily), "
-                "with NH-4 shingled because the thatched Inn is 5.8 m away. Codex still has to check that gap. "
+                "with NH-4 shingled because the thatched Inn is 5.8 m away. No source found yet for that gap. "
                 "Twelve individual home racks (FW-*) and fenced home yards tie the bench together visually."
             ),
             "items": ["S4-NH-2", "S4-NH-4", "S4-YD-pack-apron", "S4-open-plot-evidence"],

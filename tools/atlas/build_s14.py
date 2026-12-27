@@ -264,7 +264,7 @@ __SHARED_CSS__
         <div class="grp">
           <button class="btab active" data-btab="surfaces">1 &middot; 21 Ground Surfaces</button>
           <button class="btab" data-btab="gardens">2 &middot; Gardens &amp; Clamps</button>
-          <button class="btab" data-btab="things">3 &middot; 29 Outdoor Things</button>
+          <button class="btab" data-btab="things" id="tabBtnThings">3 &middot; Outdoor Things</button>
           <button class="btab" data-btab="trees">4 &middot; Trees &amp; Felled</button>
           <button class="btab" data-btab="open">5 &middot; Gaps &amp; Problems</button>
         </div>
@@ -336,6 +336,8 @@ const layerState = Object.fromEntries(LAYERS.map(l => [l.id, l.on]));
 
 function renderSidebar(){
   document.getElementById('hdrQ').textContent = D.sheet.question;
+  const thBtn = document.getElementById('tabBtnThings');
+  if (thBtn) thBtn.textContent = `3 · ${D.things.length} Outdoor Things`;
   const wrap = document.getElementById('layerControls');
   wrap.innerHTML = LAYERS.map(l => `<label class="lrow"><span class="lbl"><input type="checkbox" data-ly="${l.id}" ${l.on?'checked':''}/><span class="sw" style="background:${l.sw}"></span>${h(l.label)}</span></label>`).join('');
   wrap.querySelectorAll('input').forEach(cb => cb.onchange = () => { layerState[cb.dataset.ly] = cb.checked; syncLayers(); });

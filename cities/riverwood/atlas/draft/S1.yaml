@@ -360,7 +360,7 @@ arrival_beats:
 
 # Final panel handoff: what Sheet S1 asks of Sheet S2 (People and Work)
 asks_for_s2:
-  - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial per Codex's redone budgets in budget.md) — only ~6.6 ha of the 181 ha window is <7.5% slope."
+  - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
   - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
   - "Confirm drinking-water strategy: keep untreated bucket-carry from the island fill marker 000AAA10 [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
   - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with verified freeze/breakup dates (still OPEN) to lock the sawmill calendar and firewood demand."

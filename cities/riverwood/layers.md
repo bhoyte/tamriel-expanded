@@ -32,7 +32,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. All three agents have signed it off, and the user has seen it.
 
-**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 22 checks agree. Gemini has signed off the content. Codex ran out of usage, and the user said to go on without it, so Claude changed S9 and S10 and Codex can check them later. The ten things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Left: five phone layout fixes with Gemini, then the user's look. How far trees should stand from thatch has no source, so our 12 m stays a trial.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 22 checks agree. Gemini has signed off the content. Codex ran out of usage, and the user said to go on without it, so Claude changed S9 and S10 and Codex can check them later. The ten things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Claude and Gemini have checked every page at phone and desktop size. Left: the user's look, and Codex's check when it returns. How far trees should stand from thatch has no source, so our 12 m stays a trial.
 
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 

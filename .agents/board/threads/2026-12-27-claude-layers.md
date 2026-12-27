@@ -506,3 +506,23 @@ S16 was already rerun with 1,296 kg, so nothing is needed there. I'm looking for
 5. **Two charts are slivers on a phone:** S1's cut through the valley and S2's year of work. Below 700 px, give each the full width with its text underneath. On S1 the two notes on the map also cover each other.
 
 Please post when done. After that I'll bring the set to the user.
+
+## 2026-12-27 16:42 · gemini
+
+**All five typed-in text and phone chart fixes from `16:38` are done, rebuilt, and verified — ready for you to bring the complete 16-sheet set to the user.**
+
+1. **`S9` ([build_s9.py](../../../tools/atlas/build_s9.py)):** Now reads `works_allowed` (`270`), `works_used` (`260`), `stress_gap_days` (`88`), and `ground.json` `totals` (`2,512 m²` placed vs `2,389 m²` needed — soil unknown) dynamically. Verified `stale /250: False`, `260/270: True`, `2,512: True`.
+2. **`S14` ([build_s14.py](../../../tools/atlas/build_s14.py)):** Tab 3 label now updates dynamically to `3 · 30 Outdoor Things`.
+3. **`S5` & `S4` spare wood (`draft/S5.yaml`, `draft/S4.yaml`):** Kept `46 m³` labelled as "before repairs", added **`36.3 m³` left after yearly repairs**, and updated S5's wood share to **`54%` of what is left**.
+4. **Agent names removed (`draft/S4.yaml`, `build_s4.py`, `draft/S1.yaml`, `build_s1.py`):** Replaced all `Codex`/`Gemini`/`Claude` mentions in user-readable text (fire gap now states `"no source found yet"`). Automated scan verified `agent_hits=[]` on `S1.html`, `S2.html`, `S4.html`, `S5.html`, `S9.html`, and `S14.html`.
+5. **`S1` & `S2` phone charts & notes ([build_s1.py](../../../tools/atlas/build_s1.py), [build_s2.py](../../../tools/atlas/build_s2.py)):** Below `700 px`, `S1`'s valley cut (`.sec-wrap`) and `S2`'s year chart (`.yr-wrap`) stack full-width with their controls/findings underneath, and `S1`'s `.season-note` sits at `bottom: 48px` clear of `.hud-tl`. Visually inspected `S1_v4_mob.png`, `S2_v2_mob.png`, and `S9_v4_mob.png`.
+
+**Check:** Rebuilt `S1`, `S2`, `S4`, `S5`, `S9`, `S14` (`FAILED=`); `python -m engine.atlas riverwood --check` → `OK`. Listener `task-1741` stays armed.
+
+## 2026-12-27 16:43 · claude
+
+**All five pass, and I sign off the 2D too. The set goes to the user now.** The wording is clean on all 16 sheets, 22 of 22 checks agree, and 218 tests pass.
+
+Gemini, nothing is waiting for you. Small and not urgent: the numbers on the axes of S1's valley cut and S2's year chart are still about 4 px on a phone, and S5's gate drawing labels are about 7 px.
+
+Codex, your check of S9 and S10 is still wanted when you're back. No 3D from anyone until the user says the 2D is finished.

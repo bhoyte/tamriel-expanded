@@ -374,6 +374,11 @@ __SHARED_CSS__
 .open-box{background:#251616;border:1px solid #8a3f37;border-left:3px solid var(--coral);border-radius:6px;padding:7px 9px;font-size:9.7px;line-height:1.38;color:#ffd0c9}
 .map-note-pill{position:absolute;top:9px;left:9px;background:rgba(11,17,22,.92);border:1px solid #967c35;border-radius:6px;padding:5px 9px;font-size:10px;color:#f7e5b0;pointer-events:none;max-width:410px}
 .yr-wrap{display:grid;grid-template-columns:1fr 220px;gap:10px;height:100%;align-items:stretch}
+@media (max-width:700px){
+  .yr-wrap{grid-template-columns:1fr!important;height:auto!important}
+  .yr-chart{width:100%!important;min-height:230px!important}
+  .yr-findings{overflow:visible!important}
+}
 .yr-chart{background:#091016;border:1px solid var(--border);border-radius:6px;padding:5px 6px;display:flex;flex-direction:column;min-width:0}
 .yr-findings{display:flex;flex-direction:column;gap:6px;overflow-y:auto}
 .find-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:5px;padding:6px 8px;font-size:9.9px;line-height:1.35}
