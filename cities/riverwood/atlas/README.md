@@ -17,8 +17,13 @@ One layered set of drawings. The village is designed here first, then built. [Sh
 - `python -m engine.vernacular riverwood` measures the buildings again.
 - `python -m engine.people riverwood` writes the homes, monthly work and stores for S2.
 - `python -m engine.unknowns riverwood` writes our best answers to S2's open questions. Run it after `engine.people`.
-- `python -m engine.movement riverwood` writes the walking routes, water trips and meeting points for S3. Run it after `engine.people` and `engine.landfacts`.
+- `python -m engine.movement riverwood` writes the walking routes, water trips, meeting points, tight spots and who passes each building for S3. Run it after `engine.people` and `engine.landfacts`.
+- `python -m engine.plots riverwood` writes tested house sites, how far the street buildings could move, a log bank and horse paths for S4. Run it after `engine.movement`. The sheet checker uses the same rules on every footprint in S4's `buildings:` list. It also fails steep yards, walls under 4 m apart, and cards whose door side or flood level disagrees with the drawing.
+- `python -m engine.infill riverwood` stands S4's buildings on the ground and reruns the walks, tight spots and sun round them. It writes `infill.json`. Run it after every change to S4's drawing.
+- `python -m engine.bounds riverwood` writes the shortest walls that would close the village, what the game's gate lines stop, and fence lengths for S5. Run it after `engine.infill`. The sheet checker tests every line in S5's `boundaries:` list: no line may cross a strip or a used path without an opening, or run through a building, and its timber must match its length.
 - `python -m engine.atlas riverwood --check` tests the drafted sheets.
+
+**Keep-clear strips and cards.** On a sheet with `keep_clear`, the check fails a strip that crosses water, rock or a building, or that misses a meeting point (`P`) or tight spot (`T`) by more than 6 m. Each of those points, and each building in `movement.json`, needs one item with `shows: P1` or `shows: Sven's house`.
 
 ## How to write an item
 

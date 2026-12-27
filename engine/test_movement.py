@@ -34,6 +34,47 @@ class Movement(unittest.TestCase):
         self.assertEqual(over["length_m"], 8)
         self.assertGreater(over["on_deck_m"], 0)
 
+    def test_a_path_leaves_a_steep_bank_for_level_ground_beside_it(self):
+        g = ground(np.zeros((9, 30)))
+        g.slope[:5] = 39
+        cost, back = g.reach([0], FOOT)
+        nodes = g.path(back[0], 29)
+        self.assertGreater((g.slope.ravel()[nodes] == 0).sum(), 15)
+
+    def test_width_counts_the_open_cells_across_a_way(self):
+        g = ground(np.zeros((9, 20)))
+        g.free[:3] = g.free[6:] = False  # Three open rows of 1 m.
+        room = m.widths(g, 30)
+        self.assertEqual(room[4, 10], 3)
+        self.assertEqual(room[4, 0], 3)  # The edge of the map is not a wall.
+        self.assertEqual(room[0].max(), 0)
+
+    def test_the_widest_way_finds_the_neck_it_cannot_avoid(self):
+        g = ground(np.zeros((21, 40)))
+        g.free[:, 20] = False
+        g.free[9:12, 20] = True  # A gap of 3 m
+        g.free[2, 20] = True  # and one of 1 m.
+        got = m.widest_way(g, m.widths(g, 30), 10 * 40 + 2, 10 * 40 + 37)
+        self.assertEqual(got["clear_width_m"], 3)
+        self.assertLess(abs(got["at_m"][0] - 20), 2)
+        g.free[:, 20] = False
+        self.assertIsNone(m.widest_way(g, m.widths(g, 30), 10 * 40 + 2, 10 * 40 + 37))
+
+    def test_a_wide_patch_further_on_does_not_hide_a_neck(self):
+        g = ground(np.zeros((21, 40)))
+        g.free[:, 19:21] = False
+        g.free[10, 19:21] = True  # A neck 1 m wide and 2 m long, open ground on both sides
+        cfg = dict(meet_m=3, pinch_apart_m=25, clear_pct=30, ends_m=8)
+        route = dict(start="A", end="B", kind="carts", passes_a_day=2, line_m=[[0, -10, 0], [39, -10, 0]])
+        got = m.tight_spots(g, [route], cfg)
+        self.assertAlmostEqual(got[0]["clear_width_m"], 1, delta=0.3)
+        self.assertLess(abs(got[0]["at_m"][0] - 19.5), 2)
+        kept = m.tight_spots(g, [route], cfg, named=[[36, -10]])  # Named first, at its own width, then anything narrower
+        self.assertEqual(kept[0]["at_m"], [36, -10])
+        g.free[:] = True  # In the open, a line beside one edge is not at a neck.
+        g.free[:10] = False
+        self.assertGreater(m.tight_spots(g, [route], cfg)[0]["clear_width_m"], 9)
+
     def test_no_path_up_ground_that_is_too_steep(self):
         z = np.zeros((3, 6))
         z[:, 3:] = 5
@@ -67,10 +108,22 @@ class Movement(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.arms(ground(np.zeros((12, 12)), wet), [-1, 12, -12, 1], dict(marker=[5, -3]))
 
+    def test_the_bridge_floods_with_its_lowest_ramp_not_the_river_below(self):
+        g = ground(np.full((6, 6), 1.0))
+        g.flood[:] = 1
+        g.deck[2] = True
+        g.z[2] = [3.2, 5, 6, 6, 5, 4]
+        g.tree = m.cKDTree(g.xy.reshape(-1, 2))
+        marks = [dict(name="Stone bridge", at_m=[3, -2]), dict(name="Inn", at_m=[3, -5])]
+        route = dict(id="R1", start="A", end="Inn", passes_a_day=2, line_m=[[0, -5, 1], [5, -5, 1]])
+        got = m.at_buildings(g, [route], marks, dict(beside_m=1, bridge_north_of_m=-4))
+        self.assertEqual(got["Stone bridge"]["ground_floods_at_m"], 4)
+        self.assertEqual(got["Inn"], dict(at_m=[3, -5], comes_here=["R1"], walks_past=[], passes_a_day=2, ground_floods_at_m=1))
+
     def test_a_meeting_point_needs_three_kinds_of_traffic(self):
         g = ground(np.zeros((40, 40)))
         g.slope[:] = 0
-        cfg = dict(meet_m=3, pinch_apart_m=25, clear_pct=30)
+        cfg = dict(meet_m=3, pinch_apart_m=25, clear_pct=30, bridge_width_m=4.5, walkway_width_m=2)
         line = lambda a, b, k: dict(kind=k, passes_a_day=2, line_m=[[*a, 0], [*b, 0]])
         two = [line((0, -20), (39, -20), "carts"), line((20, 0), (20, -39), "water")]
         self.assertEqual(m.pinches(g, two, cfg), [])
@@ -78,6 +131,9 @@ class Movement(unittest.TestCase):
         got = m.pinches(g, three, cfg)
         self.assertEqual(len(got), 1)
         self.assertLess(np.hypot(got[0]["at_m"][0] - 20, got[0]["at_m"][1] + 20), 6)
+        self.assertEqual(m.pinches(g, three, cfg, edges=[got[0]["at_m"]]), [])  # The edge of the map is not a meeting point.
+        kept = m.pinches(g, three, cfg, named=[[35, -20]])  # A named place stays first, and a busier one is added after it.
+        self.assertEqual([q["at_m"] for q in kept], [[35, -20]] + ([got[0]["at_m"]] if np.hypot(got[0]["at_m"][0] - 35, got[0]["at_m"][1] + 20) >= 25 else []))
 
 
 if __name__ == "__main__":

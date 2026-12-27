@@ -96,7 +96,11 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 ## S5 · Boundaries and gates
 
-RW-GAME-016 and [crossing](../crossing.md). **Nobody has yet asked what needs protecting, or from what.** Sheets S1 to S4 should answer that first.
+RW-GAME-016 and [crossing](../crossing.md). **What the game says (25 December 2026):** the villagers call Riverwood defenseless and a Whiterun guard says it has no wall (RW-LORE-007). When soldiers come, they stand outside the south gate (RW-GAME-023). The animals are one cow, three chickens and a dog, and the nearest placed wolves and bandits are over 400 m off (RW-GAME-024).
+
+**What the land says:** really closing the valley takes about 180 m of wall, or 375 m when the river freezes. The three gate lines can be walked round (RW-REC-046).
+
+**Still missing:** how real villages of this size marked their edge, kept animals in and out of crops, watched for trouble and fought fire. Codex has been asked.
 
 ## Who checked what
 

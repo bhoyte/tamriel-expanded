@@ -1,0 +1,864 @@
+# Riverwood Atlas · Sheet S3 — Movement (Draft, Revised)
+# Drafted by gemini (draftsman). Checked by engine/atlas.py --check.
+# Every building (8), meeting point (P1–P8), tight spot (T1–T6), route (R1–R18)
+# and keep-clear strip (KC-1–KC-6) has its own card.
+# Keep-clear path_m lines are thinned directly from movement.json line_m on walkable ground.
+# Dec–Feb is quiet for the saw (0 shifts); March runs 16 of 40 annual saw shifts.
+
+sheet: S3
+title: Movement
+status: drafted
+items:
+- id: S3-bldg-inn
+  shows: Sleeping Giant Inn
+  name: Sleeping Giant Inn
+  job: Guest and rider destination anchoring the bridge/street fork
+  why: High dry bench beside P5 (8.3 m clear). Four routes arrive (R1, R9, R10, R19) and two pass (R8, R18), totalling
+    54 passes/day, of which 20 are visitors' horses walked to the river and back. Ground stays dry past +4 m; water trips 5.9 min marker / 3.0 min near bank / 9.1 min upstream.
+  basis: calculated
+  game_ref: 0002D763
+  at_m: [783.02, -1460.24]
+  sources: [RW-GAME-018, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep P5 open and place guest horse ties off the main street.
+- id: S3-bldg-trader
+  shows: Riverwood Trader
+  name: Riverwood Trader
+  job: Busy village doorway for pack loads, boards and bucket passers
+  why: Three routes arrive (R2, R8, R12) and four walk past (R6, R7, R10, R18) — 40 passes/day total, right beside
+    P1 (16.6 m) and T4 (2.8 m). Ground floods at +4 m; water trips 5.5 min marker / 2.8 min near bank / 6.8 min
+    upstream.
+  basis: calculated
+  game_ref: 00012DF6
+  at_m: [727.66, -1505.0]
+  sources: [RW-GAME-018, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Reserve a 4-animal pack-string apron clear of P1 and T4.
+- id: S3-bldg-alvor
+  shows: Alvor's house and forge
+  name: Alvor's house and forge
+  job: Roadside smithy nearest the river arm and fastest water walk
+  why: One route arrives (R3) and one passes (R16, charcoal and iron) for 8 passes/day total. Lowest ground floods
+    at +2 m; water trips 4.5 min marker / 1.9 min near bank / 6.0 min upstream.
+  basis: calculated
+  game_ref: 00018FE2
+  at_m: [689.14, -1467.84]
+  sources: [RW-GAME-018, RW-LORE-001, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep forge quench and slag out of the downstream wash bank and off R3.
+- id: S3-bldg-gerdur
+  shows: Gerdur's house
+  name: Gerdur's house
+  job: Upper-bench mill owner's house fed by firewood/hay and mill walks
+  why: Three routes arrive (R4, R13, R17) and none walk past, totalling 14 passes/day. Ground stays dry past +4
+    m; water trips 8.0 min marker / 5.3 min near bank / 8.0 min upstream.
+  basis: calculated
+  game_ref: 00034EC1
+  at_m: [773.18, -1562.28]
+  sources: [RW-GAME-018, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep rear garden/yard fencing clear of R13 and R17 access.
+- id: S3-bldg-sven
+  shows: Sven's house
+  name: Sven's house
+  job: Street-edge worker home beside both the south route and mill walkway
+  why: Two routes arrive (R5, R14) and four walk past (R10, R12, R13, R18), totalling 26 passes/day. Ground floods
+    at +4 m; water trips 6.5 min marker / 3.8 min near bank / 4.6 min upstream.
+  basis: calculated
+  game_ref: 0001C5AA
+  at_m: [685.98, -1527.69]
+  sources: [RW-GAME-018, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Do not let KC-6 or new sheds encroach on Sven's doorway or yard.
+- id: S3-bldg-faendal
+  shows: Faendal's house
+  name: Faendal's house
+  job: Highest back-slope home with the longest walk to the island marker
+  why: Two routes arrive (R6, R15) and none walk past (6 passes/day). Ground stays dry past +4 m; water trips 8.9
+    min marker / 6.1 min near bank / 6.1 min upstream.
+  basis: calculated
+  game_ref: 00019053
+  at_m: [710.07, -1587.65]
+  sources: [RW-GAME-018, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep R15 usable as a foot path past T1 and plan new homes closer to water.
+- id: S3-bldg-sawmill
+  shows: Sawmill
+  name: Sawmill
+  job: Island timber works where logs arrive and sawn boards depart
+  why: Five routes converge here (R11–R15, 16 passes/day, none passing beyond). Lowest ground floods at +2 m. Whole
+    green logs (174–261 kg) are better floated from the upstream bank (RW-REC-043) while boards leave along R12.
+  basis: calculated
+  game_ref: 0004F743
+  at_m: [632.54, -1453.96]
+  sources: [RW-GAME-003, RW-REC-043, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep the south walkway head clear for R12 boards and stage logs upstream of the wheel.
+- id: S3-bldg-bridge
+  shows: Stone bridge
+  name: Stone bridge
+  job: Three-arched northern crossing linking Riverwood to Whiterun valley
+  why: Carries R8 pack strings, R9 northern guests and R18 outside workers (20 passes/day). Game deck is 4.4 m wide
+    (4.5 m trial deck width). The arches stand clear of the river, but the lowest part of the
+    ramps goes under at +4 m.
+  basis: calculated
+  game_ref: 00022469
+  at_m: [796.77, -1296.64]
+  sources: [RW-GAME-015, RW-HIST-062, RW-REC-034, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S5 decides whether any control or gate is justified at the bridge neck.
+- id: S3-P1
+  shows: P1
+  name: P1 · Near Riverwood Trader (14 m)
+  job: Wide crossroads beside the Trader (5 traffic kinds, 38 passes/day)
+  why: 5 traffic kinds (guests and horses, outside workers, pack animals, water for homes, water for horses) total
+    38 passes/day across 16.6 m clear width at 3.6 m elevation. It was 68 before visitors' horses went to the river. Widest busy spot in the central core at 16.6 m clear
+    on open ground before S4 infill. Keep a pack-unloading turnout clear of daily water hauling.
+  basis: calculated
+  at_m: [725.6, -1491.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P2
+  shows: P2
+  name: P2 · Near South gate (30 m)
+  job: South approach convergence east of the rock pinch (5 kinds, 20/day)
+  why: 5 traffic kinds (charcoal and iron, firewood and hay, guests and horses, logs, if carried, outside workers)
+    total 20 passes/day across 13.0 m clear width at 3.0 m elevation. At 13.0 m clear width, P2 offers passing space
+    once traffic clears T6 and T2 to the west.
+  basis: calculated
+  at_m: [622.9, -1540.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P3
+  shows: P3
+  name: P3 · Near South gate (78 m)
+  job: Narrower south-road shelf between rock outcrops (5 kinds, 20/day)
+  why: 5 traffic kinds (charcoal and iron, firewood and hay, guests and horses, logs, if carried, outside workers)
+    total 20 passes/day across 7.1 m clear width at 3.1 m elevation. Only 7.1 m clear width here — wide enough for
+    cautious passing on foot or pack animals, not for two wagons side by side.
+  basis: calculated
+  at_m: [572.3, -1542.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P4
+  shows: P4
+  name: P4 · Near South gate (55 m)
+  job: Mid-corridor widening on the south road (5 kinds, 20/day)
+  why: 5 traffic kinds (charcoal and iron, firewood and hay, guests and horses, logs, if carried, outside workers)
+    total 20 passes/day across 15.5 m clear width at 2.9 m elevation. Opens to 15.5 m clear width, making a natural
+    pull-off/passing pocket east of T2 and P3.
+  basis: calculated
+  at_m: [597.6, -1546.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P5
+  shows: P5
+  name: P5 · Near Sleeping Giant Inn (12 m)
+  job: Busiest spot in the village, the Inn fork (5 kinds, 54 passes/day)
+  why: 5 traffic kinds (guests and horses, horses led to water, outside workers, pack animals, water for homes) total
+    54 passes/day across
+    8.3 m clear width at 5.8 m elevation. Only 8.3 m clear width where bridge traffic (R8, R9, R18) turns onto the
+    main street and meets Inn water hauling (R1) and visitors' horses going to drink (R19, 20 passes/day).
+  basis: calculated
+  at_m: [772.3, -1454.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P6
+  shows: P6
+  name: P6 · Near South gate (21 m)
+  job: South-gate bench entry (4 kinds, 20 passes/day)
+  why: 4 traffic kinds (firewood and hay, guests and horses, mill workers, outside workers) total 20 passes/day
+    across 15.5 m clear width at 3.5 m elevation. Opens to 15.5 m clear just inside T3 (2.8 m). Marks where KC-5
+    transitions into the village street spine (KC-1).
+  basis: calculated
+  at_m: [657.6, -1542.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P7
+  shows: P7
+  name: P7 · Near Riverwood Trader (28 m)
+  job: Trader-side water convergence (3 kinds, 18 passes/day)
+  why: 3 traffic kinds (mill workers, water for homes, water for horses) total 18 passes/day across 12.3 m clear
+    width at 7.0 m elevation. At 12.3 m clear width, P7 gathers home and trough water (R6, R7) plus
+    Gerdur's mill walk (R13) just south of T4.
+  basis: calculated
+  at_m: [732.3, -1532.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-P8
+  shows: P8
+  name: P8 · Near Stone bridge (57 m)
+  job: Stone bridge northern ramp deck (3 kinds, 20 passes/day)
+  why: 3 traffic kinds (guests and horses, outside workers, pack animals) total 20 passes/day across 4.5 m clear
+    width at 4.0 m elevation (on deck). On-deck crossing at 4.5 m clear width between parapets (bridge deck 4.5
+    m trial, 4.4 m game). Wide enough for one pack string or careful passing, not turning.
+  basis: calculated
+  at_m: [770.9, -1246.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Hold inside its keep-clear strip when S4 places new homes and fences.
+- id: S3-T1
+  shows: T1
+  name: T1 · 0.0 m clear near Faendal's house (30 m)
+  job: Steep side-slope pinch on Faendal's mill foot path (0.0 m at 30% rule)
+  why: 'Kinds: mill workers (4 passes/day). Reads 0.0 m clear because ground beside R15 exceeds the 30% side-slope
+    threshold. Walkable on foot (4 passes/day, 1 person) but unsuitable for carts, pack loads or heavy carries.
+    Heights are 1.33 m apart, so widths carry roughly ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [682.3, -1576.2]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-T2
+  shows: T2
+  name: T2 · 2.8 m clear near South gate (106 m)
+  job: Real south-road neck between rock and steep bank (2.8 m on route)
+  why: 'Kinds: charcoal and iron, firewood and hay, guests and horses, logs, if carried, outside workers (20 passes/day).
+    Unavoidable pinch entering Riverwood from the south: near (545.6, -1546.1) the widest way in drops to ~2.5 m
+    at 30% slope (range 1.3 m at 25% to 4.0 m at 35%). All 5 south-road traffic kinds (20/day) squeeze through here.
+    Heights are 1.33 m apart, so widths carry roughly ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [544.6, -1546.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-T3
+  shows: T3
+  name: T3 · 2.8 m clear near South gate (20 m)
+  job: Narrow bench pinch just outside the south gate (2.8 m clear)
+  why: 'Kinds: firewood and hay, guests and horses, outside workers (16 passes/day). Squeezes R10, R17 and R18 (16
+    passes/day) down to 2.8 m clear width 20 m from the south gate before widening into P6 (15.5 m). Heights are
+    1.33 m apart, so widths carry roughly ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [648.1, -1543.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-T4
+  shows: T4
+  name: T4 · 2.8 m clear near Riverwood Trader (12 m)
+  job: Busy water pinch beside the Riverwood Trader (2.8 m clear, 14 passes/day)
+  why: 'Kinds: water for homes, water for horses (14 passes/day). Only 2.8 m wide 12 m from the Trader, carrying
+    the trough buckets (R7, 12/day) and Faendal''s water walk (R6). It was 44 a day when every horse drank from
+    the trough, which is why visitors'' horses now go to the river. Heights are 1.33 m apart, so widths
+    carry roughly ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [726.7, -1516.6]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-T5
+  shows: T5
+  name: T5 · 3.3 m clear near Alvor's house and forge (31 m)
+  job: High-traffic water bend near Alvor's forge (3.3 m clear, 32 passes/day)
+  why: 'Kinds: water for homes, water for horses (32 passes/day). Where home drinking-water routes (R1, R2, R4,
+    R5, R6) and horse-trough hauling (R7) funnel together 31 m from Alvor''s toward the east timber walkway. Heights
+    are 1.33 m apart, so widths carry roughly ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [719.6, -1462.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-T6
+  shows: T6
+  name: T6 · 5.8 m clear near South gate (43 m)
+  job: Secondary south-corridor squeeze east of P4 (5.8 m clear)
+  why: 'Kinds: charcoal and iron, firewood and hay, guests and horses, logs, if carried, outside workers (20 passes/day).
+    All 5 south-road kinds (20 passes/day) narrow to 5.8 m clear width 43 m from the south gate — comfortable for
+    single-file pack animals, tight for oncoming loaded carts. Heights are 1.33 m apart, so widths carry roughly
+    ±1.3 m uncertainty.'
+  basis: calculated
+  at_m: [612.3, -1547.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Flag for S4 clearance and keep free of fences, firewood stacks or new plots.
+- id: S3-R1
+  shows: R1
+  name: R1 · Sleeping Giant Inn → Bucket marker
+  job: water for homes (20 L buckets) — 4.0 passes/day
+  why: 160 m long, 2.3 m climb, 29% steepest along, 35% steepest side slope, 61 m on deck, narrowest 4.7 m at [721.1,
+    -1461.6], cuts at +1 m. Leaves the Inn's high bench, crosses T5 (3.3 m) and the east walkway to draw drinking
+    water on the far island arm (5.9 min round trip).
+  basis: calculated
+  at_m: [705.6, -1447.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R2
+  shows: R2
+  name: R2 · Riverwood Trader → Bucket marker
+  job: water for homes (20 L buckets) — 4.0 passes/day
+  why: 148 m long, 2.0 m climb, 25% steepest along, 35% steepest side slope, 63 m on deck, narrowest 17.2 m at [720.3,
+    -1463.5], cuts at +1 m. Shortest walk from the central bench after Alvor's (5.5 min round trip), crossing 63
+    m of deck to the far island arm.
+  basis: calculated
+  at_m: [698.9, -1439.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R3
+  shows: R3
+  name: R3 · Alvor's house and forge → Bucket marker
+  job: water for homes (20 L buckets) — 6.0 passes/day
+  why: 120 m long, 2.7 m climb, 27% steepest along, 35% steepest side slope, 57 m on deck, narrowest 9.5 m at [712.0,
+    -1457.8], cuts at +1 m. Fastest drinking-water walk of any home (4.5 min round trip), though still dipping under
+    at +1 m rise.
+  basis: calculated
+  at_m: [693.6, -1428.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R4
+  shows: R4
+  name: R4 · Gerdur's house → Bucket marker
+  job: water for homes (20 L buckets) — 6.0 passes/day
+  why: 222 m long, 2.3 m climb, 29% steepest along, 35% steepest side slope, 63 m on deck, narrowest 4.0 m at [719.8,
+    -1463.0], cuts at +1 m. Long upper-bench carry (8.0 min round trip) passing through T5 (3.3 m) and across 63
+    m of timber deck.
+  basis: calculated
+  at_m: [725.6, -1471.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R5
+  shows: R5
+  name: R5 · Sven's house → Bucket marker
+  job: water for homes (20 L buckets) — 4.0 passes/day
+  why: 178 m long, 3.8 m climb, 29% steepest along, 35% steepest side slope, 64 m on deck, narrowest 4.0 m at [719.7,
+    -1462.9], cuts at +1 m. Crosses the village bench and east walkway (6.5 min round trip, 3.8 m climb) rather
+    than use the nearer mill arm, which passes the forge.
+  basis: calculated
+  at_m: [709.6, -1451.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R6
+  shows: R6
+  name: R6 · Faendal's house → Bucket marker
+  job: water for homes (20 L buckets) — 2.0 passes/day
+  why: 249 m long, 2.7 m climb, 29% steepest along, 35% steepest side slope, 62 m on deck, narrowest 2.8 m at [726.7,
+    -1516.6], cuts at +1 m. Longest drinking-water walk in the village (8.9 min round trip), squeezing through T4
+    (2.8 m) and T5 (3.3 m).
+  basis: calculated
+  at_m: [726.9, -1483.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R7
+  shows: R7
+  name: R7 · Bucket marker → Horse trough
+  job: water for the village's two horses (20 L buckets) — 12 passes/day
+  why: 202 m long, 9.9 m climb, 25% steepest along, 35% steepest side slope, 64 m on deck, narrowest 3.0 m at [726.3,
+    -1516.2], cuts at +1 m. Carries ~120 L/day (6 buckets, 12 passes/day) up a 9.9 m climb from the island marker
+    to the village trough, the chore the game's own markers show. Visitors' horses use R19 instead.
+  basis: calculated
+  at_m: [720.3, -1463.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R8
+  shows: R8
+  name: R8 · Far side of the bridge → Riverwood Trader
+  job: pack animals (groups of 4) — 8 passes/day
+  why: 353 m long, 8.5 m climb, 14% steepest along, 18% steepest side slope, 226 m on deck, narrowest 7.3 m at [775.6,
+    -1436.1], cuts at +4 m. Main northern lifeline carrying 4-animal pack strings (91 loads Apr–Nov at 44 ppl; 98
+    at 54) over the stone bridge ramp (P8) to the Trader.
+  basis: calculated
+  at_m: [822.9, -1368.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R9
+  shows: R9
+  name: R9 · Far side of the bridge → Sleeping Giant Inn
+  job: guests and horses (on foot or mounted) — 10 passes/day
+  why: 283 m long, 7.0 m climb, 11% steepest along, 11% steepest side slope, 221 m on deck, narrowest 7.0 m at [775.4,
+    -1436.3], cuts at +4 m. Primary northern traveller arrival staying on bridge deck/ramps for 221 m; dry through
+    +3 m and cut only at +4 m.
+  basis: calculated
+  at_m: [822.9, -1342.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R10
+  shows: R10
+  name: R10 · South road → Sleeping Giant Inn
+  job: guests and horses (on foot or mounted) — 10 passes/day
+  why: 286 m long, 6.8 m climb, 12% steepest along, 21% steepest side slope, 0 m on deck, narrowest 2.8 m at [544.6,
+    -1546.1], cuts at +3 m. Main southern traveller arrival squeezing through the real south neck T2 (2.8 m on route;
+    ~2.5 m unavoidable) before joining the village spine.
+  basis: calculated
+  at_m: [665.6, -1544.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R11
+  shows: R11
+  name: R11 · South road → Sawmill
+  job: logs, if carried (one log) — 2 passes/day
+  why: 204 m long, 3.4 m climb, 12% steepest along, 21% steepest side slope, 44 m on deck, narrowest 2.8 m at [544.6,
+    -1546.1], cuts at +3 m. Hypothetical carried-log route. At 174–261 kg per green log, two people cannot carry
+    it over a 2 m walkway — floating from the upstream bank is the trial alternative (RW-REC-043).
+  basis: calculated
+  at_m: [629.6, -1535.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R12
+  shows: R12
+  name: R12 · Sawmill → Riverwood Trader
+  job: boards (by hand or handcart) — 2 passes/day
+  why: 159 m long, 3.6 m climb, 12% steepest along, 18% steepest side slope, 32 m on deck, narrowest 7.8 m at [679.3,
+    -1520.5], cuts at +4 m. Actual board exit route using the south timber walkway (32 m on deck, 12% max). Cut
+    only at +4 m, keeping lumber drier than water hauling.
+  basis: calculated
+  at_m: [657.6, -1514.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R13
+  shows: R13
+  name: R13 · Gerdur's house → Sawmill
+  job: mill workers (none) — 4 passes/day
+  why: 222 m long, 3.1 m climb, 15% steepest along, 17% steepest side slope, 31 m on deck, narrowest 8.3 m at [735.0,
+    -1535.5], cuts at +4 m. Gerdur's daily walk to the mill across the village bench and south walkway, passing
+    P7 and Sven's house.
+  basis: calculated
+  at_m: [682.9, -1536.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R14
+  shows: R14
+  name: R14 · Sven's house → Sawmill
+  job: mill workers (none) — 4 passes/day
+  why: 110 m long, 2.4 m climb, 7% steepest along, 20% steepest side slope, 31 m on deck, narrowest 11.3 m at [668.8,
+    -1520.8], cuts at +4 m. Shortest and gentlest mill-worker commute (110 m, 7% steepest grade) over the south
+    walkway.
+  basis: calculated
+  at_m: [637.6, -1495.5]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R15
+  shows: R15
+  name: R15 · Faendal's house → Sawmill
+  job: mill workers (none) — 4 passes/day
+  why: 183 m long, 2.4 m climb, 22% steepest along, 34% steepest side slope, 45 m on deck, narrowest 0.0 m at [684.2,
+    -1578.0], cuts at +3 m. Steepest worker foot path (22% along, 34% side slope at T1 — 0.0 m clear under the 30%
+    rule). Walkable on foot, not for loads.
+  basis: calculated
+  at_m: [654.9, -1526.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R16
+  shows: R16
+  name: R16 · South road → Forge hearth
+  job: charcoal and iron (handcart or pack) — 2 passes/day
+  why: 186 m long, 3.4 m climb, 12% steepest along, 21% steepest side slope, 3 m on deck, narrowest 2.8 m at [544.6,
+    -1546.1], cuts at +3 m. Brings charcoal and iron from the south road to Alvor's hearth, squeezing through T2
+    (2.8 m) and cutting at +3 m.
+  basis: calculated
+  at_m: [620.3, -1544.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R17
+  shows: R17
+  name: R17 · South road → Gerdur's house
+  job: firewood and hay (handcart or pack) — 4 passes/day
+  why: 254 m long, 7.1 m climb, 15% steepest along, 21% steepest side slope, 0 m on deck, narrowest 2.8 m at [544.6,
+    -1546.1], cuts at +3 m. Brings firewood and hay from the south road up 7.1 m to Gerdur's upper bench through
+    T2 and T3 (2.8 m).
+  basis: calculated
+  at_m: [660.3, -1546.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R18
+  shows: R18
+  name: R18 · Far side of the bridge → South road
+  job: outside workers (own tools) — 2 passes/day
+  why: 568 m long, 12.5 m climb, 17% steepest along, 21% steepest side slope, 219 m on deck, narrowest 2.8 m at
+    [648.2, -1543.5], cuts at +3 m. Longest village route (568 m, 12.5 m climb) linking northern outside farm work
+    over the bridge through the village to the south road.
+  basis: calculated
+  at_m: [768.3, -1460.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Preserve on S4 or supersede explicitly once new homes change trip origins.
+- id: S3-R19
+  shows: R19
+  name: R19 · Sleeping Giant Inn → Horse bank
+  job: horses led to water (led by hand) — 20 passes/day
+  why: 74 m long, 1.4 m climb, 19% steepest along, 36% steepest side slope, 0 m on deck, narrowest 3.2 m at [728.2,
+    -1452.7], cuts at +2 m. Up to 5 visiting horses walk to the village arm and back twice a day, a trial count. Only
+    about 2 m of the way is steeper than 30%, so a small cut should be enough. The bank is on the village arm, not the
+    drinking-water marker's.
+  basis: calculated
+  at_m: [741.6, -1462.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json, pipeline/cities/riverwood/atlas/data/plots.json]
+  next: S4 cuts the short steep part of the bank and keeps yards and fences off this path.
+- id: S3-KC-1
+  shows: KC-1
+  name: KC-1 · Main village street spine
+  job: Protected corridor (8–12 m clear (protect P5 at 8.3 m)) derived from R10 (P6 to P5)
+  why: 'Follows R10 on dry ground from the south gate (P6) past the Trader (P1) to the Inn (P5). S4 must not pinch
+    this spine when placing new homes. Protects: R10 guests, R18 outside workers, R8 pack strings, P6 (20/d), P1 (38/d), P5 (54/d). Verified 0% water, 0% rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [709.6, -1502.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-KC-2
+  shows: KC-2
+  name: KC-2 · Bridge ramp and Inn fork approach
+  job: Protected corridor (4.5 m bridge deck; 6.7 m+ neck near (800, -1400)) derived from R8
+  why: 'Follows R8 directly down the stone bridge ramp (P8) instead of cutting the riverbank corner, staying 100%
+    off water and rock. Protects: R8 pack strings, R9 northern guests, R18 outside workers, P8 (4.5 m), P5 (8.3
+    m), P1 (16.6 m). Verified 0% water, 0% rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [821.6, -1370.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-KC-3
+  shows: KC-3
+  name: KC-3 · Drinking-water and horse-trough corridor
+  job: Protected corridor (3–4 m clear (protect T5 at 3.3 m and T4 at 2.8 m)) derived from R7
+  why: 'Follows R7 from the island bucket marker (000AAA10) over the east timber walkway past Alvor''s and the Trader
+    to the horse trough (000AAA11). Protects: All home water trips across the east walkway, R7 horse trough haul (12/d), T5 (32/d), P1 (38/d), T4
+    (14/d), P7 (18/d). Verified 0% water, 0% rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [721.6, -1464.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-KC-4
+  shows: KC-4
+  name: KC-4 · Sawmill board exit via south walkway
+  job: Protected corridor (2 m walkway deck; 4 m+ clear bench approaches) derived from R12
+  why: 'Follows R12 over the south timber walkway to the Trader. Keeps board exits separate from upstream log rolling
+    (R11) and downstream washing/livestock watering (nearest bank at [713.6, -1444.8]). Protects: 100% of R12 sawn-board
+    exit (159 m, 32 m on deck, 12% max, floods +4 m). Verified 0% water, 0% rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [657.6, -1514.1]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-KC-5
+  shows: KC-5
+  name: KC-5 · South gorge approach and neck
+  job: 'Protected corridor (Hold open: T2 neck is ~2.5 m (1.3–4.0 m) at 25%–35%) derived from R10 (south road to
+    P6)'
+  why: 'Follows R10 on the real south approach line avoiding rock and steep side slopes. Any fence, shed or woodpile
+    here blocks the tightest way into Riverwood. Protects: R10, R11, R16, R17, R18 entering from the south road:
+    T2 (2.8 m), P3 (7.1 m), P4 (15.5 m), T6 (5.8 m), P2 (13.0 m), T3 (2.8 m), P6 (15.5 m). Verified 0% water, 0%
+    rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [600.3, -1548.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-KC-6
+  shows: KC-6
+  name: KC-6 · Faendal's back-bench sawmill path
+  job: Protected corridor (2.5–3 m foot path (T1 reads 0.0 m at 30% side slope)) derived from R15
+  why: 'Follows R15 cleanly around Sven''s house and rock outcrops so S4 rear plots never wall off the upper bench
+    from the mill. Protects: R15 mill workers from Faendal''s house past T1 (30 m from Faendal''s) to P6 and the
+    south walkway. Verified 0% water, 0% rock and 0% building on walkable.png.'
+  basis: design
+  at_m: [653.6, -1524.8]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 must keep parcels, sheds and fences outside this strip.
+- id: S3-water-marker
+  name: Island bucket-fill marker (drinking water)
+  job: Game drinking-water draw point on the far arm of the mill island (000AAA10)
+  why: The island splits the river. Forge hearth, waterwheel and nearest village bank share the village arm, while
+    the bucket marker sits on the other arm — avoiding forge/mill runoff, though still untreated. Round trips take
+    4.5 to 8.9 minutes before any queue, crossing 57 to 64 m of walkway; floods at +1 m.
+  basis: calculated
+  at_m: [667.5, -1381.2]
+  sources: [RW-GAME-009, RW-GAME-022, RW-HIST-008, RW-HIST-016, RW-HIST-078, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 keeps KC-3 clear and notes flood-time water access.
+- id: S3-water-near-bank
+  name: Downstream village bank (washing & stock)
+  job: Closest walkable bank on the village arm for washing and watering livestock
+  why: Round trips take 1.9 to 6.1 minutes (floods at +2 m except Faendal's path at +1 m). Downstream of the forge
+    and mill, so use it for washing and animals — keeping it separate from upstream log rolling (R11) and far-arm
+    drinking water (000AAA10).
+  basis: calculated
+  at_m: [713.6, -1444.8]
+  sources: [RW-HIST-078, RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 leaves a gentle bank strip clear of buildings and manure dumps.
+- id: S3-water-upstream
+  name: Upstream village bank (alternative draw)
+  job: Candidate drinking-water spot beside the south road, upstream of forge and mill
+  why: Avoids the island walkway but is no quicker than the island marker (4.6 to 9.1 minutes round trip), sits
+    beside the busy south road corridor, and still goes under at a +1 m rise.
+  basis: calculated
+  at_m: [580.3, -1527.5]
+  sources: [RW-REC-042, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Compare with a protected hillside spring if flood resilience is required.
+- id: S3-water-horses
+  name: A working trough & a river path for guests' horses
+  job: The village's 2 horses drink at the trough (000AAA11). Up to 5 visiting horses are led to the river
+  why: At 60 L per horse, the village pair needs 6 buckets a day (12 passes on R7, 9.9 m climb), the chore the game's
+    fill and pour markers show. Doing the same for guests' horses would take 21 buckets and put 44 passes a day through
+    the 2.8 m gap at T4. When ice closes the bank, 2 village horses and about 1 visitor need roughly 9 buckets.
+  basis: calculated
+  at_m: [746.9, -1543.5]
+  sources: [RW-GAME-009, RW-GAME-022, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 places the stables, keeps the trough reachable and cuts the short steep part of the bank.
+- id: S3-open-flood-water
+  name: Flood-time drinking water
+  job: Flags the gap when a +1 m rise covers both drinking-water spots
+  why: Both the island bucket marker and the upstream village bank flood at +1 m, and the nearest village bank floods
+    at +2 m. S1 open-channel storm peaks reach 0.86 to 2.23 m before any ice or log jam.
+  basis: open
+  at_m: [667.5, -1381.2]
+  sources: [RW-REC-042, cities/riverwood/atlas/landfacts.md, pipeline/cities/riverwood/atlas/data/movement.json]
+  question: Where do villagers and horses draw water when a +1 m to +2 m river rise submerges the island marker,
+    upstream bank, and nearest bank?
+  next: Decide whether high-water dipping steps, stored cisterns, or a hillside spring cover floods.
+- id: S3-log-float
+  name: Floating logs from upstream bank
+  job: Moves 174–261 kg green sawlogs into the mill arm without crossing narrow walkways
+  why: Each 3.6 m sawlog weighs 174–261 kg (58 logs/yr at 44 ppl, 68 at 54; ~1.4/shift over 40 shifts). Two people
+    cannot safely carry that over a 2 m walkway. Rolling logs into spring high water from the upstream village bank
+    separates heavy timber staging from downstream washing/watering and matches Garland Mill practice.
+  basis: calculated
+  at_m: [632.54, -1453.96]
+  sources: [RW-GAME-003, RW-HIST-079, RW-REC-043, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 preserves a log-roll bank and stacking apron upstream of the waterwheel.
+- id: S3-mill-walkways
+  name: Game timber walkways to the island
+  job: Two narrow timber walkways (2 m trial width) linking the village bench to the island
+  why: Game data places walkway and stair references crossing the mill arm east of the waterwheel and near the south
+    gate. They serve foot traffic, water buckets, mill workers and board exits (R12).
+  basis: game
+  at_m: [656.0, -1490.0]
+  sources: [RW-GAME-008]
+  next: S4 keeps both walkway heads unobstructed by plots or firewood piles.
+- id: S3-open-woods-bridge
+  name: Which working woods need the bridge?
+  job: Flags unverified river crossings between the 85.7 ha working forest and the village
+  why: Straight-line directions place 22.5 ha north, 17.4 ha south, 15.1 ha south-west and 13.1 ha north-west (959
+    m median distance). Because the raw survey shows no water on the falls, crossing counts remain open.
+  basis: open
+  at_m: [796.77, -1296.64]
+  sources: [pipeline/cities/riverwood/atlas/data/movement.json]
+  question: Which parts of the 85.7 ha working woods lie across the White River and require hauling timber over
+    the stone bridge?
+  next: Once river arms and falls are traced regionally, split timber hauls by bank.
+- id: S3-grades-unbuilt
+  name: Unavoidable grades and necks (no digging)
+  job: Summarises steepest slopes and tightest unavoidable widths before any road work
+  why: From the south road, no unbuilt route avoids ~23.6% slope or the ~2.5 m neck near (545.6, -1546.1) (1.3 m
+    at 25% slope to 4.0 m at 35%). From the bridge, unavoidable slopes are 8.6%–13.3% with a ~6.7 m neck near (800.3,
+    -1399.5). The drawn lines in from the south climb at 12 to 15%
+    because they cut across the slope, so pack animals can use them. Loaded carts cannot.
+  basis: calculated
+  at_m: [545.6, -1546.1]
+  sources: [RW-HIST-045, RW-HIST-046, RW-HIST-047, RW-HIST-051, RW-HIST-053, RW-REC-033, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Decide before Unreal resumes whether the south road stays a pack track or gets graded.
+- id: S3-rough-study-roads
+  name: Paused cart-road study (not approved)
+  job: Optional reference showing the earlier 7.5% graded cart-road trial from rough_study.json
+  why: Unreal road building is paused by the user. This dashed overlay records the earlier 7.5% trial alignment
+    (<=3.31 m cut or fill) for comparison against raw-ground walking routes. Do not treat it as approved.
+  basis: design
+  at_m: [735.0, -1485.0]
+  sources: [RW-REC-033, pipeline/cities/riverwood/atlas/data/rough_study.json]
+  next: Revisit only if the user chooses graded cart roads after S3 and S4 approval.
+- id: S3-flood-sequence
+  name: Staged river rise (+1 to +4 m)
+  job: Shows which routes fail at each whole-metre flood step above the village pool
+  why: At +1 m all 7 water routes go under (island marker and trough haul). At +2 m nothing extra among the 18 tracked
+    routes is cut, though the nearest bank also floods. At +3 m the south road is cut (13 of 18 routes). At +4 m
+    the bridge route goes under and all 18 routes are cut. S1 short storm peaks reach 0.86 to 2.23 m without ice
+    or log jams.
+  basis: calculated
+  at_m: [665.0, -1458.0]
+  sources: [cities/riverwood/atlas/landfacts.md, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: Keep flood-sensitive stores and dry refuges above the +3 m / +4 m lines on S4.
+- id: S3-winter-quiet
+  name: Quiet winter movement (Dec–Feb; saw restarts in March)
+  job: Compares the three quietest winter months against March saw startup and warm season
+  why: Dec–Feb carries 0 pack loads and 0 saw shifts, and inn guests fall to 56–70/month (300–310/month Apr–Nov).
+    In March, pack loads are still 0 and guests stay low (62/month), but the sawmill already runs 16 of its 40 annual
+    shifts (40% of the year's sawing). Outside workers depart every month (79–135 paid days/month in Dec–Mar at
+    44 people).
+  basis: calculated
+  at_m: [783.02, -1460.24]
+  sources: [RW-HIST-040, RW-HIST-049, pipeline/cities/riverwood/atlas/data/movement.json]
+  next: S4 places covered wood racks near doors to shorten winter fuel trips.
+- id: S3-open-winter-ice
+  name: Winter river ice & jam crests
+  job: Flags unmodelled winter crossing behaviour and ice-jam flood heights
+  why: S1 assumed pool freezing between 18 December and 15 March without verified freeze/breakup dates or ice-jam
+    backwater heights. Note that March already runs 16 of 40 saw shifts in the model, so breakup timing directly
+    affects saw startup as well as crossings.
+  basis: open
+  at_m: [740.0, -1350.0]
+  sources: [cities/riverwood/atlas/landfacts.md, pipeline/cities/riverwood/atlas/data/movement.json]
+  question: When the village pool freezes, do people cross the ice or stay on the icy bridge and walkways, and how
+    much higher could an ice jam raise floodwater?
+  next: Keep permanent flood allowances open until ice-jam evidence is available.
+log_journey:
+- step: 1
+  stage: Road
+  title: Working woods to south road
+  detail: '{logs_yr} sawlogs/yr (44 ppl; {logs_54} at 54) come in from the {woods_ha} ha working forest along the
+    south road or north bridge (crossings open).'
+  metric: '{logs_yr} logs/yr · {length_m} m each'
+- step: 2
+  stage: Bank
+  title: Stage on upstream village bank
+  detail: Stack green timber upstream of the wheel and separate it from the downstream washing/animal bank at Alvor's
+    reach.
+  metric: '{kg_lo}–{kg_hi} kg per green log'
+- step: 3
+  stage: Water
+  title: Float across the mill arm
+  detail: 'Trial method (RW-REC-043, RW-HIST-079): roll logs into spring high water and pole them across to the
+    sawmill pond.'
+  metric: Trial · spring runoff window
+- step: 4
+  stage: Saw
+  title: Sash-saw campaign on the island
+  detail: The village's own boards need {saw_shifts} half-day shifts (~{a_shift} logs/shift) across Mar–May — starting
+    with 16 shifts in March.
+  metric: '{saw_shifts} shifts · 16 in Mar'
+- step: 5
+  stage: Boards
+  title: Stack dry boards to lighten loads
+  detail: Cut boards weigh far less per carry than wet roundwood, letting small hand loads or handcarts move them
+    steadily.
+  metric: Lighter split loads
+- step: 6
+  stage: Walkway
+  title: Cross the south timber walkway
+  detail: R12 exits over the 2 m south timber walkway ({board_deck} m on deck; cuts only at +4 m river rise), fully
+    inside KC-4.
+  metric: 2 m deck · floods at +4 m
+- step: 7
+  stage: Street
+  title: Reach Trader & village bench
+  detail: Follow R12 ({board_len} m, {board_climb} m climb, {board_pct}% steepest, {board_narrow} m narrowest) to
+    the Trader and drying racks.
+  metric: '{board_len} m · {board_pct}% max grade'
+keep_clear:
+- id: KC-1
+  name: Main village street spine
+  source_route: R10 (P6 to P5)
+  width_rule: 8–12 m clear (protect P5 at 8.3 m)
+  protects: R10 guests, R18 outside workers, R8 pack strings, P6 (20/d), P1 (38/d), P5 (54/d)
+  why: Follows R10 on dry ground from the south gate (P6) past the Trader (P1) to the Inn (P5). S4 must not pinch
+    this spine when placing new homes.
+  path_m: [[657.6, -1544.8], [661.6, -1544.8], [665.6, -1544.8], [669.6, -1544.8], [673.6, -1544.8], [677.6, -1544.8],
+    [681.6, -1540.8], [685.6, -1539.5], [689.6, -1536.8], [693.6, -1534.1], [697.6, -1530.1], [698.9, -1526.1],
+    [700.3, -1522.1], [700.3, -1518.1], [701.6, -1514.1], [702.9, -1510.1], [705.6, -1506.1], [709.6, -1502.1],
+    [713.6, -1498.1], [717.6, -1494.1], [721.6, -1491.5], [725.6, -1488.8], [729.6, -1488.8], [733.6, -1488.8],
+    [737.6, -1487.5], [741.6, -1483.5], [745.6, -1479.5], [749.6, -1475.5], [753.6, -1471.5], [757.6, -1470.1],
+    [761.6, -1467.5], [765.6, -1463.5], [769.6, -1459.5], [773.6, -1456.8]]
+- id: KC-2
+  name: Bridge ramp and Inn fork approach
+  source_route: R8
+  width_rule: 4.5 m bridge deck; 6.7 m+ neck near (800, -1400)
+  protects: R8 pack strings, R9 northern guests, R18 outside workers, P8 (4.5 m), P5 (8.3 m), P1 (16.6 m)
+  why: Follows R8 directly down the stone bridge ramp (P8) instead of cutting the riverbank corner, staying 100%
+    off water and rock.
+  path_m: [[777.6, -1220.8], [776.3, -1226.1], [774.9, -1231.5], [773.6, -1236.8], [773.6, -1242.1], [773.6, -1247.5],
+    [773.6, -1252.8], [774.9, -1258.1], [777.6, -1263.5], [778.9, -1268.8], [782.9, -1274.1], [785.6, -1279.5],
+    [788.3, -1284.8], [792.3, -1290.1], [796.3, -1295.5], [798.9, -1300.8], [802.9, -1306.1], [806.9, -1311.5],
+    [809.6, -1316.8], [812.3, -1322.1], [816.3, -1327.5], [817.6, -1332.8], [820.3, -1338.1], [824.3, -1343.5],
+    [824.3, -1348.8], [824.3, -1354.1], [824.3, -1359.5], [824.3, -1364.8], [821.6, -1370.1], [817.6, -1375.5],
+    [812.3, -1380.8], [806.9, -1384.8], [801.6, -1387.5], [796.3, -1391.5], [790.9, -1396.8], [785.6, -1402.1],
+    [782.9, -1407.5], [780.3, -1412.8], [778.9, -1418.1], [777.6, -1423.5], [776.3, -1428.8], [776.3, -1434.1],
+    [774.9, -1439.5], [774.9, -1444.8], [772.3, -1450.1], [770.9, -1455.5], [768.3, -1460.8], [762.9, -1466.1],
+    [757.6, -1470.1], [752.3, -1472.8], [746.9, -1478.1], [741.6, -1483.5], [736.3, -1488.8], [730.9, -1491.5],
+    [725.6, -1494.1], [722.9, -1499.5], [722.9, -1500.8]]
+- id: KC-3
+  name: Drinking-water and horse-trough corridor
+  source_route: R7
+  width_rule: 3–4 m clear (protect T5 at 3.3 m and T4 at 2.8 m)
+  protects: All home water trips across the east walkway, R7 horse trough haul (12/d), T5 (32/d), P1 (38/d), T4
+    (14/d), P7 (18/d)
+  why: Follows R7 from the island bucket marker (000AAA10) over the east timber walkway past Alvor's and the Trader
+    to the horse trough (000AAA11).
+  path_m: [[669.6, -1382.1], [670.9, -1386.1], [674.9, -1390.1], [678.9, -1392.8], [681.6, -1396.8], [685.6, -1400.8],
+    [688.3, -1404.8], [689.6, -1408.8], [690.9, -1412.8], [690.9, -1416.8], [692.3, -1420.8], [692.3, -1424.8],
+    [692.3, -1428.8], [694.9, -1432.8], [697.6, -1436.8], [700.3, -1440.8], [702.9, -1444.8], [706.9, -1448.8],
+    [710.9, -1452.8], [713.6, -1456.8], [717.6, -1460.8], [721.6, -1464.8], [722.9, -1468.8], [726.9, -1472.8],
+    [726.9, -1476.8], [726.9, -1480.8], [726.9, -1484.8], [724.3, -1488.8], [720.3, -1492.8], [717.6, -1496.8],
+    [717.6, -1500.8], [717.6, -1504.8], [718.9, -1508.8], [722.9, -1512.8], [726.9, -1516.8], [730.9, -1520.8],
+    [734.9, -1524.8], [734.9, -1528.8], [736.3, -1532.8], [740.3, -1536.8], [744.3, -1540.8], [746.9, -1543.5]]
+- id: KC-4
+  name: Sawmill board exit via south walkway
+  source_route: R12
+  width_rule: 2 m walkway deck; 4 m+ clear bench approaches
+  protects: 100% of R12 sawn-board exit (159 m, 32 m on deck, 12% max, floods +4 m)
+  why: Follows R12 over the south timber walkway to the Trader. Keeps board exits separate from upstream log rolling
+    (R11) and downstream washing/livestock watering (nearest bank at [713.6, -1444.8]).
+  path_m: [[632.3, -1454.1], [628.3, -1456.8], [625.6, -1460.8], [624.3, -1464.8], [624.3, -1468.8], [624.3, -1472.8],
+    [624.3, -1476.8], [624.3, -1480.8], [625.6, -1484.8], [628.3, -1488.8], [632.3, -1491.5], [636.3, -1494.1],
+    [640.3, -1496.8], [642.9, -1500.8], [645.6, -1504.8], [649.6, -1508.8], [653.6, -1510.1], [657.6, -1514.1],
+    [661.6, -1518.1], [665.6, -1520.8], [669.6, -1520.8], [673.6, -1522.1], [677.6, -1522.1], [681.6, -1519.5],
+    [685.6, -1519.5], [689.6, -1519.5], [693.6, -1518.1], [697.6, -1514.1], [701.6, -1510.1], [705.6, -1506.1],
+    [709.6, -1502.1], [713.6, -1502.1], [717.6, -1502.1], [721.6, -1500.8], [722.9, -1500.8]]
+- id: KC-5
+  name: South gorge approach and neck
+  source_route: R10 (south road to P6)
+  width_rule: 'Hold open: T2 neck is ~2.5 m (1.3–4.0 m) at 25%–35%'
+  protects: 'R10, R11, R16, R17, R18 entering from the south road: T2 (2.8 m), P3 (7.1 m), P4 (15.5 m), T6 (5.8
+    m), P2 (13.0 m), T3 (2.8 m), P6 (15.5 m)'
+  why: Follows R10 on the real south approach line avoiding rock and steep side slopes. Any fence, shed or woodpile
+    here blocks the tightest way into Riverwood.
+  path_m: [[540.3, -1543.5], [544.3, -1546.1], [548.3, -1546.1], [552.3, -1547.5], [556.3, -1547.5], [560.3, -1547.5],
+    [564.3, -1546.1], [568.3, -1544.8], [572.3, -1544.8], [576.3, -1544.8], [580.3, -1547.5], [584.3, -1547.5],
+    [588.3, -1547.5], [592.3, -1548.8], [596.3, -1548.8], [600.3, -1548.8], [604.3, -1548.8], [608.3, -1548.8],
+    [612.3, -1547.5], [616.3, -1546.1], [620.3, -1546.1], [624.3, -1543.5], [628.3, -1543.5], [632.3, -1543.5],
+    [636.3, -1543.5], [640.3, -1543.5], [644.3, -1543.5], [648.3, -1543.5], [652.3, -1543.5], [656.3, -1544.8],
+    [657.6, -1544.8]]
+- id: KC-6
+  name: Faendal's back-bench sawmill path
+  source_route: R15
+  width_rule: 2.5–3 m foot path (T1 reads 0.0 m at 30% side slope)
+  protects: R15 mill workers from Faendal's house past T1 (30 m from Faendal's) to P6 and the south walkway
+  why: Follows R15 cleanly around Sven's house and rock outcrops so S4 rear plots never wall off the upper bench
+    from the mill.
+  path_m: [[710.9, -1580.8], [706.9, -1580.8], [702.9, -1580.8], [698.9, -1580.8], [694.9, -1580.8], [690.9, -1580.8],
+    [686.9, -1579.5], [682.9, -1576.8], [678.9, -1572.8], [678.9, -1568.8], [678.9, -1564.8], [676.3, -1560.8],
+    [673.6, -1556.8], [670.9, -1552.8], [668.3, -1548.8], [664.3, -1544.8], [660.3, -1540.8], [656.3, -1536.8],
+    [656.3, -1532.8], [654.9, -1528.8], [653.6, -1524.8], [649.6, -1520.8], [648.3, -1516.8], [648.3, -1512.8],
+    [648.3, -1508.8], [646.9, -1504.8], [642.9, -1500.8], [640.3, -1496.8], [636.3, -1494.1], [632.3, -1491.5],
+    [628.3, -1488.8], [625.6, -1484.8], [624.3, -1480.8], [624.3, -1476.8], [624.3, -1472.8], [624.3, -1468.8],
+    [624.3, -1464.8], [625.6, -1460.8], [628.3, -1456.8], [632.3, -1454.1]]
+limits: ['Lines are walking routes on the game''s ground before any digging, routed to avoid steep side slopes.
+    rough_study.json holds the paused cart roads and is labelled as a rough study when turned on.', 'Survey heights
+    are 1.33 m apart, so clear widths can be off by roughly that much. Trees, fences and small loose rocks are not
+    counted. Two width methods agree within 1 m at every T point except T1.', Trips from new homes are missing because
+    S4 has not placed them yet. Daily passes cover the 13 people in the six known homes., 'Passes for boards, logs,
+    charcoal, firewood and workers are trial counts. Water, guests and pack loads come from S2.', Which parts of
+    the 85.7 ha working woods need the stone bridge is open because the survey shows no water on the falls.]
+unknowns:
+- title: Where does drinking water come from in a flood?
+  item: S3-open-flood-water
+  sure: open
+  answer: At +1 m both the island bucket marker and the upstream south-road bank go under. At +2 m the nearest village
+    bank goes under too, while storm peaks reach 0.86 to 2.23 m.
+  limit: No cistern, protected spring, or high-water dipping step exists in the game.
+  ask: If the river rises two metres every bad spring, would you dig a hillside spring or build high-water steps?
+- title: Where should the horses drink?
+  item: S3-water-horses
+  sure: likely
+  answer: 'Both. The village''s {horses_own} horses drink at the trough, which takes {horse_trips} buckets a day ({horse_l} L). Up
+    to {horses_led} visiting horses walk 74 m from the Inn to the river. Filling the trough for all of them would take 21 buckets
+    through a {t4_w} m gap.'
+  limit: The game marks where a bucket is filled and poured, not whose horses drink. Two river visits a day is a trial
+    count, and ice can close the bank in winter.
+  ask: When the river bank ices over, would you still take in guests with horses?
+- title: Float the logs, or build a wider ramp?
+  item: S3-log-float
+  sure: rough
+  answer: Each 3.6 m green log weighs {kg_lo} to {kg_hi} kg ({logs_yr}/yr at 44 people). Floating it across the
+    mill arm from the upstream bank beats carrying it over a 2 m walkway during spring high water.
+  limit: This is a trial idea inspired by Garland Mill (RW-HIST-079). Current speed, eddies and log jams are not
+    modelled.
+  ask: Roll heavy logs into the river to float them over, or spend scarce timber on a cart-wide island bridge?
+- title: Which woods need the stone bridge?
+  item: S3-open-woods-bridge
+  sure: open
+  answer: Straight lines place {north_ha} ha north, {south_ha} ha south and {sw_ha} ha south-west ({med_m} m median).
+    Which stands sit across the White River is not yet separated.
+  limit: The regional survey shows no water on the falls, so automated crossing counts are missing.
+  ask: Would you haul winter firewood across the stone bridge, or restrict felling to the village side?
+- title: Keep pack animals, or dig real cart roads?
+  item: S3-grades-unbuilt
+  sure: rough
+  answer: No unbuilt south-road route avoids ~{south_pct}% slope or the ~2.5 m neck near (545.6, -1546.1) (1.3–4.0
+    m range at 25%–35%). The bridge side hits {bridge_inn}%–{bridge_forge}% with a ~6.7 m neck.
+  limit: The paused rough study fits 7.5% cart roads with up to 3.31 m of cut or fill, at major earthwork cost.
+  ask: Should Riverwood stay a pack-mule village, or carve deep cart roads into the gorge?
+- title: What happens when the river freezes?
+  item: S3-open-winter-ice
+  sure: open
+  answer: Dec–Feb is quiet (0 pack loads, 0 saw shifts, 56–70 inn guests/mo). In March, pack loads stay 0 and guests
+    stay low (62/mo), yet the sawmill already runs 16 of its 40 shifts.
+  limit: Freeze and breakup dates are still assumptions from S1, and ice jams could raise floodwater past open-channel
+    storm peaks.
+  ask: Would villagers risk shortcutting across winter ice, or stick to the slick bridge and walkways?
+asks_for_s4: [Hold all six redrawn keep-clear strips (KC-1 to KC-6) clear when placing the six new homes into the
+    35–52 m gaps around the known buildings., 'Reserve a 4-animal pack-string apron beside the Riverwood Trader
+    clear of P1 (16.6 m, 38/d), T4 (2.8 m, 14/d) and P5 (8.3 m, 54/d).', 'Keep upstream log rolling (R11) separate
+    from the downstream washing/animal bank near Alvor''s ([713.6, -1444.8]) and the island drinking-water marker
+    (000AAA10).', 'Keep a way open to every door. The strips cover the shared ways, not the last 30 to 45 m to Gerdur''s
+    house and the forge.', 'Choose and reserve the log-rolling bank, and the path for leading guests'' horses to the near bank (R19).
+    The village''s own horses keep the working trough.', 'Keep permanent house floors, grain stores and hay barns well above the +3 m to +4 m flood envelope
+    that cuts the south road and bridge.', Place new homes closer to the walkways and bench spine so daily bucket
+    trips (already 4.5–8.9 min from known homes) do not grow longer., 'Re-test daily water trips, P/T widths and
+    passes once all 12 homes (44 people) have real coordinates.']

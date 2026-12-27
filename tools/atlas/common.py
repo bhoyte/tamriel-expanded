@@ -29,6 +29,9 @@ SHEETS_DIR = ROOT / "pipeline/cities/riverwood/atlas/sheets"
 SHEET_NAV = [
     ("S1", "S1 · Land & Water", "S1.html"),
     ("S2", "S2 · People & Work", "S2.html"),
+    ("S3", "S3 · Movement", "S3.html"),
+    ("S4", "S4 · Plots & Buildings", "S4.html"),
+    ("S5", "S5 · Boundaries & Gates", "S5.html"),
 ]
 
 
@@ -111,6 +114,23 @@ def make_flood_png(flood_u8: np.ndarray) -> str:
     rgba[lvl == 3] = (116, 118, 236, 208)
     rgba[lvl >= 4] = (224, 96, 164, 208)
     return png_b64(rgba, mode="RGBA")
+
+
+def make_flood_band_pngs(flood_u8: np.ndarray) -> dict[str, str]:
+    """Individual RGBA PNG overlays keyed '1'..'4' matching make_flood_png colours."""
+    lvl = flood_u8 // 50
+    palette = {
+        "1": (lvl == 1, (120, 232, 245, 205)),
+        "2": (lvl == 2, (44, 166, 240, 212)),
+        "3": (lvl == 3, (116, 118, 236, 208)),
+        "4": (lvl >= 4, (224, 96, 164, 208)),
+    }
+    out: dict[str, str] = {}
+    for k, (mask, col) in palette.items():
+        rgba = np.zeros((*lvl.shape, 4), dtype=np.uint8)
+        rgba[mask] = col
+        out[k] = png_b64(rgba, mode="RGBA")
+    return out
 
 
 def make_rock_png(rk: np.ndarray) -> str:

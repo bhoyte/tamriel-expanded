@@ -39,6 +39,21 @@ class Drafts(unittest.TestCase):
         with mock.patch.object(atlas, "paths", return_value=(self.out, self.drafts)):
             return atlas.check("x")
 
+    def test_strips_stay_on_open_ground_and_every_point_has_its_own_card(self):
+        code = np.zeros((101, 101), np.uint8)
+        code[:, 50:60] = 1
+        Image.fromarray(code).save(self.out / "data/walkable.png")
+        moves = dict(walkable=dict(file="walkable.png", west=0, north=0, step_m=1), pinch_points=[dict(id="P1", at_m=[20, -20])], tight_spots=[], buildings={"Inn": {}})
+        (self.out / "data/movement.json").write_text(json.dumps(moves))
+        cards = [dict(shows="P1"), dict(shows="Inn")]
+        dry = dict(id="KC-1", path_m=[[5, -20], [40, -20]])
+        run = lambda items, *strips: list(atlas.strips(dict(items=items, keep_clear=strips), self.out / "data"))
+        self.assertEqual(run(cards, dry), [])
+        self.assertIn("crosses water", run(cards, dict(dry, path_m=[[5, -20], [80, -20]]))[0])
+        self.assertIn("30 m from the nearest", run(cards, dict(dry, path_m=[[5, -50], [40, -50]]))[0])
+        self.assertIn("P1: needs one card", run(cards[1:], dry)[0])
+        self.assertIn("has 2", run(cards + [dict(shows="Inn")], dry)[0])
+
     def test_good_sheet(self):
         self.assertEqual(self.problems(GOOD), [])
 

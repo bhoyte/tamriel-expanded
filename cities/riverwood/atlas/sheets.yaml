@@ -35,7 +35,7 @@ sheets:
 
   - id: S3
     name: Movement
-    status: ready
+    status: approved_by_user         # 2026-12-25. Visitors' horses go to the river, the village's two use the trough, and the south road stays a pack trail
     question: How do people, animals, water, logs and carts move, and where do they get in each other's way?
     must_answer:
       - How does each home get its water, how long does it take, and where should drinking water come from?
@@ -47,10 +47,28 @@ sheets:
 
   - id: S4
     name: Plots and buildings
-    status: waiting
+    status: approved_by_user         # 2026-12-25. Layout B, known buildings stay where the game puts them. The six new homes get wood shingles
+    places_buildings: true           # The checker tests every footprint
     question: Which buildings stand where, facing what, and why there?
+    must_answer:
+      - Where do the six new homes stand, who lives in each, and why there?
+      - Do the known buildings stay where the game puts them, or move closer together?
+      - How far apart do buildings stand, and what fills the space between them?
+      - Where are firewood, logs, boards, hay, grain, charcoal, manure and privies kept?
+      - Where do horses drink and logs enter the river?
+      - What is each building made of, and what do we change from the game?
+      - Can people still get to every door, to water and through the narrow places?
 
   - id: S5
     name: Boundaries and gates
-    status: waiting
+    status: ready                    # 2026-12-25
+    draws_boundaries: true           # The checker tests every line in boundaries:
     question: What needs protecting, from what, and what is the least the village would build to do it?
+    must_answer:
+      - What in Riverwood is worth protecting, and from what?
+      - What does the land already stop, and what changes when the river freezes?
+      - What would it take to really close the village, and could it afford that?
+      - What are the game's three gates for, if they do not close anything?
+      - What does each yard, garden and animal need round it?
+      - How does the village see trouble coming, and what does it do about fire?
+      - What stays open, so people, water, logs and horses still get through?

@@ -175,6 +175,37 @@ def cited(item, claims, old):
             yield f"{key} is not verified, so do not use it"
 
 
+def strips(draft, data):
+    """Problems with the ways a sheet asks others to keep clear, and with map points that have no card of their own."""
+    file = data / "movement.json"
+    if not draft.get("keep_clear") or not file.exists():
+        return
+    moves = json.loads(file.read_text(encoding="utf-8"))
+    if "walkable" not in moves:
+        return
+    grid = moves["walkable"]
+    code = np.asarray(Image.open(data / grid["file"]))
+    lines = []
+    for strip in draft["keep_clear"]:
+        p = np.array(strip["path_m"], float)
+        p = np.vstack([np.linspace(a, b, max(2, int(np.hypot(*(b - a))) + 1)) for a, b in zip(p[:-1], p[1:])])
+        lines.append(p)
+        i = np.clip(((grid["north"] - p[:, 1]) / grid["step_m"]).round().astype(int), 0, code.shape[0] - 1)
+        j = np.clip(((p[:, 0] - grid["west"]) / grid["step_m"]).round().astype(int), 0, code.shape[1] - 1)
+        for value, what in ((1, "water"), (2, "rock"), (3, "a building")):
+            share = float((code[i, j] == value).mean())
+            if share > 0.02:  # Two points in a hundred allows for the size of a survey cell.
+                yield f"{strip['id']}: {share:.0%} of the strip crosses {what}"
+    shown = [str(i["shows"]) for i in draft.get("items") or [] if i.get("shows")]
+    for spot in moves["pinch_points"] + moves["tight_spots"]:
+        gap = min(np.hypot(*(p - spot["at_m"]).T).min() for p in lines)
+        if gap > 6:
+            yield f"{spot['id']}: {gap:.0f} m from the nearest keep-clear strip"
+    for name in [s["id"] for s in moves["pinch_points"] + moves["tight_spots"]] + list(moves["buildings"]):
+        if shown.count(name) != 1:
+            yield f"{name}: needs one card of its own (shows: {name}), has {shown.count(name)}"
+
+
 def check(city):
     """Problems in the drafted sheets, as text."""
     out, drafts = paths(city)
@@ -192,7 +223,17 @@ def check(city):
             if sheet["status"] not in ("waiting", "ready"):
                 bad.append(f"{sheet['id']}: status is {sheet['status']} but {file.name} is missing")
             continue
-        items = load_yaml(file).get("items") or []
+        draft = load_yaml(file)
+        items = draft.get("items") or []
+        bad += [f"{sheet['id']} {text}" for text in strips(draft, out / "data")]
+        if sheet.get("places_buildings"):
+            from engine import plots  # It builds on this file, so it cannot load first.
+
+            bad += [f"{sheet['id']} {text}" for text in plots.problems(draft, city)]
+        if sheet.get("draws_boundaries"):
+            from engine import bounds
+
+            bad += [f"{sheet['id']} {text}" for text in bounds.problems(draft, city)]
         shown = {i.get("game_ref") for i in items}
         bad += [f"{sheet['id']}: {r['name']} ({r['id']}) is missing" for r in land["landmarks"] if sheet.get("show_landmarks") and r["id"] not in shown]
         for k, item in enumerate(items):
