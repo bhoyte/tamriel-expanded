@@ -32,6 +32,18 @@ def roof(tri):
     return [round(float(slope[use][order][np.searchsorted(total, total[-1] * q)])) for q in (0.25, 0.5, 0.75)]
 
 
+def skyline(tri, across, step=0.25):
+    """The outline against the sky, as (metres along, height) pairs. `across` is the axis seen side on."""
+    a = tri.reshape(-1, 3)
+    b = np.roll(tri, -1, 1).reshape(-1, 3)
+    t = np.linspace(0, 1, 2 + int(np.linalg.norm(b - a, axis=1).max() / step * 2))[:, None, None]
+    p = (a + (b - a) * t).reshape(-1, 3)
+    k = np.round(p[:, across] / step).astype(int)
+    top = np.full(np.ptp(k) + 1, -np.inf)
+    np.maximum.at(top, k - k.min(), p[:, 2])
+    return [[round(float((i + k.min()) * step), 2), round(float(z), 1)] for i, z in enumerate(top) if np.isfinite(z)]
+
+
 def nearest(p, line):
     """Distance from a point to a line of stops, and the direction of the closest stretch."""
     a, b = line[:-1], line[1:]
@@ -64,7 +76,7 @@ def measure(city):
         size = np.linalg.norm(sides, axis=1)
         ridge = sides[size.argmax()] / size.max()
         gap, way = min((nearest(place(item.get("door") or item["id"]), c) for c in streets), key=lambda r: r[0])
-        row = dict(id=item["id"], name=item["name"], walls_m=size.round(1).tolist(), ridge_above_origin_m=round(float(tri[:, :, 2].max()), 1), roof_deg=roof(tri), long_side_to_road_deg=turned(ridge, way))
+        row = dict(id=item["id"], name=item["name"], walls_m=size.round(1).tolist(), ridge_above_origin_m=round(float(tri[:, :, 2].max()), 1), roof_deg=roof(tri), front_outline_m=skyline(tri, 0), end_outline_m=skyline(tri, 1), long_side_to_road_deg=turned(ridge, way))
         if item.get("door"):
             door = s.refs[item["door"]]
             ground = float(s.ground(np.array(door["game_xyz"][:2])))
@@ -112,7 +124,7 @@ def main(city):
     (folder / "buildings.json").write_text(json.dumps(dict(note=note, buildings=rows), indent=1), encoding="utf-8")
     draw(s, rows, load, unit, folder / "buildings.png")
     for r in rows:
-        print(json.dumps(r))
+        print(json.dumps({k: v for k, v in r.items() if not k.endswith("outline_m")}))
 
 
 if __name__ == "__main__":

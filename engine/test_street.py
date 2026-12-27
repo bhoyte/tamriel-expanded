@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from engine import grading as gr, street
+from engine import grading as gr, street, vernacular
 from engine.test_grading import land
 
 
@@ -17,9 +17,22 @@ class Parts(unittest.TestCase):
 
     def test_pitch_and_bays(self):
         self.assertAlmostEqual(street.pitch(6, 3), 45)
-        got = street.fit(dict(id="A", size_m=[9.3, 12.6], roof_deg=48), dict(bay_m=2, gables=[dict(name="low", deg=36), dict(name="tall", deg=49)]))
+        got = street.fit(dict(id="A", size_m=[9.3, 12.6], roof_deg=48), dict(bay_m=2, gables=[dict(name="low", deg=36, span_m=6), dict(name="tall", deg=49, span_m=6)]))
         self.assertEqual((got["bays"], got["gable"]), (6, "tall"))
         self.assertAlmostEqual(got["length_left_over_m"], 0.6)
+        self.assertFalse(got["fits"])  # The angle is close, but the gable is 3.3 m too narrow.
+
+    def test_a_gable_fits_only_when_width_and_angle_both_match(self):
+        cfg = dict(bay_m=2, gables=[dict(name="tall", deg=49, span_m=6)])
+        look = lambda deep, deg: street.fit(dict(id="A", size_m=[10, deep], roof_deg=deg), cfg)["fits"]
+        self.assertEqual([look(6, 48), look(6, 42), look(9, 49)], [True, False, False])
+        self.assertTrue(street.fit(dict(id="A", size_m=[10, 9], roof_deg=49), cfg | dict(main_roof_m=dict(A=6)))["fits"])  # Six metres of house and three of gallery
+
+    def test_skyline_keeps_the_highest_point(self):
+        gable = np.array([[[0, 0, 0], [4, 0, 0], [2, 0, 3]], [[0, 5, 0], [4, 5, 0], [2, 5, 1]]], float)
+        line = dict(map(tuple, vernacular.skyline(gable, 0)))
+        self.assertEqual(line[2.0], 3)
+        self.assertLess(max(line[0.0], line[4.0]), 0.25)  # The highest point of a 0.25 m strip, so a little up the slope
 
 
 class Views(unittest.TestCase):

@@ -47,10 +47,12 @@ def parts(content, packs):
 
 def fit(b, cfg):
     """How a building's body divides into the kit's whole bays, and which gable is nearest its roof."""
-    long, bay = max(b["size_m"]), cfg["bay_m"]
+    deep, long, bay = *sorted(b["size_m"]), cfg["bay_m"]
+    roof = cfg.get("main_roof_m", {}).get(b["id"], deep)  # The part under the gable. A side gallery is not under it
     gable = min(cfg["gables"], key=lambda g: abs(g["deg"] - b["roof_deg"]))
     return dict(id=b["id"], size_m=b["size_m"], roof_deg=b["roof_deg"], bays=round(long / bay), length_left_over_m=round(long - bay * round(long / bay), 2), gable=gable["name"], gable_deg=gable["deg"],
-                raise_gable_by=round(math.tan(math.radians(b["roof_deg"])) / math.tan(math.radians(gable["deg"])), 2))
+                deep_bays=round(deep / bay), depth_left_over_m=round(deep - bay * round(deep / bay), 2), gable_span_m=gable["span_m"], needs_span_m=roof,
+                fits=abs(gable["span_m"] - roof) <= 0.3 and abs(gable["deg"] - b["roof_deg"]) <= 3)  # Width and angle both have to match
 
 
 def sees(p, eye, target, tops, step=1.0):
@@ -139,7 +141,7 @@ def run(city):
     by = {k["name"]: k["size_m"] for k in kit}
     gables = [dict(name=n, span_m=by[n][1], high_m=by[n][2], deg=pitch(by[n][1], by[n][2])) for n in cfg["gable_parts"]]
     s4 = load_yaml(drafts / "draft/S4.yaml")["buildings"]
-    rows = [fit(b, dict(bay_m=cfg["bay_m"], gables=gables)) for b in s4 if b["kind"] in ("home", "work", "store") and b["size_m"] and not b["id"].startswith("FW-")]
+    rows = [fit(b, dict(bay_m=cfg["bay_m"], gables=gables, main_roof_m=cfg["main_roof_m"])) for b in s4 if b["kind"] in ("home", "work", "store") and b["size_m"] and not b["id"].startswith("FW-")]
     kit_out = dict(note="Boxes from the mesh files. A box does not show a shape, so look at each part before using it.", counts={n: sum(k["pack"] == n for k in kit) for n in cfg["packs"]}, gables=gables, fits=rows, parts=kit)
     (data / "kit.json").write_text(json.dumps(kit_out, indent=1), encoding="utf-8")
 

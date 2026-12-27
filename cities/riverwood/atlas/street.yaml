@@ -22,3 +22,17 @@ heights_m:                           # Ridge above the floor. Known buildings ar
   home: 8.5                          # Trial: two low kit storeys and a 49 degree roof
   store: 5
   work: 3.5
+main_roof_m:                         # Width under the main gable, wall to wall, cut through the game's models 2026-12-27. The rest of the depth is a side gallery
+  Riverwood Trader: 6.2
+  "Alvor's house and forge": 6.2
+  "Sven's house": 6.2
+  "Faendal's house": 6.1
+  Sawmill: 5.2                       # Post to post, with an open deck beside it
+  Sleeping Giant Inn: 6.2            # Tall middle. Lower roofs run round it
+  "Gerdur's house": 7                # Two wings in an L, about 7 m each at the eaves
+  NH-1: 6                            # New homes take Sven's shape: 6 m of house and 3.3 m of gallery
+  NH-2: 6
+  NH-3: 6
+  NH-4: 6
+  NH-5: 6
+  NH-6: 6

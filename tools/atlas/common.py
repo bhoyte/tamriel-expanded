@@ -32,6 +32,8 @@ SHEET_NAV = [
     ("S3", "S3 · Movement", "S3.html"),
     ("S4", "S4 · Plots & Buildings", "S4.html"),
     ("S5", "S5 · Boundaries & Gates", "S5.html"),
+    ("S6", "S6 · Shaping the Ground", "S6.html"),
+    ("S7", "S7 · Buildings & Street", "S7.html"),
 ]
 
 

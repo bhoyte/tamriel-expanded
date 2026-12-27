@@ -67,11 +67,11 @@ boundaries:
   kind: gate
   draw_type: gate_east
   height_m: 3.8
-  line_m: [[812.3, -1552.5], [807.9, -1547.1]]
+  line_m: [[813.6, -1554.1], [809.2, -1548.6]]
   length_m: 7.0
   net_built_m: 1.0
   openings:
-  - at_m: [810.1, -1549.8]
+  - at_m: [811.4, -1551.4]
     width_m: 6.0
   made_of: gate_frame
   timber_m3: 4.5
@@ -302,15 +302,17 @@ items:
 - id: S5-GT-east
   shows: GT-east
   name: East Gate Frame
-  job: Plain 7 m timber gate frame at the east forest edge (4.5 m³, small shingled cap, no deck)
+  job: Plain 7 m timber gate frame at the east forest edge (4.5 m³, small shingled cap, no deck; shifted 2 m southeast to clear North channel)
   why: Shutting the old 60 m east walkway added zero metres to either main village walk because the hillside stays
     wide open behind Gerdur's. Keeping a modest 7 m open timber frame preserves the third gate people expect in Riverwood
-    for 4.5 m³ instead of 19.6 m³ for a short 10 m walkway or 119 m³ for the long rough-study wing.
+    for 4.5 m³ instead of 19.6 m³ for a short 10 m walkway or 119 m³ for the long rough-study wing. Shifted 2 m southeast
+    along its line so the north post clears the proposed North channel edge.
   basis: design
-  at_m: [810.13, -1549.82]
+  at_m: [811.4, -1551.4]
   sources: [RW-GAME-016, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Leave both flanks open for winter sleds and firewood haulers coming off the eastern slopes.
+  next: Leave both flanks open and add a sled-wide plank crossing over the North channel between Gerdur's and this gate.
   game_ref: 000538A6
+  moved_m: 2
 - id: S5-FN-garden-ne
   shows: FN-garden-ne
   name: Northeast Kitchen Garden Fence
