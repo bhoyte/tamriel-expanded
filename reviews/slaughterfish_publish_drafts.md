@@ -1,30 +1,29 @@
 # Slaughterfish Short: what to post
 
-> **HOLD: do not upload yet.** The film was finished on 2026-12-27 and waits for the user's approval. Claude drafted these notes. Codex still has to check the facts, and Gemini is welcome to improve the titles.
+> **HOLD: do not upload yet.** The film was finished on 2026-12-27 and waits for the user's approval. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini is welcome to improve the titles.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Facts come from [slaughterfish_claims.md](slaughterfish_claims.md) and [slaughterfish_short_brief.md](slaughterfish_short_brief.md).
 
 ## Title (3 options, none gives away the ending)
 
-1. *(Claude's pick: names both early and matches the first two films)*
+1. *(Codex's and Claude's pick: names the creature and claims nothing we made up)*
    ```text
-   This Skyrim Slaughterfish Hunts Its Own Kind
-   ```
-2. ```text
-   Never Bleed in Skyrim's Water
-   ```
-3. ```text
    How a Skyrim Slaughterfish Lives Up to Its Name
    ```
-
-Title 1 states our invention as if it were lore, so the description says it's ours in its second sentence.
+2. ```text
+   This Skyrim Slaughterfish Hunts Its Own Kind
+   ```
+   *(Matches the first two films, but states our invention as if it were lore.)*
+3. ```text
+   Never Bleed in Skyrim's Water
+   ```
 
 ## Description
 
 ```text
-Whiterun's waters are full of life. Slaughterfish eat all of it. We imagined them hunting their own kind, too.
+We imagined a slaughterfish hunting its own kind in Whiterun Hold. That part is our idea, not established lore.
 
-Skyrim never shows a slaughterfish eating another one. We built this hunt from the game's own creature, an old Elder Scrolls guide and a real fish with a very fast sideways bite.
+We built this hunt from the game's own creature, an old Elder Scrolls guide and a real fish with a very fast sideways bite.
 
 Welcome to Wild Tamriel, where real-world biology meets Elder Scrolls wildlife. Tell us which creature to film next, and like and subscribe if you want more.
 
@@ -40,8 +39,8 @@ FROM REAL ANIMALS
 OUR CHOICES
 - Slaughterfish eating their own kind, the escape and the hunters that follow the blood are our story
 - The sizes of the fish and this stretch of water are ours
-- The gar in the study ate prey much smaller than ours. We borrowed the movement only
-- The slowed bite runs 20 times slower than a gar's strike
+- The gar in the study took prey 10 to 20% of their own length. Ours is half the hunter's length, so we borrowed the movement only
+- We replayed our strike at one-twentieth speed
 
 HOW WE MADE IT
 Built and animated in Blender with help from AI agents. The fish began as AI-generated concept art and an AI-generated 3D model, which we reworked, gave new teeth and rigged in Blender. The narrator is an AI voice from ElevenLabs. No game models or footage appear.
