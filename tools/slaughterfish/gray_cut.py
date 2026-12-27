@@ -4,6 +4,8 @@ Run: python tools/slaughterfish/gray_cut.py          writes pipeline/slaughterfi
      python tools/slaughterfish/gray_cut.py sound    the sound only, with its levels
      python tools/slaughterfish/gray_cut.py real 328 766    part of the film from gray_real/ into slaughterfish_real_test.mp4
      python tools/slaughterfish/gray_cut.py tight    without the first jaw close-up, so the bite lands two seconds sooner: slaughterfish_tight.mp4
+     python tools/slaughterfish/gray_cut.py tight voice    the same with the recorded narration (voice.py)
+     python tools/slaughterfish/gray_cut.py film     the finished film from film/ at 1080 by 1920, tight cut, recorded narration, and its captions: slaughterfish_short.mp4 and .srt
 """
 
 import subprocess
@@ -16,15 +18,18 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.signal import butter, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parents[2] / "pipeline/slaughterfish"
-FPS, SR, W, H, N, END = 24, 48000, 720, 1280, 60 * 48000, 59.0
+FILM = "film" in sys.argv
+TOLD = FILM or "voice" in sys.argv  # The recorded narration in place of the stand-in
+BIG = 1.5 if FILM else 1  # Film size against grey size, for the words
+FPS, SR, W, H, N, END = 24, 48000, int(720 * BIG), int(1280 * BIG), 60 * 48000, 59.0
 CUES = [0.1, 3.5, 8.4, 15.2, 16.5, 21.2, 32.7, 40.7, 52.6]
 MISS, BITE, AGAIN, RAMP, SHIFT, LOOSE, FREE, RUSH, CHASE, STILL = 2.45, 15.0, 17.3, 19.3, (23.4, 24.5), 26.6, 29.25, 29.6, 31.9, 38.0  # As in graybox.py
 BEATS = [(0, "1  The first miss"), (8, "2  Edging alongside"), (13.6, "3  The bite, full speed"), (15.9, "3  The same bite, slowed"), (20.4, "4  The struggle"), (29.25, "5  Free"), (31.9, "6  The chase, from above"), (38, "7  Only the trail"), (41.8, "8  The second hunter"), (48.8, "9  The third")]
 LABELS = [(0.0, 3.2, "Skyrim  ·  Whiterun Hold", 1000), (16.0, 19.9, "Strike time from Florida gar", 1085), (33.0, 36.4, "Base swim speeds from Skyrim", 1085)]
-TIGHT, DROP = "tight" in sys.argv, (143, 192)  # The frames the tighter opening leaves out (5.96 to 8 s)
+TIGHT, DROP = FILM or "tight" in sys.argv, (143, 192)  # The frames the tighter opening leaves out (5.96 to 8 s)
 SAVED = (DROP[1] - DROP[0]) / FPS if TIGHT else 0
 if TIGHT:  # From the third line on, everything is earlier; that line is also read a little faster, as the stand-in is slow
-    CUES = [0.1, 3.05, 6.95] + [round(q - SAVED, 2) for q in CUES[3:]]
+    CUES = [0.1, 3.05, 6.7 if TOLD else 6.95] + [round(q - SAVED, 2) for q in CUES[3:]]
 rng = np.random.default_rng(7)
 
 
@@ -38,6 +43,9 @@ def db(x, level):
 
 def curve(*keys):
     return np.interp(np.arange(N) / SR, *zip(*keys))[:, None]
+
+
+SPOKEN = []  # When each line starts and ends, for the captions
 
 
 def sound():
@@ -118,9 +126,10 @@ def sound():
     voice = np.zeros((N, 2))
     ends = 0
     for k, at in enumerate(CUES, 1):
-        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / f"standin/{k}.wav"), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse" + (",atempo=1.15" if TIGHT and k == 3 else ""), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
+        s = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / (f"voice/{k}.mp3" if TOLD else f"standin/{k}.wav")), "-af", "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse" + (",atempo=1.15" if TIGHT and k == 3 and not TOLD else ""), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, "f4")
         assert at >= ends and at + len(s) / SR < over, (k, ends)
         ends = at + len(s) / SR
+        SPOKEN.append((at, ends))
         print(f"line {k}: {at:.1f} to {ends:.1f} s")
         i = int(at * SR)
         low = 0.3 if k == 5 else 0.6  # The slowed bite is loud, and its line has to be heard
@@ -139,14 +148,16 @@ def frame(n):
     t = n / FPS
     if t >= END - 1e-6:
         return Image.new("RGB", (W, H)).tobytes()
-    im = Image.open(ROOT / f"{'gray_real' if LIVE else 'gray'}/{n + 1:04d}.png").convert("RGB")
+    im = Image.open(ROOT / f"{'film' if FILM else 'gray_real' if LIVE else 'gray'}/{n + 1:04d}.png").convert("RGB")
     assert im.size == (W, H), n
-    ImageDraw.Draw(im).text((28, 34), ("REAL FISH, ROUGH SET   " if LIVE else "GREY TEST   ") + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
+    if not FILM:
+        ImageDraw.Draw(im).text((28, 34), ("REAL FISH, ROUGH SET   " if LIVE else "GREY TEST   ") + [name for at, name in BEATS if at <= t][-1], (235, 235, 235), ImageFont.truetype("arialbd.ttf", 22), stroke_width=2, stroke_fill=(20, 20, 20))
     def words(text, y, k, font, size):
+        y, size = y * BIG, int(size * BIG)
         over = Image.new("L", (W, H))
-        ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=1)
+        ImageDraw.Draw(over).text((W / 2, y), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=round(BIG))
         soft = Image.new("L", (W, H))
-        ImageDraw.Draw(soft).text((W / 2 + 1, y + 2), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=4)
+        ImageDraw.Draw(soft).text((W / 2 + BIG, y + 2 * BIG), text, 255, ImageFont.truetype(font, size), anchor="mm", stroke_width=int(4 * BIG))
         im.paste((8, 14, 14), (0, 0), soft.point(lambda q: int(q * k * 0.55)))
         im.paste((245, 238, 220), (0, 0), over.point(lambda q: int(q * k)))
 
@@ -162,7 +173,7 @@ def frame(n):
 
 if __name__ == "__main__":
     a = sound()
-    track = ROOT / ("tight_sound.f32" if TIGHT else "real_sound.f32" if LIVE else "gray_sound.f32")
+    track = ROOT / ("film_sound.f32" if FILM else "tight_sound.f32" if TIGHT else "real_sound.f32" if LIVE else "gray_sound.f32")
     (ROOT / "gray_sound.f32" if LIVE else track).write_bytes(a.astype("f4").tobytes())
     for x, y in zip([0, *CUES], [*CUES, 60]):
         print(f"{x:5.1f}-{y:4.1f} s  loudest moment {20 * np.log10(np.abs(a[int(x * SR) : int(y * SR)]).max()):.0f} dB, average {20 * np.log10(np.sqrt((a[int(x * SR) : int(y * SR)] ** 2).mean())):.0f} dB")
@@ -174,8 +185,13 @@ if __name__ == "__main__":
         (ROOT / "real_sound.f32").write_bytes(a[int((first - 1) / FPS * SR) : int(last / FPS * SR)].astype("f4").tobytes())
     shown = list(range(first - 1, last))
     if TIGHT:
-        out, shown = ROOT / "slaughterfish_tight.mp4", [n for n in shown if not DROP[0] <= n < DROP[1]]
-    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(track), "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-t", str(len(shown) / FPS), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+        out, shown = ROOT / ("slaughterfish_short.mp4" if FILM else "slaughterfish_tight_voice.mp4" if TOLD else "slaughterfish_tight.mp4"), [n for n in shown if not DROP[0] <= n < DROP[1]]
+    if FILM:
+        from voice import LINES
+
+        clock = lambda q: f"00:00:{int(q):02d},{round(q % 1 * 1000) % 1000:03d}"
+        (ROOT / "slaughterfish_short.srt").write_text("\n".join(f"{k}\n{clock(a)} --> {clock(b + 0.25)}\n{text}\n" for k, ((a, b), text) in enumerate(zip(SPOKEN, LINES.values()), 1)), encoding="utf-8")
+    run = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(track), "-c:v", "libx264", "-crf", "16" if FILM else "21", "-preset", "slow" if FILM else "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k" if FILM else "160k", "-t", str(len(shown) / FPS), "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     with Pool(6) as pool:
         for b in pool.imap(frame, shown, 8):
             run.stdin.write(b)
