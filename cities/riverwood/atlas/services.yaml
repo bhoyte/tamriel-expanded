@@ -81,8 +81,8 @@ answers:
   - id: SV-dung
     need: Horse dung
     where: YD-manure
-    answer: The clamp holds about eight months of rotted dung. The fenced beds can use only 2.7 t of about 26 t a year. All the planned gardens would take 12. The rest goes back to the farms with the pack string, which leaves empty.
-    cost: Up to 23 t a year has to leave, and the string goes home about 44 t light.
+    answer: The clamp holds about eight months of rotted dung. Horses leave about 26 t a year, and all the gardens on S14 take 12. The rest goes back to the farms with the pack string, which leaves empty.
+    cost: About 14 t a year has to leave, and the string goes home about 44 t light.
     shows: A steaming heap in winter, dark panniers kept apart from the food sacks.
     unsure: Whether the farms want it, and whether the carrier would take it. This is our idea.
   - id: SV-ash
@@ -127,5 +127,15 @@ answers:
     unsure: Whether the village would share one oven. Waits for Codex.
   - id: SV-sick
     need: Sickness and birth
-    where: open
-    answer: Nothing in our layers covers this yet. S10 and S11 should say who helps, and with what.
+    where: [each home, Sleeping Giant Inn, Riverwood Trader]
+    answer: The sick stay in the warm hall at home, and next door takes over their water, wood and cooking. NH-3's eldest is the one people send for at a birth or a fever. A traveller who falls ill keeps a room at the Inn. Potions come from the Trader. A bad case goes to the Temple of Kynareth in Whiterun.
+    cost: Lamp fat for night watches is already short. S9 and S10 set no days aside for illness.
+    shows: A lit window long after the others, a second bucket by a door, herbs drying under the eaves.
+    unsure: The helpers are our idea. What the temple and the Trader offer in the game waits for Codex, and so do the herbs.
+  - id: SV-cow
+    need: The village cow
+    where: [FN-cow-paddock, ST-hay-barn]
+    answer: She grazes on a tether on the open meadow by day and sleeps in the pen. The meadow is also cut once for about 2 t of winter hay. Most fits in the barn, and the last 280 kg stands beside the pen and is eaten first.
+    cost: About 8 days of mowing, turning and carrying each July. The meadow has about 2.9 ha of gentle ground, and she needs 1.6.
+    shows: A tether peg in a circle of short grass, and a haycock by the pen that shrinks through autumn.
+    unsure: What she eats and what the meadow yields are our trial figures.

@@ -53,6 +53,7 @@ def _build_surface_png_b64(g: dict) -> str:
 
 def build() -> None:
     g = json.loads((DATA_DIR / "ground.json").read_text(encoding="utf-8"))
+    ground_yaml = yaml.safe_load((ATLAS_DIR / "ground.yaml").read_text(encoding="utf-8"))
     s4 = yaml.safe_load((ATLAS_DIR / "draft/S4.yaml").read_text(encoding="utf-8"))
     s5 = yaml.safe_load((ATLAS_DIR / "draft/S5.yaml").read_text(encoding="utf-8"))
 
@@ -133,6 +134,7 @@ def build() -> None:
         "clamps": g.get("clamps", []),
         "new_ways": g.get("new_ways", []),
         "trees": trees_out,
+        "crown_m": ground_yaml["trees"]["crown_m"],
         "felled": felled_out,
         "things": things_out,
         "shapes": shapes,
@@ -397,8 +399,8 @@ function buildMap(){
   const gT = el('g', { id: 'ly-trees', 'pointer-events': 'none' }, svg);
   D.trees.forEach(t => {
     const [x,y] = toSvg(t[0], t[1]);
-    const r = Math.max(1.2, Math.min(4.8, t[2] * 0.22));
     const isMaple = t[3] === 1, isGame = t[4] === 1;
+    const r = isMaple ? Number((D.crown_m && D.crown_m.maple) || 2.2) : Number((D.crown_m && D.crown_m.pine) || 2.6);
     el('circle', {
       cx: x, cy: y, r,
       fill: isMaple ? '#c49635' : (isGame ? '#2c4d2e' : '#244028'),

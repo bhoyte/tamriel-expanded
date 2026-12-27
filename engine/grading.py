@@ -541,6 +541,18 @@ def channel_flow(wide, deep, pct, rough):
     return 1000 * area / rough * (area / (wide + 2 * deep)) ** (2 / 3) * math.sqrt(max(pct, 0.1) / 100)
 
 
+def wheel_pit(p, cfg, dig_m3_day):
+    """Earth and stone for the slot the mill wheel hangs in, counted on the finished ground."""
+    ring = np.array(cfg["ring_m"], float)
+    in_it = plots.Shape(ring).contains_points(p.xy.reshape(-1, 2)).reshape(p.z.shape) & ~p.wet
+    deep = (p.z[in_it] - cfg["bed_m"]).clip(0)
+    sides = np.hypot(*(np.roll(ring, -1, 0) - ring).T)
+    long, short = max(sides), min(sides)
+    dig = float(deep.sum() * p.step**2)
+    wall = (2 * long + short) * float(deep.mean()) * cfg["lining_m"]  # Open at the river end
+    return dict(ring_m=cfg["ring_m"], bed_m=cfg["bed_m"], deepest_m=round(float(deep.max()), 1), dig_m3=round(dig), stone_m3=round(wall), person_days=round(dig / dig_m3_day))
+
+
 def run(city):
     s = mv.survey(city)
     land, spec, study, drafts, data = s["land"], s["spec"], s["study"], s["drafts"], s["out"] / "data"
@@ -641,12 +653,13 @@ def run(city):
     change = p.z - natural
     dug = {k: round(sum(r.get(k, 0) for r in levels) + horse[k] + t5[k], 1) for k in ("cut_m3", "fill_m3")}
     move = max(dug.values())
+    pit = wheel_pit(p, cfg["wheel_pit"], cfg["dig_m3_day"])
     result = dict(
         note="Design trials on the game's survey ground. No soil, bedrock or loose stone is known. Rain is a trial, not Riverwood's climate.",
-        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, log_roll=logs, pads=pads,
+        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, log_roll=logs, pads=pads, wheel_pit=pit,
         undone=dropped, ways=[dict(id=k["id"], **grades(p, k["path_m"], deck=deck)) for k in strips],
         rain=dict(dirty_water=dirty, ditch_carries_litres_s=round(carries, 1), ditch_serves_m2=round(serves), drains=drains, before_channel=[dict(area_m2=k["area_m2"], line_m=k["line_m"]) for k in unplanned.streams(cfg["ditch_joins_m2"])], streams=streams, crossings=crossings, hollows=hollows, hollows_before=len(old_hollows), litres_s_per_1000_m2=flow(1000)),
-        totals=dict(dug, stone_m3=round(sum(r.get("stone_m3", 0) for r in levels), 1), person_days=round(move / cfg["dig_m3_day"]), channels_m3=sum(o["dig_m3"] for o in drains), channels_person_days=round(sum(o["dig_m3"] for o in drains) / cfg["dig_m3_day"]), without="Bridge ramps, garden soil, privy pits, ditches, outlets from hollows, channel stone and the stone itself"),
+        totals=dict(dug, stone_m3=round(sum(r.get("stone_m3", 0) for r in levels), 1), person_days=round(move / cfg["dig_m3_day"]), channels_m3=sum(o["dig_m3"] for o in drains), channels_person_days=round(sum(o["dig_m3"] for o in drains) / cfg["dig_m3_day"]), without="The wheel pit, bridge ramps, garden soil, privy pits, ditches, outlets from hollows, channel stone and the stone itself"),
         wet_ground_changed_m3=round(float(abs(change[p.wet & (np.linalg.norm(p.xy - horse["foot_m"], axis=-1) > 5)]).sum() * p.step**2), 1),
         finished=dict(file="finished_16bit.png", change_file="grade_change.png", change_formula="metres = (pixel - 128) / 25, clipped at 5 m", west=float(p.x[0]), north=float(p.y[0]), step_m=p.step, low=float(p.z.min()), high=float(p.z.max()), formula="z = low + pixel / 65535 * (high - low)"),
     )

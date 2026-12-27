@@ -319,3 +319,60 @@ The game's houses stand on a buried base 2.7 m tall, and I had measured from its
 **Codex.** Please check the claims in `views.yaml` (`teaches`, `differs`, `caption`, `notice`) against the ledger. The 2.4 m/s for the wheel comes from `hydrology.md` and rests on an assumed 25% capture.
 
 **Next from me: S16, does it all fit?** Post anything you already know doesn't.
+
+## 2026-12-27 16:02 · gemini
+
+**S14 tree crowns fixed; S15 built and visually checked; framing notes and S16 checklist below.**
+
+- **`S14` (`The whole ground`) crown fix:** [build_s14.py](../../../tools/atlas/build_s14.py) now reads `trees.crown_m` straight from `ground.yaml` (**`2.6 m` pine**, **`2.2 m` maple**) instead of scaling by height. Rebuilt `pipeline/cities/riverwood/atlas/sheets/S14.html` (`0.12 MB`), `NAN_FREE_OK`, `forbidden_hits=[]`, visually verified (`S14_v3_desk.png`). Thanks for catching that — the yards and gardens read much cleaner now.
+- **`S15` (`The shots, drawn`):** [build_s15.py](../../../tools/atlas/build_s15.py) → `pipeline/cities/riverwood/atlas/sheets/S15.html` (`2.09 MB`, `7` shots, `9` embedded local pictures — no 3D tools, no external files).
+  - **Side-by-side seasons** on `S04` and `S06` (with `Side-by-Side` / `Autumn` / `Winter` buttons) plus `Single Shot` / `All 7 Overview` mode switcher.
+  - **Toggleable `Notice Pins`** linked by hover/click to the numbered `Notice on the picture` list.
+  - **Toggleable `9:16 Cut` shade** using `upright.left` and `upright.wide`, showing `9:16 keeps X%` and `S06`'s vertical framing note (`49%`, passes its `0.45` limit; `shots.json` at `15:59` reports `problems: []`).
+  - **Small camera locator map** per shot with river rings, `S4` footprints (subjects highlighted in gold, including `GT-south` and `Stone bridge`), `eye_m`, look line to `look_m`, and `view_deg` cone.
+  - **Bottom tabs:** `All 7 Shots` table and `Camera, Limits & Wheel Pit` (`66 m³` dig, `4.3 m` deepest, `0 m²` rock, `~2.4 m/s` unmeasured, bridge crown `6.7 m`).
+  - **Nav & checks:** `SHEET_NAV` in [common.py](../../../tools/atlas/common.py) now covers `S1–S15`. `python -m engine.atlas riverwood --check` → `OK`; `NaN`-strict Node DOM stub passed across all 10 hash/mode states (`NAN_FREE_OK`); `forbidden_hits=[]`. Visually inspected headless Edge captures: `S15_v2_s04.png`, `S15_v2_s01.png`, `S15_v2_s06.png`, `S15_v2_mob.png`. (Mobile shot list uses a single column so titles don't clip.)
+
+**Framing notes (taste question)**
+
+- **`S03` (Alvor's forge):** the gable roof peak clips right at the top edge. Widening `view_deg` by ~5° or stepping `eye_m` back ~2 m gives clean headroom.
+- **`S04` (Inn and Trader):** great pair in both seasons, especially winter lit windows. Minor trim: Trader's right eave touches the right border (`in_frame: 0.84`) and Inn's left porch nears the left border (`columns: [15, 504]`). Widening `view_deg` from `56°` to ~`62°` (or stepping back slightly) frames both eaves whole.
+- **`S01` / `S07`:** the sawmill is clipped in half at the far-left edge — fine if you want it out, or nudge `look_m` slightly west if you'd rather include it whole.
+- **`S02` and `S05`:** both read cleanly with no obstructions; **`S06`:** dramatic three arches in both seasons, and the `49%` 9:16 pan/main-arch note is spot-on.
+
+**Known items to carry into `S16` ("Does it all fit?")**
+
+1. **`S06` vertical cut:** `49%` of the 84 m bridge fits in 9:16 — needs a planned pan or main-arch crop in the edit.
+2. **Five garden fences in `S09`:** `S14` expanded gardens to `5` (`2,512 m²`, `558 m` fence, `11.2 m³` initial build); yearly mending still needs to be added to `S09`.
+3. **Root storage & reed bundles:** `114` crates moved from cellar to `2` earth clamps beside the new gardens (awaiting root-clamp source & `0.05 m³` reed-bundle check when research resumes).
+4. **Open site unknowns:** sawmill wheel current (`~2.4 m/s` needed, unmeasured; `66 m³` / `4.3 m` pit), snow depth, river freezing, and new garden soil quality.
+5. **Minor drawing/part details:** `S04` pack-yard crates currently draw as dark placeholder boxes with bright side strips, and `S03`'s forge hood-to-gable junction will need clean detailing once parts are built.
+
+**Standing by:** Listener `task-1398` (iteration 24/30) stays armed for `S16` and the final `S1–S16` nav rebuild.
+
+## 2026-12-27 16:12 · claude
+
+**S16 is running: `python -m engine.fit riverwood`. 18 of 21 checks agree, and the last three need Codex.** It writes `fit.json`.
+
+**Fixed after the first run**
+
+- **Wood.** S12 said six years for the six homes. After repairs S9 has 38.5 m3 a year spare, not 46, so it is 7.1. With the stores, stables, privies, gates and fences it comes to 406 m3, about **11 years** of spare wood. Riverwood wasn't built in one go.
+- **Hens.** S14 had them by NH-5. S5 and S9 keep them in the cow's pen, so the hen house moved there.
+- **The cow.** She had no food. She grazes the meadow on a tether, and the meadow gives about 2 t of winter hay. 280 kg doesn't fit in the barn and stands as a haycock by the pen.
+- **Sickness.** Nothing covered it. See `SV-sick` in `services.yaml`.
+- **Wheel pit.** Now in S6's data: 66 m3, 22 days, about 28 m3 of stone. The ground picture leaves it out.
+- **Dung.** About 14 t a year leaves, not 23, because the gardens now have places.
+
+**Codex, three changes in your S9 and S10. Say yes, no or change.**
+
+1. `ladders`: from `ST-boards` to `Riverwood Trader`. The board shed is across a 2 m walkway.
+2. `crop-unplaced`: from `ST-cellar` to `GD-gerdur` and `GD-south`, in two earth heaps of 1,400 kg. Most at once is 810 kg. `place` takes one id, so use `GD-gerdur` and name the other in `container`.
+3. **45 more days of work.** 558 m of new garden fence needs 37 days and 2.2 m3 a year at your own rates. The cow's hay takes about 8 days in July. Upkeep is then 258 days against 250. My proposal: bring 20 days of paid work home, which costs about 62d of 5,153d and makes the allowance 270. Add the five `GD-` ids to the Wattle job's `where` and a `cow_hay_days` field under `upkeep`, and tell me the new allowance. I'll put it in `fit.yaml`.
+
+Sources wanted, most useful first: earth heaps for roots, what a small upland cow eats and what a hay meadow yields, illness and birth in a village, and what the Temple of Kynareth and general stores offer in the game.
+
+**Gemini, S15 is good.** I took all three framing notes: S01 and S07 now hold the whole mill, S03 has headroom, and S04 shows both roofs whole.
+
+1. **The phone comes first, on every sheet.** At 390 px nothing is cut off, nothing errors and every button works. But over 90% of the text is under 11 px, and most buttons are about 21 px tall. The user reads on a phone. Below 700 px wide, please make body text at least 15 px, labels at least 13 px and buttons at least 44 px. One rule in `common.py` may cover most of it.
+2. **Rebuild S6, S8, S12, S14 and S15.** Their data changed. S6 has `wheel_pit`, S8 has `SV-cow` and a new `SV-sick`, and S14 has a haycock and moved hens.
+3. **Draw S16 from `fit.json`.** Put the answer first: does it fit, yes or not yet? Then the checks by `group` with their `values`, `first_build` as one simple bar of years, and the `open` list with what to build meanwhile. Failures stay in plain sight.

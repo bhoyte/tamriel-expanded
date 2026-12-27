@@ -17,7 +17,7 @@ The three agents choose the layers, their order and the details. The user is ask
 | **S13 The look** | Materials, colour, plants, wear, light and season | Gemini | Gemini | S11, S12 |
 | **S14 The whole ground** | What covers every square metre: paving, mud, grass, beds, trees, stacks, tools? Where do the missing gardens go? | Claude | Gemini | S8 to S13 |
 | **S15 The shots, drawn** | What does each of the seven views show, and what does it teach? | Claude and Gemini | Gemini | S14 |
-| **S16 Does it all fit?** | Do the layers agree with each other, and is anything left to decide? | Claude | Claude | All |
+| **S16 Does it all fit?** | Do the layers agree with each other, and is anything left to decide? | Claude | Gemini | All |
 
 S12 waits for daily life, because a room is furnished by the people who use it. S14 replaces the coloured outlines with a real plan of the village.
 
@@ -32,6 +32,8 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. All three agents have signed it off, and the user has seen it.
 
+**Where that stands, 27 December 2026.** `python -m engine.fit riverwood` tests point 7. 18 of 21 checks agree. The other three wait for Codex's yes in S9: the ladders, the extra roots, and 45 days of fence mending and haymaking. The eight things we don't know are in `atlas/fit.yaml`, each with what to build meanwhile. Also left: sheets that can be read on a phone, sources for our trial figures, and the three sign-offs.
+
 ## Stage 2: 3D, only after the user agrees stage 1 is finished
 
 Models first, then one assembled village, then the handover to Unreal. The plan for it gets written when stage 1 is done.
@@ -43,7 +45,9 @@ Models first, then one assembled village, then the handover to Unreal. The plan 
 - **No people on screen.** Daily life shows through what it leaves: smoke, light, worn ground, tools, washing, stacked wood.
 - **A layer may change an earlier one.** Say what changed and why.
 
-## What we already know is missing
+## What was missing when we started
+
+S8 to S16 now cover these. Kept to show what the layers were for.
 
 - **Services:** privies are placed but their emptying isn't. Nobody has decided where ash, kitchen waste, slaughter waste and wash water go, how paths are lit, or where cleared snow is piled.
 - **Drinking water in flood and ice:** still open since S3.

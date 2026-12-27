@@ -85,7 +85,8 @@ things:                            # Each has a job from another sheet. beside: 
   - {id: linen, name: Drying lines, beside: NH-2, side: back, off_m: 3.5, why: "Inn bedding dries here (S9, S10)"}
   - {id: tally, name: Tally post, beside: "Gerdur's house", side: front, off_m: 2, along: 0.8, why: "The mill's logs and boards are counted (S9)"}
   - {id: nets, name: Net rack, beside: NH-3, side: back, off_m: 3, why: "Fish are part of the year's food (S9)"}
-  - {id: hens, name: Hen house, beside: NH-5, side: left, off_m: 2.5, why: "Shut at night against foxes (S5)"}
+  - {id: hens, name: Hen house, beside: FN-cow-paddock, at_m: [796.5, -1531.5], why: "In the night pen with the cow, shut against foxes (S5, S9)"}
+  - {id: haycock, name: Haycock, beside: FN-cow-paddock, at_m: [801, -1537], why: "The cow's hay that the barn can't take. It is eaten first (S16)"}
   - {id: bow, name: Straw target, beside: "Faendal's house", side: back, off_m: 5, why: "Faendal hunts and practises, facing the slope"}
   - {id: lute, name: Bench by the door, beside: "Sven's house", side: front, off_m: 1.0, along: 0.8, why: "Sven plays outside in summer (S11)"}
   - {id: sawhorse, name: Sawhorse, beside: NH-1, side: back, off_m: 3, why: "The sawyer's home work (S12)"}

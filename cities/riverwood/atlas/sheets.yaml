@@ -161,7 +161,7 @@ sheets:
 
   - id: S15
     name: The shots, drawn
-    status: ready
+    status: drafted
     drawn_from: views.yaml
     question: What does each of the seven views show, and what does it teach?
     must_answer:
@@ -170,7 +170,8 @@ sheets:
 
   - id: S16
     name: Does it all fit?
-    status: waiting
+    status: ready
+    drawn_from: fit.yaml
     question: Do the layers agree, and is anything left that would stop a builder?
     must_answer:
       - Do numbers and places match across every sheet?

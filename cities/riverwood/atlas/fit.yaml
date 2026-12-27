@@ -1,0 +1,42 @@
+# S16: does it all fit? Claude keeps this file. engine/fit.py reads it, tests the layers against each other and writes fit.json.
+version: 1
+rules:
+  works_days: 250                  # S9's yearly allowance for upkeep
+  weave_m_day: 3                   # S9's rate for wattle
+  weave_share: 0.2                 # S9 reweaves a fifth a year
+  wattle_m3_m: 0.02                # S5's trial rate
+  dig_m3_day: 3                    # S6's rate
+  place_clear_m: {building: 3, tree: 2}
+  floor_slack_m: 0.02
+cow:                               # Our trial figures. All need sources
+  days_on_grass: 180
+  dry_kg_day: 11
+  gentle_meadow_ha: 2.9           # Meadow under 25% slope that she can walk to, measured on S14
+  meadow_kg_ha: 2500               # Dry hay weight from one rough cut or a season's grazing
+  mow_ha_day: 0.3
+  turn_and_carry: 2                # Days of drying and carrying for each day of mowing
+
+# Every daily need, and the entry that answers it. {file: [id, ...]}
+needs:
+  Water: {services: [SV-drink, SV-flood, SV-ice, SV-washing]}
+  Waste: {services: [SV-slops, SV-privy, SV-dung, SV-ash]}
+  Heat and smoke: {services: [SV-smoke]}
+  Light: {services: [SV-light]}
+  Fire: {services: [SV-fire, SV-near]}
+  Food: {services: [SV-food]}
+  Snow: {services: [SV-snow]}
+  Sickness and birth: {services: [SV-sick]}
+  Animals: {services: [SV-cow, SV-dung]}
+  Belief and burial: {S11: [S11-burial-ground, S11-bridge-shrine]}
+  Meeting and quarrels: {S11: [S11-gathering-green, S11-gerdur-yard-council]}
+
+# What we still don't know, and what a builder does meanwhile
+open:
+  - {id: wheel, what: "Whether the river can turn the mill wheel", build: "The wheel in its pit, standing still", stops: false}
+  - {id: ice, what: "How deep snow lies and whether the river freezes", build: "25 cm of trodden snow and an open river", stops: false}
+  - {id: rockfall, what: "Whether rocks can fall on the rear bench", build: "The homes where S4 puts them. No fallen blocks near them", stops: false}
+  - {id: fire_gap, what: "What distance between timber homes is safe", build: "The 5.8 m gap between the Inn and NH-4, with nothing stored in it", stops: false}
+  - {id: soil, what: "Whether the garden soil is any good", build: "Dark dug beds with dung on them", stops: false}
+  - {id: books, what: "How the village pays its way. S9's trade falls short each year", build: "Nothing changes on the ground", stops: false}
+  - {id: customs, what: "Which customs have a real parallel", build: "Only the marks S11 lists, called ours on screen", stops: false}
+  - {id: parts, what: "How the owned building parts look up close", build: "Test on one house first, once 3D is allowed", stops: false}

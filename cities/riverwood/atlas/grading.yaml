@@ -76,5 +76,9 @@ channel:                             # Open, stone sides and bed. Heads are wher
   waste: [WK-privies, WK-privies-south, YD-manure]
   also_off: [YD-gardens, YD-gardens-back, YD-firewood, YD-horse-bank, YD-log-bank, YD-manure]
 hollow: {deep_m: 0.15, area_m2: 15, near_m: 30, matters_m3: 5}   # Smaller dips are left alone
+wheel_pit:                          # A stone-lined slot open to the river, for the mill wheel (S15). Dug on paper only, the ground picture leaves it out
+  ring_m: [[638.0, -1454.6], [639.5, -1456.1], [632.4, -1463.1], [631.0, -1461.6]]
+  bed_m: -1.3
+  lining_m: 0.4
 trench: {wide_m: 0.8, side_run: 0.5}
 dig_m3_day: 3                                # Trial for one person, loosened, lifted and barrowed a short way

@@ -24,7 +24,7 @@ shots:
     shot: RW_S01_ValleyReveal
     name: The valley opens
     eye_m: [672, -1628]
-    look_m: [722, -1490]
+    look_m: [714, -1490]
     eye_high_m: 26
     shift: -0.2
     view_deg: 64
@@ -57,7 +57,8 @@ shots:
     eye_m: [673, -1487]
     look_m: [686, -1470.5]
     eye_high_m: 1.6
-    view_deg: 55
+    shift: 0.06
+    view_deg: 61
     seasons: [autumn]
     subjects: ["Alvor's house and forge"]
     teaches: "A smithy is the biggest fire risk in a wooden village, so everything round it is stone, clay or ash."
@@ -71,7 +72,7 @@ shots:
     eye_m: [690.5, -1484]
     look_m: [740, -1489.5]
     eye_high_m: 1.6
-    view_deg: 56
+    view_deg: 63
     seasons: [autumn, winter]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader"]
     teaches: "Travellers feed this village. Loads stop at the Trader and people sleep at the Inn."
@@ -115,7 +116,7 @@ shots:
     shot: RW_S07_WinterWrap
     name: The same valley in winter
     eye_m: [672, -1628]
-    look_m: [722, -1490]
+    look_m: [714, -1490]
     eye_high_m: 26
     shift: -0.2
     view_deg: 64

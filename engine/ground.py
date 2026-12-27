@@ -377,9 +377,12 @@ def run(city, look_for_more=False):
     # Things people use
     things, stood = [], built | channel | beds | heap | g.wet | g.rock
     for row in cfg["things"]:
-        owners = [r for r in rows if r["id"].startswith(row["beside"][:-1])] if row["beside"].endswith("*") else [by[row["beside"]]]
+        if "at_m" in row:  # A set spot, for things beside a fence
+            owners = [dict(id=row["beside"])]
+        else:
+            owners = [r for r in rows if r["id"].startswith(row["beside"][:-1])] if row["beside"].endswith("*") else [by[row["beside"]]]
         for r in owners:
-            p = place(r, row)
+            p = np.array(row["at_m"], float) if "at_m" in row else place(r, row)
             if stood[g.at(p)] or packed[g.at(p)]:  # Slide to the nearest free cell within 4 m
                 near = np.hypot(*(g.xy - p).transpose(2, 0, 1))
                 near[stood | packed] = 99

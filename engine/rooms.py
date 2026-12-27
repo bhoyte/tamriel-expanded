@@ -549,7 +549,7 @@ def run(city):
     if missing:
         wrong["not drawn"] = missing
     new = [r for r in result if r["id"].startswith("NH-")]
-    totals = dict(beds=sum(r["sleeps"] for r in result), new_homes_logs_m3=round(sum(r["logs_m3"]["all"] for r in new), 1), spare_logs_m3_year=stock["wood"].get("spare_m3", 46.06) if isinstance(stock["wood"], dict) else 46.06)
+    totals = dict(beds=sum(r["sleeps"] for r in result), new_homes_logs_m3=round(sum(r["logs_m3"]["all"] for r in new), 1), spare_logs_m3_year=round(stock["upkeep"]["headroom_after_m3"], 1))  # What S9 has left once repairs are done
     totals["years_of_spare_wood"] = round(totals["new_homes_logs_m3"] / totals["spare_logs_m3_year"], 1)
     return dict(note="Metres on the building. Rooms are our design. Wood figures are trials.", totals=totals, problems={k: v for k, v in wrong.items() if v}, buildings=result), out / "data/rooms.json"
 

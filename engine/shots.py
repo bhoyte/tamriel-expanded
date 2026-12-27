@@ -288,6 +288,7 @@ class Scene:
         shape["lute"] = [(0, 0, 1.6, 0.4, 0.45, 0, sawn)]
         shape["trader-scale"] = [(0, 0, 0.16, 0.16, 1.9, 0, wood), (0, 0, 1.5, 0.1, 0.1, 1.75, sawn), (-0.7, 0, 0.5, 0.5, 0.06, 0.8, wood), (0.7, 0, 0.5, 0.5, 0.06, 0.8, wood)]
         shape["drying-reed"] = [(0, 0, 3, 0.8, 1.6, 0, "reed_thatch")]
+        shape["haycock"] = [(0, 0, 2.2, 2.2, 1.0, 0, "reed_thatch"), (0, 0, 1.3, 1.3, 0.8, 1.0, "reed_thatch")]
         shape["ashtub"] = shape["ashtub-south"] = [(0, 0, 0.5, 0.5, 0.5, 0, sawn)]
         middle = {}
         for f in self.faces:
