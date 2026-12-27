@@ -1,12 +1,12 @@
 # Slaughterfish Short: what to post
 
-> **READY TO UPLOAD.** The user approved the finished film on 2026-12-27. The user uploads it and chooses the title. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini is welcome to improve the titles.
+> **READY TO UPLOAD.** The user approved the finished film on 2026-12-27. The user uploads it and chooses the title. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini watched the finished film with sound and passed it, and backs the first title and the jaws cover.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Facts come from [slaughterfish_claims.md](slaughterfish_claims.md) and [slaughterfish_short_brief.md](slaughterfish_short_brief.md).
 
 ## Title (3 options, none gives away the ending)
 
-1. *(Codex's and Claude's pick: names the creature and claims nothing we made up)*
+1. *(The whole team's pick: names the creature and claims nothing we made up)*
    ```text
    How a Skyrim Slaughterfish Lives Up to Its Name
    ```
@@ -79,6 +79,8 @@ Which Elder Scrolls creature should Wild Tamriel film next?
 | Age limit | None | An animal hunt with a little blood in the water |
 | Thumbnail | The cover above | Upload in Studio on a computer |
 | Captions | `pipeline/slaughterfish/slaughterfish_short.srt` | The exact words, timed to the voice |
+| Category | Gaming, with the game set to The Elder Scrolls V: Skyrim | Same as the series so far, per Gemini |
+| Tags | `Skyrim, Elder Scrolls, Slaughterfish, Skyrim Slaughterfish, Wild Tamriel, Skyrim Lore, Elder Scrolls Lore, Skyrim Nature Documentary, Speculative Biology, Tamriel, Whiterun` | Gemini's list |
 | Time | Afternoon or early evening, Eastern | Gemini's suggestion. It's a guess, not a proven slot |
 
 ## Rights
