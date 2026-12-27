@@ -1,0 +1,678 @@
+# Every building in Riverwood, in plan. Data for sheet S12, read by engine/rooms.py. Claude keeps this file.
+# Metres on the building itself. Stand in front and face it: x runs left to right, y runs from the front edge of its
+# S4 shape to the back, z is height above the main floor. S6 sets how high that floor stands on the land.
+# Sizes of the seven known buildings, and which furniture each one has, come from the game. Where things stand is ours.
+note: Rooms are our design. The game gives the sizes of the known buildings, their doors, beds, hearths and furniture.
+
+rules:
+  body_m: 0.5                  # Room for one person to pass. Trial
+  walk_head_m: 1.75            # Least headroom to walk on the main floor
+  loft_head_m: 1.2             # Lofts are crouched in
+  bed_head_m: 0.8              # Above a mattress, to sit up on an elbow
+  hearth_to_bed_m: 0.9         # From fire to bedding. Trial
+  hearth_clear_up_m: 2.4       # Open height above a fire that has no hood
+  flood_m: 3                   # The flood S4 keeps homes above
+  door_match_m: 0.8            # How closely a door must sit to the one on S4
+  wall_m: 0.2
+  sawn_yield: 0.5              # Usable timber from a log. Trial
+  shingle_log_m3_m2: 0.05      # As on S7
+
+# size: along x, along y, height. holds: how much of a stocked good one of them takes, in the good's own unit
+kinds:
+  bed1: {size: [1.9, 0.8, 0.5], sleeps: 1}
+  bed2: {size: [1.9, 1.4, 0.5], sleeps: 2}
+  boxbed: {size: [2.0, 0.9, 1.9], sleeps: 1}
+  cot: {size: [1.3, 0.65, 0.5], sleeps: 1}
+  pallet: {size: [1.9, 0.7, 0.15], sleeps: 1}
+  chest: {size: [0.9, 0.45, 0.5]}
+  wardrobe: {size: [1.1, 0.5, 1.8]}
+  cupboard: {size: [1.1, 0.45, 1.7]}
+  shelf: {size: [1.4, 0.35, 1.8]}
+  table: {size: [1.8, 0.8, 0.75]}
+  tableset: {size: [1.9, 1.7, 0.75]}        # A table with a bench down each side
+  roundtable: {size: [0.9, 0.9, 0.75]}
+  bench: {size: [1.6, 0.35, 0.45]}
+  stool: {size: [0.35, 0.35, 0.45]}
+  counter: {size: [2.4, 0.6, 1.0]}
+  hearth: {size: [1.5, 1.1, 0.3], fire: open}
+  firepit: {size: [4.0, 1.3, 0.3], fire: open}
+  hoodhearth: {size: [1.4, 1.0, 2.6], fire: hood}
+  flue: {size: [1.0, 0.8, 2.6]}
+  forgehearth: {size: [1.6, 1.2, 0.9], fire: hood}
+  cask200: {size: [0.65, 0.65, 0.9]}
+  barrel: {size: [0.6, 0.6, 0.8]}
+  alecask: {size: [0.65, 0.65, 0.9], deep: true}   # deep: stacked two rows back, the front row used first
+  pails: {size: [0.7, 0.35, 0.4]}
+  ashbox: {size: [0.5, 0.4, 0.4]}
+  ladder: {size: [0.6, 0.7, 2.4]}
+  stair: {size: [2.9, 0.9, 2.7]}
+  workbench: {size: [1.8, 0.7, 0.9]}
+  quern: {size: [0.9, 0.7, 0.8]}
+  vat: {size: [1.0, 1.0, 0.9]}
+  bin: {size: [0.6, 0.5, 0.7]}
+  rack: {size: [1.6, 0.4, 1.6]}
+  tub: {size: [0.8, 0.8, 0.6]}
+  crateshelf: {size: [1.2, 0.5, 1.8]}
+  peastack: {size: [0.6, 0.4, 0.75], deep: true}   # Five 25 kg sacks
+  wheatstack: {size: [0.8, 0.45, 0.9], deep: true} # Five 40 kg sacks, on slats
+  saltkegs: {size: [0.6, 0.6, 0.7]}
+  cratestack: {size: [0.6, 0.4, 1.8], deep: true}  # Six vented crates of 25 kg
+  crockrack: {size: [1.5, 0.6, 1.7]}        # Four shelves, 40 crocks of 10 kg
+  cheeserack: {size: [1.5, 0.6, 1.8]}       # Nine shelves, 90 cheeses of 5 kg
+  coalbins: {size: [0.7, 0.7, 1.85]}        # Two 100 kg bins, one on the other
+  boardpile: {size: [3.4, 1.05, 2.0]}       # On stickers, 35 layers of five boards
+  shinglepile: {size: [1.0, 0.8, 1.6]}
+  oatchest: {size: [1.6, 0.8, 1.1]}
+  stall: {size: [1.6, 2.5, 1.4]}
+  anvil: {size: [0.5, 0.5, 0.8]}
+  bellows: {size: [1.2, 0.6, 1.0]}
+  trough: {size: [1.0, 0.5, 0.6]}
+  grindstone: {size: [0.9, 0.5, 1.0]}
+  sawframe: {size: [1.6, 0.9, 2.2]}
+  carriage: {size: [0.9, 8.4, 0.6]}
+  seat: {size: [1.1, 0.55, 0.45]}
+  sled: {size: [2.4, 0.9, 0.4]}
+
+new_home:                      # The shape all six new homes share: Sven's, with a steeper shingled roof
+  size: [12.6, 9.3]
+  shells:
+    - {id: body, x: [0.2, 12.4], y: [3.2, 9.2], ridge_dir: x, top: 3.5, ridge: 6.83, sag: 0.1, cover: shingle, walls: plank}
+    - {id: porch, x: [4.8, 7.8], y: [0.6, 3.2], ridge_dir: y, top: 2.6, ridge: 4.2, sag: 0, cover: shingle, walls: none}
+  decks: [{x: [0.2, 12.4], y: [0.1, 3.2], z: 0, rail: true}]
+  smoke: {x: 6.45, how: "A louvre on the ridge, over a hall that is open to the roof"}
+  rooms:
+    - {id: trade, name: Work room, x: [0.4, 4.1], y: [3.4, 9.0], z: 0}
+    - id: hall
+      name: Hall
+      x: [4.3, 8.9]
+      y: [3.4, 9.0]
+      z: 0
+      open_to_roof: true
+      items:
+        - {k: hearth, at: [5.7, 5.9]}
+        - {k: table, at: [4.5, 8.15]}
+        - {k: bench, at: [4.6, 7.7]}
+        - {k: cask200, at: [5.0, 3.5], note: Water for the first minutes of a fire}
+        - {k: pails, at: [6.95, 3.45]}
+        - {k: cupboard, at: [7.75, 3.45]}
+        - {k: ashbox, at: [6.75, 8.55]}
+        - {k: ladder, at: [4.35, 6.0], to: loft_a}
+        - {k: ladder, at: [8.25, 5.2], to: loft_d}
+    - {id: sleep, name: Sleeping room, x: [9.1, 12.2], y: [3.4, 9.0], z: 0, items: [{k: chest, at: [11.2, 5.3]}, {k: chest, at: [9.2, 8.45]}]}
+    - {id: loft_a, name: Loft over the work room, x: [0.4, 4.1], y: [3.4, 9.0], z: 2.3}
+    - {id: loft_d, name: Loft over the sleeping room, x: [9.1, 12.2], y: [3.4, 9.0], z: 2.3}
+  doors:
+    - {between: [trade, hall], at: [4.2, 4.9], w: 0.8}
+    - {between: [hall, sleep], at: [9.0, 7.6], w: 0.8}
+  openings:
+    - {wall: front, at: 6.3, w: 0.9, z: [0, 2.0], kind: door}
+    - {wall: back, at: 7.9, w: 0.9, z: [0, 2.0], kind: door}
+    - {wall: front, at: 2.2, w: 0.8, z: [1.0, 1.8], kind: window}
+    - {wall: front, at: 10.6, w: 0.8, z: [1.0, 1.8], kind: window}
+    - {wall: back, at: 5.4, w: 0.8, z: [1.0, 1.8], kind: window}
+
+# Stock S9 put in a building that can't hold it, and where it goes instead
+moves:
+  - {goods: crop-unplaced, from: ST-cellar, to: Earth clamps beside the three new gardens, why: "The cellar can't take 56 more crates and still leave a way in. Roots kept in straw under earth need no building, needs_a_source: true"}
+  - {goods: ladders, from: ST-boards, to: Riverwood Trader, why: "The board shed is on the island, across a 2 m walkway"}
+
+buildings:
+  Sleeping Giant Inn:
+    size: [21.8, 18.6]
+    people: 2
+    guests: 10
+    game: {bed: 3, hearth: 1, table: 8, has: "A long fire pit, five feast tables, two rooms to let and a room under the floor"}
+    ours: [A loft of straw pallets over the rooms to let, a box bed for Orgnar, Embry's pallet]
+    faces: 312
+    shells:
+      - {id: hall, x: [0.2, 21.6], y: [6.2, 12.4], ridge_dir: x, top: 6.4, ridge: 10.0, sag: 0.9, cover: thatch, walls: plank}
+      - {id: front_aisle, x: [0.2, 21.6], y: [4.7, 6.2], lean: front, top: 5.0, low: 3.4, cover: thatch, walls: plank}
+      - {id: back_aisle, x: [0.2, 21.6], y: [12.4, 13.9], lean: back, top: 5.0, low: 3.4, cover: thatch, walls: plank}
+      - {id: front_wing, x: [4.9, 10.9], y: [0.2, 6.2], ridge_dir: y, top: 3.9, ridge: 6.9, sag: 0.3, cover: thatch, walls: plank}
+      - {id: back_wing, x: [4.9, 10.9], y: [12.4, 18.4], ridge_dir: y, top: 3.9, ridge: 6.9, sag: 0.3, cover: thatch, walls: plank}
+      - {id: porch, x: [14.0, 17.0], y: [1.9, 4.7], ridge_dir: y, top: 2.9, ridge: 4.6, sag: 0, cover: thatch, walls: none}
+    decks: [{x: [10.9, 18.2], y: [1.9, 4.7], z: 0, rail: true}]
+    smoke: {x: 13.5, how: A long louvre on the ridge above the fire pit}
+    rooms:
+      - id: hall
+        name: Hall
+        x: [5.0, 21.4]
+        y: [4.9, 13.7]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: firepit, at: [11.5, 8.6]}
+          - {k: tableset, at: [11.6, 5.1]}
+          - {k: tableset, at: [17.8, 5.1]}
+          - {k: tableset, at: [11.2, 11.8]}
+          - {k: tableset, at: [14.4, 11.8]}
+          - {k: tableset, at: [17.6, 11.8]}
+          - {k: counter, at: [7.0, 7.8], turn: true, note: The bar}
+          - {k: shelf, at: [5.05, 8.0], turn: true, note: "Cups, soap and lamp fat"}
+          - {k: cask200, at: [16.2, 5.0], note: Water for the first minutes of a fire}
+          - {k: rack, at: [19.9, 9.0], turn: true, note: Damp cloaks and packs}
+          - {k: ladder, at: [9.9, 4.95], to: loft_front}
+      - id: kitchen
+        name: Kitchen and brewing
+        x: [0.4, 4.8]
+        y: [4.9, 13.7]
+        z: 0
+        items:
+          - {k: alecask, at: [0.5, 5.0], n: [1, 5]}
+          - {k: alecask, at: [1.2, 5.0], n: [3, 1]}
+          - {k: vat, at: [0.5, 8.9], note: Brewing}
+          - {k: quern, at: [0.5, 10.4], n: [1, 2]}
+          - {k: bin, at: [2.0, 8.9], n: [3, 1], note: Meal after grinding}
+          - {k: boxbed, at: [3.85, 5.2], turn: true, note: Orgnar. The game gives him no bed}
+          - {k: pails, at: [0.5, 12.1], turn: true}
+          - {k: ashbox, at: [0.5, 13.2]}
+          - {k: chest, at: [4.3, 12.4], turn: true}
+      - {id: guest_1, name: Room to let, x: [5.1, 7.8], y: [0.4, 4.7], z: 0, items: [{k: bed2, at: [5.2, 0.5]}, {k: chest, at: [5.2, 3.0], turn: true}]}
+      - {id: guest_2, name: Room to let, x: [8.0, 10.7], y: [0.4, 4.7], z: 0, items: [{k: bed2, at: [8.7, 0.5]}, {k: chest, at: [10.2, 2.9], turn: true}]}
+      - id: delphine
+        name: Delphine's room
+        x: [5.1, 10.7]
+        y: [13.9, 18.2]
+        z: 0
+        items:
+          - {k: bed1, at: [5.2, 17.3], note: Delphine}
+          - {k: table, at: [5.2, 15.0], turn: true}
+          - {k: chest, at: [7.5, 17.6]}
+          - {k: wardrobe, at: [10.1, 14.2], turn: true, note: Hides the way down}
+          - {k: stair, at: [9.7, 15.3], turn: true, to: secret}
+      - id: secret
+        name: Room under the floor
+        x: [5.1, 10.7]
+        y: [14.0, 18.2]
+        z: -2.7
+        items:
+          - {k: stair, at: [9.7, 15.3], turn: true}
+          - {k: roundtable, at: [7.2, 15.8], note: The map}
+          - {k: workbench, at: [5.2, 14.1]}
+          - {k: rack, at: [5.2, 17.7]}
+          - {k: chest, at: [7.6, 17.7]}
+      - id: loft_front
+        name: Pallet loft
+        x: [5.1, 10.7]
+        y: [0.4, 4.7]
+        z: 2.5
+        items:
+          - {k: pallet, at: [5.3, 0.45], n: [4, 1], turn: true, gap: 0.5}
+          - {k: pallet, at: [5.3, 2.8], n: [3, 1], turn: true, gap: 0.5, note: Six for guests and one for Embry}
+    doors:
+      - {between: [kitchen, hall], at: [4.9, 11.2], w: 1.4}
+      - {between: [guest_1, hall], at: [7.2, 4.8], w: 0.8}
+      - {between: [guest_2, hall], at: [8.6, 4.8], w: 0.8}
+      - {between: [delphine, hall], at: [8.4, 13.8], w: 0.8}
+    openings:
+      - {wall: front, shell: front_aisle, at: 15.47, w: 1.0, z: [0, 2.0], kind: door}
+      - {wall: back, shell: back_aisle, at: 3.0, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, shell: front_aisle, at: 12.6, w: 0.9, z: [1.0, 1.8], kind: window}
+      - {wall: front, shell: front_aisle, at: 19.0, w: 0.9, z: [1.0, 1.8], kind: window}
+      - {wall: front, shell: front_wing, at: 6.4, w: 0.7, z: [1.0, 1.7], kind: window}
+      - {wall: front, shell: front_wing, at: 9.4, w: 0.7, z: [1.0, 1.7], kind: window}
+      - {wall: back, shell: back_aisle, at: 15.3, w: 0.9, z: [1.0, 1.8], kind: window}
+      - {wall: back, shell: back_wing, at: 7.2, w: 0.7, z: [1.0, 1.7], kind: window}
+      - {wall: left, shell: hall, at: 9.3, w: 0.8, z: [1.0, 1.8], kind: window}
+    stock:
+      - {goods: meal, k: bin, each: 25}
+      - {goods: brew, k: shelf, each: 4}
+      - {goods: lamp-fat, k: shelf, each: 12}
+      - {goods: soap, k: shelf, each: 15}
+      - {goods: casks, k: alecask, each: 1}
+      - {goods: querns, k: quern, each: 1, need: 2}
+
+  Riverwood Trader:
+    size: [12.2, 9.2]
+    people: 2
+    game: {bed: 2, hearth: 1, table: 4, has: "A shop below with an L-shaped counter, two beds above and two street doors, one over the other"}
+    ours: [A clay-lined hood that takes the smoke up through the upper floor, an outside stair, two of the shared querns]
+    shells:
+      - {id: body, x: [2.9, 12.0], y: [3.1, 9.0], ridge_dir: x, top: 7.4, ridge: 10.4, sag: 0.7, cover: thatch, walls: plank}
+      - {id: gallery, x: [2.9, 12.0], y: [0.1, 3.1], lean: front, top: 6.5, low: 5.1, cover: shingle, walls: none}
+    decks:
+      - {x: [2.9, 12.0], y: [0.1, 3.1], z: 0, rail: false}
+      - {x: [2.9, 12.0], y: [0.1, 3.1], z: 2.67, rail: true}
+      - {x: [0.2, 2.9], y: [0.1, 4.6], z: 2.67, rail: true}
+    outside_stair: {x: [0.6, 1.7], y: [4.6, 8.6], from: 0, to: 2.67}
+    smoke: {x: 3.7, how: "A clay-lined hood and flue from the shop hearth, through the upper floor and out below the ridge"}
+    rooms:
+      - id: shop
+        name: Shop and grain table
+        x: [3.1, 11.8]
+        y: [3.3, 8.8]
+        z: 0
+        items:
+          - {k: hoodhearth, at: [3.15, 5.5], turn: true}
+          - {k: counter, at: [8.2, 5.2], turn: true}
+          - {k: shelf, at: [11.4, 4.15], turn: true, note: Linen on the high shelf}
+          - {k: shelf, at: [11.4, 5.6], turn: true}
+          - {k: shelf, at: [11.4, 7.0], turn: true}
+          - {k: peastack, at: [9.3, 8.38], n: [3, 1]}
+          - {k: peastack, at: [8.6, 3.35], n: [3, 1]}
+          - {k: saltkegs, at: [10.45, 3.35], n: [2, 1]}
+          - {k: quern, at: [3.15, 3.35], n: [2, 1]}
+          - {k: pails, at: [5.1, 3.35]}
+          - {k: cask200, at: [6.1, 3.35], note: Water for the first minutes of a fire}
+          - {k: ashbox, at: [3.15, 7.0]}
+          - {k: roundtable, at: [5.6, 6.0]}
+          - {k: stair, at: [4.3, 7.85], to: upper}
+      - id: upper
+        name: Living room
+        x: [3.1, 11.8]
+        y: [3.3, 8.8]
+        z: 2.67
+        open_to_roof: true
+        items:
+          - {k: flue, at: [3.15, 5.7], turn: true}
+          - {k: stair, at: [4.3, 7.85]}
+          - {k: bed1, at: [9.8, 3.4], note: Lucan}
+          - {k: bed1, at: [9.8, 7.9], note: Camilla}
+          - {k: chest, at: [8.7, 3.4]}
+          - {k: chest, at: [8.7, 8.3]}
+          - {k: wardrobe, at: [11.2, 5.0], turn: true}
+          - {k: tableset, at: [5.6, 4.9]}
+          - {k: shelf, at: [3.3, 3.35]}
+    openings:
+      - {wall: front, at: 7.46, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, at: 7.46, w: 0.9, z: [2.67, 4.67], kind: door}
+      - {wall: front, at: 10.2, w: 0.9, z: [1.0, 1.8], kind: window}
+      - {wall: front, at: 4.4, w: 0.8, z: [3.7, 4.5], kind: window}
+      - {wall: front, at: 10.6, w: 0.8, z: [3.7, 4.5], kind: window}
+      - {wall: back, at: 9.0, w: 0.8, z: [3.7, 4.5], kind: window}
+    stock:
+      - {goods: buy-peas, k: peastack, each: 125}
+      - {goods: buy-salt, k: saltkegs, each: 40}
+      - {goods: linen, k: shelf, each: 12}
+      - {goods: querns, k: quern, each: 1, need: 2}
+
+  Alvor's house and forge:
+    size: [18.7, 9.2]
+    people: 3
+    game: {bed: 2, hearth: 1, table: 4, has: "A double and a single bed, a hearth on the door's floor and a counter in a room below"}
+    ours: [No room below. Its floor would sit 0.65 m above the river, so the counter moves up beside the forge]
+    shells:
+      - {id: body, x: [6.4, 18.5], y: [3.1, 9.0], ridge_dir: x, top: 4.75, ridge: 7.7, sag: 0.7, cover: shingle, walls: plank}
+      - {id: forge_roof, x: [0.2, 6.4], y: [3.1, 9.0], ridge_dir: x, top: 2.5, ridge: 4.3, sag: 0.2, cover: shingle, walls: none}
+      - {id: gallery, x: [0.2, 18.5], y: [0.1, 3.1], lean: front, top: 3.6, low: 2.3, cover: shingle, walls: none}
+    decks: [{x: [6.4, 18.5], y: [0.1, 3.1], z: 0, rail: true}]
+    smoke: {x: 12.6, how: A louvre on the ridge over the hall. The forge has its own clay hood}
+    rooms:
+      - id: forge
+        name: Forge
+        x: [0.4, 6.2]
+        y: [0.3, 8.9]
+        z: 0
+        outside: true
+        items:
+          - {k: forgehearth, at: [2.2, 6.6], note: "Clay hood, plastered roof above"}
+          - {k: bellows, at: [4.1, 6.9]}
+          - {k: anvil, at: [2.9, 5.1]}
+          - {k: trough, at: [1.2, 5.1], note: Quench water}
+          - {k: workbench, at: [0.45, 2.4], turn: true}
+          - {k: grindstone, at: [2.0, 0.6]}
+          - {k: bin, at: [0.5, 8.2], n: [2, 1], note: One day of charcoal}
+          - {k: rack, at: [4.5, 8.45], note: "Iron bars, dry and off the floor"}
+          - {k: cask200, at: [5.5, 4.6], note: Fire water and a bucket of sand}
+      - id: shop
+        name: Counter and finished work
+        x: [6.6, 10.0]
+        y: [3.3, 8.8]
+        z: 0
+        items:
+          - {k: counter, at: [8.6, 5.6], turn: true}
+          - {k: shelf, at: [6.8, 8.4]}
+          - {k: shelf, at: [8.4, 8.4]}
+          - {k: table, at: [6.8, 3.4]}
+      - id: hall
+        name: Hall
+        x: [10.2, 15.0]
+        y: [3.3, 8.8]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: hearth, at: [11.85, 5.7]}
+          - {k: table, at: [10.4, 7.9]}
+          - {k: bench, at: [10.5, 7.45]}
+          - {k: cupboard, at: [13.4, 8.3]}
+          - {k: cask200, at: [12.6, 3.4], note: Water for the first minutes of a fire}
+          - {k: pails, at: [11.7, 3.35]}
+          - {k: ashbox, at: [11.0, 3.35]}
+          - {k: ladder, at: [14.35, 4.6], to: loft}
+      - {id: sleep, name: Sleeping room, x: [15.2, 18.3], y: [3.3, 8.8], z: 0, items: [{k: bed2, at: [16.3, 3.4], note: Alvor and Sigrid}, {k: wardrobe, at: [17.1, 8.2]}, {k: wardrobe, at: [15.7, 8.2]}, {k: chest, at: [17.3, 5.2]}]}
+      - {id: loft, name: Loft over the sleeping room, x: [15.2, 18.3], y: [3.3, 8.8], z: 2.4, items: [{k: bed1, at: [16.3, 7.0], note: Dorthe}, {k: chest, at: [17.3, 4.6]}]}
+    doors:
+      - {between: [forge, shop], at: [6.4, 7.0], w: 0.9}
+      - {between: [shop, hall], at: [10.1, 4.6], w: 0.8}
+      - {between: [hall, sleep], at: [15.1, 6.8], w: 0.8}
+    openings:
+      - {wall: front, shell: body, at: 13.93, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: left, shell: body, at: 7.0, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, shell: body, at: 8.6, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: front, shell: body, at: 17.2, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: back, shell: body, at: 12.2, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: right, shell: body, at: 6.0, w: 0.6, z: [2.9, 3.5], kind: window}
+    stock:
+      - {goods: buy-iron, k: rack, each: 130}
+      - {goods: anvil, k: anvil, each: 1}
+
+  Gerdur's house:
+    size: [18.9, 15.8]
+    people: 3
+    game: {bed: 2, hearth: 1, table: 3, has: "One long room round a hearth, and a wing with a double bed and a desk"}
+    ours: [The tally desk for the mill]
+    faces: 313
+    shells:
+      - {id: main, x: [0.5, 18.0], y: [8.1, 15.1], ridge_dir: x, top: 3.7, ridge: 7.35, sag: 0.9, cover: thatch, walls: plank, leaning_posts: true}
+      - {id: wing, x: [11.0, 18.0], y: [0.6, 11.6], ridge_dir: y, top: 3.7, ridge: 7.2, sag: 0.6, cover: thatch, walls: plank, leaning_posts: true}
+    decks: []
+    smoke: {x: 6.2, how: A louvre on the ridge over the hearth}
+    rooms:
+      - id: hall
+        name: Hall
+        x: [0.8, 10.8]
+        y: [8.4, 14.8]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: hearth, at: [5.4, 11.2]}
+          - {k: tableset, at: [1.6, 10.8]}
+          - {k: cupboard, at: [0.9, 13.0], turn: true}
+          - {k: barrel, at: [0.9, 8.5], n: [4, 1]}
+          - {k: cask200, at: [4.6, 8.5], note: Water for the first minutes of a fire}
+          - {k: pails, at: [7.5, 8.5]}
+          - {k: ashbox, at: [8.4, 8.5]}
+          - {k: table, at: [4.6, 13.9], note: Kitchen table on the back wall}
+          - {k: shelf, at: [6.8, 14.4]}
+          - {k: roundtable, at: [8.8, 11.3]}
+      - id: frodnar
+        name: Frodnar's end
+        x: [11.0, 17.7]
+        y: [8.4, 14.8]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: bed1, at: [15.7, 13.9], note: Frodnar}
+          - {k: chest, at: [15.9, 12.7]}
+          - {k: shelf, at: [11.6, 14.4], note: Rope and mill gear}
+      - id: wing
+        name: Bedroom and tally desk
+        x: [11.3, 17.7]
+        y: [0.9, 8.2]
+        z: 0
+        items:
+          - {k: bed2, at: [13.6, 1.0], note: Gerdur and Hod}
+          - {k: wardrobe, at: [17.1, 3.0], turn: true}
+          - {k: chest, at: [11.5, 1.0]}
+          - {k: table, at: [11.5, 4.2], turn: true, note: Mill tallies}
+          - {k: stool, at: [12.4, 4.9]}
+    doors:
+      - {between: [hall, frodnar], at: [10.9, 9.6], w: 1.2}
+      - {between: [frodnar, wing], at: [14.4, 8.3], w: 0.9}
+    openings:
+      - {wall: front, shell: main, at: 6.5, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, shell: main, at: 2.6, w: 0.8, z: [1.0, 1.7], kind: window}
+      - {wall: back, shell: main, at: 5.5, w: 0.8, z: [1.0, 1.7], kind: window}
+      - {wall: back, shell: main, at: 14.0, w: 0.7, z: [1.0, 1.7], kind: window}
+      - {wall: front, shell: wing, at: 12.6, w: 0.7, z: [1.0, 1.7], kind: window}
+      - {wall: left, shell: wing, at: 5.1, w: 0.8, z: [1.0, 1.7], kind: window}
+
+  Sven's house:
+    size: [12.6, 9.3]
+    people: 2
+    game: {bed: 2, hearth: 1, table: 2, has: "One room, two single beds either side of it, a table and a round table"}
+    ours: [A small store loft over the beds]
+    shells:
+      - {id: body, x: [0.2, 12.4], y: [3.2, 9.2], ridge_dir: x, top: 4.0, ridge: 6.97, sag: 0.75, cover: thatch, walls: plank}
+      - {id: porch, x: [6.3, 9.3], y: [0.4, 3.2], ridge_dir: y, top: 3.0, ridge: 4.7, sag: 0, cover: thatch, walls: none}
+    decks: [{x: [0.2, 12.4], y: [0.1, 3.2], z: 0, rail: true}]
+    smoke: {x: 7.75, how: A louvre on the ridge over the hearth}
+    rooms:
+      - id: room
+        name: The one room
+        x: [0.4, 12.2]
+        y: [3.4, 9.0]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: bed1, at: [0.5, 3.5], note: Hilde}
+          - {k: chest, at: [0.5, 4.5]}
+          - {k: chest, at: [0.5, 7.5]}
+          - {k: bed1, at: [0.5, 8.1], note: Sven}
+          - {k: roundtable, at: [3.9, 4.6]}
+          - {k: shelf, at: [3.3, 8.6]}
+          - {k: ladder, at: [4.35, 7.0], to: loft}
+          - {k: hearth, at: [7.0, 6.0]}
+          - {k: tableset, at: [10.0, 6.9]}
+          - {k: cupboard, at: [11.7, 4.7], turn: true}
+          - {k: cask200, at: [8.6, 3.5], note: Water for the first minutes of a fire}
+          - {k: pails, at: [9.5, 3.5]}
+          - {k: barrel, at: [10.4, 3.5], n: [2, 1]}
+          - {k: ashbox, at: [6.6, 3.5]}
+      - {id: loft, name: Store loft, x: [0.4, 4.2], y: [3.4, 9.0], z: 2.4, items: [{k: chest, at: [0.6, 5.8]}, {k: barrel, at: [0.6, 7.2], n: [2, 1]}]}
+    openings:
+      - {wall: front, at: 7.8, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, at: 3.3, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: back, at: 11.0, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: left, at: 6.2, w: 0.6, z: [2.9, 3.5], kind: window}
+
+  Faendal's house:
+    size: [9.6, 9.2]
+    people: 1
+    game: {bed: 1, hearth: 1, table: 3, has: "One room with a bed at one end and a long table at the other"}
+    ours: [A fletching bench]
+    shells:
+      - {id: body, x: [0.2, 9.4], y: [3.1, 9.0], ridge_dir: x, top: 4.0, ridge: 6.97, sag: 0.75, cover: thatch, walls: plank}
+    decks: [{x: [0.2, 9.4], y: [0.1, 3.1], z: 0, rail: true}]
+    smoke: {x: 4.8, how: A louvre on the ridge over the hearth}
+    rooms:
+      - id: room
+        name: The one room
+        x: [0.4, 9.2]
+        y: [3.3, 8.8]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: tableset, at: [0.5, 7.0]}
+          - {k: workbench, at: [0.45, 4.2], turn: true, note: Fletching}
+          - {k: cupboard, at: [2.8, 8.3]}
+          - {k: hearth, at: [4.05, 5.8]}
+          - {k: bed1, at: [7.2, 7.9], note: Faendal}
+          - {k: chest, at: [8.2, 7.2]}
+          - {k: chest, at: [8.2, 6.4]}
+          - {k: roundtable, at: [7.6, 4.0]}
+          - {k: cupboard, at: [5.2, 8.3]}
+          - {k: cask200, at: [3.4, 3.4], note: Water for the first minutes of a fire}
+          - {k: pails, at: [2.5, 3.35]}
+          - {k: ashbox, at: [5.6, 3.35]}
+          - {k: barrel, at: [1.5, 3.35]}
+    openings:
+      - {wall: front, at: 4.82, w: 0.9, z: [0, 2.0], kind: door}
+      - {wall: front, at: 1.6, w: 0.8, z: [1.0, 1.8], kind: window}
+      - {wall: back, at: 7.0, w: 0.8, z: [1.0, 1.7], kind: window}
+
+  NH-1:
+    base: new_home
+    people: 5
+    work: Hewing and forestry
+    trade: Hewing room
+    walls: plank
+    add:
+      trade: [{k: workbench, at: [0.5, 3.6], turn: true}, {k: bench, at: [0.5, 8.4], note: The long bench that serves three}, {k: rack, at: [2.2, 8.5], note: Axes and adzes}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 51 and 44}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 24}, {k: chest, at: [0.5, 6.0]}]
+      loft_d: [{k: bed1, at: [10.2, 4.0], note: Age 16}, {k: bed1, at: [10.2, 7.6], note: Age 8}]
+  NH-2:
+    base: new_home
+    flip: true
+    people: 5
+    work: Beds and laundry for the Inn
+    trade: Linen room
+    walls: log and plank
+    drop: [[back, 5.4]]
+    more_openings: [{wall: back, at: 2.2, w: 1.2, z: [0.9, 1.8], kind: window}]
+    add:
+      trade: [{k: tub, at: [0.5, 3.6], n: [1, 2]}, {k: table, at: [0.5, 8.1], note: Folding}, {k: boxbed, at: [3.15, 6.3], turn: true, note: Age 57}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 36 and 33}, {k: cot, at: [10.8, 8.2], note: Age 4}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 10}, {k: rack, at: [0.5, 5.4], note: Drying linen}]
+  NH-3:
+    base: new_home
+    people: 5
+    work: Gardens and salting
+    trade: Cool sorting room
+    walls: plank
+    drop: [[front, 2.2]]
+    more_openings: [{wall: left, at: 6.2, w: 0.5, z: [0.4, 1.0], kind: vent}]
+    add:
+      trade: [{k: crateshelf, at: [0.45, 3.5], n: [1, 1], turn: true}, {k: crateshelf, at: [0.45, 4.8], turn: true}, {k: quern, at: [0.5, 8.2], n: [2, 1]}, {k: boxbed, at: [3.15, 6.3], turn: true, note: Age 62}, {k: rack, at: [2.0, 3.45], note: "Twelve hoes, sickles and forks"}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 41 and 38}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 20}, {k: rack, at: [0.5, 5.4], note: Drying herbs}]
+      loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 7}]
+    stock: [{goods: querns, k: quern, each: 1, need: 2}]
+  NH-4:
+    base: new_home
+    flip: true
+    people: 5
+    work: The Inn's horses
+    trade: Harness room
+    walls: plank
+    add:
+      trade: [{k: workbench, at: [0.5, 3.6], turn: true, note: "Harness, kept out of the food room"}, {k: rack, at: [0.5, 8.5], n: [2, 1], note: Tack}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 46 and 43}, {k: cot, at: [10.8, 8.2], note: Age 6}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 22}]
+      loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 14}]
+  NH-5:
+    base: new_home
+    people: 5
+    work: Winter felling
+    trade: Drying room
+    walls: log and plank
+    steep: true
+    add:
+      trade: [{k: rack, at: [0.5, 3.5], n: [2, 1], note: Wet coats}, {k: grindstone, at: [0.6, 5.2]}, {k: boxbed, at: [0.5, 8.0], spare: true, note: The dry bunk for the returning crew}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 49 and 45}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 27}, {k: bed1, at: [0.5, 4.2], note: Age 19}]
+      loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 12}]
+  NH-6:
+    base: new_home
+    flip: true
+    people: 5
+    work: Charcoal hauling
+    trade: Basket room
+    walls: tarred plank
+    steep: true
+    drop: [[front, 2.2]]
+    add:
+      trade: [{k: workbench, at: [0.5, 3.6], turn: true, note: Baskets and hampers}, {k: rack, at: [0.5, 8.5], note: Rakes and sieves. Coal coats stay outside under the eave}, {k: boxbed, at: [3.15, 6.3], turn: true, note: Age 53}]
+      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 37 and 35}, {k: cot, at: [10.8, 8.2], note: Age 5}]
+      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 17}]
+
+  Sawmill:
+    size: [8.8, 15.3]
+    work: true
+    faces: 225
+    game: {has: "An open roof on five pairs of posts, a side deck and a ramp for the logs"}
+    ours: [A bench for blades and grease]
+    shells: [{id: roof, x: [3.4, 8.6], y: [0.3, 12.4], ridge_dir: y, top: 3.5, ridge: 6.1, sag: 0.2, cover: shingle, walls: none}]
+    decks: [{x: [0.2, 8.6], y: [0.1, 15.2], z: 0, rail: false}]
+    rooms:
+      - id: deck
+        name: Saw deck
+        x: [0.3, 8.5]
+        y: [0.2, 15.1]
+        z: 0
+        outside: true
+        items:
+          - {k: carriage, at: [5.2, 1.6], note: The log rides here}
+          - {k: sawframe, at: [6.4, 5.4], note: One blade in the frame}
+          - {k: workbench, at: [1.0, 13.8], note: "Spare blade, grease and pitch"}
+    stock: [{goods: grease, k: workbench, each: 4}, {goods: pitch, k: workbench, each: 6}]
+
+  ST-granary:
+    size: [5.0, 4.0]
+    shells: [{id: body, x: [0, 5.0], y: [0, 4.0], ridge_dir: x, top: 2.6, ridge: 4.6, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - {id: room, name: Wheat, x: [0.2, 4.8], y: [0.2, 3.8], z: 0, open_to_roof: true, items: [{k: wheatstack, at: [0.3, 2.85], n: [5, 2], gap: 0.05}, {k: wheatstack, at: [0.3, 0.3], turn: true, n: [2, 2], gap: 0.05}, {k: wheatstack, at: [3.75, 0.3], turn: true, n: [2, 2], gap: 0.05}]}
+    openings: [{wall: front, at: 2.55, w: 0.9, z: [0, 1.8], kind: door}, {wall: left, at: 2.0, w: 0.4, z: [2.2, 2.6], kind: vent}, {wall: right, at: 2.0, w: 0.4, z: [2.2, 2.6], kind: vent}]
+    stock: [{goods: buy-wheat, k: wheatstack, each: 200}]
+  ST-grain-reserve:
+    size: [4.5, 3.5]
+    shells: [{id: body, x: [0, 4.5], y: [0, 3.5], ridge_dir: x, top: 2.5, ridge: 4.25, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - {id: room, name: Second wheat lot, x: [0.2, 4.3], y: [0.2, 3.3], z: 0, open_to_roof: true, items: [{k: wheatstack, at: [0.25, 2.3], n: [4, 2], gap: 0.03}, {k: wheatstack, at: [0.25, 0.25], turn: true, n: [3, 1], gap: 0.03}, {k: wheatstack, at: [2.8, 0.25], turn: true, n: [3, 1], gap: 0.03}]}
+    openings: [{wall: front, at: 2.25, w: 0.9, z: [0, 1.8], kind: door}, {wall: right, at: 1.75, w: 0.4, z: [2.1, 2.5], kind: vent}]
+    stock: [{goods: buy-wheat-reserve, k: wheatstack, each: 200}]
+  ST-cellar:
+    size: [4.5, 3.5]
+    shells: [{id: body, x: [0, 4.5], y: [0, 3.5], ridge_dir: x, top: 2.1, ridge: 3.0, sag: 0, cover: turf, walls: stone}]
+    rooms:
+      - id: room
+        name: Cool store
+        x: [0.4, 4.1]
+        y: [0.4, 3.1]
+        z: 0
+        open_to_roof: true
+        items:
+          - {k: cratestack, at: [0.42, 2.28], n: [6, 2], gap: 0.01}
+          - {k: crockrack, at: [0.42, 0.5], turn: true, note: Butter}
+          - {k: cheeserack, at: [3.48, 0.5], turn: true, note: Cheese}
+    openings: [{wall: front, at: 2.25, w: 0.9, z: [0, 1.8], kind: door}, {wall: back, at: 2.25, w: 0.3, z: [1.7, 2.0], kind: vent}]
+    stock:
+      - {goods: [buy-vegetables, crop-east, crop-back], k: cratestack, each: 150}
+      - {goods: buy-butter, k: crockrack, each: 400}
+      - {goods: buy-cheese, k: cheeserack, each: 450}
+  WK-stables:
+    size: [10.0, 6.0]
+    shells: [{id: body, x: [0, 10.0], y: [0, 6.0], ridge_dir: x, top: 2.6, ridge: 5.3, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - id: stalls
+        name: Seven stalls and a feed passage
+        x: [0.15, 6.6]
+        y: [0.15, 5.85]
+        z: 0
+        items: [{k: stall, at: [0.15, 3.35], n: [4, 1], note: Two village horses and visitors. They come in from the back}, {k: stall, at: [0.15, 0.15], n: [3, 1], note: Visitors. They come in from the front}]
+      - id: feed
+        name: Oats and tack
+        x: [6.7, 9.85]
+        y: [0.15, 5.85]
+        z: 0
+        items: [{k: oatchest, at: [9.04, 0.9], turn: true, n: [1, 3]}, {k: oatchest, at: [7.42, 5.04]}, {k: oatchest, at: [6.72, 3.42], turn: true}, {k: rack, at: [6.9, 0.2], note: Pack saddles and harness}]
+    doors: [{between: [stalls, feed], at: [6.65, 3.0], w: 0.7}]
+    openings: [{wall: front, at: 2.6, w: 4.8, z: [0, 2.2], kind: open}, {wall: back, at: 3.4, w: 6.4, z: [0, 2.2], kind: open}, {wall: front, at: 5.75, w: 1.0, z: [0, 2.0], kind: door}]
+    stock: [{goods: horses, k: stall, each: 1}, {goods: buy-oats, k: oatchest, each: 700}, {goods: tack, k: rack, each: 2}]
+  ST-hay-barn:
+    size: [4.8, 7.5]
+    shells: [{id: body, x: [0, 4.8], y: [0, 7.5], ridge_dir: y, top: 2.9, ridge: 5.55, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - {id: below, name: Reed and sleds, x: [0.1, 4.7], y: [0.1, 7.4], z: 0, items: [{k: sled, at: [0.2, 0.2], turn: true, note: Sleds and runners}, {k: ladder, at: [4.0, 0.4], to: loft}]}
+      - {id: loft, name: Hay loft, x: [0.1, 4.7], y: [0.1, 7.4], z: 2.1}
+    openings: [{wall: front, at: 2.4, w: 1.6, z: [0, 1.95], kind: door}, {wall: front, at: 2.4, w: 1.2, z: [2.2, 3.6], kind: door}, {wall: back, at: 2.4, w: 0.5, z: [3.4, 4.0], kind: vent}]
+    bulk: [{goods: buy-hay, room: loft, each_m3: 0.01, pack: 0.85}, {goods: reed, room: below, each_m3: 0.05, pack: 0.8, note: A reed bundle is about 0.19 m thick and 1.8 m long. Trial}]
+  ST-boards:
+    size: [6.5, 3.5]
+    shells: [{id: body, x: [0, 6.5], y: [0, 3.5], ridge_dir: x, top: 2.4, ridge: 3.75, sag: 0, cover: shingle, walls: slats}]
+    rooms:
+      - {id: room, name: Boards and shingles, x: [0.1, 6.4], y: [0.1, 3.4], z: 0, open_to_roof: true, items: [{k: boardpile, at: [0.15, 0.15]}, {k: boardpile, at: [0.15, 2.3]}, {k: shinglepile, at: [4.2, 2.55], n: [2, 1]}, {k: rack, at: [4.5, 0.15], note: "Adzes, augers and broad axes"}]}
+    openings: [{wall: front, at: 3.2, w: 1.2, z: [0, 2.0], kind: open}, {wall: right, at: 1.75, w: 1.0, z: [0, 2.0], kind: door}]
+    stock: [{goods: boards, k: boardpile, each: 175}, {goods: shingles, k: shinglepile, each: 45}, {goods: adzes, k: rack, each: 8}]
+  ST-charcoal:
+    size: [3.8, 3.0]
+    shells: [{id: body, x: [0, 3.8], y: [0, 3.0], ridge_dir: x, top: 2.3, ridge: 3.55, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - {id: room, name: Charcoal, x: [0.1, 3.7], y: [0.1, 2.9], z: 0, open_to_roof: true, items: [{k: coalbins, at: [0.11, 2.18], n: [5, 1], gap: 0.01}, {k: coalbins, at: [0.12, 0.4], n: [1, 2], gap: 0.05}, {k: coalbins, at: [2.98, 0.4], n: [1, 2], gap: 0.05}]}
+    openings: [{wall: front, at: 1.98, w: 0.9, z: [0, 1.8], kind: door}, {wall: left, at: 1.5, w: 0.4, z: [1.9, 2.2], kind: vent}]
+    stock: [{goods: charcoal, k: coalbins, each: 200}]
+  WK-privies:
+    size: [4.5, 3.0]
+    shells: [{id: body, x: [0, 4.5], y: [0, 3.0], ridge_dir: x, top: 2.2, ridge: 3.55, sag: 0, cover: shingle, walls: plank}]
+    rooms:
+      - {id: s1, name: Stall, x: [0.15, 1.45], y: [0.1, 1.9], z: 0, items: [{k: seat, at: [0.25, 1.35]}]}
+      - {id: s2, name: Stall, x: [1.6, 2.9], y: [0.1, 1.9], z: 0, items: [{k: seat, at: [1.7, 1.35]}]}
+      - {id: s3, name: Stall, x: [3.05, 4.35], y: [0.1, 1.9], z: 0, items: [{k: seat, at: [3.15, 1.35]}]}
+      - {id: pit, name: Pit hatch and ash, x: [0.15, 4.35], y: [2.05, 2.9], z: 0, items: [{k: ashbox, at: [0.25, 2.4]}]}
+    openings:
+      - {wall: front, at: 0.8, w: 0.7, z: [0, 1.8], kind: door}
+      - {wall: front, at: 2.25, w: 0.7, z: [0, 1.8], kind: door}
+      - {wall: front, at: 3.7, w: 0.7, z: [0, 1.8], kind: door}
+      - {wall: back, at: 2.25, w: 1.6, z: [0, 1.4], kind: door}
+  WK-privies-south: {same_as: WK-privies}

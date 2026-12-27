@@ -80,6 +80,8 @@ def measure(city):
         if item.get("door"):
             door = s.refs[item["door"]]
             ground = float(s.ground(np.array(door["game_xyz"][:2])))
+            floor = (door["game_xyz"][2] - ref["game_xyz"][2]) / unit  # Four of the seven stand on a buried base 2.7 m tall
+            row.update(floor_above_origin_m=round(floor, 2), ridge_above_floor_m=round(float(tri[:, :, 2].max()) - floor, 1))
             row.update(door_to_road_centre_m=round(gap, 1), door_above_ground_m=round((door["game_xyz"][2] - s.datum) / unit - ground / spec["enlargement"]["linear_scale_multiplier"], 1))
         rows.append(row)
         t = np.linspace(0, 1, 60)[:, None]

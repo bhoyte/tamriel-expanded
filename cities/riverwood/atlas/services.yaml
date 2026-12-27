@@ -55,7 +55,7 @@ answers:
     where: services.json > water.flood_spot
     answer: The walkway goes under, so people walk upstream along the bank instead, above every drain. They let the water settle in a cask and boil it.
     cost: 120 to 296 m each way at +1 m. The spot moves with the water's edge.
-    shows: Two marked stakes on the south bank. Lidded casks under the new shingled roofs, which catch about 470 L from 10 mm of rain.
+    shows: Two marked stakes on the south bank. Lidded casks under the new shingled roofs, which catch about 360 L from 10 mm of rain.
     unsure: Boiling is our precaution. Nobody in the game mentions it.
   - id: SV-ice
     need: Water under ice

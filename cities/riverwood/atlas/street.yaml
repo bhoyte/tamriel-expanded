@@ -11,15 +11,15 @@ far_m: 200
 turn_deg: 2
 look_for: [Sawmill, Sleeping Giant Inn, Riverwood Trader, "Alvor's house and forge", "Sven's house", "Gerdur's house"]
 least_deg: 15                        # A river view worth framing, by eye
-heights_m:                           # Ridge above the floor. Known buildings are the game's own, less its door step
-  Sleeping Giant Inn: 11.7
+heights_m:                           # Ridge above the door's floor, from buildings.json ridge_above_floor_m. Corrected 2026-12-27: four were 1.7 to 2.4 m too tall
+  Sleeping Giant Inn: 10.0
   Riverwood Trader: 10.4
-  "Alvor's house and forge": 9.5
-  "Gerdur's house": 7.3
-  "Sven's house": 9.3
-  "Faendal's house": 9.3
+  "Alvor's house and forge": 7.7
+  "Gerdur's house": 7.4
+  "Sven's house": 7.0
+  "Faendal's house": 7.0
   Sawmill: 6.1
-  home: 8.5                          # Trial: two low kit storeys and a 49 degree roof
+  home: 6.8                          # S12: one storey and a loft like Sven's, under a 48 to 50 degree roof
   store: 5
   work: 3.5
 main_roof_m:                         # Width under the main gable, wall to wall, cut through the game's models 2026-12-27. The rest of the depth is a side gallery

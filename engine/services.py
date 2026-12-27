@@ -164,7 +164,8 @@ def run(city):
     snow = dict(ways_m=round(metres), area_m2=round(area), fresh_m3=round(area * n["fresh_m"]), clearing_hours=round(area * n["fresh_m"] / n["clear_m3_hour"]), treading_hours=round(area / n["tread_m2_hour"], 1), cells_m=g.xy.reshape(-1, 2)[need].round(1).tolist())
 
     # Rain caught from one side of a new, shingled roof
-    one = 12.6 * 9.3 / 2
+    body = load_yaml(drafts / "buildings.yaml")["new_home"]["shells"][0]  # S12's roof, with 0.45 m of eave and 0.4 m past each gable
+    one = (np.ptp(body["y"]) / 2 + 0.45) * (np.ptp(body["x"]) + 0.8)
     rain = dict(roof_plan_m2=round(one, 1), litres=round(one * cfg["roof_rain_mm"] * 0.8), at_mm=cfg["roof_rain_mm"])
     answer = dict(note="Walks use the game's ground at our size with the S4 buildings standing. S6's cuts, fences and snow are not in them. All rates are trials.", lives=lives, not_housed=spare, water=water, privy=privy, dung=dung, ash=ash, fire=fire, snow=snow, rain=rain)
     (data / "services.json").write_text(json.dumps(answer, ensure_ascii=False, indent=1), encoding="utf-8")
