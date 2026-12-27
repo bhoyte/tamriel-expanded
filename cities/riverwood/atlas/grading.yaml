@@ -1,0 +1,80 @@
+# Settings for engine/grading.py, the data behind sheet S6. All sizes are trials unless a source is named.
+box_m: [530, 850, -1640, -1230]      # West, east, south, north
+grid_m: 0.5
+catchment_m: 700                     # Hillside read beyond the box, for the water running down it
+
+street_pieces: [RoadChunk, RoadStraight, RoadCurve, RoadSCurve, Road3way]   # Their tops are the ground people walk on. The bare ground below dips up to 3 m
+
+floors:
+  dry_sill_m: 0.2                    # Lowest timber stands this far above the finished ground
+  cut_most_m: 0.6                    # The hill may be cut back this much behind a wall before the floor goes up instead
+  shelf_m: 1.5                       # Level strip between the wall and the cut, wide enough to clear and drain
+  new_door_step_m: 0.3               # New homes. The game's own small houses stand 0 to 0.3 m up
+  step_m: 0.2
+  wall_thick_m: 0.5                  # Fieldstone base
+  footing_m: 0.3
+raised:                              # Floor above the highest ground, on posts, piers or a dry pad
+  Sawmill: 0.2
+  ST-granary: 0.6
+  ST-grain-reserve: 0.6
+  ST-hay-barn: 0.4
+  ST-boards: 0.3
+  ST-charcoal: 0.1
+  WK-privies: 0.2
+  WK-privies-south: 0.2
+sunk: {ST-cellar: 0.4}               # Floor below the ground at the door
+pads:                                # Cut and filled to one even slope no steeper than this
+  WK-stables: 2
+  YD-pack-apron: 3
+earth: {cut_run: 1.0, fill_run: 1.5} # Metres along for each metre up, as in the rough study's roads
+
+path_t5: {at_m: [719.6, -1462.8], strip: KC-3, reach_m: 9, now_m: 3.3, wider_m: 1.5}
+horse_ramp:
+  box: YD-horse-bank
+  keep_off: KC-3                     # The way people carry drinking water
+  try_pct: [15, 20, 25]              # Gentlest first
+  dig_most_m3: 25                    # Take a gentler slope only if it needs no more digging than this
+  wide_m: 3
+  water_m: -0.3                      # Ends hoof-deep under the village water level
+  reach_m: 12
+  path_gap_m: 3.5
+  fill_most_m: 0.6
+log_roll: {at_m: [593.6, -1527.5], yard_m: [640.3, -1528.8], back_m: 12, on_m: 8, wide_m: 5, least_pct: 15, look_box_m: [560, 660, -1560, -1490]}   # Logs are 4 to 5 m long
+
+keep_study: [bridge_village, bridge_far]     # S3 to S5 all use the bridge with its ramps
+drop_study: [south, street, east]
+
+rain: {trial_mm_h: [25, 50], runs_off: 0.5}  # The same trial as the pack trail, city.yaml fieldwork.runoff
+ditch: {wide_m: 0.45, deep_m: 0.25, speed_m_s: 0.7, blocked: 0.5}
+stream_m2: 1500
+ditch_joins_m2: 8000
+dirty: [YD-manure, WK-privies, WK-privies-south, WK-stables, "Alvor's house and forge"]   # Where does their rain end up?
+keep_clean_m:                        # From S3 and S4
+  upstream water spot: [580.3, -1527.5]
+  horse ramp foot: [713.0, -1438.5]
+  horse trough: [746.9, -1543.5]
+channel:                             # Open, stone sides and bed. Heads are where hillside water reaches the village
+  heads:
+    - {name: North channel, at_m: [822, -1462], to: north}
+    - {name: East branch, at_m: [812, -1508], to: north}
+    - {name: South branch, at_m: [806, -1592], to: north}
+    - {name: West channel, at_m: [664, -1562], to: west}
+    - {name: West branch, at_m: [630, -1551], to: west}
+  outfalls_m:
+    north: [728, 775, -1450, -1400]  # Below the horse ramp and wash bank. Drinking water is drawn upstream or on the island's far arm
+    west: [640, 668, -1515, -1490]   # Carries hillside water only, no waste
+  widths_m: [0.6, 0.9, 1.2, 1.5, 1.8]       # The first that carries the smaller trial rain. More than that runs over the street
+  wide_m: 1.5                        # For choosing the line. The earth is counted at the width chosen
+  deep_m: 0.6
+  side_run: 0.3
+  fall_pct: 1
+  spare_pct: 10                      # Room left over in the smaller trial rain
+  rough: 0.04
+  rock_times: 5
+  off_walls_m: 2.5
+  off_waste_m: 8                     # From privies and the manure heap
+  waste: [WK-privies, WK-privies-south, YD-manure]
+  also_off: [YD-gardens, YD-gardens-back, YD-firewood, YD-horse-bank, YD-log-bank, YD-manure]
+hollow: {deep_m: 0.15, area_m2: 15, near_m: 30, matters_m3: 5}   # Smaller dips are left alone
+trench: {wide_m: 0.8, side_run: 0.5}
+dig_m3_day: 3                                # Trial for one person, loosened, lifted and barrowed a short way

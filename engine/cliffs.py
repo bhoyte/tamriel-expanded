@@ -38,13 +38,13 @@ def speckle(tri, gap):
     return np.concatenate(out) if out else np.empty((0, 3))
 
 
-def pieces(refs, load, factor, datum, low, high):
-    """Rock triangles in metres for every enabled piece reaching the box."""
+def pieces(refs, load, factor, datum, low, high, folders=FOLDERS):
+    """Triangles in metres for every enabled piece from these folders reaching the box. Rock and cliffs unless told otherwise."""
     size = {}
     middle, half = (np.array(low) + high) / 2, (np.array(high) - low) / 2
     for r in refs:
         model = (r.get("model") or "").lower().replace("\\", "/")
-        if r["disabled"] or r["enable_parent"] or not model.startswith(FOLDERS):
+        if r["disabled"] or r["enable_parent"] or not model.startswith(folders):
             continue
         tri = load(model)
         if tri is None or not len(tri):
@@ -61,13 +61,13 @@ def pieces(refs, load, factor, datum, low, high):
             yield r, tri
 
 
-def rock_top(refs, load, factor, datum, low, high, step):
+def rock_top(refs, load, factor, datum, low, high, step, folders=FOLDERS):
     """Highest rock surface in each cell, and which piece it belongs to."""
     shape = np.ceil((np.array(high) - low) / step).astype(int)[::-1]
     top = np.full(shape, -np.inf)
     owner = np.full(shape, -1)
     names = []
-    for r, tri in pieces(refs, load, factor, datum, low, high):
+    for r, tri in pieces(refs, load, factor, datum, low, high, folders):
         near = (tri[:, :, :2].max(1) > low).all(1) & (tri[:, :, :2].min(1) < high).all(1)
         p = speckle(tri[near], step * 0.7)
         j, i = ((p[:, :2] - low) / step).astype(int).T

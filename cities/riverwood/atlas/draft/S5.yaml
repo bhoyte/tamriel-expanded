@@ -240,7 +240,7 @@ boundaries:
   who_opens: No gate — lines the steep river-side drop outside the water strip
   stops: Loaded bucket carriers slipping off the outer lip at Riverwood's busiest pinch
   does_not_stop: Spring flood surges or winter ice on the bank
-  role: Guards the outer lip of the proposed T5 widening cut (92 trips/d) with open water views
+  role: Guards the outer lip of the proposed T5 widening cut (92 daily passes / 46 round trips) with open water views
 - id: FN-forge-firebreak
   label: Forge Hearth Stone Spark Kerb
   kind: kerb
@@ -405,9 +405,9 @@ items:
   shows: FN-t5-cut-rail
   name: T5 Water-Path Shoulder Rail
   job: 8.5 m low guide rail hugging the steep bank edge of T5 (0.2 m³, river view kept open)
-  why: Ninety-two water trips a day squeeze through 3.3 m of ground here. Rather than walling off the river, this
-    0.9 m guide rail marks the drop lip beside a short widening cut so two bucket carriers can pass safely while keeping
-    the river visible from the street.
+  why: Ninety-two daily passes (46 round trips) squeeze near 3.3 m of ground here. Rather than walling off the river,
+    this 0.9 m guide rail marks the drop lip beside a short widening cut so two bucket carriers can pass safely while
+    keeping the river visible from the street.
   basis: design
   at_m: [719.5, -1458.7]
   sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/bounds.json]
@@ -678,10 +678,10 @@ watch_and_fire:
       NH-4 (just under six metres between walls) stays flagged — RW-HIST-091 favours separation without a numerical
       rule for ordinary homes.', 0.4 m dry-laid fieldstone kerb (zero wood/kindling) marks Alvor's 11 m spark ring
       beside a water cask and sand bucket post., 'Dry hay (51.7 m³) sits 121.5 m east of the Forge hearth; grain is
-      split across main pier granary, cool cellar and reserve crib.', 'Bucket routes from the river stay unobstructed;
-      T5 (92 trips/d, 3.3 m clear) gets a low guide rail and proposed shoulder cut.', 'Analogous rural fire rules
-      (RW-HIST-085) pair a ladder, boat hook and water bucket per farm with ad-hoc storm-night watches — no permanent
-      tower or watch assumed.']
+      split across main pier granary, cool cellar and reserve crib.', Bucket routes from the river stay unobstructed;
+      T5 (92 daily passes / 46 round trips near 3.3 m clear) gets a proposed low guide rail and shoulder cut., 'Analogous
+      rural fire rules (RW-HIST-085) pair a ladder, boat hook and water bucket per farm with ad-hoc storm-night watches
+      — no permanent tower or watch assumed.']
 changes_from_game:
 - what: Three gate structures
   game: Short roofed wings, no doors, no ring wall

@@ -1,0 +1,24 @@
+# Settings for engine/street.py, the data behind sheet S7
+content: "~/Documents/Unreal Projects/Riverwood/Content"
+packs: [NordicVillage, Lumber_Mill, Legendary_Forge, Frostscape, Runic_Forest]
+bay_m: 2.0                           # NordicVillage wall panels are 2.0 to 2.02 m long
+gable_parts: [SM_RoofGable01, SM_LogRoofGable01, SM_RoofGableTall01, SM_RoofGableTall02]
+
+street: KC-1
+every_m: 4
+eye_m: 1.6
+far_m: 200
+turn_deg: 2
+look_for: [Sawmill, Sleeping Giant Inn, Riverwood Trader, "Alvor's house and forge", "Sven's house", "Gerdur's house"]
+least_deg: 15                        # A river view worth framing, by eye
+heights_m:                           # Ridge above the floor. Known buildings are the game's own, less its door step
+  Sleeping Giant Inn: 11.7
+  Riverwood Trader: 10.4
+  "Alvor's house and forge": 9.5
+  "Gerdur's house": 7.3
+  "Sven's house": 9.3
+  "Faendal's house": 9.3
+  Sawmill: 6.1
+  home: 8.5                          # Trial: two low kit storeys and a 49 degree roof
+  store: 5
+  work: 3.5

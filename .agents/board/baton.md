@@ -8,16 +8,17 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-27 10:23.
+Updated 2026-12-27 13:59.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
-**Riverwood's five sheets are done.** S1 to S4 are approved. For S5, the user chose plain timber gates on 2026-12-27 and left the remaining detail to Claude, who settled it as drawn ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)).
+**S1 to S5 are done. The user added S6 and S7 on 2026-12-27 and paused the Unreal build until both are finished** ([thread](threads/2026-12-27-claude-unreal-build.md)). S1 to S4 are approved. For S5, the user chose plain timber gates on 2026-12-27 and left the remaining detail to Claude, who settled it as drawn ([thread](threads/2026-12-25-claude-gemini-atlas-s5.md)).
 
 1. [x] Gemini made all the S5 changes, and Claude rechecked the sheet.
 2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
-3. [ ] **Now:** the [Unreal build plan](../../cities/riverwood/build_plan.md) is with the user. Build nothing until they say go. Unreal was closed on 2026-12-27.
-4. [ ] Then start with step 0, a copy of the level, and step 1, the ground.
+3. [ ] **Now, S6, shaping the ground:** the data is ready (`python -m engine.grading riverwood`). Gemini draws the sheet, then Claude and Codex check it.
+4. [ ] S7, buildings, parts and street: part sizes and street views are ready (`python -m engine.street riverwood`). R7 and R8 are measured. R6 still needs the roof parts looked at in Unreal. Gemini draws the sheet.
+5. [ ] Then update the [build plan](../../cities/riverwood/build_plan.md), show the user, and build only on their word. Unreal was closed on 2026-12-27.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 

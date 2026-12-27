@@ -1,6 +1,6 @@
 # Building Riverwood in Unreal
 
-**Status, 27 December 2026: plan only. Nothing here is built yet.** The five [atlas sheets](atlas/README.md) say what goes where. This page says in what order it gets built, how each step is checked and what the user sees.
+**Status, 27 December 2026: on hold. Nothing here is built yet.** The user chose to finish two more sheets first: S6 for shaping the ground, and S7 for buildings, parts and the street. The [atlas sheets](atlas/README.md) say what goes where. This page says in what order it gets built, how each step is checked and what the user sees.
 
 **The rule for every choice:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the small calls with that rule and reports them (user, 27 December 2026).
 
@@ -28,21 +28,32 @@ Sven's house comes first because the six new homes share its size, 12.6 × 9.3 m
 | Question | Choice | Why |
 | --- | --- | --- |
 | The gates | Dark timber frames, 7 m wide, with a small sagging shingle roof and crossed gable ends | The village's own roof shape keeps them recognisable. The wood stays at about 4.5 m³ each |
-| The southern road | A pack trail on the game's ground | S3 settled it. The rough study dug up to 3.3 m for a cart road |
+| The southern road | A pack trail on the game's ground | S3 settled it. The rough study needed up to 3.3 m of cut or fill for a cart road |
 | The bridge | Keep the three-arched stone bridge. Keep its approach only if the cart test still passes | It is the game's own bridge, enlarged. The approach came from the rough study |
-| The narrow water path (T5) | Widen it by 1 to 1.5 m, with the low rail | 92 water trips a day squeeze through 3.3 m |
-| Old homes and new homes | Old ones keep thatch at 42 to 45°. New ones get shingles at 48 to 50° | You can see which came later |
+| The narrow water path (T5) | Widen it by 1 to 1.5 m, with the low rail | About 92 passes a day (46 round trips) squeeze through 3.3 m, by our estimate |
+| Old homes and new homes | Five old ones keep thatch at 42 to 45°. Alvor's gets shingles at 42°. New ones get shingles at 48 to 50° | You can see which came later |
 | Alvor's forge | Shingles, plaster over the hearth, a stone kerb, a water cask and a sand bucket | His hearth burns under thatch in the game. This is a talking point |
 | The mill wheel | Built, but still | We haven't shown that the river can drive it |
 | Soldiers | None, and no camp | Episode 1 shows an ordinary day |
 | Signs of life | Smoke, lit windows, tools, washing, worn paths. No people | The show has no characters |
 | The unplaced gardens and the cow's pasture | Left out of shot | Both are still open on the sheets |
-| Hills without walls | Dense dark pines on the steep banks | They show why no ring wall was needed |
+| Hills without walls | Dense dark pines on the steep banks | They dress the slopes. The banks narrow the ways in, but walkers can get round the gates |
+
+## To carry in from S4 to S6
+
+- The horse ramp is a cut in the bank at 25%, 3 m wide and 12 m long. It closes when the river ices over.
+- The log bank needs a rolling slope at least 5 m wide and free of rock. The spot drawn so far has 2 m.
+- The back garden is 532 m².
+- The granary stands on piers and has no cellar. The cool cellar is a separate, half-sunk building.
+- The Trader has two street doors, one above the other, and no rear door.
+- The game's bare ground dips up to 3 m under its road pieces. Lay the street surface before judging any dip.
+- Two stone-lined channels carry the hillside's rain past the houses. S6 sets their lines.
 
 ## Parts
 
 We already own most of what this needs. Nothing has to be bought or downloaded to start.
 
+- **Sizes:** 382 parts measured from their files on 27 December 2026. Wall panels are 2 m long and 2.2 or 2.7 m high, the door is 0.9 × 1.87 m, and gables span 6 m at 36° or 49°
 - **NordicVillage:** log and plank walls, doors, windows, thatch and tile roofs, raised store pillars, fences, barrels, carts
 - **Lumber_Mill:** beams, roof and mill parts. Their fit with S4's sawmill hasn't been checked
 - **Legendary_Forge:** forge, anvil, bellows, charcoal

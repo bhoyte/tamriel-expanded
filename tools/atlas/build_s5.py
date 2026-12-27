@@ -301,7 +301,7 @@ __SHARED_CSS__
     <div class="sbadge">SHEET S5</div>
     __SHEET_NAV__
     <div>
-      <h1>Riverwood &middot; Boundaries and Gates <span class="status-pill">Checked &middot; Waiting for Approval</span></h1>
+      <h1>Riverwood &middot; Boundaries and Gates <span class="status-pill ok">Settled</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
   </div>

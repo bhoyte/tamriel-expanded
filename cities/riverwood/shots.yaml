@@ -18,15 +18,15 @@ shots:
     duration_s: 10
     purpose: "Explain why Riverwood has open timber gates and no ring wall: the gates stop nobody, one bar stops carts, and a wall would cost years of spare wood."
     camera_subject: "South timber gate frame on the pack trail, looking northeast up the street."
-    required_assets: ["Riverwood timber gate frame", "WheelCart", "RopeLantern"]
+    required_assets: ["Riverwood timber gate frame", "pack saddles and pack frames", "RopeLantern"]
     seasons: ["autumn"]
     approved: false
 
   - id: RW_S03_AlvorsForge
     duration_s: 12
-    purpose: "Show Alvor's open-air forge placed near road & water for timber-wagon repair and quenching."
-    camera_subject: "Alvor's smithy porch, glowing hearth, anvil, quench tub & charcoal stack."
-    required_assets: ["NordicVillage cabin", "Legendary_Forge hearth/anvil/VFX", "firewood stacks"]
+    purpose: "Show Alvor's open-air forge placed near road & water for tools and quenching. It mends axes, saw blades and pack frames."
+    camera_subject: "Alvor's smithy porch, glowing hearth, anvil and quench tub, with a 0.4 m stone kerb, water cask and sand bucket. No firewood or charcoal within 11 m of the hearth."
+    required_assets: ["NordicVillage cabin", "Legendary_Forge hearth/anvil/VFX", "stone kerb, water cask, sand bucket"]
     seasons: ["autumn"]
     approved: false
 
@@ -41,7 +41,7 @@ shots:
   - id: RW_S05_SawmillHydropower
     duration_s: 14
     purpose: "Show how water could power the mill. Keep the wheel idle until the drive, water level and load are supported."
-    camera_subject: "Low riverside angle on waterwheel, log flume, sawn lumber stacks & river foam."
+    camera_subject: "Low riverside angle on idle waterwheel, sawn lumber stacks & river foam."
     required_assets: ["Lumber_Mill", "waterwheel and saw mechanism", "NordicVillage lumber/planks", "water plane/foam"]
     seasons: ["autumn"]
     approved: false

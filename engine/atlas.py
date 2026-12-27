@@ -234,6 +234,10 @@ def check(city):
             from engine import bounds
 
             bad += [f"{sheet['id']} {text}" for text in bounds.problems(draft, city)]
+        if sheet.get("shapes_ground"):
+            from engine import grading
+
+            bad += [f"{sheet['id']} {text}" for text in grading.problems(draft, city)]
         shown = {i.get("game_ref") for i in items}
         bad += [f"{sheet['id']}: {r['name']} ({r['id']}) is missing" for r in land["landmarks"] if sheet.get("show_landmarks") and r["id"] not in shown]
         for k, item in enumerate(items):

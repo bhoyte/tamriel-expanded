@@ -72,3 +72,27 @@ sheets:
       - What does each yard, garden and animal need round it?
       - How does the village see trouble coming, and what does it do about fire?
       - What stays open, so people, water, logs and horses still get through?
+
+  - id: S6
+    name: Shaping the ground
+    status: ready                    # 2026-12-27. Added by the user, who paused the Unreal build until S6 and S7 are done
+    shapes_ground: true              # The checker tests every row in levels:
+    question: What has to be dug, filled, drained or put back before anything can stand here?
+    must_answer:
+      - How high is each floor, how tall is its stone base, and how many steps lead to the door?
+      - Where does the hillside have to be cut back from a wall?
+      - What do we undo from the rough study, and what do we keep?
+      - How are the narrow water path, the horse ramp, the log bank and the pack yard shaped?
+      - Where does rain run, where does it collect, and what leads it away from the floors?
+      - How much earth and stone is that, and could the village move it?
+
+  - id: S7
+    name: Buildings, parts and street
+    status: ready                    # 2026-12-27. Part sizes and street views are in kit.json and street.json. Floors come from S6
+    question: What does each building look like, what is it made from, and does the street feel like Riverwood?
+    must_answer:
+      - What does each of the seven known buildings look like from the front and the side?
+      - How do the six new homes differ from each other and from Sven's?
+      - Which building parts do we already own, what size are they, and what must we make?
+      - What do you see at eye height along the street, and where does the river show through?
+      - What fills the wide gaps between neighbours?
