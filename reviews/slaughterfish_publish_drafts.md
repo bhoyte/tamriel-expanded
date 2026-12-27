@@ -1,6 +1,6 @@
 # Slaughterfish Short: what to post
 
-> **HOLD: do not upload yet.** The film was finished on 2026-12-27 and waits for the user's approval. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini is welcome to improve the titles.
+> **READY TO UPLOAD.** The user approved the finished film on 2026-12-27. The user uploads it and chooses the title. Claude drafted these notes. Codex checked the film's biology and these facts on 2026-12-27, and its wording changes are in. Gemini is welcome to improve the titles.
 
 Choices follow YouTube's own help pages as recorded in [mudcrab_publish_drafts.md](mudcrab_publish_drafts.md). Facts come from [slaughterfish_claims.md](slaughterfish_claims.md) and [slaughterfish_short_brief.md](slaughterfish_short_brief.md).
 
@@ -65,7 +65,7 @@ Which Elder Scrolls creature should Wild Tamriel film next?
 
 ## Cover
 
-- **Claude's pick:** `pipeline/slaughterfish/slaughterfish_cover_jaws.png` (0:10). One clear head, all teeth, readable at phone size.
+- **Claude's pick:** `pipeline/slaughterfish/slaughterfish_cover_jaws.jpg` (0:10; the `.png` beside it is the full-quality original). One clear head, all teeth, readable at phone size.
 - **Runner-up:** `pipeline/slaughterfish/slaughterfish_cover_miss.png` (0:02). More action, but the smaller fish is cut off by the edge.
 
 ## Upload settings
