@@ -109,7 +109,7 @@ def places(L, g):
     names = [s["id"] for s in L.ground["surfaces"]]
     bad = {}
     for i in L.S11["items"]:
-        if i["id"] not in ("S11-burial-ground", "S11-gathering-green", "S11-maple-bench", "S11-bridge-shrine"):
+        if i["id"] not in ("S11-burial-ground", "S11-gathering-green", "S11-rowan-bench", "S11-bridge-shrine"):
             continue  # The others are at a door or a gate
         p, why = i["at_m"], []
         k = g.at(p)
@@ -120,7 +120,7 @@ def places(L, g):
         if far[k] < clear["building"] and i["id"] != "S11-bridge-shrine":
             why.append(f"{far[k]:.1f} m from a building")
         near = np.hypot(*(trees - p).T).min()
-        if near < clear["tree"] and i["id"] != "S11-maple-bench":
+        if near < clear["tree"] and i["id"] != "S11-rowan-bench":
             why.append(f"{near:.1f} m from a tree")
         if why:
             bad[i["id"]] = why

@@ -59,13 +59,13 @@ items:
     basis: design
     sources: [RW-HIST-101, RW-HIST-102, RW-REC-051, RW-REC-055]
 
-  - id: S11-maple-bench
-    name: Quiet vine maple bench overlooking the mill bend
+  - id: S11-rowan-bench
+    name: Quiet rowan bench overlooking the mill bend
     category: songs
     origin: ours
     at_m: [671.0, -1490.5]
     place_note: West bank overlooking mill arm · 0% rock, floods at +4 m (bench is movable)
-    shows_no_people: Rough split-log bench under autumn vine maple, whittled shavings in the grass, small clay cup left beside a post.
+    shows_no_people: Rough split-log bench under a red autumn rowan, whittled shavings in the grass, small clay cup left beside a post.
     job: Informal evening edge for quiet songs, whittling and watching the river ice break — away from the smoke of the forge and noise of the inn yard.
     why: Ordinary villages keep at least one calm edge that has no job except looking at water. Placing a movable timber bench respects the +4 m flood envelope.
     basis: design
@@ -185,7 +185,7 @@ feasts:
     when: 16 Mid Year (longest light)
     where: Village Moot Green (river flat)
     origin: game
-    marks_left: Blackened ring of a shared bonfire on flat turf, vine-maple branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
+    marks_left: Blackened ring of a shared bonfire on flat turf, rowan branch arches propped beside the Inn porch, wildflower stems woven into wattle garden gates.
     story: Date is Tamriel lore (RW-LORE-009). One night when every household pauses weeding and hay hauling for song, dried herbs and road news while the mountain valley glows late.
   - name: Harvest's End · 27 Last Seed
     when: 27 Last Seed (late harvest)
@@ -197,7 +197,7 @@ feasts:
 songs:
   - title: Ballads of road, river & old Nords (Sven's repertoire)
     origin: game
-    where: Sleeping Giant Inn hearth & maple bench
+    where: Sleeping Giant Inn hearth & rowan bench
     note: Skyrim explicitly casts Sven as Riverwood's bard. Keep actual copyrighted game song lyrics out of narration; describe the role — news-carrying, memory-keeping and cheap entertainment.
   - title: Work-timing chants & sawing rhythm
     origin: real practice

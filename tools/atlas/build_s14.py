@@ -434,9 +434,9 @@ function buildMap(){
     const r = isMaple ? Number((D.crown_m && D.crown_m.maple) || 2.2) : Number((D.crown_m && D.crown_m.pine) || 2.6);
     el('circle', {
       cx: x, cy: y, r,
-      fill: isMaple ? '#c49635' : (isGame ? '#2c4d2e' : '#244028'),
+      fill: isMaple ? '#a85a2c' : (isGame ? '#2c4d2e' : '#244028'),
       'fill-opacity': isMaple ? 0.58 : 0.42,
-      stroke: isMaple ? '#8a641b' : '#182b1a',
+      stroke: isMaple ? '#6e3418' : '#182b1a',
       'stroke-width': 0.35
     }, gT);
   });
@@ -450,7 +450,7 @@ function buildMap(){
     } else if (th.id.includes('ash') || th.id === 'sand') {
       node = el('rect', { x: x-1.3, y: y-1.3, width: 2.6, height: 2.6, fill: th.id==='sand'?'#eb7260':'#9aa5b1', stroke: '#0b1116', 'stroke-width': 0.45, style: 'cursor:pointer' }, gTh);
     } else if (th.id.includes('bench') || th.id === 'rail' || th.id === 'sawhorse' || th.id === 'lute') {
-      node = el('rect', { x: x-1.9, y: y-0.9, width: 3.8, height: 1.8, rx: 0.4, fill: '#c49635', stroke: '#0b1116', 'stroke-width': 0.4, style: 'cursor:pointer' }, gTh);
+      node = el('rect', { x: x-1.9, y: y-0.9, width: 3.8, height: 1.8, rx: 0.4, fill: '#a85a2c', stroke: '#0b1116', 'stroke-width': 0.4, style: 'cursor:pointer' }, gTh);
     } else {
       node = el('polygon', { points: `${x},${y-1.7} ${x+1.7},${y} ${x},${y+1.7} ${x-1.7},${y}`, fill: '#e8c468', stroke: '#0b1116', 'stroke-width': 0.45, style: 'cursor:pointer' }, gTh);
     }

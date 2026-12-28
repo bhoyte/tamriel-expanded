@@ -645,7 +645,7 @@ def s7(F):
         "S7-roof-overhang-wood": ("Wood for the roofs", f"{full * per:.0f} m³ of logs for {k} new roofs, {eave * per:.0f} with eaves", "Eaves throw rain clear of the walls. The wood for them is small beside a year's firewood."),
         "S7-street-views-r8": ("What you see from the street", f"The sawmill shows from {third.get('Sawmill', 0)} of {steps} steps", f"This is how a stranger knows where they are: the mill on one side, the mountain on the other and the Inn at the end. The new homes hide {F.street['seen_share_known_only'] - F.street['seen_share']:.0%} of it. Trees, fences and smoke aren't counted."),
         "S7-wide-gaps-r7": ("Between the houses", "Working ground instead of empty lawn", f"Homes now stand about as close as in a real hamlet, so there's no empty ground to fill. A strip 1.5 to 3 m wide round every house holds firewood, barrels, herbs and a chopping block. Doors and roof drips stay clear."),
-        "S7-beauty-with-reason": ("Made with care", "Carved horns, painted signs, lanterns and flowers", "People who own little still make things lovely with what they have. A vine maple by a split-log bench costs an afternoon."),
+        "S7-beauty-with-reason": ("Made with care", "Carved horns, painted signs, lanterns and flowers", "People who own little still make things lovely with what they have. A rowan by a split-log bench costs an afternoon."),
         "S7-open-mesh-shapes-r6": ("What drawings can't show", "Wood grain, sagging ridges and moss", "The parts' sizes are measured, not their looks. Sven's house and the wheel get checked first, before any other home is dressed."),
     }
     for key, (name, job, why) in say.items():
