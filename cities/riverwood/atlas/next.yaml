@@ -4,6 +4,7 @@ river:                       # Locked first, without looking at the mill. RW-REC
   width_m: 45
   slope: 0.002
   roughness: 0.035           # Stony bed
+  worst_flood_m3s: 400       # Above any on the lake-fed or mountain rivers we compare, RW-HIST-123. It replaces the made-up 850
 mill:                        # Then fitted to that river. RW-REC-065
   arms_m: {mill: 30, far: 28}
   island_m: 217
