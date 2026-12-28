@@ -14,8 +14,9 @@ mill:                        # Then fitted to that river. RW-REC-065
   wheel: {across_m: 5.0, wide_m: 2.4, paddle_m: 0.6, efficiency: 0.24, rim_share: 0.4}   # Smeaton, RW-HIST-121. A third in a tight channel, less what the gate and bearings lose
   saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
   drowned_m: 1.6
-people:                      # Then a result of wood, food, hands and trade. RW-REC-066, python -m engine.sizes
-  residents: 34
+people:                      # Then a result of wood, food, hands and trade. RW-REC-066, python -m engine.sizes riverwood
+  range: [24, 39]            # 29 to 34 is the sturdiest
+  residents: 34              # A working number to draw with, not a finding
   homes: 10                  # The game's six and four new ones
 core:                        # Then how close together. RW-HIST-118, RW-GAME-018. Judged by real gaps between walls, not by the map
   share: 0.65                # Distances from Alvor's forge, against the "before" plan. That is 1.8 times the game's map, and buildings keep their size. Tighter than 0.6 leaves no room for four homes

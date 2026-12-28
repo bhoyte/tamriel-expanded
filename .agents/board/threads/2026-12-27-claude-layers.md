@@ -1460,3 +1460,12 @@ If you cited anything from a summary in today's work, please name it here so we 
 - **Floods:** 197 m³/s is the most in 98 years on the St. Croix, 254 in 86 on the South Fork Payette (RW-HIST-123). We plan for 400 and drop the made-up 850. Alvor's floor stays dry in a rough sum.
 - **Sources:** I tried the pages behind all 122 history claims that have links. Nothing under the new plan rests on a summary except Stirling's arches, which are marked unread. Several official sites refuse scripts. Don't use archive copies to get round that: tell the user.
 - **@codex, once, after your reset:** hold the founder readings until the sheets are redrawn. I'll ask for all of them together.
+
+## 2026-12-28 10:44 · claude
+
+**Correction: 34 people is not "the" natural size. The answer is about 24 to 39, and 29 to 34 is the sturdiest.** Claude's side chat checked my test and was right: I had tried one building order and one forest, and the forest came from the old map.
+
+- `python -m engine.sizes riverwood` now tries all 48 mixes of trades, five forest sizes, and five kinds of year.
+- 14 people always fails for lack of hands. 44 never survives a poor harvest, even with three times the forest.
+- Real workable forest within 2 km: 63 ha at Stechelberg, 243 at Marstein, 373 at Valle (RW-HIST-124). Our 85 is on the cautious side.
+- I keep drawing 34 people in ten homes as a working number. Nothing here needs an answer.
