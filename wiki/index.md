@@ -2,6 +2,10 @@
 
 **City planning meets Tamriel.** Explore a recognizable place like a travel documentary. Use architecture and a testable question to show how the place could work at a believable population. Preserve the distinctions between the game, sources about the setting, historical evidence and our reconstruction.
 
+## Method for the next settlement
+
+**December 28, 2026** · [The place portrait](place_portrait.md). Find the few features and relationships that make a place itself, and let the ground between them go free. It comes after the lore dossier and before land and water. Not yet tried. Riverwood isn't being redone.
+
 ## Current study
 
 **What would change on the approach to Whiterun if 10,000 people lived here?** Start at the stables, follow the climb past the drawbridge and turn toward the main gate. Test how much of a larger city's activity belongs on the lower ground. The old gate mock-up is retired.
