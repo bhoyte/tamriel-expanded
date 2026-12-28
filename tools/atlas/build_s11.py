@@ -273,7 +273,7 @@ function focusCoords(wx, wy, spanM = 95) {
 
 const LAYERS = [
   { id: 'pins', label: `Belief & custom places (${D.items.length})`, sw: '#e8c468', on: true },
-  { id: 'shapes', label: '41 S4 shapes (context)', sw: '#64748b', on: true },
+  { id: 'shapes', label: `${D.shapes.length} S4 shapes (context)`, sw: '#64748b', on: true },
   { id: 's5', label: 'S5 gates & wattle fences', sw: '#d97706', on: true },
   { id: 'kc', label: 'Keep-clear routes', sw: '#94a3b8', on: true },
   { id: 'contours', label: '10 m contours', sw: '#6b7d8e', on: true },

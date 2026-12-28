@@ -6,7 +6,7 @@ Reads ALL data dynamically at build time (zero hardcoded survey/grading/runoff f
   - pipeline/cities/riverwood/atlas/data/land.json, facts.json, rasters (via common.py)
   - cities/riverwood/atlas/grading.yaml
   - cities/riverwood/atlas/draft/S3.yaml (keep_clear strips)
-  - cities/riverwood/atlas/draft/S4.yaml (approved 41 Option B shapes)
+  - cities/riverwood/atlas/draft/S4.yaml (buildings and yards)
   - cities/riverwood/atlas/draft/S6.yaml
   - cities/riverwood/atlas/sheets.yaml
   - cities/riverwood/claims.jsonl

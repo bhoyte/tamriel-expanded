@@ -436,7 +436,7 @@ function focusCoords(wx, wy, spanM = 110) {
 
 const LAYERS = [
   { id: 'skirts', label: 'R7 working skirts (1.5 m)', sw: '#a78bfa', on: true },
-  { id: 'shapes', label: '41 S4 shapes (by roof/kit)', sw: '#e8c468', on: true },
+  { id: 'shapes', label: `${D.shapes.length} S4 shapes (by roof/kit)`, sw: '#e8c468', on: true },
   { id: 'sight', label: 'Street steps (Sawmill seen)', sw: '#34d399', on: true },
   { id: 'cones', label: 'Eye-height view cones (2)', sw: '#fbbf24', on: true },
   { id: 's5', label: 'S5 gates & wattle fences', sw: '#f59e0b', on: true },
@@ -857,7 +857,7 @@ function renderViewsTab() {
   ]);
 
   document.getElementById('btab-views').innerHTML = `
-    <div class="sect-title" style="margin-bottom:3px">Eye-Height Visibility Along the Main Street (41 Steps · Open Water Max ${Math.max(...pts.map(p => p.riv))}°)</div>
+    <div class="sect-title" style="margin-bottom:3px">Eye-Height Visibility Along the Main Street (${pts.length} Steps · Open Water Max ${Math.max(...pts.map(p => p.riv))}°)</div>
     ${visSvg}
     <div class="sketch-grid">
       <div class="sketch-card"><h4>View A — South Entry (looking 20° NNE)</h4><div class="sn">Computed by bearing &amp; distance: Sawmill far left (345°), Alvor's centre (20°), Sven's right (53°). NH-1 sits outside right.</div>${viewA}</div>

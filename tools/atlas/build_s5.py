@@ -5,7 +5,7 @@ Reads ALL data dynamically at build time (zero hardcoded survey/gap/timber/check
   - pipeline/cities/riverwood/atlas/data/land.json, facts.json, rasters (via common.py)
   - cities/riverwood/atlas/bounds.yaml
   - cities/riverwood/atlas/draft/S3.yaml (keep_clear strips)
-  - cities/riverwood/atlas/draft/S4.yaml (approved 41 Option B buildings)
+  - cities/riverwood/atlas/draft/S4.yaml (buildings and yards)
   - cities/riverwood/atlas/draft/S5.yaml
   - cities/riverwood/atlas/sheets.yaml
   - cities/riverwood/claims.jsonl
@@ -423,7 +423,7 @@ const LAYERS = [
   { id: 'flood',      label: 'Flood (+1 to +4 m)',       on: false, swatch: '#2ca6f0' },
   { id: 'water',      label: 'Water & Drink Marker',     on: true,  swatch: '#3a89a8' },
   { id: 'contours',   label: '5 m Contours',             on: true,  swatch: '#9cb0c0' },
-  { id: 'buildings',  label: 'Approved Buildings (41)',  on: true,  swatch: '#94a3b8' },
+  { id: 'buildings',  label: `Buildings and yards (${D.buildings.length})`,  on: true,  swatch: '#94a3b8' },
   { id: 'strips',     label: 'Kept-Clear Routes',        on: true,  swatch: '#56c48a' },
   { id: 'hearth',     label: '11 m Forge Spark Ring',    on: true,  swatch: '#eb7260' },
   { id: 'gaps',       label: 'Surveyed Valley Gaps',     on: true,  swatch: '#f97316' },
