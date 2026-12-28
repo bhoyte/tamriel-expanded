@@ -142,7 +142,7 @@ items:
   - id: S1-lm-guardian-bend
     name: Guardian Stones bend
     job: Major viewpoint and switchback turn on the southern descent into the valley
-    why: The Helgen cart road winds past the Guardian Stones at no more than 12% (1,365 m, 3.6 m wide, 9 passing places; RW-REC-061). The steep game line stays as a footpath and pack shortcut.
+    why: The Helgen cart road winds past the Guardian Stones, round every cliff, at no more than 12% (1,444 m, 3.6 m wide, 10 passing places; RW-REC-061). The steep game line stays as a footpath and pack shortcut.
     basis: game
     game_ref: "000A00BF"
     at_m: [103.91, -1939.82]
@@ -152,7 +152,7 @@ items:
   - id: S1-lm-helgen-fork
     name: Helgen crossroads
     job: High southern road saddle entering the Riverwood survey window
-    why: Highest surveyed road reference (+110.9 m ground) where the 1,365 m cart road begins its steady ≤12% wind down to the south gate (RW-REC-061)
+    why: Highest surveyed road reference (+110.9 m ground) where the 1,444 m cart road begins its steady ≤12% wind down to the south gate (RW-REC-061)
     basis: game
     game_ref: "000ABEDA"
     at_m: [167.91, -2065.03]
@@ -190,7 +190,7 @@ items:
 
   - id: S1-river-catchment
     name: White River lore catchment
-    job: Explains why a 35 m wide river runs through a 1.7 km2 map window
+    job: Explains why a 53 m wide river runs through a 1.7 km2 map window
     why: "Sized from its 53 m middle width, the White River drains about 1,050 km² — 24 m³/s on average (0.4 m/s), 70 m³/s in a high spring (0.8 m/s) and 141 m³/s on the highest day (RW-REC-058). Lake Ilinalta steadies the flow."
     basis: calculated
     at_m: [560.0, -1450.0]
@@ -336,7 +336,7 @@ arrival_beats:
     title: Guardian Stones bend
     ref: "000A00BF"
     sees: "Dramatic highway turn above the gorge; bare ground hides all three falls from this bend."
-    note: "Key establishing turn (+55.2 m). The Helgen cart road winds down past here at ≤12% (1,365 m, 9 passing places, ~34 min up; RW-REC-061), leaving the steep game line as a footpath and pack shortcut."
+    note: "Key establishing turn (+55.2 m). The Helgen cart road winds down past here at ≤12% (1,444 m, 10 passing places, ~36 min up; RW-REC-061), leaving the steep game line as a footpath and pack shortcut."
   - beat: 3
     title: Gorge descent (falls stretch) to south gate
     ref: "0004D7DC"

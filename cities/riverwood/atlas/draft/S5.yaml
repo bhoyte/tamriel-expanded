@@ -307,7 +307,7 @@ items:
   shows: BR-south-cart
   name: South Cart Drop-Bar
   job: Twin pivoted timber drop-bar just inside the south gate controlling the Helgen cart road entry
-  why: With the 1,365 m Helgen cart road open spring through autumn (RW-REC-061), Riverwood has two ways in for carts — the stone bridge in the north and the south gate. A twin 6 m pivoted rail (0.8 m³) closes the south road cleanly at dusk and through December–February without building a fighting wall.
+  why: With the 1,444 m Helgen cart road open spring through autumn (RW-REC-061), Riverwood has two ways in for carts — the stone bridge in the north and the south gate. A twin 6 m pivoted rail (0.8 m³) closes the south road cleanly at dusk and through December–February without building a fighting wall.
   basis: design
   at_m: [659.0, -1544.8]
   sources: [RW-REC-061, RW-HIST-084, pipeline/cities/riverwood/atlas/data/helgen.json]
@@ -455,11 +455,10 @@ items:
 - id: S5-option-choice
   name: 'Boundary recommendation: Option A (plain frames + fences)'
   job: Compares A (plain frames, cart bar & working fences), B (game lines 206 m) and C (valley-closing wall)
-  why: 'Option A (recommended) uses about 20 m³ total (19.6 m³ in the table, plus ~0.6 m³ if 1.2 m garden fences use
-    more rods): 6.1 m³ for fences, pens, baffled screens, bank rails and the north cart bar, plus 13.5 m³ for three
-    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 43% of one year''s 46 m³ spare wood before repairs (54% of the 36.3 m³ left after yearly repairs)
+  why: 'Option A (recommended) uses 20.4 m³ total: 6.9 m³ for fences, pens, baffled screens, bank rails and both cart bars, plus 13.5 m³ for three
+    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 44% of one year''s 46 m³ spare wood before repairs (56% of the 36.3 m³ left after yearly repairs)
     (noting the six new shingle roofs need ~53 m³ first). Short 10–12 m roofed walkways were turned down as another
-    53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 73 m³ for all of Option A).
+    53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 74 m³ for all of Option A).
     Option B copies the rough study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and
     still leaves walks growing only from 217 to 288 m south and 353 to 393 m north. Option C actually closes the valley:
     84 m open / 201 m frozen for scramblers, or 179 m open / 375 m frozen for climbers (116–244 m³ log wall).'
@@ -561,7 +560,7 @@ gate_comparison:
     name: Plain Timber Frames · Chosen (27 Dec 2026)
     each_m3: 4.5
     total_m3: 13.5
-    option_a_total_m3: 19.6
+    option_a_total_m3: 20.4
     spare_pct: 29
     ridge_m: 4.3
     deck: No deck (7 m open frame only)
@@ -572,7 +571,7 @@ gate_comparison:
     name: Short Roofed Walkways · Turned Down
     each_m3: 19.7–23.6
     total_m3: 67
-    option_a_total_m3: 73.1
+    option_a_total_m3: 73.9
     spare_pct: 146
     ridge_m: 7.0
     deck: Elevated deck at 3.35 m (buys +3% south road sight)
@@ -727,7 +726,7 @@ changes_from_game:
   game: None
   s5: Still none — ring wall shown only for comparison
   why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood before repairs (36.3 m³/yr left after yearly repairs).
-limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames + fences/bar take ~20 m³ (19.6 m³ table baseline) of 46 m³/yr spare wood before repairs.', 'Ice forms on slow banks only (~18 Dec–15 Mar); the fast middle stays open (RW-REC-054).']
+limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames, fences and both cart bars take 20.4 m³ of 46 m³/yr spare wood before repairs.', 'Ice forms on slow banks only (~18 Dec–15 Mar); the fast middle stays open (RW-REC-054).']
 unknowns:
 - title: 'Plain gate frames or short roofed walkways?'
   item: S5-option-choice

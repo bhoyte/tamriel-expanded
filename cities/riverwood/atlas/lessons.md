@@ -21,6 +21,12 @@ Whiterun's layers are still the best planning work in this project. This keeps w
 | "100% complete" and "0 issues" stood beside 110 people with no front door | Never call a sheet complete. Say what is checked and what is open |
 | The checker proved the layers agreed, not that they were right | A second agent reviews, then the user decides |
 | Each page carried its own copy of the numbers, and two layers depended on each other | One data source. Lower sheets never read higher ones |
+| Riverwood's enlargement slowed the river 7.6 times and left a 46% road to Helgen. All 24 checks still agreed, because they compared sheets with each other and not with the game | Four safeguards in `founding.yaml`: why it exists, a game comparison, a test at both sizes, and a founder's reading of each sheet |
+| We answered the weak river with a 610 m wooden channel instead of asking why it was weak | When a result looks absurd, suspect our own numbers first |
+| S16 sold the spare trees as boards and built homes with the same trees | Grow the place year by year, and use each tree, day and penny once |
+| A sale we typed in by hand went stale when upkeep changed | Let the engine work out any number that rests on another sheet |
+| Thirteen planted trees stood in the new road | When a road moves, rerun the ground sheet and check what stands on it |
+| The first Helgen cart road went through cliffs, because it was tested on the ground alone | Test every road against the game's real rock shapes |
 | Kit parts were stretched and painted flat | Design in whole bays that real parts can fill |
 
 ## Step up

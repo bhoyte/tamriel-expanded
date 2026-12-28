@@ -19,7 +19,7 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 
 ## Where our own work disagrees
 
-- **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 470 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
+- **Two sizes for the land that feeds the river.** The [river study](../river.md) needs about 1,050 km². The enlarged map shows only 1.7 km². Use the large figure for the river, lake and floods only. Springs, plots and walks stay on the map's own scale.
 - **The budgets now use the large river** for 44 and 54 people ([one page](../budget.md)). More water did not help much, because the forest limits the mill. The spring and plot studies still use 74 people.
 - **Design for 44 people in 12 occupied homes: six known and six new.** The user decided this on 23 December 2026. Older studies say 34, 54 or 74 people. Use those only for comparison. On screen, say "about fifty people" until the user changes it.
   - *Why 44:* it loses less money than 54 (2,410d a year against 2,832d), leaves more spare wood (264 of 311 m³ used, against 303) and needs two fewer new homes.
@@ -55,7 +55,7 @@ Put claim IDs in an item's `sources`. The checker rejects unknown, unverified an
 - Show the strain through places and objects: stacked firewood, a carefully kept grain store, stalls waiting for horses. The show has no characters.
 - Do not add a patron, a surplus or a new trade to make the sums work.
 - The strain is our own calculation (RW-REC-037), not something the game says. Present it that way.
-- **The game says soldiers buy all the lumber** (RW-LORE-006). Our budget sells none. At 44 people the village could spare about 24 m³ of boards a year, which would need to fetch about 125d per cubic metre to cover the loss (RW-REC-038). The [price review](../../../reviews/riverwood_lumber_price.md) finds that possible but not likely to be easy (RW-HIST-069). Kings also often paid for war supplies late (RW-HIST-070). The user decided on 2026-12-23 to keep the soldiers' orders out of the budget and mention the war only as a recent change. Lumber sold before the war, for houses and furniture, is not counted either, so the yearly loss may be too high.
+- **The game says soldiers buy all the lumber** (RW-LORE-006). Our budget sells none. At 44 people the village could spare about 850 boards a year after upkeep (19.4 m³), and each would need to fetch about 3½d, or 150d per cubic metre, to cover the loss (RW-REC-038). The [price review](../../../reviews/riverwood_lumber_price.md) finds that possible but not likely to be easy (RW-HIST-069). Kings also often paid for war supplies late (RW-HIST-070). The user decided on 2026-12-23 to keep the soldiers' orders out of the budget and mention the war only as a recent change. Lumber sold before the war, for houses and furniture, is not counted either, so the yearly loss may be too high.
 
 **Start from [people.json](../../../pipeline/cities/riverwood/atlas/data/people.json).** It holds the homes, monthly work, stores, wood and money for 44 and 54 people, from the same model as the budget. Run `python -m engine.people riverwood` to write it again.
 

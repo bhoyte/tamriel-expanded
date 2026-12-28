@@ -15,6 +15,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+from engine import founding
 from engine.atlas import paths
 from engine.ground import Grid
 from engine.schema import load_yaml
@@ -29,8 +30,9 @@ MADE_FROM = {  # Each data file and the layers it must be newer than
     "mill": ["mill.yaml", "grading"],
     "helgen": ["helgen.yaml"],
     "firegap": ["buildings.yaml", "rooms"],
-    "ground": ["ground.yaml", "grading", "services", "mill"],
+    "ground": ["ground.yaml", "views.yaml", "grading", "services", "mill", "helgen"],
     "shots": ["views.yaml", "rooms", "ground", "mill"],
+    "growth": ["growth.yaml", "goods.yaml", "rooms", "ground"],
 }
 
 
@@ -39,7 +41,7 @@ class Layers:
         self.out, self.src = paths(city)
         self.data = self.out / "data"
         read = lambda n: json.loads((self.data / f"{n}.json").read_text(encoding="utf-8"))
-        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "mill", "helgen", "firegap"):
+        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "mill", "helgen", "firegap", "growth"):
             setattr(self, n, read(n))
         for n in ("fit", "goods", "days", "buildings", "views"):
             setattr(self, n + "_y", load_yaml(self.src / f"{n}.yaml"))
@@ -178,6 +180,10 @@ def work_and_wood(L):
     yield "Does S12 count the same spare wood as S9?", abs(totals["spare_logs_m3_year"] - up["headroom_after_m3"]) < 0.1, {"S9 m3_year": round(up["headroom_after_m3"], 1), "S12 m3_year": totals["spare_logs_m3_year"]}, ""
     L.first_build = first_build(L, spare)
 
+    g = L.growth
+    yield "Can the same trees pay for grain and build the homes?", not g["problems"], {
+        "years to build all six": g["years"], "boards sold a year at 44 people": g["settled"] and g["settled"]["boards"], "wood left that year m3": g["settled"] and g["settled"]["left_m3"]}, "Each tree, each day and each penny is used once"
+
     m, w = L.mill, L.mill["wheel"]
     hung = [s for s in L.goods_y["upkeep"]["jobs"] if s["name"] == "Mill wheel, gap and walkways"]
     yield "Does the river turn the mill wheel?", not m["problems"] and w["kw"] >= w["needs_kw"], {"kW": w["kw"], "needs kW": w["needs_kw"], "days a year": w["turns_days"], "river m3/s": m["river"]["mean_m3s"]}, "S1, S6 and S15"
@@ -200,7 +206,7 @@ def first_build(L, spare):
     added = {b["id"]: b["logs_m3"]["all"] for b in L.rooms["buildings"] if not b["known"]}
     homes = sum(v for k, v in added.items() if k.startswith("NH-"))
     parts = {"Six homes": homes, "Stores, stables and privies": sum(added.values()) - homes, "Gates and fences": sum(b["timber_m3"] for b in L.S5["boundaries"]), "Garden fences": L.ground["totals"]["fence_wood_m3"]}
-    return dict(parts_m3={k: round(v, 1) for k, v in parts.items()}, all_m3=round(sum(parts.values()), 1), spare_m3_year=round(spare, 1), years=round(sum(parts.values()) / spare, 1), without="Walkways, wheel, firewood racks and the bridge's scaffolding")
+    return dict(parts_m3={k: round(v, 1) for k, v in parts.items()}, all_m3=round(sum(parts.values()), 1), spare_m3_year=round(spare, 1), years=L.growth["years"], without="Walkways, wheel, firewood racks and the bridge's scaffolding")
 
 
 def words(L):
@@ -222,6 +228,17 @@ def words(L):
     yield "Does every material we draw have a colour on S13?", used <= known | OWN_COLOUR, {"used": len(used), "missing": sorted(used - known - OWN_COLOUR)}, "S13 and S15"
 
 
+def reason(L):
+    f = founding.run(L.out.parent.name)
+    lost = [r["line"] for r in f["game"] if not r["ok"]]
+    lost += [p for p in f["problems"] if "nothing guards" in p or "missing or replaced" in p or "no number to test" in p]
+    yield "Does everything that works in the game work here?", not lost, {"works": sum(r["ours"] == "works" for r in f["game"]), "changed for a reason": sum(r["ours"] == "changed" for r in f["game"]), "broken": lost}, "The place itself"
+    lost = [f"{r['what']}: {', '.join(r['why'])}" for r in f["sizes"] if not r["ok"]]
+    yield "Did enlarging the village break anything?", not lost, {"numbers tested at both sizes": len(f["sizes"]), "broken": lost}, "Anything over twice as bad needs an answer"
+    lost = [r["sheet"] for r in f["reviews"] if not r["ok"]]
+    yield "Would the founders have stayed, sheet by sheet?", not lost, {"read": len(f["reviews"]) - len(lost), "not read, or no": lost}, "Each sheet read as a family deciding whether to unpack"
+
+
 def health(L):
     left = {n: getattr(L, n)["problems"] for n in ("rooms", "ground", "shots") if getattr(L, n)["problems"]}
     yield "Do the layers' own tests pass?", not left, left or {"S12": 0, "S14": 0, "S15": 0}, ""
@@ -240,12 +257,12 @@ def health(L):
 
 def run(city):
     L, g = Layers(city), Grid(city)
-    groups = {"People": people(L), "Places": places(L, g), "Food": food(L), "Work and wood": work_and_wood(L), "Fire": fire(L), "Words and colours": words(L), "Loose ends": health(L)}
+    groups = {"A reason to be here": reason(L), "People": people(L), "Places": places(L, g), "Food": food(L), "Work and wood": work_and_wood(L), "Fire": fire(L), "Words and colours": words(L), "Loose ends": health(L)}
     checks = [dict(group=k, question=q, ok=bool(ok), values=v, note=n) for k, rows in groups.items() for q, ok, v, n in rows]
     stops = [o for o in L.fit_y["open"] if o["stops"]]
     out = dict(
         note="Compares what the sheets say. It can't tell whether a shared figure is true.",
-        first_build=L.first_build, checks=checks, passed=sum(c["ok"] for c in checks), failed=[c["question"] for c in checks if not c["ok"]],
+        first_build=L.first_build, growth=L.growth, checks=checks, passed=sum(c["ok"] for c in checks), failed=[c["question"] for c in checks if not c["ok"]],
         answered=L.fit_y["answered"], open=L.fit_y["open"], challenge=L.fit_y["challenge"], stops_a_builder=len(stops), fits=all(c["ok"] for c in checks) and not stops,
     )
     (L.data / "fit.json").write_text(json.dumps(out, ensure_ascii=False, default=lambda x: x.item()), encoding="utf-8")

@@ -720,7 +720,7 @@ function buildMap() {
   });
   layerGroups.water = gW;
 
-  // Helgen cart road (≤12%, 9 passing places) wherever in frame
+  // Helgen cart road (≤12%, 10 passing places) wherever in frame
   if (D.helgen && D.helgen.line_m && D.helgen.line_m.length) {
     const gH = el('g', { id: 'ly-helgen' }, svg);
     D.helgen.line_m.forEach(seg => {

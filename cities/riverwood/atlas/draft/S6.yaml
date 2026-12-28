@@ -794,7 +794,7 @@ items:
   - 646.9
   - -1504.8
   job: 'Proposed stone-lined open channel running east of the log yard so logs never cross it: West channel (70 m × 0.6 m, 52 m³) and West branch
-    (23 m × 0.6 m, 11 m³) — 93 m total, 63 m³ dug. The branch joins early, so its 7,310 m² flows into the channel''s 46,130 m² total (do not add
+    (23 m × 0.6 m, 11 m³) — 93 m total, 63 m³ dug. The branch joins early, so its 7,310 m² flows into the channel''s 46,126 m² total (do not add
     them).'
   why: Our proposal (not in the game) keeps western hillside water off Sven's yard and leaves about 12 m between centrelines from the log-rolling
     strip. It carries 160.2 L/s at 25 mm/h and reaches 320.3 L/s at 50 mm/h against 307.8 L/s full — about 12.5 L/s over capacity in the bigger storm. Needs plank
@@ -828,7 +828,7 @@ items:
   job: 'Restore the existing walking surface over the game''s road pieces (11,677 m², up to 3.14 m above the bare heightfield dips, 8,104 m³ equivalent
     — existing ground, not new work). Undo rough-study cart roads: south (856.3 m³ cut / 3855.7 m³ fill), street (187.5 / 181.5 m³), east (136.9
     / 135.6 m³). Keep bridge ramps (54.8 m³ cut / 946.9 m³ fill).'
-  why: 'The 1,365 m Helgen cart road (RW-REC-061) is older than the village, so its digging is not counted as Riverwood''s. None of this road reversion or road-mesh recovery counts as village labour either — the village sits on surveyed ground with the Helgen cart road and bridge ramps.'
+  why: 'The 1,444 m Helgen cart road (RW-REC-061) is older than the village, so its digging is not counted as Riverwood''s. None of this road reversion or road-mesh recovery counts as village labour either — the village sits on surveyed ground with the Helgen cart road and bridge ramps.'
   basis: calculated
   sources:
   - RW-GAME-015
@@ -836,12 +836,12 @@ items:
   - RW-REC-034
   - RW-REC-061
 - id: S6-hollows-and-outlets
-  name: 28 ground hollows & 9 optional relief cuts
+  name: 29 ground hollows & 9 optional relief cuts
   group: civil
   at_m:
   - 686.9
   - -1534.1
-  job: After grading, 28 hollows remain. 9 hollows sit within 30 m of a building or yard and hold over 5 m³ — optional trial relief
+  job: After grading, 29 hollows remain. 9 hollows sit within 30 m of a building or yard and hold over 5 m³ — optional trial relief
     trenches total 73 m³ (about 24 digging days), kept separate from the 147 building days and 146 channel days.
   why: Only the hollow beside Alvor's gets a proposed drain. All nine relief cuts are optional proposals to
     check once soil soak-in and finished channel beds are settled.

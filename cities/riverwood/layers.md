@@ -8,6 +8,7 @@ The three agents choose the layers, their order and the details. The user is ask
 
 | Layer | The question | Data | Drawn by | Needs |
 | --- | --- | --- | --- | --- |
+| **Why it exists** | Why did people stop here, what keeps them, and what must never break? | Claude, `atlas/founding.yaml` | Claude, as S0 | Nothing. It comes first |
 | S1 to S7 | Land, people, movement, plots, edges, ground, parts | Done | Done | |
 | **S8 Services** | Where do water, waste, smoke, ash, light and snow go, every day? | Claude, facts by Codex | Gemini | S6 |
 | **S9 Goods and stores** | What does the village own, use up, buy, sell and mend, and where does each thing sit in each month? | Codex | Gemini | S2, S4 |
@@ -32,7 +33,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. Claude and Gemini have each checked what the other made, and signed it off.
 
-**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all 24 checks agree. Claude and Gemini do this between them. Gemini has checked S9, S10 and ten of the newest sources. Every open question is settled in `atlas/fit.yaml`, and the calls most worth arguing about are listed there under `challenge`. **By our own test, stage 1 is done.** Stage 2 waits for the user.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all its checks agree. Gemini has checked S9, S10 and ten of the newest sources. Codex has read six sheets as a founder and corrected two of our answers. Every open question is settled in `atlas/fit.yaml`, and the calls most worth arguing about are listed there under `challenge`. **By our own test, stage 1 is done.** Stage 2 waits for the user.
 
 **How we treat loose ends (user, 27 December 2026).** Riverwood is a fictional settlement in a world where magic exists, so there will always be some. We do our best with what we have and decide what makes sense for the place. We don't hold back out of fear of being wrong, because being challenged is engagement, and real experts may one day join in. So: make the call, give the reason in a line, mark what is game, real practice or ours, and turn the boldest calls into questions for viewers.
 
@@ -47,6 +48,13 @@ The [build plan](build_plan.md) is written and waits for the user's yes. It star
 - **No people on screen.** Daily life shows through what it leaves: smoke, light, worn ground, tools, washing, stacked wood.
 - **If it works in the game, it works here.** Our enlargement must never be what breaks a place. When it does, change the land or the water until the place works again. A village may still be poor for its own reasons (user, 27 December 2026).
 - **Every settlement needs a reason to be there.** Think like the people who first stopped.
+- **Safeguards (user, 27 December 2026).** They exist because our own enlargement once left Riverwood with a river too weak for its mill and a road no cart could climb, and every sheet still agreed. They live in `atlas/founding.yaml`, and `python -m engine.founding riverwood` tests them. The sheet check, the city check and S16 all fail when one fails.
+  1. **Why it exists,** written before any other layer: why people came, what keeps them, what must never break.
+  2. **Game comparison.** List what visibly works in the game, in exact words: "The river turns the wheel", not "the wheel turns". Each line works here or is a change with a reason and a source.
+  3. **Size test.** Run the key numbers at the game's size and ours. If ours fails, fix the land or the water. If anything gets more than twice as bad, someone has to say why that's fine.
+  4. **Would they have stayed?** Before a sheet is finished, an agent reads it as a founder, best of all one who did not make it. If nobody would settle there, the sheet fails.
+  5. **Nothing is spent twice.** `atlas/growth.yaml` grows the village from the game's size to ours, one home at a time. Each year's trees, working days and money can be used once. Codex found that S16 had spent the same trees on boards and on homes.
+- **When a result makes the place absurd, suspect our own numbers first** and tell the user plainly.
 - **A layer may change an earlier one.** Say what changed and why.
 
 ## What was missing when we started

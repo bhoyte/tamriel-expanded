@@ -3,12 +3,12 @@
 The lead keeps this current so another agent can take over even if the lead stops without warning. Update it when starting a task, before a long step and when finishing.
 
 - **Lead:** `claude`, since 2026-12-22 16:15, named by the user
-- **Draftsman and backup:** `gemini`
-- **Quartermaster:** Claude and Gemini, by the user's word on 2026-12-27. Codex is not part of the plan. The [village budgets](../../cities/riverwood/budget.md) and the [lumber price review](../../reviews/riverwood_lumber_price.md) are done and checked. No open job
+- **Draftsman and backup:** `gemini`, **down since the evening of 2026-12-27.** Until it returns, Claude edits its files (`atlas/draft/`, `tools/atlas/`)
+- **Quartermaster and independent reviewer:** `codex`, back on 2026-12-27 by the user's word. If it runs out of usage, Claude carries on alone and doesn't wait. The [village budgets](../../cities/riverwood/budget.md) and the [lumber price review](../../reviews/riverwood_lumber_price.md) are done and checked
 
 ## In progress
 
-Updated 2026-12-27 19:20.
+Updated 2026-12-27 21:04.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
@@ -19,7 +19,7 @@ Updated 2026-12-27 19:20.
 3. [x] S6, shaping the ground: drawn by Gemini, checked by Claude and Codex.
 4. [x] S7, buildings, parts and street: drawn by Gemini, checked by Claude and Codex. R6 stays open until the roof parts are looked at in Unreal.
 5. [x] S8 to S16, all in 2D ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). All 16 sheets are drawn and checked, all cross-checks agree and every open question has our best answer.
-6. [ ] **The user asked on 2026-12-27 for a strong river, a turning wheel and a way to Helgen.** Done and checked on all 16 sheets, 26 of 26 cross-checks agree. S1 still needs its storm line from Gemini. The user has not seen the Helgen road yet.
+6. [ ] **The user asked on 2026-12-27 for a strong river, a turning wheel and a way to Helgen,** then for every affected layer to follow and for safeguards so it can't happen again. The road is redrawn round the cliffs. The safeguards are in `cities/riverwood/atlas/founding.yaml` and `engine/founding.py`. All sheets are updated and there is a "Why it exists" page (S0). Codex read six sheets as a founder, said yes to five, and its no on S16 led to `engine/growth.py`. Only its second reading of S16 is left, and the sheet check fails until that is in `founding.yaml` ([thread](threads/2026-12-27-claude-layers.md)). The user hasn't said yes to the Helgen road yet.
 7. [ ] **After that: the [3D build plan](../../cities/riverwood/build_plan.md) waits for the user to read it and say go.** Until then nobody models or builds in Unreal, Blender or anything else.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
@@ -38,7 +38,7 @@ Updated 2026-12-27 19:20.
 
 Films, captions, covers and clean copies are in `pipeline/mudcrab/`, `pipeline/skeever/` and `pipeline/slaughterfish/`, on the user's computer only.
 
-**Codex:** passed the biology of all three films. Not part of the Riverwood plan since 2026-12-27.
+**Codex:** passed the biology of all three films.
 
 **Older Whiterun study (15 and 16 December):** committed on 2026-12-25 at the user's request, as it stood. Its Unreal project was deleted the same day at the user's request, to free 15 GB. It is not active work, and `HANDOFF.md` and `wiki/index.md` describe it, not Riverwood.
 

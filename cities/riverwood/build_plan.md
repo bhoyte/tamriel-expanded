@@ -18,9 +18,9 @@
 | 3. Grey village | All 22 buildings, the racks, fences and gates in plain grey on that ground, with the seven cameras | S4, S5, S12, S15 | Each camera matches its S15 drawing. **The user sees all seven** |
 | 4. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and gap, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
 | 5. The rest | Six new homes, then stores, stables, barn and privies | S9, S12 | Every door, path and water trip stays open |
-| 6. Edges | Three gate frames, cart bar, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
+| 6. Edges | Three gate frames, two cart bars, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
 | 7. Signs of life | The 30 placed things, stores at the right fill for the season, holiday traces, the small customs | S8 to S11, S14 | Every object has a reason on a sheet |
-| 8. Light and seasons | 793 trees, smoke, wind, lamps, then autumn and winter | S13, S15 | **The user sees all seven finished shots** |
+| 8. Light and seasons | 788 standing trees, smoke, wind, lamps, then autumn and winter | S13, S15 | **The user sees all seven finished shots** |
 
 One house comes first because it answers the biggest question cheaply: do the parts we own look like Riverwood up close? The grey village no longer has to find the views, because S15 already drew them. It only has to prove that the 3D matches.
 
@@ -91,7 +91,7 @@ These are modelled outside Unreal by script from the same data, then brought in.
 - **Ground:** no floating floors, no buried doors.
 - **Ways:** nothing stands in S3's kept-clear routes.
 - **Eyes:** a lit frame from the real camera beside its S15 drawing, looked at before the step is called done.
-- **Second opinion:** Gemini reviews every frame for look. Whoever built a thing doesn't sign it off.
+- **Second opinion:** Gemini or Codex reviews every frame for look. Whoever built a thing doesn't sign it off.
 - **Data:** `python -m engine.fit riverwood` still agrees, and the engine tests pass.
 
 ## What could go wrong, and what we do

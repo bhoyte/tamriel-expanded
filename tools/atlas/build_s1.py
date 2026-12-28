@@ -1130,7 +1130,7 @@ function renderSidebarStats() {
   document.getElementById('floodLegend').innerHTML = Object.entries(fl.at_level).map(([k, v]) => `
     <div style="margin:2px 0"><span class="sw" style="background:${flCols[k] || '#2ca6f0'}"></span> <b>${k}</b> (+${v.new_ground_ha} ha): <span style="color:#b8c7d4">${v.touches.length ? v.touches.join(', ') : 'no building'}</span></div>`).join('')
     + `<div style="margin-top:4px;color:#ffd980;font-size:9.1px">Storm peaks: ${Object.entries(fl.short_peak_rise_m).map(([k,v]) => `${k.replace(' below the lake','')} = ${v} m`).join(' · ')}</div>`
-    + `<div style="color:#9eb3c4;font-size:9px;margin-top:2px">Homes stand above +4 m; forge &amp; mill take the wet in a bad spring.</div>`;
+    + `<div style="color:#9eb3c4;font-size:9px;margin-top:2px">Even in the worst storm we could make up, no floor gets wet. The forge comes closest.</div>`;
 }
 
 function renderItemList() {

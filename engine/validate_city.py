@@ -69,6 +69,10 @@ def validate(city_slug: str) -> int:
     errors.extend(claim_errs)
     print(f"Claims by tier: {claim_counts}")
 
+    from engine.founding import problems
+
+    errors.extend(f"Why it exists: {text}" for text in problems(city_slug))
+
     flags: list[str] = []
     if lots_json.exists():
         lots = json.loads(lots_json.read_text(encoding="utf-8"))

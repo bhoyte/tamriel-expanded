@@ -93,7 +93,7 @@ items:
   - id: S2-new-millyard
     name: New home · Mill yard & carpentry
     job: 1 home, ~5 people — spring saw shifts, hand-hewing, board curing and upkeep
-    why: Runs the Mar–May sash-saw campaign, hews framing timber by hand, cures boards and maintains buildings, paths and the mill race (250 maintenance d/yr). NOT placed on map — S4 places it
+    why: Runs the Mar–May sash-saw campaign, hews framing timber by hand, cures boards and maintains buildings, paths and the mill (250 maintenance d/yr). NOT placed on map — S4 places it
     basis: calculated
     sources: ["RW-REC-039", "RW-HIST-019", "RW-HIST-025", "pipeline/cities/riverwood/atlas/data/people.json"]
     next: S4 links this household close to the island bridgehead and drying racks
@@ -159,7 +159,7 @@ items:
   - id: S2-budget-strain
     name: Annual cash deficit (our calculation)
     job: Measures whether Riverwood can buy its imported food, fodder and iron with zero patron or invented surplus
-    why: Our calculation (RW-REC-037, not in-game text) — 43.60 t of inbound goods costs 15,906d. Inn (5,380d), stabling (2,690d at 2d), forge (274d) and outside wages (5,153d) still fall short by 2,410d in an ordinary year, and 7,108d in a poor harvest. Only 4d horse feed+stabling brings 44 narrowly above zero (+280d), still failing badly in a poor crop
+    why: Our calculation (RW-REC-037, not in-game text) — 43.60 t of inbound goods costs 15,906d. Inn (5,380d), stabling (2,690d at 2d), forge (274d) and outside wages (5,153d) still fall short by 2,410d in an ordinary year, and 7,108d in a poor harvest. Only 4d horse feed+stabling brings 44 narrowly above zero (+280d), still failing badly in a poor crop. S9 later counted upkeep as well, which makes the ordinary gap 2,471d
     basis: calculated
     sources: ["RW-REC-037", "RW-HIST-028", "RW-HIST-030", "RW-HIST-031", "RW-HIST-032", "RW-HIST-041", "cities/riverwood/budget.md"]
     next: S4 & Episode 1 frame the strain visually through objects and stores — never crowds or wealthy trim
@@ -208,12 +208,12 @@ items:
 
   - id: S2-open-ordinary-sales
     name: Lumber sales before the war
-    job: "Sets our call: build homes first before selling boards to soldiers"
-    why: Our call puts the village's own homes ahead of wartime board sales, keeping money tight for about 11 years (RW-REC-038). Castle price parallels vary wildly, so we count zero steady lumber profit.
+    job: "Sets our call: sell boards and build homes at the same time, while the village is small"
+    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 12 years (RW-REC-047). That needs a buyer who pays about 3½d a board (RW-REC-038). The yearly books still count no sale.
     basis: design
     sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-038", "RW-REC-040"]
     question: Sell the boards to the soldiers, or build homes with them?
-    next: Carry homes-first through S9 and S16 as one of the sharpest village arguments
+    next: Carry selling and building through S9 and S16 as one of the sharpest village arguments
 
   - id: S2-forge-clear
     name: A safer roof for the forge
@@ -278,7 +278,7 @@ unknowns:
   - title: "Sell boards to the soldiers, or build homes?"
     item: S2-open-ordinary-sales
     sure: likely
-    answer: "Homes first, keeping money tight for 11 years. We count no steady wartime profit rather than inventing a rich patron."
+    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 12 years. The yearly books still count no sale."
     limit: "Castle prices swing from almost nothing to the full {loss}d gap."
     ask: "Sell the boards to the soldiers, or build homes with them?"
 

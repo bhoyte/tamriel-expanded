@@ -27,6 +27,7 @@ SHEETS_DIR = ROOT / "pipeline/cities/riverwood/atlas/sheets"
 
 # Sheet navigation links shared across every sheet header
 SHEET_NAV = [
+    ("S0", "Why It Exists", "S0.html"),
     ("S1", "S1 · Land & Water", "S1.html"),
     ("S2", "S2 · People & Work", "S2.html"),
     ("S3", "S3 · Movement", "S3.html"),

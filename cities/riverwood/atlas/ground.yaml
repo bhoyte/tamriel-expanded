@@ -76,6 +76,7 @@ trees:
   crown_m: {pine: 2.6, maple: 2.2}
   height_m: {pine: [14, 24], maple: [4, 7]}
   thin_for_sun_m: 30               # Trees this close may be left out to give a garden its sun
+  lens_m: [15, 6]                  # S15. No planted tree this far ahead of a camera, or this far to each side
   keep_view: Sawmill               # S7. Nothing may stand between the street and the sawmill
 things:                            # Each has a job from another sheet. beside: a building or yard; side: front, back, left, right
   - {id: chop, name: Chopping block and axe, beside: "FW-*", side: front, off_m: 1.2, why: "Every home splits its own wood (S9)"}

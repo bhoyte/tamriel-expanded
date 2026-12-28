@@ -1,8 +1,8 @@
 # Why Riverwood's river is so big
 
-> **Changed on 27 December 2026.** We now size the river from its middle width of 53 m, not the 35 m mill arm, and we keep the game's own depth when we widen it. It averages about 24 m³ a second and moves at about 0.4 m a second, 0.8 in spring. The land feeding it becomes about 1,050 km², still inside the range the books allow. This size is our choice. The smaller figures below are the older case.
+**Lore sets the size of the river. The land that feeds it has to be about 1,050 km², not the 1.7 km² drawn on our enlarged map, and the journeys described in Skyrim's own books allow that.** This is a reconstruction. It does not close Layer 2, which stays `proposed`.
 
-**Lore sets the size of the river. The land that feeds it has to be about 470 km², not the 1.7 km² drawn on our enlarged map, and the journeys described in Skyrim's own books allow that.** This is a reconstruction. It does not close Layer 2, which stays `proposed`.
+> **Changed on 27 December 2026.** We first sized the river from its 35 m mill arm and let the enlargement deepen it. That gave a slow river that could not turn the mill the game shows. We now use its own middle width, 53 m, and keep the game's depth. This is our choice, not evidence. Older studies that quote 471 km² or 10.8 m³/s used the first case.
 
 [Results](../../pipeline/cities/riverwood/hinterland.json) · [Settings](city.yaml) · [Model](../../engine/hinterland.py) · [Visible water](water.md) · [Literal-map study](seasonal.md)
 
@@ -22,31 +22,35 @@ So the country in the books is far larger than the map. The map is a compressed 
 
 | River width used | Land needed | Stretch of the map | Inside the 31 to 73 range? |
 | --- | ---: | ---: | --- |
-| 35 m, the mill arm and narrow reaches | 471 km² | 46 times | Yes |
-| Same, with the study's standard error | 254 to 875 km² | 34 to 62 times | Yes |
-| 53 m, the middle width of the whole river | 1,047 km² | 68 times | Yes, but beyond the Maine rivers' size |
+| **53 m, the middle width of the whole river (used)** | **1,047 km²** | **68 times** | Yes |
+| Same, with the study's standard error | 564 to 1,943 km² | 50 to 93 times | Partly |
+| 35 m, the mill arm and narrow reaches (first case) | 471 km² | 46 times | Yes |
 | 67 m, both arms at the island added together | about 1,640 km² | 85 times | **No** |
+
+Our choice reaches past the largest river in the Maine study, 770 km².
 
 The game clock alone, which runs 20 times faster than real time, gives only 90 km² and a 15 m river. It is not enough by itself.
 
-**3. The rock lips hold the water wide.** Each fall works like a natural weir, with a still pool behind it. That is why the pools are broader than the narrow reaches, and why we size the river from the narrow ones. At average flow the water at the island moves only about 6 cm a second.
+**3. Rock lips hold the pools, and the river still moves.** Each fall works like a natural weir. Because we keep the game's own depth, the river passes the village at about 0.4 m a second on average and 0.84 in spring.
 
-**4. The lake steadies it.** On the lore scale Lake Ilinalta covers about 130 km². It fills in wet weeks and drains slowly over the upper fall. We ran real daily records through it:
+**4. The lake steadies it.** On the lore scale Lake Ilinalta covers about 290 km². It fills in wet weeks and drains slowly over the upper fall. We ran real daily records through it:
 
-| Climate used | Average flow | Lowest day | High spring water | Highest day | Village pool rise that day |
+| Climate used | Average flow | Lowest day | High spring water | Highest day | Pool rise that day, below the mill |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Wetter, Swift River in Maine, 71 years | 10.8 m³/s | 0.9 m³/s | 35 m³/s | 101 m³/s | 0.9 m |
-| Colder, three Krycklan streams in Sweden, 6 to 7 years | 5.1 to 5.7 m³/s | 0.5 to 0.9 m³/s | 13 to 21 m³/s | 33 to 42 m³/s | 0.4 to 0.5 m |
+| Wetter, Swift River in Maine, 71 years | 24.0 m³/s | 2.6 m³/s | 70 m³/s | 141 m³/s | 0.75 m |
+| Colder, three Krycklan streams in Sweden, 6 to 7 years | 11.3 to 12.6 m³/s | 2.1 to 3.0 m³/s | 25 to 38 m³/s | 50 to 62 m³/s | 0.2 to 0.3 m |
 
-"High spring water" is exceeded on 5% of days. Pool rise treats the lower fall as a 74 m weir.
+"High spring water" is exceeded on 5% of days. Pool rise is measured from the normal level, treating the lower fall as a 74 m weir.
+
+**5. A rock ledge turns that into power.** A line of natural rock crosses both arms at the island and holds the water back by half a metre. Beside the wheel a timber gap 1.6 m wide lets a fifth of the river through at 2.8 m a second. That gives the wheel about 3.7 kW, and the saw needs about 2.2. [Mill step](../../engine/mill.py) · [Settings](atlas/mill.yaml)
 
 ## What it changes
 
-- **The mill can run on most ice-free days.** It takes 110 litres a second, 12 to 22% of the river on the driest ice-free day. That allows about 259 working days a year, stopping for ice and high water. The literal map gave 41 to 45 four-hour shifts, or about 89 in the wetter climate.
-- **The forest becomes the limit, not the water.** The [woodland study](woodland.md) already leaves no logs to spare in its main case. A better-fed mill does not create more timber. The [village budgets](budget.md) now use this larger river for 44 and 54 people.
+- **The river turns the mill wheel.** The wheel stands in the river, as in the game, with no channel. It can saw on every ice-free day, about 274 a year. In the colder Swedish climate the river is about half as big, so it would have less water to spare.
+- **The forest is the limit, not the water.** The [woodland study](woodland.md) leaves no logs to spare in its main case. The village has logs for about 40 shifts of its own.
 - **Household water is unchanged.** The two hillside springs keep their surveyed areas. A bigger river does not make its water safe to drink.
-- **The falls change with the seasons.** Full curtains, as shown in Unreal, are high spring water at about 40 m³/s, 45 cm deep over the upper lip. At average flow the sheet is 11 to 19 cm deep, and in dry spells 4 to 6 cm, so rock would show through.
-- **Floods now matter.** A wide lower fall keeps the rise small, but these are daily averages. Short peaks, ice jams and log jams could be higher. A 1 m rise already comes within about 2 cm of the eastern footway to the island ([hydrology](hydrology.md)).
+- **The falls change with the seasons.** Average flow is about 32 cm deep over the upper lip, high spring water 66 cm and dry spells 12 cm or less, so rock shows through in a dry summer.
+- **Floods matter, and no floor gets wet.** Even in the worst storm we could make up, 850 m³/s, the water below the ledge rises 3.24 m and above it 4 m. Alvor's forge comes closest, with 11 cm to spare.
 
 ## Where this rule stops
 
@@ -54,7 +58,8 @@ Use the lore scale only for the catchment, the lake and river flow. The village,
 
 ## What could be wrong
 
-- The hours, road winding and the choice of the narrow width are our readings. A width of 67 m would not fit.
+- The hours, road winding and the choice of the middle width are our readings. A width of 67 m would not fit.
+- The rock ledge is ours. The game shows a working mill and no ledge.
 - One scale is applied evenly to the whole catchment. Its shape comes from the compressed map.
 - The Maine curve describes free-flowing rivers that shape their own beds. Riverwood's pools are held by rock.
 - The runoff records come from streams without such a large lake, so evaporation from it is not counted. It would lower the flow.

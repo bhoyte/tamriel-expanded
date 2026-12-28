@@ -43,3 +43,7 @@ The quotes, page numbers and payment sources are right, and a separate calculati
 So ordinary boards run from about 22 to 263d per cubic metre if they were our size, and the village needs a price in the upper half of that. **Sales could cover an ordinary year at 44 people, but only at a good price paid on time.**
 
 They would not cover a poor harvest. At a trial 3d a board, an ordinary year ends about 155d ahead once the reserve is full. A poor harvest still ends about 4,500d short.
+
+## Codex's correction, 27 December 2026
+
+The table above came before S9 counted upkeep. Upkeep takes 9.7 m³ of wood a year and 20 paid days, so 36.3 m³ is left and the loss is 2,471d. That leaves 167 logs, or **851 export boards (19.4 m³)**. Sawing them gives up 146 paid days, so the village needs **3.44d a board, about 150d/m³**. At 125d/m³ it still falls 493d short. [`engine/founding.py`](../engine/founding.py) now works this out from S9's books each time.

@@ -18,6 +18,18 @@ SPOT = dict(out=[-1.0, 0.0], right=[0.0, 1.0])
 
 
 class Heat(unittest.TestCase):
+    def test_a_line_folded_back_on_itself_is_no_bend(self):
+        turn = np.linspace(0, np.pi, 26)
+        self.assertAlmostEqual(helgen.bends(8 * np.column_stack([np.cos(turn), np.sin(turn)])).min(), 8, places=1)
+        out = np.column_stack([np.r_[np.arange(20.0), np.arange(19.0, 0, -1)], np.zeros(39)])
+        self.assertEqual(helgen.bends(out).min(), 0)
+
+    def test_rock_under_the_fill_does_not_block_the_road(self):
+        stones = dict(box=[0, 0, 40, 40], step=0.5, rel=np.full((80, 80), 2.0), top=np.full((80, 80), 2.0))
+        xy = np.column_stack([np.arange(5.0, 30), np.full(25, 20.0)])
+        self.assertEqual(helgen.boulders(stones, xy, np.full(25, 3.0), 3.6).max(), 0)
+        self.assertEqual(helgen.boulders(stones, xy, np.zeros(25), 3.6).max(), 2)
+
     def test_it_matches_the_textbook_figure_for_two_facing_walls(self):
         far = 5.0
         a, b = 3 / far, 1.5 / far

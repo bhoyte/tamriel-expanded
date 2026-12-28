@@ -178,9 +178,33 @@ surfaces:
     plants: []
     origin: ours
 
+  - id: ledge_rock
+    name: River ledge & white water
+    where: The low rock ledge across both arms at the mill
+    new_hex: "#6d706b"
+    weathered_hex: "#4a4f4b"
+    wet_hex: "#2a302e"
+    snow_hex: "#c3cfd8"
+    roughness: "0.60–0.80 dry (0.12–0.30 wet, foam 0.65)"
+    wear: Black and slick where water slides over it, green slime at the waterline, driftwood caught after a flood. White water breaks below it.
+    plants: [moss_plinth]
+    origin: ours
+
+  - id: cart_road
+    name: Packed cart road
+    where: The road up to Helgen and the stretch to the south gate
+    new_hex: "#7d6a52"
+    weathered_hex: "#6a5845"
+    wet_hex: "#40332a"
+    snow_hex: "#d3d8dc"
+    roughness: "0.80–0.94 (0.30–0.45 in wet ruts)"
+    wear: Two wheel ruts with a grassy middle, stone drains across it every 40 m, dry stone walls on the steep side. Unbroken snow from December to February.
+    plants: [hardy_yarrow]
+    origin: ours
+
   - id: river_water
     name: White River water, rapids & ice margin
-    where: Both river arms, mill race & three falls
+    where: Both river arms, the gap by the mill wheel & three falls
     new_hex: "#265a6e"
     weathered_hex: "#1f4959"
     wet_hex: "#d8eef5"

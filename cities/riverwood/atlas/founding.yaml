@@ -1,0 +1,151 @@
+# Why Riverwood exists. This comes before every other layer. Claude keeps this file and engine/founding.py tests it.
+# If a later layer breaks something here, that layer is wrong. Suspect our own numbers first.
+version: 1
+question: You have an axe, a family and a cart. Why would you stop here and not walk on?
+
+came_for:                              # What the first families saw
+  - {what: Fast water, why: "Rock crosses a strong river, so a saw can run without anyone building a dam or a channel.", sources: [RW-REC-058, RW-REC-059, RW-REC-060]}
+  - {what: Timber, why: "Pines stand on every slope, close enough to haul in winter.", sources: [RW-GAME-010, RW-REC-060, RW-LORE-005]}
+  - {what: "Dry, flat ground", why: "The bench stays dry even in the worst storm we could make up. There is room for homes and gardens.", sources: [RW-REC-059, RW-REC-060, RW-GAME-011]}
+  - {what: A road both ways, why: "Helgen is one way and Whiterun the other. Travellers have to pass, and an inn can feed them.", sources: [RW-GAME-002, RW-GAME-001, RW-REC-061]}
+  - {what: Easy crossings, why: "An island splits the river in two, so two short walkways reach the mill.", sources: [RW-GAME-008, RW-REC-060]}
+
+keeps_them:
+  - "The mill cuts boards that other places want."
+  - "Travellers and their horses stop at the Inn and pay."
+  - "Gardens, a cow and hens feed people between grain deliveries."
+  - "The forge mends the mill's iron and the woodcutters' axes."
+
+never_break:                           # What every later layer protects. guarded_by names a line or a number below
+  - {what: The river runs the saw, guarded_by: [river_turns_wheel, wheel_speed, river_speed], sources: [RW-REC-059]}
+  - {what: Carts can come and go to Helgen, guarded_by: [cart_from_helgen, helgen_slope, helgen_climb], sources: [RW-REC-061]}
+  - {what: Goods and people can come and go to Whiterun, guarded_by: [goods_from_whiterun, pack_climb, bridge_arch], sources: [RW-REC-031]}
+  - {what: The homes stay dry, guarded_by: [dry_floor], sources: [RW-REC-059]}
+  - {what: Logs reach the saw, guarded_by: [logs_to_saw], sources: [RW-REC-043]}
+  - {what: The village can earn its keep, guarded_by: [boards_sold, inn_open], sources: [RW-REC-038]}
+  - {what: Everyone can fetch water, guarded_by: [water_from_river, water_walk], sources: [RW-GAME-022]}
+
+constants:                             # Measured once from the game. engine/founding.py works out the rest
+  runoff_mm: 722.83                    # Rain that reaches the river each year, from 71 years of Maine records (engine/hinterland.py)
+  game_section_m2: 21.9                # Both river arms at the island at the game's own size
+  game_helgen_pct: 46                  # The game road's steepest stretch. Enlarging doesn't change a slope
+  pack_trail_m: 1581                   # The trail up from the valley yard, fieldwork.md
+  bridge_arch_m: 18                    # The main arch, crossing.md
+  spare_log: {wood_m3: 0.21714, export_boards: 5.1, days: 0.87683}   # One more log through the saw, net of the slabs burned (engine/people.py, checked by Codex)
+  real_board_d: [0.5, 6]               # What a board fetched at Rochester Castle, 1367 to 1369 (reviews/riverwood_lumber_price.md)
+
+twice_as_bad: 2                        # Anything worse than this at our size needs an answer, even if it was already bad
+
+works_in_game:                         # Say the exact thing you see. "The river turns the wheel", not "the wheel turns"
+  - {id: river_turns_wheel, line: The river turns the mill wheel, ours: works, test: river_turns_wheel, sources: [RW-GAME-003]}
+  - {id: cart_from_helgen, line: A loaded cart can get from Helgen to the bridge, ours: works, test: cart_from_helgen, sources: [RW-GAME-002]}
+  - id: goods_from_whiterun
+    line: Goods from Whiterun reach the village by road
+    ours: changed
+    why: "Carts unload at a yard in the valley and pack animals climb the last 1.6 km. The game's road there is up to 40% steep, which is no cart road at any size. A gentler one would fit, but it's a big job for a village this poor."
+    sources: [RW-REC-031]
+  - {id: logs_to_saw, line: Logs lie at the mill and reach the saw, ours: works, shown_on: S3, value: "Rolled in from the village bank, floated across the mill arm on a rope and winched up the log ramp", sources: [RW-REC-043]}
+  - {id: boards_sold, line: The mill sells the boards it cuts, ours: works, test: boards_sold, sources: [RW-LORE-006, RW-REC-038]}
+  - {id: walkways_dry, line: You can walk dry-footed to the island on two walkways, ours: works, shown_on: S3, value: "The decks stand 3.3 and 4.1 m above normal water. The highest day in 71 years reaches 1.2 m", sources: [RW-GAME-008]}
+  - {id: bridge_stands, line: Carts and walkers cross the stone bridge, ours: works, shown_on: S3, value: "Three stone arches, 84 m long, with ramps a cart can climb", sources: [RW-GAME-015]}
+  - {id: water_from_river, line: People fetch water by bucket at the island and fill the trough, ours: works, shown_on: S8, value: "Drinking water comes from the far arm, where no drain reaches it. Visitors' horses drink at the river, because the trough can't serve them all", sources: [RW-GAME-022, RW-GAME-009]}
+  - {id: gardens_grow, line: "Potatoes, cabbages and leeks grow by the houses", ours: works, test: gardens_grow, sources: [RW-GAME-011]}
+  - {id: animals, line: A cow and hens live in the village, ours: works, shown_on: S14, value: "2.9 ha of gentle meadow and a haystack feed the cow all year", sources: [RW-GAME-024]}
+  - {id: inn_open, line: The Inn has beds and food for travellers, ours: works, test: inn_open, sources: [RW-GAME-019]}
+  - id: forge_roof
+    line: Alvor works iron under a thatched roof
+    ours: changed
+    why: "His hearth burns right under it. He gets wood shingles and plaster above the hearth, and the other old homes keep their thatch."
+    sources: [RW-REC-041, RW-GAME-021]
+  - id: gates
+    line: Three gates join short roofed walkways
+    ours: changed
+    why: "The gates close nothing in the game. Ours are plain timber frames that mark the ways in and use a fifth of the wood, with a bar for carts."
+    sources: [RW-GAME-016, RW-REC-046]
+  - {id: no_wall, line: The village has no wall and people say so, ours: works, shown_on: S5, value: "No wall. River, cliff and forest close most of the edge", sources: [RW-LORE-007]}
+
+measures:                              # The same number at the game's size and at ours
+  - {id: wheel_speed, what: Water speed at the mill wheel, unit: m/s, better: more, at_least: 2.38}
+  - id: river_speed
+    what: The river's own speed past the island
+    unit: m/s
+    better: more
+    accepted: {up_to: 3, why: "A river 2.75 times wider moves slower. We keep its depth as in the game, and a rock ledge gives the speed back where the wheel stands."}
+  - {id: helgen_slope, what: Steepest slope a cart meets on the way from Helgen, unit: "%", better: less, at_most: 12}
+  - id: helgen_climb
+    what: The climb to Helgen
+    unit: min
+    better: less
+    at_most: 45
+    accepted: {up_to: 3, why: "Just over half an hour. There are ten places to pass, and the village hires out a second pair of horses."}
+  - id: pack_climb
+    what: The pack trail up from the valley yard
+    unit: m
+    better: less
+    at_most: 2000
+    accepted: {up_to: 3, why: "A pack animal climbs it in under an hour. Two trips fit in a day, and the year's freight is planned that way."}
+  - id: water_walk
+    what: Furthest home from the drinking water
+    unit: m
+    better: less
+    at_most: 300
+    accepted: {up_to: 3, why: "About four minutes each way. It's a real daily burden and we show it."}
+  - id: snow
+    what: Treading the paths down after a snowfall
+    unit: person-hours
+    better: less
+    at_most: 8
+    accepted: {up_to: 3, why: "Four hours between 35 adults and older children. Clearing them would take 90, so nobody does."}
+  - {id: first_fire_water, what: First bucket on a night fire at the worst home, unit: min, better: less, at_most: 10}
+  - {id: dry_floor, what: Lowest floor above the worst storm we could make up, unit: m, better: more, at_least: 0.1}
+  - id: bridge_arch
+    what: Widest arch of the stone bridge
+    unit: m
+    better: less
+    at_most: 25
+    accepted: {up_to: 3, why: "Still an ordinary span for a stone arch. The piers and arch stones were sized for it."}
+
+stretch:                               # What gets bigger with what. Check here before believing a surprising result
+  - {what: "Ground, roads, river width, distances between houses", times: 2.75}
+  - {what: "Slopes", times: 1, note: "Height and length grow together, so a road the game can't make gentle stays steep"}
+  - {what: "Area of land, water and forest", times: 7.6}
+  - {what: "River depth", times: 1, note: "Our choice. Making the bed deeper as well left the river 7.6 times slower"}
+  - {what: "Buildings, doors, tools, the mill wheel", times: 1, note: "They are the size people need"}
+  - {what: "Walking, hauling and paving", times: 2.75, note: "Longer, for people who aren't any faster"}
+  - {what: "The river's flow", times: set by lore, note: "Sized from its 53 m width and the journeys in the books, not from the map"}
+
+reviews:                               # Read each sheet as the first family would. If they'd walk on, the sheet fails
+  # Claude signs sheets built on others' work, Gemini those built on Claude's
+  - {sheet: S1, by: claude, read_on: 2026-12-27, seen: "68ba0e92", stay: true, why: "Fast water, pines and dry floors beside a road. Low paths can still flood, and the back of the bench gets no sun for weeks in winter. That's the price of the shelter."}
+  - {sheet: S2, by: claude, read_on: 2026-12-27, seen: "8e0011b3", stay: true, why: "Every home has a trade that feeds another. Nobody has a spare day, so one illness hurts, but there is work for everyone who comes."}
+  - {sheet: S3, by: claude, read_on: 2026-12-27, seen: "4d6b792b", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is a long walk for the upper homes, and I'd still carry it."}
+  - {sheet: S4, by: claude, read_on: 2026-12-27, seen: "273b5f76", stay: true, why: "Homes stand near the work they do, with floors above the worst storm. The forge sits low because it needs the water, so its family must leave early when the river rises."}
+  - {sheet: S5, by: claude, read_on: 2026-12-27, seen: "39d12122", stay: true, why: "River and cliff do most of the guarding, so a poor village spends its wood on fences for food and not on a wall."}
+  - {sheet: S7, by: claude, read_on: 2026-12-27, seen: "7ee34e9e", stay: true, why: "Stone feet, thick timber and steep roofs suit a wet valley with free wood. A family could build and mend these with its own hands."}
+  - {sheet: S9, by: claude, read_on: 2026-12-27, seen: "ed3543b0", stay: true, why: "Only for a buyer who collects the boards and pays about 3½d each before the grain bill comes due. With no sales the books lose about 2,470d a year, and nobody would stay for that. A bad harvest still hurts."}
+  - {sheet: S10, by: claude, read_on: 2026-12-27, seen: "e1af3e34", stay: true, why: "The work fits the people and the daylight, with slack in deep winter. It's a hard year and never an empty one."}
+  - {sheet: S11, by: claude, read_on: 2026-12-27, seen: "e1bd12ca", stay: true, why: "There is a place to meet, to settle a quarrel and to bury the dead. That's what turns a work camp into a home."}
+  - {sheet: S13, by: claude, read_on: 2026-12-27, seen: "79bfd50a", stay: true, why: "Wood, stone and clay come from a walk away. Only the iron and the lake reeds come from further, and the forge can mend the iron. Nothing looks finer than the village could afford."}
+  - {sheet: S6, by: codex, read_on: 2026-12-27, seen: "639848c0", stay: true, why: "I'd dig the five channels before laying a sill. North and West spill in the harder rain, so I'd keep my stores out of their way."}
+  - {sheet: S8, by: codex, read_on: 2026-12-27, seen: "3c1b30d8", stay: true, why: "Eight minutes for a pail is a long walk with a fire at the door. I'd stay for the full cask at each house and the second water draw upstream."}
+  - {sheet: S12, by: codex, read_on: 2026-12-27, seen: "36c08087", stay: true, why: "The Inn can take ten paying guests without turning Embry out. His pallet is the one I counted twice."}
+  - {sheet: S14, by: codex, read_on: 2026-12-27, seen: "a9a53dfd", stay: true, why: "Five new gardens leave just 123 m² to spare. I'd stay because we can put the roots under earth in two places before the frost."}
+  - {sheet: S15, by: codex, read_on: 2026-12-27, seen: "f8bc6653", stay: true, why: "The saw gives us a living, but the bridge brings our bread. I'd want the winter grain under lock before the first ice."}
+
+read_from:                             # What each sheet is made from. A reading stops counting when one of these changes
+  S1: [draft/S1.yaml, mill.yaml, helgen.yaml]
+  S2: [draft/S2.yaml, people.yaml]
+  S3: [draft/S3.yaml, movement.yaml, helgen.yaml]
+  S4: [draft/S4.yaml, plots.yaml]
+  S5: [draft/S5.yaml, bounds.yaml]
+  S6: [draft/S6.yaml, grading.yaml]
+  S7: [draft/S7.yaml, street.yaml]
+  S8: [services.yaml]
+  S9: [goods.yaml]
+  S10: [days.yaml]
+  S11: [draft/S11.yaml]
+  S12: [buildings.yaml]
+  S13: [draft/S13.yaml]
+  S14: [ground.yaml]
+  S15: [views.yaml]
+  S16: [fit.yaml, growth.yaml]

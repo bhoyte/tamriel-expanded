@@ -33,14 +33,17 @@ About 45 m of it has loose boulders in the way, up to 3.2 m tall in the game. A 
 
 | Road | Length | Steepest | Most cut or fill | Tightest bend |
 | --- | ---: | ---: | ---: | ---: |
-| Crossroads to the south gate, past the Guardian Stones | 1,365 m | 12% | 3.3 m | 6.7 m |
+| Crossroads to the south gate, past the Guardian Stones | 1,444 m | 12% | 3.2 m | 6.7 m |
 
-- It is 3.6 m wide, one cart, with nine passing places and a stone drain every 40 m.
-- About 1 km of its edges need dry stone walls, roughly 1,400 m³ of stone. The road is older than the village, so none of that is Riverwood's work.
-- Two horses pull about 180 kg up it. Four pull about 730 kg. The climb takes about 34 minutes without rests.
+- It is 3.6 m wide, one cart, with ten passing places and a stone drain every 40 m.
+- **It goes round every cliff.** The first version, drawn earlier the same day, cut through about 144 m of rock more than 2 m high. We had only checked the ground, not the game's rock shapes. Now loose boulders are all that has to be broken up, the tallest 1.1 m.
+- About 1.2 km of its edges need dry stone walls, roughly 1,600 m³ of stone. The road is older than the village, so none of that is Riverwood's work.
+- Two horses pull about 180 kg up it. Four pull about 730 kg. The climb takes about 36 minutes without rests.
 - Packed snow closes it to carts from December to February, when freight already rests.
 - The steep old line stays as a short cut for walkers and pack animals.
-- Soil, rock and rain on the hill have not been surveyed.
+- Soil and rain on the hill have not been surveyed.
+
+**The Whiterun side keeps its pack trail.** Goods change to pack animals at the valley yard, and the village's food, freight and work are all counted that way. A 12% cart road there is possible: a trial line of about 1.6 km clears the cliffs. It would be a big job for a poor village, so it makes a good question for viewers.
 
 [Settings](atlas/helgen.yaml) · [Design step](../../engine/helgen.py)
 

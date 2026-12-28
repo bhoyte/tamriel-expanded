@@ -17,16 +17,16 @@ Heights are relative to the pool at the mill and bridge, at 2.75 times the game'
 - **Pools** match the enlarged game level at all five places checked, including the mill arm and the bridge.
 - **Falls** follow the finished ground. All 10 large waterfall markers around these three falls sit on built falling water.
 - **Side stream:** the game places a thin waterfall and creek on the bank opposite the village, starting at about (617, 1276) and joining the river just above the bridge. It is now modelled.
-- **Mill channel:** this is the natural river arm beside the wheel. The separate timber channel in the [hydrology study](hydrology.md) is not built, because the wheel drive is still undecided.
+- **Mill arm:** the natural river arm beside the wheel. Since 27 December 2026 the plan has a rock ledge across both arms, and the river itself turns the wheel ([river.md](river.md)). That ledge is not in Unreal yet.
 - **Backdrop water** covers the lake upstream and the reaches below.
 
 The approved terrain was not changed.
 
 ## Not evidence
 
-- **The river needs more land than the map draws.** About 1.7 km² drains to the surveyed intake, enough for only a small stream. [Why the river is so big](river.md) reads the map as a compressed drawing of a larger country, with about 470 km² feeding the river. That is a reconstruction, so do not use this surface alone to judge mill power or supply.
-- Flow direction follows the wet channel. Its speed carries 40 m³/s, the high spring water in [river.md](river.md). Speeds on the falls, ripples and foam are for the camera.
-- The ragged lips are assumed. The 45 cm falling sheet matches 40 m³/s over the upper lip. Average flow would be 11 to 19 cm deep, with more rock showing.
+- **The river needs more land than the map draws.** About 1.7 km² drains to the surveyed intake, enough for only a small stream. [Why the river is so big](river.md) reads the map as a compressed drawing of a larger country, with about 1,050 km² feeding the river. That is a reconstruction, so do not use this surface alone to judge mill power or supply.
+- Flow direction follows the wet channel. Its speed carries 40 m³/s, which was the high spring water when this was built. [river.md](river.md) now has 24 on average and 70 in spring. Speeds on the falls, ripples and foam are for the camera.
+- The ragged lips are assumed. The 45 cm falling sheet matches 40 m³/s over the upper lip. Average flow is now about 32 cm deep. The Unreal water needs a new pass when 3D starts.
 
 ## Known limits
 

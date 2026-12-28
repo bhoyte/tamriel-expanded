@@ -123,6 +123,14 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
 .leg-tx strong{font-size:12.5px;color:#fff}
 .leg-tx span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 
+.g-note{font-size:14px;line-height:1.5;color:#c6d4e0;max-width:820px}
+.g-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#c6d4e0}
+.g-key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grow{display:grid;grid-template-columns:300px 1fr 70px;gap:14px;align-items:center;padding:7px 0;border-top:1px solid #203142}
+.g-who strong{display:block;font-size:14px;color:#fff}.g-who span{font-size:13px;color:var(--muted)}
+.g-bar{display:flex;gap:2px;height:22px}.g-bar i{display:block;height:100%}.g-bar i:first-child{border-radius:4px 0 0 4px}.g-bar i:last-child{border-radius:0 4px 4px 0}
+.g-num{font-size:13px;color:#c6d4e0;text-align:right;font-variant-numeric:tabular-nums}
+
 .grp-block{display:flex;flex-direction:column;gap:8px}
 .grp-title{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203142;padding-bottom:4px;font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
 .chk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:9px}
@@ -143,6 +151,7 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
   .page{padding:10px;gap:12px}
   .vkpis{grid-template-columns:1fr 1fr!important}
   .fail-grid,.chk-grid,.open-grid,.bar-legend{grid-template-columns:1fr!important}
+  .grow{grid-template-columns:1fr 62px;gap:5px 10px}.g-who{grid-column:1/-1}
   .v-big{font-size:24px!important}
   .chk-q,.open-card h3,.leg-tx strong{font-size:16px!important}
   .ans-tx,.kv-pill,.v-note,.sec-sub,.chk-note,.open-card .build,.leg-tx span,.bar-axis{font-size:14px!important}
@@ -177,6 +186,8 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
 const D = __PAYLOAD__;
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let filterMode = 'all';
+const years = n => { const w = Math.floor(n), f = {0.25:'\u00bc',0.5:'\u00bd',0.75:'\u00be'}[n - w] || ''; return `${w || !f ? w : ''}${f}`; };
+
 
 function fmtVal(v){
   if (Array.isArray(v)) return v.length ? v.join(', ') : 'none';
@@ -223,7 +234,7 @@ function renderVerdict(){
       <div class="vkpi"><div class="v" style="color:var(--green)">${D.passed} / ${total}</div><div class="k">Checks agree</div></div>
       <div class="vkpi"><div class="v" style="color:${fails ? 'var(--coral)' : 'var(--green)'}">${fails}</div><div class="k">Disagreement${fails === 1 ? '' : 's'}</div></div>
       <div class="vkpi"><div class="v" style="color:var(--gold)">${(D.challenge || []).length}</div><div class="k">Argue with us</div></div>
-      <div class="vkpi"><div class="v" style="color:var(--cyan)">${Number(D.first_build?.years ?? 0).toFixed(1)} yr</div><div class="k">First-build wood (${fmtVal(D.first_build?.all_m3)} m³)</div></div>
+      <div class="vkpi"><div class="v" style="color:var(--cyan)">${years(D.first_build?.years ?? 0)} years</div><div class="k">To build all six homes</div></div>
     </div>
     <div class="v-note">${h(D.note)}</div>`;
 }
@@ -244,38 +255,21 @@ function renderFailures(){
 }
 
 function renderWood(){
-  const fb = D.first_build || {};
-  const parts = Object.entries(fb.parts_m3 || {});
-  const totalM3 = Number(fb.all_m3 || 1);
-  const spareYr = Number(fb.spare_m3_year || 1);
-  const colours = ['#e8c468', '#5cc8d7', '#e29a4b', '#56c48a', '#b692f6'];
-
-  const segs = parts.map(([name, m3], i) => {
-    const share = (Number(m3) / totalM3) * 100;
-    const yrs = Number(m3) / spareYr;
-    const lbl = share >= 16 ? `${yrs.toFixed(1)} yr` : '';
-    return `<div class="bar-seg" style="width:${share.toFixed(2)}%;background:${colours[i % colours.length]}" title="${h(name)}: ${m3} m³ (${yrs.toFixed(1)} yr)">${h(lbl)}</div>`;
-  }).join('');
-
-  const legend = parts.map(([name, m3], i) => {
-    const yrs = Number(m3) / spareYr;
-    return `<div class="leg-item">
-      <span class="leg-sw" style="background:${colours[i % colours.length]}"></span>
-      <div class="leg-tx"><strong>${h(name)}</strong><span>${fmtVal(m3)} m³ &middot; ${yrs.toFixed(1)} years</span></div>
-    </div>`;
-  }).join('');
-
+  const g = D.growth, fb = D.first_build || {};
+  if (!g || !g.settled) { document.getElementById('woodSection').innerHTML = '<div class="sec-head"><h2>The village can&rsquo;t grow yet</h2></div>'; return; }
+  const uses = [['sold_m3','Sold as boards','#e8c468'],['built_m3','New homes and stores','#5cc8d7'],['upkeep_m3','Repairs','#e29a4b'],['left_m3','Left over','#33485a']];
+  const most = Math.max(...g.steps.map(s => s.spare_m3));
+  const why = {hands:'too few hands', wood:'too few trees', saw:'too little saw time'};
+  const rows = [...g.steps, {...g.settled, home:null, people_before:g.settled.people}].map(s => `<div class="grow">
+      <div class="g-who"><strong>${s.people_before} people</strong><span>${s.home ? `${h(s.home)} takes ${years(s.years)} year${s.years > 1 ? 's' : ''}` : 'Fully grown'}${s.held_back_by && s.held_back_by.length === 1 ? ` &middot; ${why[s.held_back_by[0]]} to go faster` : ''}</span></div>
+      <div class="g-bar" style="width:${(s.spare_m3 / most * 100).toFixed(1)}%">${uses.map(([k,n,c]) => s[k] > 0 ? `<i style="width:${(s[k] / s.spare_m3 * 100).toFixed(1)}%;background:${c}" title="${n}: ${s[k]} m³"></i>` : '').join('')}</div>
+      <div class="g-num">${fmtVal(s.spare_m3)} m³</div></div>`).join('');
   document.getElementById('woodSection').innerHTML = `
-    <div class="sec-head">
-      <h2>First-build wood: ${Number(fb.years ?? 0).toFixed(1)} years of spare timber</h2>
-      <span class="sec-sub">${fmtVal(fb.all_m3)} m³ total &divide; ${fmtVal(fb.spare_m3_year)} m³ spare/year</span>
-    </div>
-    <div class="bar-wrap">
-      <div class="stacked-bar">${segs}</div>
-      <div class="bar-axis"><span>Year 0</span><span>Year ${Math.round(Number(fb.years ?? 0) / 2)}</span><span>Year ${Number(fb.years ?? 0).toFixed(1)} (${fmtVal(fb.all_m3)} m³)</span></div>
-      <div class="bar-legend">${legend}</div>
-      ${fb.without ? `<div class="meta-box"><b>Left out of this bar:</b> ${h(fb.without)}.</div>` : ''}
-    </div>`;
+    <div class="sec-head"><h2>All six homes stand after ${years(g.years)} years</h2><span class="sec-sub">Spare wood in one year, at each size</span></div>
+    <div class="g-note">A small village burns less wood, so it has trees both to sell and to build with. No tree is counted twice. It sells ${fmtVal(Math.min(g.settled.boards, ...g.steps.map(s => s.boards)))} to ${fmtVal(Math.max(...g.steps.map(s => s.boards)))} boards a year at ${g.board_price_d}d each to pay for grain.</div>
+    <div class="g-key">${uses.map(([,n,c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
+    <div>${rows}</div>
+    <div class="g-note">Everything new takes ${fmtVal(g.all_m3)} m³ of logs. ${fb.without ? `Not counted: ${h(fb.without.charAt(0).toLowerCase() + fb.without.slice(1))}.` : ''}</div>`;
 }
 
 function renderGroups(){

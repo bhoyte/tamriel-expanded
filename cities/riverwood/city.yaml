@@ -890,7 +890,7 @@ water_surface:
       village: {eye_m: [560, 1640, 34], aim_m: [700, 1390, 0], view_deg: 65}
       falls: {eye_m: [345, 1650, 14], aim_m: [262, 1716, 6], view_deg: 60}
 
-# Cart roads shaped into the ground. The descent from Helgen is too steep and stays as surveyed.
+# Cart roads shaped into the ground near the village. The cart road from Helgen is in atlas/helgen.yaml.
 roads:
   # East and north in metres at trial scale, from the lower road to the street. The game's road climbs
   # a 12 m hump at 22-27%. This line rounds its river side instead.

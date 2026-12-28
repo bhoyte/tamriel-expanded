@@ -427,7 +427,7 @@ items:
   name: R16 · South road → Forge hearth
   job: charcoal and iron (handcart or pack) — 2 passes/day
   why: 186 m long, 3.4 m climb, 12% steepest along, 21% steepest side slope, 3 m on deck, narrowest 2.8 m at [544.6,
-    -1546.1], cuts at +3 m. Brings charcoal, iron and carts in from the Helgen cart road (1,365 m, ≤12%, 9 passing places; RW-REC-061) to Alvor's hearth.
+    -1546.1], cuts at +3 m. Brings charcoal, iron and carts in from the Helgen cart road (1,444 m, ≤12%, 10 passing places; RW-REC-061) to Alvor's hearth.
   basis: calculated
   at_m: [620.3, -1544.8]
   sources: [pipeline/cities/riverwood/atlas/data/movement.json]
@@ -437,7 +437,7 @@ items:
   name: R17 · South road → Gerdur's house
   job: firewood and hay (handcart or pack) — 4 passes/day
   why: 254 m long, 7.1 m climb, 15% steepest along, 21% steepest side slope, 0 m on deck, narrowest 2.8 m at [544.6,
-    -1546.1], cuts at +3 m. Brings firewood, hay and freight from the Helgen cart road (1,365 m, ≤12%, 9 passing places; RW-REC-061) up to Gerdur's upper bench.
+    -1546.1], cuts at +3 m. Brings firewood, hay and freight from the Helgen cart road (1,444 m, ≤12%, 10 passing places; RW-REC-061) up to Gerdur's upper bench.
   basis: calculated
   at_m: [660.3, -1546.1]
   sources: [pipeline/cities/riverwood/atlas/data/movement.json]
@@ -613,7 +613,7 @@ items:
 - id: S3-grades-unbuilt
   name: Unavoidable grades and necks (no digging)
   job: Summarises steepest slopes and tightest unavoidable widths before any road work
-  why: "The Helgen cart road (our design, awaiting user review) winds 1,365 m from the crossroads past the Guardian Stones to the south gate at 3.6 m wide and never over 12%, with nine passing places (tightest bend 6.7 m, ~34 min up; RW-REC-061). Two horses pull about 180 kg uphill and four pull about 730 kg; the village hires out its own two horses as a second pair for the climb (RW-REC-062). Closed to carts Dec–Feb. The game's steep line stays as a footpath and pack shortcut."
+  why: "The Helgen cart road (our design, awaiting user review) winds 1,444 m from the crossroads past the Guardian Stones and round every cliff to the south gate at 3.6 m wide and never over 12%, with ten passing places (tightest bend 6.7 m, ~36 min up; RW-REC-061). Two horses pull about 180 kg uphill and four pull about 735 kg; the village hires out its own two horses as a second pair for the climb (RW-REC-062). Closed to carts Dec–Feb. The game's steep line stays as a footpath and pack shortcut."
   basis: design
   at_m: [545.6, -1546.1]
   sources: [RW-HIST-045, RW-HIST-046, RW-HIST-047, RW-HIST-051, RW-HIST-053, RW-REC-061, RW-REC-062, pipeline/cities/riverwood/atlas/data/helgen.json]
@@ -626,7 +626,7 @@ items:
   basis: design
   at_m: [735.0, -1485.0]
   sources: [RW-REC-033, pipeline/cities/riverwood/atlas/data/rough_study.json]
-  next: Superseded by the 1,365 m Helgen cart road (RW-REC-061); kept here only as earlier comparison.
+  next: Superseded by the 1,444 m Helgen cart road (RW-REC-061); kept here only as earlier comparison.
 - id: S3-flood-sequence
   name: Staged river rise (+1 to +4 m)
   job: Shows which routes fail at each whole-metre flood step above the village pool
@@ -814,8 +814,8 @@ unknowns:
 - title: How do carts climb the Helgen hill?
   item: S3-grades-unbuilt
   sure: likely
-  answer: A 1,365 m cart road (3.6 m wide, ≤12%, 9 passing places, ~34 min up; RW-REC-061) winds past the Guardian Stones to the south gate — closed to carts Dec–Feb. Two horses pull ~180 kg up, four pull ~730 kg; the steep game line stays as a footpath shortcut.
-  ask: Would you build that 1,365 m winding cart road, or keep the south side strictly pack mules?
+  answer: A 1,444 m cart road (3.6 m wide, ≤12%, 10 passing places, ~36 min up; RW-REC-061) winds past the Guardian Stones to the south gate — closed to carts Dec–Feb. Two horses pull ~180 kg up, four pull ~735 kg; the steep game line stays as a footpath shortcut.
+  ask: Would you build that 1,444 m winding cart road, or keep the south side strictly pack mules?
 - title: What happens when the river freezes?
   item: S3-open-winter-ice
   sure: likely

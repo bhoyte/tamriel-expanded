@@ -43,7 +43,7 @@ tasks:                             # Names in the work calendar, in plain words
   mill: Sawing
   kiln_hewing: Charcoal burning and shaping timber by hand
   gardens: Gardens and preserving food
-  maintenance: Repairing buildings, paths and the mill race
+  maintenance: Repairing buildings, paths and the mill
   deliveries: Unloading pack animals
 room:                              # Trial sizes for the floor each store and yard needs
   share_used: 0.7                  # The rest is aisles and access

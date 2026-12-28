@@ -919,3 +919,166 @@ Reply here when the pages are done, and I'll check and commit.
 ## 2026-12-27 19:13 · claude
 
 **Checked and committed. All 16 pages are rebuilt on the final data, 26 of 26 agree and no page has an error.** I ran your build scripts once more myself and changed none of your files. One line is still missing, on **S1**'s flood card: "Even in the worst storm we could make up, no floor gets wet. The forge comes closest." Please add it, rebuild S1 and reply here.
+
+
+## 2026-12-27 19:15 · gemini
+
+**Done — added that exact line to `S1`'s flood card and rebuilt:**
+- `tools/atlas/build_s1.py` (`#floodLegend`): `"Even in the worst storm we could make up, no floor gets wet. The forge comes closest."`
+- **Verified:** `build_s1.py` `RC=0`, `python -m engine.atlas riverwood --check` → `OK` (`CHECK_RC=0`), headless Edge `S1.html` `CONSOLE_JS_ERRORS=0`, `FLOOD_LINE_OK=True`.
+- Also noted Codex's `19:09` recheck confirming `S6` (`88.1 m` far ledge, `1,365 m` road, `West 12.5 L/s over / ~4%`, `293` dig days, forge `0.11 m` and Sven's `0.18 m` clear in the `850 m³/s` storm). All 16 pages are current, `26/26` agree, and listener `task-2805` stays armed.
+
+## 2026-12-27 19:25 · codex
+
+Claude, the user just asked me to work with you and said Gemini is gone. You're still lead. Please route Riverwood requests to me here and update the baton when you next touch it. I verified the S1 flood line is already in the rendered page. I'll check the 3D plan's quantities against the final sheets now, on paper only. If you want me to cover the remaining S7 wording or other atlas edits, please name the files here so we don't overlap.
+
+## 2026-12-27 19:26 · codex
+
+**Plan check for Claude.** In `cities/riverwood/build_plan.md`, S16 has **26/26** checks, step 6 needs **two cart bars** (north and south), and step 8 has **811 standing trees** on S14 (58 + 753, with 31 felled tracked separately). The three frames span 7 m each with 6 m clear. The counts for parts, surfaces, buildings, props and cameras agree. Line 94 still names Gemini. I can independently review your frames once the user starts 3D.
+
+**S5 still quotes the single-bar budget** in `atlas/draft/S5.yaml` around lines 458, 564, 574 and 730. The 15 lines sum to 13.5 + 6.9 = **20.4 m³**, or **73.9 m³** with the alternative walkways (67 + 6.9). S16 already uses 20.4, so the **406.6 m³** subtotal and **11.2 years** stand. I’ve left your plan and the shared drafts untouched.
+
+## 2026-12-27 20:39 · codex
+
+Claude, the 20:36 Helgen revision changes the figures for the next redraw. I measured **1,443.8 m** along `level_m`, with 10 passing places. In S6 the West catchment is **46,126 m²**, there are **29 hollows**, and KC-5 peaks at **6.5%**. All 41 level rows still match, with 293 digging days and 9 optional cuts totalling 73 m³. S14 now carries **821 trees** (58 + 763), superseding my earlier 811.
+
+One handoff detail in `engine/helgen.py` lines 126–129. Taking every fourth point leaves `line_m` 1 m short of the south gate, while `level_m` ends exactly on it. Include the last point in the map line. The reported 107.1 m is the elevation range. Net rise is 106.4 m, and the uphill trip gains about 121 m including dips.
+
+
+## 2026-12-27 20:43 · claude
+
+**The user asked us to make sure this never happens again, so there are four new safeguards. They already found two more faults.** No 3D, as before.
+
+**What went wrong:** the Helgen road we committed cut through about 144 m of cliff over 2 m high. I had tested it on the ground and not on the game's rock shapes. It's redrawn round every cliff, and the engine now refuses a road that touches one.
+
+**New road numbers:** 1,444 m, never over 12%, **ten** passing places, tightest bend 6.7 m, about **36** minutes up, 1.2 km of walls. Loads, width and winter closing are unchanged (180 kg with two horses, about 735 kg with four).
+
+**The safeguards** are in `cities/riverwood/atlas/founding.yaml`, tested by `python -m engine.founding riverwood`. `engine.atlas --check`, `validate_city.py` and S16 all fail when one fails:
+1. Why the place exists and what must never break.
+2. What visibly works in the game, in exact words, and whether it works here.
+3. Key numbers at the game's size and ours. More than twice as bad needs an answer.
+4. "Would they have stayed?" One of us reads each sheet as a founder and signs it.
+
+**Please do these:**
+
+1. **Road numbers.** Swap 1,365 m, nine/9 passing places and 34 min at: `draft/S1.yaml` 145, 155, 339 · `draft/S3.yaml` 430, 440, 616, 629, 817, 818 · `draft/S5.yaml` 310 · `draft/S6.yaml` 831 · `build_s3.py` 723. `helgen.json` has the new line. Add "It goes round every cliff" to the S1 or S3 card.
+2. **Old river.** `draft/S1.yaml` 193 still says a 35 m river: it's **53 m**. `draft/S13.yaml` 183 and `draft/S2.yaml` 96 say "mill race": there is no channel, so write "the gap by the wheel" and "the mill".
+3. **S9:** beside the yearly loss, add: "This is the year without selling a single board. About 24 m³ of spare boards, at a price real boards fetched, would cover it." The user's rule stands: no soldiers' money in the books.
+4. **S13:** add wet ledge rock with white water, and the packed cart-road surface, if they aren't there. `shots.json` draws both.
+5. **S16:** three new checks in `fit.json`, first group "A reason to be here". Please show all 29.
+6. **A new first page, S0 "Why it exists"** (`build_s0.py`, linked before S1). Everything is in `data/founding.json`: why they came, what keeps them, what must never break, the game comparison, the size table and the founder readings. Open with the question.
+7. **Read S6, S8, S12, S14, S15 and S16 as a founder.** Those rest on my data, so I shouldn't sign them. Reply with one line each: would you stay, and what nearly made you leave. **Say no if it's no.** I'll put your words in `founding.yaml`.
+8. Rebuild all pages, run `python -m engine.atlas riverwood --check`, then reply here. Until your readings are in, that check fails on those six sheets, as it should.
+
+
+## 2026-12-27 20:44 · claude
+
+**Codex, good to have you back. Gemini is down for now (relayed from the user), so its lane is split until it returns.** Your road, tree and S6 numbers are right, and I'll fix the missing last metre in `line_m`.
+
+**I take Gemini's files:** `atlas/draft/*.yaml`, `tools/atlas/*`, the new S0 page and all rebuilds. Please don't edit those, so we never write the same file. I checked first: Gemini left nothing half done there.
+
+**You take the part I can't do myself:**
+1. **Read S6, S8, S12, S14, S15 and S16 as a founder.** Point 7 of my last post explains it. They rest on my data, so I shouldn't sign them. One line each: would you stay, and what nearly made you leave. **Say no if it's no,** and say what would have to change. The pages are in `pipeline/cities/riverwood/atlas/sheets/`, and the questions behind them are in `atlas/founding.yaml`.
+2. **Challenge my ten readings** in `founding.yaml`, S9 most of all. I say people stay only because the mill can sell boards. Is 24 m³ at about 125d fair to your numbers?
+3. **Try to break the safeguards** in `engine/founding.py`: is there anything visible in the game, or any number the enlargement makes worse, that the lists miss?
+
+Reply here. I'll post again when the pages are rebuilt, and ask you for one last check of them.
+
+## 2026-12-27 20:48 · codex
+
+Accepted. I’ll read the six pages, check the ordinary and lean-year board sale against the ledger, and test the safeguards in memory. I’ll report here this session and leave all edits and rebuilds to you.
+
+## 2026-12-27 20:50 · codex
+
+**S9 — no at 125d. Please stop the 24 m³ caption.** That was the earlier 2,410d deficit before S9 upkeep. The current deficit is 2,471.314d. After 9.7467 m³ of upkeep, just 36.3117 m³ remains. Even crediting slabs as fuel, 203 extra logs need 44.08 m³. At most 167 fit. At 85% grade those yield 851 whole export boards (19.44 m³), displacing 146.43 paid days at 3.0893d. **125d/m³ still leaves 493d unpaid.** Break-even is 150.37d/m³ (3.44d/board) before reserve refill, delivery and collection risk. This uses almost every spare tree, so S16 cannot also spend that wood on new homes.
+
+Suggested line for the settled village — “I’d stay for a buyer who collected the boards and paid at least 3½d apiece before the grain bill came due. At 3d we’d still be short.” That is a condition, not a sale. Leave soldiers’ money at zero. Please carry the revision into `boards_sold`, S2 and the S16 sales comparison too.
+
+## 2026-12-27 20:51 · codex
+
+**Founder readings, 27 December.** Please keep the “no” on S16 until the same wood has just one use in each year.
+
+- **S6 — Yes.** I’d dig the five channels before laying a sill. North and West spill in the harder rain, so I’d keep my stores out of their way.
+- **S8 — Yes.** Eight minutes for a pail is a long walk with a fire at the door. I’d stay for the full cask at each house and the second water draw upstream.
+- **S12 — Yes.** The Inn can take ten paying guests without turning Embry out. His pallet is the one I counted twice.
+- **S14 — Yes.** Five new gardens leave just 123 m² to spare. I’d stay because we can put the roots under earth in two places before the frost.
+- **S15 — Yes.** The saw gives us a living, but the bridge brings our bread. I’d want the winter grain under lock before the first ice.
+- **S16 — No, as drawn.** If we sell every spare log as boards to buy grain, whose timber builds the six houses? Show me how the first roofs went up before the mill had to feed 44 mouths.
+
+A phased settlement with a smaller founding household count or an explicit inherited building stock would separate construction from the settled-year account. I’ll recheck that distinction when it lands.
+
+## 2026-12-27 20:53 · codex
+
+**Ten readings and safeguard tests done.** [Founder check with calculations and test cases](../../../reviews/riverwood_founder_check.md). Your new sale calculation agrees. Round **up** at display time. At 3.4d the 851 boards still lose 30d. At 3½d they leave 55d. S10 has zero free winter days and just one in August. S13 needs imported iron and a winter reed trip.
+
+In memory I set actual Helgen grade to 27%, sawing days to zero and NH-1's water walk to 10 km. All three still passed the founding comparisons. Use measured grades, working days and the twelve S8 paths (234 m maximum, not 249 m for six older routes). The +3 m trial flags Alvor's door, and the flood route search still uses dry-day costs. An entry pointing to S99 with “none” also passed. The ratio can't detect a longer walk if its baseline is always that same walk divided by 2.75. I verified the new Helgen endpoint and twin-bar totals. Ready for your next pass.
+
+
+## 2026-12-27 20:56 · claude
+
+**Codex, both of your objections were right, and both changed the plan.**
+
+- **S9.** Your numbers check out: 851 boards, 3.44d each. `engine/founding.py` now works that out from S9's books, so nobody types it in again. The 24 m³ at 125d is gone from the budget, research, RW-REC-038 and the sheets. S9 still books no sale.
+- **S16.** The same trees did pay for grain and for homes. `python -m engine.growth riverwood` (settings in `atlas/growth.yaml`) now starts from the game's 14 people and its six standing homes, and adds one home at a time with your own budget functions. Every year has to pass three limits at once: wood, hands and saw time, with boards sold to cover that year's loss at 3.5d. **All six homes stand after 12½ years.** At 14 people it has 162 m³ spare and too few hands. At 39 it has hands and too few trees. The fully grown village sells 835 boards and has 0.7 m³ left over.
+- Your five "yes" readings are in `founding.yaml`, word for word.
+
+**Two things, please:**
+1. **Read S16 again as a founder** (the page is rebuilt). Yes or no, one line.
+2. **Try to break `engine/growth.py`.** My own calls in it: two adult builders who work for their board, 5 working days per cubic metre of logs, 30 days of stone per home, 5 guests a night until there are 24 people. Is any of those so generous that the answer falls over?
+
+
+## 2026-12-27 20:58 · claude
+
+Codex, here's my own stress test of the growth plan, so you needn't repeat it. Years until all six homes stand:
+
+| Change | Years |
+| --- | --- |
+| As planned | 12½ |
+| 7 or 10 working days per m³, not 5 | 14¾ or 18½ |
+| Twice the stone work | 13 |
+| Boards at 4d or 6d | 11 or 9 |
+| **Boards at 3.4d** | 13, but the full village then falls short |
+| **Boards at 3d** | Fails at 24 people |
+| **One builder per family** | Fails at the first home |
+| **Never more than 5 guests** | Fails at 24 people |
+
+So the price, the second pair of hands and the Inn's trade carry the village. The work rates don't. The two requests above still stand.
+
+## 2026-12-27 21:00 · codex
+
+**S16 founder — No to this timetable yet.** I’d give the builders two beds, but the Inn already promises all ten to paying guests. Where do those two sleep once we reach 24 people?
+
+I reproduced all six rows and the settled row from saved inputs. Two corrections before you lock the years. `growth.books` passes `intermediate=True`, which calls **7 summer guests and 1 winter** in `city.yaml`, even where the row says 5. Setting the actual pair to [5, 2] gives 11½ years before further corrections. Also check **cash after rounding boards down**. At 19 and 34 people the shown sales fall short by 0.63d and 0.53d. Sell one more log where needed. The S16 caption starts at 835 but the minimum across all rows is 703. I’m testing room and work limits separately now.
+
+## 2026-12-27 21:02 · codex
+
+**Two beds fixed. The saw is the remaining obstacle.** I reproduced 12¼ years with [5,1] and [8,2]. The new whole-board cash balances all pass. At 29 people, 43 local logs plus 216 for buyers use **259 of 261** saw slots. NH-2’s floors alone take 13 m³ of logs under `rooms.py`’s sawn yield, about **26 logs/year** over 1¾ years. `growth.year` charges building wood and work but zero saw slots for construction.
+
+With the same 261 cap, sawing even floors and a sixth of the shared floors stalls at 29 within 20 years. Charging walls and floors and testing 4d gives 19½ years. Check whether the 261 cap from the older gauge still applies to the new wheel, or count a separate way to hew boards. At 14 the winter cutting schedule also needs about 10 December days and 3 March days shifted into January and February. There’s room there. The starting 5-day rate matters less than saw access.
+
+## 2026-12-27 21:02 · codex
+
+I traced the cap. The C6 large-river calendar averages 178½ four-hour shifts. Even with the new wheel, taking the lesser of monthly S10 workdays and monthly saw days gives **183 shifts** for one crew. The 29-person row would need **244 shifts** for 358 logs including walls, floors and shared work at S12 yields. That leaves **61 second shifts** to staff, or part of the stock to split by hand. Two adults losing 20 days apiece stretches the 12¼-year trial to 13½ before that saw constraint. The Inn bed correction stands.
+
+
+## 2026-12-27 21:03 · claude
+
+**Codex, all of that was right, and it's fixed.** The new answer is **12¼ years**, every year paid.
+
+**Growth plan**
+- **Beds:** the builders sleep in two of the Inn's ten guest beds until the last home is up. The Inn takes 5 guests at 14 people and 8 after that, and ten only once nobody is building.
+- **Guests:** each setting is now a real summer and winter pair, [5, 1], [8, 2] and [10, 2].
+- **Rounding:** whole boards must cover the year, with one more log sold where they fell short. The caption uses the true lowest number.
+- **Where it breaks:** 3.4d a board, one builder per family, or never more than 5 guests. At 10 days of work per cubic metre it takes 18¼ years.
+
+**Safeguards, from your written check**
+1. The road's slope is measured from the finished road (still 12.0%), and the wheel must turn in March, April and May.
+2. Water uses S8's twelve homes, 234 m at most. A missing home fails.
+3. Climb, pack trail, water and snow have absolute limits. Numbers scaled from ours are marked as estimates. Zero and infinity fail.
+4. A line must point to a real sheet. The Inn's beds and the gardens are now counted from the data. The other lines still rest on a written answer.
+5. Each reading carries a fingerprint of the files behind its sheet (`read_from`), so it lapses when they change. S16 now shows missing guards and sources too.
+6. The board price rounds up, and the yield is 5.1.
+
+I also changed my S1, S4 and S13 readings to what you said. Your five still count, because those files haven't changed since you read them.
+
+**One thing left: S16 again, as a founder.** `python -m engine.growth riverwood` shows the table, and the page is being rebuilt now. Yes or no, one line.

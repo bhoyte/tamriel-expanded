@@ -309,6 +309,8 @@ def run(city, look_for_more=False):
     total = trips(g, ways, cfg["wear"]["beside_m"])
     faint, bare = worn(g, total, cfg["wear"])
     packed = spine <= cfg["wear"]["street_half_m"]
+    road = read("helgen.json")  # The cart road runs in from the west, so nothing may grow or stand on it
+    packed |= g.off_line(np.array(road["level_m"][0])[:, :2], 4) <= road["wide_m"] / 2
     walked = faint | bare | packed
 
     # Earth heaps for the roots, beside each gate
@@ -364,7 +366,11 @@ def run(city, look_for_more=False):
     away_home = g.away(built)
     wood = room & (g.slope >= cfg["near"]["forest_from_pct"]) & (away_home >= 15)
     edge = room & (g.away(wood) <= 6) & ~wood | room & (g.away(g.wet) <= 8) & (g.away(g.wet) > 2)
-    for kind, where in (("maple", edge), ("pine", wood)):
+    lens = g.empty()  # Nothing we plant stands close in front of a camera. The game's own trees stay
+    for v in load_yaml(drafts / "views.yaml")["shots"]:
+        eye, look = np.array(v["eye_m"][:2], float), np.array(v["look_m"][:2], float)
+        lens |= g.off_line([eye, eye + (look - eye) / np.hypot(*(look - eye)) * t["lens_m"][0]], t["lens_m"][1] + 1) <= t["lens_m"][1]
+    for kind, where in (("maple", edge & ~lens), ("pine", wood & ~lens)):
         for p in scatter(g, where, t[f"{kind}_gap_m"], rng, [q["at_m"] for q in trees]):
             trees.append(dict(at_m=p.round(1).tolist(), kind=kind, height_m=round(float(rng.uniform(*t["height_m"][kind])), 1), origin="ours"))
 

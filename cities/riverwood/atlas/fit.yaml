@@ -40,20 +40,21 @@ answered:                          # Were open. S16 lists them with what we deci
   - {id: hens, what: "What do the hens eat in winter?", answer: "Sweepings and scraps. Three hens need at most 38 kg of grain a year.", sources: [RW-REC-052]}
   - {id: reed, what: "Where does the thatch reed come from?", answer: "Lake Ilinalta, cut in winter in 7 to 8 days. The bed is our idea, since the game has no reed at all.", sources: [RW-REC-053]}
   - {id: soil, what: "Is the garden soil any good?", answer: "Good enough for the game: potatoes, cabbages and leeks grow beside the mill. Our beds assume the same soil.", sources: [RW-GAME-011]}
-  - {id: books, what: "Does the village pay its way?", answer: "Only just, and not in a bad year. Boards sold to soldiers could close the gap, but then the new homes wait longer.", sources: [RW-REC-038]}
+  - {id: books, what: "Does the village pay its way?", answer: "Only just, and not in a bad year. It sells boards every year to pay for grain. The six new homes still go up, because a smaller village burns far less wood.", sources: [RW-REC-038]}
   - {id: ice, what: "Does the river freeze?", answer: "Only along the banks, from about 18 December to 15 March. The fast middle stays open, so nobody walks across. Snow lies about 25 cm deep and gets trodden, not cleared.", sources: [RW-REC-054]}
   - {id: rock_rate, what: "How often do rocks fall?", answer: "Fist-sized stones most springs. A block the size of a barrel about once in a generation, and the village remembers each one.", sources: [RW-REC-055]}
   - {id: customs, what: "What do they celebrate?", answer: "Tamriel's own holidays, in a poor village's way: New Life, First Planting, Mid Year and Harvest's End. Quarrels get settled at First Planting. The small customs are ours.", sources: [RW-LORE-009]}
   - {id: wind, what: "Which way does the smoke blow?", answer: "Down the gorge towards the bridge on still nights and mornings, and back up the valley on warm afternoons.", sources: [RW-REC-056]}
   - {id: magic, what: "Why don't they just use magic?", answer: "Nobody here lives by it. Magic comes as a potion from the Trader or a healer in Whiterun, so the village runs on wood, water and hands.", sources: [RW-REC-057, RW-LORE-008]}
   - {id: founders, what: "Why did anyone settle here?", answer: "Rock across the river gives a saw fast water. Pines stand on every slope, the bench is dry above a 4 m flood, an island splits the river into two easy crossings, and the road runs both ways.", sources: [RW-REC-060, RW-LORE-005]}
-  - {id: helgen, what: "Can a cart reach Helgen?", answer: "Yes, by a winding road of 1.4 km that never climbs more than 12%. Two horses manage about 180 kg uphill, four manage about 730. The steep old line stays as a short cut for walkers and pack animals.", sources: [RW-REC-061]}
+  - {id: helgen, what: "Can a cart reach Helgen?", answer: "Yes, by a winding road of 1.4 km that goes round the cliffs and never climbs more than 12%. Two horses manage about 180 kg uphill, four manage about 730. The steep old line stays as a short cut for walkers and pack animals.", sources: [RW-REC-061]}
 open: []                           # Only for something that would stop a builder
 challenge:                         # The calls most worth arguing about. S16 shows them, and the videos can ask them
   - {ask: "You have an axe and a family. Why would you stop here?", ours: "Fast water for a saw, trees on every slope, flat ground above the floods and a road both ways.", about: founders}
   - {ask: "Riverwood owns two horses. Would you rent them out for the hill?", ours: "Yes. Two horses can hardly pull a loaded cart up to Helgen, so the village hires out a second pair.", about: helgen}
+  - {ask: "Carts from Whiterun stop in the valley and mules do the rest. Would you build a cart road up?", ours: "Not yet. A road fits, but a village that barely pays its way can't build 1.6 km of it.", about: helgen}
   - {ask: "Would you live under this cliff?", ours: "They do, and they never cut the pines above them.", about: rockfall}
   - {ask: "The Inn could set three neighbours alight. Plaster the walls, or move the buildings?", ours: "Plaster. The Inn was there first.", about: fire_gap}
-  - {ask: "Sell the boards to the soldiers, or build homes with them?", ours: "Homes first, and money stays tight for 11 years.", about: books}
+  - {ask: "Sell the boards to the soldiers, or build homes with them?", ours: "Both. A village of 14 has the trees to sell and build at once, so all six homes stand after about 12 years.", about: books}
   - {ask: "Mages exist. Why is anyone carrying water?", ours: "Because nobody here can afford one.", about: magic}
   - {ask: "Riverwood has no wall. Brave, or foolish?", ours: "Neither. A wall would take over two years of spare wood and wouldn't stop a dragon.", about: wall}

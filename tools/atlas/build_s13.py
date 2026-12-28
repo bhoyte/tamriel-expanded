@@ -100,7 +100,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 16px 32px;display:flex;flex-dir
     </div>
   </div>
   <div class="flt-bar" id="surfFilter">
-    <button class="fbtn active" data-f="all">All Surfaces (14)</button>
+    <button class="fbtn active" data-f="all">All surfaces</button>
     <button class="fbtn" data-f="game">Game</button>
     <button class="fbtn" data-f="real practice">Real practice</button>
     <button class="fbtn" data-f="ours">Ours</button>

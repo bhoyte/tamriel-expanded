@@ -216,7 +216,9 @@ def check(city):
     w = land["window"]
     code = np.asarray(Image.open(out / "data/ground_16bit.png")).astype(float)
     z = land["ground"]["low"] + code / 65535 * (land["ground"]["high"] - land["ground"]["low"])
-    bad, seen = [], set()
+    from engine import founding
+
+    bad, seen = [f"Why it exists: {text}" for text in founding.problems(city)], set()
     for sheet in register["sheets"]:
         file = drafts / "draft" / f"{sheet['id']}.yaml"
         if sheet.get("drawn_from"):  # Drawn straight from a data file, which has its own engine and tests
