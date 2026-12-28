@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__NAME__ gray box</title>
+<style>
+  :root { --ink:#24282b; --soft:#5d646a; --panel:rgba(246,246,244,.94); --line:#c9cccd; --on:#24282b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#cfd4d7; color:var(--ink); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; touch-action:none; display:block; }
+  .bar { position:fixed; left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); display:flex; gap:8px; align-items:center; overflow-x:auto; padding:8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; scrollbar-width:thin; }
+  button { flex:none; min-height:40px; padding:0 14px; font:inherit; font-weight:600; color:var(--ink); background:transparent; border:1px solid transparent; border-radius:6px; cursor:pointer; white-space:nowrap; }
+  button:hover { border-color:var(--line); }
+  button:focus-visible { outline:3px solid #2f6f94; outline-offset:1px; }
+  button[aria-pressed=true] { background:var(--on); color:#fff; }
+  .gap { flex:none; width:1px; height:26px; background:var(--line); }
+  .note { position:fixed; left:12px; top:max(12px,env(safe-area-inset-top)); max-width:min(330px,calc(100vw - 24px)); padding:10px 14px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+  .note strong { display:block; font-size:16px; }
+  .note span { color:var(--soft); }
+  #tags { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  #tags b { position:absolute; left:0; top:0; padding:2px 7px; font-size:12px; font-weight:600; background:var(--panel); border-radius:4px; white-space:nowrap; }
+  #go { position:fixed; right:16px; bottom:92px; width:76px; height:76px; border-radius:50%; background:var(--panel); border:1px solid var(--line); touch-action:none; user-select:none; display:none; }
+  #frame { position:fixed; border:2px solid rgba(36,40,43,.55); pointer-events:none; display:none; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Gray model of the settlement"></canvas>
+<div id="tags"></div><div id="frame"></div>
+<div class="note" aria-live="polite"><strong id="title"></strong><span id="help"></span></div>
+<button id="go">Walk</button>
+<div class="bar" id="bar"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const raw = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+const canvas = $('c'), gl = canvas.getContext('webgl2', {antialias:true});
+if (!gl) { $('title').textContent = 'This browser can’t draw 3D'; $('help').textContent = 'Open the page in Chrome, Edge or Firefox.'; throw new Error('no webgl2'); }
+
+// ---- Gray for each surface and material. Shape has to do the work, so the grays stay close together.
+const GROUND = {water:[.52,.62,.67], street:[.84,.82,.79], bare:[.80,.79,.76], faint:[.76,.75,.73], gravel:[.86,.85,.83], cobbles:[.84,.84,.83], planks:[.82,.80,.77], rock:[.60,.60,.60], forest:[.62,.64,.62], channel:[.48,.50,.52], mud:[.74,.70,.64], beds:[.55,.53,.49], building:[.70,.70,.69], drip:[.68,.68,.67]};
+const PART = {reed_thatch:[.56,.55,.53], pine_shingle:[.47,.47,.48], turf:[.58,.59,.57], fieldstone_plinth:[.66,.66,.66], horizontal_log:[.72,.71,.69], tarred_plank:[.82,.81,.79], lime_plaster:[.93,.93,.92], packed_earth:[.79,.78,.76], cut_lumber:[.85,.84,.82], firewood:[.62,.60,.58], wattle_fence:[.70,.69,.67], door:[.38,.38,.39], window:[.33,.35,.37], gap:[.24,.24,.25]};
+const other = [.68,.69,.67];
+
+// ---- Shapes
+function grid(g, hole) {
+  const z = new Int16Array(raw(g.z)), code = new Uint8Array(raw(g.code)), {cols:w, rows:h, step:s} = g;
+  const skirt = hole ? 0 : 2 * (w + h), n = w * h + skirt;
+  const pos = new Float32Array(n * 3), nor = new Int8Array(n * 4), col = new Uint8Array(n * 4), idx = [];
+  const H = (i, j) => z[Math.min(Math.max(i,0),h-1) * w + Math.min(Math.max(j,0),w-1)] / 50;
+  const put = (k, i, j, dz) => {
+    pos[k*3] = g.west + j*s; pos[k*3+1] = g.north - i*s; pos[k*3+2] = H(i,j) + dz;
+    const a = (H(i,j-1) - H(i,j+1)) / (2*s), b = (H(i+1,j) - H(i-1,j)) / (2*s), l = Math.hypot(a,b,1);
+    nor[k*4] = a/l*127; nor[k*4+1] = b/l*127; nor[k*4+2] = 127/l;
+    const c = GROUND[D.surfaces[code[i*w+j]]] || other;
+    for (let m = 0; m < 3; m++) col[k*4+m] = c[m]*255;
+    col[k*4+3] = D.surfaces[code[i*w+j]] === 'water' ? 0 : 255;
+  };
+  for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) put(i*w+j, i, j, 0);
+  const inHole = (i,j) => { if (!hole) return false; const x = g.west+(j+.5)*s, y = g.north-(i+.5)*s; return x > hole.west && x < hole.west+(hole.cols-1)*hole.step && y < hole.north && y > hole.north-(hole.rows-1)*hole.step; };
+  for (let i = 0; i < h-1; i++) for (let j = 0; j < w-1; j++) if (!inHole(i,j)) { const a = i*w+j; idx.push(a, a+w, a+1, a+1, a+w, a+w+1); }
+  if (!hole) {  // A curtain at the edge hides hairline cracks against the coarser ground
+    let k = w*h; const ring = [];
+    for (let j = 0; j < w; j++) ring.push([0,j]); for (let i = 0; i < h; i++) ring.push([i,w-1]);
+    for (let j = w-1; j >= 0; j--) ring.push([h-1,j]); for (let i = h-1; i >= 0; i--) ring.push([i,0]);
+    ring.forEach(([i,j], m) => { put(k+m, i, j, -4); if (m) { const [p,q] = ring[m-1]; idx.push(p*w+q, k+m-1, i*w+j, i*w+j, k+m-1, k+m); } });
+  }
+  return {pos, nor, col, idx:new Uint32Array(idx)};
+}
+function solids() {
+  const p = new Int32Array(raw(D.pos)), idx = new Uint32Array(raw(D.idx)), who = new Uint16Array(raw(D.who)), what = new Uint8Array(raw(D.what)), n = who.length;
+  const pos = new Float32Array(p.length), col = new Uint8Array(n*4), nor = new Int8Array(n*4);
+  for (let i = 0; i < p.length; i++) pos[i] = p[i] / 100;
+  for (let i = 0; i < n; i++) { const c = PART[D.kinds[what[i]]] || other; for (let m = 0; m < 3; m++) col[i*4+m] = c[m]*255; col[i*4+3] = 255; }
+  return {pos, nor, col, idx, who};
+}
+function tree() {  // One pine and one round tree, a metre tall. Which one shows is set per tree
+  const pos = [], idx = [], ring = (r, z, n = 7) => { const a = pos.length/3; for (let k = 0; k < n; k++) pos.push(r*Math.cos(k/n*6.2832), r*Math.sin(k/n*6.2832), z); return a; };
+  const join = (a, b, n = 7) => { for (let k = 0; k < n; k++) { const m = (k+1)%n; idx.push(a+k, a+m, b+k, b+k, a+m, b+m); } };
+  join(ring(.018,-.05), ring(.014,.3)); const trunk = idx.length;
+  join(ring(.165,.13), ring(.004,1)); const pine = idx.length;
+  const r = [ring(.05,.28), ring(.27,.42), ring(.33,.62), ring(.22,.85), ring(.02,.98)]; for (let k = 0; k < 4; k++) join(r[k], r[k+1]);
+  return {pos:new Float32Array(pos), idx:new Uint16Array(idx), trunk, pine};
+}
+
+// ---- Programs
+const head = '#version 300 es\nprecision highp float;precision highp int;\n';
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, head + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); }
+  return {p, u};
+}
+const main = program(`
+layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; layout(location=2) in vec4 col; layout(location=3) in vec4 spot; layout(location=4) in float kind;
+uniform mat4 cam, lamp; uniform int trees; out vec3 at, n; out vec4 c, s;
+void main(){ vec3 p = pos; if (trees > 0) { p = vec3(pos.xy * spot.w, pos.z * spot.w) + spot.xyz; if (trees > 1 && abs(kind - float(trees - 2)) > .5) p = vec3(0, 0, -9999); }
+  at = p; n = nor; c = trees > 0 ? vec4(trees == 1 ? vec3(.5) : vec3(.60,.61,.60), 1) : col; s = lamp * vec4(p, 1); gl_Position = cam * vec4(p, 1); }`, `
+in vec3 at, n; in vec4 c, s; uniform vec3 eye, sun; uniform highp sampler2DShadow dark; uniform int smooth_; uniform float haze; out vec4 o;
+void main(){ vec3 face = normalize(cross(dFdx(at), dFdy(at))); vec3 view = eye - at; if (dot(face, view) < 0.) face = -face;
+  vec3 m = smooth_ == 1 ? normalize(n) : face; float d = length(view);
+  vec3 q = s.xyz * .5 + .5; float lit = 1.; float turn = dot(m, sun);
+  if (all(greaterThan(q, vec3(0))) && all(lessThan(q, vec3(1)))) { lit = 0.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) lit += texture(dark, vec3(q.xy + vec2(i, j) / 4096., q.z - .0005 - .0012 * (1. - max(turn, 0.)))); lit /= 9.; }
+  float sky = .5 + .5 * m.z; vec3 k = c.rgb * (mix(vec3(.42,.43,.45), vec3(.68,.69,.71), sky) + vec3(.50,.48,.44) * max(turn, 0.) * lit);
+  if (c.a < .5) k = c.rgb * (.86 + .22 * lit) + .10 * pow(1. - abs(normalize(view).z), 3.);
+  o = vec4(mix(vec3(.81,.83,.84), k, exp(-d / haze)), 1); }`);
+const pick = program(`layout(location=0) in vec3 pos; layout(location=5) in uint who; uniform mat4 cam; flat out uint w; void main(){ w = who; gl_Position = cam * vec4(pos, 1); }`,
+  `flat in uint w; out vec4 o; void main(){ o = vec4(float(w & 255u) / 255., float(w >> 8) / 255., 0, 1); }`);
+
+// ---- Buffers
+function mesh(m, spots) {
+  const v = gl.createVertexArray(); gl.bindVertexArray(v);
+  const at = (loc, data, size, type, norm, each) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type, norm, 0, 0); if (each) gl.vertexAttribDivisor(loc, 1); };
+  at(0, m.pos, 3, gl.FLOAT, false);
+  if (m.nor) { at(1, m.nor, 4, gl.BYTE, true); at(2, m.col, 4, gl.UNSIGNED_BYTE, true); }
+  if (m.who) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.who, gl.STATIC_DRAW); gl.enableVertexAttribArray(5); gl.vertexAttribIPointer(5, 1, gl.UNSIGNED_SHORT, 0, 0); }
+  if (spots) { at(3, spots.at, 4, gl.FLOAT, false, true); at(4, spots.kind, 1, gl.FLOAT, false, true); }
+  const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+  gl.bindVertexArray(null); return {v, n:m.idx.length};
+}
+const near = mesh(grid(D.fine)), far = mesh(grid(D.wide, D.fine)), things = mesh(solids());
+const T = new Float32Array(raw(D.trees)), count = T.length / 5, spots = {at:new Float32Array(count*4), kind:new Float32Array(count)};
+for (let i = 0; i < count; i++) { spots.at.set(T.subarray(i*5, i*5+4), i*4); spots.kind[i] = T[i*5+4]; }
+const shape = tree(), wood = mesh(shape, spots);
+
+// ---- Matrices (columns first)
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3]; return o; };
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+function from(eye, yaw, pitch) {  // yaw 0 looks north and turns toward the east
+  const f = [Math.sin(yaw)*Math.cos(pitch), Math.cos(yaw)*Math.cos(pitch), Math.sin(pitch)], r = [Math.cos(yaw), -Math.sin(yaw), 0];
+  const u = [r[1]*f[2] - r[2]*f[1], r[2]*f[0] - r[0]*f[2], r[0]*f[1] - r[1]*f[0]];
+  return new Float32Array([r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0, -dot(r,eye),-dot(u,eye),dot(f,eye),1]);
+}
+const lens = (hx, hy, a, b, sy = 0) => new Float32Array([1/hx,0,0,0, 0,1/hy,0,0, 0,sy,-(b+a)/(b-a),-1, 0,0,-2*a*b/(b-a),0]);
+const box = (s, a, b) => new Float32Array([1/s,0,0,0, 0,1/s,0,0, 0,0,-2/(b-a),0, 0,0,-(b+a)/(b-a),1]);
+
+// ---- Sunlight, worked out once per tree setting
+const SIZE = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), shade = gl.createTexture(), dusk = gl.createFramebuffer();
+gl.bindTexture(gl.TEXTURE_2D, shade); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SIZE, SIZE);
+for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+gl.bindFramebuffer(gl.FRAMEBUFFER, dusk); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shade, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+const S = D.sun, lampAt = [S[0]*500, S[1]*500, S[2]*500 + 10], lamp = mul(box(230, 50, 950), from(lampAt, Math.atan2(-S[0], -S[1]), -Math.asin(S[2])));
+const blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1, 1); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+
+const on = {trees:true, names:true};
+function scene(cam) {
+  gl.uniformMatrix4fv(main.u.cam, false, cam); gl.uniform1i(main.u.trees, 0);
+  gl.uniform1i(main.u.smooth_, 1);
+  for (const m of [far, near]) { gl.bindVertexArray(m.v); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); }
+  gl.uniform1i(main.u.smooth_, 0); gl.bindVertexArray(things.v); gl.drawElements(gl.TRIANGLES, things.n, gl.UNSIGNED_INT, 0);
+  if (on.trees) {
+    gl.bindVertexArray(wood.v);
+    [[1, 0, shape.trunk], [2, shape.trunk, shape.pine], [3, shape.pine, shape.idx.length]].forEach(([k, a, b]) => { gl.uniform1i(main.u.trees, k); gl.drawElementsInstanced(gl.TRIANGLES, b-a, gl.UNSIGNED_SHORT, a*2, count); });
+  }
+  gl.bindVertexArray(null);
+}
+function shadows() {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, dusk); gl.viewport(0, 0, SIZE, SIZE); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(main.p);
+  gl.uniformMatrix4fv(main.u.lamp, false, lamp); gl.bindTexture(gl.TEXTURE_2D, blank); gl.uniform1i(main.u.dark, 0); gl.uniform1f(main.u.haze, 1e6);
+  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); scene(lamp); gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+// ---- Where you are
+const start = {yaw:-.5, pitch:-.66, far:275, to:[28,-62,4]};
+const me = {mode:'fly', yaw:start.yaw, pitch:start.pitch, far:start.far, to:[...start.to], eye:[0,0,0], view:null};
+const walkZ = new Int16Array(raw(D.fine.walk)), blocked = new Uint8Array(raw(D.fine.block)), F = D.fine, wideZ = new Int16Array(raw(D.wide.z));
+function level(g, z, x, y) { const j = Math.min(Math.max((x-g.west)/g.step,0),g.cols-1.001), i = Math.min(Math.max((g.north-y)/g.step,0),g.rows-1.001), a = i|0, b = j|0, u = i-a, v = j-b, k = a*g.cols+b; return ((z[k]*(1-v)+z[k+1]*v)*(1-u) + (z[k+g.cols]*(1-v)+z[k+g.cols+1]*v)*u) / 50; }
+const inside = (x, y) => x > F.west && x < F.west+(F.cols-1)*F.step && y < F.north && y > F.north-(F.rows-1)*F.step;
+const under = (x, y) => inside(x, y) ? level(F, walkZ, x, y) : level(D.wide, wideZ, x, y);
+const stop = (x, y) => inside(x, y) && blocked[Math.round((F.north-y)/F.step)*F.cols + Math.round((x-F.west)/F.step)];
+
+const say = {
+  fly:['__NAME__, all in gray', 'Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Tap a building for its size.'],
+  walk:['On foot, eyes at 1.6 m', 'Drag to look. Walk with W A S D or the arrow keys, or hold Walk. Shift is faster.'],
+};
+function tell(a, b) { $('title').textContent = a; $('help').textContent = b; }
+function mode(m, view) {
+  if (m === 'walk' && me.mode === 'fly') { const p = me.last || [-15, -105]; me.eye = [p[0], p[1], 0]; me.yaw = me.last ? me.lastYaw : .9; me.pitch = 0; }
+  if (m === 'walk' && me.mode === 'view') me.pitch = 0;
+  if (m === 'fly' && me.mode !== 'fly') { if (me.mode === 'walk') { me.last = me.eye.slice(0,2); me.lastYaw = me.yaw; } Object.assign(me, {yaw:start.yaw, pitch:start.pitch, far:start.far, to:[...start.to]}); }
+  me.mode = m; me.view = view || null;
+  if (view) { me.eye = [...view.eye]; me.yaw = Math.atan2(view.look[0]-view.eye[0], view.look[1]-view.eye[1]); me.pitch = 0; tell(`${view.id} · ${view.name}`, 'The same camera as the S15 drawing. Drag to look round, or choose Walk to go on from here.'); }
+  else tell(...say[m]);
+  $('go').style.display = m === 'walk' ? 'block' : 'none';
+  document.querySelectorAll('#bar [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (view ? view.id : m)));
+  draw();
+}
+const bar = $('bar'), key = (text, press, m) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => press(b); if (m) b.dataset.m = m; bar.append(b); return b; }, gap = () => { const s = document.createElement('i'); s.className = 'gap'; bar.append(s); };
+key('Overview', () => { me.mode = me.mode === 'fly' ? 'view' : me.mode; mode('fly'); }, 'fly'); key('Walk', () => mode('walk'), 'walk'); gap();
+D.views.forEach(v => { key(v.name, () => mode('view', v), v.id).title = v.id; }); gap();
+for (const [k, t] of [['trees','Trees'], ['names','Names']]) key(t, b => { on[k] = !on[k]; b.setAttribute('aria-pressed', on[k]); if (k === 'trees') shadows(); draw(); }).setAttribute('aria-pressed', on[k]);
+
+// ---- Drawing
+const tags = Object.entries(D.buildings).map(([n, b]) => { const e = document.createElement('b'); e.textContent = b.name; $('tags').append(e); return {e, n, at:b.mid}; });
+let cam, queued = false;
+function camera() {
+  const w = canvas.width, h = canvas.height;
+  if (me.mode === 'fly') { const f = [Math.sin(me.yaw)*Math.cos(me.pitch), Math.cos(me.yaw)*Math.cos(me.pitch), Math.sin(me.pitch)]; me.eye = me.to.map((v, i) => v - f[i]*me.far); me.eye[2] = Math.max(me.eye[2], under(me.eye[0], me.eye[1]) + 2); }
+  if (me.mode === 'walk') me.eye[2] = under(me.eye[0], me.eye[1]) + 1.6;
+  let hx, hy, sy = 0;
+  if (me.view) { hx = Math.tan(me.view.deg*Math.PI/360); hy = hx*h/w; if (w/h > 16/9) { hy = hx*9/16; hx = hy*w/h; } sy = 2*me.view.shift*(9/16)*Math.tan(me.view.deg*Math.PI/360)/hy; }
+  else { hy = Math.tan(.48); hx = hy*w/h; if (hx < .42) { hx = .42; hy = hx*h/w; } }
+  return mul(lens(hx, hy, me.mode === 'fly' ? 2 : .15, 2600, sy), from(me.eye, me.yaw, me.pitch));
+}
+function draw() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
+function paint() {
+  queued = false;
+  const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth*r), h = Math.round(innerHeight*r);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  cam = camera();
+  gl.viewport(0, 0, w, h); gl.clearColor(.81,.83,.84,1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(main.p);
+  gl.uniformMatrix4fv(main.u.lamp, false, lamp); gl.uniform3fv(main.u.eye, me.eye); gl.uniform3fv(main.u.sun, S); gl.uniform1f(main.u.haze, me.mode === 'fly' ? 2600 : 900);
+  gl.bindTexture(gl.TEXTURE_2D, shade); gl.uniform1i(main.u.dark, 0); scene(cam);
+  const used = [];
+  for (const t of tags.sort((a, b) => Math.hypot(a.at[0]-me.eye[0], a.at[1]-me.eye[1]) - Math.hypot(b.at[0]-me.eye[0], b.at[1]-me.eye[1]))) {
+    const [x, y, z] = [t.at[0], t.at[1], t.at[2] + 1.5], q = cam[3]*x + cam[7]*y + cam[11]*z + cam[15];
+    const px = ((cam[0]*x + cam[4]*y + cam[8]*z + cam[12]) / q + 1) * innerWidth/2, py = (1 - (cam[1]*x + cam[5]*y + cam[9]*z + cam[13]) / q) * innerHeight/2, half = t.e.textContent.length*3.6 + 8;
+    const show = on.names && q > 1 && (me.mode === 'fly' || q < 130) && px > 0 && px < innerWidth && py > 0 && py < innerHeight && !used.some(([a, b, c]) => Math.abs(a-px) < c+half && Math.abs(b-py) < 22);
+    if (show) used.push([px, py, half]);
+    t.e.style.display = show ? '' : 'none'; if (show) t.e.style.transform = `translate(${px}px,${py}px) translate(-50%,-100%)`;
+  }
+  const f = $('frame'); f.style.display = me.view ? 'block' : 'none';
+  if (me.view) { const W = innerWidth, H = innerHeight, a = Math.min(W, H*16/9), b = a*9/16; Object.assign(f.style, {left:(W-a)/2+'px', top:(H-b)/2+'px', width:a+'px', height:b+'px'}); }
+}
+addEventListener('resize', draw);
+
+// ---- Hands
+const down = new Map(); let moved = 0, pinch = 0;
+const slide = (dx, dy) => { const k = me.far/innerHeight; me.to[0] += (-dx*Math.cos(me.yaw) + dy*Math.sin(me.yaw))*k; me.to[1] += (dx*Math.sin(me.yaw) + dy*Math.cos(me.yaw))*k; me.to[0] = Math.max(-800, Math.min(480, me.to[0])); me.to[1] = Math.max(-800, Math.min(450, me.to[1])); me.to[2] = under(me.to[0], me.to[1]); };
+const zoom = k => { me.far = Math.max(12, Math.min(1100, me.far*k)); };
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.clientX, e.clientY, e.button]); if (down.size === 1) moved = 0; pinch = 0; });
+canvas.addEventListener('pointermove', e => {
+  const p = down.get(e.pointerId); if (!p) return;
+  const dx = e.clientX-p[0], dy = e.clientY-p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+  if (down.size === 2 && me.mode === 'fly') { const [a, b] = [...down.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (pinch) zoom(pinch/d); pinch = d; slide(dx/2, dy/2); }
+  else if (me.mode === 'fly' && (p[2] === 2 || e.shiftKey)) slide(dx, dy);
+  else if (me.mode === 'fly') { me.yaw += dx*.005; me.pitch = Math.max(-1.55, Math.min(-.05, me.pitch - dy*.005)); }
+  else { me.yaw -= dx*.0035; me.pitch = Math.max(-1.3, Math.min(1.3, me.pitch + dy*.0035)); }
+  draw();
+});
+const up = e => { const p = down.get(e.pointerId); down.delete(e.pointerId); pinch = 0; if (p && moved < 6 && e.type === 'pointerup') tap(e.clientX, e.clientY); };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (me.mode === 'fly') { zoom(Math.exp(e.deltaY*.001)); draw(); } }, {passive:false});
+const names = {FW:'Firewood rack', FN:'Fence', GD:'Garden fence', GT:'Gate', BR:'Cart bar', YD:'Yard'};
+function tap(x, y) {
+  const r = canvas.width/innerWidth, px = new Uint8Array(4);
+  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(pick.p); gl.uniformMatrix4fv(pick.u.cam, false, cam); gl.bindVertexArray(things.v); gl.drawElements(gl.TRIANGLES, things.n, gl.UNSIGNED_INT, 0); gl.bindVertexArray(null);
+  gl.readPixels(Math.round(x*r), Math.round(canvas.height - y*r), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); draw();
+  const n = D.owners[px[0] + px[1]*256], b = D.buildings[n]; if (!n) return;
+  tell(b ? b.name : names[n.slice(0,2)] || n, b ? `${b.size[0]} by ${b.size[1]} m, ${b.ridge.toFixed(1)} m to the ridge${b.people ? `. Home to ${b.people}` : ''}.` : 'From the sheets, at its own size.');
+}
+const held = new Set(); let then = 0;
+const keys = {KeyW:[1,0],ArrowUp:[1,0],KeyS:[-1,0],ArrowDown:[-1,0],KeyA:[0,-1],KeyD:[0,1],ArrowLeft:'l',ArrowRight:'r'};
+addEventListener('keydown', e => { if (me.mode === 'walk' && (keys[e.code] || e.key === 'Shift')) { e.preventDefault(); if (!held.size) { then = performance.now(); requestAnimationFrame(step); } held.add(e.key === 'Shift' ? 'fast' : e.code); } });
+addEventListener('keyup', e => held.delete(e.key === 'Shift' ? 'fast' : e.code)); addEventListener('blur', () => held.clear());
+const go = $('go'); go.addEventListener('pointerdown', e => { go.setPointerCapture(e.pointerId); if (!held.size) { then = performance.now(); requestAnimationFrame(step); } held.add('KeyW'); }); for (const t of ['pointerup','pointercancel']) go.addEventListener(t, () => held.delete('KeyW'));
+function step(now) {
+  if (!held.size || me.mode !== 'walk') return;
+  const t = Math.min((now-then)/1000, .1), v = (held.has('fast') ? 9 : 3)*t; then = now;
+  for (const k of held) { const m = keys[k]; if (m === 'l') me.yaw -= 1.4*t; else if (m === 'r') me.yaw += 1.4*t; else if (m) {
+    const dx = (Math.sin(me.yaw)*m[0] + Math.cos(me.yaw)*m[1])*v, dy = (Math.cos(me.yaw)*m[0] - Math.sin(me.yaw)*m[1])*v, was = stop(me.eye[0], me.eye[1]);
+    if (was || !stop(me.eye[0]+dx, me.eye[1])) me.eye[0] += dx; if (was || !stop(me.eye[0], me.eye[1]+dy)) me.eye[1] += dy; } }
+  draw(); requestAnimationFrame(step);
+}
+gl.enable(gl.DEPTH_TEST); shadows();
+const want = D.views.find(v => '#' + v.id === location.hash);
+if (want) mode('view', want); else { me.mode = 'view'; mode(location.hash === '#walk' ? 'walk' : 'fly'); if (location.hash === '#walk') { me.eye = [-15, -105, 0]; me.yaw = .9; draw(); } }
+</script>
+</body>
+</html>

@@ -78,9 +78,10 @@ trees:
   thin_for_sun_m: 30               # Trees this close may be left out to give a garden its sun
   lens_m: [15, 6]                  # S15. No planted tree this far ahead of a camera, or this far to each side
   keep_view: Sawmill               # S7. Nothing may stand between the street and the sawmill
+off_paths_m: 1.3                   # Nothing stands closer than this to the middle of a walking line. Long things say more
 things:                            # Each has a job from another sheet. beside: a building or yard; side: front, back, left, right
   - {id: chop, name: Chopping block and axe, beside: "FW-*", side: front, off_m: 1.2, why: "Every home splits its own wood (S9)"}
-  - {id: rail, name: Hitching rail, beside: Sleeping Giant Inn, side: front, off_m: 2.5, why: Guests' horses wait here before the stable (S3)}
+  - {id: rail, name: Hitching rail, beside: Sleeping Giant Inn, side: front, off_m: 2.5, off_paths_m: 2.3, why: Guests' horses wait here before the stable (S3)}
   - {id: inn-bench, name: Two benches, beside: Sleeping Giant Inn, side: front, off_m: 1.2, along: 0.8, why: "Evening light and talk (S10)"}
   - {id: trader-scale, name: Weighing beam, beside: Riverwood Trader, side: front, off_m: 1.4, along: 0.8, why: Pack loads are weighed as they come in (S9)}
   - {id: grindstone, name: Grindstone, beside: "Alvor's house and forge", side: front, off_m: 1.5, along: 0.85, why: Axes are sharpened where they are mended (S9)}

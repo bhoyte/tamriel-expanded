@@ -401,6 +401,7 @@ def run(city, look_for_more=False):
 
     # Things people use
     things, stood = [], built | channel | beds | heap | g.wet | g.rock
+    paths = np.min([g.off_line(w["line_m"], 4) for w in infill["ways"] if len(w["line_m"]) > 1], axis=0)
     for row in cfg["things"]:
         if "at_m" in row:  # A set spot, for things beside a fence
             owners = [dict(id=row["beside"])]
@@ -408,9 +409,10 @@ def run(city, look_for_more=False):
             owners = [r for r in rows if r["id"].startswith(row["beside"][:-1])] if row["beside"].endswith("*") else [by[row["beside"]]]
         for r in owners:
             p = np.array(row["at_m"], float) if "at_m" in row else place(r, row)
-            if stood[g.at(p)] or packed[g.at(p)]:  # Slide to the nearest free cell within 4 m
+            taken = stood | packed | (paths < row.get("off_paths_m", cfg["off_paths_m"]))
+            if taken[g.at(p)]:  # Slide to the nearest free cell within 4 m
                 near = np.hypot(*(g.xy - p).transpose(2, 0, 1))
-                near[stood | packed] = 99
+                near[taken] = 99
                 if near.min() > 4:
                     problems.append(f"No room for {row['name']} at {r['id']}")
                     continue

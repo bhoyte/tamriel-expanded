@@ -1,0 +1,17 @@
+# Settings for the gray box (python -m engine.graybox riverwood). Every shape and place comes from the sheets.
+plain_names:                     # What a visitor would call them. Everything else keeps its own name
+  NH-1: New home 1
+  NH-2: New home 2
+  NH-3: New home 3
+  NH-4: New home 4
+  NH-5: New home 5
+  NH-6: New home 6
+  ST-granary: Granary
+  ST-grain-reserve: Grain reserve
+  ST-cellar: Cellar
+  WK-stables: Stables
+  ST-hay-barn: Hay barn
+  ST-boards: Board shed
+  ST-charcoal: Charcoal store
+  WK-privies: Privies
+  WK-privies-south: South privies

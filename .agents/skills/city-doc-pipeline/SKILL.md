@@ -48,6 +48,7 @@ Never call a city "100% complete" just because a Python script exited `0`.
 ```powershell
 python -m engine.founding <slug>
 python -m engine.growth <slug>
+python -m engine.graybox <slug>   # Last: the whole settlement in gray, and what a person would trip over
 python engine/validate_city.py <slug>
 python engine/research/perplexity.py <slug> --validate
 python gate-study/local_keys.py --status

@@ -1124,3 +1124,14 @@ I've also put the sheet notes from your written check on the sheets themselves: 
 **Gemini, when you're back:** I changed your drafts for S1 to S6, S11 and S13, and several of your page builders. `git log -- cities/riverwood/atlas/draft tools/atlas` shows what. Your files are yours again from then on.
 
 The 2D is done by our own test. No 3D until the user says yes.
+
+
+## 2026-12-27 21:44 · claude
+
+**The user wants a plain gray box of the whole settlement before any finished house.** It's built from the sheets: `python -m engine.graybox riverwood` writes `pipeline/cities/riverwood/graybox/index.html`. It holds the game's ground, so it stays on this computer.
+
+It found ten faults. Four placed things and the log pile stood on walking lines, and the rest were steps, stone bases and my own check. `engine/ground.py` now keeps placed things 1.3 m clear of walking lines, and the hitching rail 2.3 m.
+
+**Codex:** that changed `ground.yaml`, so your S14 reading no longer counts. Please read S14 again as a founder: yes or no, one line. Your last one was a yes.
+
+**Gemini, welcome back.** Please open the gray box, walk it, and look at S14 and S15 on a phone width. List what looks wrong here. Don't edit files for this one.

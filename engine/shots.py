@@ -218,6 +218,12 @@ class Scene:
             self.add(quad(w, 0, 0.03), kind, name)
         look = dict(forgehearth="fieldstone_plinth", anvil="wrought_iron", grindstone="fieldstone_plinth", rack="wrought_iron", trough="horizontal_log", carriage="cut_lumber", sawframe="cut_lumber")
         for r_ in b["rooms"]:
+            if r_.get("outside") and r_["z"] == 0 and not any(d["z"] == 0 and d["x"][0] <= r_["x"][0] + 0.5 and d["x"][1] >= r_["x"][1] - 0.5 for d in b.get("decks", [])):  # S6's stone floor
+                (x0, x1), (y0, y1) = r_["x"], r_["y"]
+                ring = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+                self.add([at(*q, 0) for q in ring], "fieldstone_plinth", name)
+                for p, q in zip(ring, ring[1:] + ring[:1]):
+                    self.add([at(*p, -2), at(*q, -2), at(*q, 0), at(*p, 0)], "fieldstone_plinth", name)
             for i in r_["items"] if r_.get("outside") else []:
                 (x0, x1), (y0, y1) = i["x"], i["y"]
                 self.box(at((x0 + x1) / 2, (y0 + y1) / 2, 0)[:2], right, (x1 - x0, y1 - y0, i["h"]), zero + r_["z"], look.get(i["k"], "tarred_plank"), name)
@@ -241,6 +247,9 @@ class Scene:
                             self.add([at(*u, z + h), at(*v, z + h), at(*v, z + h + 0.09), at(*u, z + h + 0.09)], "horizontal_log", name)
         if spot.get("steps") and spot.get("door_rise_m", 0) > 0:
             x, y, n, rise = spot["door_m"][0], min([d["y"][0] for d in b.get("decks", []) if d["z"] == 0], default=spot["door_m"][1]), spot["steps"], spot["door_rise_m"]
+            foot = lambda k: at(x, y - 0.28 * (k + 1), -rise * (k + 1) / n)
+            while n < 14 and foot(n - 1)[2] - float(self.high(*foot(n - 1)[:2])) > 0.2:  # A porch can stand out over lower ground than its door
+                n, rise = n + 1, rise * (n + 1) / n
             for k in range(n):
                 z, q = -rise * (k + 1) / n, y - 0.28 * (k + 1)
                 self.add([at(x - 0.7, q, z), at(x + 0.7, q, z), at(x + 0.7, q + 0.28, z), at(x - 0.7, q + 0.28, z)], "cut_lumber", name)
@@ -279,9 +288,13 @@ class Scene:
                     for v in (-0.48, 0.48):
                         self.box(mid + a * long * u + b * wide * v, a, (0.14, 0.14, 2.25), low - 0.2, "horizontal_log", name)
             elif name == "YD-log-bank":
+                line = np.vstack([np.array(w["line_m"], float)[:, :2] for w in self.walks])
+                spots = [mid + a * u + b * v for u in np.arange(-0.5, 0.51, 0.25) * max(long - 7.5, 0) for v in np.arange(-0.5, 0.51, 0.25) * max(wide - 3, 0)]
+                clear = lambda q: min(np.hypot(*(line - q - a * u).T).min() for u in (-3.5, 0, 3.5))
+                pile = next((q for q in sorted(spots, key=lambda q: np.hypot(*(q - mid))) if clear(q) > 2.4), max(spots, key=clear))  # Off the path through the yard
                 for tier, n in enumerate((6, 5, 4)):
                     for k in range(n):
-                        self.box(mid + b * 0.45 * (k - (n - 1) / 2), a, (7.5, 0.42, 0.4), low + 0.38 * tier - 0.1, "horizontal_log", name)
+                        self.box(pile + b * 0.45 * (k - (n - 1) / 2), a, (7.5, 0.42, 0.4), low + 0.38 * tier - 0.1, "horizontal_log", name)
             elif name == "YD-manure":
                 self.box(mid, a, (long * 0.8, wide * 0.7, 0.8), low - 0.2, "turf", name, tip=0.3)
             elif name == "YD-pack-apron":

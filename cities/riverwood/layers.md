@@ -33,13 +33,13 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
 7. S16 finds no conflict between layers and no open choice that would stop a builder.
 8. Claude and Gemini have each checked what the other made, and signed it off.
 
-**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all its checks agree. Gemini has checked S9, S10 and ten of the newest sources. Codex has read six sheets as a founder, said yes to all six, and corrected several of our answers on the way. Gemini has been down since that evening, so it has not seen the changes for the new river and the Helgen road. Every open question is settled in `atlas/fit.yaml`, and the calls most worth arguing about are listed there under `challenge`. **By our own test, stage 1 is done.** Stage 2 waits for the user.
+**Where that stands, 27 December 2026.** All 16 sheets are drawn. `python -m engine.fit riverwood` tests point 7, and all its checks agree. Gemini has checked S9, S10 and ten of the newest sources. Codex has read six sheets as a founder, said yes to all six, and corrected several of our answers on the way. Gemini was down that evening and came back at 21:22, so it has not yet checked the changes for the new river and the Helgen road. Every open question is settled in `atlas/fit.yaml`, and the calls most worth arguing about are listed there under `challenge`. **By our own test, stage 1 is done.** The user then chose a gray box of the whole settlement as the step between 2D and finished models.
 
 **How we treat loose ends (user, 27 December 2026).** Riverwood is a fictional settlement in a world where magic exists, so there will always be some. We do our best with what we have and decide what makes sense for the place. We don't hold back out of fear of being wrong, because being challenged is engagement, and real experts may one day join in. So: make the call, give the reason in a line, mark what is game, real practice or ours, and turn the boldest calls into questions for viewers.
 
-## Stage 2: 3D, only after the user agrees stage 1 is finished
+## Stage 2: a gray box of the whole settlement, then finished models once the user says go
 
-The [build plan](build_plan.md) is written and waits for the user's yes. It starts with one finished house.
+`python -m engine.graybox riverwood` builds the gray box from the sheets as a local page to fly over or walk through. It also checks for bases that end in the air, doors over a drop, blocked paths, touching roofs and trees through roofs. Faults get fixed on the sheets or in the engine, never in the gray box. The [build plan](build_plan.md) has the steps after it.
 
 ## How we work
 

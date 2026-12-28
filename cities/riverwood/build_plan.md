@@ -1,6 +1,6 @@
 # Building Riverwood in 3D
 
-**Status, 27 December 2026: a plan on paper. Nothing gets modelled or built, in Unreal, Blender or anything else, until the user has read this and said go.** The 2D is finished: 16 [atlas sheets](atlas/README.md), 31 of 31 cross-checks agreeing. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
+**Status, 27 December 2026: the gray box is built and waits for the user's look. No finished models, and nothing in Unreal or Blender, until the user has seen it and said go.** The user chose this order: a plain gray box of the whole settlement first, because modelling houses one at a time was premature. The 2D is finished: 16 [atlas sheets](atlas/README.md), 30 of 31 cross-checks agreeing. The last is S14, which Codex reads again because the gray box moved a few things off the paths. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
 
 **How choices get made:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the calls and reports them. Where nobody can know, we choose what makes sense for the place and invite people to argue.
 
@@ -12,17 +12,18 @@
 
 | Step | What happens | Where it comes from | Done when |
 | --- | --- | --- | --- |
-| 0. Keep the old | Copy today's level to `L_Riverwood_RoughStudy`. Photograph the building parts we own, in Unreal, in S13's light | S7, S13 | The copy opens, and each of S7's 382 parts is marked use, repaint or skip |
-| 1. One finished house | Sven's house, stone base to thatch, in its own yard with its woodpile, path and lit window | S12, S13, S14 | It reads as Riverwood at eye height. **The user sees it** |
+| 0. Gray box | The whole settlement in plain gray: ground, river, Helgen road, all 22 buildings, fences, placed things and trees. `python -m engine.graybox riverwood` makes it from the sheets as a page to fly over or walk through | S1 to S15 | Its own check finds nothing to trip over, and each camera matches its S15 drawing. **The user walks through it** |
+| 1. Keep the old | Copy today's level to `L_Riverwood_RoughStudy`. Photograph the building parts we own, in Unreal, in S13's light | S7, S13 | The copy opens, and each of S7's 382 parts is marked use, repaint or skip |
 | 2. Ground and water | The shaped ground, river, five rain channels, the rock ledge and the Helgen cart road, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and carts can enter only by the bridge and the south gate |
-| 3. Grey village | All 22 buildings, the racks, fences and gates in plain grey on that ground, with the seven cameras | S4, S5, S12, S15 | Each camera matches its S15 drawing. **The user sees all seven** |
-| 4. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and gap, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
-| 5. The rest | Six new homes, then stores, stables, barn and privies | S9, S12 | Every door, path and water trip stays open |
-| 6. Edges | Three gate frames, two cart bars, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
-| 7. Signs of life | The 30 placed things, stores at the right fill for the season, holiday traces, the small customs | S8 to S11, S14 | Every object has a reason on a sheet |
-| 8. Light and seasons | 788 standing trees, smoke, wind, lamps, then autumn and winter | S13, S15 | **The user sees all seven finished shots** |
+| 3. Grey village | The gray box brought into Unreal at full size, with the seven cameras | Step 0 | Each camera matches the gray box |
+| 4. One finished house | Sven's house, stone base to thatch, in its own yard with its woodpile, path and lit window | S12, S13, S14 | It reads as Riverwood at eye height. **The user sees it** |
+| 5. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and gap, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
+| 6. The rest | Six new homes, then stores, stables, barn and privies | S9, S12 | Every door, path and water trip stays open |
+| 7. Edges | Three gate frames, two cart bars, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
+| 8. Signs of life | The 30 placed things, stores at the right fill for the season, holiday traces, the small customs | S8 to S11, S14 | Every object has a reason on a sheet |
+| 9. Light and seasons | 788 standing trees, smoke, wind, lamps, then autumn and winter | S13, S15 | **The user sees all seven finished shots** |
 
-One house comes first because it answers the biggest question cheaply: do the parts we own look like Riverwood up close? The grey village no longer has to find the views, because S15 already drew them. It only has to prove that the 3D matches.
+The gray box comes first because size, spacing and paths are cheap to change while everything is a plain shape. It checks for bases that end in the air, doors over a drop, blocked paths, touching roofs and trees through roofs. The first pass found ten faults, and all ten are fixed at their source. One finished house comes after it and answers the next question: do the parts we own look like Riverwood up close?
 
 **If a step fails its check, the next one waits.** The user can stop or change direction at any of the three looks.
 
@@ -57,7 +58,7 @@ The data files are in `pipeline/cities/riverwood/atlas/`, on this computer only,
 | South road | The cart road from Helgen, 3.6 m wide, never over 12%. The game's steep line stays as a footpath | Helgen has to be reachable by cart |
 | Soldiers | One cold campfire ring outside the south gate | Episode 1 shows an ordinary day |
 | Signs of life | Smoke, lit windows, tools, washing, worn paths. No people | The show has no characters |
-| An extra shot | Harvest's End: benches outside the Inn, a sheaf over the door, mugs on the wall | Gemini's idea for a closing card. It reuses shot 4, so it costs little. Built only if step 8 goes well |
+| An extra shot | Harvest's End: benches outside the Inn, a sheaf over the door, mugs on the wall | Gemini's idea for a closing card. It reuses shot 4, so it costs little. Built only if step 9 goes well |
 
 ## Parts
 
@@ -71,7 +72,7 @@ We already own most of what this needs. Nothing has to be bought or downloaded t
 
 Three rules carry over from Whiterun: use whole bays, never stretch a part in one direction, and never paint a part flat.
 
-**To make ourselves**, as far as names and sizes show. Step 0 may shorten the list:
+**To make ourselves**, as far as names and sizes show. Step 1 may shorten the list:
 1. Roof ends for the older homes, the sawmill, stores and sheds
 2. Split-pine shingles
 3. Stepped fieldstone bases
