@@ -714,6 +714,7 @@ def s2(F):
     d, t = F.draft(2), F.stage
     y, m, wood, money = t["year"], t["months"], t["year"]["wood_m3"], t["year"]["money_d"]
     work = {k: sum(v) for k, v in m["work_days"].items()}
+    sold = F.growth["settled"]["saw_shifts"] - sum(m["saw_shifts"])
     shifts, loads, away = sum(m["saw_shifts"]), round(sum(m["pack_loads"])), sum(m["days_paid_outside"])
     spare, up = wood["forest_can_give"] - wood["total"], F.goods["upkeep"]["additional_wood_m3"]
     brought = sum(y["brought_in_kg"].values()) / 1000
@@ -732,12 +733,12 @@ def s2(F):
         "S2-home-sven": f"A mill worker's home, with songs at the Inn in the evening. {place('Sven' + chr(39) + 's house')}",
         "S2-home-faendal": f"One person, a bow and a job at the mill. {place('Faendal' + chr(39) + 's house')}",
         "S2-new-woodland": f"The village burns and builds with {wood['total']:.0f} m³ of wood a year. One household fells it in winter, hauls it and tends the charcoal. S4 gives them the home by the south gate.",
-        "S2-new-millyard": f"They run the saw for {shifts:.0f} half days in spring. The rest of the year they hew beams and mend roofs, paths and the mill. S4 puts them near the walkway.",
+        "S2-new-millyard": f"They run the saw for {shifts:.0f} half days in spring for the village, and about {sold:.0f} more by autumn for boards to sell. In between they hew beams and mend roofs, paths and the mill. S4 puts them near the walkway.",
         "S2-new-gardens": f"They look after {F.people['garden_ha'] * 1e4:,.0f} m² of beds, salt and dry food for winter, and help with the grinding. No wheat grows here. S4 puts them beside the garden.",
         "S2-new-services": f"They make the Inn's beds, wash its linen and look after the horses: two of the village's own and one or two guests' on a usual night. S4 puts them between the Trader and the Inn.",
         "S2-work-grinding": f"At 2 kg of flour an hour, bread for the village and the Inn takes {work['grinding']:.0f} days of work a year. The saw takes {work['mill']:.0f}. The mill is the landmark, but the grindstone is the job.",
-        "S2-work-sawmill": f"Two low weirs hold the river back {mill['raise_m']} m, which turns the wheel at {mill['wheel']['speed_m_s']} m/s with {mill['wheel']['kw']} kW. The saw needs {mill['wheel']['needs_kw']}. It could run {mill['wheel']['can_saw_days']} days a year. The village doesn't have the logs for that, so it saws in spring.",
-        "S2-work-calendar": f"Spring is sawing, summer and autumn are work on Whiterun's farms, winter is felling. People spend {away:,.0f} days a year working away from home for wages. Late summer has the only days to spare.",
+        "S2-work-sawmill": f"Two low weirs hold the river back {mill['raise_m']} m, which turns the wheel at {mill['wheel']['speed_m_s']} m/s with {mill['wheel']['kw']} kW. The saw needs {mill['wheel']['needs_kw']}. It could run {mill['wheel']['can_saw_days']} days a year. The village needs about {shifts + sold:.0f} half days: {shifts:.0f} in spring for itself and the rest for boards to sell.",
+        "S2-work-calendar": f"Spring is sawing for the village, summer and autumn are work on Whiterun's farms, winter is felling. People spend {away:,.0f} days a year working away from home for wages. Late summer has the only days to spare.",
         "S2-wood-ceiling": f"The near woods can give about {wood['forest_can_give']:.0f} m³ a year without shrinking. The village uses {wood['total']:.0f}, and {wood['fires']:.0f} of that is firewood. {up:.0f} m³ goes on repairs. That leaves {spare - up:.0f} m³ to sell or build with, so more logs come in by sled from further off.",
         "S2-budget-strain": f"{brought:.0f} tonnes of food, fodder and iron cost {money['bill']:,}d a year. The Inn, the stables, the forge and wages bring in {money['bill'] + money['balance']:,}d. That's {-money['balance']:,}d short, or {-money['poor_harvest']:,}d after a poor harvest. Boards at 3½d each close the gap in a normal year. A poor harvest is more than the village can carry alone.",
         "S2-stores-winter": f"No loads come from December to March, so {loads} loads have to arrive before that. The last ones in November matter most: miss them, and the oats run out first, then the hay, then the bread.",

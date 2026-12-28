@@ -1,6 +1,6 @@
 # A mill that fits the river
 
-> **Corrected on 28 December 2026.** Codex found that our sums spent the same drop twice, on depth and on speed. They now spend it once, and Codex's own sums for the older wheel agree (241 days, ours 242). We then made the wheel wider to suit the river. Nobody has checked the wider wheel yet, or the gears.
+> **Corrected on 28 December 2026.** Codex found that our sums spent the same drop twice, on depth and on speed. They now spend it once, and Codex's own sums for the older wheel agree (241 days, ours 242). We then made the wheel wider to suit the river. Codex repeated its 296 days, power and gearing. No engineer has checked any of it.
 
 **The island splits the river, so the builders leave one arm open and turn the other into the mill's channel.** The river came first ([river.md](river.md)), and nothing natural was changed for the mill.
 
@@ -31,7 +31,7 @@ The mill stays where the game puts it, about a third of the way down the island.
 | Wheel only 2.4 m wide | 242 |
 | Wheel 4.8 m wide | 322 |
 
-It slows in the dry weeks of September and October, to about 16 days a month. Winter costs it little.
+It slows in the dry weeks of September and October, to about 16 days a month. Winter costs it little. The finished village needs about 187 half-day shifts a year, 33 for its own boards and the rest for boards to sell. While new homes go up it needs up to 270, so the saw then runs in winter too.
 
 ## Why not build the weirs higher?
 

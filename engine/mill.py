@@ -149,7 +149,7 @@ def run(city):
         weirs=[dict(arm=k, beside_wheel_m=round(river_cfg["bank"]["inside_m"] + 1.0, 1) if k == "mill" else 0, line_m=l.round(1).tolist(), long_m=v, high_m=h, open_m=o) for k, l, v, h, o in zip(("mill", "far"), g.ledges, wide, (m["mill_weir_m"], m["far_weir"]["high_m"]), (round(w["wide_m"] + 0.3, 1), m["far_weir"]["open_m"]))],
         gate=dict(floor_m=round(-float(np.median(x["tail"])), 2), water_above_floor_m=q(x["level"]), sheet_m=q(x["sheet"]), opening_m=round(w["wide_m"] + 0.3, 1)),
         raise_m=river["raise_m"], fall_m=q(x["drop"]), arm_takes_m3s=q(x["arm"]),
-        wheel=dict(at_m=river["wheel_m"], across_m=w["across_m"], wide_m=w["wide_m"], speed_m_s=round(speed, 1), turns_a_minute=round(turns, 1), gearing=round(m["saw"]["strokes_a_minute"] / turns), kw=round(kw, 1), needs_kw=m["saw"]["needs_kw"],
+        wheel=dict(at_m=(np.array(river_cfg["wheel_m"]) + ((w["wide_m"] + 0.3) / 2 - river_cfg["bank"]["inside_m"]) * np.array([river_cfg["along"][1], -river_cfg["along"][0]])).round(2).tolist(), across_m=w["across_m"], wide_m=w["wide_m"], speed_m_s=round(speed, 1), turns_a_minute=round(turns, 1), gearing=round(m["saw"]["strokes_a_minute"] / turns), kw=round(kw, 1), needs_kw=m["saw"]["needs_kw"],
                    turns_days=year(turning & ~still), can_saw_days=year(fit & ~still), ice_days=ice["usual_days"], hard_winter_ice_days=ice["hard_winter_days"], hard_winter_saw_days=year(fit & ~hard),
                    can_saw_by_month=[round(float((fit & ~still)[month == k].mean() * np.diff([0, *MONTH_ENDS])[k])) for k in range(12)]),
         bank=dict(moves_m=river["bank_moves_m"], new_water_m2=river["new_water_m2"], lowered_m3=river["lowered_m3"]),

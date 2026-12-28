@@ -11,7 +11,7 @@ C = dict(homes=["A"], builders=2, board_price_d=4, build_days_m3=5, stone_days=0
 
 def size(**k):
     books = dict(loss_d=1000, paid=500, short=0, bill_d=5000) | k.pop("books", {})
-    return dict(people=14, homes=6, workers=10, wage_d=3, maintenance_days=0, days_each=200, spare_m3=100, saw_room=500, one_shift=300, good_logs=500, log_m3=0.25, saw_days=1, guests={10: books}) | k
+    return dict(people=14, homes=6, workers=10, wage_d=3, maintenance_days=0, days_each=200, spare_m3=100, saw_room=500, logs_per_shift=1.5, own_shifts=30, good_logs=500, log_m3=0.25, saw_days=1, guests={10: books}) | k
 
 
 class Growth(unittest.TestCase):
@@ -38,7 +38,7 @@ class Growth(unittest.TestCase):
         self.assertIn("hands", growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100)["stops"])
 
     def test_a_homes_own_planks_wait_their_turn_at_the_saw(self):
-        r = size(saw_room=120, one_shift=60)
+        r = size(saw_room=120)
         sell_only = growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100)
         self.assertTrue(sell_only["ok"])
         got = growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100, plank_m3=20)

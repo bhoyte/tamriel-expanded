@@ -188,7 +188,9 @@ def work_and_wood(L):
     hung = [s for s in L.goods_y["upkeep"]["jobs"] if s["name"] == "Mill wheel, weirs and walkways"]
     yield "Does the river turn the mill wheel?", not m["problems"] and w["kw"] >= w["needs_kw"], {"kW": w["kw"], "needs kW": w["needs_kw"], "days a year": w["turns_days"], "river m3/s": m["river"]["mean_m3s"]}, "S1, S6 and S15"
     shifts = sum(L.people["stages"][L.people["now"]]["months"]["work_days"]["mill"])
-    yield "Is the wheel turning whenever the saw is needed?", all(d > 0 for d in w["can_saw_by_month"][2:5]) and w["can_saw_days"] >= shifts, {"can saw, days": w["can_saw_days"], "saw shifts": shifts}, "S9 and S10"
+    settled, busiest = g["settled"]["saw_shifts"] if g["settled"] else 1e9, max(r["saw_shifts"] for r in g["steps"])  # Its own boards, the ones it sells and new homes' planks
+    warm = sum(w["can_saw_by_month"][2:11])
+    yield "Is the wheel turning whenever the saw is needed?", all(d > 0 for d in w["can_saw_by_month"][2:5]) and warm >= settled and w["hard_winter_saw_days"] >= busiest, {"can saw, days": w["can_saw_days"], "March to November": warm, "shifts once built": settled, "of those, its own boards": shifts, "days in a hard winter": w["hard_winter_saw_days"], "shifts in the busiest building year": busiest}, "S9 and S10"
     h = L.helgen
     slope = max(w["steepest_pct"] for w in L.grading["ways"] if w["id"] == "KC-1")
     yield "Can a loaded cart get from Helgen to the Inn?", not h["problems"] and max(slope, h["steepest_pct"]) <= 12, {"road m": h["length_m"], "steepest %": h["steepest_pct"], "gate to Inn %": slope, "two horses pull kg": h["uphill_kg"]["2"], "four pull kg": h["uphill_kg"]["4"]}, "S1, S3 and S5"

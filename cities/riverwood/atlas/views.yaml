@@ -6,7 +6,7 @@ far_tree_gap_m: 7
 bridge: {crown_m: 6.7}             # Deck at the middle: 5.3 m arch, 1 m ring, 0.4 m fill (crossing.md)
 walkway_wide_m: 2
 wheel:                             # Place beside the mill from the game's wheel, size from next.yaml
-  middle_m: [10.6, 1.6]            # In S12's frame for the sawmill. Its inner side is 1.2 m nearer the pier than the game's middle
+  middle_m: [10.78, 1.63]          # In S12's frame for the sawmill. The middle of its 3.9 m channel, with 15 cm free on each side
   across_m: 5.0                    # next.yaml. Wide and low, for a lot of water with little fall
   wide_m: 3.6
   rim_low_m: -0.3                  # Just clear of the timber floor under it, which mill.json puts at the bed of the shallow water below the mill

@@ -103,7 +103,7 @@ items:
 - id: S2-new-millyard
   name: New home · Mill yard & carpentry
   job: 1 home, ~5 people — spring saw shifts, hand-hewing, board curing and upkeep
-  why: They run the saw for 33 half days in spring. The rest of the year they hew beams and mend roofs, paths and the mill. S4 puts them near the walkway.
+  why: They run the saw for 33 half days in spring for the village, and about 154 more by autumn for boards to sell. In between they hew beams and mend roofs, paths and the mill. S4 puts them near the walkway.
   basis: calculated
   sources:
   - RW-REC-071
@@ -147,8 +147,8 @@ items:
 - id: S2-work-sawmill
   name: What the village itself needs from the saw
   job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-  why: Two low weirs hold the river back 0.5 m, which turns the wheel at 2.9 m/s with 4.4 kW. The saw needs 2.24. It could run 296 days a year. The village doesn't have the logs for that, so it saws in
-    spring.
+  why: 'Two low weirs hold the river back 0.5 m, which turns the wheel at 2.9 m/s with 4.4 kW. The saw needs 2.24. It could run 296 days a year. The village needs about 187 half days: 33 in spring for itself
+    and the rest for boards to sell.'
   basis: calculated
   at_m: [632.54, -1453.96]
   sources:
@@ -163,7 +163,8 @@ items:
 - id: S2-work-calendar
   name: Zero-slack annual labour calendar
   job: Balances 5,500 worker-days/yr across 25 full-time equivalents (12 away at once)
-  why: Spring is sawing, summer and autumn are work on Whiterun's farms, winter is felling. People spend 1,399 days a year working away from home for wages. Late summer has the only days to spare.
+  why: Spring is sawing for the village, summer and autumn are work on Whiterun's farms, winter is felling. People spend 1,399 days a year working away from home for wages. Late summer has the only days
+    to spare.
   basis: calculated
   sources:
   - RW-REC-015

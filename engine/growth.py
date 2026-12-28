@@ -30,6 +30,7 @@ def books(city, cfg, spec):
     district, wood, _ = woodland.run(city, region=spec["livelihood"]["region"])
     log_m3 = woodland.saw(spec["woodland"]["saw"])["log_m3"]
     mech, route = woodland.mill(district), saved["routes"]["pack"]
+    days = json.loads((out / "data/mill.json").read_text(encoding="utf-8"))["wheel"]["can_saw_days"]  # One half-day shift on each day the river can turn the saw
     trial = deepcopy(spec)
     old, each = spec["enlargement"]["vanilla_approx_residents"], spec["enlargement"]["people_per_new_household"]
     sizes = [old + sum(r) * each for r in cfg["roles"]]
@@ -50,7 +51,7 @@ def books(city, cfg, spec):
             people=people, homes=case["enlargement"]["target_households"], workers=workers, wage_d=b["wage_d"], guests=by_guests,
             maintenance_days=sum(months[0]["tasks"]["maintenance"]), days_each=sum(months[0]["labour_days"]) / workers,
             spare_m3=local["available_m3"] - local["local_wood_m3"],
-            saw_room=local["saw_capacity_logs"] * cfg["saw_shifts_a_day"] - local["local_logs"], one_shift=local["saw_capacity_logs"] - local["local_logs"],
+            saw_room=int(days * local["logs_per_shift"]) - local["local_logs"], logs_per_shift=local["logs_per_shift"], own_shifts=local["local_logs"] / local["logs_per_shift"],
             good_logs=local["forest_capacity_logs"] - local["local_logs"], log_m3=log_m3,
             saw_days=spec["livelihood"]["calendar"]["mill_crew"] * spec["seasonal"]["operation"]["shift_hours"] / spec["provisioning"]["trade"]["hours_per_day"] / local["logs_per_shift"],
         ))
@@ -82,7 +83,7 @@ def year(row, books_, c, log, upkeep_m3, build_m3, build_days, full_homes, board
     return dict(
         ok=all(fits.values()), stops=[k for k, v in fits.items() if not v], boards=int(logs * log["export_boards"]), sled_logs=far, sled_m3=round(far * row["log_m3"], 1), near_sold_m3=round((logs - far) * log["wood_m3"], 1), sold_m3=round(logs * log["wood_m3"], 1),
         built_m3=round(build_m3, 1), upkeep_m3=round(upkeep_m3, 1), spare_m3=round(row["spare_m3"], 1), left_m3=round(row["spare_m3"] - wood, 1),
-        plank_logs=round(planks), second_shift_logs=max(0, round(logs + planks - row["one_shift"])), days_used=round(days), days_free=round(idle + books_["paid"]),
+        plank_logs=round(planks), saw_shifts=round(row["own_shifts"] + (logs + planks) / row["logs_per_shift"]), days_used=round(days), days_free=round(idle + books_["paid"]),
     )
 
 
