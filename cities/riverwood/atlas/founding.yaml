@@ -129,7 +129,7 @@ reviews:                               # Read each sheet as the first family wou
   - {sheet: S6, by: codex, read_on: 2026-12-27, seen: "639848c0", stay: true, why: "I'd dig the five channels before laying a sill. North and West spill in the harder rain, so I'd keep my stores out of their way."}
   - {sheet: S8, by: codex, read_on: 2026-12-27, seen: "3c1b30d8", stay: true, why: "Eight minutes for a pail is a long walk with a fire at the door. I'd stay for the full cask at each house and the second water draw upstream."}
   - {sheet: S12, by: codex, read_on: 2026-12-27, seen: "36c08087", stay: true, why: "The Inn can take ten paying guests without turning Embry out. His pallet is the one I counted twice."}
-  - {sheet: S14, by: codex, read_on: 2026-12-27, seen: "a9a53dfd", stay: true, why: "Five new gardens leave just 123 m² to spare. I'd stay because we can put the roots under earth in two places before the frost."}
+  - {sheet: S14, by: codex, read_on: 2026-12-27, seen: "589a2712", stay: true, why: "I can lead a loaded horse past the Inn with the hitching rail 2.4 m off the path, and the five gardens still give us 123 m² more than we need."}
   - {sheet: S15, by: codex, read_on: 2026-12-27, seen: "f8bc6653", stay: true, why: "The saw gives us a living, but the bridge brings our bread. I'd want the winter grain under lock before the first ice."}
   - {sheet: S16, by: codex, read_on: 2026-12-27, seen: "3f49b4d4", stay: true, why: "At 29 people the second shift cuts our floorboards while the first pays for grain, and I can wait sixteen years for all six roofs if the buyer keeps paying 3½d a board."}
 

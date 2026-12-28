@@ -1,6 +1,6 @@
 # Building Riverwood in 3D
 
-**Status, 27 December 2026: the gray box is built and waits for the user's look. No finished models, and nothing in Unreal or Blender, until the user has seen it and said go.** The user chose this order: a plain gray box of the whole settlement first, because modelling houses one at a time was premature. The 2D is finished: 16 [atlas sheets](atlas/README.md), 30 of 31 cross-checks agreeing. The last is S14, which Codex reads again because the gray box moved a few things off the paths. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
+**Status, 27 December 2026: the gray box is built and waits for the user's look. No finished models, and nothing in Unreal or Blender, until the user has seen it and said go.** The user chose this order: a plain gray box of the whole settlement first, because modelling houses one at a time was premature. The 2D is finished: 16 [atlas sheets](atlas/README.md), 31 of 31 cross-checks agreeing. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
 
 **How choices get made:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the calls and reports them. Where nobody can know, we choose what makes sense for the place and invite people to argue.
 
