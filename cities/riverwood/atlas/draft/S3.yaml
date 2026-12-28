@@ -613,7 +613,7 @@ items:
 - id: S3-grades-unbuilt
   name: Unavoidable grades and necks (no digging)
   job: Summarises steepest slopes and tightest unavoidable widths before any road work
-  why: "The Helgen cart road (our design, awaiting user review) winds 1,444 m from the crossroads past the Guardian Stones and round every cliff to the south gate at 3.6 m wide and never over 12%, with ten passing places (tightest bend 6.7 m, ~36 min up; RW-REC-061). Two horses pull about 180 kg uphill and four pull about 735 kg; the village hires out its own two horses as a second pair for the climb (RW-REC-062). Closed to carts Dec–Feb. The game's steep line stays as a footpath and pack shortcut."
+  why: "The Helgen cart road (our design, kept by the user) winds 1,444 m from the crossroads past the Guardian Stones and round every cliff to the south gate at 3.6 m wide and never over 12%, with ten passing places (tightest bend 6.7 m, ~36 min up; RW-REC-061). Two horses pull about 180 kg uphill and four pull about 735 kg; the village hires out its own two horses as a second pair for the climb (RW-REC-062). Closed to carts Dec–Feb. The game's steep line stays as a footpath and pack shortcut."
   basis: design
   at_m: [545.6, -1546.1]
   sources: [RW-HIST-045, RW-HIST-046, RW-HIST-047, RW-HIST-051, RW-HIST-053, RW-REC-061, RW-REC-062, pipeline/cities/riverwood/atlas/data/helgen.json]

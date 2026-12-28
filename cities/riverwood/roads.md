@@ -29,7 +29,7 @@ About 45 m of it has loose boulders in the way, up to 3.2 m tall in the game. A 
 
 ## The road from Helgen
 
-**Carts can reach Helgen (changed on 27 December 2026).** The game's own line reaches 46% on our enlarged ground, which no cart could climb. A cart road now winds down beside it.
+**Carts can reach Helgen (changed on 27 December 2026, and the user chose to keep it).** The game's own line reaches 46% on our enlarged ground, which no cart could climb. A cart road now winds down beside it.
 
 | Road | Length | Steepest | Most cut or fill | Tightest bend |
 | --- | ---: | ---: | ---: | ---: |
