@@ -29,14 +29,24 @@ The mill stays where the game puts it, about a third of the way down the island.
 
 It slows in the dry weeks of September and October, to about 21 days a month. Winter costs it little.
 
+## Why not build the weirs higher?
+
+| Choice | Usual fall | Days it can saw | River at the island's head |
+| --- | ---: | ---: | --- |
+| **Ours** | 0.5 m | 321 | 0.25 m higher |
+| Far weir 0.8 m high, 4 m left open | 0.8 m | 353 | 0.5 m higher |
+| Both arms dammed right across | 1.7 m | 359 | 1.5 m higher, still water for about 700 m upstream |
+
+Matching the real 1.5 m means closing the river to fish and boats and keeping it high all year, for about 38 more days of sawing. We keep the low weirs. If the saw turns out to need more power, the middle choice is the next step.
+
 ## What it costs
 
 A first sum: about 80 m³ of stone and earth, 20 to 25 m³ of timber and about 120 working days, most of it standing in cold water at the end of summer. Then a few days every year after high water. These are our estimates.
 
 ## Argue with us
 
-- A Norwegian museum says a sawmill needed at least four metres of fall. Ours has half a metre, and pays for it with a wide wheel and a lot of water. Would you have built it at the falls upstream instead, and carried every log and board 450 m?
+- A Norwegian museum says a sawmill needed at least four metres of fall. The lowest real one we have found, [on the Broad River in South Carolina](https://archive.org/details/reportonwaterpow1857swai), used about 1.5 m. Ours has half a metre, and pays for it with a wide wheel and a lot of water. Would you have built it at the falls upstream instead, and carried every log and board 450 m?
 - [Smeaton's own paper of 1759](https://archive.org/details/philtrans04492943) found that a simple wheel in a tight channel kept about a third of the water's power, and that a wheel in open river does worse. We use 24% after losses in the gate and bearings. Wikipedia's 20% gives 298 days.
 - We don't know what the saw really needs. We use the three horsepower that a [rebuilt sawmill in Maine](https://web.archive.org/web/20210508124557/https://www.maineforestandloggingmuseum.org/wp-content/uploads/2020/04/Leonards-Mills-Sawmill-Description-.pdf) runs on.
-- We haven't found a real sawmill laid out just like this. The weirs, the wheel and the gears are each ordinary.
+- We haven't found a real sawmill laid out like this or working on so little fall. The nearest layout is a grist-mill at Milledgeville, Georgia, with a wooden dam across to an island and 1.5 m of fall.
 - The still water above the mill weir would store floating logs, and might freeze before the open river does.
