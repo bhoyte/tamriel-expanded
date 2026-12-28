@@ -69,6 +69,7 @@ Then the forest is locked, the population test runs once, and we accept what it 
 **Lowman gives us the land, the river and the growth rate. It doesn't give us the trees on screen.** Its ponderosa pines belong to western North America.
 
 - **On screen:** Scots pine on the dry slopes and Norway spruce on the damper ground, in the game's tall, dark, crowded shape. The lore wiki puts a dense pine forest just south of Riverwood and names no real kind, so the kinds are our choice (RW-LORE-012, RW-REC-074).
+- **When we pick models, the look comes first.** The user gave us leeway on 28 December 2026, because Skyrim never says which pine. Any conifer that reads as tall, dark and crowded will do, even a ponderosa model.
 - **The game mixes continents too.** Its maple is named after the vine maple and its fern after the sword fern, both from western North America. We keep the maple, because players remember its colour.
 
 ## Would Nordic trees change the village?
