@@ -19,6 +19,7 @@ Use this workflow for **Riverwood** and every future city or game. Do **not** fo
 
 ## 1a. The Order of Work, Every Settlement
 1. **Dossier first.** Read every lore page for the place and its neighbours, then write `cities/<slug>/dossier.md`. Grade each line SAID (dialogue, in-game book), WIKI (an editor's words) or NONE (looked for, not found). Nothing is designed before it exists.
+   **Open every source.** Read the passage itself before citing it. Search results, search summaries and Perplexity answers only help you find sources. If a page won't open, mark the claim `verified: false`, say "unread" in its notes, don't build on it, and give the user the link and what you need from it. Perplexity runs on the user's key, so ask few, narrow questions.
 2. **Land and water.** Choose a real, measured place that fits the dossier. Then lock it. Don't look at what any building needs while choosing.
 3. **What people built.** Fit the mill, bridge and roads to that land. A builder can change the machine, or dig and dam at a cost in labour and timber. Nature is never reshaped to rescue a building. If nothing buildable works, tell the user.
 4. **How many people.** Population is a result of wood, food, work and trade. It is never the starting number.

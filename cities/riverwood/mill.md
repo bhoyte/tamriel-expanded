@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | Weir on the mill arm | 30 m long, 1.35 m high, timber cribs filled with stone | Holds the arm nearly level with the island's head |
 | Low weir on the far arm | 19 m long, 0.4 m high, with 9 m left open | Lifts the head a little and lets fish, boats and most of the river past |
-| Wheel | About 5 m across and 2.4 m wide | Turns about 5 times a minute under half a metre of fall |
-| Gears | About 12 to 1 | Give the saw about 60 strokes a minute |
+| Wheel | About 5 m across and 2.4 m wide | Turns about 4 times a minute under half a metre of fall, in a tight timber channel |
+| Gears | About 14 to 1 | Give the saw about 60 strokes a minute |
 
 The mill stays where the game puts it, about a third of the way down the island. The wheel is lower and wider than the game's, because a slow push needs a wide paddle.
 
@@ -19,15 +19,15 @@ The mill stays where the game puts it, about a third of the way down the island.
 
 | Case | Days a year it can saw |
 | --- | ---: |
-| **Our case** | **298** |
-| Hard winter, one in ten | 279 |
-| River falls 1.5 m a kilometre | 245 |
-| River falls 3 m a kilometre | 331 |
-| 30% less water | 236 |
-| Saw needs half as much power again | 220 |
-| No weir on the far arm | 138 |
+| **Our case** | **321** |
+| Hard winter, one in ten | 301 |
+| River falls 1.5 m a kilometre | 289 |
+| River falls 3 m a kilometre | 343 |
+| 30% less water | 267 |
+| Saw needs half as much power again | 260 |
+| No weir on the far arm | 170 |
 
-It slows in the dry weeks of September and October, to about 16 days a month. Winter costs it little.
+It slows in the dry weeks of September and October, to about 21 days a month. Winter costs it little.
 
 ## What it costs
 
@@ -36,6 +36,7 @@ A first sum: about 80 m³ of stone and earth, 20 to 25 m³ of timber and about 1
 ## Argue with us
 
 - A Norwegian museum says a sawmill needed at least four metres of fall. Ours has half a metre, and pays for it with a wide wheel and a lot of water. Would you have built it at the falls upstream instead, and carried every log and board 450 m?
-- Smeaton measured about 20% from simple wheels like this one, and we use his figure.
+- [Smeaton's own paper of 1759](https://archive.org/details/philtrans04492943) found that a simple wheel in a tight channel kept about a third of the water's power, and that a wheel in open river does worse. We use 24% after losses in the gate and bearings. Wikipedia's 20% gives 298 days.
+- We don't know what the saw really needs. We use the three horsepower that a [rebuilt sawmill in Maine](https://web.archive.org/web/20210508124557/https://www.maineforestandloggingmuseum.org/wp-content/uploads/2020/04/Leonards-Mills-Sawmill-Description-.pdf) runs on.
 - We haven't found a real sawmill laid out just like this. The weirs, the wheel and the gears are each ordinary.
 - The still water above the mill weir would store floating logs, and might freeze before the open river does.
