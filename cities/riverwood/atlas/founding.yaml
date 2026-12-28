@@ -203,7 +203,7 @@ enlarged:
     ours: {length_m: 84, arch_m: 18, roadway_m: 4.5}   # crossing.md
     match: [length_m, arch_m, roadway_m]
     places:
-      - {name: "Stirling Old Bridge, Scotland", length_m: 82, arch_m: 17.1, roadway_m: 4.5, sources: [RW-HIST-117]}
+      - {name: "Stirling Old Bridge, Scotland", length_m: 73.5, arch_m: 17.1, roadway_m: 4.0, sources: [RW-HIST-117]}
     differs: "A town and a main road paid for bridges like that. So the Hold or the Empire built ours, not the village (RW-REC-063)."
   - id: house_gaps
     what: Gaps between a home and its nearest neighbour
