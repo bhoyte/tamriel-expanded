@@ -18,12 +18,12 @@ buildings: &id002
   size_m: &id004 [21.8, 18.6]
   roof_deg: 45
   materials: Fieldstone plinth, dark upright planks, heavy posts, 45° reed/straw thatch
-  users: Orgnar & Delphine (2 residents) plus up to 10 seasonal guests/day
+  users: Orgnar & Delphine (2 residents) plus about 3 guests a night in season, with beds for 10
   facing: Northwest toward the bridge/street fork (1° off the game road)
   plan_type: inn
   keeps_clear: KC-1 street spine and KC-2 bridge ramp turnout at P5 (8.3 m clear)
   dont_know: Exact thatch replacement source (lake reeds vs bought straw) and tree-shaded sun.
-  role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guests/d in season)
+  role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
 - &id021
   id: Riverwood Trader
   label: Riverwood Trader
@@ -313,7 +313,7 @@ buildings: &id002
   plan_type: barn
   keeps_clear: 121.5 m from Forge hearth (extreme fire load — 51.7 m³ dry hay)
   dont_know: Ventilation balance against blowing winter snow on the east bench.
-  role: High-loft dry hay barn holding 51.7 m³ peak loose hay (36.0 m² vs S2 trial 30 m²)
+  role: High-loft dry hay barn with room for 51.7 m³ of loose hay, though a usual winter needs about 38 (36.0 m²)
 - id: ST-boards
   label: Island Board Drying Shed
   kind: store
@@ -388,7 +388,7 @@ buildings: &id002
   size_m: [9.5, 7.0]
   roof_deg: 0
   materials: Compacted river-cobble/gravel apron, low timber hitching rails
-  users: Outside pack carriers (8-animal strings, 91 loads/yr Apr–Nov) & Trader porters
+  users: Outside pack carriers (8-animal strings, 63 loads/yr Apr–Nov) & Trader porters
   facing: Across KC-1 from Riverwood Trader (goods carried ~26 m across street; Trader has no rear door)
   plan_type: yard_pack
   keeps_clear: 0.6 m fall (<20% slope); >20 m clear room; stays clear of KC-1, KC-3 & T4
@@ -698,7 +698,7 @@ items:
 - id: S4-inn
   shows: Sleeping Giant Inn
   name: Sleeping Giant Inn
-  job: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guests/d in season)
+  job: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
   why: 'Stays on its game footprint (21.8×18.6 m, 5.3 m flood margin, 0.2 h midwinter sun, 0 dark d/yr at 45° N).
     Pulling it toward the street moves it 0.0 m because its door is already 4.8 m from KC-1 (closer than 9.3 m in
     game). Water trips: post-infill 5.9 min to marker; empty bench 5.9 min marker / 3.0 min near bank / 9.1 min upstream.
@@ -910,7 +910,7 @@ items:
 - id: S4-ST-hay-barn
   shows: ST-hay-barn
   name: Dry Hay & Fodder Barn
-  job: High-loft dry hay barn holding 51.7 m³ peak loose hay (36.0 m² vs S2 trial 30 m²)
+  job: High-loft dry hay barn with room for 51.7 m³ of loose hay, though a usual winter needs about 38 (36.0 m²)
   why: At H23 (6.7 m elev, dry past +4 m), the hay barn door opens north toward WK-stables — 17 m wall-to-wall and
     35 m by footpath (57 m from stables to YD-manure). Far eastern placement keeps dry hay 121.5 m from Forge sparks.
   basis: design
@@ -1265,12 +1265,12 @@ options:
       size_m: *id004
       roof_deg: 45
       materials: Fieldstone plinth, dark upright planks, heavy posts, 45° reed/straw thatch
-      users: Orgnar & Delphine (2 residents) plus up to 10 seasonal guests/day
+      users: Orgnar & Delphine (2 residents) plus about 3 guests a night in season, with beds for 10
       facing: Northwest toward the bridge/street fork (1° off the game road)
       plan_type: inn
       keeps_clear: KC-1 street spine and KC-2 bridge ramp turnout at P5 (8.3 m clear)
       dont_know: Exact thatch replacement source (lake reeds vs bought straw) and tree-shaded sun.
-      role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guests/d in season)
+      role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
       note: Pulled 0.0 m (clear only 0.0 m; touches KC-1, KC-2)
     - id: Riverwood Trader
       label: Riverwood Trader
@@ -1425,7 +1425,7 @@ storage_ledger:
   placed: ST-boards (22.8 m², island H9, 0 dark d, door east to Sawmill)
   target_id: ST-boards
   flood: dry past +4 m
-- what: Dry hay (51.7 m³)
+- what: Dry hay (room for 51.7 m³, about 38 needed)
   need: 30 m²
   placed: ST-hay-barn (36.0 m², 121.5 m from forge, 17 m wall / 35 m walk from stables)
   target_id: ST-hay-barn

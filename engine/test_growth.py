@@ -50,6 +50,15 @@ class Growth(unittest.TestCase):
         r = size(good_logs=100)
         self.assertIn("good_logs", growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100, plank_m3=20)["stops"])
 
+    def test_sled_logs_fill_the_gap_but_cost_days_and_run_out(self):
+        r = size(good_logs=5)
+        near = growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100)
+        self.assertIn("good_logs", near["stops"])
+        got = growth.year(r, r["guests"][10], C | dict(sled=dict(logs=150, load=4, crew=2, trim_days=0)), LOG, 10, 20, 100, 6, 100)
+        self.assertTrue(got["ok"])
+        self.assertGreater(got["days_used"], near["days_used"])
+        self.assertIn("good_logs", growth.year(r, r["guests"][10], C | dict(sled=dict(logs=1, load=4, crew=2, trim_days=0)), LOG, 10, 20, 100, 6, 100)["stops"])
+
     def test_a_full_village_that_cannot_pay_is_a_problem(self):
         rows = [size(), size(people=19, spare_m3=11)]
         _, settled, problems = growth.plan(rows, C, LOG, 10, {"A": 40}, 0, 100)

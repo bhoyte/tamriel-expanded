@@ -87,7 +87,7 @@ items:
     game_ref: "000A1FF8"
     at_m: [636.99, -1449.55]
     sources: ["RW-GAME-006", "RW-GAME-017"]
-    next: Turns in the river on every ice-free day (about 274 d/yr, 3.7 kW at 2.8 m/s)
+    next: Turns in the river about 359 days a year (3.7 kW at 2.8 m/s). Hard frost stops it for about 6
 
   - id: S1-lm-hearth
     name: Forge hearth
@@ -231,7 +231,7 @@ items:
     basis: calculated
     at_m: [665.0, -1458.0]
     sources: ["cities/riverwood/atlas/landfacts.md", "pipeline/cities/riverwood/atlas/data/facts.json", "cities/riverwood/water.md"]
-    next: S4 keeps permanent floors and dry island access above the agreed flood margin; ice/log jams stay open below
+    next: S4 keeps permanent floors and dry island access above the agreed flood margin; log jams stay open below
 
   - id: S1-southern-views
     name: Bare-ground southern arrival sightlines
@@ -290,7 +290,7 @@ items:
 
   # --- SETTLED CALLS (decided for Riverwood; invite viewers to argue) ---
   - id: S1-open-flood
-    name: Floods, ice jams and low workshops
+    name: Floods, log jams and low workshops
     job: Sets dry home levels above +4 m while accepting occasional wet workshops below
     why: Homes stand above +4 m, clear of storm peaks and jam surges. The forge and mill sit lower and get wet in a bad year — the price of working right beside the water. The low paths to the water go under from +1 m, so people use a higher spot until it drops.
     basis: design
@@ -300,12 +300,12 @@ items:
 
   - id: S1-open-freeze
     name: River freeze, bank shelves and winter snow
-    job: Fixes winter ice shelves (18 Dec to 15 Mar), open centre current and 25 cm trodden snow
-    why: Ice shelves form along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so no wall is needed for winter. Snow lies about 25 cm deep and gets trodden, not cleared (RW-REC-054).
+    job: Keeps the river open all winter, with 25 cm of trodden snow
+    why: The big lake just upstream keeps the river open all winter, as real lakes in Maine and New Hampshire do (RW-HIST-111). Thin ice rims only the stillest banks. The hardest frost stops the mill for about 6 days in an ordinary winter and 29 in a hard one. Snow lies about 25 cm deep and gets trodden, not cleared (RW-REC-054).
     basis: design
     at_m: [650.0, -1440.0]
-    sources: ["RW-REC-054"]
-    next: S2, S3 and S5 use the same open-middle winter rule and trodden snow paths
+    sources: ["RW-REC-054", "RW-HIST-111"]
+    next: S2, S3 and S5 use the same open river and trodden snow paths
 
   - id: S1-open-wind-rockfall
     name: Rockfall pace, kept wood and valley wind
@@ -345,7 +345,7 @@ arrival_beats:
   - beat: 4
     title: Mill arm & Alvor's forge glow
     ref: "00018FE2"
-    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, natural rock ledge, 1.6 m timber gap and turning waterwheel — running on every ice-free day, about 274 a year — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
+    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, natural rock ledge, 1.6 m timber gap and turning waterwheel — running about 359 days a year — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
     note: "Immediate sensory hook: moving water, split timber, ringing iron and warm hearth light."
   - beat: 5
     title: Sleeping Giant & Trader crossroad
@@ -363,6 +363,6 @@ asks_for_s2:
   - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
   - "Use the 1,050 km² river catchment sized from the 53 m middle width (24 m³/s avg, 70 m³/s spring; RW-REC-058) for mill flow and flooding, keeping firewood, labour, garden food and money budgets strictly on the local valley."
   - "Confirm drinking-water strategy: keep untreated bucket-carry from the island bucket spot [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
-  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with bank ice only (18 Dec–15 Mar, fast middle stays open; RW-REC-054) to lock the sawmill calendar and firewood demand."
+  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with a river that stays open all winter (RW-REC-054) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
-  - "Confirm that homes stand above +4 m while the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) take the wet in a bad spring (bank ice only, RW-REC-054), and how coal/quench/smoke safety changes the forge footprint."
+  - "Confirm that homes stand above +4 m while the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) take the wet in a bad spring (open river, RW-REC-054), and how coal/quench/smoke safety changes the forge footprint."

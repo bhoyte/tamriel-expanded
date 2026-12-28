@@ -91,7 +91,7 @@ shots:
     teaches: "A line of rock holds the river back by half a metre. All its force goes through one narrow gap, and that turns the wheel."
     differs: "The game's mill, wheel and falls, on a river 2.75 times wider. The rock ledge across it is ours. It gives the wheel the fast water it needs."
     caption: "This is why anyone stopped here."
-    notice: ["The wheel turns on every day without ice, about 274 a year", "Water passes the paddles at 2.8 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
+    notice: ["The wheel turns about 359 days a year", "Water passes the paddles at 2.8 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
     search: {window_m: [630, 690, -1500, -1440], tries: 80}
   - id: S06
     shot: RW_S06_BridgeAndTrade
@@ -121,7 +121,7 @@ shots:
     seasons: [winter]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
     teaches: "Winter is a store problem. What was cut, stacked and dried by autumn has to last."
-    differs: "The game has no seasons. We give the village a real winter, with 25 cm of snow, ice along the banks and open water down the middle."
+    differs: "The game has no seasons. We give the village a real winter, with 25 cm of snow, a thin rim of ice on the stillest banks and open water everywhere else."
     caption: "What they stored has to last."
     notice: ["Main paths trodden, the rest left white", "About 90 hours of work to clear one deep snowfall", "Smoke from every home"]
     upright_subjects: ["Riverwood Trader"]

@@ -3,7 +3,7 @@
 Run: python -m engine.bounds riverwood        (a few seconds, after engine.infill)
 
 Finds the shortest line that would really shut the village off from outside, for carts, walkers and anyone
-who will scramble, with the river open and frozen. Then tests the game's three gate lines on their own.
+who will scramble, with the river too high to wade and low enough to wade. Then tests the game's three gate lines on their own.
 Writes bounds.json beside the atlas data. It does not say that anything should be closed.
 """
 
@@ -122,7 +122,7 @@ def run(city):
     slope = np.where(g.deck, 0, g.slope)
 
     shut = []
-    for river in ("open", "frozen"):
+    for river in ("open", "waded"):
         for who, steep in cfg["steepest_pct"].items():
             stopped = g.rock if who in cfg["rocks_stop"] else np.zeros(shape, bool)
             ok = ~stopped & (slope <= steep) & (g.deck | ~g.wet if river == "open" else True)

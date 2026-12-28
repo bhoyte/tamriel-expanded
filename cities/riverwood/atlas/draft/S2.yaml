@@ -16,7 +16,7 @@ items:
   - id: S2-home-inn
     name: Sleeping Giant Inn
     job: 2 residents (0 children) — meals, beds, trade and visiting horse stabling anchor
-    why: Anchors the village fork at the main road; busiest cash earner (~2,690 guest-days and ~1,345 visiting horse-days/yr, 5,380d inn + 2,690d stable receipts at 2d each). S1 land facts — 5.3 m flood margin (highest dry commercial spot), 0.2 h midwinter sun (0 dark d/yr at 45° N)
+    why: Anchors the village fork at the main road; ten guest beds, though few travellers come (RW-LORE-011). About 3 guests a night in season and 1 in winter pay 1,710d a year, and their horses 855d. S1 land facts — 5.3 m flood margin (highest dry commercial spot), 0.2 h midwinter sun (0 dark d/yr at 45° N)
     basis: game
     game_ref: "0002D763"
     at_m: [783.02, -1460.24]
@@ -101,7 +101,7 @@ items:
   - id: S2-new-stabling
     name: New home · Cart repair & stabling
     job: 1 home, ~5 people — resident & visiting horses, pack-string unloading and hay barn
-    why: Tends 2 resident horses, up to 5 visiting horses/day in season, 91 inbound pack loads (8-animal strings, Apr–Nov), harnesses, carts and the 51.7 m³ dry hay store. NOT placed on map — S4 places it
+    why: Tends 2 resident horses, 1 or 2 visiting horses on a usual night with room for 5, 63 inbound pack loads (8-animal strings, Apr–Nov), harnesses, carts and a dry hay store that needs about 38 m³ and holds 51.7. NOT placed on map — S4 places it
     basis: calculated
     sources: ["RW-REC-039", "RW-HIST-033", "RW-HIST-041", "pipeline/cities/riverwood/atlas/data/people.json"]
     next: S3 designs pack-string turning/tie-up flow; S4 places stables clear of drinking water and forge sparks
@@ -117,7 +117,7 @@ items:
   - id: S2-new-services
     name: New home · Inn, trade & services
     job: 1 home, ~5 people — inn hearth/beds, guest laundry, bucket water haul and outside work
-    why: Supports 10 guests/day in season (2 in winter), carries daily drinking water (~880 L residents + 200 L guests) and contributes outside farm/craft days. NOT placed on map — S4 places it
+    why: Looks after about 3 guests a night in season and 1 in winter, with beds for 10 on a busy night. Carries daily drinking water (~880 L residents + 60 L guests, 200 L when full) and contributes outside farm/craft days. NOT placed on map — S4 places it
     basis: calculated
     sources: ["RW-REC-039", "RW-HIST-037", "RW-HIST-038", "pipeline/cities/riverwood/atlas/data/people.json"]
     next: S4 sites this household close to the inn, trader and main water walk
@@ -134,7 +134,7 @@ items:
   - id: S2-work-sawmill
     name: What the village itself needs from the saw
     job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-    why: "A natural rock ledge across both arms holds the river back 0.5 m and sends a fifth through a 1.6 m timber gap beside the wheel (2.8 m/s, 3.7 kW vs 2.24 kW needed; RW-REC-059). The wheel can turn on every ice-free day (~274 d/yr). The village cuts its own boards in spring, then soldiers' boards when there are logs to spare — logs are the limit, not water (no income counted). S1 facts: sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), lowest ground 1.7 m above pool."
+    why: "A natural rock ledge across both arms holds the river back 0.5 m and sends a fifth through a 1.6 m timber gap beside the wheel (2.8 m/s, 3.7 kW vs 2.24 kW needed; RW-REC-059). The wheel turns about 359 days a year and stops only for the hardest frost. The village cuts its own boards in spring, then soldiers' boards when there are logs to spare — logs are the limit, not water (no income counted). S1 facts: sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), lowest ground 1.7 m above pool."
     basis: calculated
     at_m: [632.54, -1453.96]
     sources: ["RW-HIST-019", "RW-HIST-025", "RW-HIST-026", "RW-REC-010", "RW-REC-059", "cities/riverwood/woodland.md", "cities/riverwood/atlas/landfacts.md"]
@@ -159,7 +159,7 @@ items:
   - id: S2-budget-strain
     name: Annual cash deficit (our calculation)
     job: Measures whether Riverwood can buy its imported food, fodder and iron with zero patron or invented surplus
-    why: Our calculation (RW-REC-037, not in-game text) — 43.60 t of inbound goods costs 15,906d. Inn (5,380d), stabling (2,690d at 2d), forge (274d) and outside wages (5,153d) still fall short by 2,410d in an ordinary year, and 7,108d in a poor harvest. Only 4d horse feed+stabling brings 44 narrowly above zero (+280d), still failing badly in a poor crop. S9 later counted upkeep as well, which makes the ordinary gap 2,471d
+    why: Our calculation (RW-REC-037, not in-game text) — 29.65 t of inbound goods costs 12,480d. The quiet Inn (1,710d), stabling (855d at 2d), forge (274d) and outside wages (5,687d) fall short by 3,954d in an ordinary year, and 7,541d in a poor harvest. The mill's boards close the ordinary gap at 3½d each (RW-REC-047)
     basis: calculated
     sources: ["RW-REC-037", "RW-HIST-028", "RW-HIST-030", "RW-HIST-031", "RW-HIST-032", "RW-HIST-041", "cities/riverwood/budget.md"]
     next: S4 & Episode 1 frame the strain visually through objects and stores — never crowds or wealthy trim
@@ -167,14 +167,14 @@ items:
   - id: S2-stores-winter
     name: Inbound pack batches and winter stores
     job: Buffers a 120-day winter freight closure (Dec–Mar) plus 30-day reserve from seven Apr–Nov pack batches
-    why: 91 pack loads (8-animal string, 0 Dec–Mar) must fill 8.6 m³ raised wheat, 51.7 m³ dry hay, 2,992 kg oats, 2,585 kg cool/dry goods and 7.9 m³ charcoal. Missing the last November batch empties oats on 26 Dec, hay on 25 Jan, and human grain on 3–4 Mar
+    why: 63 pack loads (8-animal string, 0 Dec–Mar) must fill 8.2 m³ raised wheat, 38 m³ dry hay, 1,798 kg oats, 2,386 kg cool/dry goods and 7.9 m³ charcoal. Missing the last November batch empties oats on 26 Dec, hay on 25 Jan, and human grain on 3–4 Mar
     basis: calculated
     sources: ["RW-REC-012", "RW-HIST-023", "RW-HIST-033", "RW-HIST-035", "cities/riverwood/food.md", "cities/riverwood/livelihood.md"]
     next: S3 maps pack-string arrival and unloading bottlenecks; S4 keeps granary dry, cellar cold, hay apart from fire
 
   - id: S2-water-carrying
     name: Daily hand-carried water load
-    job: Supplies 880 L/d plus 200 L/d for seasonal inn guests from the mill arm
+    job: Supplies 880 L/d plus about 60 L/d for Inn guests, or 200 L when every bed is taken, from the mill arm
     why: The island bucket spot [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
     basis: calculated
     at_m: [667.5, -1381.2]
@@ -209,7 +209,7 @@ items:
   - id: S2-open-ordinary-sales
     name: Lumber sales before the war
     job: "Sets our call: sell boards and build homes at the same time, while the village is small"
-    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 16 years (RW-REC-047). That needs a buyer who pays about 3½d a board (RW-REC-038). The yearly books still count no sale.
+    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 11 years (RW-REC-047). That needs a buyer who pays about 3½d a board, and up to 134 logs a year brought down by sled in winter from beyond the near woods. The yearly books on this sheet count no sale.
     basis: design
     sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-038", "RW-REC-040"]
     question: Sell the boards to the soldiers, or build homes with them?
@@ -278,7 +278,7 @@ unknowns:
   - title: "Sell boards to the soldiers, or build homes?"
     item: S2-open-ordinary-sales
     sure: likely
-    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 16 years. The yearly books still count no sale."
+    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 11 years. The yearly books on this sheet count no sale."
     limit: "Castle prices swing from almost nothing to the full {loss}d gap."
     ask: "Sell the boards to the soldiers, or build homes with them?"
 
@@ -313,7 +313,7 @@ job_needs:
     water: "Dry-only storage; roof drip cleared"
     sun_s1: "0 h midwinter (25 dark d/yr at 45° N) — cool shade aids cellar"
     flood_s1: "3.4 m margin — dry to +3 m, wet at +4 m"
-    access: "8-animal pack-string unloading apron (91 loads Apr–Nov)"
+    access: "8-animal pack-string unloading apron (63 loads Apr–Nov)"
     hazard: "Rodents, dampness, spoilage — raise grain floor off earth"
     open_flag: false
   - job: Household firewood stacks
@@ -341,7 +341,7 @@ job_needs:
     hazard: "Light compost smell; stone dust on porch floors"
     open_flag: false
   - job: Hay & fodder barn
-    space: "Trial: {hay} m² for 51.7 m³ of hay"
+    space: "Trial: {hay} m² for about 38 m³ of hay"
     water: "Bone-dry roof & raised slats; no flood splash"
     sun_s1: "Ventilated breezy edge beats damp shadow"
     flood_s1: "Dry above +3 m / +4 m margin"
@@ -357,7 +357,7 @@ neighbours:
     - pair: "Sleeping Giant Inn ↔ Stables & road fork"
       why: "Travellers pay 2d bed + 2d horse-day; easy sightline from the bridge fork pulls riders off the road."
     - pair: "Riverwood Trader ↔ Pack apron ↔ Raised granary/cellar"
-      why: "Unloading 91 pack loads (8-animal strings) straight into dry/cold stores saves double handling."
+      why: "Unloading 63 pack loads (8-animal strings) straight into dry/cold stores saves double handling."
     - pair: "Stables ↔ Hay & oat barn"
       why: "Daily fodder carries (~25.3 t/yr) stay short and dry without crossing the muddy main street."
     - pair: "Homes ↔ Kitchen gardens & porch querns"
@@ -419,7 +419,7 @@ strain_cues:
   - num: 4
     title: "Half-empty winter stables & stacked hay loft"
     shot: "Cold morning light cutting across empty tie-stalls beside a towering compressed hay bay."
-    why: "The village holds space for 5 visiting horses/day in season, yet only 1 in winter — every empty stall means lost 2d–4d coin."
+    why: "The village has room for 5 visiting horses, but on most nights only 1 or 2 come. The Inn is a quiet place, as its keeper says."
     metric_key: stable_note
   - num: 5
     title: "Worn hand-querns beside every porch"
@@ -434,8 +434,8 @@ strain_cues:
 
 # Final handoff panel: what the people and work ask of Sheet S3 (Movement)
 asks_for_s3:
-  - "Trace an 8-animal pack string (91 loads, Apr–Nov) from the valley yard in the north, over the stone bridge, to the Trader unloading apron without blocking the street or horse tie-ups."
-  - "Solve daily bucket-water trips (880 L residents + 200 L seasonal guests) from the island bucket spot [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
+  - "Trace an 8-animal pack string (63 loads, Apr–Nov) from the valley yard in the north, over the stone bridge, to the Trader unloading apron without blocking the street or horse tie-ups."
+  - "Solve daily bucket-water trips (880 L residents + 60 L for guests, 200 L when the Inn is full) from the island bucket spot [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
   - "Map raw sawlogs (58 per year) from the 85.44 ha working woods onto the river island, and finished dry boards off the island without conflicting with +2 m flood access."
   - "Separate noisy/muddy heavy routes (charcoal haul, manure barrows, hay drops to the 51.7 m³ barn) from clean guest arrival paths to the Sleeping Giant Inn."
   - "Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time (1,668 paid outside days/yr in S2; 1,648 after S9's fence and hay upkeep; 12 away at once) across the bridge and southwest exit."

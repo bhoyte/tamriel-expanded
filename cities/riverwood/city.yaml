@@ -609,6 +609,7 @@ livelihood:
     harvest_horse_days_m3: 0.20
     winter_wood_pct: [25, 22, 20, 0, 0, 0, 0, 0, 0, 0, 8, 25]
     mill_crew: 2
+    saw_from: "03-16"                    # Sawing waits until the winter's logs are in. They come down on the snow until about mid-March
     kiln_and_hewing_days: [10, 10, 15, 18, 16, 10, 5, 3, 3, 10, 10, 10]
     garden_preserving_days: [0, 0, 4, 12, 16, 11, 10, 12, 20, 12, 3, 0]
     works_days: [7, 7, 14, 26, 37, 34, 31, 21, 18, 24, 19, 12]
@@ -763,7 +764,7 @@ seasonal:
   operation:
     race: north
     smoothing_days: 14
-    ice_last_day: "03-15"
+    ice_last_day: "03-15"               # The old small-stream case only. The river's own winter is hinterland.ice
     ice_first_day: "12-18"
     high_flow_quantile: 0.95
     hands_off_lps: 10
@@ -852,6 +853,7 @@ hinterland:
   section_m2: 60                       # Both arms at the island. The enlarged map gives 166 m2 because it also made the bed 2.75 times deeper. We keep the game's own depth
   sill_width_m: 77                     # Upper fall, which holds the lake and upper pool
   village_sill_width_m: 74             # Lower fall, which holds the village pool
+  ice: {from_day: 20, usual_days: 6, hard_winter_days: 29}   # Days hard frost stops the mill, from about 20 January. Rivers just below big lakes hardly freeze (RW-HIST-111). Hard means one winter in ten. Every sheet reads this
   game_clock: 20                       # Skyrim.esm TimeScale
   width_curve: {coefficient: 7.67, exponent: 0.52, standard_error: [-0.275, 0.379]}   # Dudley 2004, table 6, feet and square miles
   journeys:                            # An Explorer's Guide to Skyrim. Hours and winding are our reading of its words

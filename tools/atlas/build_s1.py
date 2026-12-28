@@ -275,7 +275,7 @@ def build() -> None:
                 f"Upper ({land['water']['falls'][0]['drop_m']:.1f} m drop) and Middle ({land['water']['falls'][1]['drop_m']:.1f} m drop) weirs feed the 0.0 m pool; Lower drops {land['water']['falls'][2]['drop_m']:.1f} m. "
                 f"The bucket spot sits at [667.5, -1381.2] (trough pour [746.7, -1543.7]). "
                 f"Flood levels: +1 m touches none; +2 m reaches Sawmill ({saw_margin} m) & Alvor's ({alv_margin} m). Storm peaks: {pk0:.2f}–{pk25:.2f} m (10%: {pk10:.2f} m). "
-                "Ice/log jams & freeze dates stay OPEN."
+                "Log jams stay OPEN."
             ),
             "items": ["S1-river-catchment", "S1-three-falls", "S1-drinking-water", "S1-flood-levels", "S1-open-flood", "S1-open-freeze"],
         },
@@ -923,7 +923,7 @@ const SEASON_NOTES = {
   autumn: 'Baseline survey: 0.0 m village pool. Warm-tier valley floor (Survival Mode).',
   spring: 'Spring high water (+0.4–0.9 m daily avg; +0.86–2.23 m storm peaks). Homes stand above +4 m; forge and mill sit lower.',
   summer: 'Dry summer: thin water sheet over rock lips (4–6 cm upper lip per river.md). Rock shows through.',
-  winter: 'Winter: bank ice only (18 Dec–15 Mar, fast middle stays open; RW-REC-054). Snow lies ~25 cm deep, trodden.',
+  winter: 'Winter: the river stays open below the big lake (RW-REC-054). Snow lies ~25 cm deep, trodden.',
 };
 function setSeason(s) {
   document.querySelectorAll('#seasonSeg button').forEach(b => b.classList.toggle('active', b.dataset.s === s));

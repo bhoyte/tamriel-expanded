@@ -1,5 +1,7 @@
 # What keeps fifty people in Riverwood?
 
+> **Changed on 28 December 2026.** This study fills ten beds a night, and the innkeeper says few travellers come. The village now counts three guests a night in season and one in winter. It falls 3,954d short before any lumber, and about 1,400 boards at 3½d close the gap ([growth settings](atlas/growth.yaml), [sheet books](atlas/goods.yaml)). The busy inn below stays as a comparison.
+
 **Riverwood is designed for 44 residents in 12 homes. 54 is a comparison.** Both can cut their own timber. The problem is paying for food and fodder hauled up the hill. Even the most promising arrangement depends on a steady stream of riders. None pays for a poor harvest.
 
 ## One year at the busy inn

@@ -1,6 +1,6 @@
 # Can Riverwood sell lumber?
 
-> **Changed on 27 December 2026.** The village no longer needs the 603 m mill channel. Its yearly wood allowance now renews the walkways and keeps the wheel and its gap. The totals stay the same. The saw can run on every ice-free day, so logs limit it, not water.
+> **Changed on 27 December 2026.** The village no longer needs the 603 m mill channel. Its yearly wood allowance now renews the walkways and keeps the wheel and its gap. The totals stay the same. Frost stops the saw for only about 6 days in an ordinary winter, so logs limit it, not water.
 
 **In the 44-person trial, winter fuel and local orders take 264.5 m³ a year. At 54 they take 303.0 m³.** The working forest after pack access could deliver 310.5 m³. The upper case depends on nearly every hectare performing as assumed. The [village budget](budget.md) books no exports.
 

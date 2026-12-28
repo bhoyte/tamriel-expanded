@@ -35,7 +35,7 @@ class WoodlandTests(unittest.TestCase):
 
         dates = [dt.date(2019, 1, 1) + dt.timedelta(days=i) for i in range(365)]
         q = np.arange(1, 366, dtype=float)
-        ref = dict(days=365, mean_m3s=183, mill_working_days=272 * 365.25 / 365)
+        ref = dict(days=365, mean_m3s=183, mill_working_days=340 * 365.25 / 365)
         basin = dict(
             trials={"colder, Krycklan c6": ref}, needed_basin_km2=1, lake_km2=1
         )

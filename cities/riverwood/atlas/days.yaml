@@ -1,18 +1,19 @@
 sheet: S10
 title: A day and a year
-case: The same 44-person busy inn and pack year as S9. Early Riverwood with the original inn staff.
+case: The same 44 residents and valley pack year as S9. Three guests in season, one in winter. Early Riverwood with
+  the original inn staff.
 evidence:
   roster:
   - RW-LORE-002
   - RW-GAME-019
   - people.json and S4
-  routine_check: Local Skyrim.esm. Read the fourteen town faction members and all 91 linked daily package entries in
-    priority order. Compared time windows and noted conditions. No quest progression, pathfinding or game simulation
+  routine_check: Local Skyrim.esm. Read the fourteen town faction members and all 91 linked daily package entries
+    in priority order. Compared time windows and noted conditions. No quest progression, pathfinding or game simulation
     assumed.
-  economy: goods.yaml calendar, 25 worker equivalents. Annual work is an allocation of the existing case, including maintenance.
-    Never add these examples on top of S9.
-  basis: Named routines summarize the game. Family ages, labour pooling, timing of chores, outside crews, seasonal traces
-    and room use are ours. No visible people.
+  economy: goods.yaml calendar, 25 worker equivalents. Annual work is an allocation of the existing case, including
+    maintenance. Never add these examples on top of S9.
+  basis: Named routines summarize the game. Family ages, labour pooling, timing of chores, outside crews, seasonal
+    traces and room use are ours. No visible people.
 population:
   total: 44
   homes: 12
@@ -24,48 +25,49 @@ population:
     labourer is inferred. His evening trace is an extra cup at the inn.
 named_routines:
   Orgnar: Inn duty has no fixed clock. A watch at the counter does not mean round-the-clock labour.
-  Delphine: Before later quest changes, service can run from 06 to midnight, with meals at 06 and 18 and sleep from midnight.
-    Later travel is excluded.
+  Delphine: Before later quest changes, service can run from 06 to midnight, with meals at 06 and 18 and sleep from
+    midnight. Later travel is excluded.
   Lucan Valerius: Breakfast at 06, trade window 07 to 20. The evening inn visit depends on conditions.
   Camilla Valerius: Breakfast 07, shop 08 to 18, inn 18 to 22, village walk 22 to midnight.
   Alvor: Forge window 08 to 20, family supper at 20, tavern from 21 to 23. Quest activity can replace work.
-  Sigrid: Garden and forge visits alternate from 08 through 11 with sweeping and garden work in the same period. Supper
-    at 20.
+  Sigrid: Garden and forge visits alternate from 08 through 11 with sweeping and garden work in the same period.
+    Supper at 20.
   Dorthe: Conditional daytime play, forge help 16 to 19 and supper at 20. No heavy labour assigned.
-  Gerdur: Mill work window 07 to 19 interrupted by short morning and afternoon returns, lunch at noon, evening meal at
-    19. The forge visit is conditional.
-  Hod: Yard 08 to 19, then inn until 22. Loading and sawing have conditions. Time near the wheel does not establish production.
+  Gerdur: Mill work window 07 to 19 interrupted by short morning and afternoon returns, lunch at noon, evening meal
+    at 19. The forge visit is conditional.
+  Hod: Yard 08 to 19, then inn until 22. Loading and sawing have conditions. Time near the wheel does not establish
+    production.
   Frodnar: Play window 07 to 19 and a noon meal marker. These overlap. No work credit.
-  Hilde: Outdoor routines compete over 08 to 20. An evening meal and sleep from 22 appear separately. The opening incident
-    is excluded.
+  Hilde: Outdoor routines compete over 08 to 20. An evening meal and sleep from 22 appear separately. The opening
+    incident is excluded.
   Sven: Sleep 02 to 09, breakfast at 09 and inn music from 10 until 02. No second full mill shift credited.
-  Faendal: Hunting from 04 overlaps mill work from 07. Wood carries start at 07, 11 and 15. Evening meal at 22. A quest
-    can change the morning.
-  Embry: Sleep from midnight, breakfast 07, idle circuit 08 to 17, then the inn. Evening and sleep windows overlap. No
-    house is assigned.
+  Faendal: Hunting from 04 overlaps mill work from 07. Wood carries start at 07, 11 and 15. Evening meal at 22.
+    A quest can change the morning.
+  Embry: Sleep from midnight, breakfast 07, idle circuit 08 to 17, then the inn. Evening and sleep windows overlap.
+    No house is assigned.
 embry:
   place: Sleeping Giant Inn
   home: null
   january: Snow is beaten flat on the way to the inn after 17. An extra cup dries there overnight.
   august: A dusty bench edge and an extra cup in the evening. His bed remains unknown.
 reading:
-- Use homes[].id as an S4 key. January and August show one selected workday each, the seventeenth. Each list starts at
-  00 and ends at 23. A trace may outlast the task that made it. Show only the traces.
+- Use homes[].id as an S4 key. January and August show one selected workday each, the seventeenth. Each list starts
+  at 00 and ends at 23. A trace may outlast the task that made it. Show only the traces.
 - work_min gives pooled person-minutes in the hour. Two hands working for an hour count as 120. A blank hour carries
   no booked work. It need not imply sleep. Work at a neighbour’s quern is charged to the household lending the hand.
 - The clock describes household work, never a claim that a particular named villager did every chore. Read named_routines
   separately as activity windows. Overlaps, game conditions and travel can interrupt them. No song, crowd or on-screen
   character is required.
 - monthly_hours gives person-hours in January to December order. In January and August, sample hours plus other_days_hours
-  equal the monthly allocation by task. Never multiply a sample by 31. Months may contain fractional contributions. Outside
-  hiring may separate households for weeks.
-- Each home receives its daily care allowance. I distributed remaining pooled hours by trade preference, capped monthly
-  capacity and twelve outside earners. First call goes to the smith, two service sites, horses and local work. Outside
-  work draws from the mill-owner household and six new houses. No child labour required.
-- Rounding is the remainder of rounding local tasks up once per month. Spare is the only genuinely unbooked time. No
-  saw shifts in the two sampled months. A mill routine can mean stacking, checking orders or tending the yard.
-- The 40 saw shifts cut what the village itself uses. Selling about 850 boards a year takes roughly 114 more, by people
-  who would otherwise hire out. The second shift each day only runs while a new home is going up.
+  equal the monthly allocation by task. Never multiply a sample by 31. Months may contain fractional contributions.
+  Outside hiring may separate households for weeks.
+- Each home receives its daily care allowance. I distributed remaining pooled hours by trade preference, capped
+  monthly capacity and twelve outside earners. First call goes to the smith, two service sites, horses and local
+  work. Outside work draws from the mill-owner household and six new houses. No child labour required.
+- Rounding is the remainder of rounding local tasks up once per month. Spare is the only genuinely unbooked time.
+  No saw shifts in the two sampled months. A mill routine can mean stacking, checking orders or tending the yard.
+- The forty shifts cover ordinary local planks. The separate S9 sled trial uses all 44 free days and replaces some
+  paid work. Never add its wages to this year.
 tasks:
   home: Household care, cooking and water
   inn_team: Inn, store and resident horses
@@ -83,134 +85,134 @@ tasks:
   spare: Unbooked time
 totals:
   available_days: 5500
-  local_days: 3851
-  outside_days: 1648
-  spare_days: 1
+  local_days: 3615
+  outside_days: 1841
+  spare_days: 44
   day_hours: 8
   saw_shifts: 40
-  guest_days: 2690
-  pack_turns: 91
+  guest_days: 855
+  pack_turns: 63
 months:
 - month: January
-  work: Two winter guests. Felling, short sled runs and hearth work. No bulk deliveries.
+  work: One winter guest. The mill can turn, but hands are felling and hauling the logs. No bulk deliveries.
   trace: Chalk marks descend on the wheat sacks and feed chests.
   capacity_days: 450
-  local_days: 315
-  away_days: 135
+  local_days: 311
+  away_days: 139
   free_days: 0
   saw_shifts: 0
   pack_turns: 0
-  guests: 62
+  guests: 31
 - month: February
   work: The two horses still skid timber. Air the remaining hay and fit spare saw teeth.
   trace: A broad hollow shows under the loft fork.
   capacity_days: 400
-  local_days: 287
-  away_days: 113
+  local_days: 283
+  away_days: 117
   free_days: 0
   saw_shifts: 0
   pack_turns: 0
-  guests: 56
+  guests: 28
 - month: March
   work: Sixteen four-hour saw shifts in this replay. Finish the last winter wheat before the road opens.
   trace: The log bed shrinks and fresh boards fill the drying rack.
   capacity_days: 450
-  local_days: 335
-  away_days: 115
+  local_days: 331
+  away_days: 119
   free_days: 0
   saw_shifts: 16
   pack_turns: 0
-  guests: 62
+  guests: 31
 - month: April
   work: First pack loads after the valley transfer. Eighteen saw shifts.
   trace: A wet turning patch appears at the apron and chalk tallies restart.
   capacity_days: 450
-  local_days: 339
-  away_days: 111
+  local_days: 312
+  away_days: 138
   free_days: 0
   saw_shifts: 18
-  pack_turns: 13
-  guests: 300
+  pack_turns: 9
+  guests: 90
 - month: May
   work: Six remaining saw shifts. Patch roofs and put in garden beds.
   trace: Fresh split pine darkens on the first wet afternoon.
   capacity_days: 475
-  local_days: 348
-  away_days: 127
+  local_days: 320
+  away_days: 155
   free_days: 0
   saw_shifts: 6
-  pack_turns: 13
-  guests: 310
+  pack_turns: 9
+  guests: 93
 - month: June
   work: First trial greens and long repair days.
   trace: Quern grit on the benches and reed ties beside the ladder.
   capacity_days: 475
-  local_days: 320
-  away_days: 155
+  local_days: 293
+  away_days: 182
   free_days: 0
   saw_shifts: 0
-  pack_turns: 13
-  guests: 300
+  pack_turns: 9
+  guests: 90
 - month: July
   work: Mow, turn and stack the cow's hay. Prepare for harvest absences and inspect the barns.
   trace: A fresh round haystack by the pen. Bare hooks show how much tackle has gone down the hill.
   capacity_days: 500
-  local_days: 327
-  away_days: 173
-  free_days: 0
-  saw_shifts: 0
-  pack_turns: 12
-  guests: 310
-- month: August
-  work: Twelve people can be hired out for eighteen days apiece. One unbooked person-day remains.
-  trace: A turning wheel, long washing lines and more horses than in winter.
-  capacity_days: 525
-  local_days: 308
-  away_days: 216
-  free_days: 1
+  local_days: 299
+  away_days: 192
+  free_days: 9
   saw_shifts: 0
   pack_turns: 9
-  guests: 310
+  guests: 93
+- month: August
+  work: Twelve may hire out for eighteen days each. Twenty-eight days remain available across the village.
+  trace: Guest linen on the line and fresh hoofprints at the trough.
+  capacity_days: 525
+  local_days: 281
+  away_days: 216
+  free_days: 28
+  saw_shifts: 0
+  pack_turns: 9
+  guests: 93
 - month: September
   work: Bring in the heavier roots while valley work continues.
   trace: The cellar threshold carries soil from crates.
   capacity_days: 500
-  local_days: 305
-  away_days: 195
-  free_days: 0
+  local_days: 277
+  away_days: 216
+  free_days: 7
   saw_shifts: 0
-  pack_turns: 9
-  guests: 300
+  pack_turns: 4
+  guests: 90
 - month: October
   work: Finish the roots and mend weak fencing before the first winter runs.
   trace: Straw and turf close the two root heaps, and cut rods lie by the latch.
   capacity_days: 475
-  local_days: 324
-  away_days: 151
+  local_days: 296
+  away_days: 179
   free_days: 0
   saw_shifts: 0
-  pack_turns: 9
-  guests: 310
+  pack_turns: 5
+  guests: 93
 - month: November
   work: Last pack turns. Winter hauling begins.
   trace: The bright wear line rises in the hay loft as the shutters close.
   capacity_days: 400
-  local_days: 322
-  away_days: 78
+  local_days: 295
+  away_days: 105
   free_days: 0
   saw_shifts: 0
-  pack_turns: 13
-  guests: 300
+  pack_turns: 9
+  guests: 90
 - month: December
-  work: No pack loads. Five months of winter rations include a thirty-day cushion.
+  work: The bulk season ends after the first day. Four months of winter rations plus a thirty-day cushion.
   trace: Fresh splits wait under cover behind last year’s dry billets.
   capacity_days: 400
-  local_days: 321
-  away_days: 79
+  local_days: 317
+  away_days: 83
   free_days: 0
   saw_shifts: 0
   pack_turns: 0
-  guests: 70
+  guests: 33
 homes:
 - id: Sleeping Giant Inn
   people: 2
@@ -219,63 +221,141 @@ homes:
   - Orgnar
   - Delphine
   ages: []
-  shape: Two innkeepers in the early village, before the later departure. Two winter guests and ten in the open season
-    count separately.
+  shape: Two innkeepers before the later departure. Ten guest beds. Separate meals for one winter guest and three
+    in the open season.
   equivalents: 2.0
   firewood: FW-Inn
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     inn_team:
     - 124.0
     - 112.0
     - 124.0
     - 120.0
     - 124.0
+    - 120.00001
+    - 124.0
+    - 124.0
+    - 120.00001
+    - 124.0
     - 120.0
-    - 124.0
-    - 124.0
-    - 120.0
-    - 124.0
-    - 120.0
-    - 124.0
+    - 124.00002
     visiting:
-    - 1.0
+    - 0.99999
     - 0.0
-    - -0.0
-    - 49.8904
-    - 69.166667
-    - 104.0
-    - 113.333333
-    - 127.333333
-    - 120.0
-    - 13.7
     - 0.0
-    - 3.438933
+    - 49.89036
+    - 28.416697
+    - 33.50004
+    - 69.75
+    - 10.916708
+    - 0.0
+    - 13.69999
+    - 0.0
+    - 0.0
     grinding:
     - 80.333333
-    - 69.333333
-    - 81.333333
+    - 69.333324
+    - 81.333323
     - 38.1096
-    - 28.166667
-    - 0.0
-    - 0.0
+    - 64.981864
+    - 65.659935
+    - 10.916615
     - 2.0
-    - 0.0
+    - 35.159935
     - 83.633333
-    - 56.0
+    - 55.99999
     - 45.8944
+    forestry:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.000278
+    kiln_hewing:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 2.1e-05
+    - 2.0e-05
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    gardens:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 40.00001
+    - 0.0
+    - 0.0
+    - 0.0
+    maintenance:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.0e-05
+    - 0.0
+    - 0.0
+    - 32.666708
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    rounding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.934741
+    - 4.839985
+    - 0.0
+    - 3.934731
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.438625
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 112.481884
+    - 44.840035
+    - 0.0
+    - 0.0
+    - 0.0
   january:
     hours:
     - hour: 0
@@ -340,7 +420,7 @@ homes:
     - hour: 17
       trace: Shutters close against blowing snow
       work_min:
-        visiting: 60
+        visiting: 30
     - hour: 18
       trace: Two lamps and a swept step
       work_min: {}
@@ -361,10 +441,11 @@ homes:
     - hour: 23
       trace: The last door light burns
       work_min: {}
-    person_hours: 9.666667
+    person_hours: 9.166667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
+      visiting: 0.49999
       grinding: 78.333333
   august:
     hours:
@@ -388,15 +469,15 @@ homes:
       work_min:
         home: 30
     - hour: 6
-      trace: Ten bowls, five lead ropes
+      trace: Three guest bowls, two lead ropes
       work_min:
         home: 50
     - hour: 7
-      trace: Ten bowls, five lead ropes
+      trace: Three guest bowls, two lead ropes
       work_min:
         inn_team: 60
     - hour: 8
-      trace: Ten bowls, five lead ropes
+      trace: Three guest bowls, two lead ropes
       work_min:
         inn_team: 60
     - hour: 9
@@ -430,22 +511,22 @@ homes:
     - hour: 17
       trace: A barrel rolls off the cool wall
       work_min:
-        visiting: 60
+        visiting: 20
     - hour: 18
-      trace: Steam at the door and five occupied guest stalls
+      trace: Steam at the door and two occupied guest stalls
       work_min:
-        visiting: 60
+        visiting: 20
     - hour: 19
-      trace: Steam at the door and five occupied guest stalls
+      trace: Steam at the door and two occupied guest stalls
       work_min:
         home: 30
-        visiting: 60
+        visiting: 20
     - hour: 20
-      trace: Steam at the door and five occupied guest stalls
+      trace: Steam at the door and two occupied guest stalls
       work_min:
         home: 50
     - hour: 21
-      trace: Steam at the door and five occupied guest stalls
+      trace: Steam at the door and two occupied guest stalls
       work_min: {}
     - hour: 22
       trace: The lantern burns low
@@ -453,11 +534,13 @@ homes:
     - hour: 23
       trace: The lantern burns low
       work_min: {}
-    person_hours: 11.666667
+    person_hours: 9.666667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
-      visiting: 124.333333
+      visiting: 9.916708
+      rounding: 3.934731
+      spare: 112.481884
 - id: Riverwood Trader
   people: 2
   known: true
@@ -470,43 +553,43 @@ homes:
   firewood: FW-Trader
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     inn_team:
     - 124.0
     - 112.0
     - 124.0
     - 120.0
     - 124.0
+    - 119.99999
+    - 124.0
+    - 124.0
+    - 119.99999
+    - 124.0
     - 120.0
-    - 124.0
-    - 124.0
-    - 120.0
-    - 124.0
-    - 120.0
-    - 124.0
+    - 123.99999
     grinding:
-    - 81.333333
-    - 69.333333
-    - 81.333333
-    - 88.0
-    - 97.333333
+    - 81.333323
+    - 69.333324
+    - 81.333323
+    - 87.99999
+    - 97.333323
     - 104.0
-    - 113.333333
-    - 129.333333
+    - 113.333323
+    - 129.333323
     - 120.0
-    - 97.333333
-    - 56.0
+    - 97.333323
+    - 55.99999
     - 49.333333
   january:
     hours:
@@ -594,9 +677,9 @@ homes:
       work_min: {}
     person_hours: 8.666667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
-      grinding: 79.333333
+      grinding: 79.333323
   august:
     hours:
     - hour: 0
@@ -683,9 +766,9 @@ homes:
       work_min: {}
     person_hours: 8.666667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
-      grinding: 127.333333
+      grinding: 127.333323
 - id: Alvor's house and forge
   people: 3
   known: true
@@ -699,18 +782,18 @@ homes:
   firewood: FW-Alvor
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     visiting:
     - 0.0
     - 0.0
@@ -718,24 +801,24 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 16.5
-    - 6.5
+    - 0.0
+    - 6.49999
     - 0.0
     - 0.0
     - 0.0
     - 0.0
     grinding:
-    - 15.8856
+    - 7.716659
+    - 3.621543
+    - 0.58109
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 53.5096
+    - 53.50959
     - 56.833333
     - 65.673333
-    - 32.0
-    - 48.533333
-    - 37.7096
+    - 31.99999
+    - 48.533323
+    - 37.709271
     - 0.0
     forge:
     - 120.0
@@ -751,9 +834,9 @@ homes:
     - 120.0
     - 120.0
     forestry:
-    - 67.796533
+    - 76.546842
     - 50.209813
-    - 66.869333
+    - 66.869724
     - 0.0
     - 0.0
     - 0.0
@@ -761,12 +844,12 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
+    - 0.000319
     - 51.790933
     kiln_hewing:
-    - 0.0
-    - 3.47872
-    - 0.0
+    - 1.0e-05
+    - 3.478729
+    - 1.0e-05
     - 33.1096
     - 30.573333
     - 0.0
@@ -790,18 +873,18 @@ homes:
     - 13.2
     - 0.0
     rounding:
-    - 1.6512
-    - 7.6448
-    - 0.864
+    - 1.069812
+    - 4.023239
+    - 0.282499
+    - 2.09039
+    - 0.35999
     - 2.0904
-    - 0.36
-    - 2.0904
-    - 0.0
+    - 1.934741
     - 0.36
     - 0.0
     - 0.0
     - 1.7504
-    - 1.5424
+    - 1.54239
     spare:
     - 0.0
     - 0.0
@@ -809,7 +892,7 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
+    - 14.565249
     - 8.0
     - 0.0
     - 0.0
@@ -903,11 +986,12 @@ homes:
       work_min: {}
     person_hours: 10.666667
     other_days_hours:
-      home: 80.0
-      grinding: 15.8856
+      home: 80.00001
+      grinding: 7.716659
       forge: 112.0
-      forestry: 67.796533
-      rounding: 1.6512
+      forestry: 76.546842
+      kiln_hewing: 1.0e-05
+      rounding: 1.069812
   august:
     hours:
     - hour: 0
@@ -996,8 +1080,8 @@ homes:
       work_min: {}
     person_hours: 10.666667
     other_days_hours:
-      home: 80.0
-      visiting: 6.5
+      home: 80.00001
+      visiting: 6.49999
       grinding: 65.673333
       forge: 112.0
       gardens: 52.8
@@ -1016,35 +1100,35 @@ homes:
   firewood: FW-Gerdur
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     grinding:
     - 2.0
     - 0.0
     - 0.0
     - 0.0
     - 0.0
-    - 4.0
-    - 72.0
-    - 40.0
-    - 135.5
-    - 73.333333
+    - 0.0
+    - 0.0
+    - 39.99999
+    - 15.99999
+    - 3.531884
     - 0.0
     - 0.0
     forestry:
-    - 179.333333
-    - 181.333333
-    - 138.666667
+    - 147.333323
+    - 181.333186
+    - 138.666646
     - 0.0
     - 0.0
     - 0.0
@@ -1053,13 +1137,13 @@ homes:
     - 0.0
     - 0.0
     - 55.5912
-    - 173.333333
+    - 173.333323
     mill:
     - 0.0
     - 0.0
-    - 66.666667
-    - 80.0
-    - -0.0
+    - 66.666677
+    - 80.00001
+    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -1071,26 +1155,26 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 128.0
-    - 221.333333
-    - 220.0
-    - 125.333333
+    - 127.99998
+    - 221.333323
+    - 175.99999
+    - 109.333323
     - 69.333333
     - 80.0
-    - 148.0
-    - 120.4088
+    - 143.934772
+    - 120.40879
     - 0.0
     outside:
-    - 24.0
+    - 56.0
+    - 0.000138
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 40.0
+    - 48.0
+    - 128.0
     - 144.0
-    - 24.5
-    - 0.0
+    - 144.0
+    - 73.866667
     - 0.0
     - 0.0
   january:
@@ -1126,15 +1210,15 @@ homes:
       work_min:
         grinding: 60
     - hour: 9
-      trace: Hod’s track stops at the frozen wheel
+      trace: Hod checks the axle while the crew brings in the winter cut
       work_min:
         grinding: 60
     - hour: 10
-      trace: Hod’s track stops at the frozen wheel
+      trace: Hod checks the axle while the crew brings in the winter cut
       work_min:
         forestry: 60
     - hour: 11
-      trace: Hod’s track stops at the frozen wheel
+      trace: Hod checks the axle while the crew brings in the winter cut
       work_min:
         forestry: 60
     - hour: 12
@@ -1179,9 +1263,9 @@ homes:
       work_min: {}
     person_hours: 8.666667
     other_days_hours:
-      home: 80.0
-      forestry: 175.333333
-      outside: 24.0
+      home: 80.00001
+      forestry: 143.333323
+      outside: 56.0
   august:
     hours:
     - hour: 0
@@ -1272,8 +1356,8 @@ homes:
       work_min: {}
     person_hours: 12.666667
     other_days_hours:
-      home: 80.0
-      grinding: 38.0
+      home: 80.00001
+      grinding: 37.99999
       maintenance: 69.333333
       outside: 136.0
 - id: Sven's house
@@ -1288,31 +1372,44 @@ homes:
   firewood: FW-Sven
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     grinding:
-    - 61.333333
-    - 53.333333
-    - 61.333333
-    - 64.0
-    - 69.333333
-    - 72.0
-    - 77.333333
-    - 85.333333
-    - 80.0
-    - 69.333333
-    - 48.0
-    - 45.333333
+    - 61.333323
+    - 53.333324
+    - 61.333323
+    - 63.99999
+    - 69.333323
+    - 71.99999
+    - 77.333323
+    - 28.14853
+    - 79.99999
+    - 69.333323
+    - 47.99999
+    - 45.333323
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 57.184793
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
   january:
     hours:
     - hour: 0
@@ -1395,8 +1492,8 @@ homes:
       work_min: {}
     person_hours: 4.666667
     other_days_hours:
-      home: 80.0
-      grinding: 59.333333
+      home: 80.00001
+      grinding: 59.333323
   august:
     hours:
     - hour: 0
@@ -1479,8 +1576,9 @@ homes:
       work_min: {}
     person_hours: 4.666667
     other_days_hours:
-      home: 80.0
-      grinding: 83.333333
+      home: 80.00001
+      grinding: 26.14853
+      spare: 57.184793
 - id: Faendal's house
   people: 1
   known: true
@@ -1492,18 +1590,18 @@ homes:
   firewood: FW-Faendal
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     visiting:
     - 0.0
     - 0.0
@@ -1522,17 +1620,17 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 6.573333
-    - 72.0
-    - 77.333333
-    - 85.333333
+    - 6.573323
+    - 71.99999
+    - 77.333323
+    - 85.333323
     - 51.4096
-    - 68.973333
+    - 68.973323
     - 0.0
     - 0.0
     forestry:
-    - 61.333333
-    - 53.333333
+    - 61.333323
+    - 53.333324
     - 0.0
     - 0.0
     - 0.0
@@ -1541,13 +1639,13 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 48.0
-    - 45.333333
+    - 47.99999
+    - 45.333323
     mill:
     - 0.0
     - 0.0
-    - 61.333333
-    - 64.0
+    - 61.333323
+    - 63.99999
     - 48.0
     - 0.0
     - 0.0
@@ -1565,7 +1663,7 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
+    - 1.0e-05
     - 0.0
     - 0.0
     - 0.0
@@ -1578,8 +1676,21 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 2.0904
+    - 0.930385
     - 0.36
+    - 0.0
+    - 0.0
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.159995
+    - 0.0
     - 0.0
     - 0.0
   january:
@@ -1666,8 +1777,8 @@ homes:
       work_min: {}
     person_hours: 6.666667
     other_days_hours:
-      home: 80.0
-      forestry: 57.333333
+      home: 80.00001
+      forestry: 57.333323
   august:
     hours:
     - hour: 0
@@ -1748,8 +1859,8 @@ homes:
       work_min: {}
     person_hours: 2.666667
     other_days_hours:
-      home: 80.0
-      grinding: 85.333333
+      home: 80.00001
+      grinding: 85.333323
 - id: NH-1
   people: 5
   known: false
@@ -1765,18 +1876,18 @@ homes:
   firewood: FW-NH1
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     forestry:
     - 6.096555
     - 0.0
@@ -1792,8 +1903,8 @@ homes:
     - 0.0
     kiln_hewing:
     - 70.836779
-    - 44.933333
-    - 120.0
+    - 44.933324
+    - 119.99999
     - 62.8904
     - 0.0
     - 0.0
@@ -1802,18 +1913,18 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 30.933333
+    - 30.933323
     maintenance:
-    - 8.4
+    - 8.399989
     - 8.4
     - 16.8
-    - 31.2
-    - 44.4
-    - 44.0
-    - 61.333333
-    - 49.333333
-    - 32.0
-    - 41.333333
+    - 31.19999
+    - 44.39999
+    - 43.99999
+    - 61.333323
+    - 49.333323
+    - 31.99999
+    - 41.333323
     - 22.8
     - 14.4
     outside:
@@ -1827,7 +1938,7 @@ homes:
     - 288.0
     - 288.0
     - 256.0
-    - 217.2
+    - 217.19999
     - 192.0
   january:
     hours:
@@ -1921,10 +2032,10 @@ homes:
       work_min: {}
     person_hours: 14.666667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       forestry: 2.096555
       kiln_hewing: 70.836779
-      maintenance: 8.4
+      maintenance: 8.399989
       outside: 184.0
   august:
     hours:
@@ -2020,8 +2131,8 @@ homes:
       work_min: {}
     person_hours: 24.666667
     other_days_hours:
-      home: 80.0
-      maintenance: 43.333333
+      home: 80.00001
+      maintenance: 43.333323
       outside: 272.0
 - id: NH-2
   people: 5
@@ -2038,40 +2149,92 @@ homes:
   firewood: FW-NH2
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     visiting:
-    - 35.766667
-    - 42.0
-    - 46.5
-    - 175.1096
-    - 163.333333
-    - 95.0
-    - 61.333333
-    - 47.333333
-    - 40.5
-    - 191.466667
-    - 225.0
-    - 49.061067
+    - 21.75001
+    - 21.0
+    - 23.25
+    - 17.60964
+    - 41.333303
+    - 33.99996
+    - 0.0
+    - 1.0
+    - 3.0
+    - 28.716677
+    - 67.5
+    - 24.75
     grinding:
     - 49.566667
-    - 11.333333
-    - 38.833333
+    - 32.333315
+    - 62.083313
+    - 1.550345
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
+    - 3.898572
     - 2.0
+    - 28.99999
+    - 12.616636
+    - 0.0
+    - 18.521565
+    forestry:
+    - 14.016646
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    kiln_hewing:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0e-05
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0e-05
+    gardens:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0e-05
+    - 0.0
+    - 0.0
+    maintenance:
+    - 0.0
+    - 9.0e-06
+    - 1.0e-05
+    - 0.0
+    - 2.0e-05
+    - 10.00003
+    - 0.0
+    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -2080,15 +2243,41 @@ homes:
     - 192.0
     - 192.0
     - 192.0
-    - 104.8904
-    - 134.0
-    - 205.0
+    - 256.0
+    - 256.0
+    - 256.0
     - 256.0
     - 288.0
-    - 279.5
-    - 105.866667
-    - 15.0
-    - 188.272267
+    - 288.0
+    - 256.0
+    - 172.49999
+    - 192.0
+    rounding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 4.839995
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 2.061748
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 57.434751
+    - 46.333323
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
   january:
     hours:
     - hour: 0
@@ -2111,15 +2300,15 @@ homes:
       work_min:
         home: 30
     - hour: 6
-      trace: Two guest sheets bundled up
+      trace: A guest sheet bundled up
       work_min:
         home: 50
     - hour: 7
-      trace: Two guest sheets bundled up
+      trace: A guest sheet bundled up
       work_min:
         outside: 60
     - hour: 8
-      trace: Two guest sheets bundled up
+      trace: A guest sheet bundled up
       work_min:
         outside: 60
     - hour: 9
@@ -2179,9 +2368,10 @@ homes:
       work_min: {}
     person_hours: 12.666667
     other_days_hours:
-      home: 80.0
-      visiting: 35.766667
+      home: 80.00001
+      visiting: 21.75001
       grinding: 47.566667
+      forestry: 14.016646
       outside: 184.0
   august:
     hours:
@@ -2198,10 +2388,10 @@ homes:
       trace: A clean basket at the door
       work_min: {}
     - hour: 4
-      trace: Three lines sag with guest linen
+      trace: Three guest sheets catch the breeze
       work_min: {}
     - hour: 5
-      trace: Three lines sag with guest linen
+      trace: Three guest sheets catch the breeze
       work_min:
         home: 30
     - hour: 6
@@ -2211,17 +2401,17 @@ homes:
     - hour: 7
       trace: Wet apron over the tub
       work_min:
-        visiting: 60
+        visiting: 20
         outside: 120
     - hour: 8
       trace: Wet apron over the tub
       work_min:
-        visiting: 60
+        visiting: 20
         outside: 120
     - hour: 9
       trace: A spare sheet shields the cradle corner
       work_min:
-        visiting: 60
+        visiting: 20
         outside: 120
     - hour: 10
       trace: A spare sheet shields the cradle corner
@@ -2274,11 +2464,11 @@ homes:
     - hour: 23
       trace: A clean basket at the door
       work_min: {}
-    person_hours: 23.666667
+    person_hours: 21.666667
     other_days_hours:
-      home: 80.0
-      visiting: 44.333333
+      home: 80.00001
       outside: 272.0
+      spare: 46.333323
 - id: NH-3
   people: 5
   known: false
@@ -2294,31 +2484,31 @@ homes:
   firewood: FW-NH3
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     grinding:
-    - 85.333333
-    - 136.085867
-    - 112.952267
-    - 236.8
-    - 239.733333
-    - 121.4
-    - 25.333333
-    - 6.133333
+    - 85.333323
+    - 104.085995
+    - 80.952256
+    - 179.90957
+    - 145.733312
+    - 4.39999
+    - 25.333323
+    - 6.133323
     - 0.0
     - 0.0
-    - 229.2
-    - 237.333333
+    - 173.860255
+    - 209.061056
     gardens:
     - 0.0
     - 0.0
@@ -2328,23 +2518,23 @@ homes:
     - 39.6
     - 36.0
     - 43.2
-    - 72.0
-    - 43.2
+    - 31.99999
+    - 43.19999
     - 10.8
     - 0.0
     outside:
     - 192.0
-    - 109.247467
-    - 149.981067
-    - 0.0
-    - 0.0
-    - 139.0
+    - 141.247329
+    - 181.981067
+    - 56.89042
+    - 94.000011
+    - 256.0
     - 256.0
     - 288.0
-    - 248.0
+    - 288.0
     - 254.133333
-    - 0.0
-    - 0.0
+    - 55.339735
+    - 28.272267
   january:
     hours:
     - hour: 0
@@ -2435,8 +2625,8 @@ homes:
       work_min: {}
     person_hours: 12.666667
     other_days_hours:
-      home: 80.0
-      grinding: 83.333333
+      home: 80.00001
+      grinding: 83.333323
       outside: 184.0
   august:
     hours:
@@ -2534,8 +2724,8 @@ homes:
       work_min: {}
     person_hours: 26.666667
     other_days_hours:
-      home: 80.0
-      grinding: 2.133333
+      home: 80.00001
+      grinding: 2.133323
       gardens: 39.2
       outside: 272.0
 - id: NH-4
@@ -2553,18 +2743,18 @@ homes:
   firewood: FW-NH4
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     inn_team:
     - 124.0
     - 112.0
@@ -2577,59 +2767,98 @@ homes:
     - 120.0
     - 124.0
     - 120.0
-    - 124.0
+    - 123.99999
     visiting:
-    - 9.733333
+    - 0.5
     - 0.0
     - 0.0
     - 0.0
     - 0.0
-    - 26.0
-    - 41.333333
-    - 51.333333
+    - 0.0
+    - 0.0
+    - 51.333302
     - 38.0
     - 27.333333
-    - -0.0
+    - 0.0
+    - 0.0
+    forestry:
+    - 9.233312
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
     - 0.0
     maintenance:
-    - 47.6
-    - 47.6
-    - 95.2
+    - 47.600011
+    - 47.599991
+    - 95.19999
     - 48.8
     - 30.266667
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 8.7912
+    - 33.99999
+    - 47.333323
+    - 2.1e-05
+    - 2.0e-05
+    - 4.065259
+    - 8.79121
     - 81.6
     deliveries:
     - 0.0
     - 0.0
     - 0.0
-    - 26.0
-    - 26.0
-    - 26.0
-    - 24.0
     - 18.0
     - 18.0
     - 18.0
-    - 26.0
+    - 18.0
+    - 18.0
+    - 8.0
+    - 10.0
+    - 18.0
     - 0.0
     outside:
     - 96.0
     - 85.733333
     - 58.133333
-    - 85.2
-    - 117.066667
+    - 93.19999
+    - 125.066656
     - 128.0
     - 128.0
     - 144.0
     - 144.0
     - 128.0
-    - 85.2088
+    - 88.369095
     - 31.733333
+    rounding:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 3.934731
+    - 4.839685
+    - 0.0
+    spare:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 9.99997
+    - 0.0
+    - 0.0
+    - 0.0
   january:
     hours:
     - hour: 0
@@ -2723,10 +2952,10 @@ homes:
       work_min: {}
     person_hours: 15.166667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
-      visiting: 9.233333
-      maintenance: 47.6
+      forestry: 9.233312
+      maintenance: 47.600011
       outside: 88.0
   august:
     hours:
@@ -2774,11 +3003,11 @@ homes:
     - hour: 11
       trace: A damp trail along the ramp
       work_min:
-        visiting: 30
+        visiting: 15
     - hour: 12
       trace: Summer tack airing under the eaves
       work_min:
-        visiting: 60
+        visiting: 15
         outside: 60
     - hour: 13
       trace: Summer tack airing under the eaves
@@ -2820,11 +3049,12 @@ homes:
     - hour: 23
       trace: Hay door latched
       work_min: {}
-    person_hours: 16.166667
+    person_hours: 15.166667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       inn_team: 120.0
-      visiting: 49.833333
+      visiting: 50.833302
+      maintenance: 2.1e-05
       deliveries: 18.0
       outside: 136.0
 - id: NH-5
@@ -2842,22 +3072,22 @@ homes:
   firewood: FW-NH5
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     forestry:
-    - 85.333333
-    - 67.02976
-    - 89.981067
+    - 85.333323
+    - 67.029751
+    - 89.981056
     - 0.0
     - 0.0
     - 0.0
@@ -2865,18 +3095,18 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 24.3744
-    - 129.435488
+    - 24.37439
+    - 129.435478
     kiln_hewing:
     - 0.0
     - 0.0
     - 0.0
     - 24.0
-    - 41.333333
-    - 36.0
+    - 41.333323
+    - 35.99999
     - 0.0
-    - -0.0
-    - -0.0
+    - 0.0
+    - 0.0
     - 38.666667
     - 0.0
     - 0.0
@@ -2887,20 +3117,20 @@ homes:
     - 0.0
     - 0.0
     - 8.0
-    - 125.333333
-    - 49.333333
-    - 32.0
-    - 2.666667
+    - 61.333323
+    - 49.333323
+    - 31.99999
+    - 2.666656
     - 0.0
     - 0.0
     outside:
     - 192.0
     - 178.303573
     - 187.352267
+    - 255.99999
     - 256.0
     - 256.0
     - 256.0
-    - 192.0
     - 288.0
     - 288.0
     - 256.0
@@ -2998,8 +3228,8 @@ homes:
       work_min: {}
     person_hours: 22.666667
     other_days_hours:
-      home: 80.0
-      forestry: 81.333333
+      home: 80.00001
+      forestry: 81.333323
       outside: 176.0
   august:
     hours:
@@ -3089,8 +3319,8 @@ homes:
       work_min: {}
     person_hours: 18.666667
     other_days_hours:
-      home: 80.0
-      maintenance: 49.333333
+      home: 80.00001
+      maintenance: 49.333323
       outside: 272.0
 - id: NH-6
   people: 5
@@ -3107,18 +3337,18 @@ homes:
   firewood: FW-NH6
   monthly_hours:
     home:
-    - 82.666667
-    - 74.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 82.666667
-    - 80.0
-    - 82.666667
-    - 80.0
-    - 82.666667
+    - 82.666677
+    - 74.666676
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 82.666677
+    - 80.00001
+    - 82.666677
+    - 80.00001
+    - 82.666677
     grinding:
     - 0.0
     - 0.0
@@ -3127,15 +3357,15 @@ homes:
     - 0.0
     - 0.0
     - 18.973333
-    - 25.333333
+    - 25.333323
     - 8.0
     - 0.0
     - 0.0
     - 0.0
     forestry:
     - 76.170112
-    - 67.02976
-    - 85.333333
+    - 67.02975
+    - 85.333323
     - 0.0
     - 0.0
     - 0.0
@@ -3144,17 +3374,17 @@ homes:
     - 0.0
     - 0.0
     - 24.3744
-    - 76.170112
+    - 76.170101
     kiln_hewing:
-    - 9.163221
+    - 9.163211
     - 31.587947
-    - -0.0
-    - 24.0
-    - 41.333333
-    - 44.0
+    - 0.0
+    - 23.99999
+    - 41.333323
+    - 43.99999
     - 40.0
     - 24.0
-    - 24.0
+    - 23.99999
     - 41.333333
     - 76.66
     - 49.066667
@@ -3168,7 +3398,7 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 48.0
+    - 47.99999
     - 48.0
     - 0.0
     outside:
@@ -3182,7 +3412,7 @@ homes:
     - 288.0
     - 288.0
     - 208.0
-    - 90.9656
+    - 90.96559
     - 112.096555
     rounding:
     - 0.0
@@ -3191,7 +3421,7 @@ homes:
     - 0.0
     - 0.0
     - 0.0
-    - 2.36
+    - 2.35999
     - 0.0
     - 0.0
     - 0.0
@@ -3289,9 +3519,9 @@ homes:
       work_min: {}
     person_hours: 14.666667
     other_days_hours:
-      home: 80.0
+      home: 80.00001
       forestry: 76.170112
-      kiln_hewing: 5.163221
+      kiln_hewing: 5.163211
       outside: 184.0
   august:
     hours:
@@ -3381,7 +3611,7 @@ homes:
       work_min: {}
     person_hours: 18.666667
     other_days_hours:
-      home: 80.0
-      grinding: 25.333333
+      home: 80.00001
+      grinding: 25.333323
       kiln_hewing: 24.0
       outside: 272.0

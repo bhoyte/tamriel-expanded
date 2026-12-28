@@ -257,16 +257,16 @@ function renderFailures(){
 function renderWood(){
   const g = D.growth, fb = D.first_build || {};
   if (!g || !g.settled) { document.getElementById('woodSection').innerHTML = '<div class="sec-head"><h2>The village can&rsquo;t grow yet</h2></div>'; return; }
-  const uses = [['sold_m3','Sold as boards','#e8c468'],['built_m3','New homes and stores','#5cc8d7'],['upkeep_m3','Repairs','#e29a4b'],['left_m3','Left over','#33485a']];
-  const most = Math.max(...g.steps.map(s => s.spare_m3));
+  const uses = [['near_sold_m3','Sold as boards','#e8c468'],['built_m3','New homes and stores','#5cc8d7'],['upkeep_m3','Repairs','#e29a4b'],['left_m3','Left over','#33485a'],['sled_m3','Brought by sled in winter and sold','#c9d6df']];
+  const most = Math.max(...[...g.steps, g.settled].map(s => s.spare_m3 + s.sled_m3));
   const why = {hands:'too few hands', wood:'too few trees', saw:'too little saw time', good_logs:'too few trees good enough to saw'};
   const rows = [...g.steps, {...g.settled, home:null, people_before:g.settled.people}].map(s => `<div class="grow">
       <div class="g-who"><strong>${s.people_before} people</strong><span>${s.home ? `${h(s.home)} takes ${years(s.years)} year${s.years > 1 ? 's' : ''}` : 'Fully grown'}${s.held_back_by && s.held_back_by.length === 1 ? ` &middot; ${why[s.held_back_by[0]]} to go faster` : ''}</span></div>
-      <div class="g-bar" style="width:${(s.spare_m3 / most * 100).toFixed(1)}%">${uses.map(([k,n,c]) => s[k] > 0 ? `<i style="width:${(s[k] / s.spare_m3 * 100).toFixed(1)}%;background:${c}" title="${n}: ${s[k]} m³"></i>` : '').join('')}</div>
-      <div class="g-num">${fmtVal(s.spare_m3)} m³</div></div>`).join('');
+      <div class="g-bar" style="width:${((s.spare_m3 + s.sled_m3) / most * 100).toFixed(1)}%">${uses.map(([k,n,c]) => s[k] > 0 ? `<i style="width:${(s[k] / (s.spare_m3 + s.sled_m3) * 100).toFixed(1)}%;background:${c}" title="${n}: ${s[k]} m³"></i>` : '').join('')}</div>
+      <div class="g-num">${fmtVal(s.spare_m3 + s.sled_m3)} m³</div></div>`).join('');
   document.getElementById('woodSection').innerHTML = `
     <div class="sec-head"><h2>All six homes stand after ${years(g.years)} years</h2><span class="sec-sub">Spare wood in one year, at each size</span></div>
-    <div class="g-note">A small village burns less wood, so it has trees both to sell and to build with. No tree is counted twice. The new homes&rsquo; own planks go through the saw as well, on a second shift when the first is full. It sells ${fmtVal(Math.min(g.settled.boards, ...g.steps.map(s => s.boards)))} to ${fmtVal(Math.max(...g.steps.map(s => s.boards)))} boards a year at ${g.board_price_d}d each to pay for grain.</div>
+    <div class="g-note">A small village burns less wood, so it has trees both to sell and to build with. No tree is counted twice. The new homes&rsquo; own planks go through the saw as well, on a second shift when the first is full. It sells ${fmtVal(Math.min(g.settled.boards, ...g.steps.map(s => s.boards)))} to ${fmtVal(Math.max(...g.steps.map(s => s.boards)))} boards a year at ${g.board_price_d}d each to pay for grain, with only three guests a night at the Inn. When the near woods can&rsquo;t give enough good logs, up to ${fmtVal(Math.max(...g.steps.map(s => s.sled_logs)))} a year come down on the snow from further off.</div>
     <div class="g-key">${uses.map(([,n,c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
     <div>${rows}</div>
     <div class="g-note">Everything new takes ${fmtVal(g.all_m3)} m³ of logs. ${fb.without ? `Not counted: ${h(fb.without.charAt(0).toLowerCase() + fb.without.slice(1))}.` : ''}</div>`;

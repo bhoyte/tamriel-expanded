@@ -47,8 +47,8 @@ def build() -> None:
     marker_fill = base["water_markers"]["fill"]["at_m"]
 
     shut_map = {(r["who"], r["river"]): r for r in bjson["shut"]}
-    scr_o, scr_f = shut_map[("scramble", "open")], shut_map[("scramble", "frozen")]
-    clb_o, clb_f = shut_map[("climb", "open")], shut_map[("climb", "frozen")]
+    scr_o, scr_f = shut_map[("scramble", "open")], shut_map[("scramble", "waded")]
+    clb_o, clb_f = shut_map[("climb", "open")], shut_map[("climb", "waded")]
     old_total_m = round(sum(o["length_m"] for o in bjson["old_lines"]), 1)
     old_total_t = round(sum(o["timber_m3"] for o in bjson["old_lines"]))
     spare_yr = bjson["spare_wood_m3_year"]
@@ -75,9 +75,9 @@ def build() -> None:
             "q": s5_meta["must_answer"][1],
             "status": "calculated",
             "answer": (
-                f"With the river open, slopes and water leave 1 cart gap (3 m at 15%), 2 walker gaps (5 m), "
+                f"With the river too high to wade, slopes and water leave 1 cart gap (3 m at 15%), 2 walker gaps (5 m), "
                 f"{scr_o['wall_m']} m for scramblers (6 gaps) and {clb_o['wall_m']} m for climbers. "
-                f"When the river freezes (Dec–Mar assumption), scramble jumps to {scr_f['wall_m']} m and climb to {clb_f['wall_m']} m "
+                f"When the river is low enough to wade, scramble jumps to {scr_f['wall_m']} m and climb to {clb_f['wall_m']} m "
                 f"(about a quarter — {clb_f_pct}% — of the ~{ring_circ_m} m ring)."
             ),
             "items": ["S5-open-winter-ice", "S5-BR-north-cart"],
@@ -226,7 +226,7 @@ __SHARED_CSS__
 .opt-seg button.active{background:#183a2c;color:#8be3b5}
 .opt-seg button[data-opt="B"].active,.opt-seg button[data-opt="C"].active{background:#3a2d18;color:#f5cf74}
 .riv-seg button.active{background:#183344;color:#8cdcf0}
-.riv-seg button[data-riv="frozen"].active{background:#2d3d52;color:#dbeafe}
+.riv-seg button[data-riv="waded"].active{background:#2d3d52;color:#dbeafe}
 .mob-seg{display:flex;background:#0a0f14;border:1px solid var(--border);border-radius:5px;overflow:hidden;margin-top:4px}
 .mob-seg button{flex:1;background:none;border:none;color:var(--muted);padding:3px 4px;font-size:8.6px;font-weight:700;cursor:pointer}
 .mob-seg button.active{background:#3a2d18;color:#f5cf74}
@@ -312,8 +312,8 @@ __SHARED_CSS__
       <button data-opt="C">Option C &middot; Ring Wall</button>
     </div>
     <div class="seg riv-seg" id="rivSeg" title="Switch river state">
-      <button data-riv="open" class="active">River Open</button>
-      <button data-riv="frozen">River Frozen</button>
+      <button data-riv="open" class="active">River High</button>
+      <button data-riv="waded">River Waded</button>
     </div>
     <button class="vpbtn" data-vp="village">Village</button>
     <button class="vpbtn" data-vp="north">North Gate</button>
@@ -369,7 +369,7 @@ __SHARED_CSS__
       <div class="btabs">
         <div class="grp">
           <button class="btab active" data-btab="bounds" id="tabBoundsBtn">1 &middot; Boundaries &amp; Gates</button>
-          <button class="btab" data-btab="gaps">2 &middot; Open vs Frozen Gaps</button>
+          <button class="btab" data-btab="gaps">2 &middot; High vs Waded Gaps</button>
           <button class="btab" data-btab="protect">3 &middot; What Needs Protecting</button>
           <button class="btab" data-btab="watch">4 &middot; Trouble Coming &amp; Fire</button>
           <button class="btab" data-btab="options">5 &middot; Options A / B / C &amp; Changes</button>
@@ -460,7 +460,7 @@ function setPreset(name) {
 
 const LAYERS = [
   { id: 'hillshade',  label: 'Shaded Relief',            on: true,  swatch: '#5d6b5e' },
-  { id: 'winter',     label: 'Winter Ice Overlay',       on: false, swatch: '#b8dcf0' },
+  { id: 'winter',     label: 'Winter Snow Overlay',       on: false, swatch: '#b8dcf0' },
   { id: 'flood',      label: 'Flood (+1 to +4 m)',       on: false, swatch: '#2ca6f0' },
   { id: 'water',      label: 'Water & Drink Marker',     on: true,  swatch: '#3a89a8' },
   { id: 'contours',   label: '5 m Contours',             on: true,  swatch: '#9cb0c0' },
@@ -613,7 +613,7 @@ function buildStaticMap() {
 
 function renderWaterLayer() {
   gWater.innerHTML = '';
-  const frz = curRiv === 'frozen';
+  const frz = curRiv === 'waded';
   D.water_bodies.forEach(b => {
     const dStr = b.rings.map(ring => ring.map((p, i) => {
       const [sx, sy] = toSvg(p[0], p[1]);
@@ -646,7 +646,7 @@ function renderGapsLayer() {
     const [bx, by] = toSvg(g.ends_m[1][0], g.ends_m[1][1]);
     el('line', {
       x1: ax.toFixed(1), y1: ay.toFixed(1), x2: bx.toFixed(1), y2: by.toFixed(1),
-      stroke: curRiv === 'frozen' ? '#fb7185' : '#f97316',
+      stroke: curRiv === 'waded' ? '#fb7185' : '#f97316',
       'stroke-width': curOpt === 'C' ? '3.4' : '2.1',
       'stroke-linecap': 'round',
       'stroke-opacity': curOpt === 'C' ? '0.95' : '0.75',
@@ -655,7 +655,7 @@ function renderGapsLayer() {
       const [mx, my] = toSvg(g.at_m[0], g.at_m[1]);
       const t = el('text', {
         x: mx.toFixed(1), y: (my - 3).toFixed(1), 'text-anchor': 'middle',
-        fill: curRiv === 'frozen' ? '#fecdd3' : '#fed7aa', 'font-size': '4.4', 'font-weight': '800',
+        fill: curRiv === 'waded' ? '#fecdd3' : '#fed7aa', 'font-size': '4.4', 'font-weight': '800',
         stroke: '#07111a', 'stroke-width': '1.8', 'paint-order': 'stroke', class: 'pt-lbl',
       }, gGaps);
       t.textContent = `${g.length_m} m`;
@@ -748,14 +748,14 @@ function renderActiveBoundaries() {
 function updateHudAndKpis() {
   const opt = D.options[curOpt];
   const row = shutRow(curMob, curRiv);
-  const scrO = shutRow('scramble', 'open'), scrF = shutRow('scramble', 'frozen');
-  const clbO = shutRow('climb', 'open'), clbF = shutRow('climb', 'frozen');
+  const scrO = shutRow('scramble', 'open'), scrF = shutRow('scramble', 'waded');
+  const clbO = shutRow('climb', 'open'), clbF = shutRow('climb', 'waded');
   const om = opt.metrics;
   document.getElementById('optTag').textContent = `Option ${curOpt}`;
   document.getElementById('optTag').style.color = curOpt === 'A' ? 'var(--green)' : 'var(--amber)';
   const rn = document.getElementById('rivNote');
-  rn.innerHTML = `<b>River Frozen (Dec–Mar trial):</b> scramble ${scrO.wall_m}→${scrF.wall_m} m; climb ${clbO.wall_m}→${clbF.wall_m} m (~${Math.round(clbF.wall_m / D.ring_circ_m * 100)}% of the ~${D.ring_circ_m} m ring).`;
-  rn.classList.toggle('hidden', curRiv !== 'frozen');
+  rn.innerHTML = `<b>River low enough to wade:</b> scramble ${scrO.wall_m}→${scrF.wall_m} m; climb ${clbO.wall_m}→${clbF.wall_m} m (~${Math.round(clbF.wall_m / D.ring_circ_m * 100)}% of the ~${D.ring_circ_m} m ring).`;
+  rn.classList.toggle('hidden', curRiv !== 'waded');
   document.getElementById('hudStatus').innerHTML =
     `<b>Option ${curOpt}</b> &middot; River: <b>${curRiv}</b> &middot; ${curMob} gaps: <b>${row.wall_m} m</b> (${row.gaps.length})`;
 
@@ -768,8 +768,8 @@ function updateHudAndKpis() {
     <div class="kpi"><div class="v">${splitVal}</div><div class="k">${splitLbl}</div></div>
     <div class="kpi"><div class="v">${D.spare_wood_m3_year} m³</div><div class="k">Spare wood / yr</div></div>
     <div class="kpi"><div class="v" style="color:#f5cf74">53 m³</div><div class="k">New shingle roofs (1st)</div></div>
-    <div class="kpi"><div class="v" style="color:${curRiv==='frozen'?'#fca5a5':'#8be3b5'}">${row.wall_m} m</div><div class="k">${curMob} (${row.gaps.length} gaps)</div></div>
-    <div class="kpi"><div class="v">${scrO.wall_m}→${scrF.wall_m} m</div><div class="k">Scramble open→frozen</div></div>`;
+    <div class="kpi"><div class="v" style="color:${curRiv==='waded'?'#fca5a5':'#8be3b5'}">${row.wall_m} m</div><div class="k">${curMob} (${row.gaps.length} gaps)</div></div>
+    <div class="kpi"><div class="v">${scrO.wall_m}→${scrF.wall_m} m</div><div class="k">Scramble high→waded</div></div>`;
 }
 
 function drawHighlight(it) {
@@ -865,7 +865,7 @@ function renderBoundsTable() {
 
 function renderGapsTab() {
   const rows = ['cart', 'walker', 'scramble', 'climb'].map(who => {
-    const o = shutRow(who, 'open'), f = shutRow(who, 'frozen');
+    const o = shutRow(who, 'open'), f = shutRow(who, 'waded');
     return `<tr>
       <td><b>${who}</b> (&le;${o.steepest_pct}%)</td>
       <td>${o.gaps.length} gap${o.gaps.length === 1 ? '' : 's'} &middot; <b>${o.wall_m} m</b></td>
@@ -883,8 +883,8 @@ function renderGapsTab() {
     <td>${D.walk_today_m.south}→${ol.walk_if_shut_m.south} m south &middot; ${D.walk_today_m.north}→${ol.walk_if_shut_m.north} m north</td>
   </tr>`).join('');
   document.getElementById('btab-gaps').innerHTML = `
-    <div class="sect-title">Valley Gaps Around the 250 m Ring (~${D.ring_circ_m} m round — River Open vs Frozen)</div>
-    <table style="margin-bottom:10px"><thead><tr><th>Mobility</th><th>River Open</th><th>River Frozen</th><th>Log Wall (O / F)</th><th>Roofed (O / F)</th><th>Spare-Wood Yrs (log)</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="sect-title">Valley Gaps Around the 250 m Ring (~${D.ring_circ_m} m round — River Too High vs Waded)</div>
+    <table style="margin-bottom:10px"><thead><tr><th>Mobility</th><th>River High</th><th>River Waded</th><th>Log Wall (High / Waded)</th><th>Roofed (High / Waded)</th><th>Spare-Wood Yrs (log)</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="sect-title">Why Skyrim's Rough-Study Gate Lines Do Not Close the Valley</div>
     <table><thead><tr><th>Old Line</th><th>Length</th><th>Timber</th><th>Nearest S4 Features</th><th>Walk If Shut Tight</th></tr></thead><tbody>${oldRows}</tbody></table>`;
 }
@@ -1129,9 +1129,6 @@ function setOption(opt) {
 function setRiver(riv) {
   curRiv = riv;
   document.querySelectorAll('#rivSeg button').forEach(b => b.classList.toggle('active', b.dataset.riv === riv));
-  layerState.winter = riv === 'frozen';
-  const winCb = document.querySelector('#layerControls input[data-ly="winter"]');
-  if (winCb) winCb.checked = layerState.winter;
   syncLayers();
   renderWaterLayer();
   renderGapsLayer();
@@ -1211,7 +1208,7 @@ window.addEventListener('resize', applyView);
 
 const qp = new URLSearchParams(location.search);
 if (['A', 'B', 'C'].includes(qp.get('opt'))) curOpt = qp.get('opt');
-if (['open', 'frozen'].includes(qp.get('riv'))) curRiv = qp.get('riv');
+if (['open', 'waded'].includes(qp.get('riv'))) curRiv = qp.get('riv');
 if (['cart', 'walker', 'scramble', 'climb'].includes(qp.get('mob'))) curMob = qp.get('mob');
 renderLayerControls();
 buildStaticMap();

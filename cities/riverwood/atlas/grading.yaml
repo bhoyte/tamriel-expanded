@@ -80,6 +80,7 @@ river:                              # The game's wheel hangs in the water. Enlar
   wheel_m: [636.33, -1457.8]
   along: [0.7101, 0.7042]          # The way the water runs past the wheel
   bank: {before_m: 6, after_m: 13, inside_m: 1.2, bed_m: -1.4, side_run: 0.6, end_run: 1.5}   # Inside: from the wheel's middle to the mill's stone pier
+  bed_times_game: 1                # Depth, times the game's. The land is 2.75 times bigger, but real rivers this wide are about a metre deep (RW-HIST-109)
   raise_m: 0.5                     # Water held back above the rock ledges at average flow
   above_m: [600, -1512]            # A point in the water above them
   far_ledge_m: [[573, -1453], [578, -1365]]   # Slanted across the far arm. A long ledge lets floods over without rising into homes

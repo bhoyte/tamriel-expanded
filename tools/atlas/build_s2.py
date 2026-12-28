@@ -47,7 +47,7 @@ NEW_ROLE_META = {
     "cart_repair_and_stabling": {
         "item_id": "S2-new-stabling",
         "title": "Cart Repair & Stabling",
-        "work": "2 resident + 5 visiting horses/d (season), 91 pack loads, carts & hay barn",
+        "work": "2 resident + 1 or 2 visiting horses (room for 5), 63 pack loads, carts & hay barn",
         "needs": "Road-fork stables, 8-animal unloading apron, dry hay barn away from forge/water",
     },
     "food_gardens_fishing_and_preservation": {

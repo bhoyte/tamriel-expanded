@@ -2,10 +2,11 @@
 
 python -m engine.founding riverwood
 
-Reads atlas/founding.yaml, which comes before every other layer, and tests three things:
+Reads atlas/founding.yaml, which comes before every other layer, and tests four things:
   1. Everything that visibly works in the game works here, or is a change with a reason.
   2. Nothing works at the game's size and fails at ours, or gets more than twice as bad without an answer.
   3. Someone read each finished sheet as a founder and would have stayed.
+  4. Everything we enlarged has a real, measured place like it at our size.
 Writes atlas/data/founding.json (local only). Exits 1 if anything fails. engine.atlas --check, validate_city.py and engine.fit
 all call problems(), so no sheet passes while the place itself doesn't work.
 """
@@ -83,21 +84,100 @@ def facts(c, atlas, data):
         got["snow"] = dict(ours=serve["snow"]["treading_hours"], game=serve["snow"]["treading_hours"] / size, estimate=True)
         got["pack_climb"] = dict(ours=k["pack_trail_m"], game=k["pack_trail_m"] / size, estimate=True)
         got["bridge_arch"] = dict(ours=k["bridge_arch_m"], game=k["bridge_arch_m"] / size)
-        books, b = load_yaml(Path(atlas) / "goods.yaml"), k["spare_log"]
-        logs = int(books["upkeep"]["headroom_after_m3"] / b["wood_m3"])  # Whole logs left once the village has mended itself
-        boards = int(logs * b["export_boards"])
-        cost = -books["trade"]["balance_d"] + logs * b["days"] * books["trade"]["outside_net_d_per_day"]
-        got["board_sale"] = dict(boards=boards, need_d=cost / boards if boards else float("inf"), low_d=k["real_board_d"][0], high_d=k["real_board_d"][1])
+        grown = read("growth")
+        got["board_sale"] = (grown["settled"] or {}) | dict(ok=bool(grown["settled"]) and not grown["problems"], price_d=grown["board_price_d"], low_d=k["real_board_d"][0], high_d=k["real_board_d"][1])
     return got
 
 
 def sale(s):
-    """Whether spare boards can cover an ordinary year's loss at a price someone really paid."""
+    """Whether a full village's boards cover an ordinary year's loss at a price someone really paid."""
+    if not s["ok"]:
+        return False, "Selling boards can't cover an ordinary year's loss"
     text = (
-        f"Even at 44 people, about {round(s['boards'], -1)} boards a year can be spared. A buyer who collects them and pays "
-        f"{math.ceil(s['need_d'] * 10) / 10:.1f}d each covers an ordinary year's loss. Real boards fetched {s['low_d']}d to {s['high_d']}d"
+        f"At 44 people about {round(s['boards'], -1):,} boards a year go out at {s['price_d']}d each, which covers an ordinary year's loss with only "
+        f"three guests a night at the Inn. About {round(s['sled_logs'], -1)} of the logs come down by sled in winter from further off. Real boards fetched {s['low_d']}d to {s['high_d']}d"
     )
-    return s["need_d"] <= s["high_d"], text
+    return s["price_d"] <= s["high_d"], text
+
+
+def between(a, b):
+    """The gap between two outlines that don't overlap."""
+    def off(p, s, e):
+        x, y = e[0] - s[0], e[1] - s[1]
+        t = max(0, min(1, ((p[0] - s[0]) * x + (p[1] - s[1]) * y) / (x * x + y * y or 1)))
+        return math.dist(p, (s[0] + t * x, s[1] + t * y))
+
+    return min(off(p, r[k - 1], r[k]) for q, r in ((a, b), (b, a)) for p in q for k in range(len(r)))
+
+
+def spacing(atlas, homes):
+    """The gap from each home to its nearest neighbour, wall to wall."""
+    at = {b["id"]: b["footprint_m"] for b in load_yaml(Path(atlas) / "draft/S4.yaml")["buildings"] if b["id"] in homes}
+    return sorted(min(between(p, q) for m, q in at.items() if m != n) for n, p in at.items())
+
+
+def our_size(atlas, data):
+    """What the engines worked out for each enlarged feature, so nobody has to type it."""
+    read = lambda file: json.loads(Path(file).read_text(encoding="utf-8"))
+    spec, out = load_yaml(Path(atlas).parent / "city.yaml")["hinterland"], Path(data).parents[1]
+    land, mill, bed = read(out / "hinterland.json"), read(Path(data) / "mill.json"), read(Path(data) / "grading.json")["river"]
+    falls = {f["name"]: f for f in read(out / "water/report.json")["falls"]}
+    flow = mill["river"]["mean_m3s"]
+    gaps = spacing(atlas, {b["id"] for b in read(Path(data) / "rooms.json")["buildings"] if b["people"]})
+    got = dict(
+        river=dict(width_m=spec["pool_width_m"], depth_m=round(spec["section_m2"] / spec["pool_width_m"], 2), drawn_depth_m=bed["depth_m"], speed_m_s=mill["river"]["speed_m_s"], flow_m3s=flow, basin_km2=round(land["needed_basin_km2"])),
+        river_in_spring=dict(width_m=spec["pool_width_m"], speed_m_s=mill["river"]["spring_speed_m_s"], flow_m3s=mill["river"]["spring_m3s"]),
+        lake=dict(lake_km2=round(land["lake_km2"]), basin_km2=round(land["needed_basin_km2"]), flow_m3s=flow),
+        winter=dict(usual_ice_days=mill["wheel"]["ice_days"], hard_winter_ice_days=mill["wheel"]["hard_winter_ice_days"]),
+        three_falls=dict(falls=len(falls), total_drop_m=round(sum(f["drop_m"] for f in falls.values()), 1)),
+        ledge=dict(width_m=spec["pool_width_m"], flow_m3s=flow),
+        house_gaps=dict(usual_gap_m=round(gaps[len(gaps) // 2], 1), wide_gap_m=round(gaps[-1], 1)),
+    )
+    return got | {f"{n}_fall": dict(height_m=round(f["drop_m"], 1), width_m=round(f["lip_width_m"]), flow_m3s=flow) for n, f in falls.items()}
+
+
+def apart(ours, real):
+    """How many times our number is above or below the real one. Inside a real spread it is 1."""
+    low, high = real if isinstance(real, list) else (real, real)
+    if low <= ours <= high:
+        return 1.0
+    a, b = (ours, high) if ours > high else (low, ours)
+    return a / b if b > 0 else math.inf
+
+
+def real_places(c, sizes):
+    """Each enlarged feature against real places. One place has to agree with every number at once."""
+    most = c["real_within"]
+    for f in c["enlarged"]:
+        ours, why, close = {**f.get("ours", {}), **sizes.get(f["id"], {})}, [], []
+        if f.get("invented"):
+            if len(str(f["invented"])) < 30:
+                why.append("our own invention, with no reason given")
+        elif not f.get("exists") or any("-REC-" in s for s in f["exists"]):
+            why.append("neither the game nor lore says it exists")
+        lost = [k for k in f["match"] if k not in ours]
+        if lost or len(f["match"]) < 2:
+            why.append(f"nothing measures our {', '.join(lost)}" if lost else "one number is not enough to compare")
+        for p in f.get("places") or []:
+            if not lost and p.get("sources") and all(k in p for k in f["match"]):
+                close.append((max(apart(ours[k], p[k]) for k in f["match"]), max(f["match"], key=lambda k: apart(ours[k], p[k])), p["name"]))
+        best = min(close, default=None)
+        if not best:
+            why.append("no real place has all of these numbers")
+        elif best[0] > most:
+            why.append(f"the closest real place, {best[2]}, is {best[0]:.1f} times off in {best[1]}")
+        yield dict(id=f["id"], what=f["what"], invented=f.get("invented"), ours={k: ours.get(k) for k in f["match"]}, place=best and best[2], off_times=best and round(best[0], 2), off_in=best and best[1],
+                   places=f.get("places") or [], differs=f.get("differs"), ok=not why, why=why)
+
+
+def unmatched(c):
+    """Every kind of stretching has to name its real places, or say why it needs none."""
+    known = {f["id"] for f in c["enlarged"]}
+    for s in c["stretch"]:
+        if not s.get("real") and not s.get("no_place"):
+            yield f"{s['what']}: enlarged, with no real place like it"
+        for r in set(s.get("real") or []) - known:
+            yield f"{s['what']}: {r} is not listed under enlarged"
 
 
 # Tests a line in the game comparison can name. Each returns whether it holds and the number behind it.
@@ -190,6 +270,7 @@ def problems(city):
     lines, sizes = judge(c, atlas, data)
     bad = [f"In the game: {r['line']}. Here: {r['value']}" for r in lines if not r["ok"]]
     bad += [f"{r['what']}: {', '.join(r['why'])}" for r in sizes if not r["ok"]]
+    bad += [f"{r['what']}: {', '.join(r['why'])}" for r in real_places(c, our_size(atlas, data)) if not r["ok"]] + list(unmatched(c))
     bad += [f"{m['id']}: no number to test" for m in c["measures"] if m["id"] not in {r["id"] for r in sizes}]
     known = {r["id"] for r in lines} | {r["id"] for r in sizes}
     for n in c["never_break"]:
@@ -197,8 +278,8 @@ def problems(city):
         if lost or not n["guarded_by"]:
             bad.append(f"{n['what']}: nothing guards this ({', '.join(lost) or 'empty'})")
     claims = {d["id"]: d for d in map(json.loads, (atlas.parent / "claims.jsonl").read_text(encoding="utf-8").splitlines())}
-    for row in c["came_for"] + c["never_break"] + c["works_in_game"]:
-        for s in row.get("sources") or []:
+    for row in c["came_for"] + c["never_break"] + c["works_in_game"] + c["enlarged"] + [p | dict(what=p["name"]) for f in c["enlarged"] for p in f.get("places") or []]:
+        for s in (row.get("sources") or []) + (row.get("exists") or []):
             if s not in claims or claims[s]["notes"].startswith("SUPERSEDED"):
                 bad.append(f"{row.get('id') or row['what']}: {s} is missing or replaced")
     bad += [f"{r['sheet']}: {r['why']}" for r in signed(c, load_yaml(atlas / "sheets.yaml")["sheets"], atlas) if not r["ok"]]
@@ -212,7 +293,7 @@ def run(city):
     out = dict(
         note="Tests whether the place works, not whether it is beautiful. Reasons are ours unless a source is named.",
         question=c["question"], came_for=c["came_for"], keeps_them=c["keeps_them"], never_break=c["never_break"], stretch=c["stretch"], twice_as_bad=c["twice_as_bad"],
-        game=lines, sizes=sizes, reviews=list(signed(c, load_yaml(atlas / "sheets.yaml")["sheets"], atlas)), problems=problems(city),
+        game=lines, sizes=sizes, real=list(real_places(c, our_size(atlas, data))), reviews=list(signed(c, load_yaml(atlas / "sheets.yaml")["sheets"], atlas)), problems=problems(city),
     )
     (data / "founding.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
     return out
@@ -231,5 +312,7 @@ if __name__ == "__main__":
     for r in got["sizes"]:
         number = lambda x: "-" if x is None else f"{x:.2f}"
         print("ok  " if r["ok"] else "FAIL", r["what"], f"| game size {number(r['game'])}, ours {number(r['ours'])} {r['unit']}", f"| {r['times_worse']:.1f}x worse" if r["times_worse"] else "", "|", "; ".join(r["why"]))
+    for r in got["real"]:
+        print("ok  " if r["ok"] else "FAIL", r["what"], "|", r["ours"], "|", f"{r['place']}, {r['off_times']}x off in {r['off_in']}" if r["place"] else "no real place", "|", "ours, invented" if r["invented"] else "", "; ".join(r["why"]))
     print("\n".join(got["problems"]) or "Nothing here would have made the founders leave.")
     sys.exit(bool(got["problems"]))

@@ -150,7 +150,7 @@ def build() -> None:
         "ground_totals": ground_totals,
         "open_points": goods["open_points"],
         "limits": [
-            "Only IMPORT rows count toward the 43.6 t import bill; zero lumber profit is counted.",
+            f"Only IMPORT rows count toward the {goods['trade']['import_kg'] / 1000:.1f} t import bill; zero lumber profit is counted.",
             f"Upkeep uses {works_used}/{works_allowed} works days ({stress_gap} d short at half roof output).",
             f"S14 places {g_new:,} m² of new beds vs {g_need:,} m² needed; reed comes from Lake Ilinalta (RW-REC-053).",
         ],

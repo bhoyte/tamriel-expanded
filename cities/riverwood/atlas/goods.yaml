@@ -1,21 +1,22 @@
 sheet: S9
 title: Goods and stores
 version: 1
-case: 44 residents in 12 homes. Busy inn, ordinary year, valley pack route. No soldier income.
+case: 44 residents in 12 homes. Ten guest beds, three occupied in season and one in winter. Ordinary pack year.
+  The separate sled trial needs a buyer.
 read_me:
 - Use stock and full_pct in snapshot_months order at the end of each month. In end_month and all monthly work arrays,
   January comes first.
-- A unit is a count, a mass or a volume. Divide kg by the package size to draw full containers and a part-filled last
-  one. Capacity is a storage proposal, subject to interior fit.
+- A unit is a count, a mass or a volume. Divide kg by the package size to draw full containers and a part-filled
+  last one. Capacity is a storage proposal, subject to interior fit.
 - Only rows with commodity count as imports. Other rows can be transfers or transformed goods. Never add bread meal,
   brew grain or repair stock to imports.
 - pack means calculated from the S2 pack case. trial means our design. conditional needs ground or a supplier. unfunded
   shows desired stock if supply can be arranged. Every vessel size, tool life, seasonal workshop batch and maintenance
   rate is ours unless sourced.
-- Use S4 place IDs for stock. For tools with distributed, divide the named sets among those places. The other tools stay
-  at their listed place between uses. A missing sale is not surplus income.
-- The pen uses S5 ID FN-cow-paddock. Horses count typical occupied places with visitors. The hired string goes home each
-  day. Fixed goods have no issue series.
+- Use S4 place IDs for stock. For tools with distributed, divide the named sets among those places. The other tools
+  stay at their listed place between uses. A missing sale is not surplus income.
+- The pen uses S5 ID FN-cow-paddock. Horses count typical occupied places with visitors. The hired string goes home
+  each day. Fixed goods have no issue series.
 snapshot_months:
 - January
 - April
@@ -35,8 +36,9 @@ month_order:
 - Nov
 - Dec
 evidence:
-  pack: pipeline/cities/riverwood/options.json > stages.44.pack.busy and production. Food masses from food.json > stages.44.cases.contract.
-    Use pack carriage and the 25-worker pack calendar, not the cart bill.
+  pack: Replay options.json stages.44.pack.production and the valley route with people.yaml inn.guests and upkeep.existing_works_days.
+    See engine.people.stage. Use the 16/18/6 spring saw year. In high water the last cuts can slip to June. The
+    saved busy case tests full beds.
   rules:
   - cities/riverwood/city.yaml > provisioning, woodland, livelihood, access_options
   - engine/food.py year
@@ -49,6 +51,8 @@ evidence:
   - RW-HIST-068 reed yield comparison
   - RW-REC-045 roof choice
   - RW-LORE-006 soldiers buy lumber, excluded from revenue
+  - Orgnar and Delphine on thin custom, local dialogue checked in reviews/riverwood_guests_and_winter.md. The two
+    occupancy rates are a trial.
 calendar:
   month_days:
   - 31
@@ -64,44 +68,44 @@ calendar:
   - 30
   - 31
   guests:
-  - 62
-  - 56
-  - 62
-  - 300
-  - 310
-  - 300
-  - 310
-  - 310
-  - 300
-  - 310
-  - 300
-  - 70
+  - 31
+  - 28
+  - 31
+  - 90
+  - 93
+  - 90
+  - 93
+  - 93
+  - 90
+  - 93
+  - 90
+  - 33
   resident_horses: 2
   visitor_horse_days:
-  - 31.0
-  - 28.0
-  - 31.0
-  - 150.0
-  - 155.0
-  - 150.0
-  - 155.0
-  - 155.0
-  - 150.0
-  - 155.0
-  - 150.0
-  - 35.0
+  - 15.5
+  - 14.0
+  - 15.5
+  - 45.0
+  - 46.5
+  - 45.0
+  - 46.5
+  - 46.5
+  - 45.0
+  - 46.5
+  - 45.0
+  - 16.5
   loads:
   - 0
   - 0
   - 0
-  - 13
-  - 13
-  - 13
-  - 12
   - 9
   - 9
   - 9
-  - 13
+  - 9
+  - 9
+  - 4
+  - 5
+  - 9
   - 0
   contracts: 7
   opening: April 1
@@ -109,22 +113,18 @@ calendar:
   pack_offsets_days:
     dense:
     - 4
-    - 6
-    - 8
-    - 12
-    - 14
-    - 16
-    hay:
     - 4
     - 6
     - 8
-    - 12
-    - 14
-    - 16
-    - 17
-  stock_rule: Begin April 1 with 30 closed-season days on hand. Each order supplies one seventh of the year, evenly divided
-    among six dense and seven hay loads on the listed offsets. Deliver before use. Draw summer demand over 245 days and
-    winter demand over 120. March 31 returns to the same buffer.
+    - 10
+    hay:
+    - 6
+    - 8
+    - 10
+    - 11
+  stock_rule: On 1 April hold 30 winter days. Receive a seventh of each item per order in equal shares by cargo
+    type. Offsets count from zero. Two dense turns on day four. Deliver before use. The road takes bulk loads for
+    245 days including 1 December. The last 120 days return the same buffer.
   workers: 25
   available:
   - 450
@@ -140,31 +140,31 @@ calendar:
   - 400
   - 400
   local:
-  - 315
-  - 287
-  - 335
-  - 339
-  - 348
+  - 311
+  - 283
+  - 331
+  - 312
   - 320
-  - 327
-  - 308
-  - 305
-  - 324
-  - 322
-  - 321
+  - 293
+  - 299
+  - 281
+  - 277
+  - 296
+  - 295
+  - 317
   outside:
-  - 135
-  - 113
-  - 115
-  - 111
-  - 127
+  - 139
+  - 117
+  - 119
+  - 138
   - 155
-  - 173
+  - 182
+  - 192
   - 216
-  - 195
-  - 151
-  - 78
-  - 79
+  - 216
+  - 179
+  - 105
+  - 83
   spare:
   - 0
   - 0
@@ -172,26 +172,26 @@ calendar:
   - 0
   - 0
   - 0
-  - 0
-  - 1
-  - 0
+  - 9
+  - 28
+  - 7
   - 0
   - 0
   - 0
   task_days:
     home:
-    - 124.0
-    - 112.0
-    - 124.0
-    - 120.0
-    - 124.0
-    - 120.0
-    - 124.0
-    - 124.0
-    - 120.0
-    - 124.0
-    - 120.0
-    - 124.0
+    - 124.0000155
+    - 112.000014
+    - 124.0000155
+    - 120.000015
+    - 124.0000155
+    - 120.000015
+    - 124.0000155
+    - 124.0000155
+    - 120.000015
+    - 124.0000155
+    - 120.000015
+    - 124.0000155
     inn_team:
     - 46.5
     - 42.0
@@ -206,31 +206,31 @@ calendar:
     - 45.0
     - 46.5
     visiting:
-    - 5.8125
-    - 5.25
-    - 5.8125
-    - 28.125
-    - 29.0625
-    - 28.125
-    - 29.0625
-    - 29.0625
-    - 28.125
-    - 29.0625
-    - 28.125
-    - 6.5625
+    - 2.90625
+    - 2.625
+    - 2.90625
+    - 8.4375
+    - 8.71875
+    - 8.4375
+    - 8.71875
+    - 8.71875
+    - 8.4375
+    - 8.71875
+    - 8.4375
+    - 3.09375
     grinding:
-    - 46.9732
-    - 42.4274
-    - 46.9732
-    - 53.3637
-    - 55.1425
-    - 53.3637
-    - 55.1425
-    - 55.1425
-    - 53.3637
-    - 55.1425
-    - 53.3637
-    - 47.2368
+    - 45.9520786
+    - 41.5051032
+    - 45.9520786
+    - 46.4461869
+    - 47.9943932
+    - 46.4461869
+    - 47.9943932
+    - 47.9943932
+    - 46.4461869
+    - 47.9943932
+    - 46.4461869
+    - 46.0179597
     forge:
     - 15.0
     - 15.0
@@ -245,9 +245,9 @@ calendar:
     - 15.0
     - 15.0
     forestry:
-    - 59.5079
-    - 52.367
-    - 47.6063
+    - 59.5079295
+    - 52.3669779
+    - 47.6063436
     - 0.0
     - 0.0
     - 0.0
@@ -255,8 +255,8 @@ calendar:
     - 0.0
     - 0.0
     - 0.0
-    - 19.0425
-    - 59.5079
+    - 19.0425374
+    - 59.5079295
     mill:
     - 0.0
     - 0.0
@@ -313,40 +313,40 @@ calendar:
     - 0.0
     - 0.0
     - 0.0
-    - 3.25
-    - 3.25
-    - 3.25
-    - 3.0
     - 2.25
     - 2.25
     - 2.25
-    - 3.25
+    - 2.25
+    - 2.25
+    - 1.0
+    - 1.25
+    - 2.25
     - 0.0
-  rule: Round the sum of local tasks up once each month. Maintenance and forge details below subdivide those days. They
-    are not additional shifts.
+  rule: Round the sum of local tasks up once each month. Maintenance and forge details below subdivide those days.
+    They are not additional shifts.
 trade:
-  import_kg: 43602.254
-  bill_d: 15906.204
+  import_kg: 29650.5249
+  bill_d: 12480.3194
   receipts_d:
-    inn: 5380
-    stable: 2690.0
-    repair: 273.727
-  outside_days: 1648
+    inn: 1710
+    stable: 855.0
+    repair: 273.72702
+  outside_days: 1841
   outside_net_d_per_day: 3.0893
-  outside_d: 5091.1629
-  balance_d: -2471.314
+  outside_d: 5687.3975
+  balance_d: -3954.1949
   currency: Historical comparison pence. Not septims. Gate costs before freight.
   sold_services:
-    guest_days: 2690
-    horse_days: 1345
+    guest_days: 855
+    horse_days: 427.5
     paid_smith_days: 60
   board_sales_m3: 0
-  war: Current orders mentioned in the game. No quantity, price or continuing sale credited. No farm surplus, milk, eggs,
-    hunt or fish credited.
+  war: Current orders mentioned in the game. No quantity, price or continuing sale credited. No farm surplus, milk,
+    eggs, hunt or fish credited.
   open: Clothing, rent, taxes, animals, lamp fuel, soap, pitch and reed procurement are unpriced. Neither the garden
     shortfall nor further wages are included in the base bill.
-  sales_note: Inn 5380d, stabling 2690d and outside forge work 273.73d. Paid absences add 5091.16d. No sale of timber
-    or grain.
+  sales_note: Meals and beds bring 1,710d, stabling 855d and visiting forge customers 273.73d. Paid absences add
+    5,687.40d. The gap assumes no timber buyer.
 garden:
   required_gross_m2: 3069.36
   fenced_gross_m2:
@@ -370,11 +370,11 @@ garden:
   - 0.4
   - 0.0
   - 0.0
-  rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. S14 places the extra beds in five new gardens.
-    They share the soil that already grows potatoes, cabbages and leeks beside the mill. If a crop fails, buy the missing roots or cut the ration. Price at the existing vegetable proxy
-    before freight.
-  cool_space: The cellar holds bought roots, the two older gardens' crops, dairy and cheese. Roots from the new gardens
-    stay in two earth heaps. The grain and dry peas stay elsewhere.
+  rule: S5 fence polygons times 70% planted and 8,000 kg per planted hectare. S14 places the extra beds in five
+    new gardens. They share the soil that already grows potatoes, cabbages and leeks beside the mill. If a crop
+    fails, buy the missing roots or cut the ration. Price at the existing vegetable proxy before freight.
+  cool_space: The cellar holds bought roots, the two older gardens' crops, dairy and cheese. Roots from the new
+    gardens stay in two earth heaps. The grain and dry peas stay elsewhere.
 items:
 - id: buy-wheat
   name: Bread and brew wheat
@@ -382,273 +382,273 @@ items:
   unit: kg
   container: 84 sacks on raised slats, 40 kg each
   capacity: 3360
-  received: 6881.9887
-  issued: 6881.9887
+  received: 6208.4714
+  issued: 6208.4714
   stock:
-  - 1502.6593
-  - 895.0518
-  - 2021.0238
-  - 2163.8545
+  - 1469.9928
+  - 864.9021
+  - 1938.5972
+  - 2125.3678
   full_pct:
-  - 44.7
-  - 26.6
-  - 60.1
-  - 64.4
+  - 43.7
+  - 25.7
+  - 57.7
+  - 63.3
   end_month:
-  - 1502.6593
-  - 1029.9125
-  - 506.5144
-  - 895.0518
-  - 1263.7691
-  - 1652.3065
-  - 2021.0238
-  - 2062.0273
-  - 2122.851
-  - 2163.8545
-  - 2552.392
-  - 2026.0575
+  - 1469.9928
+  - 1007.5231
+  - 495.5032
+  - 864.9021
+  - 1217.0502
+  - 1586.4491
+  - 1938.5972
+  - 2290.7453
+  - 2305.3745
+  - 2125.3678
+  - 2494.7668
+  - 1982.0127
   sign: A chalk notch for each sack sent to the querns.
   basis: pack
   commodity: wheat
-  buffer_kg: 506.5144
-  peak_before_use_kg: 2909.1543
-  least_kg: 427.2339
-  design_peak_kg: 3226.2763
-  gate_cost_d: 2398.4091
+  buffer_kg: 495.5032
+  peak_before_use_kg: 2908.7872
+  least_kg: 426.4998
+  design_peak_kg: 3081.2957
+  gate_cost_d: 2163.6848
 - id: buy-wheat-reserve
   name: Second wheat lot
   place: ST-grain-reserve
   unit: kg
   container: 70 sacks behind a separate latch, 40 kg each
   capacity: 2800
-  received: 5630.718
-  issued: 5630.718
+  received: 5079.6584
+  issued: 5079.6584
   stock:
-  - 1229.4485
-  - 732.3151
-  - 1653.5649
-  - 1770.4264
+  - 1202.7214
+  - 707.6472
+  - 1586.125
+  - 1738.9373
   full_pct:
-  - 43.9
-  - 26.2
-  - 59.1
-  - 63.2
+  - 43.0
+  - 25.3
+  - 56.6
+  - 62.1
   end_month:
-  - 1229.4485
-  - 842.6557
-  - 414.4208
-  - 732.3151
-  - 1033.9929
-  - 1351.8871
-  - 1653.5649
-  - 1687.1133
-  - 1736.8781
-  - 1770.4264
-  - 2088.3207
-  - 1657.6834
+  - 1202.7214
+  - 824.3371
+  - 405.4117
+  - 707.6472
+  - 995.7683
+  - 1298.0038
+  - 1586.125
+  - 1874.2462
+  - 1886.2155
+  - 1738.9373
+  - 2041.1728
+  - 1621.6468
   sign: Air gap behind the last row. Never put both lots under one roof.
   basis: pack
   commodity: wheat
-  buffer_kg: 414.4208
-  peak_before_use_kg: 2380.2171
-  least_kg: 349.555
-  design_peak_kg: 2639.6806
-  gate_cost_d: 1962.3347
+  buffer_kg: 405.4117
+  peak_before_use_kg: 2379.9168
+  least_kg: 348.9544
+  design_peak_kg: 2521.0601
+  gate_cost_d: 1770.2876
 - id: buy-peas
   name: Dry peas
   place: Riverwood Trader
   unit: kg
   container: 30 tied sacks, 25 kg each
   capacity: 750
-  received: 1562.5
-  issued: 1562.5
+  received: 1409.5833
+  issued: 1409.5833
   stock:
-  - 341.1667
-  - 203.2143
-  - 458.8571
-  - 491.2857
+  - 333.75
+  - 196.369
+  - 440.1429
+  - 482.5476
   full_pct:
-  - 45.5
-  - 27.1
-  - 61.2
-  - 65.5
+  - 44.5
+  - 26.2
+  - 58.7
+  - 64.3
   end_month:
-  - 341.1667
-  - 233.8333
-  - 115.0
-  - 203.2143
-  - 286.9286
-  - 375.1429
-  - 458.8571
-  - 468.1667
-  - 481.9762
-  - 491.2857
-  - 579.5
-  - 460.0
+  - 333.75
+  - 228.75
+  - 112.5
+  - 196.369
+  - 276.3214
+  - 360.1905
+  - 440.1429
+  - 520.0952
+  - 523.4167
+  - 482.5476
+  - 566.4167
+  - 450.0
   sign: A scoop hung mouth down beside the pea bin.
   basis: pack
   commodity: peas
-  buffer_kg: 115.0
-  peak_before_use_kg: 660.5
-  least_kg: 97.0
-  design_peak_kg: 732.5
-  gate_cost_d: 391.7091
+  buffer_kg: 112.5
+  peak_before_use_kg: 660.4167
+  least_kg: 96.8333
+  design_peak_kg: 699.5833
+  gate_cost_d: 353.3739
 - id: buy-butter
   name: Butter
   place: ST-cellar
   unit: kg
   container: 40 lidded crocks, 10 kg each
   capacity: 400
-  received: 833.3333
-  issued: 833.3333
+  received: 751.7778
+  issued: 751.7778
   stock:
-  - 181.9556
-  - 108.381
-  - 244.7238
-  - 262.019
+  - 178.0
+  - 104.7302
+  - 234.7429
+  - 257.3587
   full_pct:
-  - 45.5
-  - 27.1
-  - 61.2
-  - 65.5
+  - 44.5
+  - 26.2
+  - 58.7
+  - 64.3
   end_month:
-  - 181.9556
-  - 124.7111
-  - 61.3333
-  - 108.381
-  - 153.0286
-  - 200.0762
-  - 244.7238
-  - 249.6889
-  - 257.054
-  - 262.019
-  - 309.0667
-  - 245.3333
+  - 178.0
+  - 122.0
+  - 60.0
+  - 104.7302
+  - 147.3714
+  - 192.1016
+  - 234.7429
+  - 277.3841
+  - 279.1556
+  - 257.3587
+  - 302.0889
+  - 240.0
   sign: Small crocks low in the dark, empty crocks nested at the door.
   basis: pack
   commodity: butter
-  buffer_kg: 61.3333
-  peak_before_use_kg: 352.2667
-  least_kg: 51.7333
-  design_peak_kg: 390.6667
-  gate_cost_d: 2072.1393
+  buffer_kg: 60.0
+  peak_before_use_kg: 352.2222
+  least_kg: 51.6444
+  design_peak_kg: 373.1111
+  gate_cost_d: 1869.3459
 - id: buy-cheese
   name: Cheese
   place: ST-cellar
   unit: kg
   container: 90 cheeses on slatted shelves, 5 kg each
   capacity: 450
-  received: 937.5
-  issued: 937.5
+  received: 845.75
+  issued: 845.75
   stock:
-  - 204.7
-  - 121.9286
-  - 275.3143
-  - 294.7714
+  - 200.25
+  - 117.8214
+  - 264.0857
+  - 289.5286
   full_pct:
-  - 45.5
-  - 27.1
-  - 61.2
-  - 65.5
+  - 44.5
+  - 26.2
+  - 58.7
+  - 64.3
   end_month:
-  - 204.7
-  - 140.3
-  - 69.0
-  - 121.9286
-  - 172.1571
-  - 225.0857
-  - 275.3143
-  - 280.9
-  - 289.1857
-  - 294.7714
-  - 347.7
-  - 276.0
+  - 200.25
+  - 137.25
+  - 67.5
+  - 117.8214
+  - 165.7929
+  - 216.1143
+  - 264.0857
+  - 312.0571
+  - 314.05
+  - 289.5286
+  - 339.85
+  - 270.0
   sign: Cloth circles left where cheeses came off the shelf.
   basis: pack
   commodity: cheese
-  buffer_kg: 69.0
-  peak_before_use_kg: 396.3
-  least_kg: 58.2
-  design_peak_kg: 439.5
-  gate_cost_d: 1138.9491
+  buffer_kg: 67.5
+  peak_before_use_kg: 396.25
+  least_kg: 58.1
+  design_peak_kg: 419.75
+  gate_cost_d: 1027.484
 - id: buy-vegetables
   name: Bought roots and greens
   place: ST-cellar
   unit: kg
   container: 40 vented crates, 25 kg each
   capacity: 1000
-  received: 2031.1584
-  issued: 2031.1584
+  received: 1664.1584
+  issued: 1664.1584
   stock:
-  - 443.4967
-  - 264.1667
-  - 596.4874
-  - 638.6426
+  - 394.0263
+  - 231.8339
+  - 519.634
+  - 569.6972
   full_pct:
-  - 44.3
-  - 26.4
-  - 59.6
-  - 63.9
+  - 39.4
+  - 23.2
+  - 52.0
+  - 57.0
   end_month:
-  - 443.4967
-  - 303.9696
-  - 149.4933
-  - 264.1667
-  - 372.9903
-  - 487.6637
-  - 596.4874
-  - 608.5892
-  - 626.5408
-  - 638.6426
-  - 753.316
-  - 597.973
+  - 394.0263
+  - 270.063
+  - 132.8178
+  - 231.8339
+  - 326.2259
+  - 425.242
+  - 519.634
+  - 614.026
+  - 617.9473
+  - 569.6972
+  - 668.7133
+  - 531.2714
   sign: Count the bought crates separately from the garden harvest.
   basis: pack
   commodity: vegetables
-  buffer_kg: 149.4933
-  peak_before_use_kg: 858.6113
-  least_kg: 126.0943
-  design_peak_kg: 952.2071
-  gate_cost_d: 509.1989
+  buffer_kg: 132.8178
+  peak_before_use_kg: 779.6899
+  least_kg: 114.3217
+  design_peak_kg: 825.9302
+  gate_cost_d: 417.1943
 - id: buy-salt
   name: Salt
   place: Riverwood Trader
   unit: kg
   container: 8 small covered kegs, 10 kg each
   capacity: 80
-  received: 150.0
-  issued: 150.0
+  received: 135.32
+  issued: 135.32
   stock:
-  - 32.752
-  - 19.5086
-  - 44.0503
-  - 47.1634
+  - 32.04
+  - 18.8514
+  - 42.2537
+  - 46.3246
   full_pct:
-  - 40.9
-  - 24.4
-  - 55.1
-  - 59.0
+  - 40.0
+  - 23.6
+  - 52.8
+  - 57.9
   end_month:
-  - 32.752
-  - 22.448
-  - 11.04
-  - 19.5086
-  - 27.5451
-  - 36.0137
-  - 44.0503
-  - 44.944
-  - 46.2697
-  - 47.1634
-  - 55.632
-  - 44.16
+  - 32.04
+  - 21.96
+  - 10.8
+  - 18.8514
+  - 26.5269
+  - 34.5783
+  - 42.2537
+  - 49.9291
+  - 50.248
+  - 46.3246
+  - 54.376
+  - 43.2
   sign: White crust at the scoop. Separate from wet hides.
   basis: pack
   commodity: salt
-  buffer_kg: 11.04
-  peak_before_use_kg: 63.408
-  least_kg: 9.312
-  design_peak_kg: 70.32
-  gate_cost_d: 46.9225
+  buffer_kg: 10.8
+  peak_before_use_kg: 63.4
+  least_kg: 9.296
+  design_peak_kg: 67.16
+  gate_cost_d: 42.3304
 - id: buy-iron
   name: Iron stock
   place: Alvor's house and forge
@@ -675,8 +675,8 @@ items:
   - 50.1957
   - 65.362
   - 79.8434
-  - 82.4201
-  - 85.6817
+  - 94.3249
+  - 95.2055
   - 88.2583
   - 103.4247
   - 82.1918
@@ -684,7 +684,7 @@ items:
   basis: pack
   commodity: iron
   buffer_kg: 20.5479
-  peak_before_use_kg: 115.7534
+  peak_before_use_kg: 119.863
   least_kg: 17.8082
   design_peak_kg: 126.7123
   gate_cost_d: 1011.6498
@@ -694,78 +694,78 @@ items:
   unit: kg
   container: 120 sack equivalents in raised feed chests, 25 kg each
   capacity: 3000
-  received: 10157.5556
-  issued: 10157.5556
+  received: 4611.7778
+  issued: 4611.7778
   stock:
-  - 1032.4
-  - 725.746
-  - 1787.4286
-  - 1398.0317
+  - 763.4222
+  - 477.4921
+  - 1108.7238
+  - 1081.1302
   full_pct:
-  - 34.4
-  - 24.2
-  - 59.6
-  - 46.6
+  - 25.4
+  - 15.9
+  - 37.0
+  - 36.0
   end_month:
-  - 1032.4
-  - 707.6
-  - 348.0
-  - 725.746
-  - 1067.7143
-  - 1445.4603
-  - 1787.4286
-  - 1645.7037
-  - 1539.7566
-  - 1398.0317
-  - 1775.7778
-  - 1392.0
+  - 763.4222
+  - 523.2444
+  - 257.3333
+  - 477.4921
+  - 683.0286
+  - 903.1873
+  - 1108.7238
+  - 1314.2603
+  - 1270.8889
+  - 1081.1302
+  - 1301.2889
+  - 1029.3333
   sign: Worn lip where the daily scoop rests.
   basis: pack
   commodity: oats
-  buffer_kg: 348.0
-  peak_before_use_kg: 2419.7778
-  least_kg: 204.8889
-  design_peak_kg: 2992.2222
-  gate_cost_d: 2065.3405
+  buffer_kg: 257.3333
+  peak_before_use_kg: 1652.2222
+  least_kg: 198.8444
+  design_peak_kg: 1798.4444
+  gate_cost_d: 937.7149
 - id: buy-hay
   name: Loose hay
   place: ST-hay-barn
   unit: kg
   container: 52 cubic metres in the loft at 100 kg per cubic metre, 100 kg each
   capacity: 5200
-  received: 15167.5
-  issued: 15167.5
+  received: 8694.0278
+  issued: 8694.0278
   stock:
-  - 2012.3889
-  - 1320.119
-  - 2834.2687
-  - 2800.7143
+  - 1698.4167
+  - 1030.3373
+  - 2351.5714
+  - 2430.8016
   full_pct:
-  - 38.7
-  - 25.4
-  - 54.5
-  - 53.9
+  - 32.7
+  - 19.8
+  - 45.2
+  - 46.7
   end_month:
-  - 2012.3889
-  - 1379.2778
-  - 678.3333
-  - 1320.119
-  - 1911.0714
-  - 2552.8571
-  - 2834.2687
-  - 2806.1395
-  - 2828.8435
-  - 2800.7143
-  - 3442.5
-  - 2713.3333
+  - 1698.4167
+  - 1164.0833
+  - 572.5
+  - 1030.3373
+  - 1462.0357
+  - 1919.873
+  - 2351.5714
+  - 2783.2698
+  - 2309.6042
+  - 2430.8016
+  - 2888.6389
+  - 2290.0
   sign: Sweepings under the loft hatch. In spring the fork reaches the floor.
   basis: pack
   commodity: hay
-  buffer_kg: 678.3333
-  peak_before_use_kg: 4306.6667
-  least_kg: 475.0
-  design_peak_kg: 5170.8333
-  gate_cost_d: 833.9105
+  buffer_kg: 572.5
+  peak_before_use_kg: 3489.8333
+  least_kg: 415.6667
+  design_peak_kg: 3777.3611
+  gate_cost_d: 477.9984
 - id: crop-east
   name: East garden inside S5
   place: ST-cellar
@@ -1474,31 +1474,31 @@ items:
   unit: kg
   container: Three 25 kg covered flour boxes
   capacity: 75
-  received: 9882.1674
-  issued: 9882.1674
+  received: 9905.5918
+  issued: 9905.5918
   stock:
-  - 24.2443
-  - 28.4606
-  - 28.4606
-  - 28.4606
+  - 26.3524
+  - 27.5237
+  - 27.5237
+  - 27.5237
   full_pct:
-  - 32.3
-  - 37.9
-  - 37.9
-  - 37.9
+  - 35.1
+  - 36.7
+  - 36.7
+  - 36.7
   end_month:
-  - 24.2443
-  - 24.2443
-  - 24.2443
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 28.4606
-  - 24.3803
+  - 26.3524
+  - 26.3524
+  - 26.3524
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 27.5237
+  - 26.3902
   sign: A pale dust ring on the quern shelf.
   basis: trial
   flow: One day of village demand shown at the inn as a staging trial. Drawn from wheat above, never another purchase.
@@ -1508,31 +1508,31 @@ items:
   unit: kg
   container: One four-kilo brew measure
   capacity: 4
-  received: 281.25
-  issued: 281.25
+  received: 281.9167
+  issued: 281.9167
   stock:
-  - 0.69
-  - 0.81
-  - 0.81
-  - 0.81
+  - 0.75
+  - 0.7833
+  - 0.7833
+  - 0.7833
   full_pct:
-  - 17.2
-  - 20.2
-  - 20.2
-  - 20.2
+  - 18.8
+  - 19.6
+  - 19.6
+  - 19.6
   end_month:
-  - 0.69
-  - 0.69
-  - 0.69
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.81
-  - 0.6939
+  - 0.75
+  - 0.75
+  - 0.75
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7833
+  - 0.7511
   sign: A damp draining board beside the tun.
   basis: trial
   flow: One day of village demand shown at the inn as a staging trial. Drawn from wheat above, never another purchase.
@@ -1671,7 +1671,8 @@ items:
   - 6.0
   sign: Short wick ends. No separate fat import in the paid bill.
   basis: unfunded
-  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until
+    sourced.
 - id: soap
   name: Wash soap
   place: Sleeping Giant Inn
@@ -1705,7 +1706,8 @@ items:
   - 5.0
   sign: A small chipped bar above the wash tub.
   basis: unfunded
-  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until
+    sourced.
 - id: grease
   name: Bearing and runner grease
   place: Sawmill
@@ -1739,7 +1741,8 @@ items:
   - 2.0
   sign: Blackened rag on a peg.
   basis: unfunded
-  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until
+    sourced.
 - id: pitch
   name: Pitch for joints and buckets
   place: Sawmill
@@ -1773,7 +1776,8 @@ items:
   - 3.0
   sign: Dark seams at the joint.
   basis: unfunded
-  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until
+    sourced.
 - id: linen
   name: Linen for repairs
   place: Riverwood Trader
@@ -1807,7 +1811,8 @@ items:
   - 8.0
   sign: Patch squares cut from the end of a bolt.
   basis: unfunded
-  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until sourced.
+  flow: Trial draw with a refill every two months. Supply and payment unresolved. Exclude from the pack bill until
+    sourced.
 - id: horses
   name: Resident horses
   place: WK-stables
@@ -1816,18 +1821,19 @@ items:
   capacity: 7
   owned: 2
   stock:
-  - 3
-  - 7
-  - 7
-  - 7
+  - 2.5
+  - 3.5
+  - 3.5
+  - 3.5
   full_pct:
-  - 42.9
-  - 100.0
-  - 100.0
-  - 100.0
-  sign: Two permanent head ropes. Five more hooks wear smooth in summer.
+  - 35.7
+  - 50.0
+  - 50.0
+  - 50.0
+  sign: Two permanent head ropes. A visiting rider leaves damp tack on a spare hook.
   basis: trial
-  flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
+  flow: Mean occupancy including riders. Half a horse means one stall in use every other night. Seven stalls remain
+    available.
 - id: cow
   name: Village cow
   place: FN-cow-paddock
@@ -1958,7 +1964,8 @@ items:
   - 100.0
   - 100.0
   - 100.0
-  sign: Dark, wet paddles and spray on the stone pier. It turns whenever the river is free of bank ice.
+  sign: Dark paddles and spray on the pier. The saw can run in winter. The village waits for the logs before starting
+    its own forty shifts.
   basis: trial
   flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
 tools:
@@ -3486,8 +3493,8 @@ smith:
     edges_and_mill_pins: 56
     building_nails_and_hinges: 56
     scale_and_loss: 20
-  note: Iron is one annual import. These trial shares divide it. The 60 fee days sit inside 180. Spare smith time is
-    for fitting, nails and urgent breaks.
+  note: Iron is one annual import. These trial shares divide it. The 60 fee days sit inside 180. Spare smith time
+    is for fitting, nails and urgent breaks.
 wood:
   cap_m3: 310.5381
   base_m3: 264.4797
@@ -3538,23 +3545,23 @@ wood:
   - 0
   - 0
   - 0
-  storage: Solid fire demand includes the slab credit. Multiply by 488/315 for stacked volume. Winter cutting and illustrative
-    monthly burn form a rolling stock peaking at one year in March. Carry seasoned stock across years. The common yard
-    and twelve racks total one stock.
-  in_progress: Roundwood outside the saw is issued directly to repairs and hewing. No additional offcut sale. Keep salt
-    dry, iron at the forge, charcoal in its own shed.
+  storage: Solid fire demand includes the slab credit. Multiply by 488/315 for stacked volume. Winter cutting and
+    illustrative monthly burn form a rolling stock peaking at one year in March. Carry seasoned stock across years.
+    The common yard and twelve racks total one stock.
+  in_progress: Roundwood outside the saw is issued directly to repairs and hewing. No additional offcut sale. Keep
+    salt dry, iron at the forge, charcoal in its own shed.
 upkeep:
-  scope: Annual averages for a standing village. First construction and exceptional flood losses excluded. Works days
-    already appear in the budget. Spare days cover no more than one further day of unbooked work.
+  scope: Annual averages for a standing village. The 270 days include nine for the extra wood. First construction
+    and exceptional floods are separate.
   areas:
     known_thatch_m2: 1609.5373
     new_shingle_m2: 1160.5796
     other_shingle_m2: 878.1185
     wattle_m: 823.2
     channel_m: 481
-  geometry: Six split roofs using the kit pitches and a 26 degree gallery, 0.5 m horizontal overhang at the four outer
-    edges. Other buildings use rectangular S4 envelopes with the same allowance. Replace those approximations with B1
-    takeoffs. Cellar turf, minor covers and bridge repairs are outside these roof sums.
+  geometry: Six split roofs using the kit pitches and a 26 degree gallery, 0.5 m horizontal overhang at the four
+    outer edges. Other buildings use rectangular S4 envelopes with the same allowance. Replace those approximations
+    with B1 takeoffs. Cellar turf, minor covers and bridge repairs are outside these roof sums.
   jobs:
   - name: Reed thatch
     where:
@@ -3569,8 +3576,9 @@ upkeep:
     wood_input_m3: 0.2
     inside_existing_m3: 0
     additional_m3: 0.2
-    rule: Patch one twenty-fourth annually at 1.5 m² per day. Allow 0.2 m³ of spars. At 10 to 11 bundles per m² find
-      671 to 738 bundles. Cut at Lake Ilinalta in winter in 7 to 8 days by people otherwise on paid work away (RW-REC-053).
+    rule: Patch one twenty-fourth annually at 1.5 m² per day. Allow 0.2 m³ of spars. At 10 to 11 bundles per m²
+      find 671 to 738 bundles. Cut at Lake Ilinalta in winter in 7 to 8 days by people otherwise on paid work away
+      (RW-REC-053).
     basis: trial
     by_month:
     - 0
@@ -3609,8 +3617,8 @@ upkeep:
     wood_input_m3: 4.0774
     inside_existing_m3: 0
     additional_m3: 4.0774
-    rule: Twenty-five-year renewal trial. Split and lay 1.5 m² per day at 0.05 m³ of logs per m². Keep this extra until
-      boards and shingles can be reconciled post by post.
+    rule: Twenty-five-year renewal trial. Split and lay 1.5 m² per day at 0.05 m³ of logs per m². Keep this extra
+      until boards and shingles can be reconciled post by post.
     basis: trial
     by_month:
     - 0
@@ -3647,8 +3655,9 @@ upkeep:
     wood_input_m3: 3.29
     inside_existing_m3: 0
     additional_m3: 3.29
-    rule: Reweave a fifth at 3 m per day. December makes loose panels under cover, set once the ground thaws. Includes rails counted as wattle on S5. Test against wood supply even though
-      pliant rods may need a different cutting ground.
+    rule: Reweave a fifth at 3 m per day. December makes loose panels under cover, set once the ground thaws. Includes
+      rails counted as wattle on S5. Test against wood supply even though pliant rods may need a different cutting
+      ground.
     basis: trial
     by_month:
     - 0
@@ -3674,7 +3683,8 @@ upkeep:
     wood_input_m3: 1.2273
     inside_existing_m3: 0
     additional_m3: 1.2273
-    rule: Annual share of three 4.5 m³ frames over 20 years, 55% hewn recovery. Inspect post feet and renew caps first.
+    rule: Annual share of three 4.5 m³ frames over 20 years, 55% hewn recovery. Inspect post feet and renew caps
+      first.
     basis: trial
     by_month:
     - 0
@@ -3702,8 +3712,8 @@ upkeep:
     wood_input_m3: 0.6
     inside_existing_m3: 0
     additional_m3: 0.6
-    rule: One 5 cm clean-out over the five beds at 3 m³/day, plus 16 days resetting stones and crossing boards. 0.6 m³
-      round input for plank repairs. Excludes first excavation, lining and major floods.
+    rule: One 5 cm clean-out over the five beds at 3 m³/day, plus 16 days resetting stones and crossing boards.
+      0.6 m³ round input for plank repairs. Excludes first excavation, lining and major floods.
     basis: trial
     by_month:
     - 0
@@ -3727,10 +3737,10 @@ upkeep:
     wood_input_m3: 6.8744
     inside_existing_m3: 6.8744
     additional_m3: 0.0
-    rule: About 0.4 m³ a year keeps the wheel and its timber gap. The rest renews a tenth of the two walkways, 108 m long
-      and 2 m wide at 0.28 m³ a metre. Six days clear driftwood off the rock ledge, 14 go to the walkways and 12 to wheel
-      wedges, frame and teeth. The wood was set aside for a mill channel the village no longer needs. Blade and pin work
-      is in forge days.
+    rule: About 0.4 m³ a year keeps the wheel and its timber gap. The rest renews a tenth of the two walkways, 108
+      m long and 2 m wide at 0.28 m³ a metre. Six days clear driftwood off the rock ledge, 14 go to the walkways
+      and 12 to wheel wedges, frame and teeth. The wood was set aside for a mill channel the village no longer needs.
+      Blade and pin work is in forge days.
     basis: trial
     by_month:
     - 0
@@ -3765,8 +3775,8 @@ upkeep:
     wood_input_m3: 0.35
     inside_existing_m3: 0
     additional_m3: 0.35
-    rule: Sum of tools tagged works, rounded up. Renew handles and short rails from 0.35 m³ of round stock. Tool sharpening
-      tagged forge stays inside smith days.
+    rule: Sum of tools tagged works, rounded up. Renew handles and short rails from 0.35 m³ of round stock. Tool
+      sharpening tagged forge stays inside smith days.
     basis: trial
     by_month:
     - 3
@@ -3849,17 +3859,203 @@ upkeep:
   headroom_before_m3: 46.0584
   headroom_after_m3: 36.3117
   stress_days: 359
-  stress_gap_days: 88
-  verdict: Fits the 270 works days with 10 to spare. That took 20 days of paid work away from home. The remainder covers
-    paths, stone, bridge and unscheduled repairs. There is just one open day outside it. At half the assumed roof output
-    the upkeep misses by 88 days.
-  forge_note: Tool mends tagged forge use the 120 local smith days. Those tagged works are in the repair row. No double
-    booking.
+  stress_gap_days: 45
+  verdict: 260 of 270 days assigned. The extra 20 cost 12 paid days and eight otherwise idle days. Another 44 days
+    sit in July to September. At half roof output the annual gap is at least 45 days even if all 44 can move to
+    the roofs. The sled trial uses them at the saw instead.
+  forge_note: Tool mends tagged forge use the 120 local smith days. Those tagged works are in the repair row. No
+    double booking.
   cow_hay_days: 8
 open_points:
 - S14 places five new gardens in the same soil that feeds the plants beside the mill.
 - Hay and grain capacities are nominal. Verify loft load, headroom and dry aisles against B2.
-- The cow now has meadow hay of her own. The three hens eat sweepings and scraps, at most 38 kg of grain a year (RW-REC-052). Visitor and resident horse fodder
-  is already spoken for.
-- Reed harvest, animal feed beyond two horses and a dark winter for the mill could each break the trial. No named supplier
-  is assumed.
+- The cow now has meadow hay of her own. The three hens eat sweepings and scraps, at most 38 kg of grain a year
+  (RW-REC-052). Visitor and resident horse fodder is already spoken for.
+- Reeds, extra feed for hard pulls, winter access and a local buyer remain open. A day of snow travel need not coincide
+  with ice at the wheel.
+sled_trial:
+  scope: Alternative for a standing village with its board reserve already full. Replace the no-sale outside wages.
+    No building or soldier income here. S16 separately tests growth without drawing on summer slack.
+  source: The 1953 Finnish transport survey reports a 2.4 km mean horse haul. It does not give this team a rated
+    load. https://silvafennica.fi/article/7434/selected/-7434
+  premise: Try 2.4 km one way on packed snow beyond the 2 km survey, four logs per trip, two horses and two adults
+    all day. Winter forest access and a buyer collecting at the mill are both unconfirmed.
+  price_d: 3.5
+  log_m3: 0.289529
+  local_wood_m3: 310.4899
+  far_wood_m3: 28.3739
+  far_min_ha: 26.02
+  accounting: Near logs replace a quarter of their volume in fuel in a repeating year. Count distant logs gross.
+    Leave their offcuts uncredited. The sled replaces ordinary haul horses on distant logs. Cutting and handling
+    cost 0.9 days per added cubic metre. A negative month returns a fuel-cutting day. Three logs at the saw take
+    the existing 0.6 cubic metres of channel stock with the balance used as ordinary roundwood.
+  with_summer_work:
+    extra_logs: 265
+    near: 167
+    far: 98
+    loads: 25
+    horse_days: 50
+    crew_days: 50
+    cut_days: 59
+    shifts: 183
+    hands: 292
+    free_used: 44
+    paid_remaining: 1593
+    boards: 1351
+    price_needed_d: 3.49396
+    margin_d: 8.1592
+  one_log_less_d: -3.1622
+  without_summer_work:
+    extra_logs: 275
+    near: 167
+    far: 108
+    loads: 27
+    horse_days: 54
+    crew_days: 54
+    cut_days: 61
+    shifts: 190
+    hands: 305
+    free_used: 0
+    paid_remaining: 1536
+    boards: 1402
+    price_needed_d: 3.49246
+    margin_d: 10.5692
+  near_only:
+    extra_logs: 167
+    near: 167
+    far: 0
+    loads: 0
+    horse_days: 0
+    crew_days: 0
+    cut_days: 33
+    shifts: 116
+    hands: 149
+    free_used: 44
+    paid_remaining: 1736
+    boards: 851
+    price_needed_d: 5.0277
+    margin_d: -1300.0712
+  monthly:
+    far_logs:
+    - 24
+    - 28
+    - 22
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 24
+    extra_sawn:
+    - 22
+    - 32
+    - 22
+    - 22
+    - 0
+    - 22
+    - 22
+    - 44
+    - 22
+    - 38
+    - 0
+    - 22
+    near_sale_logs:
+    - 0
+    - 0
+    - 0
+    - 19
+    - 0
+    - 22
+    - 22
+    - 44
+    - 22
+    - 38
+    - 0
+    - 0
+    sled_trips:
+    - 6
+    - 7
+    - 6
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 6
+    horse_days_all:
+    - 25.1069
+    - 25.5341
+    - 22.4855
+    - 1.1002
+    - 0.0
+    - 1.2739
+    - 1.2739
+    - 2.5479
+    - 1.2739
+    - 2.2004
+    - 4.1942
+    - 25.1069
+    net_change_forest_days:
+    - 4
+    - 4
+    - 4
+    - 5
+    - 0
+    - 6
+    - 5
+    - 12
+    - 6
+    - 10
+    - -1
+    - 4
+    sled_crew_days:
+    - 12
+    - 14
+    - 12
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 12
+    extra_shifts:
+    - 15
+    - 22
+    - 15
+    - 15
+    - 0
+    - 15
+    - 15
+    - 30
+    - 15
+    - 26
+    - 0
+    - 15
+    paid_days_left:
+    - 108
+    - 77
+    - 88
+    - 118
+    - 155
+    - 161
+    - 181
+    - 202
+    - 202
+    - 143
+    - 106
+    - 52
+  timing: January first. Read the cut from December, carrying two logs from December and four from January. Saw
+    distant logs on receipt through mid-March before filling the 58-log bank. Feed near logs from April as space
+    opens. Only village planks wait until 16 March. Sell green off the saw. A hard winter or slow collection needs
+    a new schedule.
+  risk: The small margin leaves the haul unproved. No allowance for extra feed, access rights, road breaking, a
+    second deck, lost loads or a slow buyer. This price is a test, not a recorded contract.

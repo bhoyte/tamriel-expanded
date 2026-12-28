@@ -1,6 +1,6 @@
 # Riverwood through the water year
 
-> **Changed on 27 December 2026.** The mill runs on the river itself on every ice-free day, about 274 a year. The channel and its spring season below are the older case.
+> **Changed on 27 December 2026.** The mill runs on the river itself and is stopped by frost for only about 6 days in an ordinary winter. The channel and its spring season below are the older case.
 
 **Working reconstruction · 74 residents · Layer 2 remains proposed**
 

@@ -50,8 +50,8 @@ The data files are in `pipeline/cities/riverwood/atlas/`, on this computer only,
 | Storeys | Most homes have one floor and a loft. The Inn and Trader are the tall ones | S12 measured the game's own buildings |
 | Alvor's forge | Shingles, a clay hood, a stone kerb, a water cask and a sand box | In the game his hearth burns under thatch |
 | Fire walls | Lime plaster on one wall each of the stables, the granary, NH-2 and NH-4 | A burning Inn or Trader would light them |
-| The mill | The wheel stands in the river beside a rock ledge and turns on every ice-free day | The ledge holds the water back half a metre, and all its force goes through one gap |
-| Winter | 25 cm of snow, trodden paths, ice along the banks, open water down the middle | S8 and S13 |
+| The mill | The wheel stands in the river beside a rock ledge and turns about 359 days a year | The ledge holds the water back half a metre, and all its force goes through one gap |
+| Winter | 25 cm of snow, trodden paths, an open river with a thin rim of ice on the stillest banks | S8 and S13 |
 | Wind | Smoke leans up the valley on autumn afternoons and down the gorge in winter | S13 and `views.yaml` |
 | The cliff | The kept wood stands unfelled behind the village, with one old mossy block at its foot | Rocks reach the bench, so nobody cuts there |
 | Gates | Plain dark timber frames, 7 m wide, with a small shingle cap | They mark the edge and stop nobody |

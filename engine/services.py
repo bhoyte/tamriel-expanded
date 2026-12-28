@@ -95,11 +95,11 @@ def run(city):
         under = [h for h in homes if 0 < g.flood.ravel()[g.cell(at[h])] <= rise]
         clean[f"+{rise} m"] = dict(at_m=k is not None and g.xy.reshape(-1, 2)[k].round(1).tolist(), walk_m={h: way(h, k)["length_m"] for h in homes if h not in cut}, no_way=cut, door_under_water=under)
     a_day = people["carried_water_l_day"]
-    guests = 10
-    drink = (people["people"] + guests) * w["drink_and_cook_l"]
+    guests = max(people["months"]["guests"][m] / d for m, d in enumerate((31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)))  # A usual night in season
+    drink = round((people["people"] + guests) * w["drink_and_cook_l"])
     infill = {r["start"]: r["length_m"] for r in read("infill")["ways"] if r["kind"] == "water for homes"}
     every_day = dict(at_m=before["bucket_marker"]["at_m"], why="On the far arm, which nothing from the village drains into", walk_m=infill, trip_min=read("infill")["water_trip_min"], cut_off_at_rise_m=min(r["floods_at_m"] for r in before["routes"] if r["end"] == "Bucket marker"))
-    water = dict(every_day=every_day, drains_into_village_arm=into, flood_spot=clean, season_l_day=a_day["residents"] + a_day["guests_in_season"], drink_and_cook_l_day=drink, waste_water_l_day=a_day["residents"] + a_day["guests_in_season"] - drink)
+    water = dict(every_day=every_day, drains_into_village_arm=into, flood_spot=clean, season_l_day=a_day["residents"] + a_day["guests_in_season"], drink_and_cook_l_day=drink, waste_water_l_day=round(a_day["residents"] + a_day["guests_in_season"] - drink))
 
     # Privies
     p = cfg["privy"]
@@ -109,7 +109,7 @@ def run(city):
         ways = {b: way(h, k) for b, k in block.items()}
         b = min((b for b in ways if ways[b]), key=lambda b: ways[b]["length_m"])
         uses[h] = dict(block=b, **ways[b])
-        load[b] += n + (people["year"]["guests"] / 365 if h == "Sleeping Giant Inn" else 0)
+        load[b] += n + (spare + people["year"]["guests"] / 365 if h == "Sleeping Giant Inn" else 0)  # Embry has no house and sleeps at the Inn
     privy = dict(homes=uses, blocks={b: dict(users=round(n, 1), users_a_stall=round(n / p["blocks"][b], 1), pit_m3=round(float(np.prod(p["pit_m"])), 1), fills_in_years=round(pit_years(n, p), 1), out_m3_year=round(n * p["solids_m3_person_year"] * (1 + p["cover_share"]), 2)) for b, n in load.items()})
 
     # Dung, with the horses that stay overnight. The pack string goes home the same day

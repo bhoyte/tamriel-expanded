@@ -12,10 +12,11 @@ import sys
 import numpy as np
 
 from engine.ground import Grid
-from engine.hinterland import crest_depth
+from engine.hinterland import crest_depth, frozen
 from engine.schema import load_yaml
 
 G = 9.81
+MONTH_ENDS = np.cumsum([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
 
 
 def over(head, below, crest, wide, carry):
@@ -94,10 +95,10 @@ def run(city):
     head = held_back(flow, below, crest, sum(wide), c)
     speed, gap = through(head, below, c["gap"], c["speed_kept"])
     kw, deep = power(speed, below, c["wheel"])
-    ice = (day >= c["ice"][0]) | (day <= c["ice"][1])
+    ice = frozen(day, spec["ice"])
     turns = ~ice & (deep >= c["wheel"]["dry_m"]) & (deep <= c["wheel"]["drowned_m"]) & (speed > 1)
     saws = turns & (kw >= c["wheel"]["needs_kw"])
-    month = np.minimum((day - 1) // 30.5, 11).astype(int)
+    month = np.minimum(np.searchsorted(MONTH_ENDS, day), 11)
     v0, q0 = through(np.array([river["raise_m"]]), zero, c["gap"], c["speed_kept"])
     arms = sum(c["arms_m2"].values())
     problems = []
@@ -133,8 +134,8 @@ def run(city):
         ledges=[dict(arm=n, line_m=l.round(1).tolist(), long_m=round(w, 1)) for n, l, w in zip(("mill", "far"), g.ledges, wide)],
         crest_m=round(crest, 2), raise_m=river["raise_m"], over_rocks_deep_m=round(river["raise_m"] - crest, 2),
         gap=dict(c["gap"], speed_m_s=round(float(v0[0]), 1), flow_m3s=round(float(q0[0]), 1), share_pct=round(100 * float(q0[0]) / flow.mean())),
-        wheel=dict(at_m=river["wheel_m"], kw=round(float(power(v0, zero, c["wheel"])[0][0]), 1), needs_kw=c["wheel"]["needs_kw"], turns_days=round(turns.mean() * 365), can_saw_days=round(saws.mean() * 365), ice_days=round(ice.mean() * 365),
-                   can_saw_by_month=[round(float(saws[month == m].mean() * 30.4)) for m in range(12)]),
+        wheel=dict(at_m=river["wheel_m"], kw=round(float(power(v0, zero, c["wheel"])[0][0]), 1), needs_kw=c["wheel"]["needs_kw"], turns_days=round(turns.mean() * 365), can_saw_days=round(saws.mean() * 365), ice_days=spec["ice"]["usual_days"], hard_winter_ice_days=spec["ice"]["hard_winter_days"], hard_winter_saw_days=round((saws & ~frozen(day, spec["ice"], hard=True)).mean() * 365),
+                   can_saw_by_month=[round(float(saws[month == m].mean() * np.diff([0, *MONTH_ENDS])[m])) for m in range(12)]),
         bank=dict(moves_m=river["bank_moves_m"], new_water_m2=river["new_water_m2"], lowered_m3=river["lowered_m3"]),
         storm=dict(flow_m3s=round(worst), below_m=round(storm_below, 2), above_m=round(storm_above, 2), lowest_floor=least, floor_above_water_m=spare[least]),
         timber_a_year_m3=round(keep, 2), ledge_days=c["ledge_days"], problems=problems,

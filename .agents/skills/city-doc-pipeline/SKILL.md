@@ -17,13 +17,14 @@ Use this workflow for **Riverwood** and every future city or game. Do **not** fo
   - `tier4_reconstruction` (our explicit hypothesis)
   - **Rule:** Never cite a `tier1–3` claim in narration unless `verified: true` AND `sources` is non-empty.
 
-## 1b. Five Safeguards, Before Any Layer
+## 1b. Six Safeguards, Before Any Layer
 Write `cities/<slug>/atlas/founding.yaml` first. Copy Riverwood's as the pattern. `python -m engine.founding <slug>` tests it, and `engine.atlas --check`, `validate_city.py` and `engine.fit` all fail with it.
 1. **Why it exists:** `came_for`, `keeps_them` and `never_break`. Each `never_break` line names the tests that guard it. Later layers protect that list.
 2. **Game comparison (`works_in_game`):** everything that visibly works in the game, worded as the exact thing you see ("The river turns the wheel", "A loaded cart can get from Helgen to the bridge"). Each one works here, or is `changed` with a reason and a source.
 3. **Size test (`measures`, `stretch`):** key numbers at the game's size and ours. Works there and fails here: fix the land or the water. More than `twice_as_bad` (2): it needs an `accepted` reason with a ceiling, even if it was already bad in the game.
 4. **Would they have stayed? (`reviews`):** An agent reads each sheet as a founder and signs it, best of all one who did not make it. No sheet is `checked` without that.
 5. **Nothing is spent twice (`atlas/growth.yaml`):** `python -m engine.growth <slug>` grows the place from the game's size to ours, one home at a time. Each year's trees, saw shifts, working days and money are used once. Run it after `goods`, `rooms` and `ground`, and before `engine.fit`.
+6. **Everything enlarged has a real place (`enlarged`, `stretch.real`):** lore and the game decide what exists, never our enlargement. Then one real, measured place must agree with every number at our size at once (width, depth, speed and flow together), within `real_within` times. Our numbers come from the drawn ground, not from a description. Our own repairs are marked `invented`, give a reason and never count as evidence. Look for the real place before you change the land.
 
 When a result makes the place absurd, suspect our own numbers first and tell the user plainly. Don't build a machine to work around them.
 

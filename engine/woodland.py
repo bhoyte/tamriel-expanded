@@ -149,7 +149,7 @@ def series(file, start, end):
 
 def river_calendar(spec, basin, name, dates, inflow):
     """Replay hinterland's lake and closure rules. Separate water from crew days."""
-    from engine.hinterland import lake
+    from engine.hinterland import frozen, lake
 
     op = spec["seasonal"]["operation"]
     cal = spec["livelihood"]["calendar"]
@@ -160,9 +160,7 @@ def river_calendar(spec, basin, name, dates, inflow):
         spec["hinterland"]["sill_width_m"],
     )
     spare = np.minimum(out * op["max_share"], out - op["hands_off_lps"] / 1000)
-    open_season = np.array(
-        [op["ice_last_day"] < d.isoformat()[5:] < op["ice_first_day"] for d in dates]
-    )
+    open_season = ~frozen([d.timetuple().tm_yday for d in dates], spec["hinterland"]["ice"])
     water = (
         open_season
         & (spare >= op["diversion_lps"] / 1000)
@@ -176,11 +174,13 @@ def river_calendar(spec, basin, name, dates, inflow):
         raise ValueError("Stale hinterland.json or changed river inputs")
     bins = [(d.year - dates[0].year) * 12 + d.month - 1 for d in dates]
     monthly = np.bincount(bins, weights=water).astype(int).reshape(-1, 12)
+    logs_in = np.array([d.isoformat()[5:] >= cal["saw_from"] for d in dates])
+    ready = np.bincount(bins, weights=water & logs_in).astype(int).reshape(-1, 12)
     # One shift per eligible day, at most one crew on the monthly roster.
     crew = cal["mill_crew"]
     if crew <= 0 or op["shift_hours"] > spec["provisioning"]["trade"]["hours_per_day"]:
         raise ValueError("Invalid mill crew or shift length")
-    shifts = np.minimum(monthly, cal["workdays"])
+    shifts = np.minimum(ready, cal["workdays"])
     if crew > spec["provisioning"]["trade"]["labour_equivalents"]:
         shifts[:] = 0
     return dict(

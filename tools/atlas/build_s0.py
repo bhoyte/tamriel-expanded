@@ -88,6 +88,18 @@ def build() -> None:
         row(f"{r['sheet']}", *(("Stay", "") if r["ok"] else ("Not read", "no") if not r["by"] else ("Leave", "no")), r["why"].rstrip(".") + ".")
         for r in d["reviews"]
     )
+    unit = dict(width_m="m wide", depth_m="m deep", drawn_depth_m="m deep as drawn", speed_m_s="m a second", flow_m3s="m³ a second", basin_km2="km² of land", lake_km2="km² of lake", usual_ice_days="ice days in an ordinary winter", hard_winter_ice_days="in a hard one", height_m="m high", falls="falls", total_drop_m="m of drop", area_ha="ha", length_m="m long", floor_m="m of flat floor", wall_m="m of wall", arch_m="m widest arch", roadway_m="m roadway", usual_gap_m="m usual gap", wide_gap_m="m wide gap")
+    value = lambda v: " to ".join(number(x) for x in v) if isinstance(v, list) else number(v)
+    sizes = lambda r, of: ", ".join(f"{value(of[k])} {unit[k]}" for k in r["ours"])
+    para = lambda t: f"<p>{h(t)}</p>" if t else ""
+
+    def real_row(r):
+        near = next((p for p in r["places"] if p["name"] == r["place"]), None)
+        tag = (" <span class='mark changed'>Our own addition</span>" if r["invented"] else "") + ("" if r["ok"] else "<span class='mark no'>No real place</span>")
+        match = f"<br/><strong>{h(near['name'])}:</strong> {h(sizes(r, near))}" if near else ""
+        return f"<div class='size'><b>{h(r['what'])}{tag}</b><div class='nums'><strong>Ours:</strong> {h(sizes(r, r['ours']))}{match}</div>{para(' '.join(x for x in (r['invented'], r['differs']) if x))}</div>"
+
+    real = "".join(real_row(r) for r in d["real"])
     works, changed = (sum(r["ok"] and r["ours"] == k for r in d["game"]) for k in ("works", "changed"))
     stays, read = sum(r["ok"] for r in d["reviews"]), sum(bool(r["by"]) for r in d["reviews"])
     image = base64.b64encode(PICTURE.read_bytes()).decode()
@@ -104,6 +116,7 @@ def build() -> None:
 <section><h2>What must never break</h2><p>Without any one of these, a family has no reason to be here.</p>{never}</section>
 <section><h2>If it works in the game, it works here</h2><p>{works} things you can see in the game work the same way. We changed {changed} on purpose, and say why.</p>{game}</section>
 <section><h2>What our larger size does to it</h2><p>We made the land 2.75 times larger each way. People, horses and houses stay the same size, so some things get worse. Anything more than twice as bad needs an answer.</p>{''.join(size(m) for m in d['sizes'])}</section>
+<section><h2>Real places this size</h2><p>Lore and the game decide what is here. Then one real place has to match every number we give it at once, within two times. {sum(r['ok'] for r in d['real'])} of {len(d['real'])} do.</p>{real}</section>
 <section><h2>Would they have stayed?</h2><p>We read each sheet as a family deciding whether to unpack. {stays} of {len(d['reviews'])} say stay{'' if read == len(d['reviews']) else f', and {len(d["reviews"]) - read} are still to be read'}.</p>{readings}</section>
 </main></body></html>"""
     SHEETS_DIR.mkdir(parents=True, exist_ok=True)

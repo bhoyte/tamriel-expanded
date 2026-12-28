@@ -17,5 +17,10 @@ saw_shifts_a_day: 2              # Four hours each. The second only runs when th
 plank_share_of_log_walls: 0.56   # Log-and-plank walls hold 9 cm of wood, and the saw cuts the 5 cm of plank. The lower logs are hewn
 sawn_repairs: [Channels and crossing decks]   # The mill's own repairs are already in its yearly boards. Shingles are split, wattle woven
 stone_days: 30                   # Our call: the stone base and hearth of one home
-guests: [[5, 1], [8, 2]]         # Guests a night in summer and winter while a home goes up, tried in this order
-full_guests: [10, 2]             # Once nobody is building. The Inn has ten guest beds, and the two builders sleep in two of them until then
+guests: [[3, 1]]                 # Guests a night in summer and winter. The innkeeper says few travellers come (RW-LORE-011), so boards pay the way, not beds. Until 28 December 2026 we needed ten
+full_guests: [3, 1]              # Once nobody is building. The Inn still has ten guest beds for a busy night
+sled:                            # Winter logs from beyond the 2 km our near woods cover. That limit was our own map's
+  logs: 150                      # The most in a year: 38 trips of four logs behind the village's two horses, on snow from December to mid-March
+  load: 4                        # Logs on one trip
+  crew: 2                        # A driver and a helper, a day each trip
+  trim_days: 0.065               # Trimming the part of each far log the saw can't use, since nobody hauls it home to burn

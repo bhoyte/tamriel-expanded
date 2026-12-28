@@ -54,6 +54,7 @@ S12 waits for daily life, because a room is furnished by the people who use it. 
   3. **Size test.** Run the key numbers at the game's size and ours. If ours fails, fix the land or the water. If anything gets more than twice as bad, someone has to say why that's fine.
   4. **Would they have stayed?** Before a sheet is finished, an agent reads it as a founder, best of all one who did not make it. If nobody would settle there, the sheet fails.
   5. **Nothing is spent twice.** `atlas/growth.yaml` grows the village from the game's size to ours, one home at a time. Each year's trees, saw shifts, working days and money can be used once. Codex found that S16 had spent the same trees on boards and on homes, then that the saw had no time to cut the homes' own planks.
+  6. **Everything enlarged has a real place (user, 28 December 2026).** Lore and the game decide what exists. Then one real, measured place has to match all our numbers for it at once, within two times. We had kept saying the river was 0.9 m deep while the drawn bed was 3.2 m, so the test reads the drawn ground.
 - **When a result makes the place absurd, suspect our own numbers first** and tell the user plainly.
 - **A layer may change an earlier one.** Say what changed and why.
 

@@ -562,6 +562,11 @@ def move_bank(p, cfg):
     return dict(cfg, mill_ledge_m=[line[0].round(1).tolist(), line[-1].round(1).tolist()], new_water_m2=round(float(now_wet.sum() * p.step**2)), lowered_m3=round(float(moved.sum() * p.step**2)), most_m=round(float(moved.max()), 1), bank_moves_m=round(float(np.hypot(*(p.xy[p.wet & ~now_wet] - c).T).min()), 1))
 
 
+def raise_bed(z, wet, times):
+    """The riverbed at its real depth. The enlarged map also stretched the river downwards, which no river this wide does. Water level is 0."""
+    return np.where(wet & (z < 0), z * times, z)
+
+
 def run(city):
     s = mv.survey(city)
     land, spec, study, drafts, data = s["land"], s["spec"], s["study"], s["drafts"], s["out"] / "data"
@@ -667,6 +672,9 @@ def run(city):
     deck = lambda q: plots.read((built, g.x[0], g.y[0], g.step), q) < 2.5
     dropped = [undo(land, study, n, spec) for n in cfg["drop_study"]]
     change = p.z - natural
+    drawn_deep = -float(p.z[was_wet].mean())
+    p.z = raise_bed(p.z, was_wet, cfg["river"]["bed_times_game"] / spec["enlargement"]["linear_scale_multiplier"])  # Our own stretching undone, so nobody dug it
+    stream |= dict(depth_m=round(-float(p.z[was_wet].mean()), 2), deepest_m=round(-float(p.z[was_wet].min()), 1), stretched_depth_m=round(drawn_deep, 2))
     dug = {k: round(sum(r.get(k, 0) for r in levels) + horse[k] + t5[k], 1) for k in ("cut_m3", "fill_m3")}
     move = max(dug.values())
     result = dict(

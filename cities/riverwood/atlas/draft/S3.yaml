@@ -339,7 +339,7 @@ items:
   name: R8 · Far side of the bridge → Riverwood Trader
   job: pack animals (groups of 4) — 8 passes/day
   why: 353 m long, 8.5 m climb, 14% steepest along, 18% steepest side slope, 226 m on deck, narrowest 7.3 m at [775.6,
-    -1436.1], cuts at +4 m. Main northern lifeline carrying 4-animal pack strings (91 loads Apr–Nov at 44 ppl; 98
+    -1436.1], cuts at +4 m. Main northern lifeline carrying 4-animal pack strings (63 loads Apr–Nov at 44 ppl; 73
     at 54) over the stone bridge ramp (P8) to the Trader.
   basis: calculated
   at_m: [822.9, -1368.8]
@@ -566,7 +566,7 @@ items:
   job: The village's 2 horses drink at the horse trough. Up to 5 visiting horses are led to the river
   why: At 60 L per horse, the village pair needs 6 buckets a day (12 passes on R7, 9.9 m climb), the chore the game's
     fill and pour markers show. Doing the same for guests' horses would take 21 buckets and put 44 passes a day through
-    the 2.8 m gap at T4. When ice closes the bank, 2 village horses and about 1 visitor need roughly 9 buckets.
+    the 2.8 m gap at T4. When ice rims the bank, 2 village horses and about 1 visitor need roughly 9 buckets.
   basis: calculated
   at_m: [746.9, -1543.5]
   sources: [RW-GAME-009, RW-GAME-022, pipeline/cities/riverwood/atlas/data/movement.json]
@@ -641,22 +641,22 @@ items:
 - id: S3-winter-quiet
   name: Quiet winter movement (Dec–Feb; saw restarts in March)
   job: Compares the three quietest winter months against March saw startup and warm season
-  why: Dec–Feb carries 0 pack loads and 0 saw shifts, and inn guests fall to 56–70/month (300–310/month Apr–Nov).
-    In March, pack loads are still 0 and guests stay low (62/month), but the sawmill already runs 16 of its 40 annual
-    shifts (40% of the year's sawing). Outside workers depart every month (79–135 paid days/month in Dec–Mar at
+  why: Dec–Feb carries 0 pack loads and 0 saw shifts, and Inn guests fall to 28–33 a month (90–93 a month Apr–Nov).
+    In March, pack loads are still 0 and guests stay low (31/month), but the sawmill already runs 16 of its 40 annual
+    shifts (40% of the year's sawing). Outside workers depart every month (83–139 paid days/month in Dec–Mar at
     44 people).
   basis: calculated
   at_m: [783.02, -1460.24]
   sources: [RW-HIST-040, RW-HIST-049, pipeline/cities/riverwood/atlas/data/movement.json]
   next: S4 places covered wood racks near doors to shorten winter fuel trips.
 - id: S3-open-winter-ice
-  name: Winter river ice & bank shelves
-  job: Keeps winter crossings on the bridge while ice shelves line only the slow banks
-  why: Ice shelves grow along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so winter foot and cart traffic stays on the bridge and walkways (RW-REC-054). Snow lies ~25 cm deep and gets trodden.
+  name: A river that stays open in winter
+  job: Keeps winter crossings on the bridge, because the river never freezes over
+  why: The big lake just upstream keeps the river open all winter, so there is no ice to walk on and people and carts stay on the bridge and walkways (RW-REC-054). Snow lies ~25 cm deep and gets trodden.
   basis: design
   at_m: [740.0, -1350.0]
   sources: [RW-REC-054, pipeline/cities/riverwood/atlas/data/movement.json]
-  question: Would you ever trust bank ice for a winter shortcut when the middle stays open?
+  question: Would you believe a river that never freezes in Skyrim?
     much higher could an ice jam raise floodwater?
   next: Keep permanent flood allowances open until ice-jam evidence is available.
 log_journey:
@@ -789,7 +789,7 @@ keep_clear:
     [648.3, -1508.8], [646.9, -1504.8], [642.9, -1500.8], [640.3, -1496.8], [636.3, -1494.1], [632.3, -1491.5],
     [628.3, -1488.8], [625.6, -1484.8], [624.3, -1480.8], [624.3, -1476.8], [624.3, -1472.8], [624.3, -1468.8],
     [624.3, -1464.8], [625.6, -1460.8], [628.3, -1456.8], [632.3, -1454.1]]
-limits: ['Routes sit on the game ground before digging; survey spacing is 1.33 m.', 'Village-side woods are cut first (never the kept wood); far-bank timber floats.', 'Ice forms along slow banks only (~18 Dec–15 Mar), so nobody walks across.']
+limits: ['Routes sit on the game ground before digging; survey spacing is 1.33 m.', 'Village-side woods are cut first (never the kept wood); far-bank timber floats.', 'The river stays open all winter, so nobody walks across on ice. In dry weeks a grown person can wade it.']
 unknowns:
 - title: Where does drinking water come from in a flood?
   item: S3-open-flood-water
@@ -800,7 +800,7 @@ unknowns:
   item: S3-water-horses
   sure: likely
   answer: 'Both. The village''s {horses_own} horses drink at the trough ({horse_trips} buckets/d, {horse_l} L). Up to {horses_led} visiting horses walk 74 m to the river so nobody hauls 21 buckets through a {t4_w} m gap.'
-  ask: When the river bank ices over, would you still take in guests with horses?
+  ask: In deep snow, would you still take in guests with horses?
 - title: Float the logs, or build a wider ramp?
   item: S3-log-float
   sure: likely
@@ -816,11 +816,11 @@ unknowns:
   sure: likely
   answer: A 1,444 m cart road (3.6 m wide, ≤12%, 10 passing places, ~36 min up; RW-REC-061) winds past the Guardian Stones to the south gate — closed to carts Dec–Feb. Two horses pull ~180 kg up, four pull ~735 kg; the steep game line stays as a footpath shortcut.
   ask: Would you build that 1,444 m winding cart road, or keep the south side strictly pack mules?
-- title: What happens when the river freezes?
+- title: Does the river freeze in winter?
   item: S3-open-winter-ice
   sure: likely
-  answer: Ice shelves form along slow banks (~18 Dec–15 Mar), but the fast middle never closes. Nobody walks across; winter snow (~25 cm) gets trodden on the bridge and paths.
-  ask: Would you build a winter wall anyway, or trust the open middle of the river?
+  answer: Hardly. The big lake just upstream keeps it open, and thin ice rims only the stillest banks. Winter snow (~25 cm) gets trodden on the bridge and paths.
+  ask: Rivers below big lakes in Maine stay open all winter. Should Skyrim's?
 asks_for_s4: [Hold all six redrawn keep-clear strips (KC-1 to KC-6) clear when placing the six new homes into the
     35–52 m gaps around the known buildings., 'Reserve a 4-animal pack-string apron beside the Riverwood Trader
     clear of P1 (16.6 m, 38/d), T4 (2.8 m, 14/d) and P5 (8.3 m, 54/d).', 'Keep upstream log rolling (R11) separate

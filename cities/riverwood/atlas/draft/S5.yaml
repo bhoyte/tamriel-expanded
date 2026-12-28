@@ -40,7 +40,7 @@ boundaries:
   share_spare_pct: 1.7
   who_opens: Inn/NH-3 household or Trader porters expecting pack strings and freight carts (shut at dusk & when carts
     are not expected — our own choice)
-  stops: Loaded carts up to 15% slope (river open or frozen; at 20% slope a 1.6 m gap opens beside it)
+  stops: Loaded carts up to 15% slope (river high or low; at 20% slope a 1.6 m gap opens beside it)
   does_not_stop: Walkers stepping over or round, carts able to climb a 20% bank, pack mules led off-track, wolves
     or climbers
   role: Cheapest real vehicle checkpoint on the north bridge road (0.8 m³; twin BR-south-cart guards the Helgen cart road)
@@ -295,7 +295,7 @@ items:
   name: North Cart Drop-Bar
   job: Pivoted heavy timber drop-bar closing the north bridge cart entry (paired with BR-south-cart)
   why: Bare-ground testing finds exactly one narrow gap gentle enough for a loaded cart (up to 15% slope) — whether
-    the river is open or frozen. One 6 m pivoted rail between two log posts uses just 0.8 m³ of wood (2% of spare
+    the river is high or low. One 6 m pivoted rail between two log posts uses just 0.8 m³ of wood (2% of spare
     yearly timber) and controls ordinary freight carts far better than long decorative wings. If a lighter cart can
     manage a 20% bank, a 1.6 m gap opens beside it. Hinged crossing gates existed historically (RW-HIST-084), though
     Riverwood's single bar, operators and reasons are our choice — no toll or permanent guard is assumed.
@@ -461,7 +461,7 @@ items:
     53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 74 m³ for all of Option A).
     Option B copies the rough study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and
     still leaves walks growing only from 217 to 288 m south and 353 to 393 m north. Option C actually closes the valley:
-    84 m open / 201 m frozen for scramblers, or 179 m open / 375 m frozen for climbers (116–244 m³ log wall).'
+    84 m, or 201 m when the river can be waded, for scramblers, and 179 m or 375 m for climbers (116–244 m³ log wall).'
   basis: calculated
   at_m: [728.0, -1500.0]
   sources: [RW-GAME-016, RW-LORE-007, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
@@ -505,15 +505,15 @@ items:
   sources: [RW-GAME-016, RW-GAME-024, RW-LORE-007, RW-REC-046]
   next: Present both the plain frames and the roofed walkways openly when asking for final gate approval.
 - id: S5-open-winter-ice
-  name: Winter river ice stays open in the middle
-  job: Confirms no winter wall is needed because the fast middle never freezes
-  why: Ice shelves grow along the slow banks from about 18 December to 15 March, while the fast middle never closes — nobody walks across, so no wall is built for winter (RW-REC-054).
+  name: The river can be waded in dry weeks
+  job: Says plainly that the river slows people down and stops carts, but is no wall
+  why: Real rivers this wide are about 0.9 m deep at normal water, 0.3 to 0.5 m in a dry spell and 1.3 m in a high spring (RW-HIST-109). In dry weeks a grown person can wade the shallow places, though never with a loaded cart. Riverwood has no wall, so this changes nothing we built. The river stays open all winter (RW-REC-054).
   basis: design
   at_m: [704.3, -1445.5]
-  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-046, RW-REC-054]
-  question: Would you still fence the river bank in winter for peace of mind?
+  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-046, RW-REC-054, RW-HIST-109]
+  question: Would you still feel safe behind a river you can wade?
     landings with brush or lanterns?
-  next: Keep winter ice dates clearly labelled as assumptions in narration.
+  next: Say on screen that the river is waist deep, not a moat.
 - id: S5-open-village-edges
   name: Woven garden fences, cow meadow & fire plaster
   job: Locks in 1.2 m hazel/willow fences, daytime meadow grazing and four plastered walls
@@ -614,16 +614,16 @@ options:
   C:
     name: Option C · Valley-Closing Ring Wall
     verdict: comparison
-    summary: Closes every bare-ground gap around the 250 m ring (~1571 m round). Open river needs 84 m (scramble)
-      to 179 m (climb). Frozen river jumps to 201 m to 375 m (~24% of the ring).
+    summary: Closes every bare-ground gap around the 250 m ring (~1571 m round). With the river too high to wade it needs 84 m (scramble)
+      to 179 m (climb). When it can be waded that jumps to 201 m to 375 m (~24% of the ring).
     metrics:
-      length_m: 84–179 m open / 201–375 m frozen
+      length_m: 84–179 m at high water / 201–375 m when waded
       timber_m3: 54–244 m³ log (165–738 m³ roofed)
-      years_spare_wood: 1.2–5.3 yr (log) / 16.0 yr (roofed frozen)
+      years_spare_wood: 1.2–5.3 yr (log) / 16.0 yr (roofed, waded)
       closes_valley: Yes, for the tested slope tier — until snow, ladders or dragons arrive
-    pros: [Only option that actually blocks determined walkers and wolves across every dry or frozen gap.]
-    cons: [Scramble log wall takes 54 m³ open / 131 m³ frozen; climb takes 116 / 244 m³., Roofed climb wall on a frozen
-        river takes 738 m³ (~16.0 years of spare wood)., Conflicts with Alvor's and Gerdur's dialogue describing a
+    pros: [Only option that actually blocks determined walkers and wolves across every gap on land and through the shallows.]
+    cons: [Scramble log wall takes 54 m³ at high water / 131 m³ when waded; climb takes 116 / 244 m³., Roofed climb wall across the
+        shallows takes 738 m³ (~16.0 years of spare wood)., Conflicts with Alvor's and Gerdur's dialogue describing a
         defenseless village with no wall.]
 protections:
 - asset: Kitchen gardens (~682 m² enclosed)
@@ -713,7 +713,7 @@ changes_from_game:
 - what: North cart control
   game: Open bridge road, zero gate bar
   s5: Added north cart drop-bar (0.8 m³)
-  why: Stops carts at 15% slope (open or frozen) without building a wall.
+  why: Stops carts at 15% slope (river high or low) without building a wall.
 - what: Gardens & animal pens
   game: 79 scattered wattle pieces; loose cow & chickens
   s5: Continuous garden fences (2.8 m³), night pen (0.9 m³) & corral (0.5 m³)
@@ -726,7 +726,7 @@ changes_from_game:
   game: None
   s5: Still none — ring wall shown only for comparison
   why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood before repairs (36.3 m³/yr left after yearly repairs).
-limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames, fences and both cart bars take 20.4 m³ of 46 m³/yr spare wood before repairs.', 'Ice forms on slow banks only (~18 Dec–15 Mar); the fast middle stays open (RW-REC-054).']
+limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames, fences and both cart bars take 20.4 m³ of 46 m³/yr spare wood before repairs.', 'The river can be waded in dry weeks and stays open all winter (RW-HIST-109, RW-REC-054).']
 unknowns:
 - title: 'Plain gate frames or short roofed walkways?'
   item: S5-option-choice
@@ -738,11 +738,11 @@ unknowns:
   sure: likely
   answer: The 2.9 ha gentle meadow west and south of the plots, then the 140 m² wattle pen overnight so crops and clean water stay safe.
   ask: Tether her beside the road, or drive her out to the meadow each morning?
-- title: What about winter when the river freezes?
+- title: Can't people just wade the river?
   item: S5-open-winter-ice
   sure: likely
-  answer: No wall needed. Ice shelves form along slow banks (~18 Dec–15 Mar), while the fast middle never closes, so nobody walks across (RW-REC-054).
-  ask: Riverwood has no wall even in winter — brave, or foolish?
+  answer: In dry weeks, yes. Real rivers this wide are waist deep at normal water and knee deep in a dry spell. It stops carts and slows everyone else (RW-HIST-109).
+  ask: No wall, and a river you can wade — brave, or foolish?
 - title: Show wartime soldiers outside the south gate?
   item: S5-open-dragon-and-war
   sure: likely

@@ -33,6 +33,10 @@ known_homes:
     work: Mill work and hunting
 no_known_home: 1                   # Belongs to the town but to no house. Tagged as a lumberjack
 mill_workers_in_game: 5
+inn:
+  beds: 10                         # Capacity on S12. The innkeepers say custom is thin.
+  guests: [3, 1]                   # Trial nightly average with the pack road open and closed
+  visitor_stalls: 5                # Keep room for a full inn
 tasks:                             # Names in the work calendar, in plain words
   home: Cooking, cleaning, water and care at home
   inn_team: Running the inn, the store and the two village horses

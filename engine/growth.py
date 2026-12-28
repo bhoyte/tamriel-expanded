@@ -63,19 +63,24 @@ def year(row, books_, c, log, upkeep_m3, build_m3, build_days, full_homes, board
     idle = saving - books_["short"] + (c["builders"] * row["days_each"] if build_m3 else 0)  # Hands that earn nothing elsewhere
     planks = plank_m3 / row["log_m3"]  # Logs sawn for the village's own building and repairs, on top of what it sells
     build_days += planks * row["saw_days"]
+    sled = c.get("sled") or dict(logs=0, load=1, crew=0, trim_days=0)
+    near = max(0, min(row["good_logs"] - planks, (row["spare_m3"] - build_m3 - upkeep_m3) / log["wood_m3"]))  # Beyond these, logs come by sled from further off
+    from_far = lambda n: max(0, math.ceil(n - near - 1e-6))
+    labour = lambda n: n * log["days"] + from_far(n) * sled["trim_days"] + sled["crew"] * math.ceil(from_far(n) / sled["load"]) + build_days
     fixed = books_["loss_d"] + (c["builders"] * board_d if build_m3 else 0)
     earns = log["export_boards"] * c["board_price_d"]
     logs = fixed / earns
     for _ in range(60):  # Days beyond the idle ones come out of paid work, so they must be earned back
-        logs = (fixed + max(0, logs * log["days"] + build_days - idle) * wage) / earns
+        logs = (fixed + max(0, labour(logs) - idle) * wage) / earns
     logs = max(0, math.ceil(logs - 1e-6))
-    cost = lambda n: fixed + max(0, n * log["days"] + build_days - idle) * wage
+    cost = lambda n: fixed + max(0, labour(n) - idle) * wage
     while int(logs * log["export_boards"]) * c["board_price_d"] < cost(logs):  # Only whole boards are paid for
         logs += 1
-    days, wood = logs * log["days"] + build_days, logs * log["wood_m3"] + build_m3 + upkeep_m3
-    fits = dict(wood=wood <= row["spare_m3"], hands=days <= idle + books_["paid"], saw=logs + planks <= row["saw_room"], good_logs=logs + planks <= row["good_logs"])
+    far = min(from_far(logs), sled["logs"])
+    days, wood = labour(logs), (logs - far) * log["wood_m3"] + build_m3 + upkeep_m3
+    fits = dict(wood=wood <= row["spare_m3"] + 1e-6, hands=days <= idle + books_["paid"], saw=logs + planks <= row["saw_room"], good_logs=logs - far + planks <= row["good_logs"] + 1e-6)
     return dict(
-        ok=all(fits.values()), stops=[k for k, v in fits.items() if not v], boards=int(logs * log["export_boards"]), sold_m3=round(logs * log["wood_m3"], 1),
+        ok=all(fits.values()), stops=[k for k, v in fits.items() if not v], boards=int(logs * log["export_boards"]), sled_logs=far, sled_m3=round(far * row["log_m3"], 1), near_sold_m3=round((logs - far) * log["wood_m3"], 1), sold_m3=round(logs * log["wood_m3"], 1),
         built_m3=round(build_m3, 1), upkeep_m3=round(upkeep_m3, 1), spare_m3=round(row["spare_m3"], 1), left_m3=round(row["spare_m3"] - wood, 1),
         plank_logs=round(planks), second_shift_logs=max(0, round(logs + planks - row["one_shift"])), days_used=round(days), days_free=round(idle + books_["paid"]),
     )
@@ -131,8 +136,8 @@ def run(city):
     up = goods["upkeep"]["additional_wood_m3"]
     most = c["full_guests"][0]
     board = (rows[-1]["guests"][most]["bill_d"] - rows[0]["guests"][most]["bill_d"]) / (rows[-1]["people"] - rows[0]["people"])
-    # S9 counts 20 more paid days lost to upkeep than the budget does
-    rows[-1]["guests"][most]["loss_d"] = -goods["trade"]["balance_d"]
+    # S9 books the full village's upkeep month by month, so its loss and its days for hire replace the budget's
+    rows[-1]["guests"][most] |= dict(loss_d=-goods["trade"]["balance_d"], paid=goods["trade"]["outside_days"])
     steps, settled, problems = plan(rows, c, log, up, logs, shared, board, sawn)
     data = dict(
         note="Each year's wood, hands and money are used once. The old homes are the game's own and already stand.",

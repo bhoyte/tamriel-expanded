@@ -409,7 +409,11 @@ function buildMap(){
       const cx = gd.line_m.reduce((s,p)=>s+p[0],0)/gd.line_m.length;
       const cy = gd.line_m.reduce((s,p)=>s+p[1],0)/gd.line_m.length;
       const [sx,sy] = toSvg(cx, cy);
-      const t = el('text', { x: sx, y: sy, 'text-anchor': 'middle', fill: '#d2f7c5', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, gG);
+      const isGerdur = gd.id === 'GD-gerdur';
+      const lx = isGerdur ? sx - 6 : sx;
+      const ly = isGerdur ? sy - 5 : sy;
+      const anchor = isGerdur ? 'end' : 'middle';
+      const t = el('text', { x: lx, y: ly, 'text-anchor': anchor, fill: '#d2f7c5', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, gG);
       t.textContent = `${gd.name} (${gd.area_m2} m²)`;
     }
   });

@@ -172,7 +172,7 @@ def work_and_wood(L):
     hay = 0 if up.get("cow_hay_days") else hay
     need = up["works_used"] + weave + hay
     yield "Does the yearly upkeep fit the days set aside?", need <= r["works_days"] == sum(up["existing_works_days"]), {
-        "S9 books": up["works_used"], "not booked, garden fences": round(weave), "not booked, cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, "Ten days to spare. If roofing goes at half speed, it misses by 88"
+        "S9 books": up["works_used"], "not booked, garden fences": round(weave), "not booked, cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, "Ten days to spare. If roofing goes at half speed, it misses by at least 45"
 
     mend = 0 if booked else t["new_fence_m"] * r["weave_share"] * r["wattle_m3_m"]
     spare = up["headroom_after_m3"] - mend

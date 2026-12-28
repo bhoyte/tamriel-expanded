@@ -98,6 +98,38 @@ class Rules(unittest.TestCase):
         self.assertTrue(next(founding.signed(dict(reviews=[yes]), sheets))["ok"])
         self.assertFalse(next(founding.signed(dict(reviews=[yes | dict(stay=False)]), sheets))["ok"])
 
+    def real(self, ours, **change):
+        place = dict(name="Carrabassett", width_m=65, depth_m=0.9, sources=["RW-HIST-109"])
+        row = dict(id="river", what="River", exists=["RW-LORE-003"], match=["width_m", "depth_m"], places=[place]) | change
+        return next(founding.real_places(dict(real_within=2, enlarged=[row]), {"river": ours}))
+
+    def test_a_river_stretched_downwards_has_no_real_place(self):
+        self.assertTrue(self.real(dict(width_m=67, depth_m=1.15))["ok"])
+        got = self.real(dict(width_m=67, depth_m=3.16))  # What we had drawn until 28 December 2026
+        self.assertFalse(got["ok"])
+        self.assertEqual(got["off_in"], "depth_m")
+
+    def test_two_places_cannot_each_cover_half(self):
+        wide = dict(name="Wide and deep", width_m=65, depth_m=9, sources=["x"])
+        thin = dict(name="Thin and shallow", width_m=5, depth_m=0.9, sources=["x"])
+        self.assertFalse(self.real(dict(width_m=65, depth_m=0.9), places=[wide, thin])["ok"])
+
+    def test_our_own_invention_is_no_evidence(self):
+        ours = dict(width_m=65, depth_m=0.9)
+        self.assertFalse(self.real(ours, exists=["RW-REC-059"])["ok"])
+        self.assertFalse(self.real(ours, exists=[])["ok"])
+        self.assertTrue(self.real(ours, exists=[], invented="The game shows a turning wheel and our river is too slow")["ok"])
+
+    def test_a_missing_number_or_place_fails(self):
+        self.assertFalse(self.real(dict(width_m=65))["ok"])
+        self.assertFalse(self.real(dict(width_m=65, depth_m=0.9), places=[])["ok"])
+
+    def test_nothing_is_enlarged_without_a_place_or_a_reason(self):
+        c = dict(enlarged=[dict(id="river")], stretch=[dict(what="Width", real=["river"]), dict(what="Doors", no_place="Human size")])
+        self.assertEqual(list(founding.unmatched(c)), [])
+        c["stretch"] += [dict(what="Lake"), dict(what="Cliffs", real=["cliff"])]
+        self.assertEqual(len(list(founding.unmatched(c))), 2)
+
     def test_no_reason_is_cut_short_by_a_stray_comma(self):
         c = load_yaml(Path(__file__).parents[1] / "cities/riverwood/atlas/founding.yaml")
         for r in c["came_for"] + c["never_break"] + c["works_in_game"] + c["measures"]:

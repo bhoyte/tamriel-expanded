@@ -210,7 +210,7 @@ surfaces:
     wet_hex: "#d8eef5"
     snow_hex: "#bdd6e6"
     roughness: "0.05–0.14 (foam 0.65, ice 0.18–0.32)"
-    wear: Deep cold teal pools turning crisp frothy white over cobble lips and wheel piers; cloudy milky shelf ice Dec–Mar along slow banks.
+    wear: Deep cold teal pools turning crisp frothy white over cobble lips and wheel piers; cloudy milky rim of ice on the stillest banks in the coldest weeks.
     plants: [river_sedge, alder_willow]
     origin: game
 
@@ -242,7 +242,7 @@ plants:
   - id: river_sedge
     name: River sedge & reed clumps
     where: Calm shallow pools & Lake Ilinalta margin (old thatch source cue)
-    season_shift: Olive-green summer → pale tan autumn → flattened straw under bank ice.
+    season_shift: Olive-green summer → pale tan autumn → flattened straw under snow.
     visual_job: Quietly tells the viewer where thatch could be cut without grain fields.
     colour_hex: "#7c7748"
     origin: real practice
@@ -306,7 +306,7 @@ plants:
 seasons:
   - season: Spring thaw (late Mar – May)
     light: Crisp pale blue sky, soft mid-high sun, wet specular sheen on cobbles and mud.
-    snow_and_water: Slushy snow patches clinging to shaded rear slopes; White River swollen (+1 to +2 m), muddy bank margins, ice broken at mill arm.
+    snow_and_water: Slushy snow patches clinging to shaded rear slopes; White River swollen (+1 to +2 m), muddy bank margins, ice gone from the banks.
     village_cues: Fresh pine boughs on North Gate, open stickered board rack filling, garden fences freshly latched, damp puddles in hollows.
   - season: Late summer (Jul – Aug)
     light: Clear warm sun reaching upper bench longest; cool deep shadows under pines.
@@ -318,5 +318,5 @@ seasons:
     village_cues: Full firewood racks (288 m²), hay barn packed, ST-boards stocked, forge glowing warmly against cool air.
   - season: Deep winter (Dec – Mar · Shot S07)
     light: Very low pale blue-gold sun (0–2 h on village floor, 85 dark days behind back bench), cool blue sky shadows vs warm orange lantern/window glow.
-    snow_and_water: Heavy snow pillows on roofs/pines, swept narrow footpaths, stacked cleared snow banks along edges, **frozen river margins (trial)** closing horse bank (all horses use trough).
+    snow_and_water: Heavy snow pillows on roofs/pines, swept narrow footpaths, stacked cleared snow banks along edges, thin ice on the stillest river margins, open water everywhere else.
     village_cues: Smoke rising across all 12 occupied homes, ST-boards drawn down, firewood stacks lowered, lanterns glowing along Inn porch & bridge neck.

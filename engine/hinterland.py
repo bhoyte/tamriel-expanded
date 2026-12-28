@@ -69,6 +69,12 @@ def quantiles(q):
     return {name: float(np.percentile(q, p)) for name, p in (("p5", 5), ("median", 50), ("p95", 95))}
 
 
+def frozen(day_of_year, ice, hard=False):
+    """Days when hard frost stops the mill. The big lake just upstream keeps the river open the rest of the winter."""
+    first = ice["from_day"]
+    return (np.asarray(day_of_year) >= first) & (np.asarray(day_of_year) < first + ice["hard_winter_days" if hard else "usual_days"])
+
+
 def run(city):
     folder = sk.ROOT / "pipeline" / "cities" / city
     spec = load_yaml(sk.ROOT / "cities" / city / "city.yaml")
@@ -112,7 +118,7 @@ def run(city):
         out = lake(raw, lake_real * 1e6, sill)
         daily[name] = out.astype(np.float32)
         dated[name] = np.array([d.timetuple().tm_yday for d in days], np.int16)
-        ice = np.array([d.isoformat()[5:] >= op["ice_first_day"] or d.isoformat()[5:] <= op["ice_last_day"] for d in days])
+        ice = frozen(dated[name], cfg["ice"])
         month = np.array([d.month for d in days])
         spare = np.minimum(out * op["max_share"], out - op["hands_off_lps"] / 1000)
         high = out >= np.quantile(out, op["high_flow_quantile"])

@@ -278,8 +278,8 @@ def build() -> None:
             "answer": (
                 f"+1 m cuts {fl_counts['+1 m']} routes (all water hauling). +2 m cuts {fl_counts['+2 m']} (plus nearest bank). "
                 f"+3 m cuts {fl_counts['+3 m']} including the south road. +4 m cuts all {fl_counts['+4 m']} including the bridge. "
-                f"Winter: Dec–Feb has 0 pack loads and 0 saw shifts; March still has 0 pack loads and low guests (62/mo) "
-                f"but already runs {saw_mar} of the {saw_tot} saw shifts. Ice crossing & jam heights are open."
+                f"Winter: Dec–Feb has 0 pack loads and 0 saw shifts; March still has 0 pack loads and few guests (31/mo) "
+                f"but already runs {saw_mar} of the {saw_tot} saw shifts. The river stays open all winter. Log jam heights are open."
             ),
             "items": ["S3-flood-sequence", "S3-winter-quiet", "S3-open-winter-ice"],
         },
@@ -1078,12 +1078,12 @@ function renderYear() {
       <div style="overflow-y:auto">
         <div class="find-card"><b>Annual totals (${curStage} ppl)</b><br/>
           Pack loads: <b>${totPack}</b> (Apr–Nov, 0 Dec–Mar)<br/>
-          Inn guests: <b>${totGuests.toLocaleString()}</b> (56–70/mo Dec–Mar vs 300–310/mo Apr–Nov)<br/>
+          Inn guests: <b>${totGuests.toLocaleString()}</b> (28–33/mo Dec–Mar vs 90–93/mo Apr–Nov)<br/>
           Saw shifts: <b>${totSaw.toFixed(0)}</b> (<b>0 in Dec–Feb</b>; <b>${marSaw} in March!</b>)<br/>
           Paid outside days: <b>${Math.round(totOut).toLocaleString()}</b>
         </div>
         <div class="find-card cyan"><b>March is NOT quiet for the saw</b><br/>March still has 0 pack loads and only ${y.guests[2]} inn guests, yet it already runs <b>${marSaw} of ${totSaw.toFixed(0)}</b> annual saw shifts during spring runoff.</div>
-        <div class="find-card cyan"><b>Bank ice only — nobody crosses</b><br/>Ice shelves line the slow banks from about 18 Dec to 15 Mar, while the fast middle never freezes (RW-REC-054). Homes stand above +4 m.</div>
+        <div class="find-card cyan"><b>Open all winter — nobody walks across</b><br/>The big lake upstream keeps the river open (RW-REC-054). Homes stand above +4 m.</div>
       </div>
     </div>`;
 }
@@ -1215,7 +1215,7 @@ function renderFlood() {
   document.getElementById('btab-flood').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
       <div class="sect-title" style="margin:0">Click a Flood Level to Show It on the Map (synced with header buttons)</div>
-      <div style="font-size:9.2px;color:#93c5fd">S1 open-channel storm peaks (no ice/log jams): <b>${Object.entries(sp).map(([k, v]) => `${v} m (${k})`).join(' · ')}</b></div>
+      <div style="font-size:9.2px;color:#93c5fd">S1 open-channel storm peaks (no log jams): <b>${Object.entries(sp).map(([k, v]) => `${v} m (${k})`).join(' · ')}</b></div>
     </div>
     <div class="fl-grid">${cards}</div>`;
 

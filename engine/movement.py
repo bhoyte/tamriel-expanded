@@ -412,7 +412,7 @@ def run(city):
     now = n["44"]
     res = {h["name"]: h["residents"] for h in people["known_homes"]}
     saw_days = sum(now["months"]["saw_shifts"])
-    own, led = now["horses"]["resident"], now["horses"]["visiting_in_season"]
+    own, led = now["horses"]["resident"], now["horses"]["visitor_stalls"]  # A full stable, not the usual night
     trough_l = own * spec["infrastructure"]["water"]["provision"]["normal"]["litres_per_horse"]
     group = 4
     inn = names.index("Sleeping Giant Inn")
