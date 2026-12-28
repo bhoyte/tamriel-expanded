@@ -1,0 +1,11 @@
+# The views of Riverwood a player knows best, for engine/recognise.py. Places are on the enlarged game map and get scaled to the game's own size.
+# The user's test, 28 December 2026: would a distracted person watching in 9:16 have a flash of recognition?
+view_deg: 50        # Width of a phone's ordinary lens held upright
+counts_from: 0.06   # A landmark counts if the game gives it at least this share of the picture's width
+search_m: 60        # How far round the landmarks we may move the camera
+views:
+  - {name: "In at the south gate, up the street", eye_m: [655, -1544], look_m: [735, -1490]}
+  - {name: "In at the north gate, down the street", eye_m: [785, -1405], look_m: [735, -1490]}
+  - {name: "At the Trader, towards the Inn", eye_m: [700, -1512], look_m: [760, -1475]}
+  - {name: "At the Trader, towards the forge", eye_m: [745, -1480], look_m: [695, -1482]}
+  - {name: "Across the water to the mill", eye_m: [675, -1500], look_m: [637, -1450]}
