@@ -13,3 +13,17 @@ mill:                        # Then fitted to that river. RW-REC-065
   wheel: {across_m: 5.0, wide_m: 2.4, paddle_m: 0.6, efficiency: 0.20, rim_share: 0.45}   # Smeaton, RW-HIST-121
   saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
   drowned_m: 1.6
+people:                      # Then a result of wood, food, hands and trade. RW-REC-066, python -m engine.sizes
+  residents: 34
+  homes: 10                  # The game's six and four new ones
+core:                        # Then how close together. RW-HIST-118, RW-GAME-018. Judged by real gaps between walls, not by the map
+  share: 0.65                # Distances from Alvor's forge, against the "before" plan. That is 1.8 times the game's map, and buildings keep their size. Tighter than 0.6 leaves no room for four homes
+  wall_gap_m: 8              # Least between two homes. Real hamlets have 7
+  from_inn_m: 11             # The Inn's fire is the biggest
+  from_street_m: [9, 26]     # Centre of a home to the middle of the street
+  street_clear_m: 4          # Middle of the street to any wall, so two pack strings can pass
+  from_water_m: 20           # Centre of a home to the bank
+  home_m: [12.6, 9.3]
+  floor_at_least_m: 3.3      # Ground above the worst storm on the "before" sheets
+  steepest_pct: 22
+  bank_in_m: 2.5             # Each bank, to bring the river to its new width
