@@ -121,7 +121,7 @@ main{max-width:1360px;margin:0 auto;padding:14px 16px 32px;display:flex;flex-dir
   </section>
 
   <section>
-    <div class="sect-title">3 &middot; Plants, Mosses &amp; Lichens (11 Species · Where Each Grows &amp; What It Proves)</div>
+    <div class="sect-title"><span>3 &middot; Plants, Mosses &amp; Lichens (<span id="plantCount"></span> Kinds · Where Each Grows &amp; What It Proves)</span></div>
     <div class="plant-grid" id="plantGrid"></div>
   </section>
 
@@ -152,6 +152,7 @@ function render() {
       <div style="font-size:9.8px;line-height:1.38;color:#d6e2ec">${h(t.role)}</div>
     </div>`).join('');
 
+  document.getElementById('plantCount').textContent = D.plants.length;
   const surfs = D.surfaces.filter(s => curFilter === 'all' || s.origin === curFilter);
   document.getElementById('surfGrid').innerHTML = surfs.map(s => {
     const pChips = (s.plants || []).map(pid => `<span class="p-chip">${h(plantById[pid]?.name || pid)}</span>`).join('');

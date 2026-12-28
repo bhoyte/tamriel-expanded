@@ -64,7 +64,30 @@ Then the forest is locked, the population test runs once, and we accept what it 
 - **A poor harvest beats every size.** The village needs help from outside, savings or fewer mouths.
 - The village grows from 14 to 34 people in about 14 years, one home at a time.
 
+## Which trees do we show?
+
+**Lowman gives us the land, the river and the growth rate. It doesn't give us the trees on screen.** Its ponderosa pines belong to western North America.
+
+- **On screen:** Scots pine on the dry slopes and Norway spruce on the damper ground, in the game's tall, dark, crowded shape. The lore wiki puts a dense pine forest just south of Riverwood and names no real kind, so the kinds are our choice (RW-LORE-012, RW-REC-074).
+- **The game mixes continents too.** Its maple is named after the vine maple and its fern after the sword fern, both from western North America. We keep the maple, because players remember its colour.
+
+## Would Nordic trees change the village?
+
+| Where | Growth, m³ a hectare a year | What it does at 34 people |
+| --- | ---: | --- |
+| Møre og Romsdal, Norway, 1930 | 0.8 | No size we tested can pay its way, even with sleds |
+| **Lowman, as we use it** | **1.9, after deaths** | **Works, with winter sleds** |
+| Norrbotten, Sweden, today | 2.8 with bark, about 2.3 without | Works with sleds, and copes with cheap boards or dear grain |
+| Møre og Romsdal, Norway, 2016 to 2020 | 3.1 | Works without sleds |
+| Jämtland and Dalarna, Sweden, today | 4.5 and 4.6 with bark | Works without sleds |
+
+We keep 1.9. It sits between Norway's thin, hard-used woods of 1930 and its modern, planted and managed ones. No Nordic figure gets 34 people through a poor harvest. The Nordic figures are before deaths, so they flatter the forest a little. They cover whole counties and not one valley. Taking the bark off is our own rough step (17%).
+
+Sources: [Norway's survey of Møre og Romsdal, table 1](https://inte.statsforvalteren.no/contentassets/0931d58b61344a4496769c7d09d8f9e4/nibio_rapport_2022_8_62.pdf#page=10), which is the county of Marstein in the table above, and [Sweden's survey, table 3.31a](https://skogsstatistik.slu.se/pxweb/en/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_a_tab.px/).
+
 ## Argue with us
+
+- In 1930 a Norwegian county's forest grew less than half as fast as ours. Did the people of Riverwood look after their woods better, or have we been too kind?
 
 - The Jarl owns the land. Would he let a village cut 59% of the woods around it, or keep the best timber for himself?
 - We count one circle around one village. Two kilometres up the valley the answer would differ.

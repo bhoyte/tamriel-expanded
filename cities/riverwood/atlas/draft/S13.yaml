@@ -216,19 +216,27 @@ surfaces:
 
 plants:
   - id: scots_pine
-    name: Tall mountain / Scots pine
-    where: Steep valley flanks, rocky bluffs & edge behind South/East gates
+    name: Scots pine
+    where: Dry, rocky slopes and bluffs, and the edge behind the south and east gates
     season_shift: Dark blue-green year-round; snow pillows sit heavily on flat boughs in deep winter.
     visual_job: Frames the village tightly and explains visually why no ring wall was built.
     colour_hex: "#1f3428"
-    origin: game
+    origin: ours
+
+  - id: norway_spruce
+    name: Norway spruce
+    where: Damper, shadier ground low on the slopes, mixed with the pines
+    season_shift: Darkest green in the valley all year. Snow slides off its drooping boughs.
+    visual_job: Gives the woods the tall, dark, crowded shape players remember. The game only says "pine". Both kinds are our choice, to suit a Nordic valley (RW-REC-074).
+    colour_hex: "#18291f"
+    origin: ours
 
   - id: vine_maple
     name: Vine maple (autumn accent)
     where: Valley flanks, riverside edges & quiet bench overlooking mill bend
-    season_shift: Pale green spring → soft green summer → bright gold-amber autumn → bare mossy twigs in winter.
+    season_shift: Pale green spring → soft green summer → yellow to orange-red autumn → bare mossy twigs in winter.
     visual_job: Sole bright foliage contrast against dark pines (matches game tree survey — no birch near Riverwood).
-    colour_hex: "#c99732"
+    colour_hex: "#a85a2c"
     origin: game
 
   - id: alder_willow
