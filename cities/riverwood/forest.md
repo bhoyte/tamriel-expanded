@@ -36,7 +36,7 @@ Then the forest is locked, the population test runs once, and we accept what it 
 
 # Results, 28 December 2026
 
-> **Not independently checked.** Claude made and checked this alone. Codex is asked to test it.
+> **Checked by Codex on 28 December 2026.** It confirmed the growth, the wood, the population sums and the Nordic figures below from the surveys themselves.
 
 **Lowman, Idaho, passes every rule. One real place now gives Riverwood both its river and its forest.**
 
@@ -78,16 +78,17 @@ Then the forest is locked, the population test runs once, and we accept what it 
 | --- | ---: | --- |
 | Møre og Romsdal, Norway, 1930 | 0.8 | No size we tested can pay its way, even with sleds |
 | **Lowman, as we use it** | **1.9, after deaths** | **Works, with winter sleds** |
-| Norrbotten, Sweden, today | 2.8 with bark, about 2.3 without | Works with sleds, and copes with cheap boards or dear grain |
+| Norrbotten, Sweden, today | 2.8 with bark, about 2.3 without | Works with almost no sleds: two logs at most in a normal year |
+| The same, less Sweden's average deaths | about 2.0 | Works, with about 79 logs by sled |
 | Møre og Romsdal, Norway, 2016 to 2020 | 3.1 | Works without sleds |
 | Jämtland and Dalarna, Sweden, today | 4.5 and 4.6 with bark | Works without sleds |
 
 **We keep 1.9. The user decided this on 28 December 2026, and wants it told as part of the story.** There are two reasons:
 
 1. **It belongs to the place.** It comes from the same real valley as our land and our river.
-2. **It falls between the Nordic figures:** 0.8 in Norway's thin, hard-used woods of 1930 and about 2.3 in Sweden's far north today.
+2. **It falls between the Nordic figures:** 0.8 in Norway's thin, hard-used woods of 1930 and about 2.3 in Sweden's far north today. Take Sweden's average deaths off that and it's about 2.0, almost the same as ours.
 
-The comparison is rough. No Nordic figure gets 34 people through a poor harvest. The Nordic figures are before deaths, so they flatter the forest a little. They cover whole counties and not one valley. Taking the bark off is our own rough step (17%).
+The comparison is rough. No Nordic figure gets 34 people through a poor harvest. Even Dalarna's trees can't fix that, because the saw would need 306 shifts and the river gives it 296. Apart from the row that says so, the Nordic figures are before deaths, so they flatter the forest. Sweden loses about 15% of its growth that way across the whole country (RW-HIST-132). We have no figure for one county. At 34 people, today's Norwegian growth could lose up to a third to deaths before the village needed sleds. Norway's 1930 survey covered only part of the county, and its authors adjusted it. They cover whole counties and not one valley. Taking the bark off is our own rough step (17%).
 
 Sources: [Norway's survey of Møre og Romsdal, table 1](https://inte.statsforvalteren.no/contentassets/0931d58b61344a4496769c7d09d8f9e4/nibio_rapport_2022_8_62.pdf#page=10), which is the county of Marstein in the table above, and [Sweden's survey, table 3.31a](https://skogsstatistik.slu.se/pxweb/en/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_a_tab.px/).
 
