@@ -24,4 +24,4 @@ street_buildings:                    # Game door to road centre, and which side 
   Sleeping Giant Inn: {door_m: 9.3, gap_to_trader_m: 6.9}
   Alvor's house and forge: {door_m: 6.0}
 log_bank: {west: 560, east: 640, gentle_pct: 20, reach_m: 5, apart_m: 15}   # Village side of the mill arm, upstream of the wheel
-horses: {start: [Horse trough, Sleeping Giant Inn], try_pct: [10, 15, 20, 25, 30, 35, 40]}   # Gentlest ground first
+horses: {way_round_m: [[740.0, -1448.0]], start: [Horse trough, Sleeping Giant Inn], try_pct: [10, 15, 20, 25, 30, 35, 40]}   # Gentlest ground first

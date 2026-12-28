@@ -381,7 +381,7 @@ class Scene:
             long = np.hypot(*(b - a))
             run = (b - a) / long
             out, top = np.array([-run[1], run[0]]), w["high_m"] - depth
-            gap = (0.0, w["open_m"]) if w["arm"] == "mill" else ((long - w["open_m"]) / 2, (long + w["open_m"]) / 2)
+            gap = (0.0, w["open_m"] - w["beside_wheel_m"]) if w["arm"] == "mill" else ((long - w["open_m"]) / 2, (long + w["open_m"]) / 2)
             for start, end in ((0.0, gap[0]), (gap[1], long)):
                 if end - start < 0.5:
                     continue

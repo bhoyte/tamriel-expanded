@@ -61,15 +61,17 @@ def mill(flow, r, m):
         level = far_level(flow - q, r, m) + r["slope"] * m["below_head_m"] - 0.03
         # The joined river backs up into the foot of the arm
         tail = np.maximum(depth(q, wide, r), depth(flow, r["width_m"], r) - r["slope"] * (m["island_m"] - m["below_head_m"]) / 2)
-        drop = np.clip(level - tail, 0, None)
+        # A sheet of water runs under a gate onto the paddles. What it keeps as depth it can't also spend on speed.
+        # A sheet 0.4 of the head thick carries the most force. High water below, or the paddles' reach, sets it otherwise
+        sheet = np.minimum(np.maximum(tail, 0.4 * level), wheel["paddle_m"])
+        drop = np.clip(level - np.maximum(tail, sheet), 0, None)
         speed = 0.9 * np.sqrt(2 * G * drop)
-        deep = np.maximum(tail, level * 2 / 3)
-        return drop, speed, deep, tail, speed * gate * np.minimum(deep, 1) + over(level, tail, m["mill_weir_m"], wide - gate)
+        return level, drop, speed, sheet, tail, speed * gate * sheet + over(level, tail, m["mill_weir_m"], wide - gate)
 
-    arm = halve(np.zeros_like(flow), flow * 0.98, lambda q: state(q)[4] > q)
-    drop, speed, deep, tail, _ = state(arm)
-    kw = G * speed * wheel["wide_m"] * np.minimum(deep, wheel["paddle_m"]) * drop * wheel["efficiency"]
-    return dict(arm=arm, drop=drop, speed=speed, tail=tail, kw=kw)
+    arm = halve(np.zeros_like(flow), flow * 0.98, lambda q: state(q)[5] > q)
+    level, drop, speed, sheet, tail, _ = state(arm)
+    kw = G * speed * wheel["wide_m"] * sheet * drop * wheel["efficiency"]
+    return dict(arm=arm, level=level, drop=drop, speed=speed, sheet=sheet, tail=tail, kw=kw)
 
 
 def section(g, through, along, reach_m):
@@ -94,6 +96,7 @@ def run(city):
     g = Grid(city)
     data, src = g.land.data, g.land.drafts
     n, c, spec = load_yaml(src / "next.yaml"), load_yaml(src / "mill.yaml"), load_yaml(src.parent / "city.yaml")["hinterland"]
+    river_cfg = load_yaml(src / "grading.yaml")["river"]
     river, ice = json.loads((data / "grading.json").read_text(encoding="utf-8"))["river"], spec["ice"]
     d = np.load(g.land.out.parent / "river_days.npz")
     flow, day, r, m = d["flow_m3s"].astype(float), d["day_of_year"], n["river"], n["mill"]
@@ -134,13 +137,17 @@ def run(city):
     least = min(spare, key=spare.get)
     if spare[least] < 0:
         problems.append(f"The worst flood puts {-spare[least]:.1f} m of water in {least}")
+    drawn = load_yaml(src / "views.yaml")["wheel"]
+    if any(drawn[k] != w[k] for k in ("across_m", "wide_m")) or not -float(np.median(x["tail"])) < drawn["rim_low_m"] < 0:
+        problems.append("The drawn wheel isn't the one worked out here, or it touches the floor under it")
     keep = c["weirs"]["timber_m3"] / c["weirs"]["lasts_years"] + c["wheel"]["timber_m3"] / c["wheel"]["lasts_years"]
     wide = [round(float(np.hypot(*(b - a))), 1) for a, b in g.ledges]
     result = dict(
         note="Quick sums on real daily flows from Maine, scaled to the river lore describes. No engineer has checked them. Spreads are a low day, the middle day and a high day.",
         river=dict(width_m=r["width_m"], depth_m=round(deep(mean), 2), mean_m3s=round(mean, 1), low_m3s=round(float(np.percentile(flow, 5)), 1), spring_m3s=round(float(np.percentile(flow, 95))), most_m3s=round(flow.max()),
                    speed_m_s=round(mean / r["width_m"] / deep(mean), 2), spring_speed_m_s=round(float((f := np.percentile(flow, 95)) / r["width_m"] / deep(f)), 2)),
-        weirs=[dict(arm=k, line_m=l.round(1).tolist(), long_m=v, high_m=h, open_m=o) for k, l, v, h, o in zip(("mill", "far"), g.ledges, wide, (m["mill_weir_m"], m["far_weir"]["high_m"]), (round(w["wide_m"] + 0.3, 1), m["far_weir"]["open_m"]))],
+        weirs=[dict(arm=k, beside_wheel_m=round(river_cfg["bank"]["inside_m"] + 1.0, 1) if k == "mill" else 0, line_m=l.round(1).tolist(), long_m=v, high_m=h, open_m=o) for k, l, v, h, o in zip(("mill", "far"), g.ledges, wide, (m["mill_weir_m"], m["far_weir"]["high_m"]), (round(w["wide_m"] + 0.3, 1), m["far_weir"]["open_m"]))],
+        gate=dict(floor_m=round(-float(np.median(x["tail"])), 2), water_above_floor_m=q(x["level"]), sheet_m=q(x["sheet"]), opening_m=round(w["wide_m"] + 0.3, 1)),
         raise_m=river["raise_m"], fall_m=q(x["drop"]), arm_takes_m3s=q(x["arm"]),
         wheel=dict(at_m=river["wheel_m"], across_m=w["across_m"], wide_m=w["wide_m"], speed_m_s=round(speed, 1), turns_a_minute=round(turns, 1), gearing=round(m["saw"]["strokes_a_minute"] / turns), kw=round(kw, 1), needs_kw=m["saw"]["needs_kw"],
                    turns_days=year(turning & ~still), can_saw_days=year(fit & ~still), ice_days=ice["usual_days"], hard_winter_ice_days=ice["hard_winter_days"], hard_winter_saw_days=year(fit & ~hard),

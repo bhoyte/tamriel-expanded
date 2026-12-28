@@ -212,7 +212,13 @@ def strips(draft, data):
             if share > 0.02:  # Two points in a hundred allows for the size of a survey cell.
                 yield f"{strip['id']}: {share:.0%} of the strip crosses {what}"
     shown = [str(i["shows"]) for i in draft.get("items") or [] if i.get("shows")]
+    left = draft.get("left_behind") or {}
+    for name, new in left.items():
+        if new not in [k["id"] for k in draft["keep_clear"]]:
+            yield f"{name}: said to be replaced by {new}, which isn't on the sheet"
     for spot in moves["pinch_points"] + moves["tight_spots"]:
+        if spot["id"] in left:
+            continue
         gap = min(np.hypot(*(p - spot["at_m"]).T).min() for p in lines)
         if gap > 6 and spot.get("passes_a_day", 8) >= 8:  # A quiet path needs no strip of its own
             yield f"{spot['id']}: {gap:.0f} m from the nearest keep-clear strip"

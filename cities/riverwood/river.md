@@ -6,7 +6,7 @@
 >
 > **Changed on 28 December 2026.** Real rivers now back the size. Two in Maine measure almost the same. The drawn bed was still 3.2 m deep and is now 1.15 m. The mill no longer stops for three months, because rivers just below big lakes hardly freeze.
 
-> **Replaced on 28 December 2026.** The river now comes first, from real ones: 45 m wide, 0.59 m deep, 0.9 m a second, with 24 m³ going by. The mill was then fitted to it with two low weirs ([settings](atlas/mill.yaml), RW-REC-064 and 065). The text below is the older version with a rock ledge, kept for the reasoning about lake and catchment.
+> **Replaced on 28 December 2026.** The river now comes first, from real ones: 45 m wide, 0.59 m deep, 0.9 m a second, with 24 m³ going by. The mill was then fitted to it with two low weirs ([settings](atlas/mill.yaml), RW-REC-064 and 073). The text below is the older version with a rock ledge, kept for the reasoning about lake and catchment.
 
 [Results](../../pipeline/cities/riverwood/hinterland.json) · [Settings](city.yaml) · [Model](../../engine/hinterland.py) · [Visible water](water.md) · [Literal-map study](seasonal.md)
 

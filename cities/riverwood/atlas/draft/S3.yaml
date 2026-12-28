@@ -251,7 +251,7 @@ items:
   shows: T8
   name: T8 · 3.2 m wide, near Sleeping Giant Inn (24 m)
   job: 'A narrow place: 20 passes a day'
-  why: 'Up to ten horses a day are led down here. Who comes: horses led to water. Widths are good to about 1.3 m.'
+  why: 'Horses were led down here before the ramp. KC-7 now goes round it, so nothing has to stay clear. Who comes: horses led to water. Widths are good to about 1.3 m.'
   basis: calculated
   at_m: [728.3, -1452.8]
   sources:
@@ -494,9 +494,10 @@ items:
   shows: KC-7
   name: KC-7 · Horse way
   job: 'Kept free: 3 m clear'
-  why: From the Inn down to the river, for visitors' horses. Nothing may be stacked beside a nervous horse. It protects T8 (20 a day).
+  why: From the Inn round the gentle side of the bank and down the new ramp, 48 m and 17% at the steepest. R19 is today's shorter, steeper way. Nothing may be stacked beside a nervous horse. It protects
+    R19, 20 a day.
   basis: design
-  at_m: [726.9, -1450.1]
+  at_m: [729.2, -1440.4]
   sources:
   - pipeline/cities/riverwood/atlas/data/movement.json
 - id: S3-water-marker
@@ -535,7 +536,8 @@ items:
 - id: S3-water-horses
   name: A working trough & a river path for guests' horses
   job: The village's two horses drink at the trough. Visitors' horses go to the river
-  why: A horse drinks about 60 L a day, so two of them need six buckets. Seven would need 21, so guests' horses walk 37 m to the river instead. In the coldest weeks they all use the trough.
+  why: A horse drinks about 60 L a day, so two of them need six buckets. Seven would need 21, so guests' horses walk to the river instead. It is 37 m straight down the bank today, or 48 m by the ramp we
+    would build. In the coldest weeks they all use the trough.
   basis: calculated
   at_m: [746.9, -1543.5]
   sources:
@@ -732,11 +734,9 @@ keep_clear:
   name: Horse way
   source_route: R19
   width_rule: 3 m clear
-  protects: T8 (20 a day)
-  why: From the Inn down to the river, for visitors' horses. Nothing may be stacked beside a nervous horse.
-  path_m: [[738.9, -1462.1], [737.6, -1462.1], [736.3, -1462.1], [734.9, -1462.1], [733.6, -1460.8], [732.3, -1459.5], [730.9, -1458.1], [729.6, -1456.8], [729.6, -1455.5], [728.3, -1454.1], [728.3, -1452.8],
-    [726.9, -1451.5], [726.9, -1450.1], [725.6, -1448.8], [724.3, -1447.5], [722.9, -1446.1], [721.6, -1444.8], [720.3, -1444.8], [718.9, -1444.8], [717.6, -1444.8], [716.3, -1444.8], [714.9, -1443.5],
-    [713.6, -1442.1], [713.6, -1440.8], [713.6, -1440.8]]
+  protects: R19, 20 a day
+  why: From the Inn round the gentle side of the bank and down the new ramp, 48 m and 17% at the steepest. R19 is today's shorter, steeper way. Nothing may be stacked beside a nervous horse.
+  path_m: [[738.9, -1462.1], [740.0, -1448.0], [729.2, -1440.4], [708.5, -1444.0]]
 limits:
 - Routes sit on the game ground before digging; survey spacing is 1.33 m.
 - Village-side woods are cut first, never the kept wood. Timber from the far bank floats.
@@ -780,3 +780,5 @@ asks_for_s4:
 - Leave a way open to every door.
 - Keep floors, grain and hay above the worst flood.
 - Put new homes near the walkway, because every bucket is carried.
+left_behind:
+  T8: KC-7

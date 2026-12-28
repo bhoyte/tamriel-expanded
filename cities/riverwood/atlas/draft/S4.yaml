@@ -624,20 +624,6 @@ items:
   - RW-LORE-002
   - RW-REC-042
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-trader
   shows: Riverwood Trader
   basis: calculated
@@ -653,20 +639,6 @@ items:
   - RW-GAME-018
   - RW-LORE-002
   - RW-REC-042
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-forge
   shows: Alvor's house and forge
@@ -687,20 +659,6 @@ items:
   - RW-REC-041
   - RW-REC-042
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-gerdur
   shows: Gerdur's house
   basis: calculated
@@ -718,20 +676,6 @@ items:
   - RW-LORE-002
   - RW-REC-042
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-sven
   shows: Sven's house
   basis: calculated
@@ -747,20 +691,6 @@ items:
   - RW-GAME-018
   - RW-LORE-002
   - RW-REC-042
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-faendal
   shows: Faendal's house
@@ -778,20 +708,6 @@ items:
   - RW-LORE-002
   - RW-REC-042
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-sawmill
   shows: Sawmill
   basis: calculated
@@ -808,20 +724,6 @@ items:
   - RW-LORE-001
   - RW-REC-043
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-1
   shows: NH-1
   basis: design
@@ -833,20 +735,6 @@ items:
   - RW-REC-071
   - RW-REC-027
   - RW-GAME-017
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-2
   shows: NH-2
@@ -861,20 +749,6 @@ items:
   - RW-REC-027
   - RW-GAME-017
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-3
   shows: NH-3
   basis: design
@@ -886,20 +760,6 @@ items:
   - RW-REC-071
   - RW-REC-027
   - RW-GAME-017
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-4
   shows: NH-4
@@ -914,20 +774,6 @@ items:
   - RW-REC-027
   - RW-GAME-017
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-granary
   shows: ST-granary
   basis: design
@@ -938,20 +784,6 @@ items:
   sources:
   - RW-REC-071
   - RW-HIST-074
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-cellar
   shows: ST-cellar
@@ -964,20 +796,6 @@ items:
   - RW-REC-071
   - RW-HIST-074
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-grain-reserve
   shows: ST-grain-reserve
   basis: design
@@ -989,20 +807,6 @@ items:
   - RW-REC-071
   - RW-HIST-074
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-stables
   shows: WK-stables
   basis: design
@@ -1013,20 +817,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-hay-barn
   shows: ST-hay-barn
   basis: design
@@ -1036,20 +826,6 @@ items:
   at_m: [786.0, -1493.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-boards
   shows: ST-boards
@@ -1062,20 +838,6 @@ items:
   - RW-REC-071
   - RW-LORE-006
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-charcoal
   shows: ST-charcoal
   basis: design
@@ -1085,20 +847,6 @@ items:
   at_m: [702.0, -1508.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-privies
   shows: WK-privies
@@ -1110,20 +858,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-privies-south
   shows: WK-privies-south
   basis: design
@@ -1134,20 +868,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-pack-apron
   shows: YD-pack-apron
   basis: design
@@ -1157,20 +877,6 @@ items:
   at_m: [701.0, -1497.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-log-bank
   shows: YD-log-bank
@@ -1184,20 +890,6 @@ items:
   - RW-HIST-079
   - RW-REC-043
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-horse-bank
   shows: YD-horse-bank
   basis: design
@@ -1208,20 +900,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-firewood
   shows: YD-firewood
   basis: design
@@ -1231,20 +909,6 @@ items:
   at_m: [736.0, -1516.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-gardens
   shows: YD-gardens
@@ -1257,20 +921,6 @@ items:
   - RW-REC-071
   - RW-GAME-011
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-gardens-back
   shows: YD-gardens-back
   basis: design
@@ -1281,20 +931,6 @@ items:
   sources:
   - RW-REC-071
   - RW-GAME-011
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-manure
   shows: YD-manure
@@ -1307,20 +943,6 @@ items:
   - RW-REC-071
   - RW-HIST-078
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Inn
   shows: FW-Inn
   basis: design
@@ -1330,20 +952,6 @@ items:
   at_m: [755.11, -1450.6]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Trader
   shows: FW-Trader
@@ -1355,20 +963,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Alvor
   shows: FW-Alvor
   basis: design
@@ -1378,20 +972,6 @@ items:
   at_m: [697.98, -1462.84]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Gerdur
   shows: FW-Gerdur
@@ -1403,20 +983,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Sven
   shows: FW-Sven
   basis: design
@@ -1426,20 +992,6 @@ items:
   at_m: [677.62, -1510.68]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Faendal
   shows: FW-Faendal
@@ -1451,20 +1003,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH1
   shows: FW-NH1
   basis: design
@@ -1474,20 +1012,6 @@ items:
   at_m: [686.0, -1518.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH2
   shows: FW-NH2
@@ -1499,20 +1023,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH3
   shows: FW-NH3
   basis: design
@@ -1523,20 +1033,6 @@ items:
   sources:
   - RW-REC-071
   - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH4
   shows: FW-NH4
   basis: design
@@ -1546,20 +1042,6 @@ items:
   at_m: [657.0, -1541.0]
   sources:
   - RW-REC-071
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
-  - pipeline/cities/riverwood/atlas/data/infill.json
   - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-gap-choice
   name: Why the homes stand closer than our map says

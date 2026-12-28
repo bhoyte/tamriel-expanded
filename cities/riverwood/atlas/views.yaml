@@ -6,10 +6,10 @@ far_tree_gap_m: 7
 bridge: {crown_m: 6.7}             # Deck at the middle: 5.3 m arch, 1 m ring, 0.4 m fill (crossing.md)
 walkway_wide_m: 2
 wheel:                             # Place beside the mill from the game's wheel, size from next.yaml
-  middle_m: [10.0, 1.6]            # In S12's frame for the sawmill
+  middle_m: [10.6, 1.6]            # In S12's frame for the sawmill. Its inner side is 1.2 m nearer the pier than the game's middle
   across_m: 5.0                    # next.yaml. Wide and low, for a lot of water with little fall
-  wide_m: 2.4
-  rim_low_m: -0.9                  # Below the river's usual level
+  wide_m: 3.6
+  rim_low_m: -0.3                  # Just clear of the timber floor under it, which mill.json puts at the bed of the shallow water below the mill
 need: {seen: 0.5, in_frame: 0.8, of_picture_pct: 1.0, upright: 0.6}
 trees:
   autumn: {pine: "#34493a", maple: "#a85a2c"}
@@ -96,7 +96,7 @@ shots:
     teaches: "Two low weirs hold the river back by half a metre. The water that drops past the wheel saws the village's wood."
     differs: "The game's mill and wheel, on a river sized from real ones. The weirs are ours, because a river alone is too slow to saw with. The wheel is wider than the game's."
     caption: "This is why anyone stopped here."
-    notice: ["The wheel turns about 359 days a year", "Water passes the paddles at 2.9 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
+    notice: ["The wheel turns about 359 days a year", "Water passes the paddles at 2.9 m a second", "The saw has enough water on about 296 days a year"]
     search: {window_m: [630, 690, -1500, -1440], tries: 80}
   - id: S06
     shot: RW_S06_BridgeAndTrade

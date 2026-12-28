@@ -11,13 +11,13 @@ forest:                      # Locked second, by rules written before measuring.
   growth_m3_ha_year: 1.93    # Net, after deaths, as the survey prints it for Boise County, Idaho
   kept_back: 0.10            # Waste, and what stays in the forest. Our allowance
   usable_m3_year: 259        # The village's yearly wood
-mill:                        # Then fitted to that river. RW-REC-065
+mill:                        # Then fitted to that river. RW-REC-073
   arms_m: {mill: 30, far: 28}
   island_m: 217
   below_head_m: 78           # Where the game already has it
   mill_weir_m: 1.35          # Timber cribs filled with stone, across the mill arm
   far_weir: {high_m: 0.4, open_m: 9}   # The open part lets fish, boats and most of the river past
-  wheel: {across_m: 5.0, wide_m: 2.4, paddle_m: 0.6, efficiency: 0.24, rim_share: 0.4}   # Smeaton, RW-HIST-121. A third in a tight channel, less what the gate and bearings lose
+  wheel: {across_m: 5.0, wide_m: 3.6, paddle_m: 0.6, efficiency: 0.24, rim_share: 0.4}   # Smeaton, RW-HIST-121. A third in a tight channel, less what the gate and bearings lose
   saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
   drowned_m: 1.6
 people:                      # Then a result of wood, food, hands and trade. RW-REC-071, python -m engine.sizes riverwood

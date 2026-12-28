@@ -147,12 +147,12 @@ items:
 - id: S2-work-sawmill
   name: What the village itself needs from the saw
   job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-  why: Two low weirs hold the river back 0.5 m, which turns the wheel at 2.9 m/s with 4.8 kW. The saw needs 2.24. It could run 321 days a year. The village doesn't have the logs for that, so it saws in
+  why: Two low weirs hold the river back 0.5 m, which turns the wheel at 2.9 m/s with 4.4 kW. The saw needs 2.24. It could run 296 days a year. The village doesn't have the logs for that, so it saws in
     spring.
   basis: calculated
   at_m: [632.54, -1453.96]
   sources:
-  - RW-REC-065
+  - RW-REC-073
   - RW-HIST-019
   - RW-HIST-025
   - RW-HIST-026

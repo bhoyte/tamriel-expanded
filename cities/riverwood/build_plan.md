@@ -34,7 +34,7 @@ The gray box comes first because size, spacing and paths are cheap to change whi
 | Building plans, sections, sides, rooms, steps, smoke outlets | `data/rooms.json` |
 | Ground heights and channels | `data/finished_16bit.png`, `data/grading.json` |
 | Ground surfaces, trees, gardens and placed things | `data/surface.png`, `data/ground.json` |
-| Weirs, wheel and water levels | `data/mill.json` |
+| Weirs, wheel, gate floor and water levels | `data/mill.json` |
 | Helgen cart road: line, levels, passing places | `data/helgen.json` |
 | Which walls get plaster | `data/firegap.json` |
 | Cameras, light, wind and captions | `atlas/views.yaml`. Where it differs from `shots.yaml`, `views.yaml` wins |

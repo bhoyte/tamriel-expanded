@@ -687,7 +687,7 @@ items:
     the river. The river didn't change for the wheel.
   basis: design
   sources:
-  - RW-REC-065
+  - RW-REC-073
   - RW-REC-064
 - id: S6-open-ground-and-climate
   name: The digging, added up

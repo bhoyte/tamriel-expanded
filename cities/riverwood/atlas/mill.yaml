@@ -2,6 +2,6 @@
 # The rule (user, 28 December 2026): a wheel that fits the river, not a river that fits the wheel. The game says there is a mill here. It doesn't fix the wheel's size.
 version: 2
 weirs: {timber_m3: 20, lasts_years: 25, days_a_year: 6}   # Trial. Log cribs filled with river stone. The days go on driftwood and loose stones after high water
-wheel: {timber_m3: 4.0, lasts_years: 15}
+wheel: {timber_m3: 4.7, lasts_years: 15}   # Axle, 16 arms and paddles, two rims. A sum from their sizes
 below_m: [700, -1430]              # A point in the water below the mill weir
 flood_section: {through_m: [664, -1445], along: [0.71, 0.704], reach_m: 260, rough_bank: 0.06}   # Straight across both arms and the island, past Alvor's

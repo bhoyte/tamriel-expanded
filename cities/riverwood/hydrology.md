@@ -1,6 +1,6 @@
 # Riverwood | Can the mill village support 74 people?
 
-> **Changed on 28 December 2026.** The river comes from real ones, and two low weirs give the wheel its fall ([settings](atlas/mill.yaml), RW-REC-064 and 065). The channel study below is the older version.
+> **Changed on 28 December 2026.** The river comes from real ones, and two low weirs give the wheel its fall ([settings](atlas/mill.yaml), RW-REC-064 and 073). The channel study below is the older version.
 
 **Feasibility review · 21 December 2026 · proposed**
 

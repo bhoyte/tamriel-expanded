@@ -112,6 +112,10 @@ def _human_level_name(name: str, z: float) -> str:
 
 def build() -> None:
     rj = json.loads((DATA_DIR / "rooms.json").read_text(encoding="utf-8"))
+    hot = {}  # Walls a burning neighbour would light
+    for x in json.loads((DATA_DIR / "firegap.json").read_text(encoding="utf-8"))["pairs"]:
+        if x["walls_that_would_light"]:
+            hot.setdefault(x["next_to_it"], set()).update(x["walls_that_would_light"])
     by = yaml.safe_load((ATLAS_DIR / "buildings.yaml").read_text(encoding="utf-8"))
     s13 = yaml.safe_load((ATLAS_DIR / "draft/S13.yaml").read_text(encoding="utf-8"))
 
@@ -249,7 +253,7 @@ def build() -> None:
         "buildings": bldgs_out,
         "limits": [
             "Every plate draws measured posts, decks, rails, steps, crossed horns and sloping ground far-to-near.",
-            "Clay & limewash plaster covers the four radiant-heat walls; colours match S13's weathered palette.",
+            f"Clay and limewash plaster covers {sum(map(len, hot.values()))} walls on {len(hot)} buildings, where a burning neighbour would set bare wood alight. Colours match S13's weathered palette.",
             "Known building shells come from the game; interior room layouts are ours.",
         ],
     }

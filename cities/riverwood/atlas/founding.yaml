@@ -4,7 +4,7 @@ version: 1
 question: You have an axe, a family and a cart. Why would you stop here and not walk on?
 
 came_for:                              # What the first families saw
-  - {what: Fast water, why: "A strong river splits around an island. Two low weirs of timber and stone are enough to turn a saw, and nobody has to dig a channel.", sources: [RW-REC-064, RW-REC-065, RW-REC-060]}
+  - {what: Fast water, why: "A strong river splits around an island. Two low weirs of timber and stone are enough to turn a saw, and nobody has to dig a channel.", sources: [RW-REC-064, RW-REC-073, RW-REC-060]}
   - {what: Timber, why: "Pines stand on every slope, close enough to haul in winter.", sources: [RW-GAME-010, RW-REC-060, RW-LORE-005]}
   - {what: "Dry, flat ground", why: "The bench stays dry in a flood bigger than any on three real rivers like this one. There is room for homes and gardens.", sources: [RW-REC-068, RW-REC-060, RW-GAME-011]}
   - {what: A road both ways, why: "Helgen is one way and Whiterun the other. Boards go out and grain comes in on the same road.", sources: [RW-GAME-002, RW-GAME-001, RW-REC-061]}
@@ -17,7 +17,7 @@ keeps_them:
   - "The forge mends the mill's iron and the woodcutters' axes."
 
 never_break:                           # What every later layer protects. guarded_by names a line or a number below
-  - {what: The river runs the saw, guarded_by: [river_turns_wheel, wheel_speed, river_speed], sources: [RW-REC-065]}
+  - {what: The river runs the saw, guarded_by: [river_turns_wheel, wheel_speed, river_speed], sources: [RW-REC-073]}
   - {what: Carts can come and go to Helgen, guarded_by: [cart_from_helgen, helgen_slope, helgen_climb], sources: [RW-REC-061]}
   - {what: Goods and people can come and go to Whiterun, guarded_by: [goods_from_whiterun, pack_climb, bridge_arch], sources: [RW-REC-031]}
   - {what: The homes stay dry, guarded_by: [dry_floor], sources: [RW-REC-068]}
@@ -219,20 +219,20 @@ enlarged:
 
 reviews:                               # Read each sheet as the first family would. If they'd walk on, the sheet fails
   # Claude signs sheets built on others' work, Gemini those built on Claude's
-  - {sheet: S1, by: claude, read_on: 2026-12-28, seen: "1e79688d", stay: true, why: "A steady river that a big lake keeps open all winter, pines on every slope, and dry floors in the worst storm. The back of the bench gets no sun for weeks. That's the price of the shelter."}
-  - {sheet: S2, by: claude, read_on: 2026-12-28, seen: "bffa87a0", stay: true, why: "Every home has a trade that feeds another. The Inn is quiet, so my living comes from the saw and from wages away from home. A failed harvest would send some of us to the city, and I'd want to know that before I came."}
-  - {sheet: S3, by: claude, read_on: 2026-12-28, seen: "16eb2b2e", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is seven minutes there and back for the upper homes, and I'd still carry it."}
-  - {sheet: S4, by: claude, read_on: 2026-12-28, seen: "496653d9", stay: true, why: "The homes stand close enough to call to a neighbour, each near its own work, with floors above the worst storm. The forge family must leave early when the river rises."}
+  - {sheet: S1, by: claude, read_on: 2026-12-28, seen: "9cc3f49e", stay: true, why: "A steady river that a big lake keeps open all winter, pines on every slope, and dry floors in the worst storm. The back of the bench gets no sun for weeks. That's the price of the shelter."}
+  - {sheet: S2, by: claude, read_on: 2026-12-28, seen: "1bac755b", stay: true, why: "Every home has a trade that feeds another. The Inn is quiet, so my living comes from the saw and from wages away from home. A failed harvest would send some of us to the city, and I'd want to know that before I came."}
+  - {sheet: S3, by: claude, read_on: 2026-12-28, seen: "a6eb8e3c", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is seven minutes there and back for the upper homes, and I'd still carry it."}
+  - {sheet: S4, by: claude, read_on: 2026-12-28, seen: "606e70c7", stay: true, why: "The homes stand close enough to call to a neighbour, each near its own work, with floors above the worst storm. The forge family must leave early when the river rises."}
   - {sheet: S5, by: claude, read_on: 2026-12-28, seen: "aa67ea2e", stay: true, why: "The river stops carts, but in dry weeks a person can wade it. A wall would cost every spare log for over three years, so a poor village is right to fence its food and not itself."}
-  - {sheet: S7, by: claude, read_on: 2026-12-28, seen: "2a31e3cc", stay: true, why: "Stone feet, thick timber and steep roofs suit a wet valley with free wood. A family could build and mend these with its own hands."}
+  - {sheet: S7, by: claude, read_on: 2026-12-28, seen: "d1ac2ada", stay: true, why: "Stone feet, thick timber and steep roofs suit a wet valley with free wood. A family could build and mend these with its own hands."}
   - {sheet: S9, by: claude, read_on: 2026-12-28, seen: "07f0af54", stay: true, why: "Only for a buyer who collects about 1,140 boards a year at 3½d, and only if the horses can sled over a hundred logs in every winter. Without sales the books lose 3,172d a year, and nobody would stay for that."}
   - {sheet: S10, by: claude, read_on: 2026-12-28, seen: "7127881a", stay: true, why: "Winter means felling and sledding, spring means sawing, and summer means wages on Whiterun's farms. Almost no day is spare, so one bad illness hurts. It's a hard life, but nobody has to do two people's work."}
-  - {sheet: S11, by: claude, read_on: 2026-12-28, seen: "31bc5d79", stay: true, why: "There is a place to meet, to settle a quarrel and to bury the dead. That's what turns a work camp into a home."}
+  - {sheet: S11, by: claude, read_on: 2026-12-28, seen: "327096e2", stay: true, why: "There is a place to meet, to settle a quarrel and to bury the dead. That's what turns a work camp into a home."}
   - {sheet: S13, by: claude, read_on: 2026-12-28, seen: "ea066316", stay: true, why: "Wood, stone and clay come from a walk away. Only the iron and the lake reeds come from further, and the forge can mend the iron. Nothing looks finer than the village could afford."}
   - {sheet: S6, by: codex, read_on: 2026-12-28, seen: "f7e5823b", stay: true, why: "I'd dig the five channels before laying a sill and keep grain clear of North and West when they spill. All 41 rows and the new wheel agree."}
-  - {sheet: S8, by: codex, read_on: 2026-12-28, seen: "e48ded9b", stay: true, why: "I'd keep the dipper on the far arm and take the longer walk above the drains in flood. The rebuilt page now gives 282 and 658 L, and counts Embry once."}
-  - {sheet: S12, by: codex, read_on: 2026-12-28, seen: "36c08087", stay: true, why: "Two grain stores and 54 sleeping places."}
-  - {sheet: S14, by: codex, read_on: 2026-12-28, seen: "589a2712", stay: true, why: "There are 128 m² to spare in the five new gardens."}
+  - {sheet: S8, by: codex, read_on: 2026-12-28, seen: "7200ca9e", stay: true, why: "I'd make the seven-minute trip for clean water. A full cask at every door matters more to me than the river when a roof catches."}
+  - {sheet: S12, by: codex, read_on: 2026-12-28, seen: "45aca549", stay: true, why: "The Inn has room for Embry even with all ten guest beds taken. I'd keep stores out of its low room and grain under two roofs."}
+  - {sheet: S14, by: codex, read_on: 2026-12-28, seen: "71f8daa6", stay: true, why: "Four gardens give us about 631 m² to spare. I'd insist on the two earth clamps before harvest because the cellar won't hold it all."}
   - {sheet: S15, by: codex, read_on: 2026-12-28, seen: "3ad1de4a", stay: true, why: "The saw pays for our grain and the bridge brings it. Ten beds can stand empty."}
   - {sheet: S16, by: codex, read_on: 2026-12-28, seen: "c09229ca", stay: true, why: "I'd stay for a standing order and keep the 44 summer days for sickness and repairs. I reproduced all six steps and 11 years. I'd unpack my tools, and my family comes when the buyer collects at the mill and pays before the grain bill."}
 

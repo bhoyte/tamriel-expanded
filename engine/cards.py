@@ -116,7 +116,7 @@ def save(F, n, d):
 
 # ---- S3
 USES = {"P1": "Pack animals and water carriers cross here, beside the Trader.", "P5": "Guests, pack animals and people leaving for work all pass the Inn.", "P8": "One lane on the bridge. Carts and pack strings wait for each other.", "P9": "Horses led to the river meet people with buckets.",
-        "T2": "Rock on one side and the steep bank on the other. Everything from the south squeezes through.", "T5": "Every full bucket in the village comes up this short, steep piece. S6 cuts it wider.", "T8": "Up to ten horses a day are led down here.", "T3": "The way in from the bridge. Wide enough for a cart."}
+        "T2": "Rock on one side and the steep bank on the other. Everything from the south squeezes through.", "T5": "Every full bucket in the village comes up this short, steep piece. S6 cuts it wider.", "T8": "Horses were led down here before the ramp. KC-7 now goes round it, so nothing has to stay clear.", "T3": "The way in from the bridge. Wide enough for a cart."}
 ROUTE_WHY = {"water for homes": "Nobody has a well. This is the walk for every drink and every pot.", "water for horses": "The game's own chore: a bucket to fill at the river and a trough to pour it into.", "pack animals": "This brings in the grain.", "guests and horses": "Guests pay for part of the grain.",
              "logs, if carried": "A test only. Two people can't carry a log this heavy, so logs float instead.", "boards": "Boards are what the village sells.", "mill workers": "The walk to work.", "charcoal and iron": "The forge can't work without either.", "firewood and hay": "Winter stores come in this way.",
              "outside workers": "People who hire out for wages go this way.", "horses led to water": "Visitors' horses drink at the river, so nobody hauls their water."}
@@ -154,6 +154,8 @@ def s3(F):
                       "at_m": [round(v, 1) for v in line[len(line) // 2][:2]], "sources": src})
     ends = [r["narrowest"] for r in m["routes"]]
     spots = {s["id"]: s for s in m["pinch_points"] + m["tight_spots"]}
+    way7 = next(w for w in F.grading["ways"] if w["id"] == "KC-7")
+    r19 = next(r for r in m["routes"] if r["kind"] == "horses led to water")
     text = {
         "KC-1": ("Village street", "R10", ["P6", "P5", "P1"], "The street, from the south gate past the forge and the Trader to the Inn. It keeps 8 m clear, room for two carts to pass."),
         "KC-2": ("Bridge road", "R8", ["T3"], "The road from the bridge to the Trader. Every sack of grain comes this way."),
@@ -161,12 +163,13 @@ def s3(F):
         "KC-4": ("Board walk", "R12", [], "Boards leave the mill over the south walkway and go to the Trader."),
         "KC-5": ("South road", "R10", ["T2", "T6", "P2", "P3", "P4"], "The road from Helgen, before it reaches the gate."),
         "KC-6": ("Faendal's path", "R15", ["P6"], "A footpath to the mill for the upper homes."),
-        "KC-7": ("Horse way", "R19", ["T8"], "From the Inn down to the river, for visitors' horses. Nothing may be stacked beside a nervous horse."),
+        "KC-7": ("Horse way", "R19", [], f"From the Inn round the gentle side of the bank and down the new ramp, {way7['length_m']} m and {way7['steepest_pct']:.0f}% at the steepest. {r19['id']} is today's shorter, steeper way. Nothing may be stacked beside a nervous horse."),
     }
     have = {k["id"]: k for k in d["keep_clear"]}
-    horse = next(r for r in m["routes"] if r["kind"] == "horses led to water")
-    if "KC-7" not in have:
-        have["KC-7"] = {"id": "KC-7", "path_m": [[round(v, 1) for v in p[:2]] for p in horse["line_m"]]}
+    ramp = F.grading["horse_ramp"]  # Out of the Inn, round the gentle side of the bank, then down the cobbled ramp
+    start = next(r for r in m["routes"] if r["kind"] == "horses led to water")["line_m"][0]
+    have["KC-7"] = {"id": "KC-7", "path_m": [[float(v) for v in p[:2]] for p in (start, *load_yaml(F.src / "plots.yaml")["horses"]["way_round_m"], ramp["top_m"], ramp["foot_m"])]}
+    d["left_behind"] = {"T8": "KC-7"}  # Tight spots on a way we replace, and what replaces it
     d["keep_clear"], strips = [], []
     for k, (name, route, near, why) in text.items():
         near = [n for n in near if n in spots]
@@ -184,7 +187,7 @@ def s3(F):
         "S3-water-marker": ("The game's own spot for filling a bucket", f"The island splits the river. The forge, the wheel and every drain are on the village arm, and this spot is on the other. A round trip takes {min(trips)} to {max(trips)} minutes. It goes under at +1 m."),
         "S3-water-near-bank": ("The nearest bank, for washing and for horses", "It's closer than the bucket spot, but it lies below the forge and the mill. So people wash here and water horses, and drink from the other arm."),
         "S3-water-upstream": ("Where people drink when the bucket spot is under water", "Above every drain, beside the south road. S8 shows how it moves with the water's edge in a flood."),
-        "S3-water-horses": ("The village's two horses drink at the trough. Visitors' horses go to the river", f"A horse drinks about 60 L a day, so two of them need six buckets. Seven would need 21, so guests' horses walk {guest['horses led to water']['length_m']} m to the river instead. In the coldest weeks they all use the trough."),
+        "S3-water-horses": ("The village's two horses drink at the trough. Visitors' horses go to the river", f"A horse drinks about 60 L a day, so two of them need six buckets. Seven would need 21, so guests' horses walk to the river instead. It is {guest['horses led to water']['length_m']} m straight down the bank today, or {way7['length_m']} m by the ramp we would build. In the coldest weeks they all use the trough."),
         "S3-open-flood-water": ("People draw higher up the bank when the river rises", "The walkway goes under first. Then everyone walks upstream along the bank, above every drain, lets the water settle in a cask and boils it."),
         "S3-log-float": (f"Logs of {logs['each_kg'][0]} to {logs['each_kg'][1]} kg reach the mill without crossing a 2 m walkway", f"The village saws {logs['a_year'][now]} logs a year for itself. Two people can't carry one, so they roll them into the high spring water and pole them across. Garland Mill in New Hampshire worked its logs much the same way."),
         "S3-open-woods-bridge": (keep["S3-open-woods-bridge"]["job"], keep["S3-open-woods-bridge"]["why"]),
@@ -320,7 +323,7 @@ def s4(F):
         F.moved(c, foot)
         if c.get("moved_m"):
             c["why"] += f" It stands {c['moved_m']:.0f} m from where our enlarged map had put it."
-        cards.append(c | {"sources": [*[s for s in old[key].get("sources") or [] if "plots.json" not in s and "people.json" not in s], *src]})
+        cards.append(c | {"sources": [*[s for s in old[key].get("sources") or [] if "plots.json" not in s and "people.json" not in s and s not in src], *src]})
     lights = {p["next_to_it"]: p["walls_that_would_light"] for p in F.firegap["pairs"] if p["walls_that_would_light"]}
     gaps = spacing(F.src, {b["id"] for b in F.rooms["buildings"] if b["people"]})
     g, t = F.ground["totals"], next(x for x in F.movement["tight_spots"] if x["id"] == "T5")
@@ -559,7 +562,7 @@ def s6(F):
         "S6-dirty-water": ("Where dirty water ends up", f"Rain off the dung heap, the stables and the upper privies reaches the river {dirty['WK-stables']['outfall_m']['horse ramp foot']:.0f} m from the foot of the horse ramp, on the washing side. The lower privies drain {dirty['WK-privies-south']['nearest_m']['upstream water spot']:.0f} m from the upstream bank where people draw water in a flood. A small ditch turns clean rain away from the pits, and in a flood people draw above that point. The usual bucket spot is on the other arm.", ["RW-GAME-022", "RW-HIST-020"], old["S6-dirty-water"]["at_m"], "Dirty water"),
         "S6-street-and-undo": ("The street we keep and the trial roads we take out", f"The game lays its street as separate pieces over a dip, up to {face['most_m']} m deep. We count that street as ground that was always there. The trial cart roads through the village go back to how they were: {sum(u['cut_m3'] for u in undo.values()):.0f} m³ of cutting and {sum(u['fill_m3'] for u in undo.values()):.0f} m³ of fill that nobody has to dig.", ["RW-GAME-015", "RW-REC-033", "RW-REC-034", "RW-REC-061"], old["S6-street-and-undo"]["at_m"], "Street and old trial roads"),
         "S6-hollows-and-outlets": (f"{len(near)} hollows where water would stand", f"They lie within 30 m of a building. Small outlet trenches would drain them, {relief} m³ of digging in all. A family digs one when its own yard gets muddy.", ["RW-HIST-055"], near[0]["at_m"], "Puddles near buildings"),
-        "S6-weirs": ("Two low weirs in the river", f"Timber boxes filled with river stone. One crosses the mill arm for {w[0]['long_m']:.0f} m and the other the far arm for {w[1]['long_m']:.0f} m. They hold the water {F.mill['raise_m']} m higher, which gives the wheel its fall. We fitted the wheel to the river. The river didn't change for the wheel.", ["RW-REC-065", "RW-REC-064"], [round(sum(p[k] for p in w[0]["line_m"]) / 2, 1) for k in (0, 1)], "The weirs"),
+        "S6-weirs": ("Two low weirs in the river", f"Timber boxes filled with river stone. One crosses the mill arm for {w[0]['long_m']:.0f} m and the other the far arm for {w[1]['long_m']:.0f} m. They hold the water {F.mill['raise_m']} m higher, which gives the wheel its fall. We fitted the wheel to the river. The river didn't change for the wheel.", ["RW-REC-073", "RW-REC-064"], [round(sum(p[k] for p in w[0]["line_m"]) / 2, 1) for k in (0, 1)], "The weirs"),
         "S6-open-ground-and-climate": ("All the digging, added up", f"{tot['cut_m3']:.0f} m³ for buildings, yards and paths, {tot['person_days']} days for one person. {tot['channels_m3']} m³ for the channels, {tot['channels_person_days']} days. {tot['stone_m3']:.0f} m³ of stone for the bases, from the river and the foot of the slope. We take the soil as half a metre to a metre of dark earth over river gravel, thinner on the slopes.", ["RW-HIST-015", "RW-HIST-020"], old["S6-open-ground-and-climate"]["at_m"], "The digging, added up"),
     }
     for k, (job, text, sources, at, name) in say.items():
@@ -611,7 +614,7 @@ def s7(F):
     for n, (tag, look) in LOOK.items():
         c = {k: v for k, v in old[n].items() if k in ("id", "shows", "group", "sources", "basis")}
         c |= {"name": f"{n}, {tag}", "at_m": mid(F.plan[n]["footprint_m"]), "job": dims(n) + ".", "why": f"{look}. " + (f"You can see at least a third of it from {third[n]} of {steps} steps along the street." if n in third else "It stands off the street, among the trees.")}
-        c["sources"] = ["RW-REC-065" if s == "RW-REC-059" else s for s in c["sources"]]
+        c["sources"] = ["RW-REC-073" if s == "RW-REC-059" else s for s in c["sources"]]
         if c["basis"] == "calculated" and n == "Alvor's house and forge":
             c["basis"] = "design"
         cards.append(c)
@@ -748,7 +751,7 @@ def s2(F):
         if i["id"] in say:
             i["why"] = say[i["id"]]
         if i["id"] == "S2-work-sawmill":
-            i["sources"] = ["RW-REC-065", *[x for x in i["sources"] if x not in ("RW-REC-059", "RW-REC-065")]]
+            i["sources"] = ["RW-REC-073", *[x for x in i["sources"] if x not in ("RW-REC-059", "RW-REC-073")]]
         if i["id"] == "S2-open-ordinary-sales":
             i["sources"] = ["RW-LORE-006", "RW-HIST-069", "RW-REC-040", DATA + "growth.json"]
         if i["id"] == "S2-wood-ceiling":
