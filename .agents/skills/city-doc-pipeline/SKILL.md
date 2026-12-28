@@ -23,7 +23,7 @@ Write `cities/<slug>/atlas/founding.yaml` first. Copy Riverwood's as the pattern
 2. **Game comparison (`works_in_game`):** everything that visibly works in the game, worded as the exact thing you see ("The river turns the wheel", "A loaded cart can get from Helgen to the bridge"). Each one works here, or is `changed` with a reason and a source.
 3. **Size test (`measures`, `stretch`):** key numbers at the game's size and ours. Works there and fails here: fix the land or the water. More than `twice_as_bad` (2): it needs an `accepted` reason with a ceiling, even if it was already bad in the game.
 4. **Would they have stayed? (`reviews`):** An agent reads each sheet as a founder and signs it, best of all one who did not make it. No sheet is `checked` without that.
-5. **Nothing is spent twice (`atlas/growth.yaml`):** `python -m engine.growth <slug>` grows the place from the game's size to ours, one home at a time. Each year's trees, working days and money are used once. Run it after `goods`, `rooms` and `ground`, and before `engine.fit`.
+5. **Nothing is spent twice (`atlas/growth.yaml`):** `python -m engine.growth <slug>` grows the place from the game's size to ours, one home at a time. Each year's trees, saw shifts, working days and money are used once. Run it after `goods`, `rooms` and `ground`, and before `engine.fit`.
 
 When a result makes the place absurd, suspect our own numbers first and tell the user plainly. Don't build a machine to work around them.
 

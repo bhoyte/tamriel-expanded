@@ -42,7 +42,7 @@
 ### Visible water (part of Layer 2) · look approved by the user on 22 December 2026, layer still proposed
 
 - [Water notes](cities/riverwood/water.md) · [Falls](pipeline/cities/riverwood/water/L2_falls.png) · [Village reach](pipeline/cities/riverwood/water/L2_village.png). Pools match the game's levels, with three falls, a side stream and the upstream lake. Run `python -m engine.water riverwood`, then `python -m engine.unreal_water riverwood`.
-- **Why Riverwood exists, and the safeguards (27 December):** `cities/riverwood/atlas/founding.yaml` and `growth.yaml`. Run `python -m engine.founding riverwood` and `python -m engine.growth riverwood`. The village grows from the game's 14 people to 44 in about 12 years, selling about 750 to 1,100 boards a year to pay for grain. No tree, working day or penny is used twice.
+- **Why Riverwood exists, and the safeguards (27 December):** `cities/riverwood/atlas/founding.yaml` and `growth.yaml`. Run `python -m engine.founding riverwood` and `python -m engine.growth riverwood`. The village grows from the game's 14 people to 44 in about 16 years, selling about 750 to 1,100 boards a year to pay for grain. No tree, saw shift, working day or penny is used twice.
 - [Why the river is so big](cities/riverwood/river.md). Run `python -m engine.hinterland riverwood`. A 53 m river needs about 1,050 km² of land (changed 27 December). Journeys in the game's own books allow it. Use that scale only for the catchment, lake and river flow. The [village budgets](cities/riverwood/budget.md) use it too. Springs and plots stay on the map's own 1.7 km².
 - The Layer 2 gate also needs seasonal supply, flood, mill drive, water quality and crossing evidence. Approving the look does not close it.
 

@@ -53,7 +53,7 @@ The [build plan](build_plan.md) is written and waits for the user's yes. It star
   2. **Game comparison.** List what visibly works in the game, in exact words: "The river turns the wheel", not "the wheel turns". Each line works here or is a change with a reason and a source.
   3. **Size test.** Run the key numbers at the game's size and ours. If ours fails, fix the land or the water. If anything gets more than twice as bad, someone has to say why that's fine.
   4. **Would they have stayed?** Before a sheet is finished, an agent reads it as a founder, best of all one who did not make it. If nobody would settle there, the sheet fails.
-  5. **Nothing is spent twice.** `atlas/growth.yaml` grows the village from the game's size to ours, one home at a time. Each year's trees, working days and money can be used once. Codex found that S16 had spent the same trees on boards and on homes.
+  5. **Nothing is spent twice.** `atlas/growth.yaml` grows the village from the game's size to ours, one home at a time. Each year's trees, saw shifts, working days and money can be used once. Codex found that S16 had spent the same trees on boards and on homes, then that the saw had no time to cut the homes' own planks.
 - **When a result makes the place absurd, suspect our own numbers first** and tell the user plainly.
 - **A layer may change an earlier one.** Say what changed and why.
 

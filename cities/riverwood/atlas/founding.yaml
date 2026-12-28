@@ -117,7 +117,7 @@ stretch:                               # What gets bigger with what. Check here 
 reviews:                               # Read each sheet as the first family would. If they'd walk on, the sheet fails
   # Claude signs sheets built on others' work, Gemini those built on Claude's
   - {sheet: S1, by: claude, read_on: 2026-12-27, seen: "68ba0e92", stay: true, why: "Fast water, pines and dry floors beside a road. Low paths can still flood, and the back of the bench gets no sun for weeks in winter. That's the price of the shelter."}
-  - {sheet: S2, by: claude, read_on: 2026-12-27, seen: "8e0011b3", stay: true, why: "Every home has a trade that feeds another. Nobody has a spare day, so one illness hurts, but there is work for everyone who comes."}
+  - {sheet: S2, by: claude, read_on: 2026-12-27, seen: "ee7e3578", stay: true, why: "Every home has a trade that feeds another. Nobody has a spare day, so one illness hurts, but there is work for everyone who comes."}
   - {sheet: S3, by: claude, read_on: 2026-12-27, seen: "4d6b792b", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is a long walk for the upper homes, and I'd still carry it."}
   - {sheet: S4, by: claude, read_on: 2026-12-27, seen: "273b5f76", stay: true, why: "Homes stand near the work they do, with floors above the worst storm. The forge sits low because it needs the water, so its family must leave early when the river rises."}
   - {sheet: S5, by: claude, read_on: 2026-12-27, seen: "39d12122", stay: true, why: "River and cliff do most of the guarding, so a poor village spends its wood on fences for food and not on a wall."}

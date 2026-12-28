@@ -55,6 +55,6 @@ challenge:                         # The calls most worth arguing about. S16 sho
   - {ask: "Carts from Whiterun stop in the valley and mules do the rest. Would you build a cart road up?", ours: "Not yet. A road fits, but a village that barely pays its way can't build 1.6 km of it.", about: helgen}
   - {ask: "Would you live under this cliff?", ours: "They do, and they never cut the pines above them.", about: rockfall}
   - {ask: "The Inn could set three neighbours alight. Plaster the walls, or move the buildings?", ours: "Plaster. The Inn was there first.", about: fire_gap}
-  - {ask: "Sell the boards to the soldiers, or build homes with them?", ours: "Both. A village of 14 has the trees to sell and build at once, so all six homes stand after about 12 years.", about: books}
+  - {ask: "Sell the boards to the soldiers, or build homes with them?", ours: "Both. A village of 14 has the trees to sell and build at once, so all six homes stand after about 16 years.", about: books}
   - {ask: "Mages exist. Why is anyone carrying water?", ours: "Because nobody here can afford one.", about: magic}
   - {ask: "Riverwood has no wall. Brave, or foolish?", ours: "Neither. A wall would take over two years of spare wood and wouldn't stop a dragon.", about: wall}

@@ -12,7 +12,10 @@ roles:                           # Same order as city.yaml's new_home_roles. Eac
   - [2, 1, 1, 1, 1]
 board_price_d: 3.5               # What a buyer pays for each board he collects. Inside the real range, see founding.yaml
 builders: 2                      # Adults of the next family. They work for their board at the Inn while their home goes up
-build_days_m3: 5                 # Our call: felling, hauling, hewing and raising, for each cubic metre of logs
+build_days_m3: 5                 # Our call: felling, hauling, hewing and raising, for each cubic metre of logs. Sawing the planks comes on top
+saw_shifts_a_day: 2              # Four hours each. The second only runs when the new home's own planks need it, and its two hands are paid for
+plank_share_of_log_walls: 0.56   # Log-and-plank walls hold 9 cm of wood, and the saw cuts the 5 cm of plank. The lower logs are hewn
+sawn_repairs: [Channels and crossing decks]   # The mill's own repairs are already in its yearly boards. Shingles are split, wattle woven
 stone_days: 30                   # Our call: the stone base and hearth of one home
 guests: [[5, 1], [8, 2]]         # Guests a night in summer and winter while a home goes up, tried in this order
 full_guests: [10, 2]             # Once nobody is building. The Inn has ten guest beds, and the two builders sleep in two of them until then

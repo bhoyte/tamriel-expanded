@@ -11,7 +11,7 @@ C = dict(homes=["A"], builders=2, board_price_d=4, build_days_m3=5, stone_days=0
 
 def size(**k):
     books = dict(loss_d=1000, paid=500, short=0, bill_d=5000) | k.pop("books", {})
-    return dict(people=14, homes=6, workers=10, wage_d=3, maintenance_days=0, days_each=200, spare_m3=100, saw_room=500, guests={10: books}) | k
+    return dict(people=14, homes=6, workers=10, wage_d=3, maintenance_days=0, days_each=200, spare_m3=100, saw_room=500, one_shift=300, good_logs=500, log_m3=0.25, saw_days=1, guests={10: books}) | k
 
 
 class Growth(unittest.TestCase):
@@ -36,6 +36,19 @@ class Growth(unittest.TestCase):
     def test_too_few_hands_stops_it(self):
         r = size(books=dict(paid=0, short=900))
         self.assertIn("hands", growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100)["stops"])
+
+    def test_a_homes_own_planks_wait_their_turn_at_the_saw(self):
+        r = size(saw_room=120, one_shift=60)
+        sell_only = growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100)
+        self.assertTrue(sell_only["ok"])
+        got = growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100, plank_m3=20)
+        self.assertEqual(got["plank_logs"], 80)
+        self.assertEqual(got["stops"], ["saw"])
+        self.assertEqual(got["days_used"] - sell_only["days_used"], 80 + round((got["boards"] - sell_only["boards"]) / LOG["export_boards"]))
+
+    def test_planks_need_trees_good_enough_to_saw(self):
+        r = size(good_logs=100)
+        self.assertIn("good_logs", growth.year(r, r["guests"][10], C, LOG, 10, 20, 100, 6, 100, plank_m3=20)["stops"])
 
     def test_a_full_village_that_cannot_pay_is_a_problem(self):
         rows = [size(), size(people=19, spare_m3=11)]

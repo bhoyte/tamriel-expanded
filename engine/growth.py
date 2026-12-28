@@ -3,7 +3,8 @@
 python -m engine.growth riverwood
 
 Starts from the game's 14 people and adds one home at a time, up to 44. Each year's wood, hands and money are used once:
-spare trees either become boards to sell or part of a home. The old homes stand already, because they do in the game.
+spare trees either become boards to sell or part of a home, and the home's own planks wait their turn at the saw.
+The old homes stand already, because they do in the game.
 Writes atlas/data/growth.json (local only). engine.fit reads it.
 """
 
@@ -27,6 +28,7 @@ def books(city, cfg, spec):
     saved = json.loads((out.parent / "options.json").read_text(encoding="utf-8"))
     land = json.loads((out.parent / "livelihood.json").read_text(encoding="utf-8"))["land"]
     district, wood, _ = woodland.run(city, region=spec["livelihood"]["region"])
+    log_m3 = woodland.saw(spec["woodland"]["saw"])["log_m3"]
     mech, route = woodland.mill(district), saved["routes"]["pack"]
     trial = deepcopy(spec)
     old, each = spec["enlargement"]["vanilla_approx_residents"], spec["enlargement"]["people_per_new_household"]
@@ -48,15 +50,19 @@ def books(city, cfg, spec):
             people=people, homes=case["enlargement"]["target_households"], workers=workers, wage_d=b["wage_d"], guests=by_guests,
             maintenance_days=sum(months[0]["tasks"]["maintenance"]), days_each=sum(months[0]["labour_days"]) / workers,
             spare_m3=local["available_m3"] - local["local_wood_m3"],
-            saw_room=int(min(local["saw_capacity_logs"], local["forest_capacity_logs"]) - local["local_logs"]),
+            saw_room=local["saw_capacity_logs"] * cfg["saw_shifts_a_day"] - local["local_logs"], one_shift=local["saw_capacity_logs"] - local["local_logs"],
+            good_logs=local["forest_capacity_logs"] - local["local_logs"], log_m3=log_m3,
+            saw_days=spec["livelihood"]["calendar"]["mill_crew"] * spec["seasonal"]["operation"]["shift_hours"] / spec["provisioning"]["trade"]["hours_per_day"] / local["logs_per_shift"],
         ))
     return rows
 
 
-def year(row, books_, c, log, upkeep_m3, build_m3, build_days, full_homes, board_d):
+def year(row, books_, c, log, upkeep_m3, build_m3, build_days, full_homes, board_d, plank_m3=0.0):
     """One year of selling and building at the same time, or None when wood, hands or the saw run out."""
     wage, saving = row["wage_d"], row["maintenance_days"] * (1 - row["homes"] / full_homes)
     idle = saving - books_["short"] + (c["builders"] * row["days_each"] if build_m3 else 0)  # Hands that earn nothing elsewhere
+    planks = plank_m3 / row["log_m3"]  # Logs sawn for the village's own building and repairs, on top of what it sells
+    build_days += planks * row["saw_days"]
     fixed = books_["loss_d"] + (c["builders"] * board_d if build_m3 else 0)
     earns = log["export_boards"] * c["board_price_d"]
     logs = fixed / earns
@@ -67,24 +73,26 @@ def year(row, books_, c, log, upkeep_m3, build_m3, build_days, full_homes, board
     while int(logs * log["export_boards"]) * c["board_price_d"] < cost(logs):  # Only whole boards are paid for
         logs += 1
     days, wood = logs * log["days"] + build_days, logs * log["wood_m3"] + build_m3 + upkeep_m3
-    fits = dict(wood=wood <= row["spare_m3"], hands=days <= idle + books_["paid"], saw=logs <= row["saw_room"])
+    fits = dict(wood=wood <= row["spare_m3"], hands=days <= idle + books_["paid"], saw=logs + planks <= row["saw_room"], good_logs=logs + planks <= row["good_logs"])
     return dict(
         ok=all(fits.values()), stops=[k for k, v in fits.items() if not v], boards=int(logs * log["export_boards"]), sold_m3=round(logs * log["wood_m3"], 1),
         built_m3=round(build_m3, 1), upkeep_m3=round(upkeep_m3, 1), spare_m3=round(row["spare_m3"], 1), left_m3=round(row["spare_m3"] - wood, 1),
-        days_used=round(days), days_free=round(idle + books_["paid"]),
+        plank_logs=round(planks), second_shift_logs=max(0, round(logs + planks - row["one_shift"])), days_used=round(days), days_free=round(idle + books_["paid"]),
     )
 
 
-def plan(rows, c, log, upkeep_m3, homes_m3, shared_m3, board_d):
+def plan(rows, c, log, upkeep_m3, homes_m3, shared_m3, board_d, sawn=None):
     """The shortest time for each home, then the full village's settled year."""
     steps, when, full = [], 0.0, rows[-1]["homes"]
+    sawn = sawn or dict(homes={}, shared=0.0, upkeep=0.0)
     for row, home in zip(rows[:-1], c["homes"], strict=True):
         wood = homes_m3[home] + shared_m3 / len(c["homes"])
+        cut = sawn["homes"].get(home, 0) + sawn["shared"] / len(c["homes"])
         work, best = wood * c["build_days_m3"] + c["stone_days"], None
         for n in range(1, 81):
             t = n * STEP
             for guests, _ in c["guests"]:
-                got = year(row, row["guests"][guests], c, log, upkeep_m3, wood / t, work / t, full, board_d)
+                got = year(row, row["guests"][guests], c, log, upkeep_m3, wood / t, work / t, full, board_d, cut / t + sawn["upkeep"])
                 if got["ok"]:
                     best = dict(got, home=home, people_before=row["people"], guests=guests, years=t, wood_m3=round(wood, 1), work_days=round(work))
                     break
@@ -93,17 +101,17 @@ def plan(rows, c, log, upkeep_m3, homes_m3, shared_m3, board_d):
         if not best:
             return steps, None, [f"{home} can never be built at {row['people']} people: no {', '.join(got['stops'])}"]
         when += best["years"]
-        steps.append(best | dict(done_after_years=when, held_back_by=limit(row, c, log, upkeep_m3, wood, work, best["years"], full, board_d)))
+        steps.append(best | dict(done_after_years=when, held_back_by=limit(row, c, log, upkeep_m3, wood, work, best["years"], full, board_d, cut, sawn["upkeep"])))
     last = rows[-1]
-    settled = year(last, last["guests"][c["full_guests"][0]], c, log, upkeep_m3, 0, 0, full, board_d) | dict(people=last["people"])
+    settled = year(last, last["guests"][c["full_guests"][0]], c, log, upkeep_m3, 0, 0, full, board_d, sawn["upkeep"]) | dict(people=last["people"])
     return steps, settled, [] if settled["ok"] else [f"The full village can't pay its way: no {', '.join(settled['stops'])}"]
 
 
-def limit(row, c, log, upkeep_m3, wood, work, t, full, board_d):
+def limit(row, c, log, upkeep_m3, wood, work, t, full, board_d, cut=0, mend=0):
     """What ran out when we tried to build this home a quarter of a year faster."""
     if t <= STEP:
         return []
-    tries = [year(row, row["guests"][g], c, log, upkeep_m3, wood / (t - STEP), work / (t - STEP), full, board_d)["stops"] for g, _ in c["guests"]]
+    tries = [year(row, row["guests"][g], c, log, upkeep_m3, wood / (t - STEP), work / (t - STEP), full, board_d, cut / (t - STEP) + mend)["stops"] for g, _ in c["guests"]]
     return min(tries, key=len)
 
 
@@ -113,7 +121,11 @@ def run(city):
     spec, log = load_yaml(src.parent / "city.yaml"), load_yaml(src / "founding.yaml")["constants"]["spare_log"]
     read = lambda n: json.loads((out / "data" / f"{n}.json").read_text(encoding="utf-8"))
     rows = books(city, c, spec)
-    logs = {b["id"]: b["logs_m3"]["all"] for b in read("rooms")["buildings"] if not b["known"]}
+    new = [b for b in read("rooms")["buildings"] if not b["known"]]
+    logs = {b["id"]: b["logs_m3"]["all"] for b in new}
+    cut = {b["id"]: b["logs_m3"]["floors"] + b["logs_m3"]["walls"] * (c["plank_share_of_log_walls"] if b["walls"] == "log and plank" else 1) for b in new}
+    mends = {j["name"]: j["additional_m3"] for j in goods["upkeep"]["jobs"]}
+    sawn = dict(homes={h: cut[h] for h in c["homes"]}, shared=sum(v for k, v in cut.items() if k not in c["homes"]), upkeep=sum(mends[n] for n in c["sawn_repairs"]))
     fences = sum(b["timber_m3"] for b in load_yaml(src / "draft/S5.yaml")["boundaries"]) + read("ground")["totals"]["fence_wood_m3"]
     shared = sum(v for k, v in logs.items() if k not in c["homes"]) + fences
     up = goods["upkeep"]["additional_wood_m3"]
@@ -121,7 +133,7 @@ def run(city):
     board = (rows[-1]["guests"][most]["bill_d"] - rows[0]["guests"][most]["bill_d"]) / (rows[-1]["people"] - rows[0]["people"])
     # S9 counts 20 more paid days lost to upkeep than the budget does
     rows[-1]["guests"][most]["loss_d"] = -goods["trade"]["balance_d"]
-    steps, settled, problems = plan(rows, c, log, up, logs, shared, board)
+    steps, settled, problems = plan(rows, c, log, up, logs, shared, board, sawn)
     data = dict(
         note="Each year's wood, hands and money are used once. The old homes are the game's own and already stand.",
         steps=steps, settled=settled, years=steps[-1]["done_after_years"] if settled else None, board_price_d=c["board_price_d"],

@@ -209,7 +209,7 @@ items:
   - id: S2-open-ordinary-sales
     name: Lumber sales before the war
     job: "Sets our call: sell boards and build homes at the same time, while the village is small"
-    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 12 years (RW-REC-047). That needs a buyer who pays about 3½d a board (RW-REC-038). The yearly books still count no sale.
+    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 16 years (RW-REC-047). That needs a buyer who pays about 3½d a board (RW-REC-038). The yearly books still count no sale.
     basis: design
     sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-038", "RW-REC-040"]
     question: Sell the boards to the soldiers, or build homes with them?
@@ -278,7 +278,7 @@ unknowns:
   - title: "Sell boards to the soldiers, or build homes?"
     item: S2-open-ordinary-sales
     sure: likely
-    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 12 years. The yearly books still count no sale."
+    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 16 years. The yearly books still count no sale."
     limit: "Castle prices swing from almost nothing to the full {loss}d gap."
     ask: "Sell the boards to the soldiers, or build homes with them?"
 
