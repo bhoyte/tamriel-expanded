@@ -1,6 +1,6 @@
 # Building Riverwood in 3D
 
-**Status, 27 December 2026: a plan on paper. Nothing gets modelled or built, in Unreal, Blender or anything else, until the user has read this and said go.** The 2D is finished: 16 [atlas sheets](atlas/README.md), 24 of 24 cross-checks agreeing. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
+**Status, 27 December 2026: a plan on paper. Nothing gets modelled or built, in Unreal, Blender or anything else, until the user has read this and said go.** The 2D is finished: 16 [atlas sheets](atlas/README.md), 31 of 31 cross-checks agreeing. This page says in what order the 3D happens, what each step takes from the sheets, how it is checked and what the user sees.
 
 **How choices get made:** lore is the brick, real engineering, science and culture are the mortar. The lead makes the calls and reports them. Where nobody can know, we choose what makes sense for the place and invite people to argue.
 

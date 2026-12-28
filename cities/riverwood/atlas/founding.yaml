@@ -116,21 +116,22 @@ stretch:                               # What gets bigger with what. Check here 
 
 reviews:                               # Read each sheet as the first family would. If they'd walk on, the sheet fails
   # Claude signs sheets built on others' work, Gemini those built on Claude's
-  - {sheet: S1, by: claude, read_on: 2026-12-27, seen: "68ba0e92", stay: true, why: "Fast water, pines and dry floors beside a road. Low paths can still flood, and the back of the bench gets no sun for weeks in winter. That's the price of the shelter."}
+  - {sheet: S1, by: claude, read_on: 2026-12-27, seen: "d092f8b2", stay: true, why: "Fast water, pines and dry floors beside a road. Low paths can still flood, and the back of the bench gets no sun for weeks in winter. That's the price of the shelter."}
   - {sheet: S2, by: claude, read_on: 2026-12-27, seen: "ee7e3578", stay: true, why: "Every home has a trade that feeds another. Nobody has a spare day, so one illness hurts, but there is work for everyone who comes."}
-  - {sheet: S3, by: claude, read_on: 2026-12-27, seen: "1da8fa84", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is a long walk for the upper homes, and I'd still carry it."}
-  - {sheet: S4, by: claude, read_on: 2026-12-27, seen: "273b5f76", stay: true, why: "Homes stand near the work they do, with floors above the worst storm. The forge sits low because it needs the water, so its family must leave early when the river rises."}
+  - {sheet: S3, by: claude, read_on: 2026-12-27, seen: "b7f0d8dd", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is a long walk for the upper homes, and I'd still carry it."}
+  - {sheet: S4, by: claude, read_on: 2026-12-27, seen: "e29bb959", stay: true, why: "Homes stand near the work they do, with floors above the worst storm. The forge sits low because it needs the water, so its family must leave early when the river rises."}
   - {sheet: S5, by: claude, read_on: 2026-12-27, seen: "39d12122", stay: true, why: "River and cliff do most of the guarding, so a poor village spends its wood on fences for food and not on a wall."}
   - {sheet: S7, by: claude, read_on: 2026-12-27, seen: "7ee34e9e", stay: true, why: "Stone feet, thick timber and steep roofs suit a wet valley with free wood. A family could build and mend these with its own hands."}
   - {sheet: S9, by: claude, read_on: 2026-12-27, seen: "ed3543b0", stay: true, why: "Only for a buyer who collects the boards and pays about 3½d each before the grain bill comes due. With no sales the books lose about 2,470d a year, and nobody would stay for that. A bad harvest still hurts."}
-  - {sheet: S10, by: claude, read_on: 2026-12-27, seen: "e1af3e34", stay: true, why: "The work fits the people and the daylight, with slack in deep winter. It's a hard year and never an empty one."}
-  - {sheet: S11, by: claude, read_on: 2026-12-27, seen: "e1bd12ca", stay: true, why: "There is a place to meet, to settle a quarrel and to bury the dead. That's what turns a work camp into a home."}
-  - {sheet: S13, by: claude, read_on: 2026-12-27, seen: "79bfd50a", stay: true, why: "Wood, stone and clay come from a walk away. Only the iron and the lake reeds come from further, and the forge can mend the iron. Nothing looks finer than the village could afford."}
+  - {sheet: S10, by: claude, read_on: 2026-12-27, seen: "df3cba98", stay: true, why: "The work fits the people and the daylight, with one free day all year, in August. It's a hard life, but nobody has to do two people's work."}
+  - {sheet: S11, by: claude, read_on: 2026-12-27, seen: "f9fd32bc", stay: true, why: "There is a place to meet, to settle a quarrel and to bury the dead. That's what turns a work camp into a home."}
+  - {sheet: S13, by: claude, read_on: 2026-12-27, seen: "5e56d07b", stay: true, why: "Wood, stone and clay come from a walk away. Only the iron and the lake reeds come from further, and the forge can mend the iron. Nothing looks finer than the village could afford."}
   - {sheet: S6, by: codex, read_on: 2026-12-27, seen: "639848c0", stay: true, why: "I'd dig the five channels before laying a sill. North and West spill in the harder rain, so I'd keep my stores out of their way."}
   - {sheet: S8, by: codex, read_on: 2026-12-27, seen: "3c1b30d8", stay: true, why: "Eight minutes for a pail is a long walk with a fire at the door. I'd stay for the full cask at each house and the second water draw upstream."}
   - {sheet: S12, by: codex, read_on: 2026-12-27, seen: "36c08087", stay: true, why: "The Inn can take ten paying guests without turning Embry out. His pallet is the one I counted twice."}
   - {sheet: S14, by: codex, read_on: 2026-12-27, seen: "a9a53dfd", stay: true, why: "Five new gardens leave just 123 m² to spare. I'd stay because we can put the roots under earth in two places before the frost."}
   - {sheet: S15, by: codex, read_on: 2026-12-27, seen: "f8bc6653", stay: true, why: "The saw gives us a living, but the bridge brings our bread. I'd want the winter grain under lock before the first ice."}
+  - {sheet: S16, by: codex, read_on: 2026-12-27, seen: "3f49b4d4", stay: true, why: "At 29 people the second shift cuts our floorboards while the first pays for grain, and I can wait sixteen years for all six roofs if the buyer keeps paying 3½d a board."}
 
 read_from:                             # What each sheet is made from. A reading stops counting when one of these changes
   S1: [draft/S1.yaml, mill.yaml, helgen.yaml]

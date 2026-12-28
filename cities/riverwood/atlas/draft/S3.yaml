@@ -617,7 +617,7 @@ items:
   basis: design
   at_m: [545.6, -1546.1]
   sources: [RW-HIST-045, RW-HIST-046, RW-HIST-047, RW-HIST-051, RW-HIST-053, RW-REC-061, RW-REC-062, pipeline/cities/riverwood/atlas/data/helgen.json]
-  next: Show the cart road and passing places clearly for user review alongside the steep footpath shortcut.
+  next: Show the cart road and passing places clearly alongside the steep footpath shortcut. S16 checks a loaded cart all the way from Helgen through the village to the bridge.
 - id: S3-rough-study-roads
   name: Paused cart-road study (not approved)
   job: Optional reference showing the earlier 7.5% graded cart-road trial from rough_study.json

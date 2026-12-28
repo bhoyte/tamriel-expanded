@@ -57,7 +57,7 @@ buildings: &id002
   plan_type: forge
   keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
   dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
-  role: Village smithy and household (3 residents); known roof switched from thatch to shingles
+  role: Village smithy and household (3 residents); known roof switched from thatch to shingles. The doorway goes under when the river is up 3 m, so the family leaves at 2 m
 - &id009
   id: Gerdur's house
   label: Gerdur's house
@@ -1304,7 +1304,7 @@ options:
       plan_type: forge
       keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
       dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
-      role: Village smithy and household (3 residents); known roof switched from thatch to shingles
+      role: Village smithy and household (3 residents); known roof switched from thatch to shingles. The doorway goes under when the river is up 3 m, so the family leaves at 2 m
       note: Pulled 29.7 m (clear only 29.0 m; touches KC-1)
     - *id009
     - id: Sven's house

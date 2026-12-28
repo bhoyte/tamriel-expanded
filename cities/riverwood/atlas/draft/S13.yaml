@@ -60,7 +60,7 @@ surfaces:
 
   - id: reed_thatch
     name: Sedge / river-reed & straw thatch (old homes)
-    where: Inn, Trader, Gerdur's, Sven's, Faendal's (5 known homes, 42–45°)
+    where: Inn, Trader, Gerdur's, Sven's, Faendal's (5 known homes, 42–45°). Reeds are cut at Lake Ilinalta in winter
     new_hex: "#9c824c"
     weathered_hex: "#6e5f42"
     wet_hex: "#473c29"
@@ -120,7 +120,7 @@ surfaces:
 
   - id: wrought_iron
     name: Forged ironwork, straps, hooks & barrel hoops
-    where: Door hinges, sign brackets, forge tools, cask hoops & gate pins
+    where: Door hinges, sign brackets, forge tools, cask hoops & gate pins. The iron comes in by pack, and Alvor mends it here
     new_hex: "#3c4044"
     weathered_hex: "#4a382e"
     wet_hex: "#292320"

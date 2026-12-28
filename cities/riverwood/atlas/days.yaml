@@ -64,6 +64,8 @@ reading:
   work draws from the mill-owner household and six new houses. No child labour required.
 - Rounding is the remainder of rounding local tasks up once per month. Spare is the only genuinely unbooked time. No
   saw shifts in the two sampled months. A mill routine can mean stacking, checking orders or tending the yard.
+- The 40 saw shifts cut what the village itself uses. Selling about 850 boards a year takes roughly 114 more, by people
+  who would otherwise hire out. The second shift each day only runs while a new home is going up.
 tasks:
   home: Household care, cooking and water
   inn_team: Inn, store and resident horses

@@ -41,7 +41,7 @@ class Layers:
         self.out, self.src = paths(city)
         self.data = self.out / "data"
         read = lambda n: json.loads((self.data / f"{n}.json").read_text(encoding="utf-8"))
-        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "mill", "helgen", "firegap", "growth"):
+        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "mill", "helgen", "firegap", "growth", "movement"):
             setattr(self, n, read(n))
         for n in ("fit", "goods", "days", "buildings", "views"):
             setattr(self, n + "_y", load_yaml(self.src / f"{n}.yaml"))
@@ -192,6 +192,10 @@ def work_and_wood(L):
     h = L.helgen
     slope = max(w["steepest_pct"] for w in L.grading["ways"] if w["id"] == "KC-1")
     yield "Can a loaded cart get from Helgen to the Inn?", not h["problems"] and max(slope, h["steepest_pct"]) <= 12, {"road m": h["length_m"], "steepest %": h["steepest_pct"], "gate to Inn %": slope, "two horses pull kg": h["uphill_kg"]["2"], "four pull kg": h["uphill_kg"]["4"]}, "S1, S3 and S5"
+    leg = next(r for r in L.movement["routes"] if r["start"] == "Far side of the bridge" and r["end"] == "Sleeping Giant Inn")
+    bars = [b["openings"][0]["width_m"] for b in L.S5["boundaries"] if b["id"] in ("BR-north-cart", "BR-south-cart")]
+    steep, tight = max(leg["steepest_pct"], slope, h["steepest_pct"]), min(leg["narrowest"]["clear_width_m"], *bars)
+    yield "Can a loaded cart carry on through the village and over the bridge?", steep <= 12 and len(bars) == 2 and tight >= h["wide_m"], {"steepest %": steep, "narrowest place m": tight, "cart road m": h["wide_m"]}, "S3, S5 and S6. Both directions, except in snow from December to February"
     yield "Are the wheel, gap and walkways kept in repair?", bool(hung) and hung[0]["annual"] >= m["timber_a_year_m3"] and hung[0]["person_days"] >= m["ledge_days"], {"S9 wood m3": hung and hung[0]["annual"], "wheel and gap need m3": m["timber_a_year_m3"], "S9 days": hung and hung[0]["person_days"]}, "S6 and S9"
 
 

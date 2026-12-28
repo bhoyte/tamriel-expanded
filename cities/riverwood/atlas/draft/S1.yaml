@@ -292,7 +292,7 @@ items:
   - id: S1-open-flood
     name: Floods, ice jams and low workshops
     job: Sets dry home levels above +4 m while accepting occasional wet workshops below
-    why: Homes stand above +4 m, clear of storm peaks and jam surges. The forge and mill sit lower and get wet in a bad year — the price of working right beside the water.
+    why: Homes stand above +4 m, clear of storm peaks and jam surges. The forge and mill sit lower and get wet in a bad year — the price of working right beside the water. The low paths to the water go under from +1 m, so people use a higher spot until it drops.
     basis: design
     at_m: [650.0, -1445.0]
     question: Would you raise the forge and mill above +4 m, or accept wet floors in a bad spring?
