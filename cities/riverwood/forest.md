@@ -62,7 +62,7 @@ Then the forest is locked, the population test runs once, and we accept what it 
 - We draw **34**. That is the top of the range: about 115 logs by sled a year, out of the 150 two horses can bring. Codex worked out the same 115 separately.
 - **29 people would be safer.** At 34, cheap boards or dear grain would break the budget.
 - **A poor harvest beats every size.** The village needs help from outside, savings or fewer mouths.
-- The village grows from 14 to 34 people in about 14 years, one home at a time.
+- The village grows from 14 to 34 people in about 14 years, one home at a time. That is a plan with no dry-year delays.
 
 ## Which trees do we show?
 

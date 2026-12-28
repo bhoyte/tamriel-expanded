@@ -58,6 +58,6 @@ challenge:                         # The calls most worth arguing about. S16 sho
   - {ask: "On Norway's woods of 1930, this village goes broke. On today's, it pays its way without winter sleds. Which forest did Riverwood have?", ours: "One in between. It feeds the saw, but only if logs come in by sled every winter.", about: forest}
   - {ask: "Would you live under this cliff?", ours: "They do, and they never cut the pines above them.", about: rockfall}
   - {ask: "Closer homes are warmer and burn more easily. How close would you build to your neighbour?", ours: "About 13 m, with clay on the worst walls. We pulled the village together because no real hamlet stands 40 m apart.", about: fire_gap}
-  - {ask: "Sell the boards, or build homes with them?", ours: "Both. A village of 14 has the trees to sell and build at once, so the four new homes stand after about 14 years. Some of the logs come down by sled in winter.", about: books}
+  - {ask: "Sell the boards, or build homes with them?", ours: "Both. A village of 14 has the trees to sell and build at once, so the four new homes stand after about 14 years, if no dry summer slows the saw. Some of the logs come down by sled in winter.", about: books}
   - {ask: "Mages exist. Why is anyone carrying water?", ours: "Because nobody here can afford one.", about: magic}
   - {ask: "Riverwood has no wall. Brave, or foolish?", ours: "Neither. A wall that works would eat every spare log for over three years, and wouldn't stop a dragon.", about: wall}

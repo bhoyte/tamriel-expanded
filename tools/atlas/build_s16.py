@@ -265,7 +265,7 @@ function renderWood(){
       <div class="g-bar" style="width:${((s.spare_m3 + s.sled_m3) / most * 100).toFixed(1)}%">${uses.map(([k,n,c]) => s[k] > 0 ? `<i style="width:${(s[k] / (s.spare_m3 + s.sled_m3) * 100).toFixed(1)}%;background:${c}" title="${n}: ${s[k]} m³"></i>` : '').join('')}</div>
       <div class="g-num">${fmtVal(s.spare_m3 + s.sled_m3)} m³</div></div>`).join('');
   document.getElementById('woodSection').innerHTML = `
-    <div class="sec-head"><h2>The new homes stand after ${years(g.years)} years</h2><span class="sec-sub">Spare wood in one year, at each size</span></div>
+    <div class="sec-head"><h2>The new homes stand after ${years(g.years)} years</h2><span class="sec-sub">If no dry year slows the saw. Spare wood in one year, at each size</span></div>
     <div class="g-note">A small village burns less wood, so it has trees both to sell and to build with. No tree is counted twice. The new homes&rsquo; own planks go through the saw as well. It sells ${fmtVal(Math.min(g.settled.boards, ...g.steps.map(s => s.boards)))} to ${fmtVal(Math.max(...g.steps.map(s => s.boards)))} boards a year at ${g.board_price_d}d each to pay for grain, with only three guests a night at the Inn. When the near woods can&rsquo;t give enough good logs, up to ${fmtVal(Math.max(...g.steps.map(s => s.sled_logs)))} a year come down on the snow from further off.</div>
     <div class="g-key">${uses.map(([,n,c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>
     <div>${rows}</div>

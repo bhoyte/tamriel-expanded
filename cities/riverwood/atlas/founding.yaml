@@ -220,7 +220,7 @@ enlarged:
 reviews:                               # Read each sheet as the first family would. If they'd walk on, the sheet fails
   # Claude signs sheets built on others' work, Gemini those built on Claude's
   - {sheet: S1, by: claude, read_on: 2026-12-28, seen: "9cc3f49e", stay: true, why: "A steady river that a big lake keeps open all winter, pines on every slope, and dry floors in the worst storm. The back of the bench gets no sun for weeks. That's the price of the shelter."}
-  - {sheet: S2, by: claude, read_on: 2026-12-28, seen: "714b8f55", stay: true, why: "Every home has a trade that feeds another. The Inn is quiet, so my living comes from the saw and from wages away from home. A failed harvest would send some of us to the city, and I'd want to know that before I came."}
+  - {sheet: S2, by: claude, read_on: 2026-12-28, seen: "e495f04d", stay: true, why: "Every home has a trade that feeds another. The Inn is quiet, so my living comes from the saw and from wages away from home. A failed harvest would send some of us to the city, and I'd want to know that before I came."}
   - {sheet: S3, by: claude, read_on: 2026-12-28, seen: "a6eb8e3c", stay: true, why: "Carts come down from Helgen, pack animals come up from Whiterun and logs float to the saw. Water is seven minutes there and back for the upper homes, and I'd still carry it."}
   - {sheet: S4, by: claude, read_on: 2026-12-28, seen: "606e70c7", stay: true, why: "The homes stand close enough to call to a neighbour, each near its own work, with floors above the worst storm. The forge family must leave early when the river rises."}
   - {sheet: S5, by: claude, read_on: 2026-12-28, seen: "aa67ea2e", stay: true, why: "The river stops carts, but in dry weeks a person can wade it. A wall would cost every spare log for over three years, so a poor village is right to fence its food and not itself."}
@@ -233,7 +233,7 @@ reviews:                               # Read each sheet as the first family wou
   - {sheet: S8, by: codex, read_on: 2026-12-28, seen: "7200ca9e", stay: true, why: "I'd make the seven-minute trip for clean water. A full cask at every door matters more to me than the river when a roof catches."}
   - {sheet: S12, by: codex, read_on: 2026-12-28, seen: "45aca549", stay: true, why: "The Inn has room for Embry even with all ten guest beds taken. I'd keep stores out of its low room and grain under two roofs."}
   - {sheet: S14, by: codex, read_on: 2026-12-28, seen: "71f8daa6", stay: true, why: "Four gardens give us about 631 m² to spare. I'd insist on the two earth clamps before harvest because the cellar won't hold it all."}
-  - {sheet: S15, by: codex, read_on: 2026-12-28, seen: "3ad1de4a", stay: true, why: "The saw pays for our grain and the bridge brings it. Ten beds can stand empty."}
+  - {sheet: S15, by: codex, read_on: 2026-12-28, seen: "0e2e0558", stay: true, why: "I'd keep the wider wheel. Both sides now clear the gate, and the axle on the drawing matches the sums within 3 mm."}
   - {sheet: S16, by: codex, read_on: 2026-12-28, seen: "c09229ca", stay: true, why: "I'd stay for a standing order and keep the 44 summer days for sickness and repairs. I reproduced all six steps and 11 years. I'd unpack my tools, and my family comes when the buyer collects at the mill and pays before the grain bill."}
 
 read_from:                             # What each sheet is made from. A reading stops counting when one of these changes

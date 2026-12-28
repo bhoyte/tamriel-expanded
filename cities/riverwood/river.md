@@ -6,6 +6,11 @@
 >
 > **Changed on 28 December 2026.** Real rivers now back the size. Two in Maine measure almost the same. The drawn bed was still 3.2 m deep and is now 1.15 m. The mill no longer stops for three months, because rivers just below big lakes hardly freeze.
 
+> **Checked by Codex on 28 December 2026.** It agrees with the width, depth and speed at average flow, from its own reading of the USGS measurements. The slope is still our trial figure. Two things to remember:
+>
+> - **Let the banks show in a dry shot.** On the middle day of the year about 16 m³ a second goes by, 0.47 m deep. At 7 m³ the water would be only 0.28 m deep across the full width, and the real rivers shrink to about 35 m wide.
+> - **Vanceboro is good evidence for size and weaker evidence for ice.** A dam stands about 120 m upstream, all 98 of its yearly floods are marked as regulated, and the ice count uses days USGS estimated, which aren't sightings of ice.
+
 > **Replaced on 28 December 2026.** The river now comes first, from real ones: 45 m wide, 0.59 m deep, 0.9 m a second, with 24 m³ going by. The mill was then fitted to it with two low weirs ([settings](atlas/mill.yaml), RW-REC-064 and 073). The text below is the older version with a rock ledge, kept for the reasoning about lake and catchment.
 
 [Results](../../pipeline/cities/riverwood/hinterland.json) · [Settings](city.yaml) · [Model](../../engine/hinterland.py) · [Visible water](water.md) · [Literal-map study](seasonal.md)

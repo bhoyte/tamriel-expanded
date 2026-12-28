@@ -74,6 +74,12 @@ def mill(flow, r, m):
     return dict(arm=arm, level=level, drop=drop, speed=speed, sheet=sheet, tail=tail, kw=kw)
 
 
+def by_year(ok, day):
+    """Good days in each whole calendar year of the flow record."""
+    cut = [0, *(np.flatnonzero(np.diff(day.astype(int)) < 0) + 1), len(day)]
+    return [int(ok[a:b].sum()) for a, b in zip(cut, cut[1:]) if b - a >= 365]
+
+
 def section(g, through, along, reach_m):
     """Bed or ground height every half metre straight across the valley, with the river at its usual depth."""
     side = np.array([along[1], -along[0]]) / np.hypot(*along)
@@ -151,7 +157,8 @@ def run(city):
         raise_m=river["raise_m"], fall_m=q(x["drop"]), arm_takes_m3s=q(x["arm"]),
         wheel=dict(at_m=(np.array(river_cfg["wheel_m"]) + ((w["wide_m"] + 0.3) / 2 - river_cfg["bank"]["inside_m"]) * np.array([river_cfg["along"][1], -river_cfg["along"][0]])).round(2).tolist(), across_m=w["across_m"], wide_m=w["wide_m"], speed_m_s=round(speed, 1), turns_a_minute=round(turns, 1), gearing=round(m["saw"]["strokes_a_minute"] / turns), kw=round(kw, 1), needs_kw=m["saw"]["needs_kw"],
                    turns_days=year(turning & ~still), can_saw_days=year(fit & ~still), ice_days=ice["usual_days"], hard_winter_ice_days=ice["hard_winter_days"], hard_winter_saw_days=year(fit & ~hard),
-                   can_saw_by_month=[round(float((fit & ~still)[month == k].mean() * np.diff([0, *MONTH_ENDS])[k])) for k in range(12)]),
+                   can_saw_by_month=[round(float((fit & ~still)[month == k].mean() * np.diff([0, *MONTH_ENDS])[k])) for k in range(12)],
+                   can_saw_by_year=dict(march_to_november=by_year(fit & ~still & (month > 1) & (month < 11), day), whole_year=by_year(fit & ~still, day), with_hard_winter=by_year(fit & ~hard, day))),
         bank=dict(moves_m=river["bank_moves_m"], new_water_m2=river["new_water_m2"], lowered_m3=river["lowered_m3"]),
         storm=dict(flow_m3s=most, below_m=round(below, 2), above_m=round(above, 2), lowest_floor=least, floor_above_water_m=spare[least], floors_above_water_m=spare),
         timber_a_year_m3=round(keep, 2), weir_days=c["weirs"]["days_a_year"], problems=problems,

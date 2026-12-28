@@ -33,6 +33,16 @@ The mill stays where the game puts it, about a third of the way down the island.
 
 It slows in the dry weeks of September and October, to about 16 days a month. Winter costs it little. The finished village needs about 187 half-day shifts a year, 33 for its own boards and the rest for boards to sell. While new homes go up it needs up to 270, so the saw then runs in winter too.
 
+**Dry years slow it down.** We ran 70 whole years of flow through the mill. Codex got the same counts separately.
+
+| Need | Years that fall short |
+| --- | ---: |
+| 187 shifts between March and November | 13 of 70 |
+| 187 shifts over the whole year | 1 of 70 |
+| 270 shifts in the busiest building year | 25 of 70, or 30 with hard frost every winter |
+
+The finished village can nearly always catch up in winter. A family waiting for a new home may have to wait longer. This replays a scaled record from Maine and isn't a forecast.
+
 ## Why not build the weirs higher?
 
 | Choice | Usual fall | Days it can saw | River at the island's head |
