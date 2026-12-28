@@ -45,6 +45,25 @@ def bridge_sizes(spec):
     return dict(arches=b["arches"], deck_width_m=b["clear_width_m"], spring_m=b["springing_m"], cover_m=b["ring_m"] + b["fill_m"])
 
 
+def outside(a, b, gaps, post=0.06):
+    """The parts of a fence line from a to b that leave every opening its full width, posts included."""
+    long = np.hypot(*(b - a))
+    run, cuts = (b - a) / long, []
+    for q in gaps:
+        c = np.array(q["at_m"], float) - a
+        along, off = c @ run, abs(c[0] * run[1] - c[1] * run[0])
+        if off < 1:  # An opening belongs to the line it stands on
+            half = q["width_m"] / 2
+            half += post + (0.2 if along < half or along > long - half else 0)  # Round a corner the two sides close in on each other
+            cuts.append((along - half, along + half))
+    at, parts = 0.0, []
+    for low, top in sorted(cuts):
+        parts.append((at, min(low, long)))
+        at = max(at, top)
+    parts.append((at, long))
+    return [(a + run * u, a + run * v) for u, v in parts if v - u > 0.15]
+
+
 class Scene:
     """Everything the layers say stands in the village, as faces and trees in metres."""
 
@@ -379,16 +398,15 @@ class Scene:
     def add_fences(self, bounds):
         rings = [(b["line_m"], b["kind"], b.get("height_m") or 1.2, b.get("openings") or [], b["id"]) for b in bounds]
         rings += [(q["line_m"], "fence", 1.2, [dict(at_m=q["gate_m"], width_m=1.2)], q["id"]) for q in self.ground["gardens"]]
+        self.openings = [dict(id=name, line_m=line, **q) for line, _, _, gaps, name in rings for q in gaps]
         for line, kind, high, gaps, name in rings:
             p = np.array(line, float)
             if kind == "gate":
                 self.add_gate(p, name)
                 continue
-            for a, b in zip(p[:-1], p[1:]):
+            for a, b in [part for pair in zip(p[:-1], p[1:]) for part in outside(*pair, gaps)]:
                 t = np.linspace(a, b, max(2, int(np.hypot(*(b - a)) / 1.0) + 1))
                 for u, v in zip(t[:-1], t[1:]):
-                    if any(np.hypot(*((u + v) / 2 - np.array(q["at_m"]))) < q["width_m"] / 2 for q in gaps):
-                        continue
                     zu, zv = float(self.high(*u)), float(self.high(*v))
                     if kind in ("rail", "bar"):
                         for h in (0.5, 1.0):
@@ -443,14 +461,14 @@ class Scene:
         at = lambda x, side, z, more=0.0: [*(mid + run * x + out * side * (half + more)), z]
         for u, v in zip(q[:-1], q[1:]):
             m, lo = (u + v) / 2, under((u + v) / 2)
+            x, y = (max(under(w), cfg["spring_m"]) for w in (u, v)) if lo > -4 else (lo, lo)
             self.add([at(u, -1, deck(u)), at(v, -1, deck(v)), at(v, 1, deck(v)), at(u, 1, deck(u))], "packed_earth", "Stone bridge")
             for s in (-1, 1):
-                self.add([at(u, s, lo, 0.3), at(v, s, lo, 0.3), at(v, s, deck(v) + 0.8, 0.3), at(u, s, deck(u) + 0.8, 0.3)], "fieldstone_plinth", "Stone bridge")
+                self.add([at(u, s, x, 0.3), at(v, s, y, 0.3), at(v, s, deck(v) + 0.8, 0.3), at(u, s, deck(u) + 0.8, 0.3)], "fieldstone_plinth", "Stone bridge")
                 self.add([at(u, s, deck(u)), at(v, s, deck(v)), at(v, s, deck(v) + 0.8), at(u, s, deck(u) + 0.8)], "fieldstone_plinth", "Stone bridge")
                 self.add([at(u, s, deck(u) + 0.8), at(v, s, deck(v) + 0.8), at(v, s, deck(v) + 0.8, 0.3), at(u, s, deck(u) + 0.8, 0.3)], "fieldstone_plinth", "Stone bridge")
             if lo > -4:  # The curved underside
-                x, y = under(u), under(v)
-                self.add([at(u, -1, max(x, 0), 0.3), at(v, -1, max(y, 0), 0.3), at(v, 1, max(y, 0), 0.3), at(u, 1, max(x, 0), 0.3)], "fieldstone_plinth", "Stone bridge")
+                self.add([at(u, -1, x, 0.3), at(v, -1, y, 0.3), at(v, 1, y, 0.3), at(u, 1, x, 0.3)], "fieldstone_plinth", "Stone bridge")
         self.deck = np.array([[*(mid + run * x), deck(x)] for x in q])
         for road in (a[::6], b[::6]):
             d = np.gradient(road[:, :2], axis=0)

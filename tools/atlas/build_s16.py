@@ -165,11 +165,11 @@ body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
 <header>
   <div class="brand">
     <span class="sbadge">S16</span>
+    __SHEET_NAV__
     <div>
       <h1>Does it all fit? <span class="status-pill" id="hdrPill">check</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
-    __SHEET_NAV__
   </div>
 </header>
 

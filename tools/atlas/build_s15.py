@@ -270,7 +270,12 @@ svg#miniMap{width:100%;height:210px;display:block}
   .workspace > .center,.workspace > main.center{display:contents!important}
   .stage{order:1!important;padding:8px!important;overflow:visible!important}
   .workspace > aside.right{order:2!important}
-  .workspace > aside.left{order:3!important}
+  .workspace > aside.left{display:contents!important}
+  .workspace > aside.left > *{order:3;margin:0 10px 10px}
+  .workspace > aside.left > div:first-child{order:0;margin:8px 0 0;padding:0 8px}
+  .shot-list{display:flex!important;flex-direction:row!important;overflow-x:auto;gap:6px!important;padding-bottom:6px}
+  .shot-list .scard{flex:none;min-height:44px;display:flex;align-items:center}
+  .shot-list .scard-sub,.shot-list .pill-row{display:none}
   .bottom{order:4!important}
   .pic-pin{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:14px!important;padding:0!important}
   .cut-badge{font-size:13px!important;padding:3px 8px!important}
@@ -295,11 +300,11 @@ svg#miniMap{width:100%;height:210px;display:block}
 <header>
   <div class="brand">
     <span class="sbadge">S15</span>
+    __SHEET_NAV__
     <div>
       <h1>The shots, drawn <span class="status-pill">__STATUS_LABEL__</span></h1>
       <div class="sub" id="hdrQ"></div>
     </div>
-    __SHEET_NAV__
   </div>
   <div class="hcontrols">
     <div class="seg" id="modeSeg">
@@ -527,7 +532,7 @@ function renderStage(){
       <span class="id">${sh.id}</span>
       <h2>${h(sh.name)}</h2>
       <span class="mpill ${warn ? 'mp-warn' : 'mp-ok'}">9:16 keeps ${keepPct}%</span>
-      <span class="mpill" style="background:#152230;border:1px solid #2b4258;color:#b8d0e4">${sh.buildings_seen} buildings in view</span>
+      <span class="mpill" style="background:#152230;border:1px solid #2b4258;color:#b8d0e4">${sh.buildings_seen} building${sh.buildings_seen === 1 ? "" : "s"} in view</span>
     </div>
     <div class="stage-controls">
       ${hasPair ? `<div class="seg" id="seasonSeg">

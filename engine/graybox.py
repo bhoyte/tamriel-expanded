@@ -147,6 +147,20 @@ def faults(sc, plan, road):
             seen.setdefault((owner, tuple(np.round(np.array(at) / 4))), []).append((name, at))
     for (owner, _), rows in seen.items():
         add("path", owner, rows[0][1], None, "Stands in the way of " + "; ".join(sorted({r[0] for r in rows})[:4]))
+    for q in sc.openings:  # Measured on the drawn posts and rails, not on the plan
+        c, line = np.array(q["at_m"], float), np.array(q["line_m"], float)
+        pairs = list(zip(line[:-1], line[1:]))
+        ends = min(pairs, key=lambda s: np.hypot(*(s[0] + (s[1] - s[0]) * np.clip((c - s[0]) @ (s[1] - s[0]) / ((s[1] - s[0]) @ (s[1] - s[0])), 0, 1) - c)))
+        run = (ends[1] - ends[0]) / np.hypot(*(ends[1] - ends[0]))
+        floor, low, top = float(sc.high(*c)), -np.inf, np.inf
+        for f in sc.faces:
+            d = f["p"][:, :2] - c
+            if f["owner"] != q["id"] or np.abs(d @ [-run[1], run[0]]).min() > 1 or f["p"][:, 2].min() > floor + 2.2:
+                continue
+            u, v = (d @ run).min(), (d @ run).max()
+            low, top = max(low, 0 if u < 0 < v else v if v <= 0 else low), min(top, 0 if u < 0 < v else u if u >= 0 else top)
+        if top - low < q["width_m"] - 0.02:
+            add("opening", q["id"], c, top - low, f"Drawn narrower than its {q['width_m']} m")
     under = stand_on(sc, road[:, :2], [])
     inside = (road[:, 0] > sc.g.x[0]) & (road[:, 0] < sc.g.x[-1])
     if inside.any():
@@ -206,7 +220,7 @@ def ribbon(sc, road, wide):
     return out
 
 
-def model(sc, plan, helgen, people, names):
+def model(sc, plan, helgen, people, names, street):
     """Everything the page needs, in centimetres from the middle of the village."""
     g = sc.g
     road = np.array(helgen["level_m"][0], float)
@@ -239,6 +253,8 @@ def model(sc, plan, helgen, people, names):
             i, j = int(round((fine["north"] - p[1]) / FINE)), int(round((p[0] - fine["west"]) / FINE))
             if 0 <= i < block.shape[0] and 0 <= j < block.shape[1] and top > walk[i * block.shape[1] + j] + 1.0 and low < walk[i * block.shape[1] + j] + 1.5:
                 block[i, j] = 1
+    far = np.r_[0, np.cumsum(np.hypot(*np.diff(street, axis=0).T))]
+    here, ahead = (np.array([np.interp(d, far, street[:, k]) for k in (0, 1)]) for d in (6, 45))  # Just inside the gate, facing up the street
     tr = np.array([[t["at_m"][0] - mid[0], t["at_m"][1] - mid[1], t["z"], t["height_m"], t["kind"] == "maple"] for t in sc.trees], float)
     views = []
     for s in sc.cfg["shots"]:
@@ -254,7 +270,7 @@ def model(sc, plan, helgen, people, names):
     return dict(
         fine=grid(fine) | dict(walk=pack(np.round(walk * 50), "<i2"), block=pack(block, "u1")), wide=grid(wide), surfaces=sc.names,
         pos=pack(np.round(np.array(pos) * 100), "<i4"), idx=pack(idx, "<u4"), who=pack(who, "<u2"), what=pack(what, "u1"), owners=owners, kinds=kinds,
-        trees=pack(tr, "<f4"), views=views, sun=[float(np.cos(up) * np.sin(way)), float(np.cos(up) * np.cos(way)), float(np.sin(up))], buildings=info,
+        trees=pack(tr, "<f4"), views=views, start=[*(here - mid).round(2).tolist(), round(float(np.arctan2(*(ahead - here))), 3)], sun=[float(np.cos(up) * np.sin(way)), float(np.cos(up) * np.cos(way)), float(np.sin(up))], buildings=info,
     )
 
 
@@ -267,7 +283,8 @@ def run(city):
     found = faults(sc, plan, road)
     folder = out.parent / "graybox"
     folder.mkdir(exist_ok=True)
-    data = model(sc, plan, helgen, {n: b.get("people", 0) for n, b in plan.items()}, load_yaml(ROOT / "cities" / city / "atlas/graybox.yaml")["plain_names"])
+    street = next(k["path_m"] for k in load_yaml(ROOT / "cities" / city / "atlas/draft/S3.yaml")["keep_clear"] if k["id"] == "KC-1")
+    data = model(sc, plan, helgen, {n: b.get("people", 0) for n, b in plan.items()}, load_yaml(ROOT / "cities" / city / "atlas/graybox.yaml")["plain_names"], np.array(street, float))
     page = (ROOT / "tools/graybox/view.html").read_text(encoding="utf-8")
     name = load_yaml(ROOT / "cities" / city / "city.yaml").get("name") or city.title()
     (folder / "index.html").write_text(page.replace("__NAME__", str(name)).replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8", newline="\n")

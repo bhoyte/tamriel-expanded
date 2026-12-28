@@ -12,7 +12,7 @@ def wall(a, b, low, top, kind="tarred_plank", owner="House"):
     return dict(p=np.array([[*a, low], [*b, low], [*b, top], [*a, top]], float), kind=kind, owner=owner)
 
 
-def village(ground=0.0, faces=(), trees=(), walks=(), steps=True, second=None):
+def village(ground=0.0, faces=(), trees=(), walks=(), steps=True, second=None, openings=()):
     """One 6 by 4 m house on flat ground at `ground`, with its floor at 1 m and its door to the south."""
     ring = [(0, 0), (6, 0), (6, 4), (0, 4)]
     f = [wall(a, b, -1, 1.05, "fieldstone_plinth") for a, b in zip(ring, ring[1:] + ring[:1])]
@@ -22,7 +22,7 @@ def village(ground=0.0, faces=(), trees=(), walks=(), steps=True, second=None):
         f += [dict(p=np.array([[2, -0.3 * k, 1.2 - 0.2 * k], [4, -0.3 * k, 1.2 - 0.2 * k], [4, 0.3 - 0.3 * k, 1.2 - 0.2 * k], [2, 0.3 - 0.3 * k, 1.2 - 0.2 * k]], float), kind="cut_lumber", owner="House") for k in (1, 2, 3, 4, 5)]
     sc = SimpleNamespace(
         faces=f + list(faces), trees=[dict(at_m=t, z=ground, height_m=12, kind="pine") for t in trees],
-        walks=[dict(start="A", end="B", line_m=w) for w in walks], high=lambda x, y: np.full(np.shape(x), float(ground)), g=SimpleNamespace(x=np.array([500, 600]), y=np.array([600, 500])),
+        walks=[dict(start="A", end="B", line_m=w) for w in walks], openings=list(openings), high=lambda x, y: np.full(np.shape(x), float(ground)), g=SimpleNamespace(x=np.array([500, 600]), y=np.array([600, 500])),
     )
     plan = dict(House=dict(floor_m=1.0, door_m=[3, 0], middle_m=[3, 2], right=[1, 0], out=[0, -1], size_m=[6, 4]))
     if second is not None:
@@ -53,6 +53,13 @@ class Faults(unittest.TestCase):
         path = [[[-5, -5], [12, -5]]]
         self.assertEqual(self.kinds(village(faces=[wall((3, -7), (3, -3), 0, 1.1, owner="Rail")], walks=path)), ["path"])
         self.assertEqual(village(faces=[wall((3, -5.1), (3, -4.9), 0, 1.7, owner="Post")], walks=path), [])
+
+    def test_an_opening_drawn_too_narrow(self):
+        gate = [dict(id="Bar", at_m=[20, 0], width_m=6, line_m=[[16.5, 0], [23.5, 0]])]
+        rails = lambda gap: [wall((16, 0), (20 - gap / 2, 0), 0, 1.1, owner="Bar"), wall((20 + gap / 2, 0), (24, 0), 0, 1.1, owner="Bar")]
+        self.assertEqual(self.kinds(village(faces=rails(5), openings=gate)), ["opening"])
+        self.assertEqual(village(faces=rails(6), openings=gate), [])
+        self.assertEqual(self.kinds(village(faces=[wall((16, 0), (24, 0), 0, 1.1, owner="Bar")], openings=gate)), ["opening"])
 
     def test_two_roofs_that_touch(self):
         self.assertEqual(self.kinds(village(second=[[5, 1, 3], [9, 1, 3], [9, 3, 4], [5, 3, 4]])), ["overlap"])

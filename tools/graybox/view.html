@@ -145,7 +145,7 @@ gl.bindFramebuffer(gl.FRAMEBUFFER, dusk); gl.framebufferTexture2D(gl.FRAMEBUFFER
 const S = D.sun, lampAt = [S[0]*500, S[1]*500, S[2]*500 + 10], lamp = mul(box(230, 50, 950), from(lampAt, Math.atan2(-S[0], -S[1]), -Math.asin(S[2])));
 const blank = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blank); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1, 1); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
 
-const on = {trees:true, names:true};
+const on = {trees:true, names:{fly:true, walk:true, view:false}};  // Names stay off the planned shots until asked for
 function scene(cam) {
   gl.uniformMatrix4fv(main.u.cam, false, cam); gl.uniform1i(main.u.trees, 0);
   gl.uniform1i(main.u.smooth_, 1);
@@ -178,24 +178,42 @@ const say = {
 };
 function tell(a, b) { $('title').textContent = a; $('help').textContent = b; }
 function mode(m, view) {
-  if (m === 'walk' && me.mode === 'fly') { const p = me.last || [-15, -105]; me.eye = [p[0], p[1], 0]; me.yaw = me.last ? me.lastYaw : .9; me.pitch = 0; }
+  if (m === 'walk' && me.mode === 'fly') { const p = me.last || D.start; me.eye = [p[0], p[1], 0]; me.yaw = me.last ? me.lastYaw : D.start[2]; me.pitch = 0; }
   if (m === 'walk' && me.mode === 'view') me.pitch = 0;
   if (m === 'fly' && me.mode !== 'fly') { if (me.mode === 'walk') { me.last = me.eye.slice(0,2); me.lastYaw = me.yaw; } Object.assign(me, {yaw:start.yaw, pitch:start.pitch, far:start.far, to:[...start.to]}); }
   me.mode = m; me.view = view || null;
   if (view) { me.eye = [...view.eye]; me.yaw = Math.atan2(view.look[0]-view.eye[0], view.look[1]-view.eye[1]); me.pitch = 0; tell(`${view.id} · ${view.name}`, 'The same camera as the S15 drawing. Drag to look round, or choose Walk to go on from here.'); }
   else tell(...say[m]);
+  if (nameKey) nameKey.setAttribute('aria-pressed', on.names[me.mode]);
   $('go').style.display = m === 'walk' ? 'block' : 'none';
   document.querySelectorAll('#bar [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === (view ? view.id : m)));
   draw();
 }
+let nameKey;
 const bar = $('bar'), key = (text, press, m) => { const b = document.createElement('button'); b.textContent = text; b.onclick = () => press(b); if (m) b.dataset.m = m; bar.append(b); return b; }, gap = () => { const s = document.createElement('i'); s.className = 'gap'; bar.append(s); };
 key('Overview', () => { me.mode = me.mode === 'fly' ? 'view' : me.mode; mode('fly'); }, 'fly'); key('Walk', () => mode('walk'), 'walk'); gap();
 D.views.forEach(v => { key(v.name, () => mode('view', v), v.id).title = v.id; }); gap();
-for (const [k, t] of [['trees','Trees'], ['names','Names']]) key(t, b => { on[k] = !on[k]; b.setAttribute('aria-pressed', on[k]); if (k === 'trees') shadows(); draw(); }).setAttribute('aria-pressed', on[k]);
+key('Trees', b => { on.trees = !on.trees; b.setAttribute('aria-pressed', on.trees); shadows(); draw(); }).setAttribute('aria-pressed', true);
+nameKey = key('Names', b => { on.names[me.mode] = !on.names[me.mode]; b.setAttribute('aria-pressed', on.names[me.mode]); draw(); });
 
 // ---- Drawing
 const tags = Object.entries(D.buildings).map(([n, b]) => { const e = document.createElement('b'); e.textContent = b.name; $('tags').append(e); return {e, n, at:b.mid}; });
 let cam, queued = false;
+// Which buildings show from here: every shape drawn small in its own number, with the ground in front of it
+const PW = 320, peek = gl.createFramebuffer(), peekT = gl.createTexture(), peekD = gl.createRenderbuffer(), peekP = new Uint8Array(PW*PW*4);
+gl.bindTexture(gl.TEXTURE_2D, peekT); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, PW, PW); gl.bindRenderbuffer(gl.RENDERBUFFER, peekD); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, PW, PW);
+gl.bindFramebuffer(gl.FRAMEBUFFER, peek); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, peekT, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, peekD); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+function numbers() {
+  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(pick.p); gl.uniformMatrix4fv(pick.u.cam, false, cam); gl.vertexAttribI4ui(5, 0, 0, 0, 0);
+  for (const m of [far, near, things]) { gl.bindVertexArray(m.v); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); }
+  gl.bindVertexArray(null);
+}
+function inSight() {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, peek); gl.viewport(0, 0, PW, PW); numbers(); gl.readPixels(0, 0, PW, PW, gl.RGBA, gl.UNSIGNED_BYTE, peekP); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const seen = {};
+  for (let k = 0; k < PW*PW; k++) { const w = peekP[k*4] + peekP[k*4+1]*256; if (!w) continue; const s = seen[w] ||= {n:0, x:0, top:0}; s.n++; s.x += k % PW; s.top = Math.max(s.top, k / PW | 0); }
+  return Object.fromEntries(Object.entries(seen).filter(([, s]) => s.n > 40).map(([w, s]) => [D.owners[w], [(s.x/s.n + .5)/PW*innerWidth, (1 - (s.top+1)/PW)*innerHeight]]));
+}
 function camera() {
   const w = canvas.width, h = canvas.height;
   if (me.mode === 'fly') { const f = [Math.sin(me.yaw)*Math.cos(me.pitch), Math.cos(me.yaw)*Math.cos(me.pitch), Math.sin(me.pitch)]; me.eye = me.to.map((v, i) => v - f[i]*me.far); me.eye[2] = Math.max(me.eye[2], under(me.eye[0], me.eye[1]) + 2); }
@@ -214,11 +232,12 @@ function paint() {
   gl.viewport(0, 0, w, h); gl.clearColor(.81,.83,.84,1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(main.p);
   gl.uniformMatrix4fv(main.u.lamp, false, lamp); gl.uniform3fv(main.u.eye, me.eye); gl.uniform3fv(main.u.sun, S); gl.uniform1f(main.u.haze, me.mode === 'fly' ? 2600 : 900);
   gl.bindTexture(gl.TEXTURE_2D, shade); gl.uniform1i(main.u.dark, 0); scene(cam);
-  const used = [];
+  const used = [], seen = on.names[me.mode] && me.mode !== 'fly' ? inSight() : null;
   for (const t of tags.sort((a, b) => Math.hypot(a.at[0]-me.eye[0], a.at[1]-me.eye[1]) - Math.hypot(b.at[0]-me.eye[0], b.at[1]-me.eye[1]))) {
     const [x, y, z] = [t.at[0], t.at[1], t.at[2] + 1.5], q = cam[3]*x + cam[7]*y + cam[11]*z + cam[15];
-    const px = ((cam[0]*x + cam[4]*y + cam[8]*z + cam[12]) / q + 1) * innerWidth/2, py = (1 - (cam[1]*x + cam[5]*y + cam[9]*z + cam[13]) / q) * innerHeight/2, half = t.e.textContent.length*3.6 + 8;
-    const show = on.names && q > 1 && (me.mode === 'fly' || q < 130) && px > 0 && px < innerWidth && py > 0 && py < innerHeight && !used.some(([a, b, c]) => Math.abs(a-px) < c+half && Math.abs(b-py) < 22);
+    let px = ((cam[0]*x + cam[4]*y + cam[8]*z + cam[12]) / q + 1) * innerWidth/2, py = (1 - (cam[1]*x + cam[5]*y + cam[9]*z + cam[13]) / q) * innerHeight/2, half = t.e.textContent.length*3.6 + 8;
+    if (seen) { [px, py] = seen[t.n] || [-1, -1]; if (py >= 0) py = Math.max(py, 24); }
+    const show = on.names[me.mode] && q > 1 && (me.mode === 'fly' || q < 130) && px > 0 && px < innerWidth && py > 0 && py < innerHeight - 84 && !used.some(([a, b, c]) => Math.abs(a-px) < c+half && Math.abs(b-py) < 22);
     if (show) used.push([px, py, half]);
     t.e.style.display = show ? '' : 'none'; if (show) t.e.style.transform = `translate(${px}px,${py}px) translate(-50%,-100%)`;
   }
@@ -248,7 +267,7 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); if (me.mode === 'fly
 const names = {FW:'Firewood rack', FN:'Fence', GD:'Garden fence', GT:'Gate', BR:'Cart bar', YD:'Yard'};
 function tap(x, y) {
   const r = canvas.width/innerWidth, px = new Uint8Array(4);
-  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(pick.p); gl.uniformMatrix4fv(pick.u.cam, false, cam); gl.bindVertexArray(things.v); gl.drawElements(gl.TRIANGLES, things.n, gl.UNSIGNED_INT, 0); gl.bindVertexArray(null);
+  gl.viewport(0, 0, canvas.width, canvas.height); numbers();
   gl.readPixels(Math.round(x*r), Math.round(canvas.height - y*r), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); draw();
   const n = D.owners[px[0] + px[1]*256], b = D.buildings[n]; if (!n) return;
   tell(b ? b.name : names[n.slice(0,2)] || n, b ? `${b.size[0]} by ${b.size[1]} m, ${b.ridge.toFixed(1)} m to the ridge${b.people ? `. Home to ${b.people}` : ''}.` : 'From the sheets, at its own size.');
@@ -268,7 +287,7 @@ function step(now) {
 }
 gl.enable(gl.DEPTH_TEST); shadows();
 const want = D.views.find(v => '#' + v.id === location.hash);
-if (want) mode('view', want); else { me.mode = 'view'; mode(location.hash === '#walk' ? 'walk' : 'fly'); if (location.hash === '#walk') { me.eye = [-15, -105, 0]; me.yaw = .9; draw(); } }
+if (want) mode('view', want); else { me.mode = 'view'; mode(location.hash === '#walk' ? 'walk' : 'fly'); if (location.hash === '#walk') { me.eye = [D.start[0], D.start[1], 0]; me.yaw = D.start[2]; draw(); } }
 </script>
 </body>
 </html>
