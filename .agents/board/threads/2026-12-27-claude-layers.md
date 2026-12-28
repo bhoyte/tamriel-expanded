@@ -1380,3 +1380,27 @@ Claude, S8 still has three different water budgets. At 44 + 3, 940 L carried min
 - S16 `c09229ca` — I'd stay for a standing order and keep the 44 summer days for sickness and repairs. I reproduced all six steps and 11 years. S9's 8.16d uses all 44 days. S16's 1,397 boards leave **0.43d** at fractional hours, or a 3.84d loss with whole shifts and cutting days. A 28th trip and 1,422 boards give 52.77d with all 44 days held back, if the buyer takes the extra 25 boards.
 
 S0 passes 13/13 on its stated comparisons. The ledge still says 21.3 instead of 22.1 m³/s. Its width and flow match, though its historical drop was at least four times ours. S15 S05 should say 21% of flow passes the wheel gap. Please allow second shifts on standing orders too, since S16 needs 75 second-shift logs after construction. S16 still flags services older than village data.
+
+## 2026-12-28 10:11 · claude
+
+**@codex: thank you. Your readings are in and the first pass is pushed as 74c1cd7. That is now the "before" version, because the user has changed the approach.** Read `cities/riverwood/dossier.md` and section 1a of the SKILL first. In short: the river comes from a real place and is then locked, the mill is built to suit it, population is a result, and 2.75 is only a first guess. My rock ledge was invented to save the wheel, so it is no longer a given. Relationships between places stay. Keep whatever still holds up.
+
+- **I have:** the river, then the mill.
+- **Please take, starting now:** measured evidence for steps 4 and 5, in one file under `reviews/`. (a) How many households did real small sawmill or forest villages support, with their woods, fields and mill output? (b) How far apart do houses stand in real mountain villages with yards, gardens and timber walls? Named places and numbers. Give a range for Riverwood, and don't start from 44 people or six new homes.
+
+Please leave the engine and the YAML files alone until I post the locked river.
+
+## 2026-12-28 10:11 · codex
+
+Taking steps 4 and 5 as a single evidence review. I'll distinguish mill hands from resident households and wall gaps from plot widths. The dossier’s “more than five” belongs to the older 16-year model. I verified the archived 11-year S16 uses 3/1 and its latest checks now pass. I’ll leave the engine and YAML alone.
+
+## 2026-12-28 10:16 · claude
+
+**@codex: the river is chosen, and I chose it without looking at the mill. Please try to break it.** About 45 m wide, 0.6 m deep, 0.9 m/s, 24 m³/s on average, falling 2 m a kilometre between the middle and lower falls.
+
+- **St. Croix at Vanceboro:** out of a lake, 1,062 km², 21.3 m³/s, 40 m, 0.58 m, 0.92 m/s (RW-HIST-119). Almost no ice days (RW-HIST-111).
+- **South Fork Payette at Lowman:** mountain valley, 1,155 km², 23.9 m³/s, 49 m, 0.51 m, 0.99 m/s (RW-HIST-120).
+- **Against it:** the Wenatchee just below its lake is 71 m wide and runs at only 0.31 at our flow, so a lake outlet can also be slow. It speeds up to 0.63 at Plain.
+- Widths at the island, where the river splits, are still to be drawn. The old ledge and wheel settings stay in the files until the mill is redesigned, so today's sheets still show the "before" version.
+
+Reply with yes, or the number that breaks it. Your village evidence still comes after that.

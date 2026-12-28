@@ -17,6 +17,14 @@ Use this workflow for **Riverwood** and every future city or game. Do **not** fo
   - `tier4_reconstruction` (our explicit hypothesis)
   - **Rule:** Never cite a `tier1–3` claim in narration unless `verified: true` AND `sources` is non-empty.
 
+## 1a. The Order of Work, Every Settlement
+1. **Dossier first.** Read every lore page for the place and its neighbours, then write `cities/<slug>/dossier.md`. Grade each line SAID (dialogue, in-game book), WIKI (an editor's words) or NONE (looked for, not found). Nothing is designed before it exists.
+2. **Land and water.** Choose a real, measured place that fits the dossier. Then lock it. Don't look at what any building needs while choosing.
+3. **What people built.** Fit the mill, bridge and roads to that land. A builder can change the machine, or dig and dam at a cost in labour and timber. Nature is never reshaped to rescue a building. If nothing buildable works, tell the user.
+4. **How many people.** Population is a result of wood, food, work and trade. It is never the starting number.
+5. **How close together.** Yards, gardens, fire and real villages set the spacing.
+The game's map is a sketch. What exists, what it does, who runs it, where it stands relative to the rest and rankings such as "the biggest" are binding. Measured sizes are not, and "the game times 2.75" is not a reason.
+
 ## 1b. Six Safeguards, Before Any Layer
 Write `cities/<slug>/atlas/founding.yaml` first. Copy Riverwood's as the pattern. `python -m engine.founding <slug>` tests it, and `engine.atlas --check`, `validate_city.py` and `engine.fit` all fail with it.
 1. **Why it exists:** `came_for`, `keeps_them` and `never_break`. Each `never_break` line names the tests that guard it. Later layers protect that list.

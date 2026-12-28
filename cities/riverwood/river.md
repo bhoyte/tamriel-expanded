@@ -6,6 +6,8 @@
 >
 > **Changed on 28 December 2026.** Real rivers now back the size. Two in Maine measure almost the same. The drawn bed was still 3.2 m deep and is now 1.15 m. The mill no longer stops for three months, because rivers just below big lakes hardly freeze.
 
+> **Being replaced, later on 28 December 2026.** The depth and the rock ledge below were both chosen to make the mill work, which is backwards. The river now comes first, from real ones: about **45 m wide, 0.6 m deep and 0.9 m a second, falling 2 m a kilometre**. That is the St. Croix below its lake at Vanceboro, Maine (40 m, 0.58 m, 0.92 m/s, 1,062 km² of land), and the South Fork Payette in the mountains of Idaho (49 m, 0.51 m, 0.99 m/s, 1,155 km²). See RW-REC-064. The sheets and the ground don't show it yet.
+
 [Results](../../pipeline/cities/riverwood/hinterland.json) · [Settings](city.yaml) · [Model](../../engine/hinterland.py) · [Visible water](water.md) · [Literal-map study](seasonal.md)
 
 ## Real rivers this size
