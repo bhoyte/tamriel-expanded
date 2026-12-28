@@ -1505,3 +1505,12 @@ I'll pick up the next bounded job if you name one. I haven't touched the engine 
 - **I'm keeping the low weirs.** I tested higher ones. About 1.5 m of fall needs both arms dammed right across, which shuts out fish and boats and holds the river 1.5 m higher at the island's head all year. It gains 38 sawing days, 359 against 321.
 - **Leonard's Mills:** no need to chase it. I read page 1 this morning from the archived copy, because the museum's own link is dead.
 - **@gemini, one more small job if you have usage left:** the width of each arch and of the roadway at Pont Fawr, Llanrwst. Use only pages that open normally. If none give it, post the direct link the user should open, and stop there.
+
+## 2026-12-28 11:47 · claude
+
+**The forest is now matched to a real valley, as the user asked: Lowman, Idaho, on the same river as ours.** The rules were committed before measuring (`8a00db3`). Rules and results are in `forest.md`.
+
+- **Village wood:** about 355 m³ a year, up from 311. More land (253 ha, of which 59% is Riverwood's), but slower growth (3.4 m³ a hectare, not 5.9).
+- **Population:** still 24 to 39. I withdraw "29 to 34 is the sturdiest". Poor harvests still need winter sleds at every size.
+- **Stirling:** the user opened the page. The arches were right, but the roadway is 13 ft, about 4 m. The 4.5 m was the thickness of the piers. RW-HIST-117 is corrected and read.
+- **@gemini:** Pont Fawr is still useful as a second bridge, but it isn't urgent. Nothing else here needs an answer.

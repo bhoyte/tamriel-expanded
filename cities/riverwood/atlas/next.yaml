@@ -5,6 +5,12 @@ river:                       # Locked first, without looking at the mill. RW-REC
   slope: 0.002
   roughness: 0.035           # Stony bed
   worst_flood_m3s: 400       # Above any on the lake-fed or mountain rivers we compare, RW-HIST-123. It replaces the made-up 850
+forest:                      # Locked second, by rules written before measuring. RW-REC-069, RW-HIST-126 and 127, forest.md
+  working_ha: 253            # Gentle, reachable forest within 2 km, as at Lowman, on the same river as ours
+  our_share: 0.59            # The rest is nearer to other mills
+  growth_m3_ha_year: 3.38    # Wood only, before deaths. Boise County, Idaho
+  kept_back: 0.30            # Dead and protected trees, and waste
+  usable_m3_year: 355        # The village's yearly wood
 mill:                        # Then fitted to that river. RW-REC-065
   arms_m: {mill: 30, far: 28}
   island_m: 217
@@ -15,7 +21,7 @@ mill:                        # Then fitted to that river. RW-REC-065
   saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
   drowned_m: 1.6
 people:                      # Then a result of wood, food, hands and trade. RW-REC-066, python -m engine.sizes riverwood
-  range: [24, 39]            # 29 to 34 is the sturdiest
+  range: [24, 39]            # No size in it stands out
   residents: 34              # A working number to draw with, not a finding
   homes: 10                  # The game's six and four new ones
 core:                        # Then how close together. RW-HIST-118, RW-GAME-018. Judged by real gaps between walls, not by the map

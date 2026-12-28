@@ -2,8 +2,8 @@
 
 python -m engine.sizes riverwood        About three minutes. Writes atlas/data/sizes.json (local only)
 
-Nobody is building: this is settled life, on the same budget as engine.growth. The forest is tried at several sizes because ours came from the
-enlarged map, and real wooded valleys hold up to four times as much (RW-HIST-124).
+Nobody is building: this is settled life, on the same budget as engine.growth. The forest is the one measured at Lowman (atlas/next.yaml and
+forest.md), and a quarter less or more to see how much it matters.
 """
 
 import itertools
@@ -16,7 +16,7 @@ from engine.growth import books, year
 from engine.schema import load_yaml
 
 TESTS = dict(ordinary={}, cheap_boards=dict(price=3), dear_grain=dict(gap=1.2), more_sickness=dict(sick=15), poor_harvest=dict(gap=1.9))
-FORESTS = (0.75, 1, 1.5, 2, 3)
+FORESTS = (0.75, 1, 1.25)
 SAW_GRADE = 0.3  # Share of the wood good enough to saw, as in cities/<city>/woodland.md
 
 
@@ -43,6 +43,7 @@ def run(city):
     c, goods = load_yaml(src / "growth.yaml"), load_yaml(src / "goods.yaml")
     spec, log = load_yaml(src.parent / "city.yaml"), load_yaml(src / "founding.yaml")["constants"]["spare_log"]
     near, up = goods["wood"]["cap_m3"], goods["upkeep"]["additional_wood_m3"]
+    locked = load_yaml(src / "next.yaml")["forest"]["usable_m3_year"]
     mends = {j["name"]: j["additional_m3"] for j in goods["upkeep"]["jobs"]}
     saw = sum(mends[n] for n in c["sawn_repairs"])
     caps, priced = c["roles"][-1], {}
@@ -56,7 +57,8 @@ def run(city):
     def passes(r, wood, sled, price=c["board_price_d"], gap=1, sick=0):
         b = dict(r["guests"][c["full_guests"][0]])
         b["loss_d"], b["paid"] = b["loss_d"] * gap, max(0, b["paid"] - sick * r["workers"])
-        r = dict(r, spare_m3=r["spare_m3"] + near * (wood - 1), good_logs=r["good_logs"] + near * SAW_GRADE / r["log_m3"] * (wood - 1))
+        more = locked * wood - near  # The budgets were priced on the older forest
+        r = dict(r, spare_m3=r["spare_m3"] + more, good_logs=r["good_logs"] + more * SAW_GRADE / r["log_m3"])
         k = dict(c, board_price_d=price, sled=dict(c["sled"], logs=c["sled"]["logs"] * sled))
         return year(r, b, k, log, up * r["homes"] / full, 0, 0, full, 0, saw * r["homes"] / full)["ok"]
 
