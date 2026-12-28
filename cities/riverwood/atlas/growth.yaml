@@ -1,15 +1,13 @@
-# How Riverwood grew from the game's 14 people to 44 without using the same tree twice. engine/growth.py works it out.
+# How Riverwood grew from the game's 14 people to 34 without using the same tree twice. engine/growth.py works it out.
 # The six old homes stood before the plan starts: they are the game's own. Claude keeps this file.
 version: 1
-homes: [NH-5, NH-1, NH-3, NH-2, NH-6, NH-4]      # In building order: felling, hewing, gardens, the Inn's beds, hauling, the Inn's horses. With hauling before beds, 34 people can't pay their way
+homes: [NH-4, NH-1, NH-3, NH-2]                  # In building order: felling and hauling, hewing, gardens, then the Inn's beds and horses
 roles:                           # Same order as city.yaml's new_home_roles. Each row adds one home to the row before
   - [0, 0, 0, 0, 0]
   - [1, 0, 0, 0, 0]
   - [1, 1, 0, 0, 0]
   - [1, 1, 0, 1, 0]
   - [1, 1, 0, 1, 1]
-  - [2, 1, 0, 1, 1]
-  - [2, 1, 1, 1, 1]
 board_price_d: 3.5               # What a buyer pays for each board he collects. Inside the real range, see founding.yaml
 builders: 2                      # Adults of the next family. They work for their board at the Inn while their home goes up
 build_days_m3: 5                 # Our call: felling, hauling, hewing and raising, for each cubic metre of logs. Sawing the planks comes on top

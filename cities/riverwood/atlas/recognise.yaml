@@ -6,6 +6,5 @@ search_m: 60        # How far round the landmarks we may move the camera
 views:
   - {name: "In at the south gate, up the street", eye_m: [655, -1544], look_m: [735, -1490]}
   - {name: "In at the north gate, down the street", eye_m: [785, -1405], look_m: [735, -1490]}
-  - {name: "At the Trader, towards the Inn", eye_m: [700, -1512], look_m: [760, -1475]}
-  - {name: "At the Trader, towards the forge", eye_m: [745, -1480], look_m: [695, -1482]}
-  - {name: "Across the water to the mill", eye_m: [675, -1500], look_m: [637, -1450]}
+  - {name: "From the river side, the forge", eye_m: [650, -1480], look_m: [689, -1470]}
+  - {name: "Across the water to the mill", eye_m: [662, -1478], look_m: [637, -1450]}

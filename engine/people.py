@@ -70,8 +70,8 @@ def stage(pop, case, workers, saved, land, garden, route, cfg):
         raise ValueError("Inn guests exceed the beds available")
     for test in ("contract", "contract_lean"):
         case["provisioning"]["tests"][test]["road"]["guests"] = inn["guests"]
-    if pop == "44":
-        case["livelihood"]["calendar"]["works_days"] = cfg["works_44"]
+    if pop in cfg["our_size"]:
+        case["livelihood"]["calendar"]["works_days"] = cfg["our_works"]
     args = (case, workers, pack["production"], land, garden, "pack", route)
     again = o.balance(*args, months=months)
     lean = o.balance(*args, food_case="contract_lean")
@@ -117,13 +117,15 @@ def export(city):
     cfg, spec = load_yaml(drafts / "people.yaml"), load_yaml(drafts.parent / "city.yaml")
     read = lambda name: json.loads((out.parent / name).read_text(encoding="utf-8"))
     saved, land = read("options.json"), read("livelihood.json")["land"]
-    cfg["works_44"] = load_yaml(drafts / "goods.yaml")["upkeep"]["existing_works_days"]
+    cfg["our_works"] = load_yaml(drafts / "goods.yaml")["upkeep"]["existing_works_days"]
+    now = str(load_yaml(drafts / "next.yaml")["people"]["residents"])
+    cfg["our_size"] = (now, "44")  # Worked out for 44. A smaller village has a little less to mend, so this errs on the safe side
     known = sum(h["residents"] for h in cfg["known_homes"]) + cfg["no_known_home"]
     if known != spec["enlargement"]["vanilla_approx_residents"]:
         raise ValueError("People in people.yaml do not add up to the town roster")
     main = {str(n) for n in spec["enlargement"]["population_range"]["residents"]}
     data = dict(
-        known_homes=cfg["known_homes"], no_known_home=cfg["no_known_home"], mill_workers_in_game=cfg["mill_workers_in_game"], tasks=cfg["tasks"],
+        now=now, known_homes=cfg["known_homes"], no_known_home=cfg["no_known_home"], mill_workers_in_game=cfg["mill_workers_in_game"], tasks=cfg["tasks"],
         stages={pop: stage(pop, case, workers, saved["stages"][pop], land, saved["garden_ha"], saved["routes"]["pack"], cfg) for pop, (case, workers) in o.study_cases(spec).items() if pop in main},
         garden_ha=round(saved["garden_ha"], 3),
         note="Calculated from trial settings, except known_homes. Months run January to December. Money is historical comparison pence.",

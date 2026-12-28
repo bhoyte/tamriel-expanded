@@ -8,7 +8,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-28 11:48.
+Updated 2026-12-28 13:22.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
@@ -22,11 +22,12 @@ Updated 2026-12-28 11:48.
 6. [x] **The user asked on 2026-12-27 for a strong river, a turning wheel and a way to Helgen,** then for every affected layer to follow and for safeguards so it can't happen again. The road is redrawn round the cliffs. The safeguards are in `cities/riverwood/atlas/founding.yaml` and `engine/founding.py`. All sheets are updated and there is a "Why it exists" page (S0). Codex read six sheets as a founder and says yes to all six. Its two noes on S16 led to `engine/growth.py` and a 16-year answer ([thread](threads/2026-12-27-claude-layers.md)). The user chose to keep the Helgen road on 2026-12-27.
 7. [ ] **The user chose a plain gray box of the whole settlement as the next step (27 Dec).** `python -m engine.graybox riverwood` builds it from the sheets as a local page. It waits for the user's look. Until they say go, nobody makes finished models or builds in Unreal, Blender or anything else. Order: the [3D build plan](../../cities/riverwood/build_plan.md).
 8. [x] **First pass of the enlargement audit, 2026-12-28.** `enlarged:` in `founding.yaml` holds 13 features and `engine/founding.py` fails without a real match. It found the drawn riverbed 3.2 m deep (now 1.15), a 91-day winter mill stop (now about 6) and ten Inn guests a night (now three). Codex and Claude reread all 16 sheets. This is the "before" version, not the answer.
-9. [ ] **Done so far, not independently checked:** river, mill, forest, population range and the first village plan. The numbers are in `cities/riverwood/atlas/next.yaml`. The user's look at the tighter village comes before the ground and sheets are redrawn. **Rework in this order, by the user's direction the same day:** lore dossier, river from a real analog, a mill fitted to that river, the population it supports, village core spacing, roads, then only the sheets those reach. The rock ledge was invented to rescue the wheel, so it goes unless the terrain or the analog supports it. The game's map is a sketch: relationships and rankings bind, measured sizes don't, and "times 2.75" is not a reason. The 44 people and six new homes are open too. Keep what still holds up. Show the user a before-and-after plan early.
+9. [x] **The enlargement rework is drawn, 2026-12-28.** On the user's word ("if you stand by your results and feel they are defensible, proceed"), all 17 pages, the seven shots and the gray box now show the new river, mill, forest, 34 people and closer homes. Codex checked the forest, the population sums and S6's ground. **Open:** Codex signs S6, S8, S12, S14, S15 and S16 again as a founder, and nobody but Claude has checked the river, the mill or the village plan.
+10. [ ] **Next: recognition and viewer choices.** The user's test is a flash of recognition in 9:16, and they see the interactivity as part of the genre. S15 has seven upright frames, `python -m engine.recognise riverwood` compares known views, and `challenge:` in `fit.yaml` holds the questions to ask.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 
-**Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough, and the south road is a winding cart road to Helgen (chosen on 2026-12-27, replacing the pack trail). Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
+**Settled for now (the user has opened everything to change, so show what changed and why):** wood shingles on the new homes, visitors' horses go to the river and the village's two use the trough, and the south road is a winding cart road to Helgen (chosen on 2026-12-27, replacing the pack trail). Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 

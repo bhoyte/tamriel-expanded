@@ -78,8 +78,8 @@ class Scene:
         for season, field in (("autumn", "weathered_hex"), ("winter", "snow_hex")):
             self.colour[season] = {s["id"]: rgb(s[field]) for s in look["surfaces"]}
         self.surface = np.array([rgb(s["colour"]) for s in self.ground["surfaces"]])
-        self.water = np.where(g.wet, np.maximum(g.z, g.level), g.z)  # Two levels, parted by the rock ledges. The falls lie outside this window
-        self.white = np.zeros(g.z.shape)  # White water below the ledges, thinning downstream
+        self.water = np.where(g.wet, np.maximum(g.z, g.level), g.z)  # Two levels, parted by the weirs. The falls lie outside this window
+        self.white = np.zeros(g.z.shape)  # White water below the weirs, thinning downstream
         for line in g.ledges:
             gap = g.off_line(line, 26)
             below = np.where(g.level > 0, gap * 6, gap)
@@ -99,7 +99,7 @@ class Scene:
         self.add_things()
         self.add_wheel(plan["Sawmill"], self.cfg["wheel"])
         self.mill = read("mill.json")
-        self.add_ledges()
+        self.add_weirs()
         self.trees = [dict(t, z=float(self.high(*t["at_m"]))) for t in self.ground["trees"]] + self.far_trees()
 
     # ---- ground
@@ -373,27 +373,28 @@ class Scene:
                 self.add([e[0], e[1], e[1] + tip, e[0] + tip], "horizontal_log", "Waterwheel")
         self.box(c - right * 1.0, right, (cfg["wide_m"] + 2.6, 0.35, 0.35), mid_z - 0.17, "horizontal_log", "Waterwheel")
 
-    def add_ledges(self):
-        """The line of rock across both arms, and the timber gap beside the wheel."""
-        rng, c = np.random.default_rng(7), self.mill
-        for a, b in self.g.ledges:
-            run = (b - a) / np.hypot(*(b - a))
-            out, at = np.array([-run[1], run[0]]), 2.0
-            while at < np.hypot(*(b - a)):
-                w, d = rng.uniform(0.9, 2.6), rng.uniform(0.9, 2.0)
-                top = c["crest_m"] + rng.uniform(-0.25, 0.75)
-                turn = rng.uniform(-0.5, 0.5)
-                way = run * np.cos(turn) + out * np.sin(turn)
-                q = a + run * at + out * rng.uniform(-0.9, 0.9)
-                self.box(q, way, (w, d, top + 2), -2, "fieldstone_plinth", "Rock ledge")
-                self.box(q, way, (w * 0.6, d * 0.6, top + 2.2), -2, "fieldstone_plinth", "Rock ledge")
-                at += w * rng.uniform(0.75, 1.35)
-        a, b = self.g.ledges[0]
-        run = (b - a) / np.hypot(*(b - a))
-        for k in (0.0, c["gap"]["wide_m"]):
-            self.box(a + run * k, run, (0.3, 0.3, 4.2), -1.4, "horizontal_log", "Mill gap")
-        self.box(a + run * c["gap"]["wide_m"] / 2, run, (c["gap"]["wide_m"] + 0.5, 0.3, 0.3), 2.5, "horizontal_log", "Mill gap")
-        self.box(a + run * c["gap"]["wide_m"] / 2, run, (c["gap"]["wide_m"] - 0.3, 0.08, 1.1), 1.3, "tarred_plank", "Mill gap")  # The lifting board, raised
+    def add_weirs(self):
+        """Two low weirs of stone-filled timber cribs, with the river let through beside the wheel and down the far arm."""
+        rng, depth = np.random.default_rng(7), self.mill["river"]["depth_m"]
+        for w in self.mill["weirs"]:
+            a, b = (np.array(p, float) for p in w["line_m"])
+            long = np.hypot(*(b - a))
+            run = (b - a) / long
+            out, top = np.array([-run[1], run[0]]), w["high_m"] - depth
+            gap = (0.0, w["open_m"]) if w["arm"] == "mill" else ((long - w["open_m"]) / 2, (long + w["open_m"]) / 2)
+            for start, end in ((0.0, gap[0]), (gap[1], long)):
+                if end - start < 0.5:
+                    continue
+                n = max(1, round((end - start) / 3))
+                wide = (end - start) / n
+                for k in range(n):
+                    q = a + run * (start + (k + 0.5) * wide)
+                    self.box(q, run, (wide, 1.5, top + 1.85), -2, "fieldstone_plinth", "Weir")
+                    for side in (-0.85, 0.85):
+                        self.box(q + out * side, run, (wide, 0.28, top + 2), -2, "horizontal_log", "Weir")
+                    self.box(q - run * wide / 2, out, (2.1, 0.26, 0.26), top - 0.06 + rng.uniform(0, 0.06), "horizontal_log", "Weir")
+            for k in gap if w["arm"] == "mill" else ():
+                self.box(a + run * k, run, (0.35, 0.35, 4.2), -1.4, "horizontal_log", "Weir")
 
     def add_fences(self, bounds):
         rings = [(b["line_m"], b["kind"], b.get("height_m") or 1.2, b.get("openings") or [], b["id"]) for b in bounds]
@@ -894,6 +895,18 @@ def picture(job):
     )
 
 
+def phone(job):
+    """The same subject filmed upright, the way a Short is. Its own lens and spot, not a cut from the wide picture."""
+    k, season = job
+    sc, shot = WORK["sc"], WORK["sc"].cfg["shots"][k]
+    own = shot | shot["phone"]
+    big = draw(sc, own, season, (1080, 1920), WORK["dark"][season], WORK["lights"][season])
+    name = f"{shot['id']}_phone.jpg"
+    Image.fromarray(np.clip(big.img, 0, 255).astype(np.uint8)).resize((720, 1280), Image.LANCZOS).save(sc.g.land.data / "shots" / name, quality=88)
+    see = shown(sc, own, big, own["subjects"])
+    return k, dict(file=f"shots/{name}", season=season, eye_m=own["eye_m"], look_m=own["look_m"], view_deg=own["view_deg"], sees=see)
+
+
 def run(city, only=(), workers=4):
     get_ready(city)
     sc = WORK["sc"]
@@ -902,14 +915,19 @@ def run(city, only=(), workers=4):
     jobs = [(k, season, season == s["seasons"][-1]) for k, s in plan for season in s["seasons"]]
     if len(jobs) > 1:
         with ProcessPoolExecutor(min(workers, len(jobs)), initializer=get_ready, initargs=(city,)) as pool:
-            done = list(pool.map(picture, jobs))
+            done, tall = pool.map(picture, jobs), pool.map(phone, [(k, s["seasons"][0]) for k, s in plan])
+            done, tall = list(done), dict(tall)
     else:
-        done = [picture(j) for j in jobs]
+        done, tall = [picture(j) for j in jobs], dict(phone((k, s["seasons"][0])) for k, s in plan)
     result, problems, need = [], [], sc.cfg["need"]
     for k, shot in plan:
         row = {n: shot[n] for n in ("id", "name", "shot", "eye_m", "look_m", "eye_high_m", "view_deg", "subjects", "teaches", "differs", "caption", "notice", "upright_note") if n in shot}
         row["pictures"] = {season: f"shots/{name}" for i, season, name, _ in done if i == k}
         row.update(next(m for i, _, _, m in done if i == k and m))
+        row["phone"] = tall[k]
+        for n, r in tall[k]["sees"].items():
+            if r["seen"] < need["seen"] or r["in_frame"] < need["in_frame"]:
+                problems.append(f"{shot['id']} shows {n} poorly on a phone: {r}")
         for n, r in row["sees"].items():
             if r["seen"] < need["seen"] or r["in_frame"] < need["in_frame"] or r["of_picture_pct"] < shot.get("least_pct", need["of_picture_pct"]):
                 problems.append(f"{shot['id']} shows {n} poorly: {r}")

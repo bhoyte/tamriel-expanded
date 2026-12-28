@@ -63,7 +63,7 @@ def people(L):
     lives = L.services["lives"]
     rooms = {b["id"]: b["people"] for b in L.rooms["buildings"] if b.get("people")}
     total = {
-        "S2": L.people["stages"]["44"]["people"],
+        "S2": L.people["stages"][L.people["now"]]["people"],
         "S8": sum(lives.values()) + L.services["not_housed"],
         "S10": L.days_y["population"]["total"],
         "S10 homes and Embry": sum(homes.values()) + 1,
@@ -172,7 +172,7 @@ def work_and_wood(L):
     hay = 0 if up.get("cow_hay_days") else hay
     need = up["works_used"] + weave + hay
     yield "Does the yearly upkeep fit the days set aside?", need <= r["works_days"] == sum(up["existing_works_days"]), {
-        "S9 books": up["works_used"], "not booked, garden fences": round(weave), "not booked, cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, "Ten days to spare. If roofing goes at half speed, it misses by at least 45"
+        "S9 books": up["works_used"], "not booked, garden fences": round(weave), "not booked, cow's hay": round(hay), "total": round(need), "allowed": r["works_days"]}, f"{r['works_days'] - round(need)} days to spare. If roofing goes at half speed, it misses by {up['stress_gap_days']}"
 
     mend = 0 if booked else t["new_fence_m"] * r["weave_share"] * r["wattle_m3_m"]
     spare = up["headroom_after_m3"] - mend
@@ -182,21 +182,22 @@ def work_and_wood(L):
 
     g = L.growth
     yield "Can the same trees pay for grain and build the homes?", not g["problems"], {
-        "years to build all six": g["years"], "boards sold a year at 44 people": g["settled"] and g["settled"]["boards"], "wood left that year m3": g["settled"] and g["settled"]["left_m3"]}, "Each tree, each day and each penny is used once"
+        "years to build all four": g["years"], "boards sold a year at full size": g["settled"] and g["settled"]["boards"], "wood left that year m3": g["settled"] and g["settled"]["left_m3"]}, "Each tree, each day and each penny is used once"
 
     m, w = L.mill, L.mill["wheel"]
-    hung = [s for s in L.goods_y["upkeep"]["jobs"] if s["name"] == "Mill wheel, gap and walkways"]
+    hung = [s for s in L.goods_y["upkeep"]["jobs"] if s["name"] == "Mill wheel, weirs and walkways"]
     yield "Does the river turn the mill wheel?", not m["problems"] and w["kw"] >= w["needs_kw"], {"kW": w["kw"], "needs kW": w["needs_kw"], "days a year": w["turns_days"], "river m3/s": m["river"]["mean_m3s"]}, "S1, S6 and S15"
-    shifts = sum(L.people["stages"]["44"]["months"]["work_days"]["mill"])
+    shifts = sum(L.people["stages"][L.people["now"]]["months"]["work_days"]["mill"])
     yield "Is the wheel turning whenever the saw is needed?", all(d > 0 for d in w["can_saw_by_month"][2:5]) and w["can_saw_days"] >= shifts, {"can saw, days": w["can_saw_days"], "saw shifts": shifts}, "S9 and S10"
     h = L.helgen
     slope = max(w["steepest_pct"] for w in L.grading["ways"] if w["id"] == "KC-1")
     yield "Can a loaded cart get from Helgen to the Inn?", not h["problems"] and max(slope, h["steepest_pct"]) <= 12, {"road m": h["length_m"], "steepest %": h["steepest_pct"], "gate to Inn %": slope, "two horses pull kg": h["uphill_kg"]["2"], "four pull kg": h["uphill_kg"]["4"]}, "S1, S3 and S5"
     leg = next(r for r in L.movement["routes"] if r["start"] == "Far side of the bridge" and r["end"] == "Sleeping Giant Inn")
     bars = [b["openings"][0]["width_m"] for b in L.S5["boundaries"] if b["id"] in ("BR-north-cart", "BR-south-cart")]
-    steep, tight = max(leg["steepest_pct"], slope, h["steepest_pct"]), min(leg["narrowest"]["clear_width_m"], *bars)
+    bridge = next(w["steepest_pct"] for w in L.grading["ways"] if w["id"] == "KC-2")  # On the finished ground
+    steep, tight = max(bridge, slope, h["steepest_pct"]), min(leg["narrowest"]["clear_width_m"], *bars)
     yield "Can a loaded cart carry on through the village and over the bridge?", steep <= 12 and len(bars) == 2 and tight >= h["wide_m"], {"steepest %": steep, "narrowest place m": tight, "cart road m": h["wide_m"]}, "S3, S5 and S6. Both directions, except in snow from December to February"
-    yield "Are the wheel, gap and walkways kept in repair?", bool(hung) and hung[0]["annual"] >= m["timber_a_year_m3"] and hung[0]["person_days"] >= m["ledge_days"], {"S9 wood m3": hung and hung[0]["annual"], "wheel and gap need m3": m["timber_a_year_m3"], "S9 days": hung and hung[0]["person_days"]}, "S6 and S9"
+    yield "Are the wheel, weirs and walkways kept in repair?", bool(hung) and hung[0]["annual"] >= m["timber_a_year_m3"] and hung[0]["person_days"] >= m["weir_days"], {"S9 wood m3": hung and hung[0]["annual"], "wheel and weirs need m3": m["timber_a_year_m3"], "S9 days": hung and hung[0]["person_days"]}, "S6 and S9"
 
 
 def fire(L):
@@ -209,7 +210,7 @@ def first_build(L, spare):
     """Wood to put up everything we added, against what the village has spare in a year."""
     added = {b["id"]: b["logs_m3"]["all"] for b in L.rooms["buildings"] if not b["known"]}
     homes = sum(v for k, v in added.items() if k.startswith("NH-"))
-    parts = {"Six homes": homes, "Stores, stables and privies": sum(added.values()) - homes, "Gates and fences": sum(b["timber_m3"] for b in L.S5["boundaries"]), "Garden fences": L.ground["totals"]["fence_wood_m3"]}
+    parts = {"New homes": homes, "Stores, stables and privies": sum(added.values()) - homes, "Gates and fences": sum(b["timber_m3"] for b in L.S5["boundaries"]), "Garden fences": L.ground["totals"]["fence_wood_m3"]}
     return dict(parts_m3={k: round(v, 1) for k, v in parts.items()}, all_m3=round(sum(parts.values()), 1), spare_m3_year=round(spare, 1), years=L.growth["years"], without="Walkways, wheel, firewood racks and the bridge's scaffolding")
 
 
@@ -217,13 +218,13 @@ def words(L):
     text = {s["id"]: " ".join([s["teaches"], s["differs"], s["caption"], *s["notice"]]) for s in L.views_y["shots"]}
     guests = next(b["guests"] for b in L.rooms["buildings"] if b["id"] == "Sleeping Giant Inn")
     first = [b["night"]["first_water_min"] for b in L.services["fire"]["buildings"]]
-    wall = 116
+    wall = next(r for r in json.loads((L.data / "bounds.json").read_text(encoding="utf-8"))["shut"] if r["who"] == "climb" and r["river"] == "open")["timber_m3"]["log_wall"]
     told = {
-        "S01 homes": (len(L.days_y["homes"]), "12 homes" in text["S01"]),
+        "S01 homes": (len(L.days_y["homes"]), f"{len(L.days_y['homes'])} homes" in text["S01"]),
         "S04 guest beds": (guests, f"{guests} guest beds" in text["S04"]),
         "S03 minutes for river water": ([min(first), max(first)], f"{round(min(first))} to {round(max(first))} minutes" in text["S03"]),
         "S07 hours to clear snow": (L.services["snow"]["clearing_hours"], f"{L.services['snow']['clearing_hours']} hours" in text["S07"]),
-        "S02 wall, years of wood": (round(wall / L.goods_y["upkeep"]["headroom_before_m3"], 1), f"{wall} m3" in text["S02"] and wall / L.goods_y["upkeep"]["headroom_before_m3"] > 2),
+        "S02 wall, years of wood": (round(wall / L.goods_y["upkeep"]["headroom_before_m3"], 1), f"{wall} m3" in text["S02"] and 3 < wall / L.goods_y["upkeep"]["headroom_before_m3"] < 4),
     }
     wrong = [k for k, (_, ok) in told.items() if not ok]
     yield "Do the captions match the sheets?", not wrong, {k: v for k, (v, _) in told.items()} | {"wrong": wrong}, "S15"

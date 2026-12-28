@@ -1,5 +1,5 @@
 # Settings for engine/bounds.py, the data behind sheet S5. All limits and timber rates are trials unless a source is named.
-centre_m: [728, -1500]
+centre_m: [714.3, -1489.4]
 ring_m: 250                          # Outside begins here, as on S1
 steepest_pct: {cart: 15, walker: 30, scramble: 60, climb: 100}   # The first three as on S1. A wolf or a determined person scrambles or climbs
 rocks_stop: [cart, walker]           # Rock models stand over 0.5 m. A cart goes round, a wolf goes over
@@ -13,15 +13,15 @@ walks:                               # How far round each line a person goes to 
   south: South road
   north: Far side of the bridge
 lookouts:                            # Where someone stands, and how high their eyes are above the ground
-  South gate, on the road: [655, -1544.4, 1.6]
-  South gate, on a deck: [655, -1544.4, 4.95]        # The rough study's deck, 3.35 m up
-  Sleeping Giant Inn, outside: [776, -1452, 1.6]
-  North gate, on the road: [785.3, -1402.7, 1.6]
-  North gate, on a deck: [785.3, -1402.7, 4.95]
+  South gate, on the road: [665.4, -1521.6, 1.6]
+  South gate, on a deck: [665.4, -1521.6, 4.95]        # The rough study's deck, 3.35 m up
+  Sleeping Giant Inn, outside: [745.5, -1458.2, 1.6]
+  North gate, on the road: [759.8, -1420.5, 1.6]
+  North gate, on a deck: [759.8, -1420.5, 4.95]
 timber_m3_per_m:
   wattle_fence: 0.02                 # Trial. Stakes and woven rods, about 1 m high
   log_wall: 0.65                     # Trial. Logs 0.2 m thick, side by side, 3 m up and 1 m in the ground
   roofed_walkway: 1.97               # The rough study: 406 m3 over 206 m, gate openings included. 7 m to the ridge, deck at 3.35 m
 gate_frame_m3: 4.5                   # Trial, for each gate. Four 0.3 m posts, two beams, ties, braces and a small shingled roof. No deck
-spare_wood_m3_year: 46               # S2: 310.5 can be cut, 264.5 is used
+spare_wood_m3_year: 33               # S9: 259 can be cut, 226 is used
 gate_opening_m: 6                    # The game's gate opening. A strip may narrow to this at a gate

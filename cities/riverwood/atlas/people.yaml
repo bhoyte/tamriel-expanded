@@ -63,7 +63,7 @@ room:                              # Trial sizes for the floor each store and ya
 charcoal_kg_m3: 275                # Middle of the FAO range, RW-HIST-035
 water_l_person_day: 20             # Water carried by hand, the case the user prefers
 unknowns:                          # Settings for engine.unknowns, our best answers to the open questions
-  people: "44"
+  people: "34"
   forge:
     hearth: 000D6987
     clear_m: 10.7                  # Modern rule for sparks from welding, RW-HIST-072
@@ -75,7 +75,7 @@ unknowns:                          # Settings for engine.unknowns, our best answ
       unlucky_grain: [0.20, 0.27]  # The few farms that report a loss, RW-HIST-074
       hay: [0.02, 0.08]            # Kept in a barn, RW-HIST-073
   reeds:
-    roof_m2: 2504                  # 12 homes, from engine.food --roofs
+    roof_m2: 2504                  # The old 12 homes. Only used to show that reed for every roof would be too much
     depth_m: 0.6                   # RW-HIST-076
     shingle_log_m3_per_m2: 0.05    # Trial. Three layers, split by hand, with waste
     shingle_years: 40              # Trial

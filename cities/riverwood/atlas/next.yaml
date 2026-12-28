@@ -1,16 +1,16 @@
 # Riverwood's rework, 28 December 2026. The "after" numbers, in the order they are decided. Claude keeps this file.
-# The sheets still show the "before" version until engine/mill.py, S6 and the ground read these.
+# engine/atlas.py, layout.py, place.py, mill.py and sizes.py read them.
 river:                       # Locked first, without looking at the mill. RW-REC-064, RW-HIST-119 and 120
   width_m: 45
   slope: 0.002
   roughness: 0.035           # Stony bed
   worst_flood_m3s: 400       # Above any on the lake-fed or mountain rivers we compare, RW-HIST-123. It replaces the made-up 850
-forest:                      # Locked second, by rules written before measuring. RW-REC-069, RW-HIST-126 and 127, forest.md
+forest:                      # Locked second, by rules written before measuring. Growth corrected by Codex the same day. RW-REC-070, RW-HIST-126 and 128, forest.md
   working_ha: 253            # Gentle, reachable forest within 2 km, as at Lowman, on the same river as ours
   our_share: 0.59            # The rest is nearer to other mills
-  growth_m3_ha_year: 3.38    # Wood only, before deaths. Boise County, Idaho
-  kept_back: 0.30            # Dead and protected trees, and waste
-  usable_m3_year: 355        # The village's yearly wood
+  growth_m3_ha_year: 1.93    # Net, after deaths, as the survey prints it for Boise County, Idaho
+  kept_back: 0.10            # Waste, and what stays in the forest. Our allowance
+  usable_m3_year: 259        # The village's yearly wood
 mill:                        # Then fitted to that river. RW-REC-065
   arms_m: {mill: 30, far: 28}
   island_m: 217
@@ -20,11 +20,14 @@ mill:                        # Then fitted to that river. RW-REC-065
   wheel: {across_m: 5.0, wide_m: 2.4, paddle_m: 0.6, efficiency: 0.24, rim_share: 0.4}   # Smeaton, RW-HIST-121. A third in a tight channel, less what the gate and bearings lose
   saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
   drowned_m: 1.6
-people:                      # Then a result of wood, food, hands and trade. RW-REC-066, python -m engine.sizes riverwood
-  range: [24, 39]            # No size in it stands out
+people:                      # Then a result of wood, food, hands and trade. RW-REC-071, python -m engine.sizes riverwood
+  range: [24, 34]            # In a normal year, with winter sleds. No size gets through a poor harvest without help
   residents: 34              # A working number to draw with, not a finding
   homes: 10                  # The game's six and four new ones
 core:                        # Then how close together. RW-HIST-118, RW-GAME-018. Judged by real gaps between walls, not by the map
+  anchor_m: [688.98, -1469.84]   # Alvor's forge. It stays put
+  keep: [Sawmill]            # The mill stays on its rock by the wheel
+  fades_m: {west: [620, 665], north: [-1345, -1430]}   # The move grows from nothing to full between these lines. The south road and bridge don't move
   share: 0.65                # Distances from Alvor's forge, against the "before" plan. That is 1.8 times the game's map, and buildings keep their size. Tighter than 0.6 leaves no room for four homes
   wall_gap_m: 8              # Least between two homes. Real hamlets have 7
   from_inn_m: 11             # The Inn's fire is the biggest

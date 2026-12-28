@@ -1,7 +1,7 @@
 # Settings for engine/movement.py, the data behind sheet S3. All loads, widths and limits are trials unless a source is named.
 window_m: [540, 900, -1700, -1200]   # West, east, south, north
 margin_m: 100                        # Ground read beyond the window, so its edge does not look like a wall or a meeting point
-centre_m: [728, -1500]
+centre_m: [714.3, -1489.4]
 draw:                                # Marks in the survey, RW-GAME-009
   fill: "000AAA10"
   pour: "000AAA11"
@@ -25,9 +25,9 @@ log:
   green_kg_m3: [600, 900]            # Fresh pine and birch, trial
 meet_m: 3                            # Two routes this close share the ground
 pinch_apart_m: 25
-named:                               # Places on the approved S3 keep their names when traffic changes. New ones get the next number
-  meeting: {P1: [725.6, -1491.5], P2: [622.9, -1540.8], P3: [572.3, -1542.1], P4: [597.6, -1546.1], P5: [772.3, -1454.1], P6: [657.6, -1542.1], P7: [732.3, -1532.8], P8: [770.9, -1246.1]}
-  tight: {T1: [682.3, -1576.2], T2: [544.6, -1546.1], T3: [648.1, -1543.5], T4: [726.7, -1516.6], T5: [719.6, -1462.8], T6: [612.3, -1547.5]}
+named:                               # Places on S3 keep their names when traffic changes. Moved with the village on 28 December 2026
+  meeting: {P1: [712.3, -1483.5], P2: [622.9, -1540.8], P3: [572.3, -1542.1], P4: [597.6, -1546.1], P5: [744.3, -1483.5], P6: [668.3, -1518.1], P7: [717.6, -1510.1], P8: [770.9, -1246.1]}
+  tight: {T1: [688.4, -1499.5], T2: [544.6, -1546.1], T3: [775.7, -1436.1], T4: [748.2, -1503.4], T5: [672.0, -1388.5], T6: [612.3, -1547.5], T7: [648.0, -1543.5], T8: [728.3, -1452.8]}
 ends_m: 8                            # Leave out this much at each door when looking for the narrowest place
 beside_m: 8                          # A route this close to a building walks past it
 clear_pct: 30                        # Ground steeper than this does not count as room to pass
@@ -37,9 +37,8 @@ infill:                              # engine/infill.py, the test with S4's buil
     - [NH-1, Sawmill, mill workers, 4]
     - [NH-2, Sleeping Giant Inn, inn work, 4]
     - [NH-3, YD-gardens, garden work, 4]
-    - [NH-4, WK-stables, stable work, 8]
-    - [NH-5, South road, woodland work, 4]
-    - [NH-6, South road, woodland work, 4]
+    - [NH-4, South road, woodland work, 4]
+    - [Sleeping Giant Inn, WK-stables, stable work, 8]
     - [Far side of the bridge, YD-pack-apron, pack animals, 8]
     - [ST-charcoal, Forge hearth, charcoal and iron, 2]
     - [WK-stables, YD-manure, stable work, 2]

@@ -76,7 +76,7 @@ class Rooms(unittest.TestCase):
             self.skipTest("run engine.rooms first")
         data, _ = rooms.run("riverwood")
         self.assertEqual(data["problems"], {})
-        self.assertEqual(data["totals"]["beds"], 44 + 10)
+        self.assertEqual(data["totals"]["beds"], 34 + 10)
         self.assertTrue(all(np.isfinite(r["logs_m3"]["all"]) for r in data["buildings"]))
 
 

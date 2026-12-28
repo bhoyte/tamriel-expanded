@@ -21,11 +21,11 @@ enlargement:
   target_population: 74              # 14 retained plus 12 additional homes at five each
   target_households: 18              # Six existing occupied premises plus 12 homes
   people_per_new_household: 5        # Sensitivity 4 to 6. No backfilling existing homes.
-  # DESIGN NUMBER, decided by the user on 2026-12-23: 44 people in 12 occupied homes, six known and six new.
-  # Twelve homes is the firm part. Household sizes can vary. Say "about fifty people" on screen until the user changes it.
-  # The range below stays because the budgets build their cases from it. 54 is now only a comparison.
-  # The target above is the full roster of 12 new homes. Every budget cuts its 44 and 54 cases from it.
-  population_range: {residents: [44, 54], homes: [12, 14]}
+  # WORKING NUMBER since 2026-12-28: 34 people in 10 homes, six known and four new. Between 24 and 34 can pay their way in a normal year, with winter sleds (RW-REC-071). 44 did not last
+  # a run of poor harvests on the forest we measured. The user has opened every number to change.
+  # The range below stays because the budgets build their cases from it. 44 is now only a comparison.
+  # The target above is the full roster of 12 new homes. Every budget cuts its 34 and 44 cases from it.
+  population_range: {residents: [34, 44], homes: [10, 12]}
   new_home_roles:                    # Mixed livelihoods, not full-time jobs
     woodland_and_hauling: 4
     mill_yard_and_carpentry: 2
@@ -447,7 +447,7 @@ fieldwork:
 
 access_options:
   # Counts in new_home_roles order. Keep every occupied premise and named member.
-  comparison_residents: [34, 74]
+  comparison_residents: [54, 74]
   mill_timing: large_river
   stages:
     - [1, 1, 0, 1, 1]
@@ -797,6 +797,7 @@ woodland:
   forest:
     increment_m3sk_ha_year: 5.9  # SLU table 3.31a, county 17, 2016–24 mean
     increment_trials: [2, 4, 5.9, 7.2]
+    measured_m3_year: 259        # The village's share of a forest like Lowman, Idaho (RW-REC-070). The budgets use this, not the trial growth above
     delivered_share: 0.70       # retention, mortality, extraction losses combined
     wood_fraction: 0.88         # convert gross stems to a common wood-only budget
     saw_grade_share: 0.30
@@ -848,9 +849,9 @@ woodland:
 hinterland:
   lake_level_xy_gu: [1800, -57000]     # Pool above the upper fall, level with the lake
   sill_east_m: 130
-  river_width_m: 53                    # Median of the whole river. Until 2026-12-27 we used the 35 m mill arm, which made the river too weak for the mill
-  pool_width_m: 67                     # Both arms at the island added together. Too wide for the journeys lore describes
-  section_m2: 60                       # Both arms at the island. The enlarged map gives 166 m2 because it also made the bed 2.75 times deeper. We keep the game's own depth
+  river_width_m: 53                    # Middle width on the enlarged map. It only sets how much land feeds the river. The river itself is 45 m wide, from real ones (mill.yaml)
+  pool_width_m: 67                     # Both arms at the island on the enlarged map. Kept to show that a river this wide is too big for the journeys lore describes
+  section_m2: 26.6                     # 45 m wide and 0.59 m deep, as in mill.yaml
   sill_width_m: 77                     # Upper fall, which holds the lake and upper pool
   village_sill_width_m: 74             # Lower fall, which holds the village pool
   ice: {from_day: 20, usual_days: 6, hard_winter_days: 29}   # Days hard frost stops the mill, from about 20 January. Rivers just below big lakes hardly freeze (RW-HIST-111). Hard means one winter in ten. Every sheet reads this

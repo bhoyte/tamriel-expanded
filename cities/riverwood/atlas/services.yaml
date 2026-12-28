@@ -2,7 +2,7 @@
 # Every rate is our best call unless a source is named.
 people:
   children_known: 2                # RW-GAME data: Alvor's and Gerdur's children
-  away_most: 12                    # Most adults away at once, from people.json
+  away_most: 10                    # Most adults away at once, from people.json
   helpers_share: 0.8               # Of those at home, how many can carry buckets
 water:
   drink_and_cook_l: 6              # Of the 20 L each. The rest is washing up, washing and animals
@@ -10,7 +10,7 @@ water:
   bank_reach_m: 3
   bank_most_pct: 40
   rises_m: [1, 2, 3]
-  log_strip_m: [627.5, -1513.5]    # S6's rolling bank
+  log_strip_m: [623, -1516]    # S6's rolling bank
 privy:
   blocks: {WK-privies: 3, WK-privies-south: 3}      # Stalls in each
   solids_m3_person_year: 0.06      # What stays in the pit after it drains and settles
@@ -48,13 +48,13 @@ answers:
     need: Drinking water
     where: [667.5, -1381.2]
     answer: Everyone draws from the game's own bucket point. It is on the far arm, and nothing from the village drains into that arm.
-    cost: Round trips take 4.5 to 8.4 minutes, more than WHO's 5-minute mark for all but one home.
+    cost: Round trips take 4.6 to 7.4 minutes, more than WHO's 5-minute mark for all but two homes.
     shows: A worn board at the water's edge, a peg for the dipper, wet drips along the walkway.
   - id: SV-flood
     need: Drinking water when the river is up 1 m or more
     where: services.json > water.flood_spot
     answer: The walkway goes under, so people walk upstream along the bank instead, above every drain. They let the water settle in a cask and boil it.
-    cost: 120 to 296 m each way at +1 m. The spot moves with the water's edge.
+    cost: 114 to 244 m each way at +1 m. The spot moves with the water's edge.
     shows: Two marked stakes on the south bank. Lidded casks under the new shingled roofs, which catch about 360 L from 10 mm of rain.
     argue: Would they know to boil it? We say yes, by habit, because the brewing at the Inn already does.
   - id: SV-ice
@@ -64,31 +64,31 @@ answers:
     sources: [RW-REC-054]
   - id: SV-washing
     need: Laundry and rinsing
-    where: [713.6, -1444.8]
+    where: [714, -1441]
     answer: On the village bank beside the horse ramp, downstream of the bucket point's arm. Not after heavy rain, when the drains run into this arm.
     shows: A flat beating stone and a drying line in the yards.
   - id: SV-slops
-    need: Used water, about 658 L a day
+    need: Used water, about 518 L a day
     where: each home, on its downhill side
     answer: Each home tips it on its beds in summer and into a gravelled soak in winter, at least 3 m from the stone base. Never on a path, where it freezes.
     shows: A darker, greener patch below each kitchen door.
   - id: SV-privy
     need: Privies
     where: [WK-privies, WK-privies-south]
-    answer: Two blocks of three stalls. Ash and earth go in after each use. The east pit fills in about 2.1 years and the south one in 3.3, so one is dug out each autumn, when the ground is dry.
-    cost: The Inn's block serves about 9 people a stall, the south one 6. Up to 107 m each way in the dark, so homes keep a lidded pot at night.
+    answer: Two blocks of three stalls. Ash and earth go in after each use. Each pit fills in about 3.3 years, so one is dug out every other autumn, when the ground is dry.
+    cost: Each block serves about 6 people a stall. Up to 72 m each way in the dark, so homes keep a lidded pot at night.
     shows: A trodden path, a bucket of ash with a scoop, a pot upside down on a post.
   - id: SV-dung
     need: Horse dung
     where: YD-manure
     answer: The clamp holds more than a year of rotted dung. Horses leave about 29 t a year, which rots down to 14.5, and the gardens on S14 take 12.3. The rest goes back to the farms with the pack string, which leaves empty.
-    cost: About 2 t a year has to leave, and the string goes home about 30 t light.
+    cost: About 2 t a year has to leave, and the string goes home about 26 t light.
     shows: A steaming heap in winter, dark panniers kept apart from the food sacks.
     argue: Would you carry dung home as return freight? Farmers near Whiterun would pay in straw, and the animals go back empty anyway.
   - id: SV-ash
-    need: Wood ash, 385 to 771 kg a year
+    need: Wood ash, 326 to 652 kg a year
     where: each home
-    answer: It cools in a lidded stone box away from the wall. Most goes into the privies, which could use about 0.8 m3 a year. The rest goes on the beds, icy steps and into lye for soap.
+    answer: It cools in a lidded stone box away from the wall. Most goes into the privies, which could use about 0.7 m3 a year. The rest goes on the beds, icy steps and into lye for soap.
     shows: A grey stone box by each back door.
   - id: SV-light
     need: Light
@@ -100,22 +100,22 @@ answers:
   - id: SV-fire
     need: Fire
     where: each home
-    answer: The river can't put out the first flames. Water from it takes 3 to 6 minutes to arrive, and a line of people passing buckets would need 45 to 94 people for every home but Alvor's. So every home keeps a full 200 L cask, indoors in winter. After that, everyone who can runs with two buckets.
-    cost: 35 helpers bring about 170 to 340 L a minute at night, and 830 at Alvor's by the river. 26 bring a quarter less at harvest, when up to 12 adults are away.
+    answer: The river can't put out the first flames. Water from it takes 3 to 5 minutes to arrive, and a line of people passing buckets would need 17 to 66 people. Only Alvor's and the Inn stand close enough for the 27 who could come. So every home keeps a full 200 L cask, indoors in winter. After that, everyone who can runs with two buckets.
+    cost: 27 helpers bring about 180 to 460 L a minute at night, and 640 at Alvor's by the river. 19 bring about a third less at harvest, when up to 10 adults are away.
     move: The ladders and long hooks move from the board shed, which is on the island, to the Trader's end wall in the middle of the village.
     shows: A cask by every door, hooks and ladder under the Trader's eaves, a bell or iron bar to strike.
     sources: [RW-HIST-085]
   - id: SV-near
     need: Homes that could burn together
     where: services.json > fire.close_and_both_burn
-    answer: By heat alone, no home here would light another. A burning Inn would light the stables, NH-2 and NH-4, though their walls stand 9 to 11 m away. So the wall each turns to the Inn gets clay and limewash, about 110 m2 in all. The granary gets the same towards the Trader. Nothing is stored between them.
-    shows: One pale wall on each of the four, facing the danger.
-    argue: Plaster stops heat, not sparks. Doors and shutters are still wood, so they get the first buckets.
+    answer: A close village is a warm one, and it burns more easily. The Inn could light three neighbours, Sven's could light NH-1, and the hay barn stands 4 m from NH-3. So eight buildings get clay and limewash on the walls that face a danger, about 280 m2 in all. With that, heat alone lights nothing. Nothing is stored between them.
+    shows: A pale wall or two on eight buildings, each facing its danger.
+    argue: Would you pull the houses closer and plaster them, or keep them far apart? Plaster stops heat, not sparks. Doors and shutters are still wood, so they get the first buckets.
     sources: [RW-HIST-077, RW-HIST-100, RW-REC-050]
   - id: SV-snow
     need: Snow
     where: services.json > snow.cells_m
-    answer: Don't clear it, pack it down. Clearing 1,600 m of daily paths after a 25 cm fall takes about 90 hours of work. Treading them takes about 4. Only doors, steps, privies and channel crossings are dug out.
+    answer: Don't clear it, pack it down. Clearing 1,265 m of daily paths after a 25 cm fall takes about 69 hours of work. Treading them takes about 3. Only doors, steps, privies and channel crossings are dug out.
     shows: Paths that stand higher than the snow beside them, with heaps on the downhill side and never in a channel.
     argue: Would you clear it or tread it?
   - id: SV-smoke

@@ -450,6 +450,12 @@ def study_cases(spec):
     return {str(pop): trials[pop] for pop in [*main, *opts["comparison_residents"]]}
 
 
+def forest_ha(spec, ha):
+    """Hectares that give the measured yearly wood at the budget's own rate, so every budget uses the same trees."""
+    f = spec["woodland"]["forest"]
+    return f["measured_m3_year"] / (f["increment_m3sk_ha_year"] * f["delivered_share"] * f["wood_fraction"]) if f.get("measured_m3_year") else ha
+
+
 def production(spec, wood, mech, ha):
     trade = spec["provisioning"]["trade"]
     gauge = wood["gauges"][trade["gauge"]][trade["timing"]]
@@ -634,6 +640,7 @@ def compare(spec, wood, mech, land, garden, pad, roads):
                 - (0 if key == "contour" else pad["area_m2"] / 10000)
                 for k, v in route["clearing_ha"].items()
             }
+            areas["working"] = forest_ha(spec, areas["working"])
             prod = production(case, wood, mech, areas["working"])
             bench = prod["scenarios"][case["provisioning"]["trade"]["production"]]
             entry = dict(

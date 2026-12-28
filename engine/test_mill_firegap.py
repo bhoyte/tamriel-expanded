@@ -1,10 +1,10 @@
-"""Tests for the mill's river and the heat between buildings."""
+"""Tests for the heat between buildings and the road to Helgen."""
 
 import unittest
 
 import numpy as np
 
-from engine import firegap, helgen, mill
+from engine import firegap, helgen
 
 
 def wall(x, facing, wide=6.0, high=3.0, n=30):
@@ -41,29 +41,6 @@ class Heat(unittest.TestCase):
         near, away = (firegap.heat(wall(0, 1.0), wall(d, -1.0), 84, SPOT)["front"] for d in (5, 10))
         self.assertGreater(near, 2 * away)
         self.assertEqual(max(firegap.heat(wall(0, 1.0), wall(5, 1.0), 84, SPOT).values()), 0)
-
-
-GAP = dict(wide_m=1.6, sill_m=-1.1)
-MILL = dict(gap=GAP, boulders=dict(carry=1.35), speed_kept=0.9)
-
-
-class Mill(unittest.TestCase):
-    def test_the_level_it_finds_passes_the_whole_flow(self):
-        flow, below = np.array([3.0, 24.0, 140.0]), np.array([-0.2, 0.0, 0.7])
-        head = mill.held_back(flow, below, 0.2, 85, MILL)
-        out = mill.over(head, below, 0.2, 85, 1.35) + mill.through(head, below, GAP, 0.9)[1]
-        np.testing.assert_allclose(out, flow, rtol=1e-6)
-        self.assertTrue((head > below).all())
-
-    def test_a_drowned_ledge_passes_less_and_level_water_gives_no_speed(self):
-        free, held = (mill.over(np.array([1.0]), np.array([b]), 0.0, 10, 1.35)[0] for b in (-1.0, 0.9))
-        self.assertGreater(free, 1.5 * held)
-        self.assertEqual(mill.through(np.array([0.5]), np.array([0.5]), GAP, 0.9)[1][0], 0)
-
-    def test_power_goes_with_the_cube_of_speed(self):
-        w = dict(rim_low_m=-0.9, across_m=6.11, wide_m=1.48, capture=0.25)
-        slow, fast = (mill.power(np.array([v]), np.zeros(1), w)[0][0] for v in (1.2, 2.4))
-        self.assertAlmostEqual(fast / slow, 8)
 
 
 class HelgenRoad(unittest.TestCase):

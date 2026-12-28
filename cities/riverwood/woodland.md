@@ -1,6 +1,6 @@
 # Can Riverwood sell lumber?
 
-> **Being replaced, 28 December 2026.** The forest is now matched to a real valley: about 355 m³ a year for the village ([forest.md](forest.md)). The figures below still use the older 311 m³ and Swedish growth, until the sheets are redrawn.
+> **Replaced on 28 December 2026.** The forest is now matched to a real valley: about 259 m³ a year for the village ([forest.md](forest.md)). The figures below are the older study, on 311 m³ and Swedish growth. They stay for the method.
 
 > **Changed on 27 December 2026.** The village no longer needs the 603 m mill channel. Its yearly wood allowance now renews the walkways and keeps the wheel and its gap. The totals stay the same. Frost stops the saw for only about 6 days in an ordinary winter, so logs limit it, not water.
 

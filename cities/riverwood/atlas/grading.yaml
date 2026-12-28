@@ -26,9 +26,13 @@ sunk: {ST-cellar: 0.4}               # Floor below the ground at the door
 pads:                                # Cut and filled to one even slope no steeper than this
   WK-stables: 2
   YD-pack-apron: 3
+  FW-Sven: 3                          # A small shelf for the wood rack
 earth: {cut_run: 1.0, fill_run: 1.5} # Metres along for each metre up, as in the rough study's roads
 
-path_t5: {at_m: [719.6, -1462.8], strip: KC-3, reach_m: 9, now_m: 3.3, wider_m: 1.5}
+ease:                                # Stretches of cart road smoothed so a loaded cart can climb them
+  - {strip: KC-2, at_m: [753.4, -1480.0], reach_m: 22, steepest_pct: 10}   # A hump behind the Inn
+  - {strip: KC-2, at_m: [779.6, -1415.4], reach_m: 22, steepest_pct: 10}   # By the north gate
+path_t5: {at_m: [672.0, -1388.6], strip: KC-3, reach_m: 9, now_m: 1.3, wider_m: 1.5}   # The bucket path on the island
 horse_ramp:
   box: YD-horse-bank
   keep_off: KC-3                     # The way people carry drinking water
@@ -39,7 +43,7 @@ horse_ramp:
   reach_m: 18
   path_gap_m: 3.0                    # Centre to centre. Half the ramp and half a footpath
   fill_most_m: 1.0                   # A built-up stone edge on the low side, behind the rail
-log_roll: {at_m: [593.6, -1527.5], yard_m: [640.3, -1528.8], back_m: 12, on_m: 8, wide_m: 5, least_pct: 15, look_box_m: [560, 660, -1560, -1490]}   # Logs are 4 to 5 m long
+log_roll: {at_m: [623.0, -1516.0], yard_m: [628, -1524], back_m: 12, on_m: 8, wide_m: 5, least_pct: 15, look_box_m: [560, 660, -1560, -1490]}   # Logs are 4 to 5 m long
 
 keep_study: [bridge_village, bridge_far]     # S3 to S5 all use the bridge with its ramps
 drop_study: [south, street, east]
@@ -49,10 +53,9 @@ ditch: {wide_m: 0.45, deep_m: 0.25, speed_m_s: 0.7, blocked: 0.5}
 stream_m2: 1500
 ditch_joins_m2: 8000
 dirty: [YD-manure, WK-privies, WK-privies-south, WK-stables, "Alvor's house and forge"]   # Where does their rain end up?
-keep_clean_m:                        # From S3 and S4
+keep_clean_m:                        # From S3 and S4. The foot of the horse ramp is added from the ramp itself
   upstream water spot: [580.3, -1527.5]
-  horse ramp foot: [708.5, -1445.0]
-  horse trough: [746.9, -1543.5]
+  horse trough: [726.6, -1517.7]
 channel:                             # Open, stone sides and bed. Heads are where hillside water reaches the village
   heads:
     - {name: Stables channel, at_m: [822, -1462], to: north}   # Its own way out. Joined to the main one it only ran alongside it
@@ -76,13 +79,13 @@ channel:                             # Open, stone sides and bed. Heads are wher
   waste: [WK-privies, WK-privies-south, YD-manure]
   also_off: [YD-gardens, YD-gardens-back, YD-firewood, YD-horse-bank, YD-log-bank, YD-manure]
 hollow: {deep_m: 0.15, area_m2: 15, near_m: 30, matters_m3: 5}   # Smaller dips are left alone
-river:                              # The game's wheel hangs in the water. Enlarging the land left it 2.5 m from the river, so we move the bank back at the mill's corner
+river:                              # The game's wheel hangs in the water. Enlarging the land left it short of the river, so we move the bank back at the mill's corner
   wheel_m: [636.33, -1457.8]
   along: [0.7101, 0.7042]          # The way the water runs past the wheel
   bank: {before_m: 6, after_m: 13, inside_m: 1.2, bed_m: -1.4, side_run: 0.6, end_run: 1.5}   # Inside: from the wheel's middle to the mill's stone pier
-  bed_times_game: 1                # Depth, times the game's. The land is 2.75 times bigger, but real rivers this wide are about a metre deep (RW-HIST-109)
-  raise_m: 0.5                     # Water held back above the rock ledges at average flow
+  bed_times_game: 0.5              # Depth, times the game's. Real rivers this size are about 0.6 m deep (RW-HIST-119, 120)
+  raise_m: 0.5                     # Water held back above the two weirs at average flow
   above_m: [600, -1512]            # A point in the water above them
-  far_ledge_m: [[573, -1453], [578, -1365]]   # Slanted across the far arm. A long ledge lets floods over without rising into homes
+  far_ledge_m: [[567.3, -1448.3], [548.0, -1425.3]]   # The low weir, straight across the far arm near the island's head
 trench: {wide_m: 0.8, side_run: 0.5}
 dig_m3_day: 3                                # Trial for one person, loosened, lifted and barrowed a short way

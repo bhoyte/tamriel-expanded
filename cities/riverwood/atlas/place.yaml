@@ -1,0 +1,65 @@
+# Where homes, stores, yards and racks go. engine/place.py reads it and writes the spots into draft/S4.yaml.
+# Each thing goes to the nearest good spot to where it wants to be. Order matters: the first in the list gets the first pick.
+strips: {KC-1: [R10, village], KC-2: [R8, all], KC-3: [R7, all], KC-4: [R12, all], KC-5: [R10, outside], KC-6: [R15, village]}   # Kept-clear ways follow these routes on S3
+homes_face: [KC-1, KC-2, KC-6]      # A new home stands along one of these
+smooth_m: 3                          # Evens out the zigzags of the survey grid
+gate_x_m: 657                        # The village begins here on the south road
+box_m: [580, 850, -1640, -1380]
+search_m: 45                         # How far a thing may stand from where it wants to be
+rack_reach_m: 6                      # A wood rack this close to its home
+gap_m: {home: 8, store: 4, yard: 1, rack: 0.4}
+to_inn_m: 11                         # From a home. The Inn's fire is the biggest
+door_clear_m: 2.5                    # Free ground in front of every door
+dry_m: {home: 3, store: 3, yard: 2, rack: 2}   # River rise it must stay dry at. The worst flood we plan for stands 2.2 m up in the village
+clean_m: 25                          # Privies and dung keep this far from the river
+smell_m: 9                           # And from homes
+things:                              # want: beside a building, or a place on the plan. turn: along the street or free
+  - {id: NH-2, kind: home, want: [742, -1492], street: true}
+  - {id: NH-1, kind: home, want: [700, -1524], street: true}
+  - {id: NH-4, kind: home, want: [676, -1537], street: true}
+  - {id: NH-3, kind: home, want: [766, -1494], street: true}
+  - {id: YD-pack-apron, kind: yard, want: [702, -1497]}
+  - {id: YD-log-bank, kind: yard, want: [640, -1532]}
+  - {id: WK-stables, kind: store, want: [775, -1470]}
+  - {id: ST-cellar, kind: store, want: [724, -1503]}
+  - {id: ST-granary, kind: store, want: [724, -1508]}
+  - {id: ST-grain-reserve, kind: store, want: [748, -1498]}
+  - {id: ST-hay-barn, kind: store, want: [782, -1484]}
+  - {id: ST-charcoal, kind: store, want: [700, -1505]}
+  - {id: YD-gardens, kind: yard, want: [782, -1500]}
+  - {id: YD-gardens-back, kind: yard, want: [728, -1560]}
+  - {id: YD-firewood, kind: yard, want: [735, -1512]}
+  - {id: WK-privies, kind: store, want: [765, -1510], smells: true}
+  - {id: WK-privies-south, kind: store, want: [712, -1534], smells: true}
+  - {id: YD-manure, kind: yard, want: [782, -1512], smells: true}
+  - {id: FW-Inn, kind: rack, beside: Sleeping Giant Inn}
+  - {id: FW-Trader, kind: rack, beside: Riverwood Trader}
+  - {id: FW-Alvor, kind: rack, beside: Alvor's house and forge}
+  - {id: FW-Gerdur, kind: rack, beside: Gerdur's house}
+  - {id: FW-Sven, kind: rack, beside: Sven's house}
+  - {id: FW-Faendal, kind: rack, beside: Faendal's house}
+  - {id: FW-NH1, kind: rack, beside: NH-1}
+  - {id: FW-NH2, kind: rack, beside: NH-2}
+  - {id: FW-NH3, kind: rack, beside: NH-3}
+  - {id: FW-NH4, kind: rack, beside: NH-4}
+fixed: [ST-boards]                   # On the island by the mill
+horse_bank: {id: YD-horse-bank, route: R19}   # Where the way from the Inn meets the river
+pens:                                # Fenced ground that only S5 draws
+  - {id: FN-cow-paddock, kind: yard, size_m: [14, 10], want: [770, -1535]}
+  - {id: FN-stable-corral, kind: yard, size_m: [8, 5], want: [785, -1454]}   # Clear of the barrow way from the stables
+fences:                              # What each S5 line follows. out_m: metres outside the shape
+  FN-garden-ne: {round: YD-gardens, gate_m: 1.2}
+  FN-garden-back: {round: YD-gardens-back, gate_m: 1.5}
+  FN-cow-paddock: {round: FN-cow-paddock, gate_m: 2}
+  FN-stable-corral: {round: FN-stable-corral, gate_m: 3}
+  FN-manure-screen: {round: YD-manure, out_m: 0.8, gate_m: 2}
+  FN-privy-east: {behind: WK-privies, out_m: 1}
+  FN-privy-south: {behind: WK-privies-south, out_m: 1}
+  FN-horse-bank: {side: YD-horse-bank}
+gates:                               # Each stands square across its way, this wide with its posts
+  GT-south: {strip: KC-1, near: [657, -1517]}
+  BR-south-cart: {strip: KC-1, near: [662, -1512]}
+  GT-north: {strip: KC-2, near: [779, -1412]}
+  BR-north-cart: {strip: KC-2, near: [784, -1404]}
+  GT-east: {at_m: [772, -1522], turn_deg: 60}
+gate_wide_m: 7

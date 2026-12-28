@@ -145,6 +145,17 @@ def make_pad(p, corners, most_pct, earth):
     return dict(p.moved(before), slope_pct=round(pct, 1), level_m=[round(float(level(c)), 2) for c in np.array(corners, float)])
 
 
+def ease_road(p, line, cfg, half, roads_spec):
+    """Shave the bumps and fill the dips on one stretch of road, so a loaded cart never meets anything steeper."""
+    before, pts = p.z.copy(), mv.even(np.array(line, float))
+    pts = pts[np.linalg.norm(pts - cfg["at_m"], axis=1) <= cfg["reach_m"]]
+    z, run = p.at(pts), mv.chain(pts)
+    slack = cfg["steepest_pct"] / 100 * abs(run[:, None] - run)
+    level = ((z + slack).min(1) + (z - slack).max(1)) / 2  # Halfway between cutting everything and filling everything
+    p.z = np.where(p.wet, p.z, roads.carve(p.z, p.xy[..., 0], p.xy[..., 1], [dict(xy=pts, z=level)], half, roads_spec))
+    return dict(p.moved(before), strip=cfg["strip"], at_m=cfg["at_m"], length_m=round(float(run[-1])))
+
+
 def line_frame(p, line):
     """Distance along a line and to its left, for every cell. Far cells get infinity."""
     pts = mv.even(np.array(line, float), 0.25)
@@ -559,7 +570,13 @@ def move_bank(p, cfg):
     line = [c + across * 1.0]  # From the gap to the village bank
     while p.at(line[-1]) < cfg["raise_m"] + 0.1 and len(line) < 160:
         line.append(line[-1] + across * 0.5)
-    return dict(cfg, mill_ledge_m=[line[0].round(1).tolist(), line[-1].round(1).tolist()], new_water_m2=round(float(now_wet.sum() * p.step**2)), lowered_m3=round(float(moved.sum() * p.step**2)), most_m=round(float(moved.max()), 1), bank_moves_m=round(float(np.hypot(*(p.xy[p.wet & ~now_wet] - c).T).min()), 1))
+    far = np.array(cfg["far_ledge_m"], float)  # Tie the low weir into both banks
+    for k, step in ((0, far[0] - far[1]), (1, far[1] - far[0])):
+        for _ in range(60):
+            if p.at(far[k]) >= cfg["raise_m"] + 0.1:
+                break
+            far[k] += step / np.hypot(*step) * 0.5
+    return dict(cfg, far_ledge_m=far.round(1).tolist(), mill_ledge_m=[line[0].round(1).tolist(), line[-1].round(1).tolist()], new_water_m2=round(float(now_wet.sum() * p.step**2)), lowered_m3=round(float(moved.sum() * p.step**2)), most_m=round(float(moved.max()), 1), bank_moves_m=round(float(np.hypot(*(p.xy[p.wet & ~now_wet] - c).T).min()), 1))
 
 
 def raise_bed(z, wet, times):
@@ -594,6 +611,7 @@ def run(city):
     end = np.array(study["bridge_village"][-1])
     bridge |= dict(ends_at_m=end[:2].round(1).tolist(), end_level_m=round(float(end[2]), 2), ground_there_m=round(float(p.at(end[:2], old=True)), 2))
 
+    eased = [ease_road(p, next(k for k in strips if k["id"] == e["strip"])["path_m"], e, helgen["wide_m"] / 2 + helgen["verge_m"], spec["roads"]) for e in cfg["ease"]]
     pads = {n: make_pad(p, by[n]["footprint_m"], pct, earth) for n, pct in cfg["pads"].items()}
     ramp = cfg["horse_ramp"]
     path = next(k for k in strips if k["id"] == ramp["keep_off"])["path_m"]
@@ -640,10 +658,10 @@ def run(city):
     for o in drains:  # A branch that meets the channel at the water's edge never shows in the channel's own count.
         o["branches"] = [b["name"] for b in drains if b["joins"] == o["name"]]
     unplanned, rain = rain, with_it
-    dirty, clean = [], {n: np.array(q, float) for n, q in cfg["keep_clean_m"].items()}
+    dirty, clean = [], {n: np.array(q, float) for n, q in cfg["keep_clean_m"].items()} | {"horse ramp foot": np.array(horse["foot_m"], float)}
     for n in cfg["dirty"]:
         way, river = rain.ends(by[n]["footprint_m"])
-        dirty.append(dict(id=n, ends_at_m=way[-1].round(1).tolist(), into_river=river, length_m=round(float(mv.chain(way)[-1])), line_m=np.vstack([way[::4], way[-1:]]).round(1).tolist(), nearest_m={c: round(float(np.linalg.norm(way - q, axis=1).min()), 1) for c, q in clean.items()}))
+        dirty.append(dict(id=n, ends_at_m=way[-1].round(1).tolist(), into_river=river, length_m=round(float(mv.chain(way)[-1])), line_m=np.vstack([way[::4], way[-1:]]).round(1).tolist(), nearest_m={c: round(float(np.linalg.norm(way - q, axis=1).min()), 1) for c, q in clean.items()}, outfall_m={c: round(float(np.linalg.norm(way[-1] - q)), 1) for c, q in clean.items()}))
     streams = rain.streams(cfg["stream_m2"])
     crossings = []
     for k in strips:
@@ -675,11 +693,11 @@ def run(city):
     drawn_deep = -float(p.z[was_wet].mean())
     p.z = raise_bed(p.z, was_wet, cfg["river"]["bed_times_game"] / spec["enlargement"]["linear_scale_multiplier"])  # Our own stretching undone, so nobody dug it
     stream |= dict(depth_m=round(-float(p.z[was_wet].mean()), 2), deepest_m=round(-float(p.z[was_wet].min()), 1), stretched_depth_m=round(drawn_deep, 2))
-    dug = {k: round(sum(r.get(k, 0) for r in levels) + horse[k] + t5[k], 1) for k in ("cut_m3", "fill_m3")}
+    dug = {k: round(sum(r.get(k, 0) for r in levels) + horse[k] + t5[k] + sum(e[k] for e in eased), 1) for k in ("cut_m3", "fill_m3")}
     move = max(dug.values())
     result = dict(
         note="Design trials on the game's survey ground. No soil, bedrock or loose stone is known. Rain is a trial, not Riverwood's climate.",
-        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, log_roll=logs, pads=pads, river=stream,
+        levels=levels, street_surface=hidden, bridge_ramps=bridge, horse_ramp=horse, path_t5=t5, eased=eased, log_roll=logs, pads=pads, river=stream,
         undone=dropped, ways=[dict(id=k["id"], **grades(p, k["path_m"], deck=deck)) for k in strips],
         rain=dict(dirty_water=dirty, ditch_carries_litres_s=round(carries, 1), ditch_serves_m2=round(serves), drains=drains, before_channel=[dict(area_m2=k["area_m2"], line_m=k["line_m"]) for k in unplanned.streams(cfg["ditch_joins_m2"])], streams=streams, crossings=crossings, hollows=hollows, hollows_before=len(old_hollows), litres_s_per_1000_m2=flow(1000)),
         totals=dict(dug, stone_m3=round(sum(r.get("stone_m3", 0) for r in levels), 1), person_days=round(move / cfg["dig_m3_day"]), channels_m3=sum(o["dig_m3"] for o in drains), channels_person_days=round(sum(o["dig_m3"] for o in drains) / cfg["dig_m3_day"]), without="The bridge ramps, garden soil, privy pits, ditches, outlets from hollows, channel stone and the stone itself"),

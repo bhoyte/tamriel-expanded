@@ -1,6 +1,6 @@
 """Which village sizes pay their way? Every mix of new trades, in ordinary years and bad ones.
 
-python -m engine.sizes riverwood        About three minutes. Writes atlas/data/sizes.json (local only)
+python -m engine.sizes riverwood        About a minute. Writes atlas/data/sizes.json (local only)
 
 Nobody is building: this is settled life, on the same budget as engine.growth. The forest is the one measured at Lowman (atlas/next.yaml and
 forest.md), and a quarter less or more to see how much it matters.
@@ -9,6 +9,7 @@ forest.md), and a quarter less or more to see how much it matters.
 import itertools
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
 
 from engine import atlas
@@ -38,6 +39,10 @@ def chain(mix, caps):
     return down
 
 
+def price(job):
+    return books(*job)
+
+
 def run(city):
     out, src = atlas.paths(city)
     c, goods = load_yaml(src / "growth.yaml"), load_yaml(src / "goods.yaml")
@@ -47,10 +52,13 @@ def run(city):
     mends = {j["name"]: j["additional_m3"] for j in goods["upkeep"]["jobs"]}
     saw = sum(mends[n] for n in c["sawn_repairs"])
     caps, priced = c["roles"][-1], {}
-    for mix in sorted(every_mix(caps), key=sum):
-        if mix not in priced:
-            rows = chain(mix, caps)
-            for m, r in zip(rows, books(city, dict(deepcopy(c), roles=rows), spec)):
+    todo, chains = sorted(every_mix(caps), key=sum), []
+    while todo:  # The fewest chains that between them pass through every mix
+        chains.append(chain(todo[0], caps))
+        todo = [m for m in todo if list(m) not in chains[-1]]
+    with ProcessPoolExecutor(4) as pool:
+        for rows, got in zip(chains, pool.map(price, [(city, dict(deepcopy(c), roles=rows), spec) for rows in chains])):
+            for m, r in zip(rows, got):
                 priced.setdefault(tuple(m), r)
     full = max(r["homes"] for r in priced.values())
 

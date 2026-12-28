@@ -24,7 +24,7 @@ value_hierarchy:
 surfaces:
   - id: fieldstone_plinth
     name: Fieldstone plinths & kerbs
-    where: 12 stone-base buildings, entry steps, spark kerb, bridge & cellar walls
+    where: Every stone base, entry steps, spark kerb, bridge & cellar walls
     new_hex: "#7f827c"
     weathered_hex: "#5f635c"
     wet_hex: "#3d423c"
@@ -36,7 +36,7 @@ surfaces:
 
   - id: tarred_plank
     name: Upright dark planks (tarred / weathered pine)
-    where: Known homes, new homes (NH-1..NH-6), privy screens & gate frames
+    where: Known homes, new homes (NH-1..NH-4), privy screens & gate frames
     new_hex: "#4b3827"
     weathered_hex: "#322820"
     wet_hex: "#1f1914"
@@ -48,7 +48,7 @@ surfaces:
 
   - id: horizontal_log
     name: Horizontal weathered logs (heavy posts & lower courses)
-    where: Lower courses on NH-2/NH-5, corner posts, sawmill frame & stables
+    where: Lower courses on NH-2/NH-4, corner posts, sawmill frame & stables
     new_hex: "#6a4f34"
     weathered_hex: "#483b2e"
     wet_hex: "#2d251d"
@@ -72,7 +72,7 @@ surfaces:
 
   - id: pine_shingle
     name: Split-pine wood shingles (new homes & work roofs)
-    where: Alvor's, Sawmill, NH-1..NH-6, 3 plain gate caps & outbuildings
+    where: Alvor's, Sawmill, NH-1..NH-4, 3 plain gate caps & outbuildings
     new_hex: "#73583b"
     weathered_hex: "#4b433b"
     wet_hex: "#2e2a26"
@@ -84,7 +84,7 @@ surfaces:
 
   - id: lime_plaster
     name: Lime plaster & soot-washed hearth soffit
-    where: Underside above Alvor's open forge hearth (RW-REC-041), interior patches, and four fire-shielded exterior walls (WK-stables front, NH-4 front, NH-2 back, ST-granary front)
+    where: Underside above Alvor's open forge hearth (RW-REC-041), interior patches, and the outside walls that S4 finds too close to a neighbour
     new_hex: "#cdc6b6"
     weathered_hex: "#9c9384"
     wet_hex: "#746d60"
@@ -178,9 +178,9 @@ surfaces:
     plants: []
     origin: ours
 
-  - id: ledge_rock
-    name: River ledge & white water
-    where: The low rock ledge across both arms at the mill
+  - id: weir
+    name: Weir & white water
+    where: Two low weirs of timber boxes filled with river stone, one across each arm
     new_hex: "#6d706b"
     weathered_hex: "#4a4f4b"
     wet_hex: "#2a302e"
@@ -319,4 +319,4 @@ seasons:
   - season: Deep winter (Dec – Mar · Shot S07)
     light: Very low pale blue-gold sun (0–2 h on village floor, 85 dark days behind back bench), cool blue sky shadows vs warm orange lantern/window glow.
     snow_and_water: Heavy snow pillows on roofs/pines, swept narrow footpaths, stacked cleared snow banks along edges, thin ice on the stillest river margins, open water everywhere else.
-    village_cues: Smoke rising across all 12 occupied homes, ST-boards drawn down, firewood stacks lowered, lanterns glowing along Inn porch & bridge neck.
+    village_cues: Smoke rising across all ten homes, ST-boards drawn down, firewood stacks lowered, lanterns glowing along Inn porch & bridge neck.

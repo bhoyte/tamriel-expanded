@@ -27,8 +27,8 @@ class OptionsTests(unittest.TestCase):
 
     def test_main_range_has_its_own_labour_and_contracts(self):
         trials = opt.study_cases(self.spec)
-        self.assertEqual(list(trials), ["44", "54", "34", "74"])
-        for pop, homes in [("44", 12), ("54", 14)]:
+        self.assertEqual(list(trials), ["34", "44", "54", "74"])
+        for pop, homes in [("34", 10), ("44", 12)]:
             case, workers = trials[pop]
             self.assertEqual(case["enlargement"]["target_households"], homes)
             trade = case["provisioning"]["trade"]
@@ -48,7 +48,7 @@ class OptionsTests(unittest.TestCase):
             saw=opt.woodland.saw(self.spec["woodland"]["saw"]),
         )
         mech = {"races": {"north": {"length_m": 603.153}}}
-        for pop in ("44", "54"):
+        for pop in ("34", "44"):
             spec, workers = opt.study_cases(self.spec)[pop]
             prod = opt.production(spec, wood, mech, 85.5)
             b = prod["scenarios"]["local"]

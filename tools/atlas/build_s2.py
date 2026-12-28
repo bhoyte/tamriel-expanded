@@ -36,7 +36,7 @@ NEW_ROLE_META = {
         "item_id": "S2-new-woodland",
         "title": "Woodland & Hauling",
         "work": "Winter felling, skidding, splitting, charcoal kilns & outside forestry",
-        "needs": "Edge access to 85.44 ha woods, covered fuel racks, kiln track away from the street",
+        "needs": "Edge access to the woods, covered fuel racks, kiln track away from the street",
     },
     "mill_yard_and_carpentry": {
         "item_id": "S2-new-millyard",
@@ -229,7 +229,7 @@ def build() -> None:
     s2_meta = next(s for s in base["sheets_yaml"]["sheets"] if s["id"] == "S2")
 
     stages = {k: enrich_stage(v) for k, v in people_raw["stages"].items()}
-    s44, s54 = stages["44"], stages["54"]
+    s44 = stages[people_raw["now"]]
     used_claims = collect_used_claims(s2_yaml["items"], base["claims_map"], base["old_claims"])
 
     # Only keep the 6 known home footprints + sawmill/waterwheel/hearth/bridge anchors
@@ -274,8 +274,7 @@ def build() -> None:
             "q": s2_meta["must_answer"][2],
             "status": "partial",
             "answer": (
-                "S1 sun & flood results govern siting: Sawmill (3.7 h, 0 dark d, 1.7 m flood margin) and Alvor's (1.9 m) sit inside +2 m flood; "
-                "Trader's dark shadow (25 dark d) aids cold storage; Gerdur (83 d) and Faendal (79 d) sit coldest. "
+                "Sun, floods and fire decide who lives where. The sawmill has the sun and takes the wet. The back of the bench is dry and dark. "
                 f"Stores and yards need about {s44['room_m2']['total']} m² in all (trial sizes). Keep 11 m clear around the forge hearth."
             ),
             "items": ["S2-work-sawmill", "S2-water-carrying", "S2-room-needed", "S2-forge-clear", "S2-winter-spoilage"],
@@ -420,8 +419,8 @@ __SHARED_CSS__
   </div>
   <div class="hcontrols">
     <div class="seg" id="stageSeg" title="Switch population trial stage">
-      <button data-st="44" class="active">44 people &middot; 12 homes</button>
-      <button data-st="54">54 people &middot; 14 homes</button>
+      <button data-st="34" class="active">34 people &middot; 10 homes</button>
+      <button data-st="44">44 people &middot; too many</button>
     </div>
     <button class="vpbtn" data-vp="village">Village Bench</button>
     <button class="vpbtn" data-vp="mill">Mill &amp; Forge</button>
@@ -449,7 +448,7 @@ __SHARED_CSS__
   <div class="center">
     <div class="mapwrap" id="mapWrap">
       <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="map-note-pill"><b>6 known homes mapped</b> &middot; New households (6 at 44 people, 8 at 54) are <b>cards only</b> — Sheet S4 places them.</div>
+      <div class="map-note-pill"><b>6 known homes mapped</b> &middot; The four new households are <b>cards only</b> here. Sheet S4 places them.</div>
       <div class="compass"><span>&uarr;</span><span>N</span></div>
       <div class="hud-bl">
         <div><div class="scale-bar" id="scaleBar"></div><div id="scaleLabel" style="margin-top:2px;color:#cfdce8">50 m</div></div>
@@ -520,7 +519,7 @@ const D = __PAYLOAD__;
 const W = D.window;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('mapSvg');
-let curStage = '44';
+let curStage = '34';
 let curFilter = 'all', selItemId = null;
 
 function el(tag, attrs = {}, parent = null) {
@@ -807,7 +806,7 @@ function renderYear() {
   document.getElementById('yearFindings').innerHTML = `
     <div class="find-card"><b>Grinding is ~${st.grind_vs_mill_ratio}&times; sawing</b><br/>Hand-grinding takes <b>${st.annual_tasks.grinding.toFixed(0)} d/yr</b> vs <b>${st.annual_tasks.mill.toFixed(0)} d/yr</b> sawing. The mill is the landmark, not the main daily chore.</div>
     <div class="find-card coral"><b>The village needs little sawing</b><br/>Local orders take just <b>${st.saw_shifts_total.toFixed(0)} half-day shifts</b> (${st.year.wood_m3.sawlogs} logs) in ${st.saw_window}. The mill can cut far more, and soldiers now buy the rest.</div>
-    <div class="find-card cyan"><b>Almost zero slack</b><br/><b>${st.days_local_total.toFixed(0)} d</b> local + <b>${st.days_outside_total.toFixed(0)} d</b> paid outside fills all <b>${st.days_available_total.toFixed(0)} d</b> available. Every spare day is sold outside. <i>(Later updated in S9 to 1,648 paid outside days after 20 days moved home for new garden fence and cow-hay upkeep.)</i></div>`;
+    <div class="find-card cyan"><b>Almost zero slack</b><br/><b>${st.days_local_total.toFixed(0)} d</b> local + <b>${st.days_outside_total.toFixed(0)} d</b> paid outside fills all <b>${st.days_available_total.toFixed(0)} d</b> available. Every spare day is sold outside.</div>`;
 }
 
 function renderHomes() {
@@ -1088,9 +1087,9 @@ window.addEventListener('resize', applyView);
 
 // Boot (supports ?stage=54&btab=homes&sun=1&flood=1&vp=mill&item=S2-...)
 const qp = new URLSearchParams(location.search);
-if (qp.get('stage') === '54') {
-  curStage = '54';
-  document.querySelectorAll('#stageSeg button').forEach(x => x.classList.toggle('active', x.dataset.st === '54'));
+if (qp.get('stage') === '44') {
+  curStage = '44';
+  document.querySelectorAll('#stageSeg button').forEach(x => x.classList.toggle('active', x.dataset.st === '44'));
 }
 renderLayerControls();
 buildMap();

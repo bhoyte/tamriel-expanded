@@ -130,7 +130,7 @@ def faults(sc, plan, road):
     for name, faces in roofs.items():
         for k in sorted({k for q in faces for k in np.flatnonzero(Shape(q[:, :2]).contains_points(stems)) if q[:, 2].min() < sc.trees[k]["z"] + sc.trees[k]["height_m"]}):
             add("tree", name, stems[k], sc.trees[k]["height_m"], f"A {sc.trees[k]['kind']} grows through the roof")
-    solid = walls(sc, {f["owner"] for f in sc.faces if f["owner"]} - {"Stone bridge", "Bridge ramps", "Walkway", "Rock ledge", "Waterwheel"})
+    solid = walls(sc, {f["owner"] for f in sc.faces if f["owner"]} - {"Stone bridge", "Bridge ramps", "Walkway", "Weir", "Waterwheel"})
     lines = [(f"{w['start']} to {w['end']}", w["start"], w["end"], np.array(w["line_m"], float)[:, :2]) for w in sc.walks]
     lines.append(("Helgen cart road", "", "", road[:, :2]))
     seen = {}

@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import yaml
 
-from common import (  # noqa: E402
+from common import (card_answers,   # noqa: E402
     ATLAS_DIR,
     DATA_DIR,
     SHEETS_DIR,
@@ -67,46 +67,26 @@ def build() -> None:
         {
             "q": s7_meta["must_answer"][0],
             "status": "design",
-            "answer": (
-                "Five known homes keep sagging 42–45° thatch; Alvor's and the Sawmill wear wood shingles (Alvor's changed for fire safety with plastered hearth soffit). "
-                "The Trader keeps two stacked front doors and no rear door. All seven need custom 42–45° gables rather than stretching kit parts."
-            ),
             "items": ["S7-Sleeping-Giant-Inn", "S7-Riverwood-Trader", "S7-Alvors-Forge", "S7-Sawmill"],
         },
         {
             "q": s7_meta["must_answer"][1],
             "status": "design",
-            "answer": (
-                "All six borrow Sven's 12.6 × 9.3 m 6-bay carpentry for economy, yet wear steeper 48–50° split-pine shingles that fit the tall kit gable. "
-                "Each varies in wall finish (upright planks vs lower logs), porch placement, window shutters, S6 plinth height (0.20–1.23 m), and trade props (sawhorse, linen line, herbs, saddle rack, cant-hooks, ash baskets)."
-            ),
-            "items": ["S7-NH-1", "S7-NH-2", "S7-NH-3", "S7-NH-4", "S7-NH-5", "S7-NH-6"],
+            "items": ["S7-NH-1", "S7-NH-2", "S7-NH-3", "S7-NH-4"],
         },
         {
             "q": s7_meta["must_answer"][2],
             "status": "measured",
-            "answer": (
-                f"We measured {total_parts} part boxes across 5 owned packs (2 m wall bays, 0.90 × 1.87 m doors, 35.6–35.7° and 49.4–49.5° gables, staddle piers). "
-                "Eight pieces must be made (no 3D yet): 42–45° gables/horns, split-pine shingle strips (the kit's tile is clay/slate, not pine), stone plinths, 3 plain 7 m gate frames, wattle fences, ST-cellar vault, horse trough, and plank crossings."
-            ),
             "items": ["S7-kit-inventory", "S7-blender-list", "S7-roof-overhang-wood"],
         },
         {
             "q": s7_meta["must_answer"][3],
             "status": "calculated",
-            "answer": (
-                f"Across {n_steps} street steps at 1.6 m eye height, river banks hide open water (max {riv_max}°, {riv_max_k}° known-only; zero 15° framed gaps). "
-                f"The Sawmill is ≥1/3 visible from {saw_seen}/{n_steps} steps ({saw_known} known-only; zero blocked by new homes), Trader {tr_seen}/{n_steps}, Alvor's {alv_seen}/{n_steps}, Sven's {sv_seen}/{n_steps}, Inn {inn_seen}/{n_steps}, Gerdur's {ger_seen}/{n_steps} (was {ger_known}). Faendal's is unmeasured."
-            ),
             "items": ["S7-street-views-r8", "S7-open-mesh-shapes-r6"],
         },
         {
             "q": s7_meta["must_answer"][4],
             "status": "design",
-            "answer": (
-                "Layout B's 35–52 m neighbour gaps are dressed with 1.5–3 m working threshold skirts (cobbles, firewood racks, chopping blocks, barrels, herbs), "
-                "low 1.2 m woven wattle garden fences, autumn vine maple beside dark pines, worn dirt paths, and painted trade signs — quiet enough that the seven landmarks lead the eye."
-            ),
             "items": ["S7-wide-gaps-r7", "S7-beauty-with-reason"],
         },
     ]
@@ -216,7 +196,7 @@ def build() -> None:
         "kit_gables": kit["gables"],
         "kit_fits": kit["fits"],
         "kit_parts": kit_parts,
-        "questions": q_list,
+        "questions": card_answers(q_list, s7_yaml["items"]),
         "claims": used_claims,
         "limits": [
             "Kit mesh curves and wear get their visual check in Stage 2 (starting with Sven's house).",

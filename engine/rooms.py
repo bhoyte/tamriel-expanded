@@ -70,7 +70,7 @@ def build(name, cfg):
     """One building with its base shape filled in, its additions merged and its furniture spread out."""
     raw = copy.deepcopy(cfg["buildings"][name])
     if raw.get("same_as"):
-        raw = copy.deepcopy(cfg["buildings"][raw["same_as"]])
+        raw = copy.deepcopy(cfg["buildings"][raw["same_as"]]) | {k: v for k, v in raw.items() if k != "same_as"} | ({} if raw.get("plaster") else {"plaster": []})
     if raw.get("base"):
         b = copy.deepcopy(cfg[raw["base"]])
         add = raw.pop("add", {})
@@ -545,7 +545,7 @@ def run(city):
         first = b["shells"][0]
         result.append(dict(id=name, known=bool(b.get("game")), size_m=b["size"], floor_m=floor, ridge_m=first["ridge"], wall_top_m=first["top"], cover=first["cover"], walls=first["walls"], people=b.get("people", 0), guests=b.get("guests", 0), work=b.get("work"), game=b.get("game"), ours=b.get("ours"), smoke=b.get("smoke"), logs_m3=wood(b, cfg["rules"]), **facts, **spot,
             plans=plans(b), section=section(b, spot), sides={s: side_view(b, spot, s) for s in ("front", "back", "left", "right")}, rooms=[dict(id=r["id"], name=r["name"], z=r["z"], m2=round(float(np.ptp(r["x"]) * np.ptp(r["y"])), 1), items=[dict(k=i["k"], note=i.get("note", "")) for i in r["items"]]) for r in b["rooms"]], problems=bad))
-    wrong["between buildings"] = facing(done, ("Sleeping Giant Inn", "NH-4"), 2.3)
+    wrong["between buildings"] = [f for pair in (("Sleeping Giant Inn", "NH-2"), ("Sven's house", "NH-1"), ("Faendal's house", "NH-1")) for f in facing(done, pair, 2.3)]
     missing = [n for n, r in rows.items() if r["kind"] != "yard" and n not in done]
     if missing:
         wrong["not drawn"] = missing

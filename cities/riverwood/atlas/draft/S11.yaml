@@ -8,7 +8,7 @@ title: Belief and custom
 status: checked
 note: >-
   Every entry is tagged plainly as game (from Skyrim's own village and lore), real practice (historic northern rural custom),
-  or ours (grounded staging chosen for a poor 44-person village).
+  or ours (grounded staging chosen for a poor village of 34).
   No grand stone temples, rich processions or jarl's courts exist here. Life shows only through what people leave behind.
 
 items:
@@ -42,7 +42,7 @@ items:
     at_m: [729.6, -1466.1]
     place_note: Open flat 29 m from burnable walls · 14 m across, 1.2 m fall, dry at +3 m, 4 m from path, close to water
     shows_no_people: Ring of blackened hearth stones in the turf, stacked split-log benches pulled back against the grass edge, flat trodden centre.
-    job: Open meeting flat large enough for all 44 villagers when the Sleeping Giant Inn's common room is packed — used for storm-watch decisions, harvest/fencing notices, and midsummer or thaw fires.
+    job: Open meeting flat large enough for all 34 villagers when the Sleeping Giant Inn's common room is packed — used for storm-watch decisions, harvest/fencing notices, and midsummer or thaw fires.
     why: The Inn seats travellers and regulars indoors, leaving no single roof large enough for the whole village at once. Keeping the bonfire ring 29 m from every burnable wall and close to the river cuts ember risk while costing zero timber.
     basis: design
     sources: [RW-REC-044]
@@ -63,7 +63,7 @@ items:
     name: Quiet vine maple bench overlooking the mill bend
     category: songs
     origin: ours
-    at_m: [688.0, -1512.0]
+    at_m: [671.0, -1490.5]
     place_note: West bank overlooking mill arm · 0% rock, floods at +4 m (bench is movable)
     shows_no_people: Rough split-log bench under autumn vine maple, whittled shavings in the grass, small clay cup left beside a post.
     job: Informal evening edge for quiet songs, whittling and watching the river ice break — away from the smoke of the forge and noise of the inn yard.
@@ -173,14 +173,14 @@ feasts:
     when: 1 Morning Star (deep winter)
     where: Sleeping Giant Inn + private home hearths
     origin: game
-    marks_left: Shuttered glowing windows across all 12 occupied homes, oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, trodden snow paths.
+    marks_left: Shuttered glowing windows across all ten homes, oil lanterns strung at the Inn door & bridge head, evergreen boughs over doorways, trodden snow paths.
     story: Date is Tamriel lore (RW-LORE-009); our poor-village keeping stays quiet and tight — fuel counts double, horses stay at the trough, and neighbours share warmth indoors around music and stories.
   - name: First Planting · 7 First Seed
     when: 7 First Seed (mill starts up this month)
     where: Village Moot Green & sawmill bank
     origin: game
     marks_left: Fresh pine boughs tied to the North Gate & mill post, damp ash ring of a morning warming fire, sharpened saw wedges stacked clean, chalked dispute marks wiped off the plank.
-    story: "Date is Tamriel lore (RW-LORE-009). On that day the mill board is first lifted for spring sawing (RW-REC-059), and — following lore tradition — neighbours settle their quarrels at the moot green."
+    story: "Date is Tamriel lore (RW-LORE-009). On that day the mill board is first lifted for spring sawing (RW-REC-065), and — following lore tradition — neighbours settle their quarrels at the moot green."
   - name: Mid Year · 16 Mid Year
     when: 16 Mid Year (longest light)
     where: Village Moot Green (river flat)

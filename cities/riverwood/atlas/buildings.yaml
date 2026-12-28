@@ -73,7 +73,7 @@ kinds:
   seat: {size: [1.1, 0.55, 0.45]}
   sled: {size: [2.4, 0.9, 0.4]}
 
-new_home:                      # The shape all six new homes share: Sven's, with a steeper shingled roof
+new_home:                      # The shape all four new homes share: Sven's, with a steeper shingled roof
   size: [12.6, 9.3]
   shells:
     - {id: body, x: [0.2, 12.4], y: [3.2, 9.2], ridge_dir: x, top: 3.5, ridge: 6.83, sag: 0.1, cover: shingle, walls: plank}
@@ -113,7 +113,7 @@ new_home:                      # The shape all six new homes share: Sven's, with
 
 # Stock S9 put in a building that can't hold it, and where it goes instead
 moves:
-  - {goods: crop-unplaced, from: ST-cellar, to: Earth clamps beside the three new gardens, why: "The cellar can't take 56 more crates and still leave a way in. Roots kept in straw under earth need no building, needs_a_source: true"}
+  - {goods: crop-unplaced, from: ST-cellar, to: Earth clamps beside the four new gardens, why: "The cellar can't take 56 more crates and still leave a way in. Roots kept in straw under earth need no building, needs_a_source: true"}
   - {goods: ladders, from: ST-boards, to: Riverwood Trader, why: "The board shed is on the island, across a 2 m walkway"}
 
 buildings:
@@ -492,6 +492,7 @@ buildings:
       - {wall: back, at: 7.0, w: 0.8, z: [1.0, 1.7], kind: window}
 
   NH-1:
+    plaster: [back]            # Clay and limewash, towards Sven's (RW-REC-050)
     base: new_home
     people: 5
     work: Hewing and forestry
@@ -503,7 +504,7 @@ buildings:
       loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 24}, {k: chest, at: [0.5, 6.0]}]
       loft_d: [{k: bed1, at: [10.2, 4.0], note: Age 16}, {k: bed1, at: [10.2, 7.6], note: Age 8}]
   NH-2:
-    plaster: [back]            # Clay and limewash, towards the Inn (RW-REC-050)
+    plaster: [left, front]            # Clay and limewash, towards the Inn and the grain reserve (RW-REC-050)
     base: new_home
     flip: true
     people: 5
@@ -517,6 +518,7 @@ buildings:
       sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 36 and 33}, {k: cot, at: [10.8, 8.2], note: Age 4}]
       loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 10}, {k: rack, at: [0.5, 5.4], note: Drying linen}]
   NH-3:
+    plaster: [back, front]            # Clay and limewash, towards the hay barn and the Inn (RW-REC-050)
     base: new_home
     people: 5
     work: Gardens and salting
@@ -531,19 +533,6 @@ buildings:
       loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 7}]
     stock: [{goods: querns, k: quern, each: 1, need: 2}]
   NH-4:
-    plaster: [front]            # Clay and limewash, towards the Inn (RW-REC-050)
-    base: new_home
-    flip: true
-    people: 5
-    work: The Inn's horses
-    trade: Harness room
-    walls: plank
-    add:
-      trade: [{k: workbench, at: [0.5, 3.6], turn: true, note: "Harness, kept out of the food room"}, {k: rack, at: [0.5, 8.5], n: [2, 1], note: Tack}]
-      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 46 and 43}, {k: cot, at: [10.8, 8.2], note: Age 6}]
-      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 22}]
-      loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 14}]
-  NH-5:
     base: new_home
     people: 5
     work: Winter felling
@@ -555,20 +544,6 @@ buildings:
       sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 49 and 45}]
       loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 27}, {k: bed1, at: [0.5, 4.2], note: Age 19}]
       loft_d: [{k: bed1, at: [10.2, 7.6], note: Age 12}]
-  NH-6:
-    base: new_home
-    flip: true
-    people: 5
-    work: Charcoal hauling
-    trade: Basket room
-    walls: tarred plank
-    steep: true
-    drop: [[front, 2.2]]
-    add:
-      trade: [{k: workbench, at: [0.5, 3.6], turn: true, note: Baskets and hampers}, {k: rack, at: [0.5, 8.5], note: Rakes and sieves. Coal coats stay outside under the eave}, {k: boxbed, at: [3.15, 6.3], turn: true, note: Age 53}]
-      sleep: [{k: bed2, at: [10.2, 3.5], note: Ages 37 and 35}, {k: cot, at: [10.8, 8.2], note: Age 5}]
-      loft_a: [{k: bed1, at: [0.5, 7.4], note: Age 17}]
-
   Sawmill:
     size: [8.8, 15.3]
     work: true
@@ -591,7 +566,6 @@ buildings:
     stock: [{goods: grease, k: workbench, each: 4}, {goods: pitch, k: workbench, each: 6}]
 
   ST-granary:
-    plaster: [front]            # Clay and limewash, towards the Trader (RW-REC-050)
     size: [5.0, 4.0]
     shells: [{id: body, x: [0, 5.0], y: [0, 4.0], ridge_dir: x, top: 2.6, ridge: 4.6, sag: 0, cover: shingle, walls: plank}]
     rooms:
@@ -599,6 +573,7 @@ buildings:
     openings: [{wall: front, at: 2.55, w: 0.9, z: [0, 1.8], kind: door}, {wall: left, at: 2.0, w: 0.4, z: [2.2, 2.6], kind: vent}, {wall: right, at: 2.0, w: 0.4, z: [2.2, 2.6], kind: vent}]
     stock: [{goods: buy-wheat, k: wheatstack, each: 200}]
   ST-grain-reserve:
+    plaster: [front]            # Clay and limewash, towards NH-2 (RW-REC-050)
     size: [4.5, 3.5]
     shells: [{id: body, x: [0, 4.5], y: [0, 3.5], ridge_dir: x, top: 2.5, ridge: 4.25, sag: 0, cover: shingle, walls: plank}]
     rooms:
@@ -645,6 +620,7 @@ buildings:
     openings: [{wall: front, at: 2.6, w: 4.8, z: [0, 2.2], kind: open}, {wall: back, at: 3.4, w: 6.4, z: [0, 2.2], kind: open}, {wall: front, at: 5.75, w: 1.0, z: [0, 2.0], kind: door}]
     stock: [{goods: horses, k: stall, each: 1}, {goods: buy-oats, k: oatchest, each: 700}, {goods: tack, k: rack, each: 2}]
   ST-hay-barn:
+    plaster: [left]            # Clay and limewash, towards NH-3 (RW-REC-050)
     size: [4.8, 7.5]
     shells: [{id: body, x: [0, 4.8], y: [0, 7.5], ridge_dir: y, top: 2.9, ridge: 5.55, sag: 0, cover: shingle, walls: plank}]
     rooms:
@@ -660,6 +636,7 @@ buildings:
     openings: [{wall: front, at: 3.2, w: 1.2, z: [0, 2.0], kind: open}, {wall: right, at: 1.75, w: 1.0, z: [0, 2.0], kind: door}]
     stock: [{goods: boards, k: boardpile, each: 175}, {goods: shingles, k: shinglepile, each: 45}, {goods: adzes, k: rack, each: 8}]
   ST-charcoal:
+    plaster: [front]            # Clay and limewash, towards Sven's (RW-REC-050)
     size: [3.8, 3.0]
     shells: [{id: body, x: [0, 3.8], y: [0, 3.0], ridge_dir: x, top: 2.3, ridge: 3.55, sag: 0, cover: shingle, walls: plank}]
     rooms:
@@ -679,4 +656,4 @@ buildings:
       - {wall: front, at: 2.25, w: 0.7, z: [0, 1.8], kind: door}
       - {wall: front, at: 3.7, w: 0.7, z: [0, 1.8], kind: door}
       - {wall: back, at: 2.25, w: 1.6, z: [0, 1.4], kind: door}
-  WK-privies-south: {same_as: WK-privies}
+  WK-privies-south: {same_as: WK-privies, plaster: [left]}   # Clay towards Gerdur's

@@ -54,7 +54,8 @@ def run(city):
     rows = load_yaml(drafts / "draft/S4.yaml")["buildings"]
     data = out / "data"
     read = lambda n: json.loads((data / f"{n}.json").read_text(encoding="utf-8"))
-    people, before = read("people")["stages"]["44"], read("movement")
+    people, before = read("people"), read("movement")
+    people = people["stages"][people["now"]]
     stand(g, [r["footprint_m"] for r in rows if not r.get("known") and r["id"] not in s["cfg"]["infill"]["walk_through"]])
 
     known = {h["name"]: h["residents"] for h in read("people")["known_homes"]}

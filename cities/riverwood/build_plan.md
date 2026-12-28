@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 0. Gray box | The whole settlement in plain gray: ground, river, Helgen road, all 22 buildings, fences, placed things and trees. `python -m engine.graybox riverwood` makes it from the sheets as a page to fly over or walk through | S1 to S15 | Its own check finds nothing to trip over, and each camera matches its S15 drawing. **The user walks through it** |
 | 1. Keep the old | Copy today's level to `L_Riverwood_RoughStudy`. Photograph the building parts we own, in Unreal, in S13's light | S7, S13 | The copy opens, and each of S7's 382 parts is marked use, repaint or skip |
-| 2. Ground and water | The shaped ground, river, five rain channels, the rock ledge and the Helgen cart road, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and carts can enter only by the bridge and the south gate |
+| 2. Ground and water | The shaped ground, river, five rain channels, the two weirs and the Helgen cart road, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and carts can enter only by the bridge and the south gate |
 | 3. Grey village | The gray box brought into Unreal at full size, with the seven cameras | Step 0 | Each camera matches the gray box |
 | 4. One finished house | Sven's house, stone base to thatch, in its own yard with its woodpile, path and lit window | S12, S13, S14 | It reads as Riverwood at eye height. **The user sees it** |
 | 5. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and gap, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
@@ -34,7 +34,7 @@ The gray box comes first because size, spacing and paths are cheap to change whi
 | Building plans, sections, sides, rooms, steps, smoke outlets | `data/rooms.json` |
 | Ground heights and channels | `data/finished_16bit.png`, `data/grading.json` |
 | Ground surfaces, trees, gardens and placed things | `data/surface.png`, `data/ground.json` |
-| Rock ledge, gap, wheel and water levels | `data/mill.json` |
+| Weirs, wheel and water levels | `data/mill.json` |
 | Helgen cart road: line, levels, passing places | `data/helgen.json` |
 | Which walls get plaster | `data/firegap.json` |
 | Cameras, light, wind and captions | `atlas/views.yaml`. Where it differs from `shots.yaml`, `views.yaml` wins |
@@ -46,11 +46,11 @@ The data files are in `pipeline/cities/riverwood/atlas/`, on this computer only,
 
 | Question | Choice | Why |
 | --- | --- | --- |
-| Old and new homes | Five old buildings keep thatch at 42 to 45°. Alvor's has shingles. The six new homes have shingles at about 49° | You can see which came later |
+| Old and new homes | Five old buildings keep thatch at 42 to 45°. Alvor's has shingles. The four new homes have shingles at about 49° | You can see which came later |
 | Storeys | Most homes have one floor and a loft. The Inn and Trader are the tall ones | S12 measured the game's own buildings |
 | Alvor's forge | Shingles, a clay hood, a stone kerb, a water cask and a sand box | In the game his hearth burns under thatch |
 | Fire walls | Lime plaster on one wall each of the stables, the granary, NH-2 and NH-4 | A burning Inn or Trader would light them |
-| The mill | The wheel stands in the river beside a rock ledge and turns about 359 days a year | The ledge holds the water back half a metre, and all its force goes through one gap |
+| The mill | The wheel stands in the river below a low weir and turns about 359 days a year | Two weirs hold the water back half a metre, and the wheel is built wide and low to suit |
 | Winter | 25 cm of snow, trodden paths, an open river with a thin rim of ice on the stillest banks | S8 and S13 |
 | Wind | Smoke leans up the valley on autumn afternoons and down the gorge in winter | S13 and `views.yaml` |
 | The cliff | The kept wood stands unfelled behind the village, with one old mossy block at its foot | Rocks reach the bench, so nobody cuts there |
@@ -81,7 +81,7 @@ Three rules carry over from Whiterun: use whole bays, never stretch a part in on
 6. The half-sunk, turf-roofed cellar
 7. The horse trough
 8. Plank crossings
-9. The rock ledge across both arms, with white water below it
+9. The two low weirs, with white water below them
 10. The timber gap beside the wheel, with its lifting board
 
 These are modelled outside Unreal by script from the same data, then brought in. The trial models from 27 December stay parked: they gave every house two full floors, and S12 found that most have one.

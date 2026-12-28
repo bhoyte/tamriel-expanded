@@ -20,7 +20,7 @@ import numpy as np
 import yaml
 from PIL import Image
 
-from common import (  # noqa: E402
+from common import (card_answers,   # noqa: E402
     ATLAS_DIR,
     DATA_DIR,
     SHEETS_DIR,
@@ -91,8 +91,8 @@ def format_placeholders(rows: list[dict], mv: dict, fields: tuple[str, ...]) -> 
     r12 = next(r for r in mv["routes"] if r["id"] == "R12")
     t4 = next(t for t in mv["tight_spots"] if t["id"] == "T4")
     words = dict(
-        logs_yr=lg["a_year"]["44"],
-        logs_54=lg["a_year"]["54"],
+        logs_yr=lg["a_year"]["34"],
+        logs_54=lg["a_year"]["44"],
         kg_lo=lg["each_kg"][0],
         kg_hi=lg["each_kg"][1],
         length_m=lg["length_m"],
@@ -204,8 +204,8 @@ def build() -> None:
     w_in = mv["widest_way_in"]
     south_in = w_in["South road to Riverwood Trader"]
     bridge_in = w_in["Far side of the bridge to Riverwood Trader"]
-    saw_mar = int(round(mv["year"]["44"]["saw_shifts"][2]))
-    saw_tot = int(round(sum(mv["year"]["44"]["saw_shifts"])))
+    saw_mar = int(round(mv["year"]["34"]["saw_shifts"][2]))
+    saw_tot = int(round(sum(mv["year"]["34"]["saw_shifts"])))
 
     keep_names = {
         "Sleeping Giant Inn", "Riverwood Trader", "Alvor's house and forge",
@@ -226,71 +226,31 @@ def build() -> None:
         {
             "q": s3_meta["must_answer"][0],
             "status": "partial",
-            "answer": (
-                f"Island bucket spot: {min(gm_mins):.1f}–{max(gm_mins):.1f} min round trip (floods +1 m), "
-                "on the arm away from forge and mill — proposed for drinking water (untreated). "
-                f"Nearest bank: {min(nb_mins):.1f}–{max(nb_mins):.1f} min (washing & animals, downstream). "
-                f"Upstream south-road bank: {min(up_mins):.1f}–{max(up_mins):.1f} min (floods +1 m). "
-                f"The village's {w_info['horses_at_trough']} horses drink at the trough ({w_info['horse_trips_a_day']} buckets/d); up to {w_info['horses_led']:.0f} visiting horses are led to the nearest bank."
-            ),
             "items": ["S3-water-marker", "S3-water-near-bank", "S3-water-upstream", "S3-water-horses", "S3-open-flood-water"],
         },
         {
             "q": s3_meta["must_answer"][1],
             "status": "partial",
-            "answer": (
-                f"Trial method (RW-REC-043): each {mv['logs']['length_m']} m green log weighs "
-                f"{mv['logs']['each_kg'][0]}–{mv['logs']['each_kg'][1]} kg ({mv['logs']['a_year']['44']}/yr at 44 ppl; "
-                f"{mv['logs']['a_year']['54']} at 54) — roll into spring high water from the upstream bank ({mv['logs']['saw_shifts_a_year']} shifts). "
-                f"Sawn boards exit along R12 over the south walkway ({r12['length_m']} m, {r12['on_deck_m']} m on deck, "
-                f"{r12['steepest_pct']}% max, floods +4 m). Which woods need the bridge is open."
-            ),
             "items": ["S3-log-float", "S3-R12", "S3-mill-walkways", "S3-open-woods-bridge"],
         },
         {
             "q": s3_meta["must_answer"][2],
             "status": "calculated",
-            "answer": (
-                f"Without digging: no south-road route avoids {mv['steepest_ground_you_cannot_avoid_pct']['South road to Sleeping Giant Inn']}% slope "
-                f"or the ~2.5 m neck near ({south_in['at_m'][0]}, {south_in['at_m'][1]}) (1.3–4.0 m at 25%–35%). "
-                f"Bridge side hits {mv['steepest_ground_you_cannot_avoid_pct']['Far side of the bridge to Sleeping Giant Inn']}%–"
-                f"{mv['steepest_ground_you_cannot_avoid_pct']['Far side of the bridge to Forge hearth']}% "
-                f"with a ~{bridge_in['clear_width_m']} m neck near ({bridge_in['at_m'][0]}, {bridge_in['at_m'][1]}): "
-                "pack animals & handcarts fit, loaded carts need built roads."
-            ),
             "items": ["S3-grades-unbuilt", "S3-bldg-bridge", "S3-R8", "S3-rough-study-roads"],
         },
         {
             "q": s3_meta["must_answer"][3],
             "status": "calculated",
-            "answer": (
-                f"Busiest spot is P5 at the Inn fork ({len(p5['kinds'])} kinds, {p5['passes_a_day']} passes/d, {p5['clear_width_m']} m clear), then P1 beside the Trader ({p1['passes_a_day']}/d, {p1['clear_width_m']} m). "
-                f"Tightest route spots: T1 ({t1['clear_width_m']} m at 30% rule on Faendal's foot path), "
-                f"T2 ({t2['clear_width_m']} m on route; ~2.5 m unavoidable south neck), "
-                f"T4 ({t4['clear_width_m']} m, {t4['passes_a_day']}/d beside Trader, down from 44 with guests' horses at the river). "
-                "Every P1–P8, T1–T6 and building now has its own card."
-            ),
             "items": ["S3-P1", "S3-P5", "S3-P8", "S3-T1", "S3-T2", "S3-T4", "S3-T5"],
         },
         {
             "q": s3_meta["must_answer"][4],
             "status": "partial",
-            "answer": (
-                f"+1 m cuts {fl_counts['+1 m']} routes (all water hauling). +2 m cuts {fl_counts['+2 m']} (plus nearest bank). "
-                f"+3 m cuts {fl_counts['+3 m']} including the south road. +4 m cuts all {fl_counts['+4 m']} including the bridge. "
-                f"Winter: Dec–Feb has 0 pack loads and 0 saw shifts; March still has 0 pack loads and few guests (31/mo) "
-                f"but already runs {saw_mar} of the {saw_tot} saw shifts. The river stays open all winter. Log jam heights are open."
-            ),
             "items": ["S3-flood-sequence", "S3-winter-quiet", "S3-open-winter-ice"],
         },
         {
             "q": s3_meta["must_answer"][5],
             "status": "design",
-            "answer": (
-                "Six redrawn strips (KC-1 to KC-6) traced directly from line_m with 0% water, rock or building hits: "
-                "street spine (R10), bridge ramp & Inn fork (R8), water & horse trough corridor (R7), "
-                "board exit via south walkway (R12, 100% covered), south gorge neck (R10), and Faendal's mill path (R15)."
-            ),
             "items": ["S3-KC-1", "S3-KC-2", "S3-KC-3", "S3-KC-4", "S3-KC-5", "S3-KC-6"],
         },
     ]
@@ -345,7 +305,7 @@ def build() -> None:
         "keep_clear": s3_yaml["keep_clear"],
         "unknowns": unknowns,
         "asks_for_s4": s3_yaml["asks_for_s4"],
-        "questions": questions,
+        "questions": card_answers(questions, s3_yaml["items"]),
         "water_bodies": base["land"]["water"]["bodies"],
         "contours": base["contours_compact"],
         "landmarks": landmarks_s3,
@@ -467,8 +427,8 @@ __SHARED_CSS__
   </div>
   <div class="hcontrols">
     <div class="seg" id="stageSeg" title="Switch population trial stage">
-      <button data-st="44" class="active">44 ppl</button>
-      <button data-st="54">54 ppl</button>
+      <button data-st="34" class="active">34 people</button>
+      <button data-st="44">44 people</button>
     </div>
     <div class="seg flood-seg" id="floodSeg" title="Raise river level to test cut routes">
       <button data-fl="0" class="active">Dry</button>
@@ -572,7 +532,7 @@ const D = __PAYLOAD__;
 const W = D.window;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('mapSvg');
-let curStage = '44';
+let curStage = '34';
 let curFlood = 0;
 let curFilter = 'all';
 let selItemId = null;
@@ -1116,7 +1076,7 @@ function renderLogs() {
       <div class="card">
         <div class="sect-title">Separate Banks, Separate Jobs</div>
         <div style="font-size:9.6px;line-height:1.4;color:#e6eef5">
-          <b>Upstream bank (R11):</b> stage and roll <b>${D.logs.each_kg[0]}–${D.logs.each_kg[1]} kg</b> green logs (${D.logs.a_year['44']}/yr at 44 ppl; ${D.logs.a_year['54']} at 54; ${D.logs.saw_shifts_a_year} shifts starting with 16 in March) into spring high water (<b>RW-REC-043</b>, <b>RW-HIST-079</b>).<br/><br/>
+          <b>Upstream bank (R11):</b> stage and roll <b>${D.logs.each_kg[0]}–${D.logs.each_kg[1]} kg</b> green logs (${D.logs.a_year['34']} a year, ${D.logs.saw_shifts_a_year} shifts) into spring high water (<b>RW-REC-043</b>, <b>RW-HIST-079</b>).<br/><br/>
           <b>South walkway (R12 / KC-4):</b> sawn boards exit over the 2 m deck (32 m on deck, 12% max, floods +4 m) straight to the Trader.<br/><br/>
           <b>Downstream bank (Alvor's reach):</b> washing and livestock watering — kept off the far island arm where drinking water is drawn.
         </div>
@@ -1511,9 +1471,9 @@ window.addEventListener('resize', applyView);
 
 // Boot
 const qp = new URLSearchParams(location.search);
-if (qp.get('stage') === '54') {
-  curStage = '54';
-  document.querySelectorAll('#stageSeg button').forEach(x => x.classList.toggle('active', x.dataset.st === '54'));
+if (qp.get('stage') === '44') {
+  curStage = '44';
+  document.querySelectorAll('#stageSeg button').forEach(x => x.classList.toggle('active', x.dataset.st === '44'));
 }
 if (['1', '2', '3', '4'].includes(qp.get('flood'))) curFlood = Number(qp.get('flood'));
 renderSidebarControls();

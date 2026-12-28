@@ -15,7 +15,7 @@ items:
     why: Sits beside the main river-valley fork where travellers turn toward the stone bridge
     basis: game
     game_ref: "0002D763"
-    at_m: [783.02, -1460.24]
+    at_m: [750.11, -1463.6]
     sources: ["RW-GAME-018", "RW-LORE-001"]
     next: S2 checks guest/horse load; S3 checks turning space outside the door; S4 checks 2.07 m footprint fall
 
@@ -25,7 +25,7 @@ items:
     why: Occupies the gentler central bench opposite the inn and forge bend
     basis: game
     game_ref: "00012DF6"
-    at_m: [727.66, -1505.0]
+    at_m: [714.12, -1493.36]
     sources: ["RW-GAME-018"]
     next: S4 resolves the enlarged gap to the street and the 1.49 m footprint fall
 
@@ -45,7 +45,7 @@ items:
     why: Set back from the street on flat (<5%) bench ground facing its yard toward the village
     basis: game
     game_ref: "00034EC1"
-    at_m: [773.18, -1562.28]
+    at_m: [744.49, -1530.7]
     sources: ["RW-LORE-001", "RW-GAME-018"]
     next: S4 decides how wide back plots relate to the tightened street
 
@@ -55,7 +55,7 @@ items:
     why: Occupies moderate 5-7.5% ground close to the southern approach corridor
     basis: game
     game_ref: "0001C5AA"
-    at_m: [685.98, -1527.69]
+    at_m: [687.26, -1507.85]
     sources: ["RW-GAME-018"]
     next: S4 addresses fire clearance to Alvor's forge and the enlarged neighbour gap
 
@@ -65,7 +65,7 @@ items:
     why: Sits near the trees and garden edge above the main street corridor
     basis: game
     game_ref: "00019053"
-    at_m: [710.07, -1587.65]
+    at_m: [702.64, -1546.88]
     sources: ["RW-GAME-018"]
     next: S2 relates woodcutting access to the back terrace
 
@@ -82,12 +82,12 @@ items:
   - id: S1-lm-wheel
     name: Waterwheel
     job: Drives the sawmill machinery beside the mill arm
-    why: Positioned on the island flank of the narrower mill arm beside the natural rock ledge and 1.6 m timber gap
+    why: Positioned on the island flank of the narrower mill arm just below a low weir
     basis: game
     game_ref: "000A1FF8"
     at_m: [636.99, -1449.55]
     sources: ["RW-GAME-006", "RW-GAME-017"]
-    next: Turns in the river about 359 days a year (3.7 kW at 2.8 m/s). Hard frost stops it for about 6
+    next: Turns about 359 days a year. Hard frost stops it for about 6
 
   - id: S1-lm-hearth
     name: Forge hearth
@@ -115,7 +115,7 @@ items:
     why: Marks where the valley floor tightens between the river arm and the steep slope; no boundary purpose is approved yet
     basis: game
     game_ref: "0004D7DC"
-    at_m: [648.06, -1523.68]
+    at_m: [657.82, -1510.84]
     sources: ["RW-GAME-016"]
     next: S5 decides whether anything needs closing here and what it would stop
 
@@ -125,7 +125,7 @@ items:
     why: Marks the game's eastern exit between the bench and steeper rising ground; no boundary purpose is approved yet
     basis: game
     game_ref: "000538A6"
-    at_m: [810.13, -1549.82]
+    at_m: [767.73, -1521.83]
     sources: ["RW-GAME-016"]
     next: S5 decides whether an eastern crossing or marker is justified
 
@@ -135,7 +135,7 @@ items:
     why: Marks the narrow transition where the village bench turns north toward the bridge; no boundary purpose is approved yet
     basis: game
     game_ref: "0002A748"
-    at_m: [783.0, -1401.61]
+    at_m: [758.65, -1419.28]
     sources: ["RW-GAME-016"]
     next: S5 decides whether bridge traffic needs control here
 
@@ -190,11 +190,11 @@ items:
 
   - id: S1-river-catchment
     name: White River lore catchment
-    job: Explains why a 53 m wide river runs through a 1.7 km2 map window
-    why: "Sized from its 53 m middle width, the White River drains about 1,050 km² — 24 m³/s on average (0.4 m/s), 70 m³/s in a high spring (0.8 m/s) and 141 m³/s on the highest day (RW-REC-058). Lake Ilinalta steadies the flow."
+    job: Why such a big river runs through such a small map
+    why: "The South Fork Payette at Lowman, Idaho, is our model: a mountain river in a narrow valley. Ours is 45 m wide and a little over knee deep, and 24 m³ goes by each second. A high spring brings 70. The lake upstream keeps it steady."
     basis: calculated
     at_m: [560.0, -1450.0]
-    sources: ["RW-LORE-003", "RW-LORE-004", "RW-HIST-060", "RW-REC-058"]
+    sources: ["RW-LORE-003", "RW-LORE-004", "RW-REC-064"]
     next: S2 keeps lore-scale river flow separate from literal-map woodland, labour and money budgets
 
   - id: S1-three-falls
@@ -218,7 +218,7 @@ items:
   - id: S1-winter-sun
     name: 3D winter solstice sun hours
     job: Maps direct midwinter sun hours across the valley once the southeast mountain wall casts shadows in 3D
-    why: From the Trader, the SE wall rises 27° due south and 47° due east. At 45° north, the mill island (3.7 h, 0 dark days) and bridge (3.3 h, 0 dark days) keep sun while the back of the bench goes dark for weeks (Trader 25 d, Sven 27 d, Faendal 79 d, Gerdur 83 d). At 60° north the same river-sunny vs back-dark pattern holds (101–147 dark days); Skyrim's true latitude is unfixed, and trees and clouds are excluded
+    why: "The mountain stands in the way of the low winter sun. At 45 degrees north the mill island still gets 3.7 hours at midwinter, and the bridge 3.3. The back of the bench gets none for weeks: 23 days at the Trader, 23 at Sven's, 47 at Faendal's and 53 at Gerdur's. Nobody knows Skyrim's real latitude. Trees and clouds are left out."
     basis: calculated
     at_m: [730.0, -1510.0]
     sources: ["cities/riverwood/atlas/landfacts.md", "pipeline/cities/riverwood/atlas/data/facts.json", "reviews/riverwood_lore_decisions.md"]
@@ -227,7 +227,7 @@ items:
   - id: S1-flood-levels
     name: Open-channel flood levels and storm peaks
     job: Maps whole-metre rise envelopes (+1 m to +4 m) above the 0.0 m village pool and short storm-peak estimates
-    why: Lowest ground under the Sawmill is 1.7 m, Alvor's 1.9 m, Trader 3.4 m, Sven's 3.6 m and Inn 5.3 m. At +1 m no building is touched (0.80 ha of new ground between the middle and lower falls); +2 m touches Sawmill and Alvor's (1.60 ha); +4 m reaches Trader, Sven's, South gate and Whiterun junction (4.84 ha, of which 2.96 ha is around the village). Using the 96-year Swift River peak, short storm peaks reach 0.86 m (0% below lake), 1.48 m (10%) and 2.23 m (25%)
+    why: "The lowest ground is under the Sawmill, 1.7 m above the river, and under Alvor's, 1.9 m. A rise of 1 m touches no building. At 2 m the water reaches both of them. At 4 m it reaches the Inn, the Trader and Sven's. Our worst storm, 400 m³ a second, rises 2.62 m above the weirs and 1.76 m below them."
     basis: calculated
     at_m: [665.0, -1458.0]
     sources: ["cities/riverwood/atlas/landfacts.md", "pipeline/cities/riverwood/atlas/data/facts.json", "cities/riverwood/water.md"]
@@ -292,7 +292,7 @@ items:
   - id: S1-open-flood
     name: Floods, log jams and low workshops
     job: Sets dry home levels above +4 m while accepting occasional wet workshops below
-    why: Homes stand above +4 m, clear of storm peaks and jam surges. The forge and mill sit lower and get wet in a bad year — the price of working right beside the water. The low paths to the water go under from +1 m, so people use a higher spot until it drops.
+    why: "In our worst storm every floor stays dry, and the lowest one, at Sven's house, has 1.07 m to spare. The ground round the forge and the mill gets wet in a bad year. That's the price of working beside the water. The low paths to the water go under from +1 m, so people use a higher spot until it drops."
     basis: design
     at_m: [650.0, -1445.0]
     question: Would you raise the forge and mill above +4 m, or accept wet floors in a bad spring?
@@ -345,13 +345,13 @@ arrival_beats:
   - beat: 4
     title: Mill arm & Alvor's forge glow
     ref: "00018FE2"
-    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, natural rock ledge, 1.6 m timber gap and turning waterwheel — running about 359 days a year — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
+    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, a low weir and the turning waterwheel just beyond, across the arm); Sven's house and the Riverwood Trader sit on the right."
     note: "Immediate sensory hook: moving water, split timber, ringing iron and warm hearth light."
   - beat: 5
     title: Sleeping Giant & Trader crossroad
     ref: "00012DF6"
     sees: "Continuing northeast, the central working corridor opens with the Riverwood Trader on the right and the Sleeping Giant Inn ahead at the bridge fork, lined with firewood piles, handcarts and low woven garden fences."
-    note: "Enlargement tension point: at 2.75x scale, neighbours stand 35-52 m apart unless resolved in S4."
+    note: "Stretched with the land, neighbours would stand 35 to 52 m apart. S4 pulls them together."
   - beat: 6
     title: Bridge neck & Whiterun valley exit
     ref: "00022469"
@@ -360,9 +360,9 @@ arrival_beats:
 
 # Final panel handoff: what Sheet S1 asks of Sheet S2 (People and Work)
 asks_for_s2:
-  - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
-  - "Use the 1,050 km² river catchment sized from the 53 m middle width (24 m³/s avg, 70 m³/s spring; RW-REC-058) for mill flow and flooding, keeping firewood, labour, garden food and money budgets strictly on the local valley."
+  - "Plan for 34 people in 10 homes. The land, food and work support 24 to 39."
+  - "Use the real river (24 m³/s, 70 in a high spring) for the mill and for floods. Keep firewood, work, food and money on the local valley."
   - "Confirm drinking-water strategy: keep untreated bucket-carry from the island bucket spot [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
-  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with a river that stays open all winter (RW-REC-054) to lock the sawmill calendar and firewood demand."
+  - "Pair the solved 3D winter sun hours (mill island 3.7 h vs weeks without sun on the back bench at 45° N) with a river that stays open all winter (RW-REC-054) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."
   - "Confirm that homes stand above +4 m while the Sawmill (1.7 m lowest ground) and Alvor's forge (1.9 m) take the wet in a bad spring (open river, RW-REC-054), and how coal/quench/smoke safety changes the forge footprint."

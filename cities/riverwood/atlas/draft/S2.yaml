@@ -1,442 +1,504 @@
 # Riverwood Atlas · Sheet S2 — People and Work (Draft)
 # Drafted by gemini (draftsman). Checked by engine/atlas.py --check.
-# Status: checked by Claude and approved by the user on 2026-12-23. Design number: 44 people in 12 homes.
+# Status: checked by Claude and approved by the user on 2026-12-23. Design number: 34 people in 10 homes.
 # Agreed story (user, 2026-12-22): Riverwood barely gets by. Its own forest
 # covers its wood, but travellers and outside work bring in the money, and
 # one poor harvest could break it. Do not invent a patron or surplus to fix it.
 # Only the 6 surveyed homes + surveyed work/water anchors carry coordinates;
 # new households are cards ONLY (S4 places them).
-
 sheet: S2
 title: People and work
 status: checked
-
 items:
-  # --- 6 KNOWN SURVEYED HOMES (exact coordinates from land.json, residents from people.json) ---
-  - id: S2-home-inn
-    name: Sleeping Giant Inn
-    job: 2 residents (0 children) — meals, beds, trade and visiting horse stabling anchor
-    why: Anchors the village fork at the main road; ten guest beds, though few travellers come (RW-LORE-011). About 3 guests a night in season and 1 in winter pay 1,710d a year, and their horses 855d. S1 land facts — 5.3 m flood margin (highest dry commercial spot), 0.2 h midwinter sun (0 dark d/yr at 45° N)
-    basis: game
-    game_ref: "0002D763"
-    at_m: [783.02, -1460.24]
-    sources: ["RW-LORE-002", "RW-LORE-001", "RW-GAME-018"]
-    next: S3 sizes rider/cart turnouts and stable access; S4 keeps stabling apart from drinking water
-
-  - id: S2-home-trader
-    name: Riverwood Trader
-    job: 2 residents (0 children) — village shop and bulk dry-goods store anchor
-    why: Holds the central bench across from the forge/inn corridor; logical home for raised grain and cool/dry food stores (8.6 m³ peak wheat, 2,585 kg cool/dry goods). S1 land facts — 3.4 m flood margin, 0 h midwinter sun (25 dark d/yr at 45° N — cold shade helps root/dairy keeping)
-    basis: game
-    game_ref: "00012DF6"
-    at_m: [727.66, -1505.0]
-    sources: ["RW-LORE-002", "RW-GAME-018"]
-    next: S3 connects pack-string unloading apron directly to the trader store; S4 adds raised granary & cool cellar
-
-  - id: S2-home-alvor
-    name: Alvor's house and forge
-    job: 3 residents (1 child) — village smithy, axes and sawmill blade repairs
-    why: Paired directly with the sawmill and road (180 forge d/yr; 60 paid outside repairs = 274d; 250 kg iron, 26.6 m³ wood → 7.9 m³ charcoal/yr). S1 land facts — 1.9 m flood margin (wetted at +2 m), 0.3 h midwinter sun (0 dark d/yr at 45° N); the hearth burns under Alvor's own thatch, so this roof changes to shingles
-    basis: game
-    game_ref: "00018FE2"
-    at_m: [689.14, -1467.84]
-    sources: ["RW-LORE-002", "RW-LORE-001", "RW-HIST-065"]
-    next: S3 keeps quench/slag runoff out of bucket-fill reach; S4 keeps new thatch, hay and firewood at least 11 m from the hearth
-
-  - id: S2-home-gerdur
-    name: Gerdur's house
-    job: 3 residents (1 child) — owns and runs the sawmill
-    why: Set back on the upper bench overlooking its yard (one of 5 game lumberjacks total). S1 land facts — 7.4 m flood margin (safely dry), 0 h midwinter sun and 83 dark d/yr at 45° N (darkest known home on the bench)
-    basis: game
-    game_ref: "00034EC1"
-    at_m: [773.18, -1562.28]
-    sources: ["RW-LORE-002", "RW-LORE-001", "RW-GAME-019", "RW-LORE-005"]
-    next: S4 links Gerdur's yard cleanly to the working street without losing winter firewood access
-
-  - id: S2-home-sven
-    name: Sven's house
-    job: 2 residents (0 children) — mill work and one bard
-    why: Small worker household on the south side of the main street (one of 5 game lumberjacks; bard work offers evening inn custom). S1 land facts — 3.6 m flood margin, 0 h midwinter sun (27 dark d/yr at 45° N); 46 m from Alvor's hearth, the closest thatched neighbour
-    basis: game
-    game_ref: "0001C5AA"
-    at_m: [685.98, -1527.69]
-    sources: ["RW-LORE-002", "RW-GAME-019"]
-    next: S4 keeps the open ground between Alvor's hearth and Sven's thatch
-
-  - id: S2-home-faendal
-    name: Faendal's house
-    job: 1 resident (0 children) — mill work and hunting
-    why: Compact one-person household tucked highest up the back slope near the forest edge (one of 5 game lumberjacks; game credit leaves hunting outside the money balance). S1 land facts — 8.2 m flood margin, 0 h midwinter sun (79 dark d/yr at 45° N)
-    basis: game
-    game_ref: "00019053"
-    at_m: [710.07, -1587.65]
-    sources: ["RW-LORE-002", "RW-GAME-019"]
-    next: S3 traces direct foot access from the back edge into the working woods
-
-  - id: S2-unhoused-worker
-    name: Town lumberjack with no assigned house
-    job: 1 additional named resident tagged as a lumberjack (14 named total, 5 mill workers in game)
-    why: Game faction records assign 13 of 14 residents to the six surveyed buildings; the fourteenth belongs to the village roster without a house, likely bunked with another household or timber shed
-    basis: game
-    sources: ["RW-LORE-002", "RW-GAME-019"]
-    next: S4 notes shared lodging or counts them inside one of the worker households
-
-  # --- 5 NEW HOUSEHOLD ROLE CARDS (NO at_m — NOT placed on map; S4 places them!) ---
-  - id: S2-new-woodland
-    name: New homes · Woodland & hauling
-    job: 2 homes, ~5 people each — winter felling, skidding, splitting and charcoal kilns
-    why: Meeting 264.5 m³ annual wood demand (plus outside forestry wages Dec–Mar) needs dedicated felling and haul crews beyond the five named mill workers. NOT placed on map — S4 places them
-    basis: calculated
-    sources: ["RW-REC-039", "RW-HIST-039", "RW-HIST-040", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S4 places these near woodland exit routes and covered fuel stacks
-
-  - id: S2-new-millyard
-    name: New home · Mill yard & carpentry
-    job: 1 home, ~5 people — spring saw shifts, hand-hewing, board curing and upkeep
-    why: Runs the Mar–May sash-saw campaign, hews framing timber by hand, cures boards and maintains buildings, paths and the mill (250 maintenance d/yr). NOT placed on map — S4 places it
-    basis: calculated
-    sources: ["RW-REC-039", "RW-HIST-019", "RW-HIST-025", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S4 links this household close to the island bridgehead and drying racks
-
-  - id: S2-new-stabling
-    name: New home · Cart repair & stabling
-    job: 1 home, ~5 people — resident & visiting horses, pack-string unloading and hay barn
-    why: Tends 2 resident horses, 1 or 2 visiting horses on a usual night with room for 5, 63 inbound pack loads (8-animal strings, Apr–Nov), harnesses, carts and a dry hay store that needs about 38 m³ and holds 51.7. NOT placed on map — S4 places it
-    basis: calculated
-    sources: ["RW-REC-039", "RW-HIST-033", "RW-HIST-041", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S3 designs pack-string turning/tie-up flow; S4 places stables clear of drinking water and forge sparks
-
-  - id: S2-new-gardens
-    name: New homes · Gardens, fishing & preserving
-    job: 1 home, ~5 people — kitchen plots, salting/drying greens and hand-grinding share
-    why: Works the 0.307 ha candidate garden ground (100 d/yr), preserves winter roots/cabbage/leek, and absorbs heavy daily grain-grinding chores (0 wheat grown locally). NOT placed on map — S4 places them
-    basis: calculated
-    sources: ["RW-REC-039", "RW-GAME-011", "RW-HIST-034", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S4 biases garden plots toward sunnier pockets rather than the 83-dark-day back corner
-
-  - id: S2-new-services
-    name: New home · Inn, trade & services
-    job: 1 home, ~5 people — inn hearth/beds, guest laundry, bucket water haul and outside work
-    why: Looks after about 3 guests a night in season and 1 in winter, with beds for 10 on a busy night. Carries daily drinking water (~880 L residents + 60 L guests, 200 L when full) and contributes outside farm/craft days. NOT placed on map — S4 places it
-    basis: calculated
-    sources: ["RW-REC-039", "RW-HIST-037", "RW-HIST-038", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S4 sites this household close to the inn, trader and main water walk
-
-  # --- CORE WORK, BUDGET, FLOWS & NEIGHBOUR ITEMS ---
-  - id: S2-work-grinding
-    name: Daily hand-grinding (15× the sawmill)
-    job: Turns imported whole wheat into flour on household hand-querns
-    why: At 2 kg flour/hour (mid Johnson et al. range), feeding village and inn takes ~618 worker-days/yr — about 15 times the sawmill's 40 days. The mill is the landmark, not the village's main daily chore
-    basis: calculated
-    sources: ["RW-HIST-034", "RW-REC-012", "cities/riverwood/food.md", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S4 shows porch/yard quern stones and dust-free flour bins as a quiet everyday cue
-
-  - id: S2-work-sawmill
-    name: What the village itself needs from the saw
-    job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-    why: "A natural rock ledge across both arms holds the river back 0.5 m and sends a fifth through a 1.6 m timber gap beside the wheel (2.8 m/s, 3.7 kW vs 2.24 kW needed; RW-REC-059). The wheel turns about 359 days a year and stops only for the hardest frost. The village cuts its own boards in spring, then soldiers' boards when there are logs to spare — logs are the limit, not water (no income counted). S1 facts: sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), lowest ground 1.7 m above pool."
-    basis: calculated
-    at_m: [632.54, -1453.96]
-    sources: ["RW-HIST-019", "RW-HIST-025", "RW-HIST-026", "RW-REC-010", "RW-REC-059", "cities/riverwood/woodland.md", "cities/riverwood/atlas/landfacts.md"]
-    next: S3 solves getting logs onto and dry boards off the flooded-margin island
-
-  - id: S2-work-calendar
-    name: Zero-slack annual labour calendar
-    job: Balances 5,500 worker-days/yr across 25 full-time equivalents (12 away at once)
-    why: Every spare day is sold outside the village — 1,668 paid outside days in S2 (later reduced to 1,648 in S9 after 20 days moved home for new garden fence and cow-hay upkeep). Home needs the largest share of the days in Nov–Dec (80%) and the most days in Apr–May. Outside work peaks Jul–Sep. Almost zero slack remains for illness, storms or construction
-    basis: calculated
-    sources: ["RW-REC-015", "RW-HIST-036", "RW-HIST-037", "RW-HIST-038", "cities/riverwood/livelihood.md", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S3 minimizes wasted walking/hauling minutes so daily labour stays feasible
-
-  - id: S2-wood-ceiling
-    name: Forest growth ceiling and fuel stacks
-    job: Supplies every stick of local heat, charcoal, roundwood and sawlogs from 85.44 ha of working woods
-    why: The village uses 264.5 m³/yr (199 m² of covered firewood, 298 m³ stacked) out of a 310.5 m³/yr ceiling, leaving about 46 m³ spare. Riverwood is self-sufficient in wood, not in cash or grain
-    basis: calculated
-    sources: ["RW-HIST-001", "RW-HIST-021", "RW-HIST-022", "RW-HIST-024", "RW-REC-009", "cities/riverwood/woodland.md"]
-    next: S4 splits 199 m² of covered firewood racks honestly across homes instead of hiding them
-
-  - id: S2-budget-strain
-    name: Annual cash deficit (our calculation)
-    job: Measures whether Riverwood can buy its imported food, fodder and iron with zero patron or invented surplus
-    why: Our calculation (RW-REC-037, not in-game text) — 29.65 t of inbound goods costs 12,480d. The quiet Inn (1,710d), stabling (855d at 2d), forge (274d) and outside wages (5,687d) fall short by 3,954d in an ordinary year, and 7,541d in a poor harvest. The mill's boards close the ordinary gap at 3½d each (RW-REC-047)
-    basis: calculated
-    sources: ["RW-REC-037", "RW-HIST-028", "RW-HIST-030", "RW-HIST-031", "RW-HIST-032", "RW-HIST-041", "cities/riverwood/budget.md"]
-    next: S4 & Episode 1 frame the strain visually through objects and stores — never crowds or wealthy trim
-
-  - id: S2-stores-winter
-    name: Inbound pack batches and winter stores
-    job: Buffers a 120-day winter freight closure (Dec–Mar) plus 30-day reserve from seven Apr–Nov pack batches
-    why: 63 pack loads (8-animal string, 0 Dec–Mar) must fill 8.2 m³ raised wheat, 38 m³ dry hay, 1,798 kg oats, 2,386 kg cool/dry goods and 7.9 m³ charcoal. Missing the last November batch empties oats on 26 Dec, hay on 25 Jan, and human grain on 3–4 Mar
-    basis: calculated
-    sources: ["RW-REC-012", "RW-HIST-023", "RW-HIST-033", "RW-HIST-035", "cities/riverwood/food.md", "cities/riverwood/livelihood.md"]
-    next: S3 maps pack-string arrival and unloading bottlenecks; S4 keeps granary dry, cellar cold, hay apart from fire
-
-  - id: S2-water-carrying
-    name: Daily hand-carried water load
-    job: Supplies 880 L/d plus about 60 L/d for Inn guests, or 200 L when every bed is taken, from the mill arm
-    why: The island bucket spot [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
-    basis: calculated
-    at_m: [667.5, -1381.2]
-    sources: ["RW-GAME-009", "RW-REC-006", "pipeline/cities/riverwood/atlas/data/people.json"]
-    next: S3 traces daily bucket trips and tests conflict with carts, forge quench and horses
-
-  - id: S2-neighbours-rules
-    name: Job adjacency synergies and separations
-    job: Governs which activities belong beside each other and which must stay separated for fire, hygiene and smoke
-    why: Mill ↔ forge repairs, inn ↔ stables ↔ road fork, and trader ↔ pack apron ↔ stores all save wasted trips. Forge sparks/kilns must stay clear of thatch and the 51.7 m³ hay barn; stables/manure and quench water must stay clear of the island bucket spot; kiln smoke must stay away from the street
-    basis: calculated
-    sources: ["RW-LORE-001", "RW-HIST-065", "cities/riverwood/atlas/landfacts.md"]
-    next: S4 turns every close/apart rule into real parcel spacing and fire breaks
-
-  # --- 5 HONEST OPEN QUESTIONS (zero invented numbers!) ---
-  - id: S2-war-lumber
-    name: Soldiers now buy the lumber
-    job: Mentions the war as a recent change, with no income figure
-    why: Gerdur says the lumber once went into houses and furniture and that soldiers now buy it all. It may help for a season, but a village cannot count on it. The user decided on 23 December 2026 to keep these orders out of the budget. Kings often paid for war supplies late
-    basis: source
-    sources: ["RW-LORE-006", "RW-HIST-070", "reviews/riverwood_lumber_price.md"]
-    next: Narration may mention it. Do not say the war keeps Riverwood afloat
-
-  - id: S2-room-needed
-    name: Floor space for stores and yards
-    job: Gives each store and working yard a size to plan with
-    why: Worked out from the peak volumes with trial stack heights and aisles. Firewood takes the most room. The log yard is sized for the 58 logs the village uses itself. Cutting for soldiers could mean several times as many logs, which would need a much bigger yard or more frequent deliveries
-    basis: calculated
-    sources: ["engine/people.py", "cities/riverwood/atlas/people.yaml", "RW-REC-039"]
-    next: S3 checks access to each yard. S4 places them
-
-  - id: S2-open-ordinary-sales
-    name: Lumber sales before the war
-    job: "Sets our call: sell boards and build homes at the same time, while the village is small"
-    why: A village of 14 burns far less firewood than one of 44, so it has trees both to sell and to build with. One home at a time, all six stand after about 11 years (RW-REC-047). That needs a buyer who pays about 3½d a board, and up to 134 logs a year brought down by sled in winter from beyond the near woods. The yearly books on this sheet count no sale.
-    basis: design
-    sources: ["RW-LORE-006", "RW-HIST-069", "RW-REC-037", "RW-REC-038", "RW-REC-040"]
-    question: Sell the boards to the soldiers, or build homes with them?
-    next: Carry selling and building through S9 and S16 as one of the sharpest village arguments
-
-  - id: S2-forge-clear
-    name: A safer roof for the forge
-    job: Changes one roof from the game and keeps hay and firewood away from sparks
-    why: In the game Alvor's hearth burns under boards and thatch. That was a known danger long ago. After the fire of 1212, London banned new thatch, allowed shingles and had old bakehouses and brewhouses plastered inside and out. So Alvor's building gets a shingle roof, with plaster under it above the hearth. Shingles still burn, but they were an accepted choice. The other homes keep their thatch
-    basis: calculated
-    sources: ["RW-GAME-021", "RW-HIST-077", "RW-HIST-071", "RW-HIST-072", "RW-REC-041", "engine/unknowns.py"]
-    next: S4 draws the new roof and keeps homes, hay and big firewood stacks at least 11 m from the hearth, even if other buildings move closer together
-
-  - id: S2-winter-spoilage
-    name: Winter spoilage
-    job: Tests whether the 30-day reserve covers normal losses
-    why: Winter stores hold 150 days of supplies. Losses on modern small farms would cost 2 to 9 days of grain, and barn storage 3 to 12 days of hay. The reserve covers that. A store that goes badly wrong could lose 30 to 40 days of grain, which uses all of it. We have no good figure for vegetables or dairy
-    basis: calculated
-    sources: ["RW-HIST-073", "RW-HIST-074", "RW-REC-040", "engine/unknowns.py"]
-    next: S4 raises the grain floor, keeps the cellar cool and splits the grain between more than one store
-
-  - id: S2-open-outside-employers
-    name: Who hires Riverwood's workers?
-    job: Fixes outside work on Whiterun's farms at harvest and road haulage year-round
-    why: Workers go to Whiterun's farms at harvest, then pack and cart along the road the rest of the year. The game map compresses farm sizes, so real work lives down the road beyond the bridge.
-    basis: design
-    sources: ["RW-HIST-075", "RW-REC-040", "cities/riverwood/livelihood.md"]
-    question: If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?
-    next: S3 keeps bridge and road departures clear for workers away days at a time
-
-  - id: S2-open-thatch-supply
-    name: Where does the thatch come from?
-    job: Places winter reed cutting at Lake Ilinalta (7 to 8 days a year)
-    why: The village cuts thatch reed at Lake Ilinalta in winter in 7 to 8 days (RW-REC-053). The reed bed is our call because Skyrim has no reed plants — keeping the known homes thatched while new homes get mill shingles.
-    basis: design
-    sources: ["RW-GAME-020", "RW-GAME-017", "RW-HIST-067", "RW-HIST-068", "RW-HIST-076", "RW-REC-040", "RW-REC-053"]
-    question: Riverwood has a sawmill — why keep the oldest homes thatched instead of switching every roof to shingles?
-    next: Keep the known thatched roofs and bring winter reed bundles up from Lake Ilinalta
-
-# Our calls & prompts for viewers to argue with. Numbers in braces come from unknowns.json.
+- id: S2-home-inn
+  name: Sleeping Giant Inn
+  job: 2 residents (0 children) — meals, beds, trade and visiting horse stabling anchor
+  why: The Inn has ten guest beds, and few travellers come (RW-LORE-011). About 3 guests a night in season and 1 in winter pay 1,710d a year, and their horses 855d. Dry to +3 m (floods at +4 m).
+  basis: game
+  game_ref: 0002D763
+  at_m: [750.11, -1463.6]
+  sources:
+  - RW-LORE-002
+  - RW-LORE-001
+  - RW-GAME-018
+  next: S3 sizes rider/cart turnouts and stable access; S4 keeps stabling apart from drinking water
+- id: S2-home-trader
+  name: Riverwood Trader
+  job: 2 residents (0 children) — village shop and bulk dry-goods store anchor
+  why: Everything the village can't grow comes through here, so the grain and cool food are kept nearby. Dry to +3 m (floods at +4 m), 23 days a year without direct sun.
+  basis: game
+  game_ref: 00012DF6
+  at_m: [714.12, -1493.36]
+  sources:
+  - RW-LORE-002
+  - RW-GAME-018
+  next: S3 connects pack-string unloading apron directly to the trader store; S4 adds raised granary & cool cellar
+- id: S2-home-alvor
+  name: Alvor's house and forge
+  job: 3 residents (1 child) — village smithy, axes and sawmill blade repairs
+  why: Alvor mends axes, saw blades and horseshoes. Repairs for outsiders bring in 274d a year. The hearth burns under the building's own roof, so thatch changes to shingles. Dry to +1 m (floods at +2 m).
+  basis: game
+  game_ref: 00018FE2
+  at_m: [689.14, -1467.84]
+  sources:
+  - RW-LORE-002
+  - RW-LORE-001
+  - RW-HIST-065
+  next: S3 keeps quench/slag runoff out of bucket-fill reach; S4 keeps new thatch, hay and firewood at least 11 m from the hearth
+- id: S2-home-gerdur
+  name: Gerdur's house
+  job: 3 residents (1 child) — owns and runs the sawmill
+  why: She owns the mill and lives behind the others, on the upper side. Dry past +4 m, 53 days a year without direct sun.
+  basis: game
+  game_ref: 00034EC1
+  at_m: [744.49, -1530.7]
+  sources:
+  - RW-LORE-002
+  - RW-LORE-001
+  - RW-GAME-019
+  - RW-LORE-005
+  next: S4 links Gerdur's yard cleanly to the working street without losing winter firewood access
+- id: S2-home-sven
+  name: Sven's house
+  job: 2 residents (0 children) — mill work and one bard
+  why: A mill worker's home, with songs at the Inn in the evening. Dry to +3 m (floods at +4 m), 23 days a year without direct sun.
+  basis: game
+  game_ref: 0001C5AA
+  at_m: [687.26, -1507.85]
+  sources:
+  - RW-LORE-002
+  - RW-GAME-019
+  next: S4 keeps the open ground between Alvor's hearth and Sven's thatch
+- id: S2-home-faendal
+  name: Faendal's house
+  job: 1 resident (0 children) — mill work and hunting
+  why: One person, a bow and a job at the mill. Dry past +4 m, 47 days a year without direct sun.
+  basis: game
+  game_ref: 00019053
+  at_m: [702.64, -1546.88]
+  sources:
+  - RW-LORE-002
+  - RW-GAME-019
+  next: S3 traces direct foot access from the back edge into the working woods
+- id: S2-unhoused-worker
+  name: Town lumberjack with no assigned house
+  job: 1 additional named resident tagged as a lumberjack (14 named total, 5 mill workers in game)
+  why: Game faction records assign 13 of 14 residents to the six surveyed buildings; the fourteenth belongs to the village roster without a house, likely bunked with another household or timber shed
+  basis: game
+  sources:
+  - RW-LORE-002
+  - RW-GAME-019
+  next: S4 notes shared lodging or counts them inside one of the worker households
+- id: S2-new-woodland
+  name: New homes · Woodland & hauling
+  job: 2 homes, ~5 people each — winter felling, skidding, splitting and charcoal kilns
+  why: The village burns and builds with 226 m³ of wood a year. One household fells it in winter, hauls it and tends the charcoal. S4 gives them the home by the south gate.
+  basis: calculated
+  sources:
+  - RW-REC-071
+  - RW-HIST-039
+  - RW-HIST-040
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S4 places these near woodland exit routes and covered fuel stacks
+- id: S2-new-millyard
+  name: New home · Mill yard & carpentry
+  job: 1 home, ~5 people — spring saw shifts, hand-hewing, board curing and upkeep
+  why: They run the saw for 33 half days in spring. The rest of the year they hew beams and mend roofs, paths and the mill. S4 puts them near the walkway.
+  basis: calculated
+  sources:
+  - RW-REC-071
+  - RW-HIST-019
+  - RW-HIST-025
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S4 links this household close to the island bridgehead and drying racks
+- id: S2-new-gardens
+  name: New homes · Gardens, fishing & preserving
+  job: 1 home, ~5 people — kitchen plots, salting/drying greens and hand-grinding share
+  why: They look after 3,070 m² of beds, salt and dry food for winter, and help with the grinding. No wheat grows here. S4 puts them beside the garden.
+  basis: calculated
+  sources:
+  - RW-REC-071
+  - RW-GAME-011
+  - RW-HIST-034
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S4 biases garden plots toward sunnier pockets rather than the 83-dark-day back corner
+- id: S2-new-services
+  name: New home · Inn, trade & services
+  job: 1 home, ~5 people — inn hearth/beds, guest laundry, bucket water haul and outside work
+  why: 'They make the Inn''s beds, wash its linen and look after the horses: two of the village''s own and one or two guests'' on a usual night. S4 puts them between the Trader and the Inn.'
+  basis: calculated
+  sources:
+  - RW-REC-071
+  - RW-HIST-037
+  - RW-HIST-038
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S4 sites this household close to the inn, trader and main water walk
+- id: S2-work-grinding
+  name: Daily hand-grinding (15× the sawmill)
+  job: Turns imported whole wheat into flour on household hand-querns
+  why: At 2 kg of flour an hour, bread for the village and the Inn takes 437 days of work a year. The saw takes 33. The mill is the landmark, but the grindstone is the job.
+  basis: calculated
+  sources:
+  - RW-HIST-034
+  - RW-REC-012
+  - cities/riverwood/food.md
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S4 shows porch/yard quern stones and dust-free flour bins as a quiet everyday cue
+- id: S2-work-sawmill
+  name: What the village itself needs from the saw
+  job: Cuts 58 sawlogs/yr into boards during the spring runoff window
+  why: Two low weirs hold the river back 0.5 m, which turns the wheel at 2.9 m/s with 4.8 kW. The saw needs 2.24. It could run 321 days a year. The village doesn't have the logs for that, so it saws in
+    spring.
+  basis: calculated
+  at_m: [632.54, -1453.96]
+  sources:
+  - RW-REC-065
+  - RW-HIST-019
+  - RW-HIST-025
+  - RW-HIST-026
+  - RW-REC-010
+  - cities/riverwood/woodland.md
+  - cities/riverwood/atlas/landfacts.md
+  next: S3 solves getting logs onto and dry boards off the flooded-margin island
+- id: S2-work-calendar
+  name: Zero-slack annual labour calendar
+  job: Balances 5,500 worker-days/yr across 25 full-time equivalents (12 away at once)
+  why: Spring is sawing, summer and autumn are work on Whiterun's farms, winter is felling. People spend 1,399 days a year working away from home for wages. Late summer has the only days to spare.
+  basis: calculated
+  sources:
+  - RW-REC-015
+  - RW-HIST-036
+  - RW-HIST-037
+  - RW-HIST-038
+  - cities/riverwood/livelihood.md
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S3 minimizes wasted walking/hauling minutes so daily labour stays feasible
+- id: S2-wood-ceiling
+  name: Forest growth ceiling and fuel stacks
+  job: Every stick of firewood, charcoal, poles and logs comes from the near woods
+  why: The near woods can give about 259 m³ a year without shrinking. The village uses 226, and 163 of that is firewood. 9 m³ goes on repairs. That leaves 24 m³ to sell or build with, so more logs come
+    in by sled from further off.
+  basis: calculated
+  sources:
+  - RW-REC-070
+  - cities/riverwood/forest.md
+  next: S4 splits 199 m² of covered firewood racks honestly across homes instead of hiding them
+- id: S2-budget-strain
+  name: Annual cash deficit (our calculation)
+  job: Measures whether Riverwood can buy its imported food, fodder and iron with zero patron or invented surplus
+  why: 26 tonnes of food, fodder and iron cost 10,333d a year. The Inn, the stables, the forge and wages bring in 7,161d. That's 3,172d short, or 6,165d after a poor harvest. Boards at 3½d each close the
+    gap in a normal year. A poor harvest is more than the village can carry alone.
+  basis: calculated
+  sources:
+  - RW-REC-037
+  - RW-HIST-028
+  - RW-HIST-030
+  - RW-HIST-031
+  - RW-HIST-032
+  - RW-HIST-041
+  - cities/riverwood/budget.md
+  next: S4 & Episode 1 frame the strain visually through objects and stores — never crowds or wealthy trim
+- id: S2-stores-winter
+  name: Inbound pack batches and winter stores
+  job: Buffers a 120-day winter freight closure (Dec–Mar) plus 30-day reserve from seven Apr–Nov pack batches
+  why: 'No loads come from December to March, so 56 loads have to arrive before that. The last ones in November matter most: miss them, and the oats run out first, then the hay, then the bread.'
+  basis: calculated
+  sources:
+  - RW-REC-012
+  - RW-HIST-023
+  - RW-HIST-033
+  - RW-HIST-035
+  - cities/riverwood/food.md
+  - cities/riverwood/livelihood.md
+  next: S3 maps pack-string arrival and unloading bottlenecks; S4 keeps granary dry, cellar cold, hay apart from fire
+- id: S2-water-carrying
+  name: Daily hand-carried water load
+  job: Supplies 880 L/d plus about 60 L/d for Inn guests, or 200 L when every bed is taken, from the mill arm
+  why: The island bucket spot [667.5, -1381.2] is the game's sole drinking/trough water point (20 L/p/d basic access), untreated, but on the arm of the river that does not pass the forge or sawmill
+  basis: calculated
+  at_m: [667.5, -1381.2]
+  sources:
+  - RW-GAME-009
+  - RW-REC-006
+  - pipeline/cities/riverwood/atlas/data/people.json
+  next: S3 traces daily bucket trips and tests conflict with carts, forge quench and horses
+- id: S2-neighbours-rules
+  name: Job adjacency synergies and separations
+  job: Governs which activities belong beside each other and which must stay separated for fire, hygiene and smoke
+  why: Mill ↔ forge repairs, inn ↔ stables ↔ road fork, and trader ↔ pack apron ↔ stores all save wasted trips. Forge sparks/kilns must stay clear of thatch and the 51.7 m³ hay barn; stables/manure and
+    quench water must stay clear of the island bucket spot; kiln smoke must stay away from the street
+  basis: calculated
+  sources:
+  - RW-LORE-001
+  - RW-HIST-065
+  - cities/riverwood/atlas/landfacts.md
+  next: S4 turns every close/apart rule into real parcel spacing and fire breaks
+- id: S2-war-lumber
+  name: Soldiers now buy the lumber
+  job: Mentions the war as a recent change, with no income figure
+  why: Gerdur says the lumber once went into houses and furniture and that soldiers now buy it all. It may help for a season, but a village cannot count on it. The user decided on 23 December 2026 to keep
+    these orders out of the budget. Kings often paid for war supplies late
+  basis: source
+  sources:
+  - RW-LORE-006
+  - RW-HIST-070
+  - reviews/riverwood_lumber_price.md
+  next: Narration may mention it. Do not say the war keeps Riverwood afloat
+- id: S2-room-needed
+  name: Floor space for stores and yards
+  job: Gives each store and working yard a size to plan with
+  why: Worked out from the fullest day of the year. Firewood takes the most room, 241 of 532 m². The log yard fits the 48 logs the village saws for itself.
+  basis: calculated
+  sources:
+  - engine/people.py
+  - cities/riverwood/atlas/people.yaml
+  - RW-REC-071
+  next: S3 checks access to each yard. S4 places them
+- id: S2-open-ordinary-sales
+  name: Lumber sales before the war
+  job: 'Sets our call: sell boards and build homes at the same time, while the village is small'
+  why: A village of 14 burns far less than one of 34, so it has trees to sell and trees to build with. One home at a time, all 4 new ones stand after about 14 years. That needs a buyer who pays 3½d a board.
+    It also needs logs brought down by sled every winter, about 115 a year even once the building is done. The books on this sheet count no sales.
+  basis: design
+  sources:
+  - RW-LORE-006
+  - RW-HIST-069
+  - RW-REC-040
+  - pipeline/cities/riverwood/atlas/data/growth.json
+  question: Sell the boards to the soldiers, or build homes with them?
+  next: Carry selling and building through S9 and S16 as one of the sharpest village arguments
+- id: S2-forge-clear
+  name: A safer roof for the forge
+  job: Changes one roof from the game and keeps hay and firewood away from sparks
+  why: In the game Alvor's hearth burns under boards and thatch. That was a known danger long ago. After the fire of 1212, London banned new thatch, allowed shingles and had old bakehouses and brewhouses
+    plastered inside and out. So Alvor's building gets a shingle roof, with plaster under it above the hearth. Shingles still burn, but they were an accepted choice. The other homes keep their thatch
+  basis: calculated
+  sources:
+  - RW-GAME-021
+  - RW-HIST-077
+  - RW-HIST-071
+  - RW-HIST-072
+  - RW-REC-041
+  - engine/unknowns.py
+  next: S4 draws the new roof and keeps homes, hay and big firewood stacks at least 11 m from the hearth, even if other buildings move closer together
+- id: S2-winter-spoilage
+  name: Winter spoilage
+  job: Tests whether the 30-day reserve covers normal losses
+  why: Winter stores hold 150 days of supplies. Losses on modern small farms would cost 2 to 9 days of grain, and barn storage 3 to 12 days of hay. The reserve covers that. A store that goes badly wrong
+    could lose 30 to 40 days of grain, which uses all of it. We have no good figure for vegetables or dairy
+  basis: calculated
+  sources:
+  - RW-HIST-073
+  - RW-HIST-074
+  - RW-REC-040
+  - engine/unknowns.py
+  next: S4 raises the grain floor, keeps the cellar cool and splits the grain between more than one store
+- id: S2-open-outside-employers
+  name: Who hires Riverwood's workers?
+  job: Fixes outside work on Whiterun's farms at harvest and road haulage year-round
+  why: Workers go to Whiterun's farms at harvest, then pack and cart along the road the rest of the year. The game map compresses farm sizes, so real work lives down the road beyond the bridge.
+  basis: design
+  sources:
+  - RW-HIST-075
+  - RW-REC-040
+  - cities/riverwood/livelihood.md
+  question: If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?
+  next: S3 keeps bridge and road departures clear for workers away days at a time
+- id: S2-open-thatch-supply
+  name: Where does the thatch come from?
+  job: Places winter reed cutting at Lake Ilinalta (7 to 8 days a year)
+  why: The village cuts thatch reed at Lake Ilinalta in winter in 7 to 8 days (RW-REC-053). The reed bed is our call because Skyrim has no reed plants — keeping the known homes thatched while new homes
+    get mill shingles.
+  basis: design
+  sources:
+  - RW-GAME-020
+  - RW-GAME-017
+  - RW-HIST-067
+  - RW-HIST-068
+  - RW-HIST-076
+  - RW-REC-040
+  - RW-REC-053
+  question: Riverwood has a sawmill — why keep the oldest homes thatched instead of switching every roof to shingles?
+  next: Keep the known thatched roofs and bring winter reed bundles up from Lake Ilinalta
 unknowns:
-  - title: "Should a forge have a thatched roof?"
-    item: S2-forge-clear
-    sure: likely
-    answer: "No. Alvor gets wood shingles from the mill with plaster above the hearth, and hay and firewood stay {forge_clear} m away. The other five known homes keep their thatch."
-    limit: "London allowed shingles in 1212, though sparks still matter."
-    ask: "Keep Alvor's thatch because it is lore, or change it so he survives the night?"
-  - title: "How much food spoils over winter?"
-    item: S2-winter-spoilage
-    sure: likely
-    answer: "We split grain across raised piers, a cool cellar and a reserve crib so one bad store never wipes out the {reserve}-day buffer (normal loss: {grain} d grain, {hay} d hay out of {held})."
-    limit: "One spoiled bin could still take {unlucky} days of grain."
-    ask: "Would you keep all the grain in one good store or split it between homes?"
-  - title: "Where does the thatch come from?"
-    item: S2-open-thatch-supply
-    sure: likely
-    answer: "Lake Ilinalta reed cut in winter (7–8 d/yr; {reed_cut} ha of {shallow} ha shallows). The reed bed is our call since the game has no reed; new homes take mill shingles instead."
-    limit: "Reeds beat buying straw from Whiterun on a tight budget."
-    ask: "Riverwood has a sawmill. Why do you think its oldest homes are thatched?"
-  - title: "Who hires Riverwood's workers?"
-    item: S2-open-outside-employers
-    sure: likely
-    answer: "Whiterun's farms at harvest ({harvest} d across ~{farmland} ha of real farmland beyond the shrunk game map), then packing and carting on the road the rest of the year."
-    limit: "Workers stay away for days at a time."
-    ask: "If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?"
-  - title: "Sell boards to the soldiers, or build homes?"
-    item: S2-open-ordinary-sales
-    sure: likely
-    answer: "Both. The small village has enough trees to sell boards and build, so all six homes stand after about 11 years. The yearly books on this sheet count no sale."
-    limit: "Castle prices swing from almost nothing to the full {loss}d gap."
-    ask: "Sell the boards to the soldiers, or build homes with them?"
-
-# Structured job ground requirements (S2 Tab 3 — integrates S1 winter sun & flood margins)
+- title: Should a forge have a thatched roof?
+  item: S2-forge-clear
+  sure: likely
+  answer: No. Alvor gets wood shingles from the mill with plaster above the hearth, and hay and firewood stay {forge_clear} m away. The other five known homes keep their thatch.
+  limit: London allowed shingles in 1212, though sparks still matter.
+  ask: Keep Alvor's thatch because it is lore, or change it so he survives the night?
+- title: How much food spoils over winter?
+  item: S2-winter-spoilage
+  sure: likely
+  answer: 'We split grain across raised piers, a cool cellar and a reserve crib so one bad store never wipes out the {reserve}-day buffer (normal loss: {grain} d grain, {hay} d hay out of {held}).'
+  limit: One spoiled bin could still take {unlucky} days of grain.
+  ask: Would you keep all the grain in one good store or split it between homes?
+- title: Where does the thatch come from?
+  item: S2-open-thatch-supply
+  sure: likely
+  answer: Lake Ilinalta reed cut in winter (7–8 d/yr; {reed_cut} ha of {shallow} ha shallows). The reed bed is our call since the game has no reed; new homes take mill shingles instead.
+  limit: Reeds beat buying straw from Whiterun on a tight budget.
+  ask: Riverwood has a sawmill. Why do you think its oldest homes are thatched?
+- title: Who hires Riverwood's workers?
+  item: S2-open-outside-employers
+  sure: likely
+  answer: Whiterun's farms at harvest ({harvest} d across ~{farmland} ha of real farmland beyond the shrunk game map), then packing and carting on the road the rest of the year.
+  limit: Workers stay away for days at a time.
+  ask: If you lived here, would you stay for mill shifts or chase harvest wages near Whiterun?
+- title: Sell boards to the soldiers, or build homes?
+  item: S2-open-ordinary-sales
+  sure: likely
+  answer: Both. The small village has enough trees to sell boards and build, so the 4 new homes stand after about 14 years. The yearly books on this sheet count no sale.
+  limit: Castle prices swing from almost nothing to the full {loss}d gap.
+  ask: Sell the boards to the soldiers, or build homes with them?
 job_needs:
-  - job: Sawmill & log/board yards
-    space: "Mill 8.8×15.3 m. Trial: {logs} m² for a year of logs, {boards} m² for drying boards"
-    water: "Mill arm drive (40 shifts, Mar–May)"
-    sun_s1: "3.7 h midwinter (0 dark d/yr at 45° N) — sunniest spot"
-    flood_s1: "1.7 m margin — wetted at +2 m flood"
-    access: "Water/skid entry for logs; bridgehead carry for boards"
-    hazard: "Saw noise, flying chips, wet bark runoff"
-    open_flag: false
-  - job: Forge & charcoal store
-    space: "House and forge 18.7×9.2 m. Trial: {charcoal} m² for charcoal. Keep 11 m clear of thatch, hay and wood"
-    water: "Quench trough (keep slag/oil out of bucket-fill)"
-    sun_s1: "0.3 h midwinter (0 dark d/yr at 45° N)"
-    flood_s1: "1.9 m margin — wetted at +2 m flood"
-    access: "Main street frontage for wagon/axe repairs"
-    hazard: "Sparks, charcoal dust, smoke — apart from thatch & hay"
-    open_flag: false
-  - job: Inn & guest stables
-    space: "Inn 21.8×18.6 m. Trial: {stables} m² for 7 horses"
-    water: "200 L/d guest water + horse troughs"
-    sun_s1: "0.2 h midwinter (0 dark d/yr at 45° N)"
-    flood_s1: "5.3 m margin — safely dry"
-    access: "Road fork / bridge approach for riders & carts"
-    hazard: "Manure, horse smell, flies — keep apart from drinking intake"
-    open_flag: false
-  - job: Trader & bulk food stores
-    space: "Shop 12.2×9.2 m. Trial: {wheat} m² for wheat, {oats_and_foods} m² for oats and other food, {pack_string_ties} m² to tie 8 pack animals"
-    water: "Dry-only storage; roof drip cleared"
-    sun_s1: "0 h midwinter (25 dark d/yr at 45° N) — cool shade aids cellar"
-    flood_s1: "3.4 m margin — dry to +3 m, wet at +4 m"
-    access: "8-animal pack-string unloading apron (63 loads Apr–Nov)"
-    hazard: "Rodents, dampness, spoilage — raise grain floor off earth"
-    open_flag: false
-  - job: Household firewood stacks
-    space: "Trial: {firewood} m² under cover with access, split between homes"
-    water: "Roofed & elevated off wet ground to season"
-    sun_s1: "Sunny river-side yards dry faster; dark back bench stays damp"
-    flood_s1: "Place above +2 m line so winter fuel stays dry"
-    access: "Split beside each home door; winter haul from woods"
-    hazard: "Fuel bulk & fire spread — keep off forge wall"
-    open_flag: false
-  - job: Charcoal kiln & woodland crews
-    space: "Outside village edge inside 85.44 ha working forest"
-    water: "Damp earth/mud to seal mounds; stream buffer kept"
-    sun_s1: "Cool shady slope acceptable for mound burning"
-    flood_s1: "Well above river flood reaches"
-    access: "Pack/skid track to forge charcoal store (7.9 m³/yr)"
-    hazard: "Heavy smoke, embers, carbon monoxide — outside the village (morning breeze drains northeast, RW-REC-056)"
-    open_flag: false
-  - job: Kitchen gardens & hand-grinding
-    space: "0.307 ha candidate gardens + porch/yard hand-quern corners"
-    water: "Separate greywater/bucket watering (not drinking trough)"
-    sun_s1: "Avoid 79–83 dark-day back corners (Gerdur/Faendal)"
-    flood_s1: "Bench ground mostly >3 m above pool"
-    access: "Close to doors — ~618 d/yr grinding is daily work"
-    hazard: "Light compost smell; stone dust on porch floors"
-    open_flag: false
-  - job: Hay & fodder barn
-    space: "Trial: {hay} m² for about 38 m³ of hay"
-    water: "Bone-dry roof & raised slats; no flood splash"
-    sun_s1: "Ventilated breezy edge beats damp shadow"
-    flood_s1: "Dry above +3 m / +4 m margin"
-    access: "Direct pack-string drop + easy barrow to stables"
-    hazard: "Extreme fire load — keep furthest from forge & kilns"
-    open_flag: false
-
-# Neighbour adjacency rules (S2 Tab 5)
+- job: Sawmill & log/board yards
+  space: 'Mill 8.8×15.3 m. Trial: {logs} m² for a year of logs, {boards} m² for drying boards'
+  water: Mill arm drive (40 shifts, Mar–May)
+  sun_s1: 3.7 h midwinter (0 dark d/yr at 45° N) — sunniest spot
+  flood_s1: 1.7 m margin — wetted at +2 m flood
+  access: Water/skid entry for logs; bridgehead carry for boards
+  hazard: Saw noise, flying chips, wet bark runoff
+  open_flag: false
+- job: Forge & charcoal store
+  space: 'House and forge 18.7×9.2 m. Trial: {charcoal} m² for charcoal. Keep 11 m clear of thatch, hay and wood'
+  water: Quench trough (keep slag/oil out of bucket-fill)
+  sun_s1: 0.3 h midwinter (0 dark d/yr at 45° N)
+  flood_s1: 1.9 m margin — wetted at +2 m flood
+  access: Main street frontage for wagon/axe repairs
+  hazard: Sparks, charcoal dust, smoke — apart from thatch & hay
+  open_flag: false
+- job: Inn & guest stables
+  space: 'Inn 21.8×18.6 m. Trial: {stables} m² for 7 horses'
+  water: 200 L/d guest water + horse troughs
+  sun_s1: 0.2 h midwinter (0 dark d/yr at 45° N)
+  flood_s1: 5.3 m margin — safely dry
+  access: Road fork / bridge approach for riders & carts
+  hazard: Manure, horse smell, flies — keep apart from drinking intake
+  open_flag: false
+- job: Trader & bulk food stores
+  space: 'Shop 12.2×9.2 m. Trial: {wheat} m² for wheat, {oats_and_foods} m² for oats and other food, {pack_string_ties} m² to tie 8 pack animals'
+  water: Dry-only storage; roof drip cleared
+  sun_s1: 0 h midwinter (25 dark d/yr at 45° N) — cool shade aids cellar
+  flood_s1: 3.4 m margin — dry to +3 m, wet at +4 m
+  access: 8-animal pack-string unloading apron (63 loads Apr–Nov)
+  hazard: Rodents, dampness, spoilage — raise grain floor off earth
+  open_flag: false
+- job: Household firewood stacks
+  space: 'Trial: {firewood} m² under cover with access, split between homes'
+  water: Roofed & elevated off wet ground to season
+  sun_s1: Sunny river-side yards dry faster; dark back bench stays damp
+  flood_s1: Place above +2 m line so winter fuel stays dry
+  access: Split beside each home door; winter haul from woods
+  hazard: Fuel bulk & fire spread — keep off forge wall
+  open_flag: false
+- job: Charcoal kiln & woodland crews
+  space: Outside village edge at the edge of the near woods
+  water: Damp earth/mud to seal mounds; stream buffer kept
+  sun_s1: Cool shady slope acceptable for mound burning
+  flood_s1: Well above river flood reaches
+  access: Pack/skid track to forge charcoal store (7.9 m³/yr)
+  hazard: Heavy smoke, embers, carbon monoxide — outside the village (morning breeze drains northeast, RW-REC-056)
+  open_flag: false
+- job: Kitchen gardens & hand-grinding
+  space: 0.307 ha candidate gardens + porch/yard hand-quern corners
+  water: Separate greywater/bucket watering (not drinking trough)
+  sun_s1: Avoid 79–83 dark-day back corners (Gerdur/Faendal)
+  flood_s1: Bench ground mostly >3 m above pool
+  access: Close to doors — ~618 d/yr grinding is daily work
+  hazard: Light compost smell; stone dust on porch floors
+  open_flag: false
+- job: Hay & fodder barn
+  space: 'Trial: {hay} m² for about 38 m³ of hay'
+  water: Bone-dry roof & raised slats; no flood splash
+  sun_s1: Ventilated breezy edge beats damp shadow
+  flood_s1: Dry above +3 m / +4 m margin
+  access: Direct pack-string drop + easy barrow to stables
+  hazard: Extreme fire load — keep furthest from forge & kilns
+  open_flag: false
 neighbours:
   close:
-    - pair: "Sawmill ↔ Alvor's forge"
-      why: "Immediate blade sharpening, wedge and iron-strap repairs during short Mar–May saw shifts (RW-LORE-001)."
-    - pair: "Sleeping Giant Inn ↔ Stables & road fork"
-      why: "Travellers pay 2d bed + 2d horse-day; easy sightline from the bridge fork pulls riders off the road."
-    - pair: "Riverwood Trader ↔ Pack apron ↔ Raised granary/cellar"
-      why: "Unloading 63 pack loads (8-animal strings) straight into dry/cold stores saves double handling."
-    - pair: "Stables ↔ Hay & oat barn"
-      why: "Daily fodder carries (~25.3 t/yr) stay short and dry without crossing the muddy main street."
-    - pair: "Homes ↔ Kitchen gardens & porch querns"
-      why: "Grinding (~618 d/yr) and tending greens happen daily in small bursts between domestic chores."
+  - pair: Sawmill ↔ Alvor's forge
+    why: Immediate blade sharpening, wedge and iron-strap repairs during short Mar–May saw shifts (RW-LORE-001).
+  - pair: Sleeping Giant Inn ↔ Stables & road fork
+    why: Travellers pay 2d bed + 2d horse-day; easy sightline from the bridge fork pulls riders off the road.
+  - pair: Riverwood Trader ↔ Pack apron ↔ Raised granary/cellar
+    why: Unloading 56 pack loads straight into dry/cold stores saves double handling.
+  - pair: Stables ↔ Hay & oat barn
+    why: Daily fodder carries (~25.3 t/yr) stay short and dry without crossing the muddy main street.
+  - pair: Homes ↔ Kitchen gardens & porch querns
+    why: Grinding (437 days a year) and tending greens happen daily in small bursts between domestic chores.
   apart:
-    - pair: "Forge hearth & sparks ✕ Thatch, hay & firewood"
-      why: "Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own thatch hangs over it, so his building changes to shingles."
-    - pair: "Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood"
-      why: "Dry loose hay and 199 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart."
-    - pair: "Stables, manure & forge quench ✕ Bucket spot"
-      why: "Untreated drinking water (~1,080 L/d peak) comes from the far side of the mill island. Keep dung and washing on the village arm."
-    - pair: "Charcoal earth-mound kilns ✕ Village street & inn beds"
-      why: "Days of dense smouldering smoke belong outside the settlement edge in the working woods."
-    - pair: "Sawmill log skid & noisy wheel ✕ Quiet inn guest beds"
-      why: "Log hauling and the pounding saw stay on the island bank opposite the inn's road-facing porch."
+  - pair: Forge hearth & sparks ✕ Thatch, hay & firewood
+    why: Keep 11 m or more clear. Sven's roof is 46 m from the hearth. Alvor's own thatch hangs over it, so his building changes to shingles.
+  - pair: Forge / charcoal kilns ✕ Hay barn (51.7 m³) & covered firewood
+    why: Dry hay and 168 m² of stacked pine are Riverwood's largest fuel loads — keep them well apart.
+  - pair: Stables, manure & forge quench ✕ Bucket spot
+    why: Untreated drinking water (~1,080 L/d peak) comes from the far side of the mill island. Keep dung and washing on the village arm.
+  - pair: Charcoal earth-mound kilns ✕ Village street & inn beds
+    why: Days of dense smouldering smoke belong outside the settlement edge in the working woods.
+  - pair: Sawmill log skid & noisy wheel ✕ Quiet inn guest beds
+    why: Log hauling and the pounding saw stay on the island bank opposite the inn's road-facing porch.
   map_links:
-    - a: "0004F743"
-      b: "00018FE2"
-      kind: close
-      label: "Saw repairs"
-    - a: "0002D763"
-      b: "00012DF6"
-      kind: close
-      label: "Trade / guests"
-    - a: "00018FE2"
-      b: "0001C5AA"
-      kind: apart
-      label: "46 m clear"
-    - a: "0002D763"
-      b: "00022469"
-      kind: close
-      label: "Rider approach"
-    - a: "00034EC1"
-      b: "0004F743"
-      kind: close
-      label: "Owner → mill"
-    - a: "00019053"
-      b: "00034EC1"
-      kind: close
-      label: "Dark back edge"
-
-# Six filmable documentary cues showing the strain (NO characters / NO crowds!)
+  - a: 0004F743
+    b: 00018FE2
+    kind: close
+    label: Saw repairs
+  - a: 0002D763
+    b: 00012DF6
+    kind: close
+    label: Trade / guests
+  - a: 00018FE2
+    b: 0001C5AA
+    kind: apart
+    label: 46 m clear
+  - a: 0002D763
+    b: 00022469
+    kind: close
+    label: Rider approach
+  - a: 00034EC1
+    b: 0004F743
+    kind: close
+    label: Owner → mill
+  - a: 00019053
+    b: 00034EC1
+    kind: close
+    label: Dark back edge
 strain_cues:
-  - num: 1
-    title: "Boards stacked to leave"
-    shot: "Fresh boards tied and waiting by the mill, then a slow move to an old patched wall in the village."
-    why: "Gerdur says soldiers now buy all the lumber (RW-LORE-006). New timber leaves while the village mends what it has. Show no soldiers and give no price."
-    metric_key: saw_note
-  - num: 2
-    title: "Locked, raised grain store & cool cellar"
-    shot: "Elevating stone pier pads, tight-fitted timber shutters and iron hasp on the trader's grain crib."
-    why: "Missing one November pack batch empties oats Dec 26, hay Jan 25 and flour Mar 3–4 — zero grain grows locally (0 wheat plants)."
-    metric_key: grain_note
-  - num: 3
-    title: "Wall-to-wall covered firewood"
-    shot: "Long street pan across stacked split pine under low eaves behind woven wattle."
-    why: "Every spare strip hides winter survival fuel: 199 m² under cover (298 m³ stacked) out of the 264.5 m³ of wood the village uses each year."
-    metric_key: wood_note
-  - num: 4
-    title: "Half-empty winter stables & stacked hay loft"
-    shot: "Cold morning light cutting across empty tie-stalls beside a towering compressed hay bay."
-    why: "The village has room for 5 visiting horses, but on most nights only 1 or 2 come. The Inn is a quiet place, as its keeper says."
-    metric_key: stable_note
-  - num: 5
-    title: "Worn hand-querns beside every porch"
-    shot: "Close-up of dusted hand millstone, swept meal cloth and woven grain scoop in morning shade."
-    why: "Hand-grinding consumes ~618 worker-days a year — roughly 15 times the sawmill's working time."
-    metric_key: grind_note
-  - num: 6
-    title: "Patched thatch & humble wattle fences"
-    shot: "Static telephoto along uneven roof repair bands, mossy north slopes and lashed brush fencing."
-    why: "Money goes on food first. 12 homes need 2,504 m² of reed/thatch with no wheat straw, and yards stay cheap wattle."
-    metric_key: cash_note
-
-# Final handoff panel: what the people and work ask of Sheet S3 (Movement)
+- num: 1
+  title: Boards stacked to leave
+  shot: Fresh boards tied and waiting by the mill, then a slow move to an old patched wall in the village.
+  why: Gerdur says soldiers now buy all the lumber (RW-LORE-006). New timber leaves while the village mends what it has. Show no soldiers and give no price.
+  metric_key: saw_note
+- num: 2
+  title: Locked, raised grain store & cool cellar
+  shot: Elevating stone pier pads, tight-fitted timber shutters and iron hasp on the trader's grain crib.
+  why: Missing one November pack batch empties oats Dec 26, hay Jan 25 and flour Mar 3–4 — zero grain grows locally (0 wheat plants).
+  metric_key: grain_note
+- num: 3
+  title: Wall-to-wall covered firewood
+  shot: Long street pan across stacked split pine under low eaves behind woven wattle.
+  why: 'Every spare strip hides winter firewood: 168 m² under cover.'
+  metric_key: wood_note
+- num: 4
+  title: Half-empty winter stables & stacked hay loft
+  shot: Cold morning light cutting across empty tie-stalls beside a towering compressed hay bay.
+  why: The village has room for 5 visiting horses, but on most nights only 1 or 2 come. The Inn is a quiet place, as its keeper says.
+  metric_key: stable_note
+- num: 5
+  title: Worn hand-querns beside every porch
+  shot: Close-up of dusted hand millstone, swept meal cloth and woven grain scoop in morning shade.
+  why: Grinding by hand takes 437 days of work a year. The saw takes 33.
+  metric_key: grind_note
+- num: 6
+  title: Patched thatch & humble wattle fences
+  shot: Static telephoto along uneven roof repair bands, mossy north slopes and lashed brush fencing.
+  why: Money goes on food first, so roofs get patched and yards stay cheap woven rods.
+  metric_key: cash_note
 asks_for_s3:
-  - "Trace an 8-animal pack string (63 loads, Apr–Nov) from the valley yard in the north, over the stone bridge, to the Trader unloading apron without blocking the street or horse tie-ups."
-  - "Solve daily bucket-water trips (880 L residents + 60 L for guests, 200 L when the Inn is full) from the island bucket spot [667.5, -1381.2] — where do people cross carts, horses and forge quench?"
-  - "Map raw sawlogs (58 per year) from the 85.44 ha working woods onto the river island, and finished dry boards off the island without conflicting with +2 m flood access."
-  - "Separate noisy/muddy heavy routes (charcoal haul, manure barrows, hay drops to the 51.7 m³ barn) from clean guest arrival paths to the Sleeping Giant Inn."
-  - "Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time (1,668 paid outside days/yr in S2; 1,648 after S9's fence and hay upkeep; 12 away at once) across the bridge and southwest exit."
-  - "Test whether loaded carts can climb any reach or whether Riverwood is permanently pack-mule and handcart territory inside the village street."
+- Trace an 8-animal pack string (63 loads, Apr–Nov) from the valley yard in the north, over the stone bridge, to the Trader unloading apron without blocking the street or horse tie-ups.
+- Solve daily bucket-water trips (880 L residents + 60 L for guests, 200 L when the Inn is full) from the island bucket spot [667.5, -1381.2] — where do people cross carts, horses and forge quench?
+- Map raw sawlogs (48 a year) from the near woods onto the river island, and finished dry boards off the island without conflicting with +2 m flood access.
+- Separate noisy/muddy heavy routes (charcoal haul, manure barrows, hay drops to the 51.7 m³ barn) from clean guest arrival paths to the Sleeping Giant Inn.
+- Check winter snow/ice pinch points for people leaving for outside work, who may stay away for days at a time across the bridge and southwest exit.
+- Test whether loaded carts can climb any reach or whether Riverwood is permanently pack-mule and handcart territory inside the village street.

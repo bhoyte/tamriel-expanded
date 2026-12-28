@@ -360,6 +360,8 @@ def drawn_wrong(rows, items, cfg, strips, marks, ground, flood, height=None):
             continue  # It stands where the game put it.
         bad += [f"{n}: stands on {what}" for value, what in ((1, "water"), (2, "rock")) if (read(ground, p) == value).mean() > 0.02]
         for s in strips:
+            if s["id"] == "KC-7" and n == "YD-horse-bank":
+                continue  # The horse way ends on this bank.
             if cKDTree(mv.even(np.array(s["path_m"], float))).query(p)[0].min() < cfg["strip_half_m"][s["id"]] - 0.25:
                 bad.append(f"{n}: stands on keep-clear strip {s['id']}")
         rise = read(flood, p)

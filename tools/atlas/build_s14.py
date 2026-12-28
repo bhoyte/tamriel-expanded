@@ -60,9 +60,8 @@ def build() -> None:
     if mill_path.exists():
         ml = json.loads(mill_path.read_text(encoding="utf-8"))
         mill_out = {
-            "ledges": ml.get("ledges", []),
+            "weirs": ml.get("weirs", []),
             "raise_m": ml.get("raise_m", 0.5),
-            "gap": ml.get("gap", {}),
             "wheel": ml.get("wheel", {}),
         }
     ground_yaml = yaml.safe_load((ATLAS_DIR / "ground.yaml").read_text(encoding="utf-8"))
@@ -376,8 +375,8 @@ function buildMap(){
   const gB = el('g', { id: 'ly-bldgs' }, svg);
   D.shapes.forEach(s => el('polygon', { points: ptsStr(s.footprint_m), fill: 'rgba(30,24,20,.45)', stroke: s.known?'#d6cbb8':'#8a8070', 'stroke-width': 0.7 }, gB));
   D.s5_lines.forEach(b => el('polyline', { points: ptsStr(b.line_m), fill: 'none', stroke: '#c2925b', 'stroke-width': 0.65, 'stroke-opacity': 0.7 }, gB));
-  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
-    D.mill.ledges.forEach(lg => {
+  if (D.mill && D.mill.weirs && D.mill.weirs.length) {
+    D.mill.weirs.forEach(lg => {
       const lPts = ptsStr(lg.line_m);
       el('polyline', { points: lPts, fill: 'none', stroke: '#9aa4ad', 'stroke-width': 4.0, 'stroke-linecap': 'round' }, gB);
       el('polyline', { points: lPts, fill: 'none', stroke: '#e6f7ff', 'stroke-width': 1.2, 'stroke-dasharray': '2.2,2.2' }, gB);
@@ -386,7 +385,7 @@ function buildMap(){
       const [wx, wy] = toSvg(D.mill.wheel.at_m[0], D.mill.wheel.at_m[1]);
       el('circle', { cx: wx, cy: wy, r: 2.5, fill: '#5cc8d7', stroke: '#0b1116', 'stroke-width': 0.8 }, gB);
       const mlb = el('text', { x: wx + 3.5, y: wy + 6, 'text-anchor': 'start', fill: '#a5f3fc', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, gB);
-      mlb.textContent = `Rock ledge · ${D.mill.gap.wide_m} m gap`;
+      mlb.textContent = `Mill wheel and weir`;
     }
   }
 

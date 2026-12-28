@@ -2,318 +2,266 @@
 # Drafted by gemini (draftsman). Checked by engine/atlas.py --check and engine/infill.py.
 # Chosen by the user on 2026-12-25: Option B (41 shapes: 7 known + 6 village-side homes + 16 stores/work/yards + 12 home wood racks).
 # Options A and C included for comparison. Fire-gap & rockfall settled via RW-REC-050/051, RW-HIST-100..103.
-
 sheet: S4
 title: Plots and buildings
 status: drafted
-buildings: &id002
-- &id020
-  id: Sleeping Giant Inn
+buildings:
+- id: Sleeping Giant Inn
   label: Sleeping Giant Inn
   kind: work
   known: true
   burns_easily: true
-  footprint_m: [[783.41, -1445.94], [768.84, -1462.12], [782.63, -1474.54], [797.2, -1458.36]]
-  door_m: &id003 [776.54, -1460.57]
-  size_m: &id004 [21.8, 18.6]
+  footprint_m: [[750.5, -1449.3], [735.93, -1465.48], [749.72, -1477.9], [764.29, -1461.72]]
+  door_m: [743.63, -1463.93]
+  size_m: [21.8, 18.6]
   roof_deg: 45
   materials: Fieldstone plinth, dark upright planks, heavy posts, 45° reed/straw thatch
   users: Orgnar & Delphine (2 residents) plus about 3 guests a night in season, with beds for 10
-  facing: Northwest toward the bridge/street fork (1° off the game road)
+  facing: Northwest, with a free path to the door
   plan_type: inn
-  keeps_clear: KC-1 street spine and KC-2 bridge ramp turnout at P5 (8.3 m clear)
-  dont_know: Exact thatch replacement source (lake reeds vs bought straw) and tree-shaded sun.
-  role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
-- &id021
-  id: Riverwood Trader
+  keeps_clear: 10.6 m from WK-stables, its nearest neighbour
+  dont_know: How it wears after a few wet years
+  role: Where travellers stop, and where the village sits down together
+- id: Riverwood Trader
   label: Riverwood Trader
   kind: home
   known: true
   burns_easily: true
-  footprint_m: [[728.74, -1495.54], [720.09, -1504.19], [726.58, -1510.68], [735.23, -1502.03]]
-  door_m: &id005 [725.82, -1503.17]
-  size_m: &id006 [12.2, 9.2]
+  footprint_m: [[715.2, -1483.9], [706.55, -1492.55], [713.04, -1499.04], [721.69, -1490.39]]
+  door_m: [712.28, -1491.53]
+  size_m: [12.2, 9.2]
   roof_deg: 43
   materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
   users: Lucan & Camilla Valerius (2 residents) plus pack carriers & shoppers
-  facing: Northwest onto the central street corridor (both doors on street side; no rear door in game)
+  facing: Northwest, with a free path to the door
   plan_type: trader
-  keeps_clear: P1 hub (16.6 m clear), T4 pinch (3.0 m clear), KC-1, KC-2, KC-3 and KC-4
-  dont_know: Whether a single timber porch floor handles damp +4 m flood fringes without rot.
-  role: General shop and central crossroads anchor with two stacked street doors (no rear door)
-- &id022
-  id: Alvor's house and forge
+  keeps_clear: 12.2 m from ST-granary, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: The shop, in the middle of the street
+- id: Alvor's house and forge
   label: Alvor's house and forge
   kind: work
   known: true
   burns_easily: false
   footprint_m: [[685.63, -1479.72], [698.86, -1466.49], [692.33, -1459.95], [679.09, -1473.19]]
-  door_m: &id007 [693.47, -1467.86]
-  size_m: &id008 [18.7, 9.2]
+  door_m: [693.47, -1467.86]
+  size_m: [18.7, 9.2]
   roof_deg: 42
   materials: Fieldstone plinth, dark timber posts/planks, wood SHINGLES + plaster over hearth (changed from thatch)
   users: Alvor, Sigrid & Dorthe (3 residents, 1 child); smithy repairs axes & saw blades
-  facing: Southeast toward the road and forge hearth (1° off the game road)
+  facing: Southeast, with a free path to the door
   plan_type: forge
-  keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
-  dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
-  role: Village smithy and household (3 residents); known roof switched from thatch to shingles. The doorway goes under when the river is up 3 m, so the family leaves at 2 m
-- &id009
-  id: Gerdur's house
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The smithy. The village is built round it
+- id: Gerdur's house
   label: Gerdur's house
   kind: home
   known: true
   burns_easily: true
-  footprint_m: [[771.59, -1547.78], [758.74, -1561.57], [770.29, -1572.34], [783.15, -1558.55]]
-  door_m: [773.09, -1558.02]
+  footprint_m: [[742.9, -1516.2], [730.05, -1529.99], [741.6, -1540.76], [754.46, -1526.97]]
+  door_m: [744.4, -1526.44]
   size_m: [18.9, 15.8]
   roof_deg: 43
   materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
   users: Gerdur, Hod & Frodnar (3 residents, 1 child); owns the sawmill
-  facing: Northeast toward its own working yard (89° to the main street)
+  facing: Northeast, with a free path to the door
   plan_type: gerdur
-  keeps_clear: Upper-bench access lanes for R4 (water), R13 (mill) and R17 (firewood/hay)
-  dont_know: Cliff rockfall frequency on the rear slope (rocks can reach the bench, so slope pines stay unfelled — the kept wood, S11).
-  role: Mill-owner's larger dwelling on the high rear bench (3 residents)
-- &id023
-  id: Sven's house
+  keeps_clear: 11.2 m from WK-privies-south, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: The mill owner's home, on the upper side of the bench
+- id: Sven's house
   label: Sven's house
   kind: home
   known: true
   burns_easily: true
-  footprint_m: [[688.61, -1519.4], [677.57, -1525.49], [682.06, -1533.64], [693.1, -1527.55]]
-  door_m: &id010 [683.16, -1525.74]
-  size_m: &id011 [12.6, 9.3]
+  footprint_m: [[689.89, -1499.56], [678.85, -1505.65], [683.34, -1513.8], [694.38, -1507.71]]
+  door_m: [684.44, -1505.9]
+  size_m: [12.6, 9.3]
   roof_deg: 42
   materials: Fieldstone plinth, dark upright planks, heavy posts, 42° reed/straw thatch
   users: Sven & Hilde (2 residents); mill worker and evening inn bard
-  facing: North-northwest toward the south-entry road (6° off the game road)
+  facing: North-northwest, with a free path to the door
   plan_type: sven
-  keeps_clear: KC-4 board exit right behind/west and KC-6 passing cleanly clear of walls
-  dont_know: Exact thatch upkeep cost if pine shingles replace old reed roofs piecemeal.
-  role: Typical small street-edge worker home (12.6×9.3 m model reused for all 6 new homes)
-- &id012
-  id: Faendal's house
+  keeps_clear: 5.9 m from ST-charcoal, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: The first home inside the south gate
+- id: Faendal's house
   label: Faendal's house
   kind: home
   known: true
   burns_easily: true
-  footprint_m: [[715.4, -1582.15], [705.82, -1581.29], [704.99, -1590.49], [714.57, -1591.35]]
-  door_m: [710.34, -1584.6]
+  footprint_m: [[707.97, -1541.38], [698.39, -1540.52], [697.56, -1549.72], [707.14, -1550.58]]
+  door_m: [702.91, -1543.83]
   size_m: [9.6, 9.2]
   roof_deg: 43
   materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
   users: Faendal (1 resident); mill worker and hunter near the forest edge
-  facing: North toward the forest clearing and village bench (36° off main street)
+  facing: North, with a free path to the door
   plan_type: faendal
-  keeps_clear: KC-6 foot path starting from door past steep T1 (0.0 m at 30% rule)
-  dont_know: Cliff rockfall frequency below the southeast mountain wall (slope pines stay unfelled — the kept wood, S11).
-  role: Compact woodland-edge cottage (9.6×9.2 m) with the longest water walk
-- &id013
-  id: Sawmill
+  keeps_clear: 13.6 m from WK-privies-south, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: The smallest home, at the edge of the trees
+- id: Sawmill
   label: Sawmill
   kind: work
   known: true
   burns_easily: false
   footprint_m: [[628.13, -1451.81], [634.32, -1458.05], [645.15, -1447.31], [638.96, -1441.07]]
-  door_m: &id001 [632.54, -1453.96]
+  door_m: [632.54, -1453.96]
   size_m: [8.8, 15.3]
   roof_deg: 45
   materials: Open heavy timber frame on stone piers, 45° split-pine wood SHINGLES
   users: Owned by Gerdur; worked by Hod, Sven, Faendal & NH-1 mill crew
-  facing: Open sides along the mill arm and waterwheel (14° off street axis)
+  facing: Southwest, towards the river
   plan_type: sawmill
-  keeps_clear: Mill arm wheel race, south walkway head (KC-4) and island bucket spot
-  dont_know: Peak current velocity, ice-jam crests and spring breakup timing affecting March startup.
-  role: Island sash-saw mill cutting 58 local logs/yr (40 shifts, starting with 16 in March)
-- &id014
-  id: NH-1
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The reason the village is here
+- id: NH-1
   label: NH-1 · Mill-Yard & Carpentry
   kind: home
   known: false
-  site_id: H8
   burns_easily: true
-  footprint_m: &id024 [[702.8, -1534.4], [693.9, -1543.3], [700.4, -1549.9], [709.3, -1541.0]]
-  door_m: [698.3, -1538.8]
+  footprint_m: [[700.3, -1521.35], [687.7, -1521.35], [687.7, -1530.65], [700.3, -1530.65]]
+  door_m: [694.0, -1530.65]
   size_m: [12.6, 9.3]
   roof_deg: 48
-  materials: Fieldstone plinth (1.3 m fall), dark planks, 48° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): spring saw shifts, hewing, board curing & upkeep'
-  facing: Northwest behind Sven's (21.5 m off the Sven–Trader street line; 11.3 m from curved KC-1)
+  materials: Fieldstone plinth (0.5 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+  users: Five people. Saws in spring, hews and mends the rest of the year
+  facing: South, with a free path to the door
   plan_type: new_home
-  keeps_clear: 11.7 m from Sven's; clear of KC-1, KC-4 and KC-6; 10.8 m from ST-charcoal
-  dont_know: Exact slope under the rear garden fence.
-  role: New worker home behind Sven's, closest village-side home to Sawmill (137 m); does NOT close street gap
-- &id015
-  id: NH-2
-  label: NH-2 · Inn, Trade & Services
+  keeps_clear: 9.2 m from Sven's house, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: A home on the lane behind Sven's
+- id: NH-2
+  label: NH-2 · Inn, Trade & Stabling
   kind: home
   known: false
-  site_id: H5
   burns_easily: true
-  footprint_m: &id025 [[758.3, -1474.5], [758.3, -1487.1], [767.6, -1487.1], [767.6, -1474.5]]
-  door_m: [758.3, -1480.8]
+  footprint_m: [[733.71, -1494.86], [745.88, -1498.12], [748.29, -1489.14], [736.12, -1485.88]]
+  door_m: [742.2, -1487.51]
   size_m: [12.6, 9.3]
   roof_deg: 48
-  materials: Fieldstone plinth (1.3 m fall), dark planks, 48° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): inn hearth, beds, laundry, bucket water & outside work'
-  facing: West toward the Trader–Inn street corridor (12.0 m from KC-1)
+  materials: Fieldstone plinth (0.4 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+  users: Five people. Looks after the Inn's beds, linen and guests' horses
+  facing: North-northeast, with a free path to the door
   plan_type: new_home
-  keeps_clear: 10.1 m from the thatched Sleeping Giant Inn; keeps KC-1 and KC-2 open
-  dont_know: Whether a 64° angle off the street reads right at eye height or should turn 15° closer.
-  role: ONLY new home that truly fills a main street gap (52 m Trader–Inn stretch); shortest new-home water walk
-- &id016
-  id: NH-3
+  keeps_clear: 4.6 m from ST-grain-reserve, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: A home between the Trader and the Inn
+- id: NH-3
   label: NH-3 · Gardens & Preserving
   kind: home
   known: false
-  site_id: H27
   burns_easily: true
-  footprint_m: [[797.2, -1417.5], [784.6, -1417.5], [784.6, -1426.8], [797.2, -1426.8]]
-  door_m: [790.9, -1426.8]
+  footprint_m: [[784.17, -1472.26], [775.26, -1481.17], [781.83, -1487.74], [790.74, -1478.83]]
+  door_m: [779.71, -1476.71]
   size_m: [12.6, 9.3]
   roof_deg: 48
-  materials: Fieldstone plinth (1.0 m fall), dark planks, 48° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): kitchen plots, salting/drying greens & hand-grinding'
-  facing: South toward the sunlit yard, Inn and northeast garden plots (YD-gardens)
+  materials: Fieldstone plinth (0.3 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+  users: Five people. Grows, salts and dries food for the village
+  facing: Northwest, with a free path to the door
   plan_type: new_home
-  keeps_clear: 19.2 m north of Inn; clear of KC-2 bridge ramp and 6.7 m bridge neck
-  dont_know: Exposed wind from the open bridge corridor and winter snow drift depth.
-  role: Sunniest new home (1.5 h midwinter, 0 dark d/yr) paired with the sunny kitchen gardens
-- &id017
-  id: NH-4
-  label: NH-4 · Cart Repair & Stabling
+  keeps_clear: 4.5 m from ST-hay-barn, its nearest neighbour
+  dont_know: How the family would change it after a few winters
+  role: A home on the sunny side, by the gardens
+- id: NH-4
+  label: NH-4 · Woodland & Hauling
   kind: home
   known: false
-  site_id: H26
   burns_easily: true
-  footprint_m: [[801.1, -1453.7], [807.4, -1464.6], [815.4, -1459.9], [809.1, -1449.0]]
-  door_m: [804.2, -1459.2]
+  footprint_m: [[657.26, -1543.83], [666.17, -1552.74], [672.74, -1546.17], [663.83, -1537.26]]
+  door_m: [668.29, -1541.71]
   size_m: [12.6, 9.3]
   roof_deg: 48
-  materials: Fieldstone plinth (1.1 m fall), dark planks, 48° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): 2 resident + 5 visiting horses, carts & pack harnesses'
-  facing: West-southwest toward Sleeping Giant Inn (5.8 m plot gap incl. porch; 11.1 m wall-to-wall) and WK-stables
+  materials: Fieldstone plinth (0.5 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+  users: Five people. Fells in winter, hauls logs and firewood, brings in the last loads
+  facing: Northeast, with a free path to the door
   plan_type: new_home
-  keeps_clear: '11.1 m wall-to-wall east of Sleeping Giant Inn (5.8 m plot-to-plot incl. porch); NH-4 front wall wears clay & limewash plaster against radiant heat (RW-REC-050, RW-HIST-100); 120 m from Forge hearth'
-  dont_know: Horse manure odor drift on rare warm summer evenings beside the Inn.
-  role: New ostler & cartwright home with 0 dark winter days/yr; shingled with clay-and-limewash plastered front wall facing the thatched Inn (11.1 m wall gap)
-- &id018
-  id: NH-5
-  label: NH-5 · Woodland & Hauling (East)
-  kind: home
-  known: false
-  site_id: H15
-  burns_easily: true
-  footprint_m: [[770.8, -1521.1], [761.9, -1530.0], [768.4, -1536.5], [777.3, -1527.6]]
-  door_m: [766.3, -1525.5]
-  size_m: [12.6, 9.3]
-  roof_deg: 50
-  materials: Low fieldstone plinth (0.2 m fall), dark planks, 50° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): winter felling, skidding, splitting & outside forestry'
-  facing: Northwest toward the fuel yard (YD-firewood) and central street
-  plan_type: new_home
-  keeps_clear: 11.7 m northwest of Gerdur's; 9.5 m from YD-firewood; 9.6 m from ST-grain-reserve
-  dont_know: Dampness and moss load on a roof facing 53 dark days/year.
-  role: Flattest new home plot (0.2 m fall, 100% useful yard) serving eastern woodland crews
-- &id019
-  id: NH-6
-  label: NH-6 · Woodland & Hauling (Woods)
-  kind: home
-  known: false
-  site_id: H28
-  burns_easily: true
-  footprint_m: [[732.7, -1563.0], [721.8, -1569.3], [726.5, -1577.3], [737.4, -1571.0]]
-  door_m: [727.2, -1566.2]
-  size_m: [12.6, 9.3]
-  roof_deg: 50
-  materials: Fieldstone plinth (0.9 m fall), dark planks, 50° split-pine SHINGLES from the village mill
-  users: '~5 residents (1 new household): felling, charcoal kilns & winter forest wages'
-  facing: North-northwest toward the charcoal store (ST-charcoal), south privies and KC-6
-  plan_type: new_home
-  keeps_clear: 12.0 m east of Faendal's; keeps rear forest tracks unobstructed
-  dont_know: Cliff rockfall frequency below the southeast wall (slope pines stay unfelled — the kept wood, S11) and 75 dark winter days/yr shaded by buildings.
-  role: Back-bench forestry home beside Faendal's; ONLY new home shaded darker by neighbouring buildings
+  keeps_clear: All seven kept-clear strips
+  dont_know: How the family would change it after a few winters
+  role: The home by the south gate
 - id: ST-granary
   label: Primary Pier-Raised Granary
   kind: store
   known: false
   burns_easily: false
-  footprint_m: [[742.4, -1512.8], [738.8, -1516.4], [741.6, -1519.2], [745.2, -1515.6]]
-  door_m: [740.6, -1514.6]
+  footprint_m: [[718.72, -1509.07], [717.42, -1513.9], [721.28, -1514.93], [722.58, -1510.1]]
+  door_m: [720.65, -1509.59]
   size_m: [5.0, 4.0]
   roof_deg: 45
   materials: Stone staddle piers lifting timber floor (air gap beneath, NO cellar), plastered oak walls, shingles
   users: Riverwood Trader & village households (shared winter wheat crib)
-  facing: Northwest toward the Trader yard and central bench (separate from cool cellar)
+  facing: North-northeast, with a free path to the door
   plan_type: granary
-  keeps_clear: Dry past +4 m; 4.8 m from ST-cellar; clear of KC-3 and P7
-  dont_know: Exact staddle-cap diameter needed to deter local rats and skeevers.
-  role: Main pier-raised wheat crib (20.0 m² vs S2 trial 13 m² wheat) — cellar moved to ST-cellar
+  keeps_clear: 12.2 m from Riverwood Trader, its nearest neighbour
+  dont_know: How full it stands in a bad year
+  role: The main grain store, up on stone piers
 - id: ST-cellar
   label: Earth-Banked Cool Food Cellar
   kind: store
   known: false
   burns_easily: false
-  footprint_m: [[736.4, -1507.2], [733.2, -1510.4], [735.6, -1512.8], [738.8, -1509.6]]
-  door_m: [734.8, -1508.8]
+  footprint_m: [[718.73, -1500.28], [719.89, -1504.63], [723.27, -1503.72], [722.11, -1499.37]]
+  door_m: [720.42, -1499.83]
   size_m: [4.5, 3.5]
   roof_deg: 28
   materials: Half-sunk fieldstone barrel vault, turf/earth bank cap, heavy plank bulkhead door
   users: Riverwood Trader & village households (butter, cheese, root crops & salted stores)
-  facing: Northwest onto the shaded lane behind the Trader
+  facing: North-northwest, with a free path to the door
   plan_type: cellar
-  keeps_clear: Dry past +4 m; 4.8 m northwest of ST-granary so grain airflow stays unblocked
-  dont_know: Exact frost depth needed to keep roots and dairy cool yet unfrozen in deep winter.
-  role: Dedicated cool food cellar (15.8 m² vs S2 trial 13 m² oats/cool foods)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How full it stands in a bad year
+  role: A cool cellar, half dug into the bank
 - id: ST-grain-reserve
   label: Split-Risk Reserve Grain Crib
   kind: store
   known: false
   burns_easily: false
-  footprint_m: [[770.0, -1506.0], [766.8, -1509.2], [769.2, -1511.6], [772.4, -1508.4]]
-  door_m: [768.4, -1507.6]
+  footprint_m: [[750.89, -1496.37], [749.73, -1500.72], [753.11, -1501.63], [754.27, -1497.28]]
+  door_m: [752.58, -1496.83]
   size_m: [4.5, 3.5]
   roof_deg: 45
   materials: Stone piers, locked oak planks, split-pine shingle cap
   users: Managed by Trader & Inn households (emergency winter reserve)
-  facing: Northwest toward the central bench between NH-2 and NH-5
+  facing: North-northeast, with a free path to the door
   plan_type: crib
-  keeps_clear: Dry past +4 m; separated from ST-granary so one fire cannot burn both grain stores
-  dont_know: Exact share split between main granary and reserve crib (e.g. 75/25 vs 50/50).
-  role: Second raised grain crib implementing S2's split-store spoilage hedge (15.8 m²)
+  keeps_clear: 4.6 m from NH-2, its nearest neighbour
+  dont_know: How full it stands in a bad year
+  role: The second grain store
 - id: WK-stables
   label: Guest & Resident Horse Stables
   kind: work
   known: false
   burns_easily: false
-  footprint_m: [[799.0, -1469.8], [791.9, -1476.9], [796.2, -1481.2], [803.3, -1474.1]]
-  door_m: [795.5, -1473.3]
+  footprint_m: [[776.41, -1464.34], [769.34, -1471.41], [773.59, -1475.66], [780.66, -1468.59]]
+  door_m: [772.88, -1467.88]
   size_m: [10.0, 6.0]
   roof_deg: 42
   materials: Fieldstone dwarf walls, 7 open-timber stalls, shingled roof (fire-safer near Inn)
-  users: NH-4 ostler household, Sleeping Giant Inn (2 resident + 5 visiting horses)
-  facing: Northwest toward the Inn yard and R19 horse-leading route to YD-horse-bank
+  users: NH-2, for the Inn's guests
+  facing: Northwest, with a free path to the door
   plan_type: stables
-  keeps_clear: 8.5 m from Inn; 9.7 m from NH-4; clear of Forge hearth and the bucket spot
-  dont_know: Seasonal mud drainage in front of stalls and manure cart rutting to YD-manure.
-  role: 7-horse stabling & tack shed (60.0 m² vs S2 trial 56 m²)
+  keeps_clear: 8.3 m from NH-3, its nearest neighbour
+  dont_know: How it wears after a few wet years
+  role: Stalls for seven horses
 - id: ST-hay-barn
   label: Dry Hay & Fodder Barn
   kind: store
   known: false
   burns_easily: true
-  footprint_m: [[801.9, -1497.0], [801.9, -1504.6], [806.7, -1504.6], [806.7, -1497.0]]
-  door_m: [804.3, -1497.0]
+  footprint_m: [[788.05, -1489.05], [781.55, -1492.8], [783.95, -1496.95], [790.45, -1493.2]]
+  door_m: [784.8, -1490.92]
   size_m: [7.5, 4.8]
   roof_deg: 48
   materials: Raised slatted timber floor, vented plank walls, loft hatch, 48° steep shingle/board roof
-  users: NH-4 stabling household feeding 7 horses (~25.3 t/yr fodder)
-  facing: North toward WK-stables (17 m wall-to-wall; 35 m walk)
+  users: NH-2, who feed the horses
+  facing: North-northwest, with a free path to the door
   plan_type: barn
-  keeps_clear: 121.5 m from Forge hearth (extreme fire load — 51.7 m³ dry hay)
-  dont_know: Ventilation balance against blowing winter snow on the east bench.
-  role: High-loft dry hay barn with room for 51.7 m³ of loose hay, though a usual winter needs about 38 (36.0 m²)
+  keeps_clear: 4.5 m from NH-3, its nearest neighbour
+  dont_know: How full it stands in a bad year
+  role: The hay barn, close to the stables
 - id: ST-boards
   label: Island Board Drying Shed
   kind: store
@@ -325,1213 +273,2113 @@ buildings: &id002
   roof_deg: 38
   materials: Open heavy timber rack frame, stickered drying bays, weathered pine shingle roof
   users: Sawmill workers (Hod, Sven, Faendal & NH-1)
-  facing: East directly toward the Sawmill and south walkway head (KC-4 / R12)
+  facing: East, towards the river
   plan_type: boards
-  keeps_clear: 66 m from Forge hearth; dry past +4 m; clear of island bucket spot
-  dont_know: Whether soldiers' war orders would demand far bigger racks outside the village's own 17 m² trial.
-  role: Covered drying shed for sawn local boards (22.8 m² vs S2 trial 17 m²)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How full it stands in a bad year
+  role: Boards drying on the island
 - id: ST-charcoal
   label: Roofed Charcoal Store
   kind: store
   known: false
   burns_easily: true
-  footprint_m: [[721.9, -1534.4], [719.2, -1537.1], [721.3, -1539.2], [724.0, -1536.5]]
-  door_m: [720.5, -1535.8]
+  footprint_m: [[702.28, -1505.6], [699.6, -1508.28], [701.72, -1510.4], [704.4, -1507.72]]
+  door_m: [703.34, -1506.66]
   size_m: [3.8, 3.0]
   roof_deg: 40
   materials: Dry stone floor pad, tight plank walls, low shingle shed roof
-  users: Alvor (smithy) & NH-6 woodland/kiln haulers
-  facing: Northwest toward KC-1 and the straight haul to Alvor's forge
+  users: Alvor, and the charcoal burners who fill it
+  facing: Northeast, with a free path to the door
   plan_type: charcoal
-  keeps_clear: 72.3 m from Forge hearth (well past 11 m spark rule) and dry past +4 m
-  dont_know: Whether kiln mounds sit north or south of the village (wind remains open on S1).
-  role: Dry fuel shed holding 7.9 m³/yr forge charcoal (11.4 m² vs S2 trial 8 m²)
+  keeps_clear: 5.9 m from Sven's house, its nearest neighbour
+  dont_know: How full it stands in a bad year
+  role: The forge's charcoal, kept away from the forge
 - id: WK-privies
   label: East-Bench Shared Privies (Inn)
   kind: work
   known: false
   burns_easily: false
-  footprint_m: [[790.6, -1515.3], [786.0, -1515.3], [786.0, -1518.3], [790.6, -1518.3]]
-  door_m: [788.3, -1518.3]
+  footprint_m: [[768.25, -1512.5], [763.75, -1512.5], [763.75, -1515.5], [768.25, -1515.5]]
+  door_m: [766.0, -1512.5]
   size_m: [4.5, 3.0]
   roof_deg: 42
   materials: Stone-kerbed lined pit, 3 plank stalls behind wattle screen, modest pine-shingle lean-to
-  users: Inn guests & east-bench homes (NH-2, NH-3, NH-4, NH-5, Gerdur's; ~24 residents + guests)
-  facing: South behind wattle screening, away from Inn beds and main street sightlines
+  users: The Inn, Gerdur's, NH-2 and NH-3
+  facing: North, with a free path to the door
   plan_type: privies
-  keeps_clear: '>130 m from the bucket spot; dry past +4 m; clear of granary and gardens'
-  dont_know: Soil permeability and exact pit depth before hitting valley rock or groundwater.
-  role: North/east sanitary privy block serving Inn & east bench (13.5 m²; paired with WK-privies-south)
+  keeps_clear: 15.5 m from Gerdur's house, its nearest neighbour
+  dont_know: How it wears after a few wet years
+  role: Three stalls for the Inn and the upper homes
 - id: WK-privies-south
   label: South-Bench Shared Privies
   kind: work
   known: false
   burns_easily: false
-  footprint_m: [[714.2, -1563.5], [709.8, -1563.5], [709.8, -1566.5], [714.2, -1566.5]]
-  door_m: [712.0, -1563.5]
+  footprint_m: [[715.44, -1533.87], [719.79, -1535.03], [720.56, -1532.13], [716.21, -1530.97]]
+  door_m: [715.83, -1532.42]
   size_m: [4.5, 3.0]
   roof_deg: 42
   materials: Stone-kerbed lined pit, 3 plank stalls behind wattle screen, modest pine-shingle lean-to
-  users: South-bench households (Sven's, Faendal's, NH-1, NH-6 & Trader; ~17–20 residents)
-  facing: North behind wattle screening toward the south bench footpaths
+  users: The Trader, Alvor's, Sven's, Faendal's, NH-1 and NH-4
+  facing: West-northwest, with a free path to the door
   plan_type: privies
-  keeps_clear: '>140 m from the bucket spot; dry past +4 m; clear of YD-gardens-back and KC-6'
-  dont_know: Bedrock depth on the upper south bench and winter path icing.
-  role: Second privy block serving south-bench homes (13.5 m²; cuts long walks to WK-privies)
+  keeps_clear: 11.2 m from Gerdur's house, its nearest neighbour
+  dont_know: How it wears after a few wet years
+  role: Three stalls for the lower homes
 - id: YD-pack-apron
   label: Pack-String Unloading Apron
   kind: yard
   known: false
   burns_easily: false
-  footprint_m: [[707.8, -1481.7], [701.1, -1488.4], [706.0, -1493.3], [712.7, -1486.6]]
-  door_m: [704.5, -1485.1]
+  footprint_m: [[700.34, -1491.14], [695.59, -1499.36], [701.66, -1502.86], [706.41, -1494.64]]
+  door_m: [703.38, -1492.89]
   size_m: [9.5, 7.0]
   roof_deg: 0
   materials: Compacted river-cobble/gravel apron, low timber hitching rails
   users: Outside pack carriers (8-animal strings, 63 loads/yr Apr–Nov) & Trader porters
-  facing: Across KC-1 from Riverwood Trader (goods carried ~26 m across street; Trader has no rear door)
+  facing: Open ground
   plan_type: yard_pack
-  keeps_clear: 0.6 m fall (<20% slope); >20 m clear room; stays clear of KC-1, KC-3 & T4
-  dont_know: Turning radius if wider ox-carts ever replaced pack strings in a graded-road scenario.
-  role: Relocated hardstanding tie-up yard for 8-animal pack strings (66.5 m² vs S2 trial 64 m²)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: Gravel standing for pack animals
 - id: YD-log-bank
   label: Upstream Log Staging Yard
   kind: yard
   known: false
   burns_easily: true
-  footprint_m: [[639.3, -1520.5], [632.6, -1532.1], [641.3, -1537.1], [648.0, -1525.5]]
-  door_m: [636.0, -1526.3]
+  footprint_m: [[631.35, -1516.29], [619.65, -1523.04], [624.65, -1531.71], [636.35, -1524.96]]
+  door_m: [633.85, -1520.62]
   size_m: [13.5, 10.0]
   roof_deg: 0
   materials: Skid timbers, low stone chocks, bark-mulched ground — zero permanent roof
-  users: Woodland haul crews (NH-5/NH-6) & sawmill workers (58 local logs/yr)
-  facing: West toward the verified log-rolling bank at [593.6, -1527.5] (~60 m walk)
+  users: NH-4's haulers and the mill workers
+  facing: Open ground
   plan_type: yard_logs
-  keeps_clear: 62.3 m from Forge hearth; dry to +3 m (floods +4 m); 0.5 m fall
-  dont_know: Whether wartime soldier orders multiply stacked volume several-fold (bigger yard or faster float).
-  role: Relocated staging yard for 58 green sawlogs/yr (135.0 m² vs S2 trial 134 m²)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: Where logs wait for high water
 - id: YD-horse-bank
   label: Visitors' Horse-Watering & Wash Bank
   kind: yard
   known: false
   burns_easily: false
-  footprint_m: [[716.2, -1442.8], [709.3, -1446.8], [711.8, -1451.2], [718.7, -1447.2]]
-  door_m: [712.8, -1444.8]
+  footprint_m: [[721.09, -1443.32], [714.71, -1438.5], [711.69, -1442.49], [718.08, -1447.31]]
+  door_m: [713.2, -1440.5]
   size_m: [8.0, 5.0]
   roof_deg: 0
   materials: Graded cobble ramp cutting 2 m of >30% bank; low woven guide rails
-  users: NH-4 ostlers and Inn guests leading up to 5 visiting horses, and village washing chores
-  facing: North onto the village arm of the White River (downstream of mill & forge)
+  users: NH-2 with guests' horses, and anyone washing
+  facing: Open ground
   plan_type: yard_horse
-  keeps_clear: Separated from the island bucket spot and upstream log yard (YD-log-bank)
-  dont_know: How many winter days ice closes the ramp. The working trough covers those days.
-  role: River landing for visitors' horses and washing (40.0 m²; cut level in plots.yaml)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: A cobbled ramp to the river
 - id: YD-firewood
   label: Central Firewood Seasoning Yard
   kind: yard
   known: false
   burns_easily: true
-  footprint_m: [[743.2, -1533.4], [751.7, -1541.9], [756.0, -1537.6], [747.5, -1529.1]]
-  door_m: [747.5, -1537.7]
+  footprint_m: [[738.12, -1509.64], [729.64, -1518.12], [733.88, -1522.36], [742.36, -1513.88]]
+  door_m: [733.88, -1513.88]
   size_m: [12.0, 6.0]
   roof_deg: 0
   materials: Open-sided timber lean-to racks on stone dunnage, woven wattle edge, chopping blocks
-  users: All 12 households (NH-5/NH-6 hauling & splitting; shared bulk reserve)
-  facing: Open northeast/southwest to working lane and central homes
+  users: All 10 homes
+  facing: Open ground
   plan_type: yard_wood
-  keeps_clear: 91 m from Forge hearth (bulk fuel load far from sparks); 9.5 m from NH-5; dry past +4 m
-  dont_know: Prevailing wind direction on S1 (seasoning speed depends on exposure, not assumed breeze).
-  role: Shared bulk firewood yard (72.0 m² + 12 home racks × 18 m² = 288 m² vs S2's 285 m²)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The shared wood yard
 - id: YD-gardens
   label: Northeast Sunlit Kitchen Gardens
   kind: yard
   known: false
   burns_easily: false
-  footprint_m: [[815.4, -1428.0], [804.8, -1438.6], [811.8, -1445.6], [822.4, -1435.0]]
-  door_m: [810.1, -1433.3]
+  footprint_m: [[785.0, -1497.92], [772.0, -1505.42], [777.0, -1514.08], [790.0, -1506.58]]
+  door_m: [778.5, -1501.67]
   size_m: [15.0, 10.0]
   roof_deg: 0
   materials: Raised dark-soil beds behind 1 m woven wattle fences (RW-GAME-011; 0 wheat)
-  users: NH-3 gardens household plus Inn & NH-4 (potato, cabbage, leek)
-  facing: Open to the south and west for full seasonal sun
+  users: NH-3 and the Inn
+  facing: Open ground
   plan_type: yard_garden
-  keeps_clear: Outside KC-2 bridge ramp; 4.4 m from NH-4; >120 m from drinking water
-  dont_know: Real yield share once soil depth and browsing deer are factored (~2,360 m² of S2's 0.307 ha still unplaced).
-  role: Sunlit kitchen plot (150 m², 0 dark d/yr); with YD-gardens-back = 710 m² (23% of 0.307 ha)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The kitchen garden by NH-3
 - id: YD-gardens-back
   label: South-Bench Back Kitchen Gardens
   kind: yard
   known: false
   burns_easily: false
-  footprint_m: [[758.9, -1566.7], [731.9, -1574.0], [737.1, -1593.3], [764.1, -1586.0]]
-  door_m: [745.4, -1570.3]
+  footprint_m: [[742.93, -1558.72], [715.89, -1565.96], [721.07, -1585.28], [748.11, -1578.04]]
+  door_m: [729.41, -1562.34]
   size_m: [28.0, 20.0]
   roof_deg: 0
   materials: Woven wattle perimeter fence, dug raised beds, narrow central barrow path
-  users: Gerdur's, Faendal's, NH-5 & NH-6 households (root crops, cabbages, greens)
-  facing: Gentle terrace behind Gerdur's and Faendal's on the village side
+  users: Gerdur's, Faendal's and NH-3
+  facing: Open ground
   plan_type: yard_garden
-  keeps_clear: Dry past +4 m; 3.6 m south of Gerdur's; 18.1 m from Faendal's; <20% slope rule met
-  dont_know: Late spring frost and lower winter/shoulder sun on the upper south bench (still ~2,360 m² unplaced).
-  role: Second fenced garden block (560 m²); total placed gardens now 710 m² of 3,070 m² (23%)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The larger garden on the south bench
 - id: YD-manure
   label: Lined Manure & Compost Clamp
   kind: yard
   known: false
   burns_easily: false
-  footprint_m: [[811.6, -1517.0], [811.6, -1522.0], [815.6, -1522.0], [815.6, -1517.0]]
-  door_m: [811.6, -1519.5]
+  footprint_m: [[783.17, -1512.02], [778.83, -1514.52], [780.83, -1517.98], [785.17, -1515.48]]
+  door_m: [781.0, -1513.27]
   size_m: [5.0, 4.0]
   roof_deg: 0
   materials: Clay-lined stone-kerbed pit, timber plank retaining board, low brush screen
-  users: NH-4 ostlers & NH-3 gardeners (seasonal bedding fertilizer)
-  facing: East bench uphill of cart track (wind direction still open on S1)
+  users: NH-2 and NH-3
+  facing: Open ground
   plan_type: yard_manure
-  keeps_clear: '>140 m from the island bucket spot; 57 m walk from WK-stables'
-  dont_know: Prevailing wind direction (still open from S1) and winter freeze solidness.
-  role: Dedicated waste clamp isolating horse dung from the White River (20.0 m²)
+  keeps_clear: All seven kept-clear strips
+  dont_know: How it wears after a few wet years
+  role: The dung heap
 - id: FW-Inn
   label: Sleeping Giant Inn Firewood Rack
   kind: yard
   known: false
   home_id: Sleeping Giant Inn
   burns_easily: true
-  footprint_m: [[792.1, -1465.0], [787.8, -1469.3], [789.9, -1471.4], [794.2, -1467.1]]
-  door_m: [790.0, -1467.2]
+  footprint_m: [[758.34, -1451.49], [753.88, -1447.48], [751.88, -1449.71], [756.34, -1453.72]]
+  door_m: [754.11, -1451.71]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Inn staff (Orgnar & Delphine) — tavern hearth & guestroom winter heating
-  facing: East gable of Sleeping Giant Inn, between Inn and WK-stables
+  users: Sleeping Giant Inn
+  facing: Southwest, open towards Sleeping Giant Inn
   plan_type: fw_rack
-  keeps_clear: Clear of Inn thatch doorway & KC-2 turnout; dry past +4 m
-  dont_know: Exact ash/ember clearance beside busy tavern rear entrance.
-  role: 18.0 m² covered home fuel rack for Sleeping Giant Inn (part of 288 m² total firewood)
+  keeps_clear: Sleeping Giant Inn's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Sleeping Giant Inn
 - id: FW-Trader
   label: Riverwood Trader Firewood Rack
   kind: yard
   known: false
   home_id: Riverwood Trader
   burns_easily: true
-  footprint_m: [[738.7, -1495.6], [732.7, -1495.6], [732.7, -1498.6], [738.7, -1498.6]]
-  door_m: [735.7, -1495.6]
+  footprint_m: [[711.06, -1505.65], [715.3, -1501.41], [713.18, -1499.29], [708.94, -1503.53]]
+  door_m: [714.24, -1500.35]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Lucan & Camilla Valerius — shop hearth & dry living quarters
-  facing: East wall of Riverwood Trader beside the street corridor
+  users: Riverwood Trader
+  facing: Northeast, open towards Riverwood Trader
   plan_type: fw_rack
-  keeps_clear: "The crossroads P1 and both street doors; floods at +4 m"
-  dont_know: Whether shoppers brush stacked firewood during busy delivery days.
-  role: 18.0 m² covered home fuel rack for Riverwood Trader (part of 288 m² total firewood)
+  keeps_clear: Riverwood Trader's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Riverwood Trader
 - id: FW-Alvor
   label: Alvor's house and forge Firewood Rack
   kind: yard
   known: false
   home_id: Alvor's house and forge
   burns_easily: true
-  footprint_m: [[700.0, -1458.3], [694.0, -1458.3], [694.0, -1461.3], [700.0, -1461.3]]
-  door_m: [697.0, -1458.3]
+  footprint_m: [[694.8, -1461.78], [699.04, -1466.02], [701.16, -1463.9], [696.92, -1459.66]]
+  door_m: [696.92, -1463.9]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Alvor, Sigrid & Dorthe — home cooking hearth (separate from forge charcoal)
-  facing: East side of Alvor's house, 16.8 m from the Forge hearth
+  users: Alvor's house and forge
+  facing: Southwest, open towards Alvor's house and forge
   plan_type: fw_rack
-  keeps_clear: "16.8 m from the forge hearth, outside the 11 m spark ring; floods at +3 m"
-  dont_know: Flood splash during extreme +2 m spring surges near the bank.
-  role: 18.0 m² covered home fuel rack for Alvor's house and forge (part of 288 m² total firewood)
+  keeps_clear: Alvor's house and forge's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Alvor's house and forge
 - id: FW-Gerdur
   label: Gerdur's house Firewood Rack
   kind: yard
   known: false
   home_id: Gerdur's house
   burns_easily: true
-  footprint_m: [[764.0, -1550.9], [759.7, -1555.2], [761.8, -1557.3], [766.1, -1553.0]]
-  door_m: [761.9, -1553.1]
+  footprint_m: [[750.3, -1536.7], [754.4, -1532.31], [752.2, -1530.26], [748.11, -1534.65]]
+  door_m: [750.16, -1532.46]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Gerdur, Hod & Frodnar — large mill-owner dwelling heating
-  facing: Northwest edge of Gerdur's yard facing the central firewood run
+  users: Gerdur's house
+  facing: Northwest, open towards Gerdur's house
   plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of YD-gardens-back & R4/R13 lanes
-  dont_know: Whether extra sawmill offcuts stack beside the household rack.
-  role: 18.0 m² covered home fuel rack for Gerdur's house (part of 288 m² total firewood)
+  keeps_clear: Gerdur's house's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Gerdur's house
 - id: FW-Sven
   label: Sven's house Firewood Rack
   kind: yard
   known: false
   home_id: Sven's house
   burns_easily: true
-  footprint_m: [[674.5, -1526.7], [677.5, -1531.8], [680.1, -1530.3], [677.1, -1525.2]]
-  door_m: [676.0, -1529.2]
+  footprint_m: [[675.71, -1513.44], [680.97, -1510.54], [679.52, -1507.92], [674.26, -1510.82]]
+  door_m: [680.24, -1509.23]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Sven & Hilde — small worker cottage winter heating
-  facing: West side of Sven's house along the south-entry approach
+  users: Sven's house
+  facing: East-northeast, open towards Sven's house
   plan_type: fw_rack
-  keeps_clear: "The board path KC-4 and the front door; floods at +4 m"
-  dont_know: Proximity to winter snow drifts blown off the south road.
-  role: 18.0 m² covered home fuel rack for Sven's house (part of 288 m² total firewood)
+  keeps_clear: Sven's house's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Sven's house
 - id: FW-Faendal
   label: Faendal's house Firewood Rack
   kind: yard
   known: false
   home_id: Faendal's house
   burns_easily: true
-  footprint_m: [[705.2, -1584.8], [699.2, -1584.8], [699.2, -1587.8], [705.2, -1587.8]]
-  door_m: [702.2, -1584.8]
+  footprint_m: [[710.99, -1548.67], [711.53, -1542.7], [708.54, -1542.43], [708.0, -1548.4]]
+  door_m: [708.27, -1545.42]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: Faendal — woodland-edge cottage stove & drying stack
-  facing: West edge of Faendal's clearing near the forest rim
+  users: Faendal's house
+  facing: West, open towards Faendal's house
   plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of KC-6 starting footpath
-  dont_know: Cliff rockfall frequency reaching the south side of the rack (slope pines stay unfelled — the kept wood, S11).
-  role: 18.0 m² covered home fuel rack for Faendal's house (part of 288 m² total firewood)
+  keeps_clear: Faendal's house's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for Faendal's house
 - id: FW-NH1
   label: NH-1 Firewood Rack
   kind: yard
   known: false
   home_id: NH-1
   burns_easily: true
-  footprint_m: [[711.4, -1541.4], [706.3, -1544.4], [707.8, -1547.0], [712.9, -1544.0]]
-  door_m: [708.8, -1542.9]
+  footprint_m: [[687.5, -1521.0], [687.5, -1515.0], [684.5, -1515.0], [684.5, -1521.0]]
+  door_m: [686.0, -1521.0]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-1 mill-yard & carpentry household (~5 residents)
-  facing: East-southeast edge of NH-1 behind Sven's
+  users: NH-1
+  facing: South, open towards NH-1
   plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of ST-charcoal
-  dont_know: Ease of handcart delivery from YD-firewood uphill.
-  role: 18.0 m² covered home fuel rack for NH-1 (part of 288 m² total firewood)
+  keeps_clear: NH-1's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for NH-1
 - id: FW-NH2
   label: NH-2 Firewood Rack
   kind: yard
   known: false
   home_id: NH-2
   burns_easily: true
-  footprint_m: [[767.9, -1477.8], [767.9, -1483.8], [770.9, -1483.8], [770.9, -1477.8]]
-  door_m: [770.9, -1480.8]
+  footprint_m: [[732.33, -1485.71], [730.77, -1491.51], [733.67, -1492.29], [735.23, -1486.49]]
+  door_m: [734.45, -1489.39]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-2 Inn & services household (~5 residents)
-  facing: East wall of NH-2, open towards the Inn
+  users: NH-2
+  facing: East-southeast, open towards NH-2
   plan_type: fw_rack
-  keeps_clear: The walk between the Inn and the east privies, which passes outside it
-  dont_know: Shared access with neighbouring ST-grain-reserve paths.
-  role: 18.0 m² covered home fuel rack for NH-2 (part of 288 m² total firewood)
+  keeps_clear: NH-2's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for NH-2
 - id: FW-NH3
   label: NH-3 Firewood Rack
   kind: yard
   known: false
   home_id: NH-3
   burns_easily: true
-  footprint_m: [[798.0, -1419.2], [798.0, -1425.2], [801.0, -1425.2], [801.0, -1419.2]]
-  door_m: [798.0, -1422.2]
+  footprint_m: [[788.94, -1476.18], [793.18, -1471.94], [791.06, -1469.82], [786.82, -1474.06]]
+  door_m: [787.88, -1475.12]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-3 gardens & preserving household (~5 residents)
-  facing: East gable edge of NH-3 toward YD-gardens (clear of south door)
+  users: NH-3
+  facing: Southwest, open towards NH-3
   plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of NH-3 south door & KC-2 bridge ramp
-  dont_know: Open bridge-side rain blowing onto drying split logs.
-  role: 18.0 m² covered home fuel rack for NH-3 (part of 288 m² total firewood)
+  keeps_clear: NH-3's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for NH-3
 - id: FW-NH4
   label: NH-4 Firewood Rack
   kind: yard
   known: false
   home_id: NH-4
   burns_easily: true
-  footprint_m: [[814.4, -1461.4], [809.3, -1464.4], [810.8, -1467.0], [815.9, -1464.0]]
-  door_m: [813.4, -1465.5]
+  footprint_m: [[658.06, -1537.82], [653.82, -1542.06], [655.94, -1544.18], [660.18, -1539.94]]
+  door_m: [658.06, -1542.06]
   size_m: [6.0, 3.0]
   roof_deg: 0
   materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-4 ostler & cartwright household (~5 residents)
-  facing: South end of NH-4, open towards the stables
+  users: NH-4
+  facing: Southeast, open towards NH-4
   plan_type: fw_rack
-  keeps_clear: The 5.8 m plot gap (11.1 m wall-to-wall) between NH-4 and the Inn stays empty; the rack is over 13 m from the Inn
-  dont_know: Keep clear of dry hay dust carried from ST-hay-barn.
-  role: 18.0 m² covered home fuel rack for NH-4 (part of 288 m² total firewood)
-- id: FW-NH5
-  label: NH-5 Firewood Rack
-  kind: yard
-  known: false
-  home_id: NH-5
-  burns_easily: true
-  footprint_m: [[763.4, -1524.0], [758.3, -1527.0], [759.8, -1529.6], [764.9, -1526.6]]
-  door_m: [760.8, -1525.5]
-  size_m: [6.0, 3.0]
-  roof_deg: 0
-  materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-5 woodland & hauling household (~5 residents)
-  facing: South-east edge of NH-5 near YD-firewood
-  plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of Gerdur's yard & R17
-  dont_know: Dark winter drying speed on shaded rear bench (53 dark d/yr).
-  role: 18.0 m² covered home fuel rack for NH-5 (part of 288 m² total firewood)
-- id: FW-NH6
-  label: NH-6 Firewood Rack
-  kind: yard
-  known: false
-  home_id: NH-6
-  burns_easily: true
-  footprint_m: [[731.4, -1575.4], [726.3, -1578.4], [727.8, -1581.0], [732.9, -1578.0]]
-  door_m: [728.8, -1576.9]
-  size_m: [6.0, 3.0]
-  roof_deg: 0
-  materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
-  users: NH-6 woodland & hauling household (~5 residents)
-  facing: South-east yard edge of NH-6 between home & woods
-  plan_type: fw_rack
-  keeps_clear: Dry past +4 m; clear of KC-6 & YD-gardens-back
-  dont_know: Slow seasoning in the darkest corner of the village (75 dark d/yr).
-  role: 18.0 m² covered home fuel rack for NH-6 (part of 288 m² total firewood)
+  keeps_clear: NH-4's door and the path to it
+  dont_know: How often it is refilled in a hard winter
+  role: The wood rack for NH-4
 items:
 - id: S4-inn
   shows: Sleeping Giant Inn
-  name: Sleeping Giant Inn
-  job: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
-  why: 'Stays on its game footprint (21.8×18.6 m, 5.3 m flood margin, 0.2 h midwinter sun, 0 dark d/yr at 45° N).
-    Pulling it toward the street moves it 0.0 m because its door is already 4.8 m from KC-1 (closer than 9.3 m in
-    game). Water trips: post-infill 5.9 min to marker; empty bench 5.9 min marker / 3.0 min near bank / 9.1 min upstream.
-    Its corner P5 is now the busiest spot (106 passes/d after infill, 8.3 m clear). By radiant heat alone (RW-REC-050, RW-HIST-100), a burning Inn would reach WK-stables (front), NH-2 (back) and NH-4 (front), so those walls wear clay & limewash plaster. Sparks and wind remain a caution.'
   basis: calculated
   game_ref: 0002D763
-  at_m: [783.02, -1460.24]
-  sources: [RW-GAME-017, RW-GAME-018, RW-LORE-002, RW-REC-042]
-  next: S5 checks whether the northern bridge neck needs any control beside the Inn.
+  name: Sleeping Giant Inn
+  job: Where travellers stop, and where the village sits down together
+  why: It stands at the meeting of the two roads, as in the game, and closes the end of the street. It is the biggest fire in the village, so nobody else builds within 11 m. 21.8 × 18.6 m, dry to +3 m (floods
+    at +4 m), 4.6 minutes for a trip to the water.
+  at_m: [750.11, -1463.6]
+  sources:
+  - RW-GAME-017
+  - RW-GAME-018
+  - RW-LORE-002
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-trader
   shows: Riverwood Trader
-  name: Riverwood Trader
-  job: General shop and central crossroads anchor with two stacked street doors (no rear door)
-  why: 'Stays on its game footprint (12.2×9.2 m, 3.4 m flood margin — touched at +4 m, 0.0 h midwinter sun, 25 dark
-    d/yr at 45° N (same with buildings standing)). Straight pull-in hits strip KC-2/KC-4 after just 2.0 m. Both vanilla
-    doors face the street one above the other with NO rear door, so pack goods are carried ~26 m across KC-1 from
-    the moved YD-pack-apron rather than through a back door. Water trips: post-infill 5.5 min to marker; empty bench
-    5.5 min marker / 2.8 min near bank / 6.8 min upstream.'
   basis: calculated
   game_ref: 00012DF6
-  at_m: [727.66, -1505.0]
-  sources: [RW-GAME-017, RW-GAME-018, RW-LORE-002, RW-REC-042]
-  next: Confirm raised floor sills against the +4 m fringe during Unreal assembly.
+  name: Riverwood Trader
+  job: The shop, in the middle of the street
+  why: Both its doors face the street and it has no back door, as in the game. So pack animals unload on the gravel yard beside it, and goods are carried across. 12.2 × 9.2 m, dry to +3 m (floods at +4
+    m), no direct sun for 23 days in midwinter, 5.1 minutes for a trip to the water. It stands 2 m from where our enlarged map had put it.
+  at_m: [714.12, -1491.47]
+  moved_m: 1.9
+  sources:
+  - RW-GAME-017
+  - RW-GAME-018
+  - RW-LORE-002
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-forge
   shows: Alvor's house and forge
-  name: Alvor's house and forge
-  job: Village smithy and household (3 residents); known roof switched from thatch to shingles
-  why: 'Stays beside the mill arm and road (18.7×9.2 m, 1.9 m flood margin — wetted at +2 m, 0.3 h midwinter sun,
-    0 dark d/yr at 45° N). Moving it 29 m toward the street would drop it 7.8 m from the Trader and pull it away from
-    river quench water and the sawmill. Because the hearth burns right beneath Alvor''s roof in the game (RW-GAME-021),
-    S4 changes the thatch to split-pine shingles with plaster beneath (RW-REC-041, RW-HIST-077). Water trips: post-infill
-    4.5 min to marker; empty bench 4.5 min marker / 1.9 min near bank / 6.0 min upstream.'
   basis: calculated
   game_ref: 00018FE2
-  at_m: [689.14, -1467.84]
-  sources: [RW-GAME-017, RW-GAME-021, RW-LORE-001, RW-HIST-065, RW-HIST-077, RW-REC-041, RW-REC-042]
-  next: S5 checks whether forge tools/iron stock need lockable shutters at night.
+  name: Alvor's house and forge
+  job: The smithy. The village is built round it
+  why: This is the one building that stays exactly where the enlarged map puts it. The rest of the village moved in towards it. Thatch above an open hearth would burn, so the roof is wood shingles with
+    plaster over the fire. 18.7 × 9.2 m, dry to +1 m (floods at +2 m), 4.6 minutes for a trip to the water. It stands 2 m from where our enlarged map had put it.
+  at_m: [688.98, -1469.84]
+  moved_m: 2.1
+  sources:
+  - RW-GAME-017
+  - RW-GAME-021
+  - RW-LORE-001
+  - RW-HIST-065
+  - RW-HIST-077
+  - RW-REC-041
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-gerdur
   shows: Gerdur's house
-  name: Gerdur's house
-  job: Mill-owner's larger dwelling on the high rear bench (3 residents)
-  why: 'Stays on its elevated surveyed plot (18.9×15.8 m, 7.4 m flood margin — dry past +4 m). One of the darkest
-    known homes on the bench (0.0 h midwinter sun, 79 dark d/yr at 45° N (same with buildings standing)), door facing
-    northeast into its yard. NH-5 sits 11.7 m northwest on the flat 0.2 m-fall shelf without closing Gerdur''s yard;
-    YD-gardens-back lies 3.6 m south behind wattle fencing. Water trips: post-infill 8.0 min to marker; empty bench
-    8.0 min marker / 5.3 min near bank / 8.0 min upstream.'
   basis: calculated
   game_ref: 00034EC1
-  at_m: [773.18, -1562.28]
-  sources: [RW-GAME-017, RW-GAME-018, RW-LORE-001, RW-LORE-002, RW-REC-042]
-  next: S5 notes the steep rear slope behind Gerdur's as a natural boundary edge.
+  name: Gerdur's house
+  job: The mill owner's home, on the upper side of the bench
+  why: It keeps its place behind the others, higher and larger. She can see the street and the way to her mill. 18.9 × 15.8 m, dry past +4 m, no direct sun for 53 days in midwinter, 6.7 minutes for a trip
+    to the water. It stands 3 m from where our enlarged map had put it.
+  at_m: [742.25, -1528.48]
+  moved_m: 3.2
+  sources:
+  - RW-GAME-017
+  - RW-GAME-018
+  - RW-LORE-001
+  - RW-LORE-002
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-sven
   shows: Sven's house
-  name: Sven's house
-  job: Typical small street-edge worker home (12.6×9.3 m model reused for all 6 new homes)
-  why: 'Stays on its game footprint (3.6 m flood margin — touched at +4 m, 0.0 h midwinter sun, 25 dark d/yr at 45°
-    N (same with buildings standing), 46 m from Alvor''s forge hearth). Straight pull-in hits a strip after 1.0 m
-    and still leaves a 35.5 m gap to the Trader. NH-1 stands 11.7 m behind Sven''s (21.5 m off the Sven–Trader street
-    line), so the main street gap between Sven''s and the Trader stays open. Water trips: post-infill 6.5 min to marker;
-    empty bench 6.5 min marker / 3.8 min near bank / 4.6 min upstream.'
   basis: calculated
   game_ref: 0001C5AA
-  at_m: [685.98, -1527.69]
-  sources: [RW-GAME-017, RW-GAME-018, RW-LORE-002, RW-REC-042]
-  next: Confirm south-bench privy access (WK-privies-south, 47 m straight walk) and FW-Sven clearance.
+  name: Sven's house
+  job: The first home inside the south gate
+  why: The common small house, and the pattern for the new ones. 12.6 × 9.3 m, dry to +3 m (floods at +4 m), no direct sun for 23 days in midwinter, 6.1 minutes for a trip to the water. It stands 1 m from
+    where our enlarged map had put it.
+  at_m: [686.62, -1506.68]
+  moved_m: 1.4
+  sources:
+  - RW-GAME-017
+  - RW-GAME-018
+  - RW-LORE-002
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-faendal
   shows: Faendal's house
-  name: Faendal's house
-  job: Compact woodland-edge cottage (9.6×9.2 m) with the longest water walk
-  why: 'Stays tucked highest up the back slope (8.2 m flood margin — dry past +4 m, 0.0 h midwinter sun, 79 dark d/yr
-    at 45° N (same with buildings standing)). NH-6 sits 12.0 m east-northeast at H28, giving Faendal a neighbour without
-    cutting woodland exit access, and WK-privies-south stands about 21 m away for the south bench. Water trips: post-infill
-    8.4 min to marker; empty bench 8.9 min marker / 6.1 min near bank / 6.1 min upstream.'
   basis: calculated
   game_ref: 00019053
-  at_m: [710.07, -1587.65]
-  sources: [RW-GAME-017, RW-GAME-018, RW-LORE-002, RW-REC-042]
-  next: S5 evaluates whether rear woodland trails need marker posts or brush gates.
+  name: Faendal's house
+  job: The smallest home, at the edge of the trees
+  why: He hunts and works at the mill, so he lives where the bench meets the forest. 9.6 × 9.2 m, dry past +4 m, no direct sun for 47 days in midwinter, 7.1 minutes for a trip to the water. It stands 1
+    m from where our enlarged map had put it.
+  at_m: [702.76, -1545.55]
+  moved_m: 1.4
+  sources:
+  - RW-GAME-017
+  - RW-GAME-018
+  - RW-LORE-002
+  - RW-REC-042
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-sawmill
   shows: Sawmill
-  name: Sawmill
-  job: Island sash-saw mill cutting 58 local logs/yr (40 shifts, starting with 16 in March)
-  why: Stays anchored to the surveyed waterwheel on the split island (8.8×15.3 m, sunniest building at 3.7 h midwinter
-    and 0 dark d/yr, yet lowest ground sits 1.7 m — wetted at +2 m). Only building in the base game with wood shingles
-    (RW-GAME-017). Paired with the sunlit board drying shed (ST-boards) at H9 and moved upstream log yard (YD-log-bank).
   basis: calculated
   game_ref: 0004F743
-  at_m: *id001
-  sources: [RW-GAME-003, RW-GAME-017, RW-LORE-001, RW-REC-043]
-  next: S5 protects the island's two walkways from drifting logs or ice.
+  name: Sawmill
+  job: The reason the village is here
+  why: It keeps its rock on the island, with the wheel in the mill arm. Two low weirs give the wheel its half metre of fall. 8.8 × 15.3 m, dry to +1 m (floods at +2 m). It stands 6 m from where our enlarged
+    map had put it.
+  at_m: [636.64, -1449.56]
+  moved_m: 6.1
+  sources:
+  - RW-GAME-003
+  - RW-GAME-017
+  - RW-LORE-001
+  - RW-REC-043
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-1
   shows: NH-1
-  name: NH-1 · Mill-Yard & Carpentry
-  job: New worker home behind Sven's, closest village-side home to Sawmill (137 m); does NOT close street gap
-  why: 'Site H8 (12.6×9.3 m at 45°, 4.8 m elev, 1.3 m fall, 0.0 h midwinter sun, 45 dark d/yr at 45° N (same with
-    buildings standing)). It does not fill the street: the straight Sven''s–Trader gap stays open:
-    NH-1 sits behind Sven''s, 21.5 m off the Sven–Trader centre line and 33.6 m from the Trader. Only NH-2 really
-    fills a street gap. Water trips: post-infill 7.0 min to marker. (Over the 5 min guide at 5 trips/d.)'
   basis: design
-  at_m: [701.6, -1542.1]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Keep the ground between NH-1 and Sven's open for Gerdur's walk to the mill.
+  name: NH-1 · Mill-Yard & Carpentry
+  job: A home on the lane behind Sven's
+  why: The sawyer's family wants a short walk to the south walkway and the mill. 12.6 × 9.3 m, dry to +3 m (floods at +4 m), no direct sun for 23 days in midwinter, 7.3 minutes for a trip to the water.
+  at_m: [694.0, -1526.0]
+  sources:
+  - RW-REC-071
+  - RW-REC-027
+  - RW-GAME-017
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-2
   shows: NH-2
-  name: NH-2 · Inn, Trade & Services
-  job: ONLY new home that truly fills a main street gap (52 m Trader–Inn stretch); shortest new-home water walk
-  why: 'Site H5 (12.6×9.3 m at 90°, 5.1 m elev, 1.3 m fall, 0.0 h midwinter sun, 23 dark d/yr at 45° N (same with
-    buildings standing)). Places the inn-and-water household 29 m from the Inn and 51 m from the Trader, making it
-    the one new home that genuinely bridges a surveyed street gap. Water trips: post-infill 5.5 min to marker. (Still
-    slightly over the 5 min guide at 5 trips/d.)'
   basis: design
-  at_m: [762.9, -1480.8]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Check sightline from P1 to the Inn past NH-2's gable end.
+  name: NH-2 · Inn, Trade & Stabling
+  job: A home between the Trader and the Inn
+  why: This family makes the beds and minds the horses, so they live next to both. Their house closes the gap in the street. 12.6 × 9.3 m, dry to +3 m (floods at +4 m), no direct sun for 27 days in midwinter,
+    5.2 minutes for a trip to the water.
+  at_m: [741.0, -1492.0]
+  sources:
+  - RW-REC-071
+  - RW-REC-027
+  - RW-GAME-017
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-3
   shows: NH-3
-  name: NH-3 · Gardens & Preserving
-  job: Sunniest new home (1.5 h midwinter, 0 dark d/yr) paired with the sunny kitchen gardens
-  why: 'Site H27 (12.6×9.3 m at 0°, 6.5 m elev, 1.0 m fall, 1.5 h midwinter sun, 0 dark d/yr at 45° N (same with buildings
-    standing)). One of two chosen new homes with sun every day of the year (alongside NH-4). Door moved to the south
-    wall to open onto the sunlit yard facing YD-gardens rather than the cold bridge bank. Water trips: post-infill
-    7.3 min to marker. (Over the 5 min guide at 5 trips/d.)'
   basis: design
-  at_m: [790.9, -1422.1]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Verify bridge-side wind exposure and winter shelter planting.
+  name: NH-3 · Gardens & Preserving
+  job: A home on the sunny side, by the gardens
+  why: The gardeners live next to the beds they guard. 12.6 × 9.3 m, dry past +4 m, no direct sun for 27 days in midwinter, 6.4 minutes for a trip to the water.
+  at_m: [783.0, -1480.0]
+  sources:
+  - RW-REC-071
+  - RW-REC-027
+  - RW-GAME-017
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-NH-4
   shows: NH-4
-  name: NH-4 · Cart Repair & Stabling
-  job: New ostler & cartwright home with 0 dark winter days/yr; shingled with clay-and-limewash plastered front wall facing the Inn (11.1 m wall gap)
-  why: 'Site H26 (12.6×9.3 m at 120°, 7.2 m elev, 1.1 m fall, 91% useful yard, 0.2 h midwinter sun, 0 dark d/yr at
-    45° N (same with buildings standing)). Sits beside the Inn and stables so horses are watched at night, far from
-    Forge sparks (120 m). The 5.8 m plot gap to Sleeping Giant Inn includes porches; the walls stand 11.1 m apart. By radiant heat alone (RW-REC-050, RW-HIST-100), no home lights another, except the burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front) — so each wears clay & limewash plaster. Water trips: post-infill
-    7.3 min to marker. (Over the 5 min guide at 5 trips/d.)'
   basis: design
-  at_m: [808.3, -1456.8]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Keep clay & limewash plaster on NH-4 front (plus WK-stables front, NH-2 back, ST-granary front); note windborne sparks remain a caution.
-- id: S4-NH-5
-  shows: NH-5
-  name: NH-5 · Woodland & Hauling (East)
-  job: Flattest new home plot (0.2 m fall, 100% useful yard) serving eastern woodland crews
-  why: 'Site H15 (12.6×9.3 m at 45°, 7.4 m elev, 0.2 m fall, 100% useful yard, 0.0 h midwinter sun, 53 dark d/yr at
-    45° N (same with buildings standing)). Needs almost no stone undercroft, lines up neatly with the street (12°
-    off), and pairs directly with Gerdur''s house and the central firewood yard. Water trips: post-infill 6.9 min
-    to marker. (Over the 5 min guide at 5 trips/d.)'
-  basis: design
-  at_m: [769.6, -1528.8]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Check rear timber sled/pack exit around the East gate.
-- id: S4-NH-6
-  shows: NH-6
-  name: NH-6 · Woodland & Hauling (Woods)
-  job: Back-bench forestry home beside Faendal's; ONLY new home shaded darker by neighbouring buildings
-  why: 'Site H28 (12.6×9.3 m at 30°, 8.4 m elev, 0.9 m fall, 86% useful yard, 0.0 h midwinter sun, 69 dark d/yr on
-    open ground / 75 dark d/yr with buildings standing). Of all six new homes, only NH-6 loses extra sun once the
-    other buildings stand (+6 dark days). Puts the second hauling crew right on the forest rim beside ST-charcoal
-    (33 m) and WK-privies-south. Water trips: post-infill 8.1 min to marker. (Longest new-home walk, well over the
-    5 min guide.)'
-  basis: design
-  at_m: [729.6, -1570.1]
-  sources: [RW-REC-039, RW-REC-027, RW-GAME-017, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Keep the slope pines unfelled behind the upper bench (the kept wood, S11); rockfall frequency stays open.
+  name: NH-4 · Woodland & Hauling
+  job: The home by the south gate
+  why: The woodcutters leave early and come back with loads, so they live where the forest road comes in. 12.6 × 9.3 m, dry to +3 m (floods at +4 m), no direct sun for 31 days in midwinter, 7.4 minutes
+    for a trip to the water.
+  at_m: [665.0, -1545.0]
+  sources:
+  - RW-REC-071
+  - RW-REC-027
+  - RW-GAME-017
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-granary
   shows: ST-granary
-  name: Primary Pier-Raised Granary
-  job: Main pier-raised wheat crib (20.0 m² vs S2 trial 13 m² wheat) — cellar moved to ST-cellar
-  why: A granary raised on staddle piers cannot also sit over a dug cellar.
-    Sits dry past +4 m behind the Trader in cool shade so airflow under the piers keeps wheat sacks dry and rodent-free,
-    paired with the separate earth-banked ST-cellar (4.8 m away) and split-risk ST-grain-reserve.
   basis: design
-  at_m: [742.0, -1516.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-HIST-074]
-  next: Detail iron hasp and shuttered gable vents for the Episode 1 scarcity cue.
+  name: Primary Pier-Raised Granary
+  job: The main grain store, up on stone piers
+  why: Mice can't climb the piers and air keeps the floor dry. It stands behind the Trader, who keeps the key. 5 × 4 m, dry past +4 m.
+  at_m: [720.0, -1512.0]
+  sources:
+  - RW-REC-071
+  - RW-HIST-074
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-cellar
   shows: ST-cellar
-  name: Earth-Banked Cool Food Cellar
-  job: Dedicated cool food cellar (15.8 m² vs S2 trial 13 m² oats/cool foods)
-  why: 'Kept apart from ST-granary: raised staddle piers require open air beneath grain, whereas dairy and
-    roots need steady earth-insulated cold. Built into the dry 1.0 m fall north of ST-granary, dry past +4 m.'
   basis: design
-  at_m: [736.0, -1510.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-HIST-074]
-  next: Confirm groundwater depth does not seep into the sunken stone floor.
+  name: Earth-Banked Cool Food Cellar
+  job: A cool cellar, half dug into the bank
+  why: Butter, cheese and salted food keep longer at an even cold. 4.5 × 3.5 m, dry to +3 m (floods at +4 m).
+  at_m: [721.0, -1502.0]
+  sources:
+  - RW-REC-071
+  - RW-HIST-074
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-grain-reserve
   shows: ST-grain-reserve
-  name: Split-Risk Reserve Grain Crib
-  job: Second raised grain crib implementing S2's split-store spoilage hedge (15.8 m²)
-  why: S2 found that one bad grain store could wipe out the entire 30-day winter reserve (S2-winter-spoilage). Putting
-    a smaller stone-pier reserve crib at H11 keeps part of the village's flour supply dry and separated from ST-granary.
   basis: design
-  at_m: [769.6, -1508.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-HIST-074]
-  next: Keep grain split rules linked to Episode 1 narration.
+  name: Split-Risk Reserve Grain Crib
+  job: The second grain store
+  why: If one store burns or rots, the other carries the village. That's the whole reason it stands apart. 4.5 × 3.5 m, dry to +3 m (floods at +4 m).
+  at_m: [752.0, -1499.0]
+  sources:
+  - RW-REC-071
+  - RW-HIST-074
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-stables
   shows: WK-stables
-  name: Guest & Resident Horse Stables
-  job: 7-horse stabling & tack shed (60.0 m² vs S2 trial 56 m²)
-  why: Anchored beside the Inn and NH-4 at H20 (6.6 m elev, dry past +4 m) so visiting riders reach stalls straight
-    off KC-2 without crossing the Trader hub. ST-hay-barn sits 17 m wall-to-wall (35 m walk); YD-manure is a 57 m
-    walk.
   basis: design
-  at_m: [797.6, -1475.5]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: S5 checks whether stalls open onto an enclosed paddock.
+  name: Guest & Resident Horse Stables
+  job: Stalls for seven horses
+  why: Two belong to the village and five to guests, so it stands beside the Inn. S6 gives it dry level ground. 10 × 6 m, dry past +4 m.
+  at_m: [775.0, -1470.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-hay-barn
   shows: ST-hay-barn
-  name: Dry Hay & Fodder Barn
-  job: High-loft dry hay barn with room for 51.7 m³ of loose hay, though a usual winter needs about 38 (36.0 m²)
-  why: At H23 (6.7 m elev, dry past +4 m), the hay barn door opens north toward WK-stables — 17 m wall-to-wall and
-    35 m by footpath (57 m from stables to YD-manure). Far eastern placement keeps dry hay 121.5 m from Forge sparks.
   basis: design
-  at_m: [804.3, -1500.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Keep clear of any future charcoal kiln or hearth additions.
+  name: Dry Hay & Fodder Barn
+  job: The hay barn, close to the stables
+  why: Hay burns fastest of all. It stands far from the forge, and the wall it turns to NH-3 is covered in clay. 7.5 × 4.8 m, dry past +4 m.
+  at_m: [786.0, -1493.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-boards
   shows: ST-boards
-  name: Island Board Drying Shed
-  job: Covered drying shed for sawn local boards (22.8 m² vs S2 trial 17 m²)
-  why: Placed on sunlit island site H9 (3.3 h midwinter sun, 0 dark d/yr at 45° N (same with buildings standing),
-    dry past +4 m) with its open bay facing east directly toward the sawmill so fresh boards cure cleanly before exiting
-    along R12 (KC-4). No homes or waste join it on the island.
   basis: design
+  name: Island Board Drying Shed
+  job: Boards drying on the island
+  why: The sunniest spot in the village, beside the saw, and nobody has to carry wet boards. 6.5 × 3.5 m, dry past +4 m.
   at_m: [617.6, -1464.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-LORE-006]
-  next: Note on screen that empty/full stacks illustrate wartime lumber leaving (RW-LORE-006).
+  sources:
+  - RW-REC-071
+  - RW-LORE-006
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-ST-charcoal
   shows: ST-charcoal
-  name: Roofed Charcoal Store
-  job: Dry fuel shed holding 7.9 m³/yr forge charcoal (11.4 m² vs S2 trial 8 m²)
-  why: Closer spots beside the forge flood at +3 m to +4 m or sit on KC-1/KC-4. Placing it at H7 (dry past +4 m, 6.6
-    m elev) keeps precious charcoal bone-dry through floods and 72.3 m from hearth sparks while still 70 m down KC-1
-    to Alvor.
   basis: design
-  at_m: [721.6, -1536.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Track charcoal handcart loads once S4 homes stand.
+  name: Roofed Charcoal Store
+  job: The forge's charcoal, kept away from the forge
+  why: Charcoal has to stay dry and out of reach of sparks, so it is carried over as it's needed. 3.8 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [702.0, -1508.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-privies
   shows: WK-privies
-  name: East-Bench Shared Privies (Inn)
-  job: North/east sanitary privy block serving Inn & east bench (13.5 m²; paired with WK-privies-south)
-  why: Stands 57 m straight (~73 m walk) from the Inn at H18 (7.4 m elev, dry past +4 m), shielded behind wattle screening.
-    Because one block this far away poorly serves 44 people across the whole bench, S4 adds WK-privies-south for the
-    southern homes.
   basis: design
-  at_m: [788.3, -1516.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: S5 notes brush screening for privacy and winter windbreak.
+  name: East-Bench Shared Privies (Inn)
+  job: Three stalls for the Inn and the upper homes
+  why: Off the path to the water and well back from the river. 4.5 × 3 m, dry past +4 m.
+  at_m: [766.0, -1514.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-WK-privies-south
   shows: WK-privies-south
-  name: South-Bench Shared Privies
-  job: Second privy block serving south-bench homes (13.5 m²; cuts long walks to WK-privies)
-  why: One privy block by the Inn is too far for the southern homes, so they get their own. Sits about 18 m from NH-6, 21 m from Faendal's, 25 m from NH-1 and 47 m from Sven's, on almost level dry ground well off the river.
   basis: design
-  at_m: [712.0, -1565.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Re-verify winter walk clearance and wattle screening in S5.
+  name: South-Bench Shared Privies
+  job: Three stalls for the lower homes
+  why: One block would mean a long walk in the dark for half the village. 4.5 × 3 m, dry past +4 m.
+  at_m: [718.0, -1533.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-pack-apron
   shows: YD-pack-apron
-  name: Pack-String Unloading Apron
-  job: Relocated hardstanding tie-up yard for 8-animal pack strings (66.5 m² vs S2 trial 64 m²)
-  why: Moved from the rear Trader site (which failed the 20% yard slope check at 44% steepness with a 1.5 m bank entry).
-    This flat 45° apron across the street gives >20 m of clear room, falls just 0.6 m, stays dry to +3 m (floods +4
-    m), and feeds the Trader's front street doors (~25–26 m carry) — matching Skyrim, where the Trader has no rear
-    door.
   basis: design
-  at_m: [706.9, -1487.5]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Confirm spring/autumn +4 m flood closure cues for pack carriers.
+  name: Pack-String Unloading Apron
+  job: Gravel standing for pack animals
+  why: A string of four needs somewhere to stand while it's unloaded, off the street and next to the Trader. 9.5 × 7 m, dry to +3 m (floods at +4 m).
+  at_m: [701.0, -1497.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-log-bank
   shows: YD-log-bank
-  name: Upstream Log Staging Yard
-  job: Relocated staging yard for 58 green sawlogs/yr (135.0 m² vs S2 trial 134 m²)
-  why: Moved off the river bank (43% of the first site was steeper than 20%, and it flooded from +2 m — right under the 2.23
-    m storm peak). This rotated 60° terrace falls just 0.5 m, stays dry to +3 m (floods +4 m), clears the 11 m hearth
-    ring (62.3 m), and feeds the verified log-rolling bank [593.6, -1527.5] (~60 m walk, 46.7 m straight).
   basis: design
-  at_m: [640.3, -1528.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-HIST-079, RW-REC-043]
-  next: S5 keeps south-gate timber clear of log-skid entry here.
+  name: Upstream Log Staging Yard
+  job: Where logs wait for high water
+  why: Upstream of the wheel, so they float down to the mill. 13.5 × 10 m, dry to +2 m (floods at +3 m).
+  at_m: [628.0, -1524.0]
+  sources:
+  - RW-REC-071
+  - RW-HIST-079
+  - RW-REC-043
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-horse-bank
   shows: YD-horse-bank
-  name: Visitors' Horse-Watering & Wash Bank
-  job: River landing for visitors' horses and washing (40.0 m²; cut level in plots.yaml)
-  why: The user chose on 2026-12-25 to lead up to five visiting horses here via R19 (20 passes/d trial) while keeping
-    the game's working horse trough filled by hand for the village's own two horses (6 buckets, 12 passes/d).
-    Filling the trough for all seven would take 21 buckets/d (420 L). plots.json puts this bank 74 m from the Inn
-    with only ~2 m steeper than 30%. In winter ice, every horse uses the trough. Floods from +1 m.
   basis: design
-  at_m: [714.0, -1447.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Keep manure off the ramp and mark winter ice closure clearly in narration.
+  name: Visitors' Horse-Watering & Wash Bank
+  job: A cobbled ramp to the river
+  why: Horses drink here and people wash clothes here, below the place where drinking water is drawn. 8 × 5 m, floods at +1 m.
+  at_m: [716.39, -1442.9]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-firewood
   shows: YD-firewood
-  name: Central Firewood Seasoning Yard
-  job: Shared bulk firewood yard (72.0 m² + 12 home racks × 18 m² = 288 m² vs S2's 285 m²)
-  why: S2 budgets 199 m² covered firewood (285 m² with working aisles). Combining this 72 m² central seasoning yard
-    at H14 (0.5 m fall, dry past +4 m) with twelve individually drawn 6×3 m home racks (FW-*) now reaches 288 m² on
-    the map — mirroring Skyrim's 38 scattered woodpiles honestly.
   basis: design
-  at_m: [749.6, -1535.5]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: Show roofed home racks across every dwelling as Episode 1's survival-fuel visual cue.
+  name: Central Firewood Seasoning Yard
+  job: The shared wood yard
+  why: Each home has its own rack. The rest seasons here, in the middle, where everyone can reach it. 12 × 6 m, dry past +4 m.
+  at_m: [736.0, -1516.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-gardens
   shows: YD-gardens
-  name: Northeast Sunlit Kitchen Gardens
-  job: Sunlit kitchen plot (150 m², 0 dark d/yr); with YD-gardens-back = 710 m² (23% of 0.307 ha)
-  why: Site H29 gets 0.8 h midwinter sun, 0 dark d/yr at 45° N (same with buildings standing). Together with YD-gardens-back
-    (560 m²), S4 draws 710 m² — only 23% of S2's 0.307 ha food-plan garden pool. About 2,360 m² (0.236 ha) is NOT
-    placed yet; roughly 1.9 ha of gentle dry ground remains free for later allotment expansion.
   basis: design
-  at_m: [813.6, -1436.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-GAME-011]
-  next: Place remaining ~0.236 ha of allotments or trim crop targets during Episode 1 script lock.
+  name: Northeast Sunlit Kitchen Gardens
+  job: The kitchen garden by NH-3
+  why: Potatoes, cabbages and leeks, as in the game. S14 adds four more plots. 15 × 10 m, dry past +4 m.
+  at_m: [781.0, -1506.0]
+  sources:
+  - RW-REC-071
+  - RW-GAME-011
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-gardens-back
   shows: YD-gardens-back
-  name: South-Bench Back Kitchen Gardens
-  job: Second fenced garden block (560 m²); total placed gardens now 710 m² of 3,070 m² (23%)
-  why: The first plot covers only 5% of the garden ground the food plan needs. This 28×20 m fenced block raises
-    placed garden area to 710 m² (23%), still leaving ~2,360 m² (0.236 ha) NOT placed yet on this draft.
   basis: design
-  at_m: [748.0, -1580.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-GAME-011]
-  next: Check shade cast by the southeast cliff across shoulder planting months.
+  name: South-Bench Back Kitchen Gardens
+  job: The larger garden on the south bench
+  why: The biggest piece of gentle ground that isn't a path or a yard. 28 × 20 m, dry past +4 m.
+  at_m: [732.0, -1572.0]
+  sources:
+  - RW-REC-071
+  - RW-GAME-011
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-YD-manure
   shows: YD-manure
-  name: Lined Manure & Compost Clamp
-  job: Dedicated waste clamp isolating horse dung from the White River (20.0 m²)
-  why: Historical river-town rules barred dumping stable dung into drinking streams (RW-HIST-078). Site H30 (7.4 m
-    elev, 0.2 m fall, 99% useful yard, dry past +4 m) sits a 57 m walk from WK-stables and >140 m from the bucket spot. Wind
-    wording removed until S1 resolves prevailing wind.
   basis: design
-  at_m: [813.6, -1519.5]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json, pipeline/cities/riverwood/atlas/data/plots.json,
-    RW-HIST-078]
-  next: Check drainage ditch direction in S5/Unreal so rain never flows north into the pool.
+  name: Lined Manure & Compost Clamp
+  job: The dung heap
+  why: Behind its own kerb, close to the stables and gardens and far from the river. 5 × 4 m, dry past +4 m.
+  at_m: [782.0, -1515.0]
+  sources:
+  - RW-REC-071
+  - RW-HIST-078
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Inn
   shows: FW-Inn
-  name: Sleeping Giant Inn Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Sleeping Giant Inn (1 of 12; total 288 m² w/ YD-firewood)
-  why: "The Inn heats guest rooms as well as a kitchen, so its rack stands by the southeast wall, out of the way of the guests' door 14 m off. It is 12.7 m from NH-4's roof."
   basis: design
-  at_m: [791.0, -1468.2]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Check whether one rack is enough for a busy winter inn."
+  name: Sleeping Giant Inn Firewood Rack
+  job: The wood rack for Sleeping Giant Inn
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [755.11, -1450.6]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Trader
   shows: FW-Trader
-  name: Riverwood Trader Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Riverwood Trader (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands northeast of the shop, 8 m from the street doors, so customers and pack animals don't pass it. The ground floods when the river rises 4 m, so the lowest logs sit on stone."
   basis: design
-  at_m: [735.7, -1497.1]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Raise the lowest row of logs above the 4 m flood line if it can be done."
+  name: Riverwood Trader Firewood Rack
+  job: The wood rack for Riverwood Trader
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [712.12, -1502.47]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Alvor
   shows: FW-Alvor
-  name: Alvor's house and forge Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Alvor's house and forge (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Household wood only, since the forge burns charcoal. It stands on the northeast side, 16.8 m from the hearth and outside the 11 m spark ring. This is the lowest rack in the village and floods at +3 m."
   basis: design
-  at_m: [697.0, -1459.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Keep the winter reserve somewhere higher in spring, when floods come."
+  name: Alvor's house and forge Firewood Rack
+  job: The wood rack for Alvor's house and forge
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +2 m (floods at +3 m).
+  at_m: [697.98, -1462.84]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Gerdur
   shows: FW-Gerdur
-  name: Gerdur's house Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Gerdur's house (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands northwest of the house, on almost level ground where the firewood path from the south road arrives. No carrying across the yard is needed."
   basis: design
-  at_m: [762.9, -1554.1]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Keep Gerdur's walk to the mill open beside it."
+  name: Gerdur's house Firewood Rack
+  job: The wood rack for Gerdur's house
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry past +4 m.
+  at_m: [751.25, -1533.48]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Sven
   shows: FW-Sven
-  name: Sven's house Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Sven's house (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands against the west wall, 5 m from the door, facing away from the street. The ground floods at +4 m, so this rack needs a raised stone base."
   basis: design
-  at_m: [677.3, -1528.5]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Keep the boards coming from the mill clear of it."
+  name: Sven's house Firewood Rack
+  job: The wood rack for Sven's house
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [677.62, -1510.68]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-Faendal
   shows: FW-Faendal
-  name: Faendal's house Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside Faendal's house (1 of 12; total 288 m² w/ YD-firewood)
-  why: "One person lives here, so this rack holds more than one winter's share. It stands on the forest side, 5 m from the door and clear of the steep path to the mill."
   basis: design
-  at_m: [702.2, -1586.3]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Decide whether Faendal's spare room should hold a neighbour's wood."
+  name: Faendal's house Firewood Rack
+  job: The wood rack for Faendal's house
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry past +4 m.
+  at_m: [709.76, -1545.55]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH1
   shows: FW-NH1
-  name: NH-1 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-1 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands on the east end, away from the street and Sven's roof 21 m off. The charcoal store is 9 m away, so two fuel piles stand close together."
   basis: design
-  at_m: [709.6, -1544.2]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Compare the 9 m to the charcoal store once a fire-spacing source is found."
+  name: NH-1 Firewood Rack
+  job: The wood rack for NH-1
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [686.0, -1518.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH2
   shows: FW-NH2
-  name: NH-2 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-2 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands against the east wall. The walk from the Inn to the privies, about 20 trips a day, passes outside it. The Inn's roof is 10 m away."
   basis: design
-  at_m: [769.4, -1480.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Keep the rack tight to the wall, or it narrows the privy walk."
+  name: NH-2 Firewood Rack
+  job: The wood rack for NH-2
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [733.0, -1489.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH3
   shows: FW-NH3
-  name: NH-3 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-3 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands at the east end so the south door and the sunny yard stay clear. This is the sunniest home on the village side, so its wood should dry fastest."
   basis: design
-  at_m: [799.5, -1422.2]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Check how much rain blows in from the open bridge side."
+  name: NH-3 Firewood Rack
+  job: The wood rack for NH-3
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry past +4 m.
+  at_m: [790.0, -1473.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-FW-NH4
   shows: FW-NH4
+  basis: design
   name: NH-4 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-4 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands at the south end, over 13 m from the Inn. It must not go in the 5.8 m plot gap (11.1 m wall-to-wall) between the two roofs, because stacked wood there could carry a fire across."
-  basis: design
-  at_m: [812.6, -1464.2]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Check the 10 m to the stables once a fire-spacing source is found."
-- id: S4-FW-NH5
-  shows: FW-NH5
-  name: NH-5 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-5 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands just west of the house, less than 2 m from the door and 8 m from the shared firewood yard. This household splits the village's wood, so the work stays in one place."
-  basis: design
-  at_m: [761.6, -1526.8]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Leave turning room for sleds between this rack and the shared yard."
-- id: S4-FW-NH6
-  shows: FW-NH6
-  name: NH-6 Firewood Rack
-  job: 18.0 m² individual roofed wood rack beside NH-6 (1 of 12; total 288 m² w/ YD-firewood)
-  why: "Stands behind the house, on the side the wood arrives from the forest. The new back garden begins right beside it, so the fence has to leave a way through."
-  basis: design
-  at_m: [729.6, -1578.2]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/people.json]
-  next: "Draw a gate between the rack and the back garden."
+  job: The wood rack for NH-4
+  why: An armful of wood should never be more than a few steps from the fire. 6 × 3 m, dry to +3 m (floods at +4 m).
+  at_m: [657.0, -1541.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-gap-choice
-  name: Why the known buildings stay put
-  job: Compares Option A (pull-in), Option B (infill + yards, chosen) and Option C (linear ribbon)
-  why: 'Earlier drafts preferred Option A. Testing real footprints in plots.json changed that view:
-    Sven''s can only move 1.0 m and the Trader 2.0 m before hitting S3 strips, the Inn is already closer than in the
-    game, and gaps remain 35.5 m (Sven–Trader) and 51.0 m (Trader–Inn). Moving Alvor''s 29 m drops it 7.8 m from the
-    Trader and cuts it off from the river. Option B keeps every surveyed landmark locked: NH-2 genuinely fills the
-    Trader–Inn street gap, while NH-1 stands behind Sven''s (21.5 m off the Sven–Trader line, 33.6 m from the Trader)
-    — so the southern street gap stays honestly open.'
+  name: Why the homes stand closer than our map says
+  job: Why the village is pulled together
+  why: We make the land 2.75 times bigger, because the game's is too small to live on. Doing the same to the gaps left the old homes 35 to 52 m apart, and no village in a cold valley is built like that.
+    So the forge stays put and everything else moves in towards it. Homes now stand about 13 m from their nearest neighbour. Stechelberg, a hamlet in a valley like this, usually leaves 7.
   basis: design
   at_m: [745.0, -1495.0]
-  sources: [RW-GAME-018, RW-REC-039, pipeline/cities/riverwood/atlas/data/plots.json]
-  next: The user chose Option B on 2026-12-25. S5 builds on it.
+  sources:
+  - RW-REC-067
+  - RW-HIST-118
+  - RW-GAME-018
 - id: S4-t5-water-cut
-  name: 'T5 water choke: 92 trips/day at 3.3 m wide'
-  job: Flags the busiest narrow spot after infill and proposes a small bank widening cut
-  why: 'With 44 people across 12 homes, engine.infill sends 92 water trips/day past T5 (719.6, -1462.8), which is
-    only 3.3 m clear between the steep bank and obstacle. All six new homes also exceed the 5-minute guide (5.5–8.1
-    min/trip, 5 trips/day each). Proposal: shave a short 1.0–1.5 m shoulder cut/revetment at T5 so two bucket carriers
-    pass without stepping down the bank.'
+  name: The narrow piece of the water path
+  job: The steep piece every bucket comes up
+  why: 38 passes a day on ground 1.3 m wide. S6 cuts it to a gentler, wider path, so two people with full buckets can pass.
   basis: design
-  at_m: [719.6, -1462.8]
-  sources: [pipeline/cities/riverwood/atlas/data/infill.json, RW-REC-039]
-  next: Test exact cut volume in Unreal or mark T5 explicitly as a passing bay in S5.
+  at_m: [672.0, -1388.5]
+  sources:
+  - pipeline/cities/riverwood/atlas/data/infill.json
 - id: S4-changes-from-game
   name: Everything S4 changes from the game
-  job: Honest inventory of every deliberate departure from Skyrim's vanilla placement
-  why: '1) Alvor''s thatch becomes wood shingles with plaster over the hearth (RW-REC-041, fire safety). 2) Six new
-    homes (NH-1–NH-6) join the 6 surveyed homes for 12 occupied dwellings (44 people). 3) Dedicated stores (pier-raised
-    granary + separate cellar + reserve crib), stables, hay barn, charcoal shed, manure clamp, two privy blocks, moved
-    pack apron, 12 home wood racks and a second garden block add physical logistics (note: Skyrim has hay mounds,
-    just no dedicated hay barn). 4) A 2 m cobble cut grades YD-horse-bank for up to 5 visiting horses (20 passes/d
-    trial); the village''s own 2 horses still drink at the working horse trough (6 buckets/d, 12 passes/d), and
-    all horses use it in winter ice. 5) The six new homes have 48–50° shingle roofs beside the old 42–45° thatch.
-    6) Upstream YD-log-bank stages 174–261 kg logs for floating across the mill arm.'
+  job: Everything here that the game doesn't have
+  why: 4 new homes, two grain stores, a cellar, stables, a hay barn, a charcoal store, two privy blocks, wood racks, more garden and a horse ramp. The gaps between the old homes are smaller than our map's,
+    and Alvor's thatch is now shingles.
   basis: design
   at_m: [730.0, -1505.0]
-  sources: [RW-GAME-017, RW-GAME-021, RW-REC-039, RW-REC-041, RW-REC-043]
-  next: Surface each major change openly as a talking point in Episode 1.
+  sources:
+  - RW-GAME-017
+  - RW-GAME-021
+  - RW-REC-041
+  - RW-REC-067
 - id: S4-open-rockfall
   name: Rockfall pace & kept wood pines
   job: Sets spring stone pace and protects the slope pines behind the bench
-  why: Fist-sized stones fall most springs and a barrel-sized block reaches the bench about once a generation (RW-REC-055). The kept wood stays unfelled to slow them (RW-REC-051, RW-HIST-101, RW-HIST-102, RW-HIST-103), with one old mossy block left at its foot.
+  why: Fist-sized stones fall most springs and a barrel-sized block reaches the bench about once a generation (RW-REC-055). The kept wood stays unfelled to slow them (RW-REC-051, RW-HIST-101, RW-HIST-102,
+    RW-HIST-103), with one old mossy block left at its foot.
   basis: design
   at_m: [740.0, -1590.0]
-  sources: [RW-REC-051, RW-REC-055, RW-HIST-101, RW-HIST-102, RW-HIST-103]
-  question: Would you live under this cliff if the pines above you were never cut?
-  next: Keep the slope pines unfelled (the kept wood, S11); no relocation stops building.
+  sources:
+  - RW-REC-051
+  - RW-REC-055
+  - RW-HIST-101
+  - RW-HIST-102
+  - RW-HIST-103
 - id: S4-open-plot-evidence
-  name: Radiant heat fire-gap check & four plastered walls
-  job: Records the settled wall-to-wall fire-gap answer (RW-REC-050, RW-HIST-100)
-  why: The 5.8 m figure was plot-to-plot including porches; the actual walls stand 11.1 m apart. By radiant heat alone
-    (12.6 kW/m² threshold), no home lights another. A burning Inn reaches WK-stables (front), NH-2 (back) and NH-4 (front),
-    and a burning Trader reaches ST-granary (front) — so those four exterior walls wear clay & limewash plaster. Sparks and wind stay outside the heat calculation.
+  name: Which walls get clay
+  job: Which walls get clay
+  why: 'Closer homes are warmer and burn more easily. We worked out the heat between every pair of buildings. 8 of them need clay and limewash on a wall or two: ST-hay-barn, NH-3, ST-grain-reserve, WK-stables,
+    NH-2, NH-1, ST-charcoal, WK-privies-south. With that, heat alone lights nothing. Sparks and wind can still carry a fire.'
   basis: calculated
   at_m: [730.0, -1500.0]
-  sources: [RW-GAME-018, RW-REC-050, RW-HIST-100]
-  question: Does radiant heat from any burning building light a neighbour across our measured wall gaps?
-  next: Show clay & limewash plaster on all four shielded walls (S12, S13); keep spark risk noted honestly.
+  sources:
+  - RW-REC-050
+  - RW-HIST-100
+  - pipeline/cities/riverwood/atlas/data/firegap.json
 - id: S4-roof-material
-  name: Six new roofs in split-pine shingles
-  job: Settles what the six new homes wear, and what that costs in wood
-  why: The user chose shingles on 2026-12-25. The village owns a sawmill, while the game data lists no local wheat or
-    reeds (RW-GAME-020). The five old thatched homes stay as they are, so new and old can be told apart at a glance. The
-    six roofs cover about 1,065 m² and take roughly 53 m³ of logs once. That is more than the 46 m³ of wood the village
-    has spare in a year before repairs (36.3 m³/yr left after yearly repairs), so they would go on over two or more years. After that, upkeep is about 1.3 m³ a year.
+  name: New roofs in split pine
+  job: Shingles on the new homes, thatch on the old
+  why: The village owns a sawmill and grows no straw, so new roofs are split pine. The old homes keep the game's thatch, and you can tell the two ages apart from across the river. The new roofs cover about
+    774 m².
   basis: design
   at_m: [765.0, -1480.0]
-  sources: [RW-REC-045, RW-GAME-017, RW-GAME-020, RW-HIST-077]
-  next: Show one roof half finished in Episode 1, with the shingles stacked beside it.
+  sources:
+  - RW-REC-045
+  - RW-GAME-017
+  - RW-GAME-020
+  - RW-HIST-077
 - id: S4-open-post-infill-walks
-  name: 'Gardens (2,512 m²) & gorge wind'
-  job: Records the full S14 garden placement and daily valley wind direction
-  why: S14 places 2,512 m² of new garden beds against 2,389 m² needed across the free gentle ground. On still nights and mornings cold air drains northeast down the gorge; warm afternoons blow back up the valley (RW-REC-056).
+  name: Gardens and valley wind
+  job: Gardens and wind
+  why: S14 finds room for 3,020 m² of new beds, and the village needs 2,389. At night cold air slides down the gorge towards the bridge. On warm afternoons it blows back up (RW-REC-056).
   basis: design
   at_m: [725.6, -1491.5]
-  sources: [RW-REC-056, pipeline/cities/riverwood/atlas/data/infill.json, pipeline/cities/riverwood/atlas/data/plots.json]
-  question: Keep gardens woven inside the village bench, or move bigger plots out toward the flat bend?
-    them as off-sheet allotments?
-  next: Place the remaining gardens and settle the T5 widening before Unreal builds here.
+  sources:
+  - RW-REC-056
+  - pipeline/cities/riverwood/atlas/data/ground.json
 options:
   B:
-    name: Option B · Keep Landmarks & Infill (Chosen)
+    name: The village, pulled together
     verdict: chosen
-    summary: Freezes all 7 surveyed game buildings on their exact coordinates, places 6 village-side new homes (NH-1–NH-6),
-      16 stores/works/yards and 12 individual home firewood racks (41 shapes total). NH-2 fills the Trader–Inn street
-      gap; NH-1 sits behind Sven's (21.5 m off the Sven–Trader line), leaving that street gap open.
-    pros: [All 41 shapes pass engine.atlas --check and engine.infill (zero blocked routes or off-ground doors)., 'Draws
-        all 288 m² of firewood & aisles (vs S2''s 285 m²), separates pier-raised granary from cool cellar, and adds
-        a 2nd privy block for the south bench.', 'Separates upstream log bank (dry to +3 m), downstream horse/wash
-        bank (visitors only; 2 village horses at trough), far-arm drinking water, and eastern waste/manure.']
-    cons: [Only NH-2 fills a main street gap; NH-1 stands behind Sven's (~33.6 m from Trader)., 'Dark winter days
-        (45° N, corrected): NH-3 0, NH-4 0, NH-2 23, NH-1 45, NH-5 53, NH-6 69 open / 75 with buildings.', 'All 6
-        new homes walk 5.5–8.1 min to drinking water (over 5 min guide), T5 carries 92 trips/d at 3.3 m wide, NH-4 is 5.8 m from the thatched Inn, and ~2,360 m² of garden need is not placed yet.']
-    buildings: *id002
-  A:
-    name: Option A · Pull Street Houses Inward
-    verdict: comparison
-    summary: Slides Sven's (7.6 m), Trader (4.4 m) and Alvor's (29.7 m) straight toward KC-1 to copy vanilla door-to-road
-      distances. Leaves the remaining gaps nearly unchanged (Sven–Trader 35.5 m, Trader–Inn 51.0 m) while violating
-      S3 strips and pulling Alvor's away from the river.
-    pros: ['Brings street doors closer to KC-1 (5.2–9.3 m, matching the game).']
-    cons: [Sven's moves only 1.0 m and Trader 2.0 m before hitting S3 strips., Does NOT close along-street gaps (35.5
-        m and 51.0 m remain)., Alvor's shifts 29.7 m away from river quench water to 7.8 m from the Trader.]
+    summary: 10 homes on one bent street from the south gate to the Inn. The forge stays where the map puts it and the rest moves in.
+    pros:
+    - Homes stand about 13 m apart, like a real hamlet
+    - Every door, path and store can be reached
+    - The longest trip for water is 7.4 minutes, a minute shorter than before
+    - Every floor stays dry in a flood of 400 m³ a second
+    cons:
+    - 8 buildings need clay on a wall
+    - The darkest home gets no sun for 53 days in midwinter
+    - Every home but two walks more than five minutes for water
     buildings:
     - id: Sleeping Giant Inn
       label: Sleeping Giant Inn
       kind: work
       known: true
       burns_easily: true
-      footprint_m: [[783.4, -1445.9], [768.8, -1462.1], [782.6, -1474.5], [797.2, -1458.4]]
-      door_m: *id003
-      size_m: *id004
+      footprint_m: [[750.5, -1449.3], [735.93, -1465.48], [749.72, -1477.9], [764.29, -1461.72]]
+      door_m: [743.63, -1463.93]
+      size_m: [21.8, 18.6]
       roof_deg: 45
       materials: Fieldstone plinth, dark upright planks, heavy posts, 45° reed/straw thatch
       users: Orgnar & Delphine (2 residents) plus about 3 guests a night in season, with beds for 10
-      facing: Northwest toward the bridge/street fork (1° off the game road)
+      facing: Northwest, with a free path to the door
       plan_type: inn
-      keeps_clear: KC-1 street spine and KC-2 bridge ramp turnout at P5 (8.3 m clear)
-      dont_know: Exact thatch replacement source (lake reeds vs bought straw) and tree-shaded sun.
-      role: Village tavern, beds and road-fork hospitality anchor (2 residents, 10 guest beds, about 3 taken on a usual night)
-      note: Pulled 0.0 m (clear only 0.0 m; touches KC-1, KC-2)
+      keeps_clear: 10.6 m from WK-stables, its nearest neighbour
+      dont_know: How it wears after a few wet years
+      role: Where travellers stop, and where the village sits down together
     - id: Riverwood Trader
       label: Riverwood Trader
       kind: home
       known: true
       burns_easily: true
-      footprint_m: [[726.4, -1491.8], [717.8, -1500.5], [724.2, -1507.0], [732.9, -1498.3]]
-      door_m: *id005
-      size_m: *id006
+      footprint_m: [[715.2, -1483.9], [706.55, -1492.55], [713.04, -1499.04], [721.69, -1490.39]]
+      door_m: [712.28, -1491.53]
+      size_m: [12.2, 9.2]
       roof_deg: 43
       materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
       users: Lucan & Camilla Valerius (2 residents) plus pack carriers & shoppers
-      facing: Northwest onto the central street corridor (both doors on street side; no rear door in game)
+      facing: Northwest, with a free path to the door
       plan_type: trader
-      keeps_clear: P1 hub (16.6 m clear), T4 pinch (3.0 m clear), KC-1, KC-2, KC-3 and KC-4
-      dont_know: Whether a single timber porch floor handles damp +4 m flood fringes without rot.
-      role: General shop and central crossroads anchor with two stacked street doors (no rear door)
-      note: Pulled 4.4 m (clear only 2.0 m; touches KC-1, KC-2, KC-3, KC-4)
+      keeps_clear: 12.2 m from ST-granary, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: The shop, in the middle of the street
     - id: Alvor's house and forge
       label: Alvor's house and forge
       kind: work
       known: true
       burns_easily: false
-      footprint_m: [[705.5, -1501.8], [718.7, -1488.5], [712.2, -1482.0], [698.9, -1495.2]]
-      door_m: *id007
-      size_m: *id008
+      footprint_m: [[685.63, -1479.72], [698.86, -1466.49], [692.33, -1459.95], [679.09, -1473.19]]
+      door_m: [693.47, -1467.86]
+      size_m: [18.7, 9.2]
       roof_deg: 42
       materials: Fieldstone plinth, dark timber posts/planks, wood SHINGLES + plaster over hearth (changed from thatch)
       users: Alvor, Sigrid & Dorthe (3 residents, 1 child); smithy repairs axes & saw blades
-      facing: Southeast toward the road and forge hearth (1° off the game road)
+      facing: Southeast, with a free path to the door
       plan_type: forge
-      keeps_clear: 11 m spark ring around Forge hearth, KC-3 water walk and downstream wash bank
-      dont_know: Exact plaster thickness and shingle fire-life under heavy pine-coal sparks.
-      role: Village smithy and household (3 residents); known roof switched from thatch to shingles. The doorway goes under when the river is up 3 m, so the family leaves at 2 m
-      note: Pulled 29.7 m (clear only 29.0 m; touches KC-1)
-    - *id009
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The smithy. The village is built round it
+    - id: Gerdur's house
+      label: Gerdur's house
+      kind: home
+      known: true
+      burns_easily: true
+      footprint_m: [[742.9, -1516.2], [730.05, -1529.99], [741.6, -1540.76], [754.46, -1526.97]]
+      door_m: [744.4, -1526.44]
+      size_m: [18.9, 15.8]
+      roof_deg: 43
+      materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
+      users: Gerdur, Hod & Frodnar (3 residents, 1 child); owns the sawmill
+      facing: Northeast, with a free path to the door
+      plan_type: gerdur
+      keeps_clear: 11.2 m from WK-privies-south, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: The mill owner's home, on the upper side of the bench
     - id: Sven's house
       label: Sven's house
       kind: home
       known: true
       burns_easily: true
-      footprint_m: [[692.8, -1525.7], [681.8, -1531.8], [686.3, -1539.9], [697.3, -1533.8]]
-      door_m: *id010
-      size_m: *id011
+      footprint_m: [[689.89, -1499.56], [678.85, -1505.65], [683.34, -1513.8], [694.38, -1507.71]]
+      door_m: [684.44, -1505.9]
+      size_m: [12.6, 9.3]
       roof_deg: 42
       materials: Fieldstone plinth, dark upright planks, heavy posts, 42° reed/straw thatch
       users: Sven & Hilde (2 residents); mill worker and evening inn bard
-      facing: North-northwest toward the south-entry road (6° off the game road)
+      facing: North-northwest, with a free path to the door
       plan_type: sven
-      keeps_clear: KC-4 board exit right behind/west and KC-6 passing cleanly clear of walls
-      dont_know: Exact thatch upkeep cost if pine shingles replace old reed roofs piecemeal.
-      role: Typical small street-edge worker home (12.6×9.3 m model reused for all 6 new homes)
-      note: Pulled 7.6 m (clear only 1.0 m; touches KC-1)
-    - *id012
-    - *id013
-    - *id014
-    - *id015
-    - *id016
-    - *id017
-    - *id018
-    - *id019
-  C:
-    name: Option C · Linear Sawmill Ribbon
-    verdict: comparison
-    summary: Keeps the 7 surveyed buildings locked and places 5 new homes nearer the middle of the village (H8, H7,
-      H6, H5, H11) plus 1 sunny island croft (H12), leaving the eastern bench open as meadow and bulk lumber yard.
-    pros: [Leaves the sunny eastern bench open as meadow., H12 enjoys 1.8 h midwinter sun and 0
-        dark days/yr.]
-    cons: ["Its street looks almost the same as B's: only H8 and H5 stand near it, and the other four are 18 m or more back.", 'Crowds H6/H7 onto the exact spots needed for ST-granary, ST-charcoal and south bench logistics.', 'Puts
-        a residence (H12) on the island, cut off at +4 m flood.', Leaves NH-3 gardens far from any household.]
-    buildings:
-    - *id020
-    - *id021
-    - *id022
-    - *id009
-    - *id023
-    - *id012
-    - *id013
+      keeps_clear: 5.9 m from ST-charcoal, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: The first home inside the south gate
+    - id: Faendal's house
+      label: Faendal's house
+      kind: home
+      known: true
+      burns_easily: true
+      footprint_m: [[707.97, -1541.38], [698.39, -1540.52], [697.56, -1549.72], [707.14, -1550.58]]
+      door_m: [702.91, -1543.83]
+      size_m: [9.6, 9.2]
+      roof_deg: 43
+      materials: Fieldstone plinth, dark upright planks, heavy posts, 43° reed/straw thatch
+      users: Faendal (1 resident); mill worker and hunter near the forest edge
+      facing: North, with a free path to the door
+      plan_type: faendal
+      keeps_clear: 13.6 m from WK-privies-south, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: The smallest home, at the edge of the trees
+    - id: Sawmill
+      label: Sawmill
+      kind: work
+      known: true
+      burns_easily: false
+      footprint_m: [[628.13, -1451.81], [634.32, -1458.05], [645.15, -1447.31], [638.96, -1441.07]]
+      door_m: [632.54, -1453.96]
+      size_m: [8.8, 15.3]
+      roof_deg: 45
+      materials: Open heavy timber frame on stone piers, 45° split-pine wood SHINGLES
+      users: Owned by Gerdur; worked by Hod, Sven, Faendal & NH-1 mill crew
+      facing: Southwest, towards the river
+      plan_type: sawmill
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The reason the village is here
     - id: NH-1
       label: NH-1 · Mill-Yard & Carpentry
       kind: home
       known: false
-      site_id: H8
       burns_easily: true
-      footprint_m: *id024
-      door_m: [698.3, -1538.8]
+      footprint_m: [[700.3, -1521.35], [687.7, -1521.35], [687.7, -1530.65], [700.3, -1530.65]]
+      door_m: [694.0, -1530.65]
       size_m: [12.6, 9.3]
       roof_deg: 48
+      materials: Fieldstone plinth (0.5 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+      users: Five people. Saws in spring, hews and mends the rest of the year
+      facing: South, with a free path to the door
+      plan_type: new_home
+      keeps_clear: 9.2 m from Sven's house, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: A home on the lane behind Sven's
     - id: NH-2
-      label: NH-2 · Charcoal & South Street
+      label: NH-2 · Inn, Trade & Stabling
       kind: home
       known: false
-      site_id: H7
       burns_easily: true
-      footprint_m: [[722.8, -1529.1], [713.9, -1538.0], [720.4, -1544.5], [729.3, -1535.6]]
-      door_m: [718.3, -1533.5]
+      footprint_m: [[733.71, -1494.86], [745.88, -1498.12], [748.29, -1489.14], [736.12, -1485.88]]
+      door_m: [742.2, -1487.51]
       size_m: [12.6, 9.3]
       roof_deg: 48
+      materials: Fieldstone plinth (0.4 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+      users: Five people. Looks after the Inn's beds, linen and guests' horses
+      facing: North-northeast, with a free path to the door
+      plan_type: new_home
+      keeps_clear: 4.6 m from ST-grain-reserve, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: A home between the Trader and the Inn
     - id: NH-3
-      label: NH-3 · Trader & Dry Stores
+      label: NH-3 · Gardens & Preserving
       kind: home
       known: false
-      site_id: H6
       burns_easily: true
-      footprint_m: [[734.3, -1519.7], [746.5, -1522.9], [748.9, -1513.9], [736.7, -1510.7]]
-      door_m: [740.4, -1521.3]
+      footprint_m: [[784.17, -1472.26], [775.26, -1481.17], [781.83, -1487.74], [790.74, -1478.83]]
+      door_m: [779.71, -1476.71]
       size_m: [12.6, 9.3]
       roof_deg: 48
+      materials: Fieldstone plinth (0.3 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+      users: Five people. Grows, salts and dries food for the village
+      facing: Northwest, with a free path to the door
+      plan_type: new_home
+      keeps_clear: 4.5 m from ST-hay-barn, its nearest neighbour
+      dont_know: How the family would change it after a few winters
+      role: A home on the sunny side, by the gardens
     - id: NH-4
-      label: NH-4 · Inn & Services
+      label: NH-4 · Woodland & Hauling
       kind: home
       known: false
-      site_id: H5
       burns_easily: true
-      footprint_m: *id025
-      door_m: [758.3, -1480.8]
+      footprint_m: [[657.26, -1543.83], [666.17, -1552.74], [672.74, -1546.17], [663.83, -1537.26]]
+      door_m: [668.29, -1541.71]
       size_m: [12.6, 9.3]
       roof_deg: 48
-    - id: NH-5
-      label: NH-5 · Reserve Grain & Bench
-      kind: home
+      materials: Fieldstone plinth (0.5 m fall), dark planks, 48° split-pine SHINGLES from the village mill
+      users: Five people. Fells in winter, hauls logs and firewood, brings in the last loads
+      facing: Northeast, with a free path to the door
+      plan_type: new_home
+      keeps_clear: All seven kept-clear strips
+      dont_know: How the family would change it after a few winters
+      role: The home by the south gate
+    - id: ST-granary
+      label: Primary Pier-Raised Granary
+      kind: store
       known: false
-      site_id: H11
-      burns_easily: true
-      footprint_m: [[770.8, -1501.1], [761.9, -1510.0], [768.4, -1516.5], [777.3, -1507.6]]
-      door_m: [766.3, -1505.5]
-      size_m: [12.6, 9.3]
-      roof_deg: 48
-    - id: NH-6
-      label: NH-6 · Sunlit Island Croft (awkward at +4 m)
-      kind: home
+      burns_easily: false
+      footprint_m: [[718.72, -1509.07], [717.42, -1513.9], [721.28, -1514.93], [722.58, -1510.1]]
+      door_m: [720.65, -1509.59]
+      size_m: [5.0, 4.0]
+      roof_deg: 45
+      materials: Stone staddle piers lifting timber floor (air gap beneath, NO cellar), plastered oak walls, shingles
+      users: Riverwood Trader & village households (shared winter wheat crib)
+      facing: North-northeast, with a free path to the door
+      plan_type: granary
+      keeps_clear: 12.2 m from Riverwood Trader, its nearest neighbour
+      dont_know: How full it stands in a bad year
+      role: The main grain store, up on stone piers
+    - id: ST-cellar
+      label: Earth-Banked Cool Food Cellar
+      kind: store
       known: false
-      site_id: H12
+      burns_easily: false
+      footprint_m: [[718.73, -1500.28], [719.89, -1504.63], [723.27, -1503.72], [722.11, -1499.37]]
+      door_m: [720.42, -1499.83]
+      size_m: [4.5, 3.5]
+      roof_deg: 28
+      materials: Half-sunk fieldstone barrel vault, turf/earth bank cap, heavy plank bulkhead door
+      users: Riverwood Trader & village households (butter, cheese, root crops & salted stores)
+      facing: North-northwest, with a free path to the door
+      plan_type: cellar
+      keeps_clear: All seven kept-clear strips
+      dont_know: How full it stands in a bad year
+      role: A cool cellar, half dug into the bank
+    - id: ST-grain-reserve
+      label: Split-Risk Reserve Grain Crib
+      kind: store
+      known: false
+      burns_easily: false
+      footprint_m: [[750.89, -1496.37], [749.73, -1500.72], [753.11, -1501.63], [754.27, -1497.28]]
+      door_m: [752.58, -1496.83]
+      size_m: [4.5, 3.5]
+      roof_deg: 45
+      materials: Stone piers, locked oak planks, split-pine shingle cap
+      users: Managed by Trader & Inn households (emergency winter reserve)
+      facing: North-northeast, with a free path to the door
+      plan_type: crib
+      keeps_clear: 4.6 m from NH-2, its nearest neighbour
+      dont_know: How full it stands in a bad year
+      role: The second grain store
+    - id: WK-stables
+      label: Guest & Resident Horse Stables
+      kind: work
+      known: false
+      burns_easily: false
+      footprint_m: [[776.41, -1464.34], [769.34, -1471.41], [773.59, -1475.66], [780.66, -1468.59]]
+      door_m: [772.88, -1467.88]
+      size_m: [10.0, 6.0]
+      roof_deg: 42
+      materials: Fieldstone dwarf walls, 7 open-timber stalls, shingled roof (fire-safer near Inn)
+      users: NH-2, for the Inn's guests
+      facing: Northwest, with a free path to the door
+      plan_type: stables
+      keeps_clear: 8.3 m from NH-3, its nearest neighbour
+      dont_know: How it wears after a few wet years
+      role: Stalls for seven horses
+    - id: ST-hay-barn
+      label: Dry Hay & Fodder Barn
+      kind: store
+      known: false
       burns_easily: true
-      footprint_m: [[610.8, -1475.7], [601.9, -1484.6], [608.4, -1491.2], [617.3, -1482.3]]
-      door_m: [606.3, -1480.2]
-      size_m: [12.6, 9.3]
+      footprint_m: [[788.05, -1489.05], [781.55, -1492.8], [783.95, -1496.95], [790.45, -1493.2]]
+      door_m: [784.8, -1490.92]
+      size_m: [7.5, 4.8]
       roof_deg: 48
+      materials: Raised slatted timber floor, vented plank walls, loft hatch, 48° steep shingle/board roof
+      users: NH-2, who feed the horses
+      facing: North-northwest, with a free path to the door
+      plan_type: barn
+      keeps_clear: 4.5 m from NH-3, its nearest neighbour
+      dont_know: How full it stands in a bad year
+      role: The hay barn, close to the stables
+    - id: ST-boards
+      label: Island Board Drying Shed
+      kind: store
+      known: false
+      burns_easily: true
+      footprint_m: [[615.8, -1461.6], [615.8, -1468.0], [619.4, -1468.0], [619.4, -1461.6]]
+      door_m: [619.4, -1464.8]
+      size_m: [6.5, 3.5]
+      roof_deg: 38
+      materials: Open heavy timber rack frame, stickered drying bays, weathered pine shingle roof
+      users: Sawmill workers (Hod, Sven, Faendal & NH-1)
+      facing: East, towards the river
+      plan_type: boards
+      keeps_clear: All seven kept-clear strips
+      dont_know: How full it stands in a bad year
+      role: Boards drying on the island
+    - id: ST-charcoal
+      label: Roofed Charcoal Store
+      kind: store
+      known: false
+      burns_easily: true
+      footprint_m: [[702.28, -1505.6], [699.6, -1508.28], [701.72, -1510.4], [704.4, -1507.72]]
+      door_m: [703.34, -1506.66]
+      size_m: [3.8, 3.0]
+      roof_deg: 40
+      materials: Dry stone floor pad, tight plank walls, low shingle shed roof
+      users: Alvor, and the charcoal burners who fill it
+      facing: Northeast, with a free path to the door
+      plan_type: charcoal
+      keeps_clear: 5.9 m from Sven's house, its nearest neighbour
+      dont_know: How full it stands in a bad year
+      role: The forge's charcoal, kept away from the forge
+    - id: WK-privies
+      label: East-Bench Shared Privies (Inn)
+      kind: work
+      known: false
+      burns_easily: false
+      footprint_m: [[768.25, -1512.5], [763.75, -1512.5], [763.75, -1515.5], [768.25, -1515.5]]
+      door_m: [766.0, -1512.5]
+      size_m: [4.5, 3.0]
+      roof_deg: 42
+      materials: Stone-kerbed lined pit, 3 plank stalls behind wattle screen, modest pine-shingle lean-to
+      users: The Inn, Gerdur's, NH-2 and NH-3
+      facing: North, with a free path to the door
+      plan_type: privies
+      keeps_clear: 15.5 m from Gerdur's house, its nearest neighbour
+      dont_know: How it wears after a few wet years
+      role: Three stalls for the Inn and the upper homes
+    - id: WK-privies-south
+      label: South-Bench Shared Privies
+      kind: work
+      known: false
+      burns_easily: false
+      footprint_m: [[715.44, -1533.87], [719.79, -1535.03], [720.56, -1532.13], [716.21, -1530.97]]
+      door_m: [715.83, -1532.42]
+      size_m: [4.5, 3.0]
+      roof_deg: 42
+      materials: Stone-kerbed lined pit, 3 plank stalls behind wattle screen, modest pine-shingle lean-to
+      users: The Trader, Alvor's, Sven's, Faendal's, NH-1 and NH-4
+      facing: West-northwest, with a free path to the door
+      plan_type: privies
+      keeps_clear: 11.2 m from Gerdur's house, its nearest neighbour
+      dont_know: How it wears after a few wet years
+      role: Three stalls for the lower homes
+    - id: YD-pack-apron
+      label: Pack-String Unloading Apron
+      kind: yard
+      known: false
+      burns_easily: false
+      footprint_m: [[700.34, -1491.14], [695.59, -1499.36], [701.66, -1502.86], [706.41, -1494.64]]
+      door_m: [703.38, -1492.89]
+      size_m: [9.5, 7.0]
+      roof_deg: 0
+      materials: Compacted river-cobble/gravel apron, low timber hitching rails
+      users: Outside pack carriers (8-animal strings, 63 loads/yr Apr–Nov) & Trader porters
+      facing: Open ground
+      plan_type: yard_pack
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: Gravel standing for pack animals
+    - id: YD-log-bank
+      label: Upstream Log Staging Yard
+      kind: yard
+      known: false
+      burns_easily: true
+      footprint_m: [[631.35, -1516.29], [619.65, -1523.04], [624.65, -1531.71], [636.35, -1524.96]]
+      door_m: [633.85, -1520.62]
+      size_m: [13.5, 10.0]
+      roof_deg: 0
+      materials: Skid timbers, low stone chocks, bark-mulched ground — zero permanent roof
+      users: NH-4's haulers and the mill workers
+      facing: Open ground
+      plan_type: yard_logs
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: Where logs wait for high water
+    - id: YD-horse-bank
+      label: Visitors' Horse-Watering & Wash Bank
+      kind: yard
+      known: false
+      burns_easily: false
+      footprint_m: [[721.09, -1443.32], [714.71, -1438.5], [711.69, -1442.49], [718.08, -1447.31]]
+      door_m: [713.2, -1440.5]
+      size_m: [8.0, 5.0]
+      roof_deg: 0
+      materials: Graded cobble ramp cutting 2 m of >30% bank; low woven guide rails
+      users: NH-2 with guests' horses, and anyone washing
+      facing: Open ground
+      plan_type: yard_horse
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: A cobbled ramp to the river
+    - id: YD-firewood
+      label: Central Firewood Seasoning Yard
+      kind: yard
+      known: false
+      burns_easily: true
+      footprint_m: [[738.12, -1509.64], [729.64, -1518.12], [733.88, -1522.36], [742.36, -1513.88]]
+      door_m: [733.88, -1513.88]
+      size_m: [12.0, 6.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to racks on stone dunnage, woven wattle edge, chopping blocks
+      users: All 10 homes
+      facing: Open ground
+      plan_type: yard_wood
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The shared wood yard
+    - id: YD-gardens
+      label: Northeast Sunlit Kitchen Gardens
+      kind: yard
+      known: false
+      burns_easily: false
+      footprint_m: [[785.0, -1497.92], [772.0, -1505.42], [777.0, -1514.08], [790.0, -1506.58]]
+      door_m: [778.5, -1501.67]
+      size_m: [15.0, 10.0]
+      roof_deg: 0
+      materials: Raised dark-soil beds behind 1 m woven wattle fences (RW-GAME-011; 0 wheat)
+      users: NH-3 and the Inn
+      facing: Open ground
+      plan_type: yard_garden
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The kitchen garden by NH-3
+    - id: YD-gardens-back
+      label: South-Bench Back Kitchen Gardens
+      kind: yard
+      known: false
+      burns_easily: false
+      footprint_m: [[742.93, -1558.72], [715.89, -1565.96], [721.07, -1585.28], [748.11, -1578.04]]
+      door_m: [729.41, -1562.34]
+      size_m: [28.0, 20.0]
+      roof_deg: 0
+      materials: Woven wattle perimeter fence, dug raised beds, narrow central barrow path
+      users: Gerdur's, Faendal's and NH-3
+      facing: Open ground
+      plan_type: yard_garden
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The larger garden on the south bench
+    - id: YD-manure
+      label: Lined Manure & Compost Clamp
+      kind: yard
+      known: false
+      burns_easily: false
+      footprint_m: [[783.17, -1512.02], [778.83, -1514.52], [780.83, -1517.98], [785.17, -1515.48]]
+      door_m: [781.0, -1513.27]
+      size_m: [5.0, 4.0]
+      roof_deg: 0
+      materials: Clay-lined stone-kerbed pit, timber plank retaining board, low brush screen
+      users: NH-2 and NH-3
+      facing: Open ground
+      plan_type: yard_manure
+      keeps_clear: All seven kept-clear strips
+      dont_know: How it wears after a few wet years
+      role: The dung heap
+    - id: FW-Inn
+      label: Sleeping Giant Inn Firewood Rack
+      kind: yard
+      known: false
+      home_id: Sleeping Giant Inn
+      burns_easily: true
+      footprint_m: [[758.34, -1451.49], [753.88, -1447.48], [751.88, -1449.71], [756.34, -1453.72]]
+      door_m: [754.11, -1451.71]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Sleeping Giant Inn
+      facing: Southwest, open towards Sleeping Giant Inn
+      plan_type: fw_rack
+      keeps_clear: Sleeping Giant Inn's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Sleeping Giant Inn
+    - id: FW-Trader
+      label: Riverwood Trader Firewood Rack
+      kind: yard
+      known: false
+      home_id: Riverwood Trader
+      burns_easily: true
+      footprint_m: [[711.06, -1505.65], [715.3, -1501.41], [713.18, -1499.29], [708.94, -1503.53]]
+      door_m: [714.24, -1500.35]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Riverwood Trader
+      facing: Northeast, open towards Riverwood Trader
+      plan_type: fw_rack
+      keeps_clear: Riverwood Trader's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Riverwood Trader
+    - id: FW-Alvor
+      label: Alvor's house and forge Firewood Rack
+      kind: yard
+      known: false
+      home_id: Alvor's house and forge
+      burns_easily: true
+      footprint_m: [[694.8, -1461.78], [699.04, -1466.02], [701.16, -1463.9], [696.92, -1459.66]]
+      door_m: [696.92, -1463.9]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Alvor's house and forge
+      facing: Southwest, open towards Alvor's house and forge
+      plan_type: fw_rack
+      keeps_clear: Alvor's house and forge's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Alvor's house and forge
+    - id: FW-Gerdur
+      label: Gerdur's house Firewood Rack
+      kind: yard
+      known: false
+      home_id: Gerdur's house
+      burns_easily: true
+      footprint_m: [[750.3, -1536.7], [754.4, -1532.31], [752.2, -1530.26], [748.11, -1534.65]]
+      door_m: [750.16, -1532.46]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Gerdur's house
+      facing: Northwest, open towards Gerdur's house
+      plan_type: fw_rack
+      keeps_clear: Gerdur's house's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Gerdur's house
+    - id: FW-Sven
+      label: Sven's house Firewood Rack
+      kind: yard
+      known: false
+      home_id: Sven's house
+      burns_easily: true
+      footprint_m: [[675.71, -1513.44], [680.97, -1510.54], [679.52, -1507.92], [674.26, -1510.82]]
+      door_m: [680.24, -1509.23]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Sven's house
+      facing: East-northeast, open towards Sven's house
+      plan_type: fw_rack
+      keeps_clear: Sven's house's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Sven's house
+    - id: FW-Faendal
+      label: Faendal's house Firewood Rack
+      kind: yard
+      known: false
+      home_id: Faendal's house
+      burns_easily: true
+      footprint_m: [[710.99, -1548.67], [711.53, -1542.7], [708.54, -1542.43], [708.0, -1548.4]]
+      door_m: [708.27, -1545.42]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: Faendal's house
+      facing: West, open towards Faendal's house
+      plan_type: fw_rack
+      keeps_clear: Faendal's house's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for Faendal's house
+    - id: FW-NH1
+      label: NH-1 Firewood Rack
+      kind: yard
+      known: false
+      home_id: NH-1
+      burns_easily: true
+      footprint_m: [[687.5, -1521.0], [687.5, -1515.0], [684.5, -1515.0], [684.5, -1521.0]]
+      door_m: [686.0, -1521.0]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: NH-1
+      facing: South, open towards NH-1
+      plan_type: fw_rack
+      keeps_clear: NH-1's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for NH-1
+    - id: FW-NH2
+      label: NH-2 Firewood Rack
+      kind: yard
+      known: false
+      home_id: NH-2
+      burns_easily: true
+      footprint_m: [[732.33, -1485.71], [730.77, -1491.51], [733.67, -1492.29], [735.23, -1486.49]]
+      door_m: [734.45, -1489.39]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: NH-2
+      facing: East-southeast, open towards NH-2
+      plan_type: fw_rack
+      keeps_clear: NH-2's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for NH-2
+    - id: FW-NH3
+      label: NH-3 Firewood Rack
+      kind: yard
+      known: false
+      home_id: NH-3
+      burns_easily: true
+      footprint_m: [[788.94, -1476.18], [793.18, -1471.94], [791.06, -1469.82], [786.82, -1474.06]]
+      door_m: [787.88, -1475.12]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: NH-3
+      facing: Southwest, open towards NH-3
+      plan_type: fw_rack
+      keeps_clear: NH-3's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for NH-3
+    - id: FW-NH4
+      label: NH-4 Firewood Rack
+      kind: yard
+      known: false
+      home_id: NH-4
+      burns_easily: true
+      footprint_m: [[658.06, -1537.82], [653.82, -1542.06], [655.94, -1544.18], [660.18, -1539.94]]
+      door_m: [658.06, -1542.06]
+      size_m: [6.0, 3.0]
+      roof_deg: 0
+      materials: Open-sided timber lean-to rack on stone dunnage, plank rain cap (no enclosed walls)
+      users: NH-4
+      facing: Southeast, open towards NH-4
+      plan_type: fw_rack
+      keeps_clear: NH-4's door and the path to it
+      dont_know: How often it is refilled in a hard winter
+      role: The wood rack for NH-4
 storage_ledger:
-- what: Firewood (covered + aisles)
-  need: 285 m² (199 m² roof)
-  placed: YD-firewood (72 m²) + 12 home racks FW-* (216 m²) = 288 m²
+- what: Firewood
+  need: 253 m³ stacked a year
+  placed: The wood yard and 10 home racks, 252 m² in all
   target_id: YD-firewood
-  flood: dry past +4 m, except racks at Alvor's (+3 m), the Trader's and Sven's (+4 m)
-- what: Sawlogs (58 local/yr)
-  need: 134 m²
-  placed: YD-log-bank (135 m², 60° terrace) + ~60 m walk to bank [593.6, -1527.5]
+  flood: dry past +4 m
+- what: Sawlogs
+  need: 48 logs a year
+  placed: The log bank, 135 m²
   target_id: YD-log-bank
-  flood: dry to +3 m (floods +4 m)
+  flood: dry to +2 m (floods at +3 m)
 - what: Drying boards
   need: 17 m²
-  placed: ST-boards (22.8 m², island H9, 0 dark d, door east to Sawmill)
+  placed: The board shed on the island, 23 m²
   target_id: ST-boards
   flood: dry past +4 m
-- what: Dry hay (room for 51.7 m³, about 38 needed)
+- what: Hay
   need: 30 m²
-  placed: ST-hay-barn (36.0 m², 121.5 m from forge, 17 m wall / 35 m walk from stables)
+  placed: The hay barn, 36 m²
   target_id: ST-hay-barn
   flood: dry past +4 m
-- what: Wheat (pier-raised cribs)
+- what: Wheat
   need: 13 m²
-  placed: ST-granary (20.0 m², piers, NO cellar) + ST-grain-reserve (15.8 m²)
+  placed: The granary, 20 m², and a second store of 16 m²
   target_id: ST-granary
   flood: dry past +4 m
-- what: Oats & cool foods (cellar)
+- what: Cool food and oats
   need: 13 m²
-  placed: ST-cellar (15.8 m², separate earth-banked stone vault)
+  placed: The cellar, 16 m²
   target_id: ST-cellar
-  flood: dry past +4 m
-- what: Forge charcoal (7.9 m³/yr)
+  flood: dry to +3 m (floods at +4 m)
+- what: Charcoal
   need: 8 m²
-  placed: ST-charcoal (11.4 m², 72.3 m from hearth)
+  placed: The charcoal store, 11 m²
   target_id: ST-charcoal
-  flood: dry past +4 m
-- what: Horse stables (7 horses)
-  need: 56 m²
-  placed: WK-stables (60.0 m² beside Inn & NH-4)
+  flood: dry to +3 m (floods at +4 m)
+- what: Horses
+  need: 7 stalls
+  placed: The stables, 60 m²
   target_id: WK-stables
   flood: dry past +4 m
-- what: Pack-string tie-up apron
+- what: Pack animals unloading
   need: 64 m²
-  placed: YD-pack-apron (66.5 m² across KC-1 from Trader, ~26 m carry)
+  placed: The gravel yard by the Trader, 66 m²
   target_id: YD-pack-apron
-  flood: dry to +3 m (floods +4 m)
-- what: Visitors' horse watering & washing
-  need: Bank access (2 village horses stay at trough)
-  placed: YD-horse-bank (40.0 m², 2 m cut >30%, R19 20 passes/d)
+  flood: dry to +3 m (floods at +4 m)
+- what: Horses drinking, people washing
+  need: A way down to the river
+  placed: The cobbled ramp
   target_id: YD-horse-bank
-  flood: +1 m (bank landing)
-- what: Kitchen gardens
-  need: 0.307 ha (3,070 m²)
-  placed: YD-gardens (150 m²) + YD-gardens-back (560 m²) = 710 m² (23%; ~2,360 m² NOT placed yet)
+  flood: floods at +1 m
+- what: Gardens
+  need: 2,389 m² of new beds
+  placed: Two gardens here and four more on S14, 3,020 m²
   target_id: YD-gardens
   flood: dry past +4 m
-- what: Stable manure & compost
-  need: Off-river clamp
-  placed: YD-manure (20.0 m², 57 m walk from stables, >140 m from the bucket spot)
+- what: Dung
+  need: A heap away from the river
+  placed: The kerbed heap, 20 m²
   target_id: YD-manure
   flood: dry past +4 m
-- what: Shared privies (2 blocks)
-  need: Off-river sanitation
-  placed: WK-privies (east, 13.5 m²) + WK-privies-south (south bench, 13.5 m²)
+- what: Privies
+  need: Six stalls
+  placed: Two blocks of three
   target_id: WK-privies
   flood: dry past +4 m
 changes_from_game:
-- what: Alvor's roof material
-  game: Thatch burning right above open forge hearth
-  s4: Wood shingles + plaster over hearth
-  why: Direct fire hazard (RW-GAME-021, RW-HIST-077, RW-REC-041). Discuss on screen.
-- what: Village dwellings
-  game: 6 named homes (13 housed + 1 unhoused)
-  s4: 12 occupied homes (6 known + NH-1–NH-6)
-  why: User decision for 44 people in 12 homes (RW-REC-039).
-- what: Horse watering
-  game: Hand-carried buckets to horse trough
-  s4: Trough still filled by hand for the village's 2 horses (6 buckets/d, 12 passes/d). Up to 5 visitors' horses
-    led down YD-horse-bank via R19 (20 passes/d trial); all use trough in ice.
-  why: The game's chore suits 2 horses. For all 7 it would take 21 buckets/d (420 L).
-- what: Grain & cool food stores
-  game: Single shop counter, no raised barn or cellar
-  s4: ST-granary (piers, NO cellar) + ST-cellar (earth-banked) + ST-grain-reserve
-  why: Split-risk hedge protects the 30-day winter buffer (S2-winter-spoilage) without combining piers and cellar.
-- what: Stables, hay, charcoal, waste
-  game: Hay mounds exist, but no dedicated hay barn, stables, charcoal shed, manure clamp or privies
-  s4: WK-stables, ST-hay-barn, ST-charcoal, YD-manure, WK-privies & WK-privies-south
-  why: Physical room for 7 horses, 51.7 m³ hay, charcoal & river sanitation across 44 people.
-- what: Log delivery to island
-  game: Sawmill with no road or staging yard
-  s4: YD-log-bank feeding bank [593.6, -1527.5] (~60 m walk)
-  why: 174–261 kg green logs cannot cross a 2 m walkway (RW-REC-043).
-- what: New cottage roof pitch
-  game: 42–45° sagging thatch on 5 homes; shingles on Mill
-  s4: 48–50° split-pine shingles on NH-1–NH-6
-  why: The village has a sawmill and no local straw or reeds in the game data. New roofs look newer, and shingles catch fire less easily than thatch (RW-REC-045, RW-HIST-077).
-limits: ['Survey heights are 1.33 m apart (±1.3 m on ground falls and plinths).', 'Radiant heat shields four walls in clay & limewash plaster (RW-REC-050); windborne sparks remain outside that math.', 'S14 places all 2,512 m² of new garden beds against 2,389 m² needed.']
+- what: Gaps between homes
+  game: 4 to 7 m at the game's own size
+  s4: About 13 m, wall to wall
+  why: Stretched with the land they were 35 to 52 m. Real hamlets don't do that (RW-REC-067).
+- what: Alvor's roof
+  game: Thatch right above an open hearth
+  s4: Wood shingles, with plaster over the hearth
+  why: It would burn down (RW-REC-041).
+- what: Homes
+  game: 6 homes and 14 named people
+  s4: 10 homes and 34 people
+  why: The forest, the food and the work support 24 to 34 people in a normal year. We draw 34 (RW-REC-071).
+- what: Watering horses
+  game: Buckets carried to a trough
+  s4: The same, for the village's own two. Guests' horses walk to the river
+  why: Seven horses would need 21 buckets a day.
+- what: Food stores
+  game: One shop counter
+  s4: Two grain stores and a cool cellar
+  why: One fire or one damp winter can't take everything.
+- what: Stables, hay, charcoal, dung and privies
+  game: None shown
+  s4: One of each, and two privy blocks
+  why: Horses and people need all of them.
+- what: Bringing logs to the mill
+  game: Logs lie at the mill, with no way shown for them to arrive
+  s4: A bank where they roll into the river
+  why: A green log is too heavy to carry over a 2 m walkway (RW-REC-043).
+- what: New roofs
+  game: Thatch on five homes, shingles on the mill
+  s4: Split pine shingles on the new homes
+  why: The village has a sawmill and grows no straw (RW-REC-045).
+limits:
+- Heights in the game are 1.33 m apart on our map, so slopes and stone bases are good to about that.
+- Clay stops heat. Wind and sparks are left out.
+- S14 places 3,020 m² of new beds where 2,389 are needed.
 unknowns:
+- title: How close should neighbours live?
+  item: S4-gap-choice
+  sure: likely
+  answer: About 13 m apart. Close enough to feel like one village, and far enough that one burning house doesn't light the next by heat alone.
+  ask: Thatch, wood and one bucket each. How close would you build to your neighbour?
 - title: Would you live under this cliff?
   item: S4-open-rockfall
   sure: likely
-  answer: They do, and they never cut the pines above them. Small stones come most springs and a barrel-sized block once a generation (RW-REC-055); one old mossy block sits at the foot of the kept wood.
-  ask: Would you live under this cliff, or move the back row of homes closer to the road?
+  answer: They do, and they never cut the pines above them. Small stones come most springs, and a block the size of a barrel about once in a generation (RW-REC-055).
+  ask: Would you live under this cliff?
 - title: Should any home stand on the sunny island?
   item: S4-ST-boards
   sure: likely
-  answer: No homes or waste go on the island — H1–H4 sit beside the island bucket spot and walkways flood at +4 m. Only the sawmill and sunlit board shed stand there.
-  ask: Keep the island purely for the mill and clean water, or risk one sunny cottage beside it?
-- title: Plaster the four walls, or move the buildings?
-  item: S4-open-plot-evidence
+  answer: No. The walkways go under in a flood, and the island is where drinking water comes from. Only the mill and the board shed stand there.
+  ask: The island gets all the sun. Would you risk a cottage there?
+- title: Hay barn next to a home?
+  item: S4-ST-hay-barn
   sure: likely
-  answer: Plaster. The Inn was there first, and walls stand 11.1 m apart (5.8 m was plot-to-plot). Four walls get clay and limewash against radiant heat (RW-REC-050, RW-HIST-100).
-  ask: The Inn could set three neighbours alight — plaster the walls, or move the buildings?
-- title: Cut a passing bay at T5?
-  item: S4-t5-water-cut
-  sure: likely
-  answer: Yes — shave a 1–1.5 m shoulder bay at T5 for the 92 daily water passes through 3.3 m clear ground, and keep the remaining 2,512 m² of gardens placed by S14.
-  ask: Widen T5 into a gentle passing bay, or leave the village narrow as the game drew it?
-asks_for_s5: ['Decide what actually needs protecting now that all 12 homes, stables, hay barn, separated granary/cellar/reserve
-    crib and 2 privy blocks are placed on S4.', 'Test whether the three game gates (south, north, east) close real
-    gaps between steep cliffs and river without blocking YD-log-bank, YD-horse-bank (R19) or KC-1–KC-6.', 'Check whether
-    the south-road neck (T2, ~2.8 m) or bridge ramp (P8, 4.5 m) offers a simpler control point than long timber walls.',
-  'Review privacy and screening around WK-privies, WK-privies-south, YD-manure and ST-hay-barn without closing river
-    sightlines (morning breeze drains northeast down the gorge, RW-REC-056).', 'Confirm fire-fighting access around Alvor''s 11 m hearth ring, ST-hay-barn
-    (121.5 m away), the 5 thatched known homes (especially the Inn, 5.8 m from NH-4). The six new homes, Alvor''s and the Sawmill wear shingles.', 'Mark T5 (92 water trips/day, 3.3 m clear) for a small widening cut or passing bay,
-    and keep S5 timber honest against the 310.5 m³ forest ceiling.']
+  answer: Yes, with clay on both walls. The gardeners feed the cow and the horses stand next door.
+  ask: Would you sleep beside the hay barn, or walk further to it every winter morning?
+asks_for_s5:
+- What needs a fence, and what doesn't?
+- Leave every path at least a metre wide where it meets a fence.
+- Keep people able to run with buckets between all the homes.
+- Don't spend wood that S9 needs for repairs.

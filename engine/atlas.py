@@ -17,6 +17,7 @@ from scipy.ndimage import distance_transform_edt, label, map_coordinates
 from engine import cliffs, terrain
 from engine.adapters import meshes
 from engine.adapters import skyrim as sk
+from engine.layout import Layout, narrow
 from engine.schema import load_yaml
 
 KINDS = {"game", "measured", "calculated", "source", "design", "open"}
@@ -60,7 +61,9 @@ def inside(p, x, y):
 
 def export(city):
     s, cfg, g = terrain.build(city)
-    out, _ = paths(city)
+    out, drafts = paths(city)
+    core = load_yaml(drafts / "next.yaml")["core"]
+    move = Layout(core)
     folder = out / "data"
     folder.mkdir(parents=True, exist_ok=True)
     spec, fac, step, origin = s.spec, s.factor, g["step"], g["origin"]
@@ -68,6 +71,7 @@ def export(city):
     n = natural.shape[0]
     x, y = origin[0] + np.arange(n) * step, origin[1] - np.arange(n) * step
     wet, plane = s.plot["wet"], s.plot["plane"]
+    natural, wet = narrow(natural, wet, plane, step, core["bank_in_m"])
 
     low, high = float(natural.min()), float(natural.max())
     code = np.round((natural - low) / (high - low) * 65535).astype(np.uint16)
@@ -109,8 +113,19 @@ def export(city):
             item["footprint_m"] = (box + here(r)).round(2).tolist()
             item["size_m"] = np.linalg.norm(np.diff(box[:3], axis=0), axis=1).round(1).tolist()
         kept.append(item)
+    home = {}
+    for item in kept:  # Draw the village in. A part goes with its building
+        shape = item.get("footprint_m") or [item["at_m"]]
+        by = home[item["part_of"]] if item.get("part_of") in home else np.zeros(2) if item["name"] in core["keep"] or item.get("part_of") else move.shift(shape)
+        home[item["id"]] = by
+        add = lambda p: (np.array(p) + by).round(2).tolist()
+        item.update(game_at_m=item["at_m"], at_m=add(item["at_m"]))
+        if "door" in item:
+            item["door"]["at_m"] = add(item["door"]["at_m"])
+        if "footprint_m" in item:
+            item["footprint_m"] = add(item["footprint_m"])
     traces = {
-        k: [here(r) for r in refs if re.search(p, r["name"]) and inside(here(r), x, y)] for k, p in plan["traces"].items()
+        k: [move(here(r)).round(2).tolist() for r in refs if re.search(p, r["name"]) and inside(here(r), x, y)] for k, p in plan["traces"].items()
     }
     gap = plan["rock_step_m"]
     top, *_ = cliffs.rock_top(refs, data["load"], fac, s.datum, [x[0], y[-1]], [x[-1], y[0]], gap)
@@ -199,7 +214,7 @@ def strips(draft, data):
     shown = [str(i["shows"]) for i in draft.get("items") or [] if i.get("shows")]
     for spot in moves["pinch_points"] + moves["tight_spots"]:
         gap = min(np.hypot(*(p - spot["at_m"]).T).min() for p in lines)
-        if gap > 6:
+        if gap > 6 and spot.get("passes_a_day", 8) >= 8:  # A quiet path needs no strip of its own
             yield f"{spot['id']}: {gap:.0f} m from the nearest keep-clear strip"
     for name in [s["id"] for s in moves["pinch_points"] + moves["tight_spots"]] + list(moves["buildings"]):
         if shown.count(name) != 1:

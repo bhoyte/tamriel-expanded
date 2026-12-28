@@ -19,7 +19,7 @@ import json
 import math
 import yaml
 
-from common import (  # noqa: E402
+from common import (card_answers,   # noqa: E402
     ATLAS_DIR,
     DATA_DIR,
     SHEETS_DIR,
@@ -63,77 +63,36 @@ def build() -> None:
         {
             "q": s5_meta["must_answer"][0],
             "status": "design",
-            "answer": (
-                "Gardens (~682 m² enclosed; 27 m² trimmed off S4's rear plot), the cow and 3 chickens overnight, 7 horses, hay barn and 5 thatched roofs, "
-                "split grain cribs & cellar, far-arm drinking water, stone bridge, and 288 m² firewood — "
-                "from livestock, browsing deer, fire, damp/rats, waste runoff, and overloaded carts at 15% slope. "
-                "Dragons and large bandit forces exceed anything a 44-person village can wall out."
-            ),
             "items": ["S5-FN-garden-ne", "S5-FN-cow-paddock", "S5-FN-forge-firebreak", "S5-open-dragon-and-war"],
         },
         {
             "q": s5_meta["must_answer"][1],
             "status": "calculated",
-            "answer": (
-                f"With the river too high to wade, slopes and water leave 1 cart gap (3 m at 15%), 2 walker gaps (5 m), "
-                f"{scr_o['wall_m']} m for scramblers (6 gaps) and {clb_o['wall_m']} m for climbers. "
-                f"When the river is low enough to wade, scramble jumps to {scr_f['wall_m']} m and climb to {clb_f['wall_m']} m "
-                f"(about a quarter — {clb_f_pct}% — of the ~{ring_circ_m} m ring)."
-            ),
             "items": ["S5-open-winter-ice", "S5-BR-north-cart"],
         },
         {
             "q": s5_meta["must_answer"][2],
             "status": "calculated",
-            "answer": (
-                f"A valley-closing log wall needs {scr_o['timber_m3']['log_wall']}–{scr_f['timber_m3']['log_wall']} m³ (scramble) "
-                f"or {clb_o['timber_m3']['log_wall']}–{clb_f['timber_m3']['log_wall']} m³ (climb) — "
-                f"{clb_o['timber_m3']['roofed_walkway']}–{clb_f['timber_m3']['roofed_walkway']} m³ if roofed. "
-                f"With only {spare_yr} m³/yr spare wood (and ~53 m³ needed for the six shingle roofs first), Riverwood cannot afford it."
-            ),
             "items": ["S5-option-choice", "S5-open-village-edges"],
         },
         {
             "q": s5_meta["must_answer"][3],
             "status": "design",
-            "answer": (
-                f"In Skyrim the three gates have no doors or ring wall; stretched to {old_total_m:.0f} m ({old_total_t} m³) "
-                f"they only lengthen walks from {w_now['south']}→{w_all['south']} m south and {w_now['north']}→{w_all['north']} m north "
-                "(east adds 0 m) and collide with S4 yards. As plain open timber frames (13.5 m³ total), they serve honestly as "
-                "landmarks, a meeting point beside the north cart bar, and the reference point for soldiers in wartime."
-            ),
             "items": ["S5-GT-north", "S5-GT-south", "S5-GT-east", "S5-changes-from-game"],
         },
         {
             "q": s5_meta["must_answer"][4],
             "status": "design",
-            "answer": (
-                "1.2 m woven wattle fences around both gardens (142 m line, ~682 m² enclosed — 27 m² trimmed off S4's rear plot; 2.8 m³ at 1 m trial rate, +~0.6 m³ sensitivity; closed sowing to harvest, RW-HIST-081 to 083), "
-                "a 14×10 m night pen for the cow and 3 chickens (0.9 m³; daytime grazing open), an 8×5 m stable corral (0.5 m³), "
-                "solid L-shaped baffled privy screens, a manure clamp screen, and a west safety rail on the horse bank."
-            ),
             "items": ["S5-FN-garden-ne", "S5-FN-garden-back", "S5-FN-cow-paddock", "S5-FN-stable-corral", "S5-FN-privy-east", "S5-FN-privy-south", "S5-FN-manure-screen"],
         },
         {
             "q": s5_meta["must_answer"][5],
             "status": "calculated",
-            "answer": (
-                f"Bare-ground checks show someone outside Sleeping Giant Inn sees {watch['Sleeping Giant Inn, outside']['sees_pct']}% "
-                f"of the south road (out to {watch['Sleeping Giant Inn, outside']['farthest_m']} m), while a deck at the south gate "
-                f"buys almost nothing ({watch['South gate, on the road']['sees_pct']}% → {watch['South gate, on a deck']['sees_pct']}%). "
-                "Against fire: wood shingles on Alvor's, Sawmill and all six new homes; a non-flammable stone spark kerb with water cask; "
-                "hay barn 121.5 m away; split grain cribs; and open river bucket routes past T5."
-            ),
             "items": ["S5-trouble-and-fire", "S5-FN-forge-firebreak", "S5-FN-t5-cut-rail"],
         },
         {
             "q": s5_meta["must_answer"][6],
             "status": "design",
-            "answer": (
-                f"Every kept-clear route and post-infill path stays unblocked: 6.0 m openings at all three gate frames "
-                f"and the north cart bar, open east approach to the horse bank, unobstructed log-rolling path, and clear water route "
-                f"at T5. Option A takes about 20 m³ total ({opt_a_m['timber_m3']} m³ table baseline: {opt_a_m['fences_bar_m3']} m³ fences, bar & rails + {opt_a_m['gates_m3']} m³ plain frames)."
-            ),
             "items": ["S5-BR-north-cart", "S5-FN-horse-bank", "S5-FN-t5-cut-rail", "S5-option-choice"],
         },
     ]
@@ -187,7 +146,7 @@ def build() -> None:
         "limits": s5_yaml["limits"],
         "unknowns": s5_yaml["unknowns"],
         "ready_for_unreal": s5_yaml["ready_for_unreal"],
-        "questions": q_list,
+        "questions": card_answers(q_list, s5_yaml["items"]),
         "items": s5_yaml["items"],
         "shows_to_item": shows_to_item,
         "claims": used_claims,
@@ -919,7 +878,7 @@ function renderWatchTab() {
         <table><thead><tr><th>Standing At</th><th>Road Seen</th><th>Farthest</th><th>Note</th></tr></thead><tbody>${wRows}</tbody></table>
       </div>
       <div class="card">
-        <div class="sect-title">Fire Defense Across 12 Homes &amp; Stores</div>
+        <div class="sect-title">Fire Defense</div>
         <ul class="fire-list">${fItems}</ul>
       </div>
     </div>`;

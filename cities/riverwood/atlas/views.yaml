@@ -5,10 +5,10 @@ far_m: 3200
 far_tree_gap_m: 7
 bridge: {crown_m: 6.7}             # Deck at the middle: 5.3 m arch, 1 m ring, 0.4 m fill (crossing.md)
 walkway_wide_m: 2
-wheel:                             # Size and place beside the mill from the game's wheel (hydrology.md)
+wheel:                             # Place beside the mill from the game's wheel, size from next.yaml
   middle_m: [10.0, 1.6]            # In S12's frame for the sawmill
-  across_m: 6.11
-  wide_m: 1.48
+  across_m: 5.0                    # next.yaml. Wide and low, for a lot of water with little fall
+  wide_m: 2.4
   rim_low_m: -0.9                  # Below the river's usual level
 need: {seen: 0.5, in_frame: 0.8, of_picture_pct: 1.0, upright: 0.6}
 trees:
@@ -26,11 +26,12 @@ shots:
     eye_high_m: 26
     shift: -0.2
     view_deg: 64
+    phone: {view_deg: 45}   # Filmed upright
     seasons: [autumn]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
     teaches: "People built on the flat bench between the river and the cliff. Everything steeper stays forest."
-    differs: "The game shows 7 buildings here. We draw 12 homes for 44 people, on ground 2.75 times wider."
-    caption: "44 people. 12 homes. No wall."
+    differs: "The game shows 7 buildings here. We draw 10 homes for 34 people, on ground 2.75 times wider, with the homes pulled close together."
+    caption: "34 people. 10 homes. No wall."
     notice: ["Smoke only from lived-in homes", "Gardens on the sunny side by the stables", "Worn paths, widest where most trips go"]
     upright_subjects: ["Riverwood Trader"]
     least_pct: 0.4
@@ -38,17 +39,18 @@ shots:
   - id: S02
     shot: RW_S02_SouthGateArrival
     name: Through the south gate
-    eye_m: [633, -1548]
-    look_m: [682, -1539.5]
+    eye_m: [646.1, -1528.8]
+    look_m: [676.9, -1489.4]
     eye_high_m: 1.6
     view_deg: 55
+    phone: {view_deg: 38}   # Filmed upright
     seasons: [autumn]
     subjects: [GT-south]
     teaches: "The gate marks the edge of the village. It has no doors and stops nobody."
-    differs: "The game puts a roofed walkway on a wall here. A wall that kept climbers out would take 116 m3 of wood."
-    caption: "A wall would cost over two years of spare wood."
-    notice: ["Sagging shingle roof and crossed ends, like the houses", "The cart road down from Helgen comes in here", "Sven's wood rack before Sven's door"]
-    search: {window_m: [625, 645, -1552, -1540], tries: 40}
+    differs: "The game puts a roofed walkway on a wall here. A wall that kept climbers out would take 118 m3 of wood, over three years of all the village can spare."
+    caption: "A wall would eat every spare log for over three years."
+    notice: ["Sagging shingle roof and crossed ends, like the houses", "The cart road down from Helgen comes in here", "Sven's house is the first thing inside"]
+    search: {window_m: [626, 652, -1540, -1518], tries: 60}
   - id: S03
     shot: RW_S03_AlvorsForge
     name: Alvor's forge
@@ -57,12 +59,13 @@ shots:
     eye_high_m: 1.6
     shift: 0.06
     view_deg: 61
+    phone: {view_deg: 40}   # Filmed upright
     seasons: [autumn]
     subjects: ["Alvor's house and forge"]
     teaches: "A smithy is the biggest fire risk in a wooden village, so everything round it is stone, clay or ash."
     differs: "In the game the forge burns under thatch. We give it wood shingles and a clay hood."
     caption: "Open fire. Wooden village."
-    notice: ["Water cask, sand box and buckets within reach", "No firewood near the hearth", "River water takes 3 to 6 minutes to arrive, so the cask matters"]
+    notice: ["Water cask, sand box and buckets within reach", "No firewood near the hearth", "River water takes 3 to 5 minutes to arrive, so the cask matters"]
     search: {window_m: [665, 715, -1500, -1450], tries: 80}
   - id: S04
     shot: RW_S04_SleepingGiantCrossroad
@@ -71,11 +74,12 @@ shots:
     look_m: [740, -1489.5]
     eye_high_m: 1.6
     view_deg: 63
+    phone: {view_deg: 55, eye_m: [722, -1466], look_m: [748, -1462.5], subjects: ["Sleeping Giant Inn"]}   # Filmed upright
     seasons: [autumn, winter]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader"]
     teaches: "Travellers feed this village. Loads stop at the Trader and people sleep at the Inn."
-    differs: "Our ground is 2.75 times wider, so the two only share a picture from the pack yard to the west."
-    caption: "10 guest beds, 44 villagers."
+    differs: "The same two buildings, about 35 m apart. The gap leaves room for ten pack animals to unload."
+    caption: "10 guest beds, 34 villagers."
     notice: ["Packs set down on rammed gravel", "A weighing beam by the Trader", "In winter, lit windows and trodden snow"]
     upright_subjects: ["Riverwood Trader"]
     search: {window_m: [680, 760, -1500, -1430], tries: 160}
@@ -86,12 +90,13 @@ shots:
     look_m: [635, -1453]
     eye_high_m: 1.6
     view_deg: 36
+    phone: {view_deg: 44}   # Filmed upright
     seasons: [autumn]
     subjects: [Sawmill]
-    teaches: "A line of rock holds the river back by half a metre. All its force goes through one narrow gap, and that turns the wheel."
-    differs: "The game's mill, wheel and falls, on a river 2.75 times wider. The rock ledge across it is ours. It gives the wheel the fast water it needs."
+    teaches: "Two low weirs hold the river back by half a metre. The water that drops past the wheel saws the village's wood."
+    differs: "The game's mill and wheel, on a river sized from real ones. The weirs are ours, because a river alone is too slow to saw with. The wheel is wider than the game's."
     caption: "This is why anyone stopped here."
-    notice: ["The wheel turns about 359 days a year", "Water passes the paddles at 2.8 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
+    notice: ["The wheel turns about 359 days a year", "Water passes the paddles at 2.9 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
     search: {window_m: [630, 690, -1500, -1440], tries: 80}
   - id: S06
     shot: RW_S06_BridgeAndTrade
@@ -100,6 +105,7 @@ shots:
     look_m: [796.7, -1296.7]
     eye_high_m: 1.6
     view_deg: 63
+    phone: {view_deg: 60}   # Filmed upright
     upright_least: 0.45              # The bridge is 84 m long
     upright_note: "A vertical picture can't hold the whole bridge. Show the main arch, or pan along it."
     least_pct: 3
@@ -118,11 +124,12 @@ shots:
     eye_high_m: 26
     shift: -0.2
     view_deg: 64
+    phone: {view_deg: 45}   # Filmed upright
     seasons: [winter]
     subjects: ["Sleeping Giant Inn", "Riverwood Trader", "Sven's house"]
     teaches: "Winter is a store problem. What was cut, stacked and dried by autumn has to last."
     differs: "The game has no seasons. We give the village a real winter, with 25 cm of snow, a thin rim of ice on the stillest banks and open water everywhere else."
     caption: "What they stored has to last."
-    notice: ["Main paths trodden, the rest left white", "About 90 hours of work to clear one deep snowfall", "Smoke from every home"]
+    notice: ["Main paths trodden, the rest left white", "69 hours of work to clear one deep snowfall", "Smoke from every home"]
     upright_subjects: ["Riverwood Trader"]
     least_pct: 0.4

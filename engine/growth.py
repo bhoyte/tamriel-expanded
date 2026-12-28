@@ -2,7 +2,7 @@
 
 python -m engine.growth riverwood
 
-Starts from the game's 14 people and adds one home at a time, up to 44. Each year's wood, hands and money are used once:
+Starts from the game's 14 people and adds one home at a time, up to the full village. Each year's wood, hands and money are used once:
 spare trees either become boards to sell or part of a home, and the home's own planks wait their turn at the saw.
 The old homes stand already, because they do in the game.
 Writes atlas/data/growth.json (local only). engine.fit reads it.
@@ -36,7 +36,7 @@ def books(city, cfg, spec):
     trial["access_options"].update(stages=cfg["roles"], comparison_residents=sizes[:-1])
     trial["enlargement"]["population_range"] = dict(residents=sizes[-1:], homes=[trial["enlargement"]["target_households"] - sum(spec["enlargement"]["new_home_roles"].values()) + sum(cfg["roles"][-1])])
     cases, rows = o.study_cases(trial), []
-    area = wood["land"]["screens"]["working"]["ha"] - route["clearing_ha"]["working"] - saved["yard"]["area_m2"] / 10000
+    area = o.forest_ha(spec, wood["land"]["screens"]["working"]["ha"] - route["clearing_ha"]["working"] - saved["yard"]["area_m2"] / 10000)
     for people in sizes:
         case, workers = cases[str(people)]
         prod = o.production(case, wood, mech, area)

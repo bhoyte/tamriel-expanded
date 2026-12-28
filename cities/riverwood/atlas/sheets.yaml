@@ -47,11 +47,11 @@ sheets:
 
   - id: S4
     name: Plots and buildings
-    status: approved_by_user         # 2026-12-25. Layout B, known buildings stay where the game puts them. The six new homes get wood shingles
+    status: approved_by_user         # 2026-12-25. Layout B, known buildings stay where the game puts them. New homes get wood shingles
     places_buildings: true           # The checker tests every footprint
     question: Which buildings stand where, facing what, and why there?
     must_answer:
-      - Where do the six new homes stand, who lives in each, and why there?
+      - Where do the four new homes stand, who lives in each, and why there?
       - Do the known buildings stay where the game puts them, or move closer together?
       - How far apart do buildings stand, and what fills the space between them?
       - Where are firewood, logs, boards, hay, grain, charcoal, manure and privies kept?
@@ -92,7 +92,7 @@ sheets:
     question: What does each building look like, what is it made from, and does the street feel like Riverwood?
     must_answer:
       - What does each of the seven known buildings look like from the front and the side?
-      - How do the six new homes differ from each other and from Sven's?
+      - How do the four new homes differ from each other and from Sven's?
       - Which building parts do we already own, what size are they, and what must we make?
       - What do you see at eye height along the street, and where does the river show through?
       - What fills the wide gaps between neighbours?

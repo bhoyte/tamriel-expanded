@@ -156,7 +156,7 @@ def compute_scale_comparisons(land: dict, bldgs: dict) -> list[dict]:
         {"item": "Lower waterfall drop", "game_m": round(lower_drop / enl, 1), "enlarged_m": round(lower_drop, 1), "viewer_note": "Over 10 storeys — creates the roaring gorge below the bridge."},
         {"item": "Farmhouse door height (Anti-Ant-Man)", "game_m": round(door_h_game, 2), "enlarged_m": round(door_h_game, 2), "viewer_note": "Stays human scale (RW-GAME-004) — never enlarged!"},
         {"item": "Stone bridge deck width", "game_m": 4.4, "enlarged_m": 4.4, "viewer_note": "Human wagon scale (RW-GAME-015, cap 4.5 m)."},
-        {"item": "River catchment (lore vs literal map)", "game_m": 1.7, "enlarged_m": 1050.0, "viewer_note": "km² — sized from 53 m middle width (24 m³/s avg, 70 m³/s spring; RW-REC-058)."},
+        {"item": "River catchment (lore vs literal map)", "game_m": 1.7, "enlarged_m": 1050.0, "viewer_note": "km² — from the lore and a real river in Idaho"},
     ]
 
 
@@ -365,10 +365,9 @@ def build() -> None:
         "game_road_points": land["game_road_points"],
         "rough_roads": rough_roads,
         "mill": (lambda mp: {
-            "ledges": mp.get("ledges", []),
+            "weirs": mp.get("weirs", []),
             "raise_m": mp.get("raise_m", 0.5),
             "river": mp.get("river", {}),
-            "gap": mp.get("gap", {}),
             "wheel": mp.get("wheel", {}),
         } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
         "helgen": (lambda hp: {
@@ -470,7 +469,7 @@ __SHARED_CSS__
       <div class="sect-title">Why Here? (Founders' Reasons)</div>
       <div style="font-size:9.8px;line-height:1.42;color:#cfdce8">
         <ul style="padding-left:14px;margin:2px 0;display:flex;flex-direction:column;gap:2px">
-          <li>Rock ledge across a strong river (24 m&sup3;/s) to drive a saw</li>
+          <li>A strong, steady river that can turn a saw with two low weirs</li>
           <li>Pines on every slope around the village</li>
           <li>Flat bench ground standing above +4 m floods</li>
           <li>An island splitting the river into two easy crossings</li>
@@ -715,20 +714,20 @@ function buildMap() {
       gw.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S1-drinking-water'); });
     });
   }
-  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
-    D.mill.ledges.forEach(lg => {
+  if (D.mill && D.mill.weirs && D.mill.weirs.length) {
+    D.mill.weirs.forEach(lg => {
       const lStr = lg.line_m.map((p, i) => {
         const [sx, sy] = toSvg(p[0], p[1]);
         return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
       }).join(' ');
       const lp = el('path', { d: lStr, fill: 'none', stroke: '#9aa4ad', 'stroke-width': '5.5', 'stroke-linecap': 'round' }, gW);
       el('path', { d: lStr, fill: 'none', stroke: '#e6f7ff', 'stroke-width': '1.6', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.92' }, gW);
-      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds river back ${D.mill.raise_m} m`;
+      el('title', {}, lp).textContent = `Weir (${lg.arm} arm, ${lg.long_m} m): holds river back ${D.mill.raise_m} m`;
     });
-    const ml = D.mill.ledges[0].line_m;
+    const ml = D.mill.weirs[0].line_m;
     const [lx, ly] = toSvg((ml[0][0] + ml[1][0]) / 2, (ml[0][1] + ml[1][1]) / 2);
     const ltx = el('text', { x: lx - 12, y: ly + 18, 'text-anchor': 'end', fill: '#d6ecff', 'font-size': '8.2', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '3', 'paint-order': 'stroke', class: 'wm-lbl' }, gW);
-    ltx.textContent = `Rock ledge (+${D.mill.raise_m} m)`;
+    ltx.textContent = `Weir (+${D.mill.raise_m} m)`;
   }
   layerGroups.water = gW;
 

@@ -23,6 +23,7 @@ from scipy.spatial import cKDTree
 from engine import atlas
 from engine import hydrology as hy
 from engine.landfacts import Land
+from engine.layout import Layout
 from engine.schema import load_yaml
 
 
@@ -360,17 +361,18 @@ def survey(city):
     refs = {r["form_id"]: r for r in json.loads((out.parent / "base/refs.json").read_text(encoding="utf-8"))}
     fac = spec["enlargement"]["linear_scale_multiplier"] / spec["terrain"]["game_units_per_m"]
     at = lambda k: np.array(refs[k]["game_xyz"][:2]) * fac
+    move = Layout(load_yaml(drafts / "next.yaml")["core"])
     g = Ground(land, cfg, study, {k: np.array([at(m) for m in v]) for k, v in cfg["walkways"].items()})
-    return dict(out=out, drafts=drafts, cfg=cfg, spec=spec, land=land, study=study, at=at, g=g, marks={m["name"]: m for m in land.sheet["landmarks"]})
+    return dict(out=out, drafts=drafts, cfg=cfg, spec=spec, land=land, study=study, at=at, move=move, g=g, marks={m["name"]: m for m in land.sheet["landmarks"]})
 
 
 def run(city):
     s = survey(city)
-    out, cfg, spec, land, study, at, g, marks = (s[k] for k in ("out", "cfg", "spec", "land", "study", "at", "g", "marks"))
+    out, cfg, spec, land, study, at, move, g, marks = (s[k] for k in ("out", "cfg", "spec", "land", "study", "at", "move", "g", "marks"))
     people = json.loads((out / "data/people.json").read_text(encoding="utf-8"))
     door = lambda n: marks[n].get("door", {}).get("at_m", marks[n]["at_m"])
     levels = [1, 2, 3, 4]
-    fill, pour = at(cfg["draw"]["fill"]), at(cfg["draw"]["pour"])
+    fill, pour = at(cfg["draw"]["fill"]), move(at(cfg["draw"]["pour"]))  # The bucket spot is on the river. The trough is in the village
     mill = g.cell(marks["Sawmill"]["at_m"])
     west, east, south, north = cfg["window_m"]
     inside = lambda k: [q[:2] for q in study[k] if west < q[0] < east and south < q[1] < north]
@@ -409,7 +411,7 @@ def run(city):
                 carry[h][k] = {q: r[q] for q in ("length_m", "climb_m", "steepest_pct", "lowest_m", "floods_at_m", "on_deck_m", "line_m")} | dict(trip_min=minutes(r["length_m"]))
     arm = arms(g, cfg["arms_box_m"], {"marker": fill, "Forge hearth": marks["Forge hearth"]["at_m"], "Waterwheel": marks["Waterwheel"]["at_m"], "nearest bank to the forge": carry["Alvor's house and forge"]["nearest_bank"]["line_m"][-1][:2]})
     n = {stage: people["stages"][stage] for stage in people["stages"]}
-    now = n["44"]
+    now = n[people["now"]]
     res = {h["name"]: h["residents"] for h in people["known_homes"]}
     saw_days = sum(now["months"]["saw_shifts"])
     own, led = now["horses"]["resident"], now["horses"]["visitor_stalls"]  # A full stable, not the usual night

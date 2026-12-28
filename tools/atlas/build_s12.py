@@ -834,7 +834,7 @@ function renderSidebar(){
   renderBList();
 }
 function renderBList(){
-  const groups = [['known_home','Known Homes (6)'],['new_home','New Homes (NH-1..NH-6)'],['work_store','Mill, Stores & Privies (10)']];
+  const groups = [['known_home','Known Homes (6)'],['new_home','New Homes'],['work_store','Mill, Stores & Privies (10)']];
   document.getElementById('bList').innerHTML = groups.map(([gk, gl]) => {
     const rows = D.buildings.filter(b => b.group === gk);
     const chipCls = gk==='known_home'?'bg-known':(gk==='new_home'?'bg-new':'bg-work');

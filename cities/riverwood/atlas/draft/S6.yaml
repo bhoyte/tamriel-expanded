@@ -1,43 +1,43 @@
 sheet: S6
 title: Shaping the ground
 status: drafted
-note: Design trials on the game's surveyed ground (4.2 m sample spacing interpolated onto a 0.5 m grading grid; fine shoulders and ditches are
-  designed shapes, not surveyed detail). No soil, bedrock or loose stone depth is known. Rain figures use 25 and 50 mm/h trial storms, not Riverwood's
-  climate. The five open stone-lined channels are our proposal; Skyrim shows no such channels.
+note: Design trials on the game's surveyed ground. Rain is a trial storm of 25 mm in an hour, with 50 mm as a harder test. The channels and the weirs are ours. Skyrim shows neither.
 levels:
 - id: Sleeping Giant Inn
   kind: stone base
-  floor_m: 6.99
-  ground_low_m: 5.33
-  ground_high_m: 7.39
-  fall_m: 2.06
+  floor_m: 4.65
+  ground_low_m: 2.98
+  ground_high_m: 5.05
+  fall_m: 2.07
   base_least_m: 0.2
-  base_most_m: 1.66
-  door_rise_m: 1.23
-  steps: 7
-  stone_m3: 34.1
-  cut_m3: 58.7
-  deepest_cut_m: 0.79
+  base_most_m: 1.28
+  door_rise_m: 1.07
+  steps: 6
+  stone_m3: 45.7
+  hill_above_game_floor_m: 0.47
+  cut_m3: 24.7
+  deepest_cut_m: 0.69
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 727
-  rain_past_m2: 727
+  rain_before_channel_m2: 1244
+  rain_past_m2: 153
   drain: one ditch
 - id: Riverwood Trader
   kind: stone base
-  floor_m: 4.59
-  ground_low_m: 3.41
-  ground_high_m: 4.99
-  fall_m: 1.58
+  floor_m: 3.83
+  ground_low_m: 3.49
+  ground_high_m: 4.23
+  fall_m: 0.74
   base_least_m: 0.2
-  base_most_m: 1.18
+  base_most_m: 0.34
   door_rise_m: 0.2
   steps: 1
-  stone_m3: 16.1
-  cut_m3: 31.1
-  deepest_cut_m: 0.81
+  stone_m3: 11.6
+  hill_above_game_floor_m: 0.57
+  cut_m3: 41.5
+  deepest_cut_m: 0.63
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 167
-  rain_past_m2: 167
+  rain_before_channel_m2: 194
+  rain_past_m2: 194
   drain: one ditch
 - id: Alvor's house and forge
   kind: stone base
@@ -50,62 +50,66 @@ levels:
   door_rise_m: 0.9
   steps: 5
   stone_m3: 30.9
+  hill_above_game_floor_m: 0.24
   cut_m3: 11.1
   deepest_cut_m: 0.55
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 297
-  rain_past_m2: 297
+  rain_before_channel_m2: 313
+  rain_past_m2: 313
   drain: one ditch
 - id: Gerdur's house
   kind: stone base
-  floor_m: 7.87
-  ground_low_m: 7.34
-  ground_high_m: 8.27
+  floor_m: 7.19
+  ground_low_m: 6.59
+  ground_high_m: 7.51
   fall_m: 0.93
   base_least_m: 0.2
-  base_most_m: 0.48
-  door_rise_m: 0.45
-  steps: 3
-  stone_m3: 23.0
-  cut_m3: 32.7
-  deepest_cut_m: 0.73
-  rock_in_cut_m2: 0
-  rain_before_channel_m2: 167406
-  rain_past_m2: 9941
-  drain: needs its own channel
+  base_most_m: 0.6
+  door_rise_m: 0.2
+  steps: 1
+  stone_m3: 19.0
+  hill_above_game_floor_m: 0.32
+  cut_m3: 79.7
+  deepest_cut_m: 0.64
+  rock_in_cut_m2: 2
+  rain_before_channel_m2: 178583
+  rain_past_m2: 188
+  drain: one ditch
 - id: Sven's house
   kind: stone base
-  floor_m: 4.18
-  ground_low_m: 3.33
-  ground_high_m: 4.57
-  fall_m: 1.24
+  floor_m: 3.69
+  ground_low_m: 3.26
+  ground_high_m: 3.63
+  fall_m: 0.36
   base_least_m: 0.2
-  base_most_m: 0.84
+  base_most_m: 0.43
   door_rise_m: 0.3
   steps: 2
-  stone_m3: 15.9
-  cut_m3: 14.6
-  deepest_cut_m: 0.6
+  stone_m3: 12.2
+  hill_above_game_floor_m: 0.0
+  cut_m3: 2.9
+  deepest_cut_m: 0.14
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 4988
-  rain_past_m2: 4988
+  rain_before_channel_m2: 809
+  rain_past_m2: 809
   drain: one ditch
 - id: Faendal's house
   kind: stone base
-  floor_m: 8.88
-  ground_low_m: 8.19
-  ground_high_m: 9.24
-  fall_m: 1.05
+  floor_m: 5.32
+  ground_low_m: 4.63
+  ground_high_m: 5.48
+  fall_m: 0.85
   base_least_m: 0.2
-  base_most_m: 0.69
+  base_most_m: 0.7
   door_rise_m: 0.3
   steps: 2
-  stone_m3: 11.7
-  cut_m3: 31.3
-  deepest_cut_m: 0.69
-  rock_in_cut_m2: 0
-  rain_before_channel_m2: 1125
-  rain_past_m2: 1125
+  stone_m3: 12.0
+  hill_above_game_floor_m: 0.15
+  cut_m3: 16.0
+  deepest_cut_m: 0.73
+  rock_in_cut_m2: 7
+  rain_before_channel_m2: 1733
+  rain_past_m2: 1733
   drain: one ditch
 - id: Sawmill
   kind: raised
@@ -117,177 +121,149 @@ levels:
   base_most_m: 5.75
   door_rise_m: 0.54
   steps: 3
-  rain_before_channel_m2: 1252
-  rain_past_m2: 1252
-  drain: one ditch
+  rain_before_channel_m2: 50
+  rain_past_m2: 50
+  drain: none needed
 - id: NH-1
   kind: stone base
-  floor_m: 5.01
-  ground_low_m: 4.14
-  ground_high_m: 5.41
-  fall_m: 1.27
-  base_least_m: 0.2
-  base_most_m: 0.87
-  door_rise_m: 0.48
-  steps: 3
-  stone_m3: 14.2
-  cut_m3: 31.1
-  deepest_cut_m: 0.61
+  floor_m: 4.48
+  ground_low_m: 3.72
+  ground_high_m: 4.57
+  fall_m: 0.86
+  base_least_m: 0.27
+  base_most_m: 0.76
+  door_rise_m: 0.3
+  steps: 2
+  stone_m3: 17.3
+  hill_above_game_floor_m: 0.1
+  cut_m3: 3.7
+  deepest_cut_m: 0.3
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 2853
-  rain_past_m2: 2853
+  rain_before_channel_m2: 2048
+  rain_past_m2: 2048
   drain: one ditch
 - id: NH-2
   kind: stone base
-  floor_m: 5.18
-  ground_low_m: 4.15
-  ground_high_m: 5.58
-  fall_m: 1.43
+  floor_m: 3.81
+  ground_low_m: 3.19
+  ground_high_m: 3.97
+  fall_m: 0.79
   base_least_m: 0.2
-  base_most_m: 1.03
-  door_rise_m: 0.57
-  steps: 3
-  stone_m3: 15.3
-  cut_m3: 45.3
-  deepest_cut_m: 0.66
+  base_most_m: 0.62
+  door_rise_m: 0.3
+  steps: 2
+  stone_m3: 12.8
+  hill_above_game_floor_m: 0.17
+  cut_m3: 13.5
+  deepest_cut_m: 0.54
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 118775
-  rain_past_m2: 188
+  rain_before_channel_m2: 179474
+  rain_past_m2: 764
   drain: one ditch
 - id: NH-3
   kind: stone base
-  floor_m: 6.85
-  ground_low_m: 6.3
-  ground_high_m: 7.25
-  fall_m: 0.94
+  floor_m: 7.78
+  ground_low_m: 6.79
+  ground_high_m: 7.76
+  fall_m: 0.97
   base_least_m: 0.2
-  base_most_m: 0.55
+  base_most_m: 1.0
   door_rise_m: 0.3
   steps: 2
-  stone_m3: 12.6
-  cut_m3: 35.9
-  deepest_cut_m: 0.75
-  rock_in_cut_m2: 6
-  rain_before_channel_m2: 204
-  rain_past_m2: 204
-  drain: one ditch
+  stone_m3: 19.5
+  hill_above_game_floor_m: 0.0
+  cut_m3: 1.8
+  deepest_cut_m: 0.19
+  rock_in_cut_m2: 0
+  rain_before_channel_m2: 60
+  rain_past_m2: 60
+  drain: none needed
 - id: NH-4
   kind: stone base
-  floor_m: 7.55
-  ground_low_m: 6.33
-  ground_high_m: 7.41
-  fall_m: 1.08
-  base_least_m: 0.2
-  base_most_m: 1.23
+  floor_m: 4.3
+  ground_low_m: 3.46
+  ground_high_m: 4.07
+  fall_m: 0.61
+  base_least_m: 0.25
+  base_most_m: 0.84
   door_rise_m: 0.3
   steps: 2
-  stone_m3: 19.9
-  cut_m3: 0.7
-  deepest_cut_m: 0.07
+  stone_m3: 18.8
+  hill_above_game_floor_m: 0.0
+  cut_m3: 0.0
+  deepest_cut_m: 0.01
   rock_in_cut_m2: 0
-  rain_before_channel_m2: 292
-  rain_past_m2: 370
-  drain: one ditch
-- id: NH-5
-  kind: stone base
-  floor_m: 7.98
-  ground_low_m: 7.37
-  ground_high_m: 7.95
-  fall_m: 0.58
-  base_least_m: 0.2
-  base_most_m: 0.57
-  door_rise_m: 0.3
-  steps: 2
-  stone_m3: 15.2
-  cut_m3: 3.6
-  deepest_cut_m: 0.18
-  rock_in_cut_m2: 0
-  rain_before_channel_m2: 119
-  rain_past_m2: 457
-  drain: one ditch
-- id: NH-6
-  kind: stone base
-  floor_m: 8.52
-  ground_low_m: 8.09
-  ground_high_m: 8.92
-  fall_m: 0.84
-  base_least_m: 0.2
-  base_most_m: 0.44
-  door_rise_m: 0.33
-  steps: 2
-  stone_m3: 12.0
-  cut_m3: 38.6
-  deepest_cut_m: 0.81
-  rock_in_cut_m2: 0
-  rain_before_channel_m2: 169
-  rain_past_m2: 169
-  drain: one ditch
+  rain_before_channel_m2: 7033
+  rain_past_m2: 7052
+  drain: needs its own channel
 - id: ST-granary
   kind: raised
-  floor_m: 7.56
-  ground_low_m: 6.18
-  ground_high_m: 6.96
-  fall_m: 0.78
+  floor_m: 5.91
+  ground_low_m: 4.96
+  ground_high_m: 5.31
+  fall_m: 0.35
   base_least_m: 0.6
-  base_most_m: 1.38
-  door_rise_m: 1.28
-  steps: 7
-  rain_before_channel_m2: 178903
-  rain_past_m2: 396
-  drain: one ditch
+  base_most_m: 0.95
+  door_rise_m: 0.79
+  steps: 4
+  rain_before_channel_m2: 91
+  rain_past_m2: 91
+  drain: none needed
 - id: ST-cellar
   kind: sunk
-  floor_m: 5.17
-  ground_low_m: 5.42
-  ground_high_m: 6.47
-  fall_m: 1.05
-  base_least_m: -1.29
-  base_most_m: -0.24
+  floor_m: 3.69
+  ground_low_m: 3.91
+  ground_high_m: 4.24
+  fall_m: 0.33
+  base_least_m: -0.55
+  base_most_m: -0.22
   door_rise_m: -0.4
   steps: 2
-  cut_m3: 13.1
-  rain_before_channel_m2: 12
-  rain_past_m2: 12
-  drain: none needed
-  back_wall_buried_m: 1.29
-  drain_length_m: 1.8
+  cut_m3: 5.5
+  back_wall_buried_m: 0.55
+  drain_to_m: [724.5, -1495.0]
+  drain_length_m: 6.3
+  rain_before_channel_m2: 233
+  rain_past_m2: 233
+  drain: one ditch
 - id: ST-grain-reserve
   kind: raised
-  floor_m: 8.63
-  ground_low_m: 7.57
-  ground_high_m: 8.03
-  fall_m: 0.46
+  floor_m: 5.76
+  ground_low_m: 4.25
+  ground_high_m: 5.16
+  fall_m: 0.91
   base_least_m: 0.6
-  base_most_m: 1.06
-  door_rise_m: 0.91
-  steps: 5
-  rain_before_channel_m2: 25
-  rain_past_m2: 25
+  base_most_m: 1.51
+  door_rise_m: 1.12
+  steps: 6
+  rain_before_channel_m2: 142
+  rain_past_m2: 48
   drain: none needed
 - id: WK-stables
   kind: pad
-  ground_low_m: 6.46
-  ground_high_m: 6.77
-  fall_m: 0.31
-  cut_m3: 4.4
-  fill_m3: 5.0
-  deepest_cut_m: 0.39
-  rain_before_channel_m2: 123
-  rain_past_m2: 112
-  drain: one ditch
+  fall_m: 0.34
+  ground_low_m: 5.87
+  ground_high_m: 6.21
+  cut_m3: 4.2
+  fill_m3: 4.6
+  deepest_cut_m: 0.3
+  highest_fill_m: 0.42
   slope_pct: 2.0
+  rain_before_channel_m2: 172
+  rain_past_m2: 167
+  drain: one ditch
 - id: ST-hay-barn
   kind: raised
-  floor_m: 7.6
-  ground_low_m: 6.24
-  ground_high_m: 7.2
-  fall_m: 0.96
+  floor_m: 7.08
+  ground_low_m: 6.32
+  ground_high_m: 6.68
+  fall_m: 0.36
   base_least_m: 0.4
-  base_most_m: 1.36
-  door_rise_m: 1.2
-  steps: 7
-  rain_before_channel_m2: 75467
-  rain_past_m2: 64
+  base_most_m: 0.76
+  door_rise_m: 0.45
+  steps: 3
+  rain_before_channel_m2: 118318
+  rain_past_m2: 46
   drain: none needed
 - id: ST-boards
   kind: raised
@@ -304,582 +280,439 @@ levels:
   drain: none needed
 - id: ST-charcoal
   kind: raised
-  floor_m: 6.85
-  ground_low_m: 6.24
-  ground_high_m: 6.75
-  fall_m: 0.52
+  floor_m: 4.07
+  ground_low_m: 3.56
+  ground_high_m: 3.97
+  fall_m: 0.41
   base_least_m: 0.1
-  base_most_m: 0.62
-  door_rise_m: 0.42
-  steps: 3
-  rain_before_channel_m2: 18
-  rain_past_m2: 18
-  drain: none needed
+  base_most_m: 0.51
+  door_rise_m: 0.3
+  steps: 2
+  rain_before_channel_m2: 213
+  rain_past_m2: 213
+  drain: one ditch
 - id: WK-privies
   kind: raised
-  floor_m: 7.9
-  ground_low_m: 7.58
-  ground_high_m: 7.7
-  fall_m: 0.11
+  floor_m: 8.13
+  ground_low_m: 7.66
+  ground_high_m: 7.93
+  fall_m: 0.27
   base_least_m: 0.2
-  base_most_m: 0.31
-  door_rise_m: 0.21
-  steps: 2
-  rain_before_channel_m2: 142
-  rain_past_m2: 142
-  drain: one ditch
+  base_most_m: 0.47
+  door_rise_m: 0.43
+  steps: 3
+  rain_before_channel_m2: 32
+  rain_past_m2: 32
+  drain: none needed
 - id: WK-privies-south
   kind: raised
-  floor_m: 8.38
-  ground_low_m: 7.67
-  ground_high_m: 8.18
-  fall_m: 0.51
+  floor_m: 6.64
+  ground_low_m: 6.2
+  ground_high_m: 6.44
+  fall_m: 0.24
   base_least_m: 0.2
-  base_most_m: 0.71
-  door_rise_m: 0.7
-  steps: 4
-  rain_before_channel_m2: 1476
-  rain_past_m2: 1476
-  drain: one ditch
+  base_most_m: 0.44
+  door_rise_m: 0.32
+  steps: 2
+  rain_before_channel_m2: 12
+  rain_past_m2: 12
+  drain: none needed
 - id: YD-pack-apron
   kind: pad
-  ground_low_m: 3.49
-  ground_high_m: 3.72
-  fall_m: 0.23
-  cut_m3: 1.9
-  fill_m3: 2.2
-  deepest_cut_m: 0.09
-  rain_before_channel_m2: 300309
-  rain_past_m2: 3212
-  drain: one ditch
+  fall_m: 0.42
+  ground_low_m: 3.14
+  ground_high_m: 3.55
+  cut_m3: 3.7
+  fill_m3: 3.4
+  deepest_cut_m: 0.25
+  highest_fill_m: 0.22
   slope_pct: 3.0
+  rain_before_channel_m2: 1243
+  rain_past_m2: 1243
+  drain: one ditch
 - id: YD-log-bank
   kind: ground as it is
-  ground_low_m: 3.23
-  ground_high_m: 3.68
-  fall_m: 0.45
-  rain_before_channel_m2: 343652
-  rain_past_m2: 26535
-  drain: needs its own channel
+  fall_m: 0.68
+  ground_low_m: 2.91
+  ground_high_m: 3.58
+  rain_before_channel_m2: 347129
+  rain_past_m2: 309
+  drain: one ditch
 - id: YD-horse-bank
   kind: ramp
-  ground_low_m: 0.03
-  ground_high_m: 2.73
-  fall_m: 2.7
-  rain_before_channel_m2: 3668
-  rain_past_m2: 322
+  fall_m: 2.2
+  ground_low_m: 0.18
+  ground_high_m: 2.38
+  rain_before_channel_m2: 126
+  rain_past_m2: 126
   drain: one ditch
 - id: YD-firewood
   kind: ground as it is
-  ground_low_m: 7.14
-  ground_high_m: 7.54
-  fall_m: 0.4
-  rain_before_channel_m2: 178647
-  rain_past_m2: 140
+  fall_m: 0.5
+  ground_low_m: 6.21
+  ground_high_m: 6.72
+  rain_before_channel_m2: 245
+  rain_past_m2: 245
   drain: one ditch
 - id: YD-gardens
   kind: ground as it is
-  ground_low_m: 6.7
-  ground_high_m: 8.17
-  fall_m: 1.46
-  rain_before_channel_m2: 587
-  rain_past_m2: 87
+  fall_m: 1.64
+  ground_low_m: 6.31
+  ground_high_m: 7.95
+  rain_before_channel_m2: 118302
+  rain_past_m2: 80
   drain: none needed
 - id: YD-gardens-back
   kind: ground as it is
-  ground_low_m: 8.13
-  ground_high_m: 10.2
-  fall_m: 2.07
-  rain_before_channel_m2: 8834
-  rain_past_m2: 8834
+  fall_m: 1.65
+  ground_low_m: 7.85
+  ground_high_m: 9.5
+  rain_before_channel_m2: 8814
+  rain_past_m2: 8814
   drain: needs its own channel
 - id: YD-manure
   kind: ground as it is
-  ground_low_m: 7.41
-  ground_high_m: 7.42
-  fall_m: 0.02
-  rain_before_channel_m2: 5467
-  rain_past_m2: 5467
+  fall_m: 0.3
+  ground_low_m: 7.59
+  ground_high_m: 7.89
+  rain_before_channel_m2: 103
+  rain_past_m2: 103
   drain: one ditch
 - id: FW-Inn
   kind: ground as it is
-  ground_low_m: 6.79
-  ground_high_m: 7.67
-  fall_m: 0.89
-  rain_before_channel_m2: 23
-  rain_past_m2: 23
-  drain: none needed
+  fall_m: 0.49
+  ground_low_m: 3.47
+  ground_high_m: 3.96
+  rain_before_channel_m2: 603
+  rain_past_m2: 167
+  drain: one ditch
 - id: FW-Trader
   kind: ground as it is
-  ground_low_m: 3.17
-  ground_high_m: 3.79
-  fall_m: 0.62
-  rain_before_channel_m2: 179470
-  rain_past_m2: 964
+  fall_m: 0.64
+  ground_low_m: 3.63
+  ground_high_m: 4.26
+  rain_before_channel_m2: 124
+  rain_past_m2: 124
   drain: one ditch
 - id: FW-Alvor
   kind: ground as it is
-  ground_low_m: 2.1
-  ground_high_m: 2.77
-  fall_m: 0.67
-  rain_before_channel_m2: 412
-  rain_past_m2: 412
+  fall_m: 0.29
+  ground_low_m: 2.4
+  ground_high_m: 2.69
+  rain_before_channel_m2: 400
+  rain_past_m2: 400
   drain: one ditch
 - id: FW-Gerdur
   kind: ground as it is
-  ground_low_m: 7.36
-  ground_high_m: 7.44
-  fall_m: 0.08
-  rain_before_channel_m2: 9787
-  rain_past_m2: 9829
-  drain: needs its own channel
+  fall_m: 0.44
+  ground_low_m: 6.99
+  ground_high_m: 7.43
+  rain_before_channel_m2: 178462
+  rain_past_m2: 176
+  drain: one ditch
 - id: FW-Sven
-  kind: ground as it is
-  ground_low_m: 3.57
-  ground_high_m: 4.09
-  fall_m: 0.52
-  rain_before_channel_m2: 4956
-  rain_past_m2: 4956
+  kind: pad
+  fall_m: 0.17
+  ground_low_m: 3.28
+  ground_high_m: 3.44
+  cut_m3: 0.4
+  fill_m3: 0.3
+  deepest_cut_m: 0.11
+  highest_fill_m: 0.05
+  slope_pct: 3.0
+  rain_before_channel_m2: 5175
+  rain_past_m2: 5175
   drain: one ditch
 - id: FW-Faendal
   kind: ground as it is
-  ground_low_m: 8.04
-  ground_high_m: 8.46
-  fall_m: 0.43
-  rain_before_channel_m2: 78
-  rain_past_m2: 78
-  drain: none needed
+  fall_m: 0.36
+  ground_low_m: 5.02
+  ground_high_m: 5.38
+  rain_before_channel_m2: 1634
+  rain_past_m2: 1634
+  drain: one ditch
 - id: FW-NH1
   kind: ground as it is
-  ground_low_m: 4.81
-  ground_high_m: 5.33
-  fall_m: 0.52
-  rain_before_channel_m2: 2770
-  rain_past_m2: 2770
+  fall_m: 0.57
+  ground_low_m: 3.08
+  ground_high_m: 3.65
+  rain_before_channel_m2: 117
+  rain_past_m2: 117
   drain: one ditch
 - id: FW-NH2
   kind: ground as it is
-  ground_low_m: 4.98
-  ground_high_m: 5.75
-  fall_m: 0.77
-  rain_before_channel_m2: 118596
-  rain_past_m2: 34
-  drain: none needed
+  fall_m: 0.38
+  ground_low_m: 3.2
+  ground_high_m: 3.58
+  rain_before_channel_m2: 179518
+  rain_past_m2: 818
+  drain: one ditch
 - id: FW-NH3
   kind: ground as it is
-  ground_low_m: 6.12
-  ground_high_m: 6.45
-  fall_m: 0.32
-  rain_before_channel_m2: 212
-  rain_past_m2: 224
-  drain: one ditch
+  fall_m: 0.53
+  ground_low_m: 7.15
+  ground_high_m: 7.67
+  rain_before_channel_m2: 37
+  rain_past_m2: 37
+  drain: none needed
 - id: FW-NH4
   kind: ground as it is
-  ground_low_m: 6.28
-  ground_high_m: 6.48
-  fall_m: 0.2
-  rain_before_channel_m2: 386
-  rain_past_m2: 373
-  drain: one ditch
-- id: FW-NH5
-  kind: ground as it is
-  ground_low_m: 7.53
-  ground_high_m: 7.72
-  fall_m: 0.19
-  rain_before_channel_m2: 76
-  rain_past_m2: 76
-  drain: none needed
-- id: FW-NH6
-  kind: ground as it is
-  ground_low_m: 8.32
-  ground_high_m: 9.17
-  fall_m: 0.85
-  rain_before_channel_m2: 52
-  rain_past_m2: 52
+  fall_m: 0.05
+  ground_low_m: 3.46
+  ground_high_m: 3.51
+  rain_before_channel_m2: 64
+  rain_past_m2: 64
   drain: none needed
 items:
 - id: S6-Sleeping-Giant-Inn
-  name: Sleeping Giant Inn — tallest stone base
+  name: Sleeping Giant Inn
   shows: Sleeping Giant Inn
   group: stone_base
-  at_m:
-  - 783.0
-  - -1460.2
-  job: Level floor at 6.99 m on a 0.20–1.66 m fieldstone base (34.1 m³ stone); door rise 1.23 m (7 steps); 58.7 m³ uphill cut, local uphill shelf
-    reaches 0.79 m (exceeds the 0.60 m footprint target).
-  why: The largest footprint in the village spans a 2.06 m cross-slope, so the downhill corner rises to 1.66 m of mossy fieldstone and 7 entry
-    steps (matching the game's 1.0 m porch step feel). Keeping a dry 0.20 m timber sill prevents splashback rot without over-digging the road
-    fork. Runoff past walls stays 727 m² (one ditch).
+  at_m: [750.11, -1463.6]
+  job: A level floor on 0.20 to 1.28 m of stone, with 6 steps at the door
+  why: The biggest floor in the village on sloping ground, so it needs a deep base. 46 m³ of stone and 25 m³ of digging. Before the channels, water from 0.1 ha of hillside ran past it.
   basis: design
   sources:
-  - RW-GAME-018
   - RW-REC-044
 - id: S6-Riverwood-Trader
-  name: Riverwood Trader — shop floor & double-door plinth
+  name: Riverwood Trader
   shows: Riverwood Trader
   group: stone_base
-  at_m:
-  - 727.7
-  - -1503.1
-  job: Level floor at 4.59 m on a 0.20–1.18 m fieldstone base (16.1 m³ stone); door rise 0.20 m (1 step); 31.1 m³ uphill cut, local uphill shelf
-    reaches 0.81 m (exceeds the 0.60 m footprint target).
-  why: Anchored at the central crossroads with two stacked street doors and no rear door. The 0.20 m door rise (1 step) keeps pack loading easy
-    at the apron while a 1.18 m downhill base absorbs the 1.58 m slope toward the river lane; the uphill shelf cut (0.81 m) keeps hill damp off
-    the back planks. Runoff past walls stays 167 m² (one ditch).
+  at_m: [714.12, -1491.47]
+  job: A level floor on 0.20 to 0.34 m of stone, with 1 step at the door
+  why: A low step, because everything sold here is carried in and out. 12 m³ of stone and 42 m³ of digging.
   basis: design
   sources:
-  - RW-GAME-018
   - RW-REC-044
 - id: S6-Alvors-house-and-forge
-  name: Alvor's house & forge — stepped river-side plinth
+  name: Alvor's house and forge
   shows: Alvor's house and forge
   group: stone_base
-  at_m:
-  - 689.0
-  - -1469.8
-  job: Level floor at 3.35 m on a 0.20–1.47 m fieldstone base (30.9 m³ stone); door rise 0.90 m (5 steps); 11.1 m³ uphill cut, uphill shelf peaks
-    at 0.55 m (within the 0.60 m target).
-  why: Long roadside facade sitting between the main street and the falling river bank (1.71 m drop). Raising the timber floor to 3.35 m holds
-    a 0.90 m door rise (5 steps) matching the game's smithy approach, while 30.9 m³ of stone keeps sparks and damp river soil clear of the lower
-    wall posts. Runoff past walls stays 297 m² (one ditch).
+  at_m: [688.98, -1469.84]
+  job: A level floor on 0.20 to 1.47 m of stone, with 5 steps at the door
+  why: The bank drops away behind the forge, so the river side stands high. 31 m³ of stone and 11 m³ of digging.
   basis: design
   sources:
-  - RW-GAME-018
-  - RW-REC-041
+  - RW-REC-044
 - id: S6-Gerdurs-house
-  name: Gerdur's house — high-bench terrace & catch drain
+  name: Gerdur's house
   shows: Gerdur's house
   group: stone_base
-  at_m:
-  - 770.9
-  - -1560.1
-  job: Level floor at 7.87 m on a 0.20–0.48 m fieldstone base (23.0 m³ stone); door rise 0.45 m (3 steps); 32.7 m³ uphill cut, local uphill shelf
-    reaches 0.73 m (exceeds the 0.60 m footprint target).
-  why: Set back on the upper bench where hillside runoff arrives directly. Even after the proposed north/east/south channel cuts overland flow
-    from 167,406 m² to 9,941 m², nearly a hectare still reaches the terrace edge. One ordinary ditch carries that in the smaller storm (about
-    35 of 39 L/s), but not in the bigger 50 mm/h storm — so Gerdur's gets an uphill catch ditch and a dry stone shelf (32.7 m³ cut). Runoff past
-    walls drops from 167,406 m² to 9,941 m² after the proposed channels.
+  at_m: [742.25, -1528.48]
+  job: A level floor on 0.20 to 0.60 m of stone, with 1 step at the door
+  why: The bench is almost level here. 19 m³ of stone and 80 m³ of digging. Before the channels, water from 17.9 ha of hillside ran past it.
   basis: design
   sources:
-  - RW-GAME-018
   - RW-REC-044
 - id: S6-Svens-house
-  name: Sven's house — template home plinth
+  name: Sven's house
   shows: Sven's house
   group: stone_base
-  at_m:
-  - 685.3
-  - -1526.5
-  job: Level floor at 4.18 m on a 0.20–0.84 m fieldstone base (15.9 m³ stone); door rise 0.30 m (2 steps); 14.6 m³ uphill cut, uphill shelf peaks
-    at 0.60 m (within the 0.60 m target).
-  why: All six new houses borrow Sven's 12.6 × 9.3 m footprint. At 2 steps (0.30 m rise) and a 0.84 m downhill stone base, this low-slung profile
-    shows the calm Nordic plinth rhythm that keeps village thresholds grounded along the southern entry slope. Runoff past walls stays 4,988 m²
-    (one ditch).
+  at_m: [686.62, -1506.68]
+  job: A level floor on 0.20 to 0.43 m of stone, with 2 steps at the door
+  why: Easy ground beside the street. 12 m³ of stone and 3 m³ of digging.
   basis: design
   sources:
-  - RW-GAME-018
   - RW-REC-044
 - id: S6-Faendals-house
-  name: Faendal's house — rear-slope bench & cut shelf
+  name: Faendal's house
   shows: Faendal's house
   group: stone_base
-  at_m:
-  - 710.2
-  - -1586.3
-  job: Level floor at 8.88 m on a 0.20–0.69 m fieldstone base (11.7 m³ stone); door rise 0.30 m (2 steps); 31.3 m³ uphill cut, local uphill shelf
-    reaches 0.69 m (exceeds the 0.60 m footprint target).
-  why: Highest occupied house on the shaded eastern terrace (8.88 m floor). Cutting 31.3 m³ behind the uphill wall (0.69 m max) clears moist soil
-    back 1.5 m from the timber sill while keeping the front porch at a gentle 2-step (0.30 m) drop to the quiet garden yard. Runoff past walls
-    stays 1,125 m² (one ditch).
+  at_m: [702.76, -1545.55]
+  job: A level floor on 0.20 to 0.70 m of stone, with 2 steps at the door
+  why: Close under the slope, with a ditch behind it. 12 m³ of stone and 16 m³ of digging.
   basis: design
   sources:
-  - RW-GAME-018
   - RW-REC-044
 - id: S6-NH-1
-  name: NH-1 — mid-slope cottage plinth & shelf
+  name: NH-1
   shows: NH-1
   group: stone_base
-  at_m:
-  - 701.6
-  - -1542.2
-  job: Level floor at 5.01 m on a 0.20–0.87 m fieldstone base (14.2 m³ stone); door rise 0.48 m (3 steps); 31.1 m³ uphill cut, local uphill shelf
-    reaches 0.61 m (exceeds the 0.60 m footprint target).
-  why: Tucked uphill of Sven's house on a 1.27 m slope, NH-1 steps up to a 0.48 m door rise (3 steps) with 14.2 m³ of stone base and 31.1 m³ of
-    uphill cut so the floor stays level without lifting the eaves unnecessarily high above the southern lane. Runoff past walls stays 2,853 m²
-    (one ditch).
+  at_m: [694.0, -1526.0]
+  job: A level floor on 0.27 to 0.76 m of stone, with 2 steps at the door
+  why: A small shelf cut into the slope and stone under the low side. 17 m³ of stone and 4 m³ of digging.
   basis: design
   sources:
   - RW-REC-044
 - id: S6-NH-2
-  name: NH-2 — sheltered street infill (channel payoff)
+  name: NH-2
   shows: NH-2
   group: stone_base
-  at_m:
-  - 762.9
-  - -1480.8
-  job: Level floor at 5.18 m on a 0.20–1.03 m fieldstone base (15.3 m³ stone); door rise 0.57 m (3 steps); 45.3 m³ uphill cut, local uphill shelf
-    reaches 0.66 m (exceeds the 0.60 m footprint target).
-  why: Before the proposed channels, NH-2 took the brunt of village hillside runoff (118,775 m²). Once the north channel intercepts the upper
-    slopes, runoff past NH-2 collapses to 188 m² — turning an unbuildable storm path into a dry street-side infill plot needing only one small
-    local ditch. Runoff past walls drops from 118,775 m² to 188 m² after the proposed channels.
+  at_m: [741.0, -1492.0]
+  job: A level floor on 0.20 to 0.62 m of stone, with 2 steps at the door
+  why: The old way for storm water ran right through here. The channels take it away, and that makes this plot possible. 13 m³ of stone and 14 m³ of digging. Before the channels, water from 17.9 ha of hillside
+    ran past it.
   basis: design
   sources:
   - RW-REC-044
 - id: S6-NH-3
-  name: NH-3 — east-bench home (6 m² rock in cut)
+  name: NH-3
   shows: NH-3
   group: stone_base
-  at_m:
-  - 790.9
-  - -1422.2
-  job: Level floor at 6.85 m on a 0.20–0.55 m fieldstone base (12.6 m³ stone); door rise 0.30 m (2 steps); 35.9 m³ uphill cut, local uphill shelf
-    reaches 0.75 m (exceeds the 0.60 m footprint target); overlaps 6 m² of mapped rock (hand digging rate may understate effort).
-  why: One of the flattest new home sites (0.94 m fall), allowing a low 2-step (0.30 m) entry and 12.6 m³ of stone. Its uphill cut intersects
-    6 m² of mapped rock, flagging the only home excavation where picking bedrock could push labour past the standard 3 m³/day hand-digging trial.
-    Runoff past walls stays 204 m² (one ditch).
+  at_m: [783.0, -1480.0]
+  job: A level floor on 0.20 to 1.00 m of stone, with 2 steps at the door
+  why: The steepest plot of the four. It has the sun. 20 m³ of stone and 2 m³ of digging.
   basis: design
   sources:
   - RW-REC-044
 - id: S6-NH-4
-  name: NH-4 — inn-side fill plinth (minimal cut)
+  name: NH-4
   shows: NH-4
   group: stone_base
-  at_m:
-  - 808.2
-  - -1456.8
-  job: Level floor at 7.55 m on a 0.20–1.23 m fieldstone base (19.9 m³ stone); door rise 0.30 m (2 steps); 0.7 m³ uphill cut, uphill shelf peaks
-    at 0.07 m (within the 0.60 m target).
-  why: Positioned 5.71 m from the Sleeping Giant Inn with natural ground falling cleanly away from the wall. Almost no uphill digging is required
-    (0.7 m³), so the floor rises onto a tall 1.23 m downhill stone base (19.9 m³) — keeping timber dry while visually matching the Inn's sturdy
-    plinth height. Runoff past walls rises slightly from 292 m² to 370 m² after the proposed channels.
-  basis: design
-  sources:
-  - RW-REC-044
-- id: S6-NH-5
-  name: NH-5 — gentle upper-bench home
-  shows: NH-5
-  group: stone_base
-  at_m:
-  - 769.6
-  - -1528.8
-  job: Level floor at 7.98 m on a 0.20–0.57 m fieldstone base (15.2 m³ stone); door rise 0.30 m (2 steps); 3.6 m³ uphill cut, uphill shelf peaks
-    at 0.18 m (within the 0.60 m target).
-  why: Sits on the calmest grade of all twelve homes (0.58 m fall), taking only 3.6 m³ of uphill scraping and a modest 0.57 m maximum stone base.
-    Slight runoff increase after channel routing (119 → 457 m²) remains easily inside a single 0.45 m yard ditch. Runoff past walls rises slightly
-    from 119 m² to 457 m² after the proposed channels.
-  basis: design
-  sources:
-  - RW-REC-044
-- id: S6-NH-6
-  name: NH-6 — high south-east bench & deepest shelf
-  shows: NH-6
-  group: stone_base
-  at_m:
-  - 729.6
-  - -1570.2
-  job: Level floor at 8.52 m on a 0.20–0.44 m fieldstone base (12.0 m³ stone); door rise 0.33 m (2 steps); 38.6 m³ uphill cut, local uphill shelf
-    reaches 0.81 m (exceeds the 0.60 m footprint target).
-  why: Highest new home (8.52 m floor) beside the trimmed rear garden fence. Because the slope steepens behind it, the uphill shelf hits 0.81
-    m locally (38.6 m³ cut) — the deepest building-shelf cut on the sheet — while keeping the front porch comfortable at 2 steps (0.33 m). Runoff
-    past walls stays 169 m² (one ditch).
+  at_m: [665.0, -1545.0]
+  job: A level floor on 0.25 to 0.84 m of stone, with 2 steps at the door
+  why: Gentle ground by the gate, where water from the slope needs somewhere to go. 19 m³ of stone and 0 m³ of digging.
   basis: design
   sources:
   - RW-REC-044
 - id: S6-raised-stores
-  name: Raised timber stores, mill & privies (8 shapes)
+  name: Buildings on piers and posts
   group: civil
-  at_m:
-  - 742.0
-  - -1516.0
-  job: 'Eight structures stand off the ground on piers, posts or dry pads instead of closed stone bases: Sawmill (+0.20 m least clearance; its lowered river corner stands on a tall coursed-stone river pier, 5.75 m, matching the game''s mill), ST-granary
-    (0.60–1.38 m staddle piers, 7 steps, no cellar), ST-grain-reserve (0.60–1.06 m piers, 5 steps), ST-hay-barn (0.40–1.36 m, 7 steps), ST-boards,
-    ST-charcoal, WK-privies, and WK-privies-south.'
-  why: Airflow underneath keeps boards, hay, grain and timber joists dry while raising grain away from rodents. The north channel also cuts storm
-    runoff past ST-hay-barn from 75,467 m² to 64 m² and past ST-granary from 178,903 m² to 396 m².
+  at_m: [720.0, -1512.0]
+  job: 8 buildings that stand off the ground
+  why: The granary and the second grain store stand on stone piers, so mice can't get in and air can. The hay barn, boards, charcoal and privies stand on low posts. The mill's river corner sits on a stone
+    pier 5.75 m tall, as in the game.
   basis: design
   sources:
   - RW-GAME-017
   - RW-REC-044
 - id: S6-ST-cellar
-  name: ST-cellar — half-sunk stone vault & floor drain
+  name: The cellar
   group: civil
-  at_m:
-  - 736.0
-  - -1510.0
-  job: 'A cool cellar dug into the slope behind the Trader: floor 5.17 m (0.40 m below the door, 2 steps down), back wall buried 1.29 m, 13.1
-    m³ dug, with a 1.8 m downhill floor drain (12 cm below the floor).'
-  why: Only one roofed structure digs below grade. Keeping the vault separate from ST-granary's raised staddle piers preserves cold, damp-moderated
-    root storage near the Trader while avoiding wet basements under timber homes.
+  at_m: [721.0, -1502.0]
+  job: The one floor below ground
+  why: The floor lies at 3.69 m, 2 steps down, with earth against the back wall and a drain running out downhill. Nothing else is dug in, because cellars under homes here would fill with water.
   basis: design
   sources:
   - RW-REC-044
 - id: S6-graded-pads
-  name: Graded pads (stables & pack apron) + 17 natural yards
+  name: Two level yards
   group: civil
-  at_m:
-  - 706.9
-  - -1487.5
-  job: WK-stables graded to an even 2.0% pad (4.4 m³ cut / 5.0 m³ fill, max 0.39 m cut); YD-pack-apron graded to 3.0% (1.9 m³ cut / 2.2 m³ fill).
-    The remaining 17 open plots (including all 12 home firewood racks) stay on natural ground; the horse bank is counted separately because it
-    gets the ramp.
-  why: Even cross-slopes shed water without bogging hooves or stacked packs. Once the north channel intercepts uphill flow, runoff crossing YD-pack-apron
-    drops from 300,309 m² to 3,212 m².
-  basis: calculated
+  at_m: [701.0, -1497.0]
+  job: Two yards made nearly level
+  why: The stables get an even 2% slope (4.2 m³ dug) and the pack yard 3% (3.7 m³). Water runs off, and loads stay on. Every other yard keeps the ground it has.
+  basis: design
   sources:
   - RW-HIST-046
   - RW-REC-044
 - id: S6-path-t5
-  name: T5 water-path widening cut (4.8 m tread)
+  name: The bucket path, cut easier
   group: civil
-  at_m:
-  - 719.6
-  - -1462.8
-  job: 'Cut an even 4.8 m wide tread 18 m long through the knob beside the water walk: 40.2 m³ cut, 0.1 m³ fill, 1.3 m deepest cut, lowering the
-    steepest climb along T5 over 3 m from 30.4% to 2.2%.'
-  why: Retains S3's 3.3 m clear width between obstacles as the honest 'before' for 92 daily water passes (46 round trips). The new 4.0 m walkable-slope
-    strip after cutting measures ground under 30% slope, a separate check from obstacle clearance. Because the survey spacing is 4.2 m, this 0.5
-    m section is designed geometry.
+  at_m: [672.0, -1388.5]
+  job: An easier climb for people carrying water
+  why: The steepest piece of the bucket path climbs 29%. Cutting 13.8 m³ over 18 m brings it down to 19%, on a path 2.8 m wide.
   basis: design
   sources:
   - RW-REC-042
 - id: S6-horse-ramp
-  name: YD-horse-bank — 16.7% cobble ramp along bank
+  name: The horse ramp
   group: civil
-  at_m:
-  - 719.1
-  - -1443.2
-  job: 'Grade a 3 m wide, 21.5 m long cobble ramp running along the bank through the yard at 16.7% (6 to 1): 46.2 m³ cut / 2.1 m³ fill, max 1.04
-    m cut / 0.84 m fill. Stays off mapped rock and 3.8 m clear of the drinking-water path (centre to centre).'
-  why: Follows Kansas State's 6-to-1 livestock ramp guidance — general livestock advice, not horses on wet cobbles, so the village trough stays
-    important. A gentler 15% ramp also fits, but needs about 57 m³ of digging (over the 45 m³ limit). Stops where the ground beyond is no steeper
-    than the ramp.
+  at_m: [708.5, -1444.0]
+  job: A cobbled way down to the river for horses
+  why: 3 m wide and 21 m long, falling one metre in six. That follows advice for livestock ramps in general, not for horses on wet cobbles, so the trough still matters (RW-HIST-056).
   basis: design
   sources:
   - RW-HIST-056
   - RW-REC-042
 - id: S6-log-roll
-  name: Relocated log-rolling bank (13 m rock-free)
+  name: The log bank
   group: civil
-  at_m:
-  - 627.5
-  - -1513.5
-  job: 'Move the log launch 20 m closer to YD-log-bank: 13 m clear of rock with a 53% drop over the last 4 m into the river (versus only 2.0 m
-    clear at the earlier spot, too narrow for 4–5 m logs).'
-  why: Logs need to roll sideways down a clear bank without snagging on boulders. Moving the west channel east of the yard leaves about 12 m between
-    centrelines so logs never cross a ditch.
-  basis: calculated
+  at_m: [623.0, -1516.0]
+  job: Where logs go into the river
+  why: 18 m of bank without rocks, 9 m from the log yard. A log 4 or 5 m long can roll in sideways without catching.
+  basis: design
   sources:
   - RW-HIST-079
   - RW-REC-043
 - id: S6-north-channel
-  name: Proposed North & Stables channels (3 reaches, 388 m)
+  name: North, stables and east channels
   group: civil
-  at_m:
-  - 760.3
-  - -1468.8
-  job: 'Proposed stone-lined open channels (not in Skyrim): North channel (207 m × 1.5 m, 249 m³, exiting downstream of the horse ramp), East
-    branch (13 m × 0.6 m, 7 m³ joining North), and Stables channel (168 m × 0.6 m, 119 m³, own river outfall 66 m below the ramp foot) — 388 m
-    total, 375 m³ dug.'
-  why: Our proposal keeps hillside rain off NH-2 (drops to 188 m²) and carries the 25 mm/h trial storm cleanly (North full 1,082 vs 896 L/s; Stables
-    308 vs 154 L/s). At 50 mm/h North and West overflow (West 320.3 vs 307.8 L/s); Stables runs at its limit (308 of 308 L/s). All five carry 25 mm/h cleanly. Needs plank
-    crossings on KC-1/KC-2, a KC-2 crossing over the Stables channel, and a sled-wide plank crossing between Gerdur's and the East gate.
+  at_m: [764.3, -1452.8]
+  job: Stone-lined channels that keep the hill out of the village
+  why: The game has none, but the slope above drains 30 ha towards the Inn. North channel (171 m long, 1.8 m wide, 264 m³) and East branch (76 m long, 0.9 m wide, 115 m³) run into the Stables channel (122
+    m long, 1.8 m wide, 214 m³). They carry 25 mm of rain in an hour. Planks take the road over them.
   basis: design
   sources:
   - RW-HIST-015
   - RW-HIST-055
 - id: S6-west-channel
-  name: Proposed West Channel system (2 reaches, 93 m)
+  name: West channels
   group: civil
-  at_m:
-  - 646.9
-  - -1504.8
-  job: 'Proposed stone-lined open channel running east of the log yard so logs never cross it: West channel (70 m × 0.6 m, 52 m³) and West branch
-    (23 m × 0.6 m, 11 m³) — 93 m total, 63 m³ dug. The branch joins early, so its 7,310 m² flows into the channel''s 46,126 m² total (do not add
-    them).'
-  why: Our proposal (not in the game) keeps western hillside water off Sven's yard and leaves about 12 m between centrelines from the log-rolling
-    strip. It carries 160.2 L/s at 25 mm/h and reaches 320.3 L/s at 50 mm/h against 307.8 L/s full — about 12.5 L/s over capacity in the bigger storm. Needs plank
-    crossings on KC-4, KC-5 and KC-6 only.
+  at_m: [645.6, -1502.1]
+  job: The same on the mill side
+  why: West channel (58 m long, 0.6 m wide, 33 m³) and West branch (42 m long, 0.6 m wide, 21 m³). They keep 4.3 ha of hillside water off Sven's yard and away from the log yard.
   basis: design
   sources:
   - RW-HIST-015
   - RW-HIST-055
 - id: S6-dirty-water
-  name: Dirty-water traces, forge water & south-privy ditch
+  name: Dirty water
   group: civil
-  at_m:
-  - 646.9
-  - -1502.1
-  job: Manure and the main privies exit 23 m downstream of the horse ramp foot; stables exit 66 m downstream via their own channel. Rain past
-    the south privies runs within about 1 m of NH-1 and Sven's house and reaches the river upstream of the wash and horse banks. Alvor's forge
-    runoff reaches the river 14 m UPSTREAM of the ramp foot where horses drink (open risk).
-  why: A horseshoe catch ditch right behind the south privies splits clean hillside rain both ways around them so it never runs through the pits.
-    Because Alvor's runoff exits upstream of the horse ramp, keep forge ash and slag strictly inside the stone spark kerb and leave horse-bank
-    protection flagged.
-  basis: calculated
+  at_m: [646.9, -1502.1]
+  job: Where dirty water ends up
+  why: Rain off the dung heap, the stables and the upper privies reaches the river 22 m from the foot of the horse ramp, on the washing side. The lower privies drain 56 m from the upstream bank where people
+    draw water in a flood. A small ditch turns clean rain away from the pits, and in a flood people draw above that point. The usual bucket spot is on the other arm.
+  basis: design
   sources:
   - RW-GAME-022
   - RW-HIST-020
 - id: S6-street-and-undo
-  name: Existing street surface & undone rough study
+  name: Street and old trial roads
   group: civil
-  at_m:
-  - 737.0
-  - -1450.5
-  job: 'Restore the existing walking surface over the game''s road pieces (11,677 m², up to 3.14 m above the bare heightfield dips, 8,104 m³ equivalent
-    — existing ground, not new work). Undo rough-study cart roads: south (856.3 m³ cut / 3855.7 m³ fill), street (187.5 / 181.5 m³), east (136.9
-    / 135.6 m³). Keep bridge ramps (54.8 m³ cut / 946.9 m³ fill).'
-  why: 'The 1,444 m Helgen cart road (RW-REC-061) is older than the village, so its digging is not counted as Riverwood''s. None of this road reversion or road-mesh recovery counts as village labour either — the village sits on surveyed ground with the Helgen cart road and bridge ramps.'
-  basis: calculated
+  at_m: [737.0, -1450.5]
+  job: The street we keep and the trial roads we take out
+  why: 'The game lays its street as separate pieces over a dip, up to 3.14 m deep. We count that street as ground that was always there. The trial cart roads through the village go back to how they were:
+    1181 m³ of cutting and 4173 m³ of fill that nobody has to dig.'
+  basis: design
   sources:
   - RW-GAME-015
   - RW-REC-033
   - RW-REC-034
   - RW-REC-061
 - id: S6-hollows-and-outlets
-  name: 29 ground hollows & 9 optional relief cuts
+  name: Puddles near buildings
   group: civil
-  at_m:
-  - 686.9
-  - -1534.1
-  job: After grading, 29 hollows remain. 9 hollows sit within 30 m of a building or yard and hold over 5 m³ — optional trial relief
-    trenches total 73 m³ (about 24 digging days), kept separate from the 147 building days and 146 channel days.
-  why: Only the hollow beside Alvor's gets a proposed drain. All nine relief cuts are optional proposals to
-    check once soil soak-in and finished channel beds are settled.
+  at_m: [686.9, -1534.1]
+  job: 9 hollows where water would stand
+  why: They lie within 30 m of a building. Small outlet trenches would drain them, 83 m³ of digging in all. A family digs one when its own yard gets muddy.
   basis: design
   sources:
   - RW-HIST-055
+- id: S6-weirs
+  name: The weirs
+  group: civil
+  at_m: [650.8, -1472.3]
+  job: Two low weirs in the river
+  why: Timber boxes filled with river stone. One crosses the mill arm for 39 m and the other the far arm for 37 m. They hold the water 0.5 m higher, which gives the wheel its fall. We fitted the wheel to
+    the river. The river didn't change for the wheel.
+  basis: design
+  sources:
+  - RW-REC-065
+  - RW-REC-064
 - id: S6-open-ground-and-climate
-  name: 'Open: bedrock, storms, stone lining & rates'
+  name: The digging, added up
   group: open
-  at_m:
-  - 790.0
-  - -1515.0
-  question: Would you quarry hillside rock for deeper channels, or gather river stone and keep digging light?
-  job: Total village digging is 440.5 m³ (147 days) for buildings/pads/T5/ramp plus 438 m³ (146 days) for the five proposed channels, plus 220.9
-    m³ of base stone — plus 213 m³ of river stone filling the 30 mill-channel log footings.
-  why: 'Our soil call: half a metre to a metre of dark soil over river gravel on the bench, thin over rock on the slopes. Stone comes from the river and the foot of the slope. All sections sit on a 0.5 m grid drawn from a 4.2 m survey; 16.7% ramp slope follows general livestock guidance, 0.20 m clears the 150 mm dry-sill rule, and at 50 mm/h both North and West overflow (Stables runs at its limit; all five pass at 25 mm/h).'
+  at_m: [790.0, -1515.0]
+  job: All the digging, added up
+  why: 280 m³ for buildings, yards and paths, 94 days for one person. 647 m³ for the channels, 216 days. 200 m³ of stone for the bases, from the river and the foot of the slope. We take the soil as half
+    a metre to a metre of dark earth over river gravel, thinner on the slopes.
   basis: design
   sources:
   - RW-HIST-015
   - RW-HIST-020
 asks_of_S7:
 - id: ask-plinths
-  title: Stone plinths & entry steps for 12 homes/landmarks
-  detail: Model level timber floors resting on 0.20–1.66 m mossy fieldstone bases with 1–7 entry steps matching the 41 level rows (Sleeping Giant
-    Inn tallest at 1.66 m / 7 steps; Alvor 0.90 m / 5 steps; NH-4 1.23 m).
+  title: Stone bases and steps
+  detail: Model level floors on 0.20 to 1.47 m of mossy fieldstone, with the steps given here. Alvor's house and forge stands tallest.
 - id: ask-granary-cellar
-  title: Separate ST-granary staddle piers & ST-cellar vault
-  detail: Keep ST-granary raised on 0.60–1.38 m stone staddle piers with clear air beneath (7 steps, no cellar), and ST-cellar as a half-sunk
-    earth-banked stone vault (0.40 m below door, 2 steps down, 1.8 m drain exit).
+  title: Granary and cellar
+  detail: Clear air under the granary on piers up to 0.95 m. The cellar is half sunk, with earth on top and 2 steps down.
 - id: ask-crossings
-  title: Plank crossings over proposed drainage channels
-  detail: Detail simple timber plank bridges at KC-1/KC-2 (North channel), KC-2 (Stables channel), KC-4/KC-5/KC-6 (West channel), plus a sled-wide
-    plank crossing between Gerdur's and the shifted East gate.
+  title: Planks over the channels
+  detail: A simple plank bridge wherever a channel meets a path.
 - id: ask-log-roll
-  title: Relocated log-rolling bank (~12 m centre to centre)
-  detail: Place the sideways log chute 20 m from YD-log-bank (13 m rock-free bank) instead of the pinched 2 m spot. The rerouted West channel
-    leaves about 12 m between centrelines.
+  title: The log bank
+  detail: 18 m of clear bank, no fence and no rocks.
 - id: ask-south-privy-ditch
-  title: Horseshoe catch ditch behind the south privies
-  detail: Draw the small stone-lined horseshoe ditch behind WK-privies-south falling both ways downhill so clean hillside rain bypasses the privy
-    pits instead of running past NH-1 and Sven's to the river banks.
+  title: The ditch behind the lower privies
+  detail: A small stone-lined horseshoe that turns clean rain away on both sides.

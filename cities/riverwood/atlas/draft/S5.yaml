@@ -1,7 +1,6 @@
 # Riverwood Atlas · Sheet S5 — Boundaries and Gates (Revised Draft)
 # Recommended plan: Option A (plain timber gate frames, north cart bar, working fences & stone spark kerb).
 # Roofed walkway comparison (~67 m3), Option B (game lines) and Option C (ring wall) included for choice.
-
 sheet: S5
 title: Boundaries and gates
 status: drafted
@@ -11,256 +10,249 @@ boundaries:
   kind: gate
   draw_type: gate_north
   height_m: 4.2
-  line_m: [[782.3, -1400.9], [788.3, -1404.5]]
+  line_m: [[777.3, -1411.3], [783.8, -1413.8]]
   length_m: 7.0
   net_built_m: 1.0
   openings:
-  - at_m: [785.3, -1402.7]
+  - at_m: [780.6, -1412.5]
     width_m: 6.0
   made_of: gate_frame
   timber_m3: 4.5
-  share_spare_pct: 9.8
+  share_spare_pct: 13.6
   who_opens: Always open archway (no doors; paired with the cart drop-bar just north)
   stops: Nothing on foot or wheels (an open frame with no doors)
   does_not_stop: Walkers, riders, carts (controlled by the separate north bar), wolves, bandits, fire or dragons
-  role: Village landmark and meeting point for incoming carts beside the north bar
+  role: An open timber frame over the bridge road
 - id: BR-north-cart
   label: North Cart Drop-Bar
   kind: bar
   draw_type: cart_bar
   height_m: 1.4
-  line_m: [[787.8, -1394.2], [794.0, -1398.0]]
-  length_m: 7.3
-  net_built_m: 1.3
-  openings:
-  - at_m: [790.9, -1396.1]
-    width_m: 6.0
-  made_of: log_wall
-  timber_m3: 0.8
-  share_spare_pct: 1.7
-  who_opens: Inn/NH-3 household or Trader porters expecting pack strings and freight carts (shut at dusk & when carts
-    are not expected — our own choice)
-  stops: Loaded carts up to 15% slope (river high or low; at 20% slope a 1.6 m gap opens beside it)
-  does_not_stop: Walkers stepping over or round, carts able to climb a 20% bank, pack mules led off-track, wolves
-    or climbers
-  role: Cheapest real vehicle checkpoint on the north bridge road (0.8 m³; twin BR-south-cart guards the Helgen cart road)
-- id: GT-south
-  label: South Gate Frame (Shifted to Road)
-  kind: gate
-  draw_type: gate_south
-  height_m: 4.4
-  line_m: [[655.0, -1547.9], [655.0, -1540.9]]
+  line_m: [[781.2, -1402.5], [787.1, -1406.1]]
   length_m: 7.0
   net_built_m: 1.0
   openings:
-  - at_m: [655.0, -1544.4]
+  - at_m: [784.2, -1404.3]
+    width_m: 6.0
+  made_of: log_wall
+  timber_m3: 0.6
+  share_spare_pct: 1.8
+  who_opens: Whoever at the Inn expects a cart. Shut at dusk
+  stops: Loaded carts up to 15% slope (river high or low; at 20% slope a 1.6 m gap opens beside it)
+  does_not_stop: Walkers stepping over or round, carts able to climb a 20% bank, pack mules led off-track, wolves or climbers
+  role: One rail that stops a cart
+- id: GT-south
+  label: South gate frame
+  kind: gate
+  draw_type: gate_south
+  height_m: 4.4
+  line_m: [[659.3, -1517.2], [655.9, -1511.0]]
+  length_m: 7.0
+  net_built_m: 1.0
+  openings:
+  - at_m: [657.6, -1514.1]
     width_m: 6.0
   made_of: gate_frame
   timber_m3: 4.5
-  share_spare_pct: 9.8
+  share_spare_pct: 13.6
   who_opens: Always open archway (no doors; open to daily south-road and woodland crews)
   stops: Nothing on foot or wheels (an open frame with no doors)
   does_not_stop: Walkers skirting the banks, riders, wolves, bandits, fire or dragons
-  role: South-road arrival landmark ahead of the road-side soldier muster point
+  role: An open timber frame where the Helgen road meets the street
 - id: BR-south-cart
   label: South Cart Drop-Bar
   kind: bar
   draw_type: cart_bar
   height_m: 1.4
-  line_m: [[659.0, -1548.3], [659.0, -1541.3]]
+  line_m: [[663.9, -1514.6], [660.0, -1508.8]]
   length_m: 7.0
   net_built_m: 1.0
   openings:
-  - at_m: [659.0, -1544.8]
+  - at_m: [662.0, -1511.7]
     width_m: 6.0
   made_of: log_wall
-  timber_m3: 0.8
-  share_spare_pct: 1.7
-  who_opens: Sawyers or watch households expecting Helgen freight carts (shut Dec–Feb when the road closes to carts, and at dusk)
+  timber_m3: 0.7
+  share_spare_pct: 2.1
+  who_opens: NH-4, by the gate. Shut at dusk, and from December to February
   stops: Loaded carts arriving up the Helgen cart road (RW-REC-061)
   does_not_stop: Walkers stepping round, pack mules led off-track, wolves or climbers
-  role: Twin pivoted timber bar (0.8 m³) just inside the south gate controlling Riverwood's second cart entry
+  role: The same rail for the Helgen road
 - id: GT-east
   label: East Gate Frame
   kind: gate
   draw_type: gate_east
   height_m: 3.8
-  line_m: [[813.6, -1554.1], [809.2, -1548.6]]
+  line_m: [[770.2, -1525.0], [773.8, -1519.0]]
   length_m: 7.0
   net_built_m: 1.0
   openings:
-  - at_m: [811.4, -1551.4]
+  - at_m: [772.0, -1522.0]
     width_m: 6.0
   made_of: gate_frame
   timber_m3: 4.5
-  share_spare_pct: 9.8
-  who_opens: Always open archway (Gerdur's, NH-5 and felling crews pass freely)
+  share_spare_pct: 13.6
+  who_opens: Always open. Woodcutters and Gerdur's household pass here
   stops: Nothing on foot or wheels (an open frame with no doors)
   does_not_stop: Walkers, riders, wolves, bandits, fire or climbing
-  role: Compact forest-edge landmark keeping Riverwood's three-gate identity
+  role: An open timber frame at the edge of the forest
 - id: FN-garden-ne
   label: Northeast Kitchen Garden Fence
   kind: fence
   draw_type: wattle_garden
   height_m: 1.2
-  line_m: [&id001 [815.4, -1428.0], [804.8, -1438.6], [811.8, -1445.6], [822.4, -1435.0], *id001]
-  length_m: 49.8
-  net_built_m: 48.6
+  line_m: [[785.0, -1497.9], [772.0, -1505.4], [777.0, -1514.1], [790.0, -1506.6], [785.0, -1497.9]]
+  length_m: 50.0
+  net_built_m: 48.8
   openings:
-  - at_m: [810.1, -1433.3]
+  - at_m: [778.5, -1501.7]
     width_m: 1.2
   made_of: wattle_fence
   timber_m3: 1.0
-  share_spare_pct: 2.2
-  who_opens: NH-3 gardens household, Inn cooks & NH-4 — neighbours share upkeep; whoever passes shuts the gate from
-    sowing until harvest (our adaptation of RW-HIST-081, RW-HIST-083)
+  share_spare_pct: 3.0
+  who_opens: NH-3 and the Inn's cook. Whoever passes shuts the gate
   stops: The village cow, horses and dogs from trampling beds
-  does_not_stop: Deer and flapping hens (may get over 1.2 m), people climbing over, thieves, heavy snow drifts or
-    fire
-  role: Protects the sunlit 150 m² potato, cabbage and leek beds beside NH-3 (1.2 m high)
+  does_not_stop: Deer and flapping hens (may get over 1.2 m), people climbing over, thieves, heavy snow drifts or fire
+  role: Keeps the cow out of the cabbages
 - id: FN-garden-back
   label: South-Bench Back Garden Fence
   kind: fence
   draw_type: wattle_garden
   height_m: 1.2
-  line_m: [[737.5, -1571.5], [758.9, -1566.7], [764.1, -1586.0], [737.1, -1593.3], [735.5, -1580.0], [737.5, -1571.5]]
-  length_m: 92.0
-  net_built_m: 90.5
+  line_m: [[742.9, -1558.7], [715.9, -1566.0], [721.1, -1585.3], [748.1, -1578.0], [742.9, -1558.7]]
+  length_m: 96.0
+  net_built_m: 94.5
   openings:
-  - at_m: [748.2, -1569.1]
+  - at_m: [729.4, -1562.3]
     width_m: 1.5
   made_of: wattle_fence
-  timber_m3: 1.8
-  share_spare_pct: 3.9
-  who_opens: Gerdur's, Faendal's, NH-5 & NH-6 households — neighbours share upkeep; whoever passes shuts the gate
-    from sowing until harvest (our adaptation of RW-HIST-081, RW-HIST-083)
+  timber_m3: 1.9
+  share_spare_pct: 5.8
+  who_opens: Gerdur's, Faendal's and NH-3. Whoever passes shuts the gate
   stops: The village cow, horses and dogs from trampling root crops and greens
-  does_not_stop: Deer and flapping hens (may get over 1.2 m), humans, rockfall, deep winter shade (85 dark days) or
-    woodland wolves
-  role: Full loop enclosing 532 m² of rear allotment (1.2 m high; trims S4's 560 m² by 27 m²); passes 0.5 m from NH-6's
-    corner
+  does_not_stop: Deer and flapping hens (may get over 1.2 m), humans, rockfall, deep winter shade (85 dark days) or woodland wolves
+  role: Keeps animals out of the big garden
 - id: FN-cow-paddock
-  label: Cow & Chickens Night Pen
+  label: Night pen for the cow and hens
   kind: paddock
   draw_type: paddock_cow
   height_m: 1.2
-  line_m: [&id002 [789.0, -1529.0], [789.0, -1543.0], [799.0, -1543.0], [799.0, -1529.0], *id002]
+  line_m: [[773.6, -1527.2], [761.4, -1534.2], [766.4, -1542.8], [778.6, -1535.8], [773.6, -1527.2]]
   length_m: 48.0
   net_built_m: 46.0
   openings:
-  - at_m: [789.0, -1536.0]
-    width_m: 2.0
+  - at_m: [767.5, -1530.7]
+    width_m: 2
   made_of: wattle_fence
   timber_m3: 0.9
-  share_spare_pct: 2.0
-  who_opens: Household tending the village cow and three chickens — shut each dusk after daytime grazing, whoever
-    passes shuts it (our own choice)
+  share_spare_pct: 2.7
+  who_opens: Household tending the village cow and three chickens — shut each dusk after daytime grazing, whoever passes shuts it (our own choice)
   stops: Holds one cow and three chickens overnight, keeping them off gardens, street and drinking water
   does_not_stop: Daytime grazing needs (140 m² is a night pen, not pasture), wolves or night-time predators
-  role: Flat 14×10 m night enclosure on the east bench; daytime grazing remains open
+  role: A night pen for the cow and the hens
 - id: FN-stable-corral
   label: Stable Holding Corral
   kind: paddock
   draw_type: corral_horse
   height_m: 1.3
-  line_m: [&id003 [796.0, -1486.5], [788.0, -1486.5], [788.0, -1491.5], [796.0, -1491.5], *id003]
+  line_m: [[784.8, -1449.3], [780.8, -1456.2], [785.2, -1458.7], [789.2, -1451.8], [784.8, -1449.3]]
   length_m: 26.0
   net_built_m: 23.0
   openings:
-  - at_m: [792.0, -1486.5]
-    width_m: 3.0
+  - at_m: [782.8, -1452.8]
+    width_m: 3
   made_of: wattle_fence
   timber_m3: 0.5
-  share_spare_pct: 1.1
-  who_opens: NH-4 ostlers & Inn staff leading up to five visiting horses — shut whenever horses stand inside (our
-    own choice)
+  share_spare_pct: 1.5
+  who_opens: NH-2, whenever horses stand inside
   stops: Loose visiting horses drifting into gardens, the Inn doorway or the busy fork
   does_not_stop: Determined horse thieves, wolves or embers leaping between roofs
-  role: Compact 8×5 m turnout pen between the stables and the hay barn
+  role: Holds the horses while the stalls are mucked out
 - id: FN-horse-bank
   label: Horse-Bank West Drop Rail
   kind: rail
   draw_type: guide_rail
   height_m: 1.0
-  line_m: [[709.3, -1446.8], [711.8, -1451.2]]
-  length_m: 5.1
-  net_built_m: 5.1
+  line_m: [[714.7, -1438.5], [711.7, -1442.5]]
+  length_m: 5.0
+  net_built_m: 5.0
   openings: []
   made_of: wattle_fence
   timber_m3: 0.1
-  share_spare_pct: 0.2
+  share_spare_pct: 0.3
   who_opens: No gate needed — leaves the east horse approach and water edge wide open
   stops: Shod horses slipping sideways off the steep west lip of the watering ramp
   does_not_stop: Winter ice glazing the cobble ramp (when every horse uses the trough instead)
-  role: Short safety guide rail edging the graded drop down to the village arm
+  role: A rail on the steep side of the horse ramp
 - id: FN-privy-east
   label: East Privy Privacy Screen
   kind: screen
   draw_type: privy_screen
   height_m: 1.6
-  line_m: [[785.8, -1520.2], [791.4, -1520.2], [791.4, -1514.6]]
-  length_m: 11.2
-  net_built_m: 11.2
+  line_m: [[762.2, -1511.5], [762.2, -1516.5], [769.8, -1516.5]]
+  length_m: 12.5
+  net_built_m: 12.5
   openings: []
   made_of: wattle_fence
   timber_m3: 0.2
-  share_spare_pct: 0.4
+  share_spare_pct: 0.6
   who_opens: Open baffled side entry from the west (no lock)
   stops: Direct sightlines from Gerdur's yard and the east lane into the south-facing privy doors
   does_not_stop: Smell (morning breeze drifts northeast down the gorge, RW-REC-056) or straying off the path at night
-  role: Solid south-and-east L-screen giving a true baffled side entrance
+  role: A woven screen in front of the doors
 - id: FN-privy-south
   label: South Privy Privacy Screen
   kind: screen
   draw_type: privy_screen
   height_m: 1.6
-  line_m: [[710.0, -1562.2], [715.2, -1562.2], [715.2, -1566.9]]
-  length_m: 9.9
-  net_built_m: 9.9
+  line_m: [[713.7, -1534.4], [721.0, -1536.4], [722.3, -1531.6]]
+  length_m: 12.5
+  net_built_m: 12.5
   openings: []
   made_of: wattle_fence
   timber_m3: 0.2
-  share_spare_pct: 0.4
+  share_spare_pct: 0.6
   who_opens: Open baffled side entry from the west (no lock)
   stops: Direct sightlines from south-bench footpaths into the north-facing privy doors
   does_not_stop: Smell or winter snow drifts around the side step
-  role: Solid north-and-east L-screen keeping a true baffled side entrance off the water path
+  role: The same screen for the lower block
 - id: FN-manure-screen
-  label: Manure Clamp Retaining Screen
+  label: Dung heap screen
   kind: screen
   draw_type: manure_screen
   height_m: 1.3
-  line_m: [[810.8, -1522.8], [816.4, -1522.8], [816.4, -1516.2], [810.8, -1516.2], [810.8, -1522.8]]
-  length_m: 24.4
-  net_built_m: 22.4
+  line_m: [[783.6, -1510.8], [777.6, -1514.3], [780.4, -1519.2], [786.4, -1515.7], [783.6, -1510.8]]
+  length_m: 25.2
+  net_built_m: 23.2
   openings:
-  - at_m: [810.8, -1519.5]
+  - at_m: [782.7, -1511.3]
     width_m: 2.0
+  - at_m: [784.1, -1511.7]
+    width_m: 2
   made_of: wattle_fence
-  timber_m3: 0.4
-  share_spare_pct: 0.9
-  who_opens: NH-4 ostlers & NH-3 gardeners hauling barrows (2.0 m west gap)
+  timber_m3: 0.5
+  share_spare_pct: 1.5
+  who_opens: NH-2 and NH-3, with barrows
   stops: Livestock trampling compost, scattered straw and direct lane sightlines
   does_not_stop: Surface runoff if ditches are misgraded or odor (morning breeze drifts northeast, RW-REC-056)
-  role: Perimeter screen framing the clay-lined stone-kerbed manure clamp
+  role: Keeps animals off the dung heap
 - id: FN-t5-cut-rail
-  label: T5 Water-Path Shoulder Rail
+  label: Water path rail
   kind: rail
   draw_type: t5_rail
   height_m: 0.9
-  line_m: [[715.5, -1457.2], [723.5, -1460.2]]
-  length_m: 8.5
-  net_built_m: 8.5
+  line_m: [[678.5, -1389.7], [672.2, -1385.2]]
+  length_m: 7.7
+  net_built_m: 7.7
   openings: []
   made_of: wattle_fence
   timber_m3: 0.2
-  share_spare_pct: 0.4
+  share_spare_pct: 0.6
   who_opens: No gate — lines the steep river-side drop outside the water strip
   stops: Loaded bucket carriers slipping off the outer lip at Riverwood's busiest pinch
   does_not_stop: Spring flood surges or winter ice on the bank
-  role: Guards the outer lip of the proposed T5 widening cut (92 daily passes / 46 round trips) with open water views
+  role: A handrail for people carrying water
 - id: FN-forge-firebreak
-  label: Forge Hearth Stone Spark Kerb
+  label: Forge stone edge
   kind: kerb
   draw_type: forge_kerb
   height_m: 0.4
@@ -274,208 +266,194 @@ boundaries:
   who_opens: No gate — low step-over stone kerb leaving main lanes open for bucket runs
   stops: Firewood stacks, hay carts and stray pack gear creeping inside the 11 m spark ring
   does_not_stop: Airborne embers (handled by Alvor's wood shingles and plaster ceiling over the hearth)
-  role: Non-flammable dry-laid fieldstone kerb marking the smithy's spark edge and water-cask post
+  role: A low stone edge round the forge
 items:
 - id: S5-GT-north
   shows: GT-north
   name: North Gate Frame
-  job: Plain 7 m timber gate frame over the bridge road (4.5 m³, small shingled cap, no deck)
-  why: The longer game-style wing wall ran 0.2 m from the northeast kitchen garden, 1.0 m from NH-3's woodpile, and
-    2.3 m from the house (NH-3). A short 12 m roofed walkway with a deck would cost about 23.7 m³ here alone (about
-    67 m³ for all three gates). A plain 7 m four-post timber frame (4.5 m³) keeps Riverwood's recognizable north entrance
-    and marks where carts meet the drop-bar, without pretending to stop anyone.
+  job: An open timber frame over the bridge road
+  why: The game has three heavy roofed gates that you can walk round. At our size they'd eat years of wood. A plain frame still says you have arrived.
   basis: design
-  at_m: [785.3, -1402.7]
-  sources: [RW-GAME-016, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Plain 7 m timber frames chosen by the user on 27 December 2026 (short roofed walkways turned down).
+  at_m: [780.6, -1412.5]
+  sources:
+  - RW-GAME-016
+  - RW-REC-046
+  - pipeline/cities/riverwood/atlas/data/bounds.json
   game_ref: 0002A748
-  moved_m: 3
+  moved_m: 23.0
 - id: S5-BR-north-cart
   shows: BR-north-cart
   name: North Cart Drop-Bar
-  job: Pivoted heavy timber drop-bar closing the north bridge cart entry (paired with BR-south-cart)
-  why: Bare-ground testing finds exactly one narrow gap gentle enough for a loaded cart (up to 15% slope) — whether
-    the river is high or low. One 6 m pivoted rail between two log posts uses just 0.8 m³ of wood (2% of spare
-    yearly timber) and controls ordinary freight carts far better than long decorative wings. If a lighter cart can
-    manage a 20% bank, a 1.6 m gap opens beside it. Hinged crossing gates existed historically (RW-HIST-084), though
-    Riverwood's single bar, operators and reasons are our choice — no toll or permanent guard is assumed.
+  job: One rail that stops a cart
+  why: This is the only gap on the bridge side a loaded cart can use. One pivoting rail closes it. Hinged bars across roads are old (RW-HIST-084). Who minds it is our choice.
   basis: calculated
-  at_m: [790.9, -1396.1]
-  sources: [RW-REC-046, RW-HIST-084, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Keep the 6.0 m swing clear for pack strings and bridge-side lumber loads.
+  at_m: [784.2, -1404.3]
+  sources:
+  - RW-REC-046
+  - RW-HIST-084
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-BR-south-cart
   shows: BR-south-cart
   name: South Cart Drop-Bar
-  job: Twin pivoted timber drop-bar just inside the south gate controlling the Helgen cart road entry
-  why: With the 1,444 m Helgen cart road open spring through autumn (RW-REC-061), Riverwood has two ways in for carts — the stone bridge in the north and the south gate. A twin 6 m pivoted rail (0.8 m³) closes the south road cleanly at dusk and through December–February without building a fighting wall.
+  job: The same rail for the Helgen road
+  why: The 1,457 m cart road comes in here from spring to autumn. The rail closes it at dusk, and all winter.
   basis: design
-  at_m: [659.0, -1544.8]
-  sources: [RW-REC-061, RW-HIST-084, pipeline/cities/riverwood/atlas/data/helgen.json]
-  next: Keep the 6.0 m swing clear on KC-1 and KC-5 for freight carts and firewood loads.
+  at_m: [662.0, -1511.7]
+  sources:
+  - RW-REC-061
+  - RW-HIST-084
+  - pipeline/cities/riverwood/atlas/data/helgen.json
 - id: S5-GT-south
   shows: GT-south
-  name: South Gate Frame (Shifted to Road)
-  job: Plain 7 m timber gate frame shifted south onto the Helgen cart road (4.5 m³, clears log yard)
-  why: The original gate pin sat against the upstream log staging yard and crossed a woodland path, and testing showed
-    a raised deck here sees almost no more of the south road than standing on the ground (43% versus 40%, both reaching
-    171 m). Shifting a plain 7 m timber frame 22 m south onto the real approach road clears log handling and stays
-    43–51 m inside where soldiers muster in wartime.
+  name: South gate frame
+  job: An open timber frame where the Helgen road meets the street
+  why: 'A lookout deck on top would hardly help: 39% of the south road can be seen from up there and 35% from the ground.'
   basis: design
-  at_m: [655.0, -1544.4]
-  sources: [RW-GAME-016, RW-GAME-023, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Decide whether the road-side soldier post stays invisible in peacetime or shows subtle camp markers.
+  at_m: [657.6, -1514.1]
+  sources:
+  - RW-GAME-016
+  - RW-GAME-023
+  - RW-REC-046
+  - pipeline/cities/riverwood/atlas/data/bounds.json
   game_ref: 0004D7DC
-  moved_m: 22
+  moved_m: 3.3
 - id: S5-GT-east
   shows: GT-east
   name: East Gate Frame
-  job: Plain 7 m timber gate frame at the east forest edge (4.5 m³, small shingled cap, no deck; shifted 2 m southeast to clear North channel)
-  why: Shutting the old 60 m east walkway added zero metres to either main village walk because the hillside stays
-    wide open behind Gerdur's. Keeping a modest 7 m open timber frame preserves the third gate people expect in Riverwood
-    for 4.5 m³ instead of 19.6 m³ for a short 10 m walkway or 119 m³ for the long rough-study wing. Shifted 2 m southeast
-    along its line so the north post clears the proposed North channel edge.
+  job: An open timber frame at the edge of the forest
+  why: The third gate people remember. The hillside beside it is open, so a wall here would stop nobody.
   basis: design
-  at_m: [811.4, -1551.4]
-  sources: [RW-GAME-016, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Leave both flanks open and add a sled-wide plank crossing over the North channel between Gerdur's and this gate.
+  at_m: [772.0, -1522.0]
+  sources:
+  - RW-GAME-016
+  - RW-REC-046
+  - pipeline/cities/riverwood/atlas/data/bounds.json
   game_ref: 000538A6
-  moved_m: 2
+  moved_m: 4.3
 - id: S5-FN-garden-ne
   shows: FN-garden-ne
   name: Northeast Kitchen Garden Fence
-  job: 1.2 m woven wattle fence around the northeast kitchen garden (49.8 m, 1.2 m gate, 1.0 m³ at 1 m trial rate)
-  why: The game survey already counts 79 woven fence pieces and no yard walls around Riverwood. Set to 1.2 m high
-    — adapting Sweden's 1734 two-alnar (1.19 m) field-fence rule (RW-HIST-082) with shared upkeep and closing after
-    passage (RW-HIST-081) from sowing until harvest (RW-HIST-083) as our kitchen-garden comparison. The 1.0 m³ figure
-    uses the 0.02 m³/m trial rate for a 1 m fence; scaling +20% across both garden runs adds ~0.56 m³ total.
+  job: Keeps the cow out of the cabbages
+  why: Woven rods, 1.2 m high, like Sweden's rule of 1734 for field fences (RW-HIST-082). 49 m of it, 1.0 m³ of wood.
   basis: design
-  at_m: [813.6, -1436.8]
-  sources: [RW-GAME-011, RW-HIST-081, RW-HIST-082, RW-HIST-083, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Set the hurdle latch to swing inward away from the bridge ramp.
+  at_m: [781.0, -1506.0]
+  sources:
+  - RW-GAME-011
+  - RW-HIST-081
+  - RW-HIST-082
+  - RW-HIST-083
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-garden-back
   shows: FN-garden-back
   name: South-Bench Back Garden Fence
-  job: 1.2 m wattle loop around the rear garden (92 m, 532 m² enclosed, 1.5 m barrow gate; clears NH-6 woodpile)
-  why: The fence runs as a full loop passing 0.5 m from NH-6's southeast corner (leaving ~3 m clear around NH-6's
-    firewood rack so fuel stays easy to reach). That trims the rear garden approved on S4 by 27 m² (532 m² enclosed,
-    ~682 m² across both gardens instead of 710 m²). Raised to 1.2 m adapting Sweden's 1734 two-alnar (1.19 m) rule
-    (RW-HIST-082), shared upkeep and closing after passage (RW-HIST-081) from sowing to harvest (RW-HIST-083). Scaling
-    the 0.02 m³/m trial rate +20% across 139.1 m of net garden fence adds ~0.56 m³ overall (Option A stays about 20
-    m³).
+  job: Keeps animals out of the big garden
+  why: The game already has 79 pieces of woven fence and no yard walls, so we use the same kind. 94 m of it, 1.9 m³ of wood.
   basis: design
-  at_m: [748.0, -1580.0]
-  sources: [RW-GAME-011, RW-HIST-081, RW-HIST-082, RW-HIST-083, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Extend with matching hurdles if the remaining ~2,390 m² of garden allotments are placed later.
+  at_m: [732.0, -1572.0]
+  sources:
+  - RW-GAME-011
+  - RW-HIST-081
+  - RW-HIST-082
+  - RW-HIST-083
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-cow-paddock
   shows: FN-cow-paddock
-  name: Cow & Chickens Night Pen
-  job: 140 m² wattle night pen (48 m, 0.9 m³) — daytime grazing ground is still open
-  why: 'The village keeps one cow, three chickens and a dog with no fenced enclosure in the game. A 140 m² wattle
-    pen holds them overnight off the gardens and drinking arm for under a cubic metre of rods, echoing clustered farms
-    separating livestock from cultivated infields (RW-HIST-080 — not defensive). It is strictly a night pen, not grazing:
-    where the cow feeds by day remains open.'
+  name: Night pen for the cow and hens
+  job: A night pen for the cow and the hens
+  why: The game shows one cow and three chickens and no pen for them. By day the cow grazes the meadow. 46 m of it, 0.9 m³ of wood.
   basis: design
-  at_m: [794.0, -1536.0]
-  sources: [RW-GAME-024, RW-HIST-080, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Keep daytime grazing flagged as open (tethered verge or unfenced meadow outside the gardens).
+  at_m: [770.0, -1535.0]
+  sources:
+  - RW-GAME-024
+  - RW-HIST-080
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-stable-corral
   shows: FN-stable-corral
   name: Stable Holding Corral
-  job: 40 m² rail-and-wattle holding pen (26 m, 3.0 m gate, 0.5 m³) for saddling and mucking out
-  why: A level patch between the stables and hay barn gives ostlers a safe pen for turning out horses while stalls
-    are mucked out toward the manure clamp, keeping animals out of the 106-pass Inn corner.
+  job: Holds the horses while the stalls are mucked out
+  why: Beside the stables and clear of every path. 23 m of it, 0.5 m³ of wood.
   basis: design
-  at_m: [792.0, -1489.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Keep hay racks lifted off damp ground along the south rail.
+  at_m: [785.0, -1454.0]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-horse-bank
   shows: FN-horse-bank
   name: Horse-Bank West Drop Rail
-  job: 5.1 m safety rail along the steep west flank of the visitors' horse bank (0.1 m³)
-  why: Visitors' horses approach the village river arm from the east side. Guarding only the steep western lip stops
-    horses from stumbling off the cut without narrowing the route or the drinking ramp.
+  job: A rail on the steep side of the horse ramp
+  why: Shod horses slip on wet stone. The water side stays open so they can drink.
   basis: design
-  at_m: [710.6, -1449.0]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Fasten a split-pole or rope top rail onto stout bank posts during scene dressing.
+  at_m: [713.2, -1440.5]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-privy-east
   shows: FN-privy-east
   name: East Privy Privacy Screen
-  job: 11.2 m solid L-shaped wattle screen south and east of the Inn-side privies (0.2 m³)
-  why: With no front gap lined up with the doors, users step in from the west side while the solid south and east
-    woven wing genuinely screens the stall doors from Gerdur's yard and nearby lanes — without crossing the Inn-to-privy
-    walkway.
+  job: A woven screen in front of the doors
+  why: You step in from the side, so nobody on the path looks straight in.
   basis: design
-  at_m: [789.0, -1518.5]
-  sources: [RW-HIST-078, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Keep brush trimmed back from the west entry step.
+  at_m: [764.73, -1514.83]
+  sources:
+  - RW-HIST-078
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-privy-south
   shows: FN-privy-south
   name: South Privy Privacy Screen
-  job: 9.9 m solid L-shaped wattle screen north and east of the south-bench privies (0.2 m³)
-  why: Matches the east privy screen with a solid woven panel directly in front of the north doors and a side entry
-    from the west, shielding stall doors from passing neighbours while staying completely clear of Faendal's water
-    route.
+  job: The same screen for the lower block
+  why: It faces the houses. The way in stays clear.
   basis: design
-  at_m: [712.8, -1564.2]
-  sources: [RW-HIST-078, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Check winter footing around the sheltered west entrance.
+  at_m: [719.0, -1534.13]
+  sources:
+  - RW-HIST-078
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-manure-screen
   shows: FN-manure-screen
-  name: Manure Clamp Retaining Screen
-  job: 24.4 m wattle surround around the manure clamp (2.0 m barrow opening, 0.4 m³)
-  why: Reinforces the river-town rule keeping dung out of drinking water by clearly bounding the stone-kerbed pit
-    so animals stay out and barrow loads stay contained, a 57 m walk from the stables.
+  name: Dung heap screen
+  job: Keeps animals off the dung heap
+  why: Barrows come in one side and leave by the other, so two people never have to back out past each other.
   basis: design
-  at_m: [813.6, -1519.5]
-  sources: [RW-HIST-078, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Grade drainage ditches away from the river pool, never north toward it.
+  at_m: [782.0, -1515.0]
+  sources:
+  - RW-HIST-078
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-t5-cut-rail
   shows: FN-t5-cut-rail
-  name: T5 Water-Path Shoulder Rail
-  job: 8.5 m low guide rail hugging the steep bank edge of T5 (0.2 m³, river view kept open)
-  why: Ninety-two daily passes (46 round trips) squeeze near 3.3 m of ground here. Rather than walling off the river,
-    this 0.9 m guide rail marks the drop lip beside a short widening cut so two bucket carriers can pass safely while
-    keeping the river visible from the street.
+  name: Water path rail
+  job: A handrail for people carrying water
+  why: 38 passes a day use this steep piece. The rail is low, so the river stays in view.
   basis: design
-  at_m: [719.5, -1458.7]
-  sources: [RW-REC-039, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: Pair with a low cobble revetment when terrain edits resume.
+  at_m: [675.35, -1387.45]
+  sources:
+  - RW-REC-071
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-FN-forge-firebreak
   shows: FN-forge-firebreak
-  name: Forge Hearth Stone Spark Kerb
-  job: 10.3 m low dry-laid stone kerb framing Alvor's 11 m spark apron (0.0 m³ wood — no kindling)
-  why: Putting woven rods on the edge of a smithy's spark ring would place kindling right beside glowing coals. A
-    0.4 m dry-laid fieldstone kerb marks the safe margin cleanly with zero wood, holding a water cask and sand bucket
-    post while leaving river water runs unobstructed.
+  name: Forge stone edge
+  job: A low stone edge round the forge
+  why: Woven rods here would be kindling. Stone marks how far sparks fly, and nobody stacks wood inside it. A water cask and a sand bucket stand on it.
   basis: design
-  at_m: [698.8, -1478.0]
-  sources: [RW-GAME-021, RW-HIST-077, RW-REC-041]
-  next: Set an iron-hooped water cask and sand bucket rack against the stone kerb.
+  at_m: [698.75, -1478.0]
+  sources:
+  - RW-GAME-021
+  - RW-HIST-077
+  - RW-REC-041
 - id: S5-option-choice
-  name: 'Boundary recommendation: Option A (plain frames + fences)'
-  job: Compares A (plain frames, cart bar & working fences), B (game lines 206 m) and C (valley-closing wall)
-  why: 'Option A (recommended) uses 20.4 m³ total: 6.9 m³ for fences, pens, baffled screens, bank rails and both cart bars, plus 13.5 m³ for three
-    plain 7 m timber gate frames (chosen by the user on 27 December 2026) — about 44% of one year''s 46 m³ spare wood before repairs (56% of the 36.3 m³ left after yearly repairs)
-    (noting the six new shingle roofs need ~53 m³ first). Short 10–12 m roofed walkways were turned down as another
-    53.5 m³ (about 14 months of spare wood; ~67 m³ for the three walkways alone, about 74 m³ for all of Option A).
-    Option B copies the rough study''s 206 m of walkways (405 m³, ~8.8 yr spare wood), hits gardens and houses, and
-    still leaves walks growing only from 217 to 288 m south and 353 to 393 m north. Option C actually closes the valley:
-    84 m, or 201 m when the river can be waded, for scramblers, and 179 m or 375 m for climbers (116–244 m³ log wall).'
+  name: No wall, plain gates, low fences
+  job: Why there is no wall
+  why: Our fences, rails and three gate frames take 20.3 m³ of wood, 62% of what the village can spare in a year. A log wall that stops a climber needs 181 m and 118 m³. That is every spare log for 3.6
+    years. When the river can be waded it needs 329 m and 214. And the river, the cliffs and the trees already do most of the work.
   basis: calculated
   at_m: [728.0, -1500.0]
-  sources: [RW-GAME-016, RW-LORE-007, RW-REC-046, pipeline/cities/riverwood/atlas/data/bounds.json]
-  next: 'Plain 7 m timber frames chosen by the user (27 December 2026). Remaining choice: approve Option A as drawn.'
+  sources:
+  - RW-GAME-016
+  - RW-LORE-007
+  - pipeline/cities/riverwood/atlas/data/bounds.json
 - id: S5-trouble-and-fire
   name: What the village sees & fire plan
-  job: Measures how much of the south road the village sees, plus fire prevention and grain/fuel storage protection
-  why: 'Bare-ground checks show a raised gate deck buys almost nothing: from the south gate, eye height on the road
-    sees 40% of the south road (to 171 m) versus 43% from a deck. Standing outside Sleeping Giant Inn sees 38% out
-    to 297 m; the north gate sees 31% from the road (323 m) and 39% from a deck (333 m). Fire and dry-store plan:
-    wood shingles cover Alvor''s (with plaster over the hearth), the Sawmill and all six new homes; five known homes
-    stay thatched. The stone kerb marks Alvor''s 11 m spark ring with zero kindling. Hay stays 121.5 m from the forge;
-    grain is split across a raised pier granary, a cool cellar and a reserve crib; and 288 m² of firewood sits on
-    stone dunnage split across every dwelling.'
+  job: What people can see coming, and what burns
+  why: From the south gate you see 35% of the south road, out to 127 m. Outside the Inn it's 34%, out to 266 m. Fire is the likelier trouble. 8 buildings wear clay on the walls that face a neighbour, the
+    forge has shingles and a stone edge, and the grain is split between two stores.
   basis: calculated
   at_m: [698.8, -1478.0]
   sources:
@@ -489,277 +467,272 @@ items:
   - RW-REC-041
   - RW-REC-045
   - pipeline/cities/riverwood/atlas/data/bounds.json
-  next: Keep the gap between shingled NH-4 and thatched Sleeping Giant Inn (just under six metres between walls) under
-    review; RW-HIST-091 favours separation without giving a numerical clearance for ordinary homes.
 - id: S5-changes-from-game
   name: Everything S5 changes from the game
-  job: Honest inventory of every deliberate departure from Skyrim's vanilla gates and fences
-  why: 1) Replaces long roofed wing walls with three plain timber gate frames (13.5 m³ total; short roofed walkways
-    ~67 m³ shown for comparison). 2) Shifts South Gate about 22 m south onto the real approach road so it clears the
-    log yard and woodland path. 3) Adds twin pivoted cart drop-bars (BR-north-cart and BR-south-cart, 0.8 m³ each) controlling both cart entries — the north bridge and the Helgen cart road. 4) Adds continuous woven wattle fences for both gardens (2.8 m³), a night pen for the cow and chickens
-    (0.9 m³), and a stable corral (0.5 m³). 5) Adds baffled L-shaped privy screens, manure screen, horse-bank rail,
-    T5 shoulder rail, and a non-flammable stone spark kerb at Alvor's forge. 6) Keeps no ring wall — matching Alvor,
-    Gerdur and the Whiterun guard.
+  job: Everything here that the game doesn't have
+  why: 'Three plain frames replace the long roofed gates. We add two cart rails, fences round the gardens and animals, screens at the privies and the dung heap, two hand rails and the stone edge at the
+    forge: 20.3 m³ of wood in all.'
   basis: design
   at_m: [728.0, -1480.0]
-  sources: [RW-GAME-016, RW-GAME-024, RW-LORE-007, RW-REC-046]
-  next: Present both the plain frames and the roofed walkways openly when asking for final gate approval.
+  sources:
+  - RW-GAME-016
+  - RW-GAME-024
+  - RW-LORE-007
 - id: S5-open-winter-ice
   name: The river can be waded in dry weeks
-  job: Says plainly that the river slows people down and stops carts, but is no wall
-  why: Real rivers this wide are about 0.9 m deep at normal water, 0.3 to 0.5 m in a dry spell and 1.3 m in a high spring (RW-HIST-109). In dry weeks a grown person can wade the shallow places, though never with a loaded cart. Riverwood has no wall, so this changes nothing we built. The river stays open all winter (RW-REC-054).
+  job: The river slows people down. It isn't a wall
+  why: At normal water it's a little over knee deep and quick. In a dry spell a grown person can wade it. In spring nobody tries. It never freezes over, so nobody walks across on ice.
   basis: design
   at_m: [704.3, -1445.5]
-  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-046, RW-REC-054, RW-HIST-109]
+  sources:
+  - RW-REC-054
+  - RW-REC-064
+  - RW-HIST-109
   question: Would you still feel safe behind a river you can wade?
-    landings with brush or lanterns?
-  next: Say on screen that the river is waist deep, not a moat.
 - id: S5-open-village-edges
-  name: Woven garden fences, cow meadow & fire plaster
-  job: Locks in 1.2 m hazel/willow fences, daytime meadow grazing and four plastered walls
-  why: Verified parallels cover divided infields, shared gates, 1.19 m crop fences, hinged crossing bars and storm-night fire watches (RW-HIST-080 to 085). Our call keeps 1.2 m wattle fences (+0.56 m³, Option A stays ~20 m³), daytime grazing on the 2.9 ha gentle meadow (RW-HIST-092 to 095) and plaster on the four radiant-heat walls (RW-REC-050).
+  name: Fences, meadow and clay walls
+  job: Low woven fences, a meadow by day and clay on the walls
+  why: Fences keep animals out of food. They stop no one else. The cow grazes the open meadow, and 8 buildings have clay where a neighbour's fire could reach them.
   basis: design
   at_m: [785.0, -1520.0]
-  sources: [RW-HIST-080, RW-HIST-081, RW-HIST-082, RW-HIST-083, RW-HIST-084, RW-HIST-085, RW-HIST-092, RW-REC-050]
+  sources:
+  - RW-HIST-080
+  - RW-HIST-081
+  - RW-HIST-082
+  - RW-HIST-083
+  - RW-HIST-084
+  - RW-HIST-085
+  - RW-HIST-092
+  - RW-REC-050
   question: Keep low 1.2 m woven hurdles, or switch horse pens to heavier split rails?
-    daytime cow grazing sit?
-  next: Pair with fire-spacing findings once remaining historical checks finish.
 - id: S5-open-dragon-and-war
   name: Cold campfire ring outside the south gate
   job: Marks wartime tension with one cold ring outside the south gate and nothing more
-  why: Alvor and Gerdur call Riverwood defenseless against a dragon — no timber wall stops one. Our call shows the soldiers only as a cold campfire ring outside the south gate, and nothing more.
+  why: Alvor and Gerdur both say Riverwood is defenceless, and no timber wall stops a dragon. The war shows as one cold campfire outside the south gate.
   basis: design
   at_m: [612.0, -1546.0]
-  sources: [RW-LORE-007, RW-GAME-023]
+  sources:
+  - RW-LORE-007
+  - RW-GAME-023
   question: Riverwood has no wall — brave, or foolish?
-    the south gate?
-  next: Confirm framing before Episode 1 scene assembly.
 - id: S5-open-rockfall
   name: Kept wood pines behind the south bench
   job: Treats the standing pines behind the gardens as the village's real rockfall edge
   why: Small stones come down most springs and a barrel-sized block about once a generation (RW-REC-055). A garden fence marks crops, not rock — the kept wood pines stop most of both (RW-REC-051).
   basis: design
   at_m: [740.0, -1590.0]
-  sources: [RW-REC-051, RW-REC-055]
+  sources:
+  - RW-REC-051
+  - RW-REC-055
   question: Would you trust standing pines over a stone catch-bank behind Gerdur's?
-    NH-6?
-  next: Keep rockfall noted as an open caution in cliff dressing.
 - id: S5-open-trees-snow-climb
   name: Pines, scree & 25 cm trodden snow
   job: Dresses steep flanks with dense conifers, deadfall and scree so the natural edge reads visually
-  why: Bare-ground wall lengths read about 5% short, while real flank closure comes from thick pines, boulders, scree and 25 cm of trodden winter snow (RW-REC-054).
+  why: Pines, boulders and loose rock close the steep sides better than any fence. In winter 25 cm of snow makes them slower still (RW-REC-054).
   basis: design
   at_m: [820.0, -1400.0]
-  sources: [pipeline/cities/riverwood/atlas/data/bounds.json, RW-REC-054]
+  sources:
+  - pipeline/cities/riverwood/atlas/data/bounds.json
+  - RW-REC-054
   question: Pack dark conifers tight along steep flanks, or keep wider mountain sightlines?
-    see why no wall stands there?
-  next: Use steep slopes plus dense conifers to show natural closure visually.
 gate_comparison:
   recommended: frames
   frames:
-    name: Plain Timber Frames · Chosen (27 Dec 2026)
+    name: Plain timber frames, chosen
     each_m3: 4.5
     total_m3: 13.5
-    option_a_total_m3: 20.4
-    spare_pct: 29
+    option_a_total_m3: 20.3
+    spare_pct: 41
     ridge_m: 4.3
-    deck: No deck (7 m open frame only)
-    pros: 'Chosen by the user on 27 December 2026. Option A stays about 20 m³ total (inside one year''s spare wood).
-      Honest: never pretends to be a fighting wall.'
-    cons: Lighter silhouette than Skyrim's heavy roofed gate gantries.
+    deck: None
+    pros: 'Cheap, and honest: it never pretends to be a defence.'
+    cons: Lighter than the game's heavy roofed gates.
   walkways:
-    name: Short Roofed Walkways · Turned Down
+    name: Short roofed walkways, turned down
     each_m3: 19.7–23.6
     total_m3: 67
-    option_a_total_m3: 73.9
-    spare_pct: 146
+    option_a_total_m3: 73.8
+    spare_pct: 203
     ridge_m: 7.0
-    deck: Elevated deck at 3.35 m (buys +3% south road sight)
-    pros: Closer silhouette to Skyrim's timber gates.
-    cons: 'Turned down comparison: another 53.5 m³ over plain frames (about 14 months of spare wood; ~67 m³ for all
-      three, about 73 m³ for Option A).'
+    deck: A lookout, which sees 4% more of the south road
+    pros: Closer to the game's outline.
+    cons: 54 m³ more wood, and you can still walk round them.
 options:
   A:
-    name: Option A · Plain Frames, Cart Bar & Fences (Recommended)
+    name: Plain frames and low fences
     verdict: recommended
-    summary: No ring wall. Three plain 7 m timber gate frames (13.5 m³ total; short 10–12 m roofed walkways ~67 m³
-      shown for comparison), twin north & south cart drop-bars (1.6 m³ total), woven fences for gardens and stock, baffled privy screens,
-      bank rails and a stone forge kerb (5.3 m³) — 20.4 m³ total.
+    summary: Three open gate frames, two cart rails, fences for gardens and animals, screens, hand rails and a stone edge at the forge. 20.3 m³ of wood.
     metrics:
-      length_m: 320.5
-      timber_m3: 20.4
-      fences_bar_m3: 6.9
+      length_m: 328.2
+      timber_m3: 20.3
+      fences_bar_m3: 6.8
       gates_m3: 13.5
-      years_spare_wood: 0.44
-      closes_valley: No (carts stopped by twin north & south drop-bars; stock & gardens enclosed)
-    pros: ['Fences, pens, screens, rails, stone kerb & twin cart bars take 6.9 m³ (15% of spare yearly wood).', 'All
-        15 lines together use 20.4 m³ (about 44% of one year''s 46 m³ spare wood before repairs, or 56% of the 36.3 m³ left after yearly repairs).', 'Zero collisions
-        with kept-clear routes, approved buildings, gardens or river views.']
-    cons: ['Open frames stop nobody on foot or wheels; villagers remain open to bandits, wolves or dragons.', Short
-        roofed walkways matching Skyrim's look would push gate timber from 13.5 m³ to ~67 m³.]
+      years_spare_wood: 0.6
+      closes_valley: No. It stops carts and animals
+    pros:
+    - 62% of one year's spare wood
+    - Clear of every path, door and garden
+    - The street keeps its view of the river side
+    cons:
+    - It stops nobody on foot
+    - The gates are lighter than the game's
   B:
-    name: Option B · Game Gate Lines Stretched to Our Size
+    name: The game's three gate walls, at our size
     verdict: comparison
-    summary: Rebuilds the rough study's three roofed walkways along Skyrim's gate lines (206 m total; 405 m³). Collides
-      with approved S4 footprints and can still be walked round on every flank.
+    summary: The game's three roofed walls, 206 m in all. You can still walk round every one.
     metrics:
       length_m: 206.0
       timber_m3: 405
-      years_spare_wood: 8.8
-      closes_valley: No (walks grow only 217→288 m south, 353→393 m north)
-    pros: [Mirrors the literal horizontal proportions of Skyrim's three gate wing walls.]
-    cons: ['Takes 405 m³ of timber (~8.8 years of spare wood, starving roof upkeep).', 'Scrapes within 0.2 m of the
-        northeast garden, 1.0 m of NH-3''s woodpile, 2.3 m of NH-3 and 1.0 m of the log yard.', 'Even shut tight,
-        east adds 0 m to village walks; south adds only 71 m and north 40 m.']
+      years_spare_wood: 12.3
+      closes_valley: No. Walking round adds 88 m in the south and 31 m in the north
+    pros:
+    - The same outline as the game
+    cons:
+    - 405 m³ of wood, 12.3 years of all the village can spare
+    - They cross homes and wood racks on S4
   C:
-    name: Option C · Valley-Closing Ring Wall
+    name: A wall that really closes the valley
     verdict: comparison
-    summary: Closes every bare-ground gap around the 250 m ring (~1571 m round). With the river too high to wade it needs 84 m (scramble)
-      to 179 m (climb). When it can be waded that jumps to 201 m to 375 m (~24% of the ring).
+    summary: 'It fills every gap between the cliffs, the rocks and the river: 85 to 181 m when the river is high, 178 to 329 m when it can be waded.'
     metrics:
-      length_m: 84–179 m at high water / 201–375 m when waded
-      timber_m3: 54–244 m³ log (165–738 m³ roofed)
-      years_spare_wood: 1.2–5.3 yr (log) / 16.0 yr (roofed, waded)
-      closes_valley: Yes, for the tested slope tier — until snow, ladders or dragons arrive
-    pros: [Only option that actually blocks determined walkers and wolves across every gap on land and through the shallows.]
-    cons: [Scramble log wall takes 54 m³ at high water / 131 m³ when waded; climb takes 116 / 244 m³., Roofed climb wall across the
-        shallows takes 738 m³ (~16.0 years of spare wood)., Conflicts with Alvor's and Gerdur's dialogue describing a
-        defenseless village with no wall.]
+      length_m: 85 to 181 m at high water, 178 to 329 m when waded
+      timber_m3: 56 to 118 m³ of logs, or 116 to 214 when waded
+      years_spare_wood: 1.7 to 6.5
+      closes_valley: Yes, until someone brings a ladder or a dragon
+    pros:
+    - The only one that stops a person on foot
+    cons:
+    - Somebody has to stand on it, and everyone here already has a job
+    - It rots, and has to be built again within a generation
 protections:
-- asset: Kitchen gardens (~682 m² enclosed)
-  threat: Cow, horses, dogs (deer & hens may get over)
-  measure: 1.2 m woven wattle fences with latched gates
+- asset: Kitchen gardens
+  threat: The cow, horses and dogs
+  measure: Woven fences 1.2 m high, with gates
   item_id: S5-FN-garden-ne
-  left_open: Deer, hens, human climbers, frost & ~2,388 m² unplaced pool
-- asset: 1 cow & 3 chickens
-  threat: Wandering into crops or river; stray dogs
-  measure: 14×10 m night pen (FN-cow-paddock)
+  left_open: Deer can still jump in
+- asset: One cow and three hens
+  threat: Wandering off, wolves at night
+  measure: A night pen
   item_id: S5-FN-cow-paddock
-  left_open: Daytime grazing (open) & wolves 410 m out
-- asset: 2 village + 5 visiting horses
-  threat: Bolting into fork/gardens; slipping at bank
-  measure: 8×5 m corral + horse-bank west safety rail
+  left_open: They graze in the open by day
+- asset: Seven horses
+  threat: Bolting, or slipping at the water
+  measure: A holding pen and a rail on the ramp
   item_id: S5-FN-stable-corral
-  left_open: Winter ice on cobble ramp (use trough)
-- asset: Hay barn & 5 thatched roofs
-  threat: Forge sparks, embers, lantern fire
-  measure: Shingles on Alvor's, Mill & 6 new homes; hay 121.5 m away; stone kerb
+  left_open: Icy cobbles. In hard frost they use the trough
+- asset: Thatch and hay
+  threat: Sparks and a neighbour's fire
+  measure: A stone edge at the forge and clay on 8 buildings
   item_id: S5-FN-forge-firebreak
-  left_open: Inn (thatched) ↔ NH-4 (shingled, just under six metres between walls)
-- asset: Grain cribs & cool cellar
-  threat: Rats, skeevers, damp rot, single fire
-  measure: Stone staddle piers + split reserve crib + earth vault
+  left_open: A strong wind can still carry sparks
+- asset: Grain and cool food
+  threat: Rats, skeevers, damp and one bad fire
+  measure: Stone piers, two grain stores and a cellar
   item_id: S5-trouble-and-fire
-  left_open: Locks & pilfering inside the village
-- asset: Drinking water marker
-  threat: Horse dung, human waste, upstream logs
-  measure: Far arm kept clear; manure kerb + baffled privy screens; T5 rail
+  left_open: Locks, and who holds the key
+- asset: The bucket spot
+  threat: Dung, waste and floating logs
+  measure: Every drain is on the other arm. The dung heap has a kerb
   item_id: S5-FN-manure-screen
-  left_open: Winter ice crossings & upstream flood debris
-- asset: Stone bridge & mill walkways
-  threat: Overloaded carts, drift logs, spring ice
-  measure: North cart drop-bar stops carts up to 15% slope
+  left_open: What comes down in a flood
+- asset: The bridge
+  threat: Carts too heavy for it
+  measure: The north rail
   item_id: S5-BR-north-cart
-  left_open: Carts climbing 20% bank (1.6 m gap), foot traffic & ice jams
-- asset: 288 m² firewood stacks
-  threat: Hearth sparks, casual theft, wet ground
-  measure: Stone dunnage racks split across 12 homes + 72 m² bulk yard
+  left_open: People on foot, day and night
+- asset: Firewood
+  threat: Sparks, damp and light fingers
+  measure: A rack at each of the 10 homes and a shared yard
   item_id: S5-trouble-and-fire
-  left_open: Morning breeze drains northeast; warm afternoons blow up-valley (RW-REC-056)
+  left_open: The wind blows down the valley at night and up it on warm afternoons
 watch_and_fire:
   watch_posts:
   - where: South gate, on the road
-    sees_pct: 40
-    farthest_m: 171
-    note: Baseline view at the south gate arch.
+    sees_pct: 35
+    farthest_m: 127
+    note: What a person in the gateway sees.
   - where: South gate, on a deck
-    sees_pct: 43
-    farthest_m: 171
-    note: Raised deck gains almost nothing over standing on the road.
+    sees_pct: 39
+    farthest_m: 174
+    note: A deck adds very little.
   - where: Sleeping Giant Inn, outside
-    sees_pct: 38
-    farthest_m: 297
-    note: Best village-side view down the south road from ordinary ground.
+    sees_pct: 34
+    farthest_m: 266
+    note: The best view from ordinary ground.
   - where: North gate, on the road
-    sees_pct: 31
-    farthest_m: 323
-    note: Ground-level view down the south road from the north gate.
+    sees_pct: 36
+    farthest_m: 293
+    note: Over the lower ground.
   - where: North gate, on a deck
     sees_pct: 39
-    farthest_m: 333
-    note: South road view from the north gate deck (+8% and +10 m over the road).
+    farthest_m: 303
+    note: A little more, for a lot of wood.
   - where: Nearest game threats
     sees_pct: —
     farthest_m: Wolf ~410 m · Bandits ~450 m
     note: Soldiers muster 43–51 m outside the south gate in wartime.
-  fire_measures: ['Wood shingles on Alvor''s (with plaster above the hearth), the Sawmill and all six new homes (NH-1–NH-6).',
-    'Five known homes stay thatched (Sleeping Giant Inn, Riverwood Trader, Gerdur''s, Sven''s, Faendal''s); Inn ↔
-      NH-4 (just under six metres between walls) stays flagged — RW-HIST-091 favours separation without a numerical
-      rule for ordinary homes.', 0.4 m dry-laid fieldstone kerb (zero wood/kindling) marks Alvor's 11 m spark ring
-      beside a water cask and sand bucket post., 'Dry hay (51.7 m³) sits 121.5 m east of the Forge hearth; grain is
-      split across main pier granary, cool cellar and reserve crib.', Bucket routes from the river stay unobstructed;
-      T5 (92 daily passes / 46 round trips near 3.3 m clear) gets a proposed low guide rail and shoulder cut., 'Analogous
-      rural fire rules (RW-HIST-085) pair a ladder, boat hook and water bucket per farm with ad-hoc storm-night watches
-      — no permanent tower or watch assumed.']
+  fire_measures:
+  - Shingles on Alvor's, the sawmill and every new home. The five old homes keep the game's thatch.
+  - Clay and limewash on 8 buildings, on the walls that face a neighbour.
+  - A stone edge, a water cask and a sand bucket at the forge.
+  - Hay and charcoal stand far from the hearth, and the grain is split between two stores.
+  - Every path to the river is free for people running with buckets.
 changes_from_game:
-- what: Three gate structures
-  game: Short roofed wings, no doors, no ring wall
-  s5: Plain timber frames (13.5 m³ total; roofed alternative ~67 m³)
-  why: Avoids colliding with gardens & homes; honest open frames save ~53 m³.
-- what: South Gate position
-  game: Pin beside the mill log edge
-  s5: Shifted ~22 m south onto the real approach road
-  why: Clears log yard and woodland path; stays 43–51 m inside the soldier spot.
-- what: North cart control
-  game: Open bridge road, zero gate bar
-  s5: Added north cart drop-bar (0.8 m³)
-  why: Stops carts at 15% slope (river high or low) without building a wall.
-- what: Gardens & animal pens
-  game: 79 scattered wattle pieces; loose cow & chickens
-  s5: Continuous garden fences (2.8 m³), night pen (0.9 m³) & corral (0.5 m³)
-  why: Protects scarce food beds and holds stock overnight off drinking water.
-- what: Screens, rails & spark kerb
-  game: None placed
-  s5: Baffled L-screens, manure screen, bank/T5 rails (1.1 m³) + stone kerb (0 wood)
-  why: True side-entry privy privacy, safer banks and zero kindling at the forge.
-- what: Ring wall
+- what: Three gates
+  game: Long roofed walls with no doors
+  s5: Plain open frames, 13.5 m³
+  why: You can walk round the game's gates too. Ours save the wood.
+- what: South gate
+  game: Beside the logs at the mill
+  s5: Where the Helgen road meets the street
+  why: It clears the log yard, and arriving people see the street.
+- what: Carts
+  game: Nothing stops them
+  s5: A pivoting rail at each end of the village
+  why: Both cart roads have one narrow place.
+- what: Gardens and animals
+  game: 79 scattered pieces of fence, loose animals
+  s5: Whole fences round the gardens, a night pen and a horse pen
+  why: Food is scarce and horses get into it.
+- what: Screens, rails and the forge's stone edge
   game: None
-  s5: Still none — ring wall shown only for comparison
-  why: 84–375 m valley-closing wall takes 54–244 m³ log (or 165–738 m³ roofed) on 46 m³/yr spare wood before repairs (36.3 m³/yr left after yearly repairs).
-limits: ['Bare-ground wall lengths read about 5% short; pines, scree and deadfall carry the real flank edge.', 'Plain timber frames, fences and both cart bars take 20.4 m³ of 46 m³/yr spare wood before repairs.', 'The river can be waded in dry weeks and stays open all winter (RW-HIST-109, RW-REC-054).']
+  s5: Added
+  why: Privacy, wet stone and sparks.
+- what: A wall
+  game: None
+  s5: Still none
+  why: One that works costs about 3.6 years of spare wood, and guards.
+limits:
+- Wall lengths read about 5% short, because heights are 1.33 m apart on our map.
+- Spare wood is 33 m³ a year before repairs.
+- Trees, snow and people cutting through a fence aren't counted.
 unknowns:
-- title: 'Plain gate frames or short roofed walkways?'
+- title: Would you build a wall?
   item: S5-option-choice
   sure: likely
-  answer: Plain 7 m timber gate frames (~20 m³ total for Option A). Roofed walkways would burn another 53.5 m³ for just +3% south-road sight.
-  ask: Keep the roofed walkway drawing as the comparison that proved why Riverwood stays open?
-- title: Where does the village cow graze by day?
-  item: S5-FN-cow-paddock
-  sure: likely
-  answer: The 2.9 ha gentle meadow west and south of the plots, then the 140 m² wattle pen overnight so crops and clean water stay safe.
-  ask: Tether her beside the road, or drive her out to the meadow each morning?
+  answer: They don't. A real one costs 118 m³ of wood, everything they can spare for over three years, and needs people to stand on it.
+  ask: A dragon is loose and Riverwood has no wall. Would you spend three years of wood on one?
 - title: Can't people just wade the river?
   item: S5-open-winter-ice
   sure: likely
-  answer: In dry weeks, yes. Real rivers this wide are waist deep at normal water and knee deep in a dry spell. It stops carts and slows everyone else (RW-HIST-109).
-  ask: No wall, and a river you can wade — brave, or foolish?
-- title: Show wartime soldiers outside the south gate?
+  answer: In a dry spell, yes. In spring, no. It stops carts all year.
+  ask: No wall, and a river you can sometimes wade. Brave or foolish?
+- title: Where does the cow graze?
+  item: S5-FN-cow-paddock
+  sure: likely
+  answer: On the meadow by day and in a pen at night.
+  ask: One cow and wolves in the hills. Would you leave her out?
+- title: How do you show a war with nobody in the picture?
   item: S5-open-dragon-and-war
   sure: likely
-  answer: One cold campfire ring outside the south gate, and nothing more. No wood wall stops a dragon.
-  ask: Is a single cold campfire ring enough to hint at the war without putting people on screen?
-- title: Low woven hurdles or heavier split rails?
-  item: S5-open-village-edges
-  sure: likely
-  answer: 1.2 m woven hazel/willow hurdles around gardens and stock (+0.56 m³ total), plus clay-limewash plaster on the four radiant-heat walls.
-  ask: Keep humble woven wattle hurdles, or switch horse pens to split rails?
-- title: How dense should forest closure look?
+  answer: One cold campfire outside the south gate.
+  ask: Would one cold campfire be enough to make you nervous?
+- title: How thick should the trees stand?
   item: S5-open-trees-snow-climb
   sure: likely
-  answer: Pack dark conifers, boulders and scree tight along steep flanks so viewers immediately see why no wall stands there.
-  ask: Tight forest flank closure, or open grassy shoulders for clearer sightlines?
-ready_for_unreal: ['All five sheets drafted (S1–S4 approved; gate look decided as plain 7 m frames on 27 Dec 2026;
-    S5 checked, waiting for approval).', Layout B locked with 41 footprints (7 known + 6 shingled new homes + 16 stores/works/yards
-    + 12 home wood racks)., Option A draws 14 clear boundaries (about 20 m³ total with plain 7 m gate frames; roofed
-    walkways turned down at about 73 m³)., 'Open items carried forward: T5 widening cut, remaining ~2,390 m² gardens,
-    daytime cow grazing, safe fire spacing for homes (RW-HIST-091 gives no numerical rule), rockfall and wind.']
+  answer: Thick on the steep sides, so you can see at once why there's no wall there.
+  ask: Would you clear the trees to see who's coming, or keep them to hide in?
+ready_for_unreal:
+- 15 lines are drawn, 20.3 m³ of wood in all.
+- Every opening matches a path on S3.
+- Nothing crosses a building, a garden or a kept-clear strip.

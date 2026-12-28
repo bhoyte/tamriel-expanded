@@ -51,16 +51,18 @@ Then the forest is locked, the population test runs once, and we accept what it 
 
 - **Fire:** fires in 1989 and 2016 burnt about 70% of Lowman's workable ground. Most of it has trees again. Restoring the rest gives 253 ha, which we use.
 - **Trees:** ponderosa pine and Douglas-fir country. Nearly all the standing wood in Boise County is conifer, about 129 m³ a hectare.
-- **Growth:** about 3.4 m³ a hectare a year, against the 5.9 we had borrowed from managed Swedish forest. This is our estimate from [Idaho's forest survey](https://research.fs.usda.gov/download/treesearch/57460.pdf), because it prints no such figure for one county. Ponderosa forests across the state give 3.3 and Douglas-fir forests 3.9.
+- **Growth:** about **1.9 m³ a hectare a year** after deaths. [Idaho's forest survey](https://research.fs.usda.gov/download/treesearch/57460.pdf#page=82) prints it for this county. We first estimated 3.4 before deaths and took off 30%, which was too generous. Codex caught it ([review](../../reviews/riverwood_forest_check.md)).
 - **Sharing:** 59% of the working forest lies nearer to Riverwood's mill than to any other, so the village gets about 150 ha.
-- **The village's wood:** about **355 m³ a year**. It was 311 m³. There is more land than we thought, and it grows more slowly.
+- **The village's wood:** about **259 m³ a year**, with 10% kept back for waste. With only the ground that has trees today it would be 248. It was 311 m³ on borrowed Swedish growth, then 355 for a few hours on our own estimate.
+- **Dead trees:** some of the firewood would come from them. We count none, so the real village may be a little better off.
 
 ## What it does to the village
 
-- The range stays at **24 to 39 people**, and 44 still fails in a poor harvest.
-- Ordinary years get easier. Without sleds, 36 of the 41 trade mixes in that range pay their way. It was 23.
-- **Poor harvests are still not solved.** Every size needs extra logs brought in by winter sled, and then only 9 of the 41 mixes pass every bad-year test.
-- "29 to 34 is the sturdiest" is withdrawn. On this forest no size stands out.
+- **24 to 34 people** can pay their way in a normal year, but only by sledding extra logs in every winter from beyond the 2 km.
+- We draw **34**. That is the top of the range: about 115 logs by sled a year, out of the 150 two horses can bring. Codex worked out the same 115 separately.
+- **29 people would be safer.** At 34, cheap boards or dear grain would break the budget.
+- **A poor harvest beats every size.** The village needs help from outside, savings or fewer mouths.
+- The village grows from 14 to 34 people in about 14 years, one home at a time.
 
 ## Argue with us
 

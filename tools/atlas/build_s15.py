@@ -106,6 +106,7 @@ def build() -> None:
             "notice": [_clean_prose(n) for n in sh.get("notice", [])],
             "pins": NOTICE_PINS.get(sid, []),
             "pictures": pics_b64,
+            "phone": _jpg_b64(sh["phone"]["file"]) if sh.get("phone") else "",
             "seasons": list(pics_b64.keys()),
             "sees": sh.get("sees", {}),
             "upright": sh.get("upright", {}),
@@ -172,7 +173,7 @@ def build() -> None:
         "limits": [
             "Every shot is drawn flat from sheets S4–S14 — zero 3D tools yet.",
             "Smoke follows the valley breeze (northeast on still mornings, up-valley on warm afternoons).",
-            "A natural rock ledge and 1.6 m gap drive the wheel at 2.8 m/s (3.7 kW) about 359 days a year.",
+            "Two low weirs drive the wheel. We fitted the wheel to the river.",
         ],
     }
 
@@ -428,7 +429,7 @@ function renderSidebar(){
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${D.shots.length}</div><div class="k">Shots (${pairs} season pairs)</div></div>
     <div class="kpi"><div class="v" style="color:var(--green)">0</div><div class="k">3D tools used</div></div>
-    <div class="kpi"><div class="v" style="color:var(--cyan)">${ml.wheel?.kw ?? 3.7} kW</div><div class="k">Wheel &amp; ledge (${ml.wheel?.turns_days ?? 359} d/yr)</div></div>
+    <div class="kpi"><div class="v" style="color:var(--cyan)">${ml.wheel?.kw } kW</div><div class="k">Wheel power (turns ${ml.wheel?.turns_days } d/yr)</div></div>
     <div class="kpi"><div class="v" style="color:${D.problems.length ? 'var(--coral)' : 'var(--green)'}">${D.problems.length}</div><div class="k">Framing warning${D.problems.length===1?'':'s'}</div></div>`;
 
   document.getElementById('problemBox').innerHTML = D.problems.length
@@ -502,6 +503,10 @@ function renderStage(){
     </div>
     <div class="ov-grid" id="ovGrid"></div>`;
     const grid = document.getElementById('ovGrid');
+    const strip = document.createElement('div');
+    strip.style.cssText = 'grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px';
+    strip.innerHTML = D.shots.filter(s => s.phone).map(s => `<figure style="margin:0;flex:1 0 118px;max-width:190px;text-align:center"><img src="${s.phone}" alt="${h(s.name)}, filmed upright" style="width:100%;border-radius:6px;display:block"/><figcaption style="font-size:10.5px;color:var(--muted);margin-top:3px">${h(s.name)}</figcaption></figure>`).join('');
+    grid.appendChild(strip);
     D.shots.forEach(s => {
       const card = document.createElement('div');
       card.className = 'ov-card';
@@ -730,7 +735,7 @@ function renderBottom(){
   document.getElementById('btab-camera').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px">
       <div class="meta-box"><b>Framing rules</b><br/>Seen: &ge;${Math.round((nd.seen??0.5)*100)}% &middot; In frame: &ge;${Math.round((nd.in_frame??0.8)*100)}% &middot; Picture share: &ge;${nd.of_picture_pct??1}% &middot; 9:16 cut: &ge;${Math.round((nd.upright??0.6)*100)}%</div>
-      <div class="meta-box"><b>Wheel and ledge (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; River: <b>${ml.river?.mean_m3s ?? 24} m&sup3;/s</b> (${ml.river?.speed_m_s ?? 0.4} m/s) &middot; Ledge head: <b>+${ml.raise_m ?? 0.5} m</b> &middot; ${ml.gap?.wide_m ?? 1.6} m gap: <b>${ml.gap?.speed_m_s ?? 2.8} m/s</b> &middot; Power: <b>${ml.wheel?.kw ?? 3.7} kW</b> (needs ${ml.wheel?.needs_kw ?? 2.24} kW) &middot; Turns <b>${ml.wheel?.turns_days ?? 359} days a year</b>.</div>
+      <div class="meta-box"><b>Wheel and weirs (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; River: <b>${ml.river?.mean_m3s ?? 24} m&sup3;/s</b> (${ml.river?.speed_m_s ?? 0.4} m/s) &middot; Weirs hold it back <b>${ml.raise_m} m</b> &middot; At the wheel: <b>${ml.wheel?.speed_m_s} m/s</b> &middot; Power: <b>${ml.wheel?.kw } kW</b> (needs ${ml.wheel?.needs_kw ?? 2.24} kW) &middot; Turns <b>${ml.wheel?.turns_days } days a year</b>.</div>
       <div class="meta-box"><b>Stone bridge (S06)</b><br/>Crown deck: <b>${(D.bridge_spec||{}).crown_m ?? 6.7} m</b> above usual water &middot; Three arches: 15.5 / 18 / 15.5 m (84 m long — pan or crop main arch for 9:16).</div>
     </div>
     <table>

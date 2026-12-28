@@ -41,7 +41,7 @@ def build() -> None:
             "title": s11_yaml["title"],
             "status": s11_yaml["status"],
             "note": s11_yaml["note"],
-            "question": "What holds these 44 people together — belief, death, feasts, songs, carvings and quarrels — and where does each sit?",
+            "question": "What holds this village together — belief, death, feasts, songs, carvings and quarrels — and where does each sit?",
         },
         "window": base["window"],
         "rasters": {"hillshade": base["rasters"]["hillshade"]},

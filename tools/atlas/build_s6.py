@@ -21,7 +21,7 @@ import numpy as np
 import yaml
 from PIL import Image
 
-from common import (  # noqa: E402
+from common import (card_answers,   # noqa: E402
     ATLAS_DIR,
     DATA_DIR,
     SHEETS_DIR,
@@ -105,7 +105,6 @@ def build() -> None:
     inn = lvl_by_id["Sleeping Giant Inn"]
     nh2 = lvl_by_id["NH-2"]
     nh3 = lvl_by_id["NH-3"]
-    nh6 = lvl_by_id["NH-6"]
     gerdur = lvl_by_id["Gerdur's house"]
     gran = lvl_by_id["ST-granary"]
     cellar = lvl_by_id["ST-cellar"]
@@ -114,64 +113,31 @@ def build() -> None:
         {
             "q": s6_meta["must_answer"][0],
             "status": "design",
-            "answer": (
-                f"Twelve occupied buildings sit on fieldstone bases (0.20 m dry sill to {inn['base_most_m']:.2f} m tallest at the Inn, "
-                f"1 to {inn['steps']} steps; {tot['stone_m3']:.1f} m³ stone). Eight work/store structures stand raised on piers or posts "
-                f"(ST-granary 0.60–{gran['base_most_m']:.2f} m, {gran['steps']} steps). Only ST-cellar digs below grade (floor {cellar['floor_m']:.2f} m, "
-                f"0.40 m down, 2 steps)."
-            ),
             "items": ["S6-Sleeping-Giant-Inn", "S6-raised-stores", "S6-ST-cellar"],
         },
         {
             "q": s6_meta["must_answer"][1],
             "status": "design",
-            "answer": (
-                f"Every stone-base building gets a 1.5 m level shelf cut uphill behind its back wall (targeting 0.60 m across footprints). "
-                f"Eight shelves exceed 0.60 m locally, peaking at {nh6['deepest_cut_m']:.2f} m behind NH-6 ({nh6['cut_m3']:.1f} m³) and "
-                f"0.81 m behind the Trader. NH-3 is the sole building cut hitting mapped rock ({nh3['rock_in_cut_m2']} m²)."
-            ),
-            "items": ["S6-NH-6", "S6-NH-3", "S6-Riverwood-Trader"],
+            "items": ["S6-NH-2", "S6-NH-3", "S6-Riverwood-Trader"],
         },
         {
             "q": s6_meta["must_answer"][2],
             "status": "calculated",
-            "answer": (
-                f"Remove all three rough-study cart roads (south, street, east — digital edits, not village labour) and restore the existing "
-                f"walking surface over road pieces ({st['raised_m2']:,} m², up to {st['most_m']:.2f} m dips; {st['fill_m3']:,} m³ equivalent). "
-                f"Keep the two bridge ramps ({br['cut_m3']:.1f} m³ cut / {br['fill_m3']:.1f} m³ fill), which S3–S5 rely on."
-            ),
             "items": ["S6-street-and-undo"],
         },
         {
             "q": s6_meta["must_answer"][3],
             "status": "design",
-            "answer": (
-                f"T5 gets an even {t5['tread_m']:.1f} m tread cut through the knob ({t5['cut_m3']:.1f} m³, {t5['deepest_cut_m']:.1f} m deep; "
-                f"before stays S3's 3.3 m obstacle gap). YD-horse-bank takes a {hr['slope_pct']}% (6 to 1) cobble ramp along the bank ({hr['wide_m']} m × {hr['length_m']:.1f} m, inside the yard). "
-                f"Logs move to the 13 m rock-free bank (~12 m centre to centre from West channel). YD-pack-apron grades to 3%."
-            ),
             "items": ["S6-path-t5", "S6-horse-ramp", "S6-log-roll", "S6-graded-pads"],
         },
         {
             "q": s6_meta["must_answer"][4],
             "status": "design",
-            "answer": (
-                f"About 30 ha of hillside water drains through Riverwood. Two proposed stone-lined channel systems — North ({north_len} m, {north_dig} m³) "
-                f"and West ({west_len} m, {west_dig} m³) — cut runoff past NH-2 from {nh2['rain_before_channel_m2']:,} to {nh2['rain_past_m2']:,} m² "
-                f"and Gerdur's from {gerdur['rain_before_channel_m2']:,} to {gerdur['rain_past_m2']:,} m². They carry 25 mm/h cleanly; at 50 mm/h North and West overflow (West: 320.3 vs 307.8 L/s; Stables is at its limit). "
-                f"A horseshoe catch ditch behind the south privies sends clean rain both ways around them, and an uphill ditch protects Gerdur's."
-            ),
             "items": ["S6-north-channel", "S6-west-channel", "S6-dirty-water", "S6-hollows-and-outlets"],
         },
         {
             "q": s6_meta["must_answer"][5],
             "status": "open",
-            "answer": (
-                f"Buildings, pads, T5 and the horse ramp total {tot['cut_m3']:.1f} m³ cut / {tot['fill_m3']:.1f} m³ fill (~{tot['person_days']} digging days "
-                f"at {dig_rate} m³/day) plus {tot['stone_m3']:.1f} m³ of base stone. Proposed channels add {tot['channels_m3']} m³ (~{tot['channels_person_days']} days), "
-                f"and {len(hollows_out)} optional hollow outlets add {hollows_dig} m³ (~{round(hollows_dig / dig_rate)} days). "
-                "Channel stone lining, masonry labour, crossings, privy pits, garden soil and bedrock depth remain unpriced and open."
-            ),
             "items": ["S6-open-ground-and-climate"],
         },
     ]
@@ -229,7 +195,7 @@ def build() -> None:
         "levels": g["levels"],
         "items": s6_yaml["items"],
         "asks_of_S7": s6_yaml["asks_of_S7"],
-        "questions": q_list,
+        "questions": card_answers(q_list, s6_yaml["items"]),
         "claims": used_claims,
         "totals": g["totals"],
         "dig_m3_day": dig_rate,
@@ -238,17 +204,17 @@ def build() -> None:
         "undone": g["undone"],
         "horse_ramp": g["horse_ramp"],
         "path_t5": g["path_t5"],
+        "eased": g["eased"],
         "log_roll": g["log_roll"],
         "river": g.get("river"),
         "mill": (lambda mp: {
-            "ledges": mp.get("ledges", []),
+            "weirs": mp.get("weirs", []),
             "raise_m": mp.get("raise_m", 0.5),
-            "crest_m": mp.get("crest_m", 0.2),
             "river": mp.get("river", {}),
-            "gap": mp.get("gap", {}),
             "wheel": mp.get("wheel", {}),
             "bank": mp.get("bank", {}),
-            "ledge_days": mp.get("ledge_days", 6),
+            "weir_days": mp.get("weir_days", 6),
+            "arm_takes_m3s": mp.get("arm_takes_m3s", []),
         } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
         "pads": g["pads"],
         "ways": g["ways"],
@@ -269,7 +235,7 @@ def build() -> None:
         "limits": [
             "Sections sit on a 0.5 m grid interpolated from a 4.2 m survey.",
             "Bench soil runs 0.5–1.0 m over gravel; stone comes from the river and slope foot.",
-            "All five channels pass 25 mm/h; at 50 mm/h North and West overflow (Stables at its limit).",
+            f"All five channels carry 25 mm of rain an hour. At 50 mm these spill over: {', '.join(d['name'] for d in g['rain']['drains'] if d['full_litres_s'] < d['litres_s_at_50_mm_h'])}.",
         ],
     }
 
@@ -412,7 +378,7 @@ __SHARED_CSS__
       <div class="btabs">
         <div class="grp">
           <button class="btab active" data-btab="questions">1 &middot; 6 Questions</button>
-          <button class="btab" data-btab="levels">2 &middot; 41 Levels</button>
+          <button class="btab" data-btab="levels">2 &middot; Levels</button>
           <button class="btab" data-btab="sections">3 &middot; Sections</button>
           <button class="btab" data-btab="rain">4 &middot; Rain &amp; Channels</button>
           <button class="btab" data-btab="earthwork">5 &middot; Earthwork &amp; Undone</button>
@@ -513,7 +479,7 @@ function focusCoords(wx, wy, spanM = 115) {
 
 const LAYERS = [
   { id: 'cutfill', label: 'Cut / fill heat overlay', sw: '#c04eda', on: true },
-  { id: 'shapes', label: '41 S4 shapes (by foundation)', sw: '#e8c468', on: true },
+  { id: 'shapes', label: `${D.levels.length} S4 shapes (by foundation)`, sw: '#e8c468', on: true },
   { id: 'channels', label: 'Proposed channels (5 reaches)', sw: '#38bdf8', on: true },
   { id: 'streams', label: 'Overland rain runoff', sw: '#60a5fa', on: true },
   { id: 'dirty', label: 'Dirty-water traces & privy ditch', sw: '#fb7185', on: true },
@@ -538,10 +504,10 @@ function renderLayerControls() {
 
   const t = D.totals;
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi"><div class="v">${fmtN(t.cut_m3, 1)} m³</div><div class="k">Building/pad cut (${t.person_days} d)</div></div>
-    <div class="kpi"><div class="v">${fmtN(t.stone_m3, 1)} m³</div><div class="k">Fieldstone bases (12 homes)</div></div>
+    <div class="kpi"><div class="v">${fmtN(t.cut_m3, 1)} m³</div><div class="k">Cut for floors, yards and road (${t.person_days} d)</div></div>
+    <div class="kpi"><div class="v">${fmtN(t.stone_m3, 1)} m³</div><div class="k">Fieldstone bases</div></div>
     <div class="kpi"><div class="v" style="color:var(--cyan)">${fmtN(t.channels_m3)} m³</div><div class="k">Proposed channels (${t.channels_person_days} d)</div></div>
-    <div class="kpi"><div class="v">${fmtN(Math.max(...D.levels.filter(r => r.kind === 'stone base').map(r => r.base_most_m || 0)), 2)} m</div><div class="k">Tallest base (Inn, 7 steps)</div></div>`;
+    <div class="kpi"><div class="v">${fmtN(Math.max(...D.levels.filter(r => r.kind === 'stone base').map(r => r.base_most_m || 0)), 2)} m</div><div class="k">Tallest base (${(r => `${r.id.split(' ')[0].replace(/'s$/, '')}, ${r.steps} steps`)(D.levels.filter(r => r.kind === 'stone base').reduce((a, b) => (b.base_most_m || 0) > (a.base_most_m || 0) ? b : a))})</div></div>`;
 
   document.getElementById('limitsList').innerHTML = D.limits.map(x => `<li>${h(x)}</li>`).join('');
 }
@@ -699,10 +665,10 @@ function renderDirty() {
     el('title', {}, dp).textContent = 'Proposed horseshoe catch ditch behind south privies (falls both ways ~8.2 → 6.4 m)';
     dp.onclick = () => selectItem('S6-dirty-water', false, true);
   });
-  // Small uphill catch ditch behind Gerdur's house (carries 9,941 m² in 25 mm/h storm)
+  // Small uphill catch ditch behind Gerdur's house
   const gerdurDitch = [[757.5, -1562.0], [769.5, -1574.0], [784.0, -1560.0]];
   const gd = el('polyline', { points: ptsStr(gerdurDitch), fill: 'none', stroke: '#a3e635', 'stroke-width': 1.15, 'stroke-dasharray': '1.6,1.1' }, g);
-  el('title', {}, gd).textContent = "Proposed uphill catch ditch behind Gerdur's (9,941 m² — handles 25 mm/h, not 50)";
+  el('title', {}, gd).textContent = "Proposed uphill catch ditch behind Gerdur's";
   gd.onclick = () => selectItem('S6-Gerdurs-house', false, true);
 }
 
@@ -726,8 +692,8 @@ function renderWorks() {
   el('title', {}, hrHit).textContent = `Horse ramp: ${hr.slope_pct}% (6 to 1), ${hr.wide_m}×${hr.length_m} m along bank`;
   hrHit.onclick = () => selectItem('S6-horse-ramp', false, true);
 
-  // Natural rock ledges, 1.6 m timber gap, raised upstream water & moved bank
-  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
+  // Weirs, the raised water above them and the moved bank
+  if (D.mill && D.mill.weirs && D.mill.weirs.length) {
     const ml = D.mill;
     if (D.river && D.river.above_m) {
       const [ax, ay] = toSvg(D.river.above_m[0], D.river.above_m[1]);
@@ -735,18 +701,18 @@ function renderWorks() {
       const at = el('text', { x: ax, y: ay, 'text-anchor': 'middle', fill: '#a5f3fc', 'font-size': 2.8, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.8, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
       at.textContent = `+${ml.raise_m} m pool`;
     }
-    ml.ledges.forEach(lg => {
+    ml.weirs.forEach(lg => {
       const lPts = ptsStr(lg.line_m);
       const lp = el('polyline', { points: lPts, fill: 'none', stroke: '#9aa4ad', 'stroke-width': 4.0, 'stroke-linecap': 'round' }, g);
       el('polyline', { points: lPts, fill: 'none', stroke: '#e6f7ff', 'stroke-width': 1.2, 'stroke-dasharray': '2.2,2.2' }, g);
-      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds river back ${ml.raise_m} m`;
+      el('title', {}, lp).textContent = `Weir (${lg.arm} arm, ${lg.long_m} m): holds river back ${ml.raise_m} m`;
     });
     if (ml.wheel && ml.wheel.at_m) {
       const [wx, wy] = toSvg(ml.wheel.at_m[0], ml.wheel.at_m[1]);
       const gw = el('circle', { cx: wx, cy: wy, r: 2.5, fill: '#5cc8d7', stroke: '#0b1116', 'stroke-width': 0.9 }, g);
-      el('title', {}, gw).textContent = `Wheel & ${ml.gap.wide_m} m gap: ${ml.gap.speed_m_s} m/s, ${ml.wheel.kw} kW (needs ${ml.wheel.needs_kw} kW), ${ml.wheel.turns_days} d/yr`;
+      el('title', {}, gw).textContent = `Wheel: ${ml.wheel.speed_m_s} m/s, ${ml.wheel.kw} kW (needs ${ml.wheel.needs_kw} kW), ${ml.wheel.turns_days} d/yr`;
       const wl = el('text', { x: wx + 3.5, y: wy + 6, 'text-anchor': 'start', fill: '#a5f3fc', 'font-size': 3.0, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
-      wl.textContent = `Rock ledge · ${ml.gap.wide_m} m gap`;
+      wl.textContent = `Mill wheel and weir`;
     }
   }
 }
@@ -798,7 +764,7 @@ function updateHud() {
   const nh2 = D.levels.find(r => r.id === 'NH-2');
   const rainTxt = curRain === 'before'
     ? `<b style="color:#f5b08a">Before Channels:</b> ~30 ha hillside runoff sweeps across NH-2 (${fmtN(nh2.rain_before_channel_m2)} m²), Gerdur’s &amp; the pack apron.`
-    : `<b>After Channels:</b> 5 proposed reaches divert runoff; NH-2 drops to <b>${fmtN(nh2.rain_past_m2)} m²</b>. (North &amp; West overflow at 50 mm/h.)`;
+    : `<b>After Channels:</b> 5 proposed reaches divert runoff; NH-2 drops to <b>${fmtN(nh2.rain_past_m2)} m²</b>. (${D.rain.drains.filter(d => d.full_litres_s < d.litres_s_at_50_mm_h).map(d => d.name).join(', ')} spill at 50 mm/h.)`;
   document.getElementById('hudStatus').innerHTML = `${rainTxt} &middot; Building cut <b>${fmtN(t.cut_m3, 1)} m³</b> + channels <b>${fmtN(t.channels_m3)} m³</b>`;
 }
 
@@ -894,11 +860,11 @@ function renderLevelsTab() {
   });
   wrap.innerHTML = `
     <div class="tbl-filter" id="lvlFilt">
-      <button class="fbtn ${curLvlFilter === 'all' ? 'active' : ''}" data-lf="all">All (41)</button>
-      <button class="fbtn ${curLvlFilter === 'stone_base' ? 'active' : ''}" data-lf="stone_base">Stone base (12)</button>
-      <button class="fbtn ${curLvlFilter === 'raised' ? 'active' : ''}" data-lf="raised">Raised (8)</button>
-      <button class="fbtn ${curLvlFilter === 'other' ? 'active' : ''}" data-lf="other">Sunk / Pad / Ramp (4)</button>
-      <button class="fbtn ${curLvlFilter === 'natural' ? 'active' : ''}" data-lf="natural">Natural yards (17)</button>
+      <button class="fbtn ${curLvlFilter === 'all' ? 'active' : ''}" data-lf="all">All (${D.levels.length})</button>
+      <button class="fbtn ${curLvlFilter === 'stone_base' ? 'active' : ''}" data-lf="stone_base">Stone base (${D.levels.filter(r => r.kind === 'stone base').length})</button>
+      <button class="fbtn ${curLvlFilter === 'raised' ? 'active' : ''}" data-lf="raised">Raised (${D.levels.filter(r => r.kind === 'raised').length})</button>
+      <button class="fbtn ${curLvlFilter === 'other' ? 'active' : ''}" data-lf="other">Sunk / Pad / Ramp (${D.levels.filter(r => ['sunk', 'pad', 'ramp'].includes(r.kind)).length})</button>
+      <button class="fbtn ${curLvlFilter === 'natural' ? 'active' : ''}" data-lf="natural">Natural yards (${D.levels.filter(r => r.kind === 'ground as it is').length})</button>
     </div>
     <table><thead><tr>
       <th>Shape</th><th>Treatment</th><th class="num">Ground (m)</th><th class="num">Fall</th><th class="num">Floor</th>
@@ -997,7 +963,7 @@ function renderSectionsTab() {
     </div>
     <div class="sec-card">
       <h4><span>YD-horse-bank Cobble Ramp</span><span class="k-chip k-rm">${hr.slope_pct}% · ${hr.length_m} m</span></h4>
-      <div class="sc-note">${hr.wide_m} m wide · ${hr.cut_m3} cut / ${hr.fill_m3} fill m³ · 6 to 1 follows livestock advice (15% also fits at ~57 m³, over 45 m³ limit)</div>
+      <div class="sc-note">${hr.wide_m} m wide · ${hr.cut_m3} cut / ${hr.fill_m3} fill m³ · 6 to 1 follows livestock advice (a gentler 15% fits too, but needs more digging than the 45 m³ we allow)</div>
       ${profileSvg(hr.section.along_m, [
         { label: 'Before', vals: hr.section.before_m, col: '#f97316', dash: '3,2' },
         { label: 'After ramp', vals: hr.section.after_m, col: '#34d399', w: 2.2 },
@@ -1031,9 +997,7 @@ function renderRainTab() {
     </tr></thead><tbody>${r.drains.map(d => {
       const ok50 = d.full_litres_s >= d.litres_s_at_50_mm_h;
       const spare50 = d.full_litres_s - d.litres_s_at_50_mm_h;
-      const statusHtml = d.name === 'Stables channel'
-        ? '<span class="k-chip k-warn">At capacity at 50</span>'
-        : (!ok50
+      const statusHtml = (!ok50
           ? '<span class="k-chip k-warn">Pass 25 · Over 50</span>'
           : (spare50 < 10
             ? '<span class="k-chip k-sb">Pass 25 · Tight at 50</span>'
@@ -1077,18 +1041,19 @@ function renderEarthworkTab() {
     <div>
       <div class="sect-title" style="margin-bottom:3px">Village Earth &amp; Stone Work (Trial Rate: ${D.dig_m3_day} m³/day)</div>
       <table><thead><tr><th>Scope</th><th class="num">Cut m³</th><th class="num">Fill m³</th><th class="num">Stone m³</th><th class="num">Dig Days</th></tr></thead><tbody>
-        <tr><td><b>12 homes, pads, cellar, T5 &amp; horse ramp</b></td><td class="num">${t.cut_m3.toFixed(1)}</td><td class="num">${t.fill_m3.toFixed(1)}</td><td class="num">${t.stone_m3.toFixed(1)}</td><td class="num"><b>${t.person_days}</b></td></tr>
+        <tr><td><b>Homes, pads, cellar, T5 &amp; horse ramp</b></td><td class="num">${t.cut_m3.toFixed(1)}</td><td class="num">${t.fill_m3.toFixed(1)}</td><td class="num">${t.stone_m3.toFixed(1)}</td><td class="num"><b>${t.person_days}</b></td></tr>
         <tr><td>Proposed channels (5 reaches, chosen widths)</td><td class="num">${t.channels_m3}</td><td class="num">—</td><td class="num">not priced</td><td class="num"><b>${t.channels_person_days}</b></td></tr>
         <tr><td><i>Subtotal (buildings + proposed channels)</i></td><td class="num"><i>${(t.cut_m3 + t.channels_m3).toFixed(1)}</i></td><td class="num"><i>${t.fill_m3.toFixed(1)}</i></td><td class="num"><i>${t.stone_m3.toFixed(1)}+</i></td><td class="num"><i>${t.person_days + t.channels_person_days}</i></td></tr>
         <tr><td>Optional hollow relief cuts (${hOut.length} trenches, separate)</td><td class="num">${hDig}</td><td class="num">—</td><td class="num">—</td><td class="num">${hDays}</td></tr>
       </tbody></table>
       <div style="font-size:9px;color:var(--muted);margin-top:5px;line-height:1.35"><b>Not included:</b> ${h(t.without)}. The Helgen cart road is older than the village, so its digging is not counted as Riverwood&rsquo;s. NH-3 overlaps 6 m² of mapped rock.</div>
-      ${D.mill ? `<div class="sec-card" style="margin-top:8px;border-left:3px solid var(--cyan)"><h4><span>Mill Ledge, Gap &amp; Moved Bank</span><span class="k-chip k-ok">${D.mill.wheel.kw} kW vs ${D.mill.wheel.needs_kw} kW</span></h4><div class="sc-note" style="font-size:10px;color:#dbe8f5">A natural rock ledge across both arms holds the river back <b>${D.mill.raise_m} m</b>. A <b>${D.mill.gap.wide_m} m timber gap</b> (${D.mill.gap.timber_m3} m&sup3;) sends ${D.mill.gap.share_pct}% of the river past the wheel at <b>${D.mill.gap.speed_m_s} m/s</b> — turning <b>${D.mill.wheel.turns_days} days a year</b> (${D.mill.ledge_days} d ledge work). Moved bank: <b>${D.mill.bank.moves_m} m</b> (${D.mill.bank.new_water_m2} m&sup2; new water, ${D.mill.bank.lowered_m3} m&sup3; lowered). The Sawmill&rsquo;s lowered river corner stands on a tall coursed-stone river pier (5.75 m), matching the game&rsquo;s mill.</div></div>` : ''}
+      ${D.mill ? `<div class="sec-card" style="margin-top:8px;border-left:3px solid var(--cyan)"><h4><span>Mill Weirs &amp; Moved Bank</span><span class="k-chip k-ok">${D.mill.wheel.kw} kW vs ${D.mill.wheel.needs_kw} kW</span></h4><div class="sc-note" style="font-size:10px;color:#dbe8f5">Two low weirs of timber boxes filled with river stone hold the river back <b>${D.mill.raise_m} m</b> and leave gaps for fish and logs. The mill arm carries about ${D.mill.arm_takes_m3s[1]} m&sup3; a second past the wheel at <b>${D.mill.wheel.speed_m_s} m/s</b>, so it turns <b>${D.mill.wheel.turns_days} days a year</b>. Looking after the weirs takes ${D.mill.weir_days} days a year. Moved bank: <b>${D.mill.bank.moves_m} m</b> (${D.mill.bank.new_water_m2} m&sup2; new water, ${D.mill.bank.lowered_m3} m&sup3; lowered). The Sawmill&rsquo;s lowered river corner stands on a tall coursed-stone river pier (5.75 m), matching the game&rsquo;s mill.</div></div>` : ''}
     </div>
     <div>
       <div class="sect-title" style="margin-bottom:3px">Existing Ground &amp; Undone Rough Study (0 Village Days)</div>
       <table><thead><tr><th>Item</th><th class="num">Cut m³</th><th class="num">Fill m³</th><th class="num">Max Depth</th><th>Status</th></tr></thead><tbody>
         <tr><td>Road-piece surface recovery (${fmtN(st.raised_m2)} m²)</td><td class="num">—</td><td class="num">${fmtN(st.fill_m3)}</td><td class="num">${st.most_m.toFixed(2)} m</td><td><span class="k-chip k-nat">Always there</span></td></tr>
+        ${D.eased.map(e => `<tr><td>Smooth the ${h(e.strip === "KC-2" ? "bridge road" : e.strip)} (${e.length_m} m at ${e.at_m.join(", ")})</td><td class="num">${e.cut_m3.toFixed(1)}</td><td class="num">${e.fill_m3.toFixed(1)}</td><td class="num">${Math.max(e.deepest_cut_m, e.highest_fill_m).toFixed(2)} m</td></tr>`).join("")}
         ${D.undone.map(u => `<tr><td>Undo rough-study ${h(u.name)} road (${u.length_m} m)</td><td class="num">${u.cut_m3.toFixed(1)}</td><td class="num">${u.fill_m3.toFixed(1)}</td><td class="num">${Math.max(u.deepest_cut_m, u.highest_fill_m).toFixed(2)} m</td><td><span class="k-chip k-pd">Undone</span></td></tr>`).join('')}
         <tr><td>Bridge ramps (village &amp; far side)</td><td class="num">${br.cut_m3.toFixed(1)}</td><td class="num">${br.fill_m3.toFixed(1)}</td><td class="num">${Math.max(br.deepest_cut_m, br.highest_fill_m).toFixed(2)} m</td><td><span class="k-chip k-ok">Kept</span></td></tr>
       </tbody></table>

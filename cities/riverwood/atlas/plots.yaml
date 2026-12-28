@@ -1,5 +1,5 @@
 # Settings for engine/plots.py, the data behind sheet S4. All sizes are trials unless a source is named.
-new_homes: 6                         # The user chose 12 homes in all, 23 December 2026
+new_homes: 4                         # Ten homes and 34 people (options.json, 28 December 2026)
 box_m: [540, 850, -1625, -1230]      # Where to look for sites: west, east, south, north
 house_m: [12.6, 9.3]                 # Sven's walls, the common small house (language.md)
 long_house_m: [18.7, 9.2]            # Alvor's walls. Can the same site take a longer house?
@@ -7,14 +7,14 @@ yard_m: [25, 20]                     # Ground looked at around the house. About 
 yard_pct: 15                         # Yard ground this gentle or gentler counts as useful
 yard_least: 0.5                      # At least half the yard must be useful ground
 fall_m: 1.5                          # Most the ground may drop under a house. The stone storey takes it up
-stay_dry_m: 4                        # The site must stay dry at this river rise
+stay_dry_m: 3                        # The site must stay dry at this river rise. Our worst flood stands 1.8 m up below the weirs and 2.6 m above them
 building_gap_m: 4                    # The game's houses stand 4 to 7 m apart (RW-GAME-018)
 rock_gap_m: 1
 yard_steep_pct: 20                   # A working yard may have at most this share of ground steeper than this
 yard_steep_share: 0.2
-yards_cut_level: [YD-horse-bank]     # The river bank here is steep and gets cut into a ramp
+yards_cut_level: [YD-horse-bank, FW-Sven]     # The river bank here is steep and gets cut into a ramp
 hearth: {name: Forge hearth, goes_with: "Alvor's house and forge", clear_m: 11}   # S2-forge-clear
-strip_half_m: {KC-1: 4, KC-2: 4, KC-3: 2, KC-4: 2, KC-5: 4, KC-6: 1.5}   # Half of the least width S3 asks for
+strip_half_m: {KC-1: 4, KC-2: 4, KC-3: 2, KC-4: 2, KC-5: 4, KC-6: 1.5, KC-7: 1.5}   # Half of the least width S3 asks for
 site_apart_m: 20                     # Middle to middle, one plot width
 most_sites: 30
 street: KC-1                         # The strip that is the village street

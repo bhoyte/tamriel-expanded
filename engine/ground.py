@@ -62,7 +62,13 @@ class Grid:
         t = np.r_[0, np.cumsum(gap)]
         s = np.linspace(0, t[-1], max(2, int(t[-1] / 0.25)))
         p = np.column_stack([np.interp(s, t, p[:, k]) for k in (0, 1)])
-        return cKDTree(p).query(self.flat, distance_upper_bound=reach)[0].reshape(self.z.shape)
+        out = np.full(self.z.shape, np.inf)
+        i = slice(*np.searchsorted(-self.y, [-p[:, 1].max() - reach, -p[:, 1].min() + reach]) + [0, 1])
+        j = slice(*np.searchsorted(self.x, [p[:, 0].min() - reach, p[:, 0].max() + reach]) + [0, 1])
+        near = self.xy[i, j]
+        if near.size:
+            out[i, j] = cKDTree(p).query(near.reshape(-1, 2), distance_upper_bound=reach)[0].reshape(near.shape[:2])
+        return out
 
     def at(self, p):
         i, j = round((self.north - p[1]) / self.step), round((p[0] - self.west) / self.step)

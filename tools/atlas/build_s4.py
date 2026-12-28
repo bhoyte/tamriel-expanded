@@ -29,7 +29,7 @@ from matplotlib.path import Path as Shape
 from PIL import Image
 from scipy.spatial import cKDTree
 
-from common import (  # noqa: E402
+from common import (card_answers,   # noqa: E402
     ATLAS_DIR,
     DATA_DIR,
     ROOT,
@@ -367,23 +367,11 @@ def build() -> None:
     )
     home_yards = make_home_yards(b_enriched, infill_raw["ways"], s3_yaml["keep_clear"])
 
-    # Only Option B is walked by engine.infill; say what the checker finds in the other two.
-    plot_cfg = yaml.safe_load((ROOT / "cities/riverwood/atlas/plots.yaml").read_text(encoding="utf-8"))
-    empty = (np.zeros((1, 1)), 0, 0, 1)
-    marks = {m["name"]: m for m in base["land"]["landmarks"]}
-    on_strips = {}
-    for k in ("A", "C"):
-        rows = s4_yaml["options"][k]["buildings"]
-        with np.errstate(all="ignore"), warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            found = plots.drawn_wrong(rows, [{"shows": b["id"]} for b in rows], plot_cfg, s3_yaml["keep_clear"], marks, empty, empty)
-        on_strips[k] = sorted({f.split(":")[0] for f in found if "keep-clear strip" in f})
-
     sections = [
         sample_street_section(
             "A–A",
-            "Main Street Longitudinal (Sven's → Trader → NH-2 → Inn → NH-4)",
-            "Follows the northeast street spine. NH-2 fills the Trader–Inn gap; NH-1 sits behind Sven's (~21.5 m off the Sven–Trader line), so the southern street gap stays open.",
+            "Along the street, from Sven's to the Inn",
+            "The street from the south gate end to the Inn. NH-2 closes the gap between the Trader and the Inn.",
             (670.0, -1538.0),
             (818.0, -1442.0),
             22.0,
@@ -452,77 +440,36 @@ def build() -> None:
         {
             "q": s4_meta["must_answer"][0],
             "status": "design",
-            "answer": (
-                "Option B places six village-side homes (NH-1–NH-6, dry past +4 m): "
-                "NH-1 behind Sven's (H8, 45 dark d), NH-2 Trader–Inn gap (H5, 23 d), NH-3 Gardens (H27, 0 d), "
-                "NH-4 Stabling (H26, 0 d, 11.1 m wall gap from Inn / 5.8 m plot gap), NH-5 Woodland east (H15, 53 d, 0.2 m fall) and "
-                "NH-6 Woodland back (H28, 69 d open / 75 d with buildings). Island H1–H4 stay clear of the bucket spot."
-            ),
-            "items": ["S4-NH-1", "S4-NH-2", "S4-NH-3", "S4-NH-4", "S4-NH-5", "S4-NH-6"],
+            "items": ["S4-NH-1", "S4-NH-2", "S4-NH-3", "S4-NH-4"],
         },
         {
             "q": s4_meta["must_answer"][1],
             "status": "design",
-            "answer": (
-                "Option B, chosen by the user, keeps all 7 game buildings pinned. NH-2 fills the Trader–Inn gap; "
-                "NH-1 sits behind Sven's (~21.5 m off the Sven–Trader line, 33.6 m from Trader), leaving the southern gap open. "
-                "Option A only moves Sven's 1.0 m and Trader 2.0 m before hitting S3 strips. User chooses A, B or C."
-            ),
             "items": ["S4-gap-choice", "S4-open-plot-evidence"],
         },
         {
             "q": s4_meta["must_answer"][2],
             "status": "partial",
-            "answer": (
-                "Every new building keeps >=4 m wall gap (11 m from Forge hearth for anything burning easily), "
-                "with NH-4 front, WK-stables front, NH-2 back and ST-granary front in clay & limewash plaster (RW-REC-050, RW-HIST-100: walls stand 11.1 m apart; only radiant heat from the Inn or Trader reaches them). "
-                "Twelve individual home racks (FW-*) and fenced home yards tie the bench together visually."
-            ),
             "items": ["S4-NH-2", "S4-NH-4", "S4-YD-pack-apron", "S4-open-plot-evidence"],
         },
         {
             "q": s4_meta["must_answer"][3],
             "status": "design",
-            "answer": (
-                f"Firewood: {fw_total_m2:.0f} m² drawn (YD-firewood 72 m² + 12 FW-* home racks × 18 m²) vs {room44['firewood']} m² need. "
-                "Logs: moved YD-log-bank (135 m², dry to +3 m). Boards: ST-boards (island H9, door east). "
-                "Hay: ST-hay-barn (36 m², 121.5 m from forge). Grain: ST-granary (piers, NO cellar) + ST-grain-reserve. "
-                "Cool foods: ST-cellar (earth-banked). Charcoal: ST-charcoal (11.4 m²). Manure: YD-manure (57 m walk from stables). "
-                f"Privies: WK-privies + WK-privies-south. Gardens: {gard_total_m2:.0f} / {gard_need_m2} m² (23%; ~{gard_need_m2 - gard_total_m2:.0f} m² unplaced)."
-            ),
             "items": ["S4-YD-firewood", "S4-YD-log-bank", "S4-ST-boards", "S4-ST-hay-barn", "S4-ST-granary", "S4-ST-cellar", "S4-ST-charcoal", "S4-YD-manure", "S4-WK-privies", "S4-WK-privies-south"],
         },
         {
             "q": s4_meta["must_answer"][4],
             "status": "calculated",
-            "answer": (
-                "The village's 2 own horses drink at the working trough (6 buckets / 12 passes/d by hand). "
-                "Up to 5 visiting horses are led to YD-horse-bank [714.0, -1447.0] on route R19 (20 passes/d trial; "
-                "2 m cobble cut >30%, floods +1 m). In winter ice, every horse uses the trough. "
-                "Logs enter at [593.6, -1527.5] (~60 m walk from moved YD-log-bank)."
-            ),
             "items": ["S4-YD-horse-bank", "S4-YD-log-bank"],
         },
         {
             "q": s4_meta["must_answer"][5],
             "status": "partial",
-            "answer": (
-                "Fieldstone plinth + dark upright planks + thatch on 5 known homes (42–45°), shingles on Sawmill and "
-                "Alvor's (changed from thatch with plaster over hearth, RW-REC-041). Trader keeps both stacked street doors "
-                "(no rear door in game). The six new homes have 48–50° shingle roofs, chosen by the user on 2026-12-25."
-            ),
             "items": ["S4-forge", "S4-trader", "S4-changes-from-game", "S4-roof-material"],
         },
         {
             "q": s4_meta["must_answer"][6],
             "status": "partial",
-            "answer": (
-                f"engine.infill ran with all {len(b_enriched)} shapes standing: {len(infill_raw.get('not_reached', []))} unreached routes, "
-                f"{len(infill_raw.get('doors_off_open_ground_m', {}))} doors off ground. "
-                f"P5 Inn reaches {p5.get('passes_a_day', '—')} passes/d ({p5.get('clear_width_m', '—')} m clear); "
-                f"T5 water reaches {t5.get('passes_a_day', '—')} trips/d ({t5.get('clear_width_m', '—')} m clear — widening cut proposed); "
-                f"all 6 new homes walk {min(inf_wt.get(f'NH-{i}', 0) for i in range(1,7)):.1f}–{max(inf_wt.get(f'NH-{i}', 0) for i in range(1,7)):.1f} min to water."
-            ),
             "items": ["S4-t5-water-cut", "S4-open-post-infill-walks", "S4-open-rockfall"],
         },
     ]
@@ -565,22 +512,18 @@ def build() -> None:
         "room_m2_44": room44,
         "keep_clear": s3_yaml["keep_clear"],
         "mill": (lambda mp: {
-            "ledges": mp.get("ledges", []),
+            "weirs": mp.get("weirs", []),
             "raise_m": mp.get("raise_m", 0.5),
             "river": mp.get("river", {}),
-            "gap": mp.get("gap", {}),
             "wheel": mp.get("wheel", {}),
         } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
         "water_bodies": base["land"]["water"]["bodies"],
         "contours": base["contours_compact"],
         "buildings": b_enriched,
         "home_yards": home_yards,
-        "on_strips": on_strips,
         "infill": infill_summary,
         "options": {
             "B": {**s4_yaml["options"]["B"], "buildings": b_enriched},
-            "A": s4_yaml["options"]["A"],
-            "C": s4_yaml["options"]["C"],
         },
         "sections": sections,
         "storage_ledger": s4_yaml["storage_ledger"],
@@ -588,7 +531,7 @@ def build() -> None:
         "limits": s4_yaml["limits"],
         "unknowns": s4_yaml["unknowns"],
         "asks_for_s5": s4_yaml["asks_for_s5"],
-        "questions": q_list,
+        "questions": card_answers(q_list, s4_yaml["items"]),
         "items": s4_yaml["items"],
         "shows_to_item": shows_to_item,
         "claims": used_claims,
@@ -699,11 +642,6 @@ __SHARED_CSS__
     </div>
   </div>
   <div class="hcontrols">
-    <div class="seg opt-seg" id="optSeg" title="Switch layout option">
-      <button data-opt="B" class="active">Option B &middot; Chosen</button>
-      <button data-opt="A">Option A &middot; Pull-In</button>
-      <button data-opt="C">Option C &middot; Ribbon</button>
-    </div>
     <button class="vpbtn" data-vp="village">Village Core</button>
     <button class="vpbtn" data-vp="gaps">Street Gaps</button>
     <button class="vpbtn" data-vp="east">Inn &amp; Stables</button>
@@ -751,7 +689,7 @@ __SHARED_CSS__
           <button class="btab active" data-btab="roster" id="tabRosterBtn">1 &middot; Building Roster</button>
           <button class="btab" data-btab="sections">2 &middot; Street Sections (A–C)</button>
           <button class="btab" data-btab="storage">3 &middot; Where Everything Is Kept</button>
-          <button class="btab" data-btab="options">4 &middot; Options A / B / C &amp; Changes</button>
+          <button class="btab" data-btab="options">4 &middot; Layout &amp; Changes</button>
           <button class="btab" data-btab="unsure">5 &middot; Argue With Us</button>
           <button class="btab" data-btab="questions">6 &middot; 7 Questions &amp; S5</button>
         </div>
@@ -953,21 +891,21 @@ function buildStaticMap() {
   });
   layerGroups.strips = gSt;
 
-  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
-    D.mill.ledges.forEach(lg => {
+  if (D.mill && D.mill.weirs && D.mill.weirs.length) {
+    D.mill.weirs.forEach(lg => {
       const lStr = lg.line_m.map((p, i) => {
         const [sx, sy] = toSvg(p[0], p[1]);
         return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
       }).join(' ');
       const lp = el('path', { d: lStr, fill: 'none', stroke: '#9aa4ad', 'stroke-width': '4.2', 'stroke-linecap': 'round' }, gSt);
       el('path', { d: lStr, fill: 'none', stroke: '#e6f7ff', 'stroke-width': '1.2', 'stroke-dasharray': '2.5 2.5' }, gSt);
-      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds water back +${D.mill.raise_m} m`;
+      el('title', {}, lp).textContent = `Weir (${lg.arm} arm, ${lg.long_m} m): holds water back +${D.mill.raise_m} m`;
     });
     if (D.mill.wheel && D.mill.wheel.at_m) {
       const [wx, wy] = toSvg(D.mill.wheel.at_m[0], D.mill.wheel.at_m[1]);
       el('circle', { cx: wx, cy: wy, r: '2.6', fill: '#5cc8d7', stroke: '#07111a', 'stroke-width': '0.9' }, gSt);
       const gl = el('text', { x: wx + 4, y: wy + 7, 'text-anchor': 'start', fill: '#a5f3fc', 'font-size': '3.3', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.1', 'paint-order': 'stroke', 'pointer-events': 'none' }, gSt);
-      gl.textContent = `Rock ledge · ${D.mill.gap.wide_m} m gap`;
+      gl.textContent = `Mill wheel and weir`;
     }
   }
 
@@ -1004,7 +942,7 @@ function buildStaticMap() {
   });
   layerGroups.horses = gHp;
 
-  // Toggleable woven-fence yards around the 12 homes (visual context)
+  // Toggleable woven-fence yards around the homes (visual context)
   const gHY = el('g', {}, svg);
   D.home_yards.forEach(y => {
     const pts = y.poly_m.map(p => toSvg(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ');
@@ -1094,7 +1032,7 @@ function renderOptionBuildings() {
   optBadge.textContent = `Option ${curOpt}`;
   optBadge.style.color = curOpt === 'B' ? 'var(--green)' : 'var(--amber)';
   document.getElementById('hudStatus').innerHTML =
-    `<b>${opt.name}</b> &middot; ${opt.buildings.length} shapes &middot; 12 homes (44 ppl) &middot; ${curOpt === 'B' ? D.infill.not_reached.length + ' blocked' : optTest()}`;
+    `<b>${opt.name}</b> &middot; ${opt.buildings.length} shapes &middot; ${D.infill.not_reached.length} paths blocked`;
   if (layerGroups.home_yards) layerGroups.home_yards.style.display = (curOpt === 'B' && layerState.home_yards) ? '' : 'none';
   renderSidebarKpis();
 }
@@ -1277,12 +1215,12 @@ function renderStorage() {
     </tr>`).join('');
   document.getElementById('btab-storage').innerHTML = `
     <div class="sect-title">Where Everything Is Kept (comparing S2 room_m2 against placed Option B footprints — click any row)</div>
-    <table><thead><tr><th>Item / Service</th><th>S2 Need (44 ppl)</th><th>Option B Placement</th><th>Flood</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <table><thead><tr><th>Item / Service</th><th>What's needed</th><th>Where it goes</th><th>Flood</th></tr></thead><tbody>${rows}</tbody></table>`;
   document.querySelectorAll('#btab-storage .b-row').forEach(r => r.onclick = () => { if (r.dataset.id) selectItem(r.dataset.id, true); });
 }
 
 function renderOptions() {
-  const cards = ['B', 'A', 'C'].map(k => {
+  const cards = ['B'].map(k => {
     const o = D.options[k];
     return `<div class="ocard ${k === 'B' ? 'rec' : ''} ${curOpt === k ? 'active' : ''}" data-opt="${k}">
       <span class="bchip b-${k === 'B' ? 'game' : 'calculated'}" style="float:right">${k === 'B' ? 'Chosen' : 'Compare'}</span>
@@ -1294,7 +1232,7 @@ function renderOptions() {
   }).join('');
   const chRows = D.changes_from_game.map(c => `<tr><td><b>${c.what}</b></td><td>${c.game}</td><td style="color:#8be3b5">${c.s4}</td><td>${c.why}</td></tr>`).join('');
   document.getElementById('btab-options').innerHTML = `
-    <div class="sect-title">Click Any Option to Switch the Map (User Makes the Final Pick)</div>
+    <div class="sect-title">The Layout We Chose</div>
     <div class="opt-grid">${cards}</div>
     <div class="sect-title">What S4 Changes from the Game (and Why)</div>
     <table><thead><tr><th>Topic</th><th>In Skyrim</th><th>On Sheet S4</th><th>Reason</th></tr></thead><tbody>${chRows}</tbody></table>`;
@@ -1701,7 +1639,6 @@ renderItemList();
 selectItem(qp.get('item') || 'S4-NH-1', false);
 setPreset(qp.get('vp') || 'village');
 if (qp.get('btab')) switchBTab(qp.get('btab'));
-if (['A', 'B', 'C'].includes(qp.get('opt'))) setOption(qp.get('opt'));
 </script>
 </body>
 </html>"""

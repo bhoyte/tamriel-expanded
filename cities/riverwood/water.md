@@ -17,7 +17,7 @@ Heights are relative to the pool at the mill and bridge, at 2.75 times the game'
 - **Pools** match the enlarged game level at all five places checked, including the mill arm and the bridge.
 - **Falls** follow the finished ground. All 10 large waterfall markers around these three falls sit on built falling water.
 - **Side stream:** the game places a thin waterfall and creek on the bank opposite the village, starting at about (617, 1276) and joining the river just above the bridge. It is now modelled.
-- **Mill arm:** the natural river arm beside the wheel. Since 27 December 2026 the plan has a rock ledge across both arms, and the river itself turns the wheel ([river.md](river.md)). That ledge is not in Unreal yet.
+- **Mill arm:** the natural river arm beside the wheel. Since 28 December 2026 the plan has a low weir across each arm, and the river itself turns the wheel ([river.md](river.md)). That ledge is not in Unreal yet.
 - **Backdrop water** covers the lake upstream and the reaches below.
 
 The approved terrain was not changed.

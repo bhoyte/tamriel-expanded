@@ -4,8 +4,6 @@ plain_names:                     # What a visitor would call them. Everything el
   NH-2: New home 2
   NH-3: New home 3
   NH-4: New home 4
-  NH-5: New home 5
-  NH-6: New home 6
   ST-granary: Granary
   ST-grain-reserve: Grain reserve
   ST-cellar: Cellar

@@ -83,7 +83,7 @@ def build() -> None:
     payload = {
         "sheet": {
             "id": "S10", "title": days["title"], "status": sheet_status("S10"),
-            "question": "What does each of the 12 homes do from waking to sleep — in January and August — shown through light, smoke and traces?",
+            "question": "What does each home do from waking to sleep — in January and August — shown through light, smoke and traces?",
         },
         "window": base["window"],
         "rasters": {"hillshade": base["rasters"]["hillshade"]},
@@ -243,7 +243,7 @@ __SHARED_CSS__
       <div class="btabs">
         <div class="grp">
           <button class="btab active" data-btab="hours">1 &middot; Hourly Traces (00–23)</button>
-          <button class="btab" data-btab="homes">2 &middot; 12 Homes &amp; Embry</button>
+          <button class="btab" data-btab="homes">2 &middot; Homes &amp; Embry</button>
           <button class="btab" data-btab="year">3 &middot; Year Ledger (12 mo)</button>
           <button class="btab" data-btab="named">4 &middot; 14 Named Routines</button>
           <button class="btab" data-btab="rules">5 &middot; How the Clock Works</button>
@@ -373,7 +373,7 @@ function renderHomes(){
   const hh = String(curHour).padStart(2,'0') + ':00';
   document.getElementById('clockLbl').textContent = hh;
   document.getElementById('embrySide').innerHTML = `<b>Embry (Inn loft pallet):</b> ${h(D.embry[curSeason])} Orgnar sleeps in a kitchen box bed (neither has a game bed; see S12).`;
-  document.getElementById('hudStatus').innerHTML = `<b>${curSeason==='january'?'Jan 17':'Aug 17'} &middot; ${hh}</b> — <b>${totMin}</b> person-min across ${actCnt}/12 homes${(curHour>=17||curHour<=2)?' &middot; <span style="color:#f7a7d5">Embry cup at Inn</span>':''}<div style="font-size:8.6px;color:#b8cbde;margin-top:2px">${snippets.join(' &middot; ')}</div>`;
+  document.getElementById('hudStatus').innerHTML = `<b>${curSeason==='january'?'Jan 17':'Aug 17'} &middot; ${hh}</b> — <b>${totMin}</b> person-min across ${actCnt} homes${(curHour>=17||curHour<=2)?' &middot; <span style="color:#f7a7d5">Embry cup at Inn</span>':''}<div style="font-size:8.6px;color:#b8cbde;margin-top:2px">${snippets.join(' &middot; ')}</div>`;
 }
 
 function renderList(){

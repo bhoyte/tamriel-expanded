@@ -31,7 +31,7 @@ class Provisioning(unittest.TestCase):
         self.assertAlmostEqual(
             a["cut_ha_year"][0] * 1000 * 24, a["full_reed_bundles"][0]
         )
-        self.assertAlmostEqual(b["new_straw_t"] / a["new_straw_t"], 8 / 6)
+        self.assertAlmostEqual(b["new_straw_t"] / a["new_straw_t"], 6 / 4)
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             roofs(self.spec, rows[1:])
 

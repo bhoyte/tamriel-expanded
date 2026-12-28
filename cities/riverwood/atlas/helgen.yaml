@@ -88,7 +88,7 @@ line_m: [                          # Crossroads, Guardian Stones, valley floor. 
   [550.7, -1545.1], [553.2, -1545.5], [555.7, -1545.9]
 ]
 rock: {box_m: [-200, -2230, 670, -1470], clear_m: 1.2}   # Loose boulders get broken up, the tallest a 1.1 m one by the gate. The road goes round every cliff
-gate_m: [655.0, -1544.4]           # The last stretch is S3's KC-5
+gate_m: [657.6, -1514.1]           # The last stretch is S3's KC-5
 wall_over_m: 1.2                   # Earth banks up to here, dry stone above
 passing: {every_m: 150, wide_m: 5.4, long_m: 14}
 drain_every_m: 40                  # Stone cross-drains, so rain leaves the road before it can cut ruts

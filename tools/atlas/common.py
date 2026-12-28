@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import re
 import math
 import sys
 from pathlib import Path
@@ -522,3 +523,13 @@ td{padding:4px 6px;border-bottom:1px solid #1c2a38;vertical-align:top;line-heigh
   th,td{padding:8px 10px!important}
 }
 """
+
+
+def card_answers(questions: list, items: list) -> list:
+    """Answer each question from the cards it points to, so an answer can't fall behind its card."""
+    by = {i["id"]: i for i in items}
+    out = []
+    for q in questions:
+        cards = [by[k] for k in q["items"] if k in by]
+        out.append(dict(q, status=cards[0]["basis"] if cards else q["status"], answer=" ".join(f"{i['name']}: {re.split(r'(?<=[.?!]) ', i['why'].strip())[0]}" for i in cards[:4]), items=[i["id"] for i in cards]))
+    return out

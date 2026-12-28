@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from engine.arm_mill import depth, mill
+from engine.mill import depth, flood_rise, mill
 
 RIVER = dict(width_m=45, slope=0.002, roughness=0.035)
 MILL = dict(arms_m=dict(mill=30, far=28), island_m=217, below_head_m=78, mill_weir_m=1.35, far_weir=dict(high_m=0.4, open_m=9), wheel=dict(across_m=5, wide_m=2.4, paddle_m=0.6, efficiency=0.2))
@@ -24,6 +24,11 @@ class ArmMill(unittest.TestCase):
         bare["far_weir"]["high_m"] = 0
         flow = np.array([16.0])
         self.assertGreater(mill(flow, RIVER, MILL)["drop"][0], mill(flow, RIVER, bare)["drop"][0])
+
+    def test_a_flood_that_only_fills_the_channel_matches_the_plain_sum(self):
+        wet = np.ones(90, bool)  # 45 m of river, no banks
+        rise = flood_rise(100.0, np.full(90, -1.0), wet, 0.6, RIVER, 0.06)
+        self.assertAlmostEqual(rise + 0.6, float(depth(100.0, 45, RIVER)), delta=0.01)
 
 
 if __name__ == "__main__":

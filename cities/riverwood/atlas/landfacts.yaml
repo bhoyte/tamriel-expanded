@@ -10,7 +10,7 @@ rockfall:
   reach_deg: [27.5, 23]        # Usual limit, then the farthest reported
   search_m: 400
 closed:
-  centre_m: [728, -1500]
+  centre_m: [714.3, -1489.4]
   ring_m: 250
   steepest_pct: {cart: 15, walker: 30, scramble: 60}
 views:

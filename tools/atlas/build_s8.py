@@ -83,16 +83,16 @@ def _resolve_service_pos(ans: dict, b_cent: dict[str, list[float]], svc: dict) -
             return [732.0, -1492.0], "Daily trodden paths"
         if w == "each home":
             if aid == "SV-fire":
-                return b_cent.get("Riverwood Trader"), "All 12 homes · ladders at Trader"
+                return b_cent.get("Riverwood Trader"), "Every home · ladders at Trader"
             if aid == "SV-slops":
-                return b_cent.get("NH-2"), "Downhill side of all 12 homes"
+                return b_cent.get("NH-2"), "Downhill side of every home"
             if aid == "SV-ash":
                 return b_cent.get("Alvor's house and forge"), "Stone ash box by each back door"
             if aid == "SV-light":
-                return b_cent.get("Sleeping Giant Inn"), "All 12 homes · 1 outdoor lantern at Inn"
+                return b_cent.get("Sleeping Giant Inn"), "Every home · 1 outdoor lantern at Inn"
             if aid == "SV-smoke":
-                return b_cent.get("Sven's house"), "Ridge opening at all 12 homes"
-            return b_cent.get("Sleeping Giant Inn"), "All 12 homes"
+                return b_cent.get("Sven's house"), "Ridge opening at every home"
+            return b_cent.get("Sleeping Giant Inn"), "Every home"
         if w == "open":
             return None, "Open — not yet placed"
     if isinstance(w, list) and w:

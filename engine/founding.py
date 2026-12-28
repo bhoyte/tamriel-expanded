@@ -59,7 +59,7 @@ def facts(c, atlas, data):
     channel = (Path(atlas) / "flume.yaml").exists()
     got = dict(
         river_speed=river,
-        wheel_speed=dict(ours=mill["gap"]["speed_m_s"] if mill else river["ours"], game=river["game"]),
+        wheel_speed=dict(ours=mill["wheel"]["speed_m_s"] if mill else river["ours"], game=river["game"]),
         wheel_drive="river" if mill and not channel else "channel" if channel else "river, too slowly",
         helgen_slope=dict(ours=round(measured_slope(road["level_m"][0]), 1) if road else k["game_helgen_pct"], game=k["game_helgen_pct"]),
         helgen_ok=bool(road) and not road["problems"],
@@ -94,7 +94,7 @@ def sale(s):
     if not s["ok"]:
         return False, "Selling boards can't cover an ordinary year's loss"
     text = (
-        f"At 44 people about {round(s['boards'], -1):,} boards a year go out at {s['price_d']}d each, which covers an ordinary year's loss with only "
+        f"At {s['people']} people about {round(s['boards'], -1):,} boards a year go out at {s['price_d']}d each, which covers an ordinary year's loss with only "
         f"three guests a night at the Inn. About {round(s['sled_logs'], -1)} of the logs come down by sled in winter from further off. Real boards fetched {s['low_d']}d to {s['high_d']}d"
     )
     return s["price_d"] <= s["high_d"], text
@@ -119,18 +119,18 @@ def spacing(atlas, homes):
 def our_size(atlas, data):
     """What the engines worked out for each enlarged feature, so nobody has to type it."""
     read = lambda file: json.loads(Path(file).read_text(encoding="utf-8"))
-    spec, out = load_yaml(Path(atlas).parent / "city.yaml")["hinterland"], Path(data).parents[1]
+    out = Path(data).parents[1]
     land, mill, bed = read(out / "hinterland.json"), read(Path(data) / "mill.json"), read(Path(data) / "grading.json")["river"]
     falls = {f["name"]: f for f in read(out / "water/report.json")["falls"]}
     flow = mill["river"]["mean_m3s"]
     gaps = spacing(atlas, {b["id"] for b in read(Path(data) / "rooms.json")["buildings"] if b["people"]})
     got = dict(
-        river=dict(width_m=spec["pool_width_m"], depth_m=round(spec["section_m2"] / spec["pool_width_m"], 2), drawn_depth_m=bed["depth_m"], speed_m_s=mill["river"]["speed_m_s"], flow_m3s=flow, basin_km2=round(land["needed_basin_km2"])),
-        river_in_spring=dict(width_m=spec["pool_width_m"], speed_m_s=mill["river"]["spring_speed_m_s"], flow_m3s=mill["river"]["spring_m3s"]),
+        river=dict(width_m=mill["river"]["width_m"], depth_m=mill["river"]["depth_m"], drawn_depth_m=bed["depth_m"], speed_m_s=mill["river"]["speed_m_s"], flow_m3s=flow, basin_km2=round(land["needed_basin_km2"])),
+        river_in_spring=dict(width_m=mill["river"]["width_m"], speed_m_s=mill["river"]["spring_speed_m_s"], flow_m3s=mill["river"]["spring_m3s"]),
         lake=dict(lake_km2=round(land["lake_km2"]), basin_km2=round(land["needed_basin_km2"]), flow_m3s=flow),
         winter=dict(usual_ice_days=mill["wheel"]["ice_days"], hard_winter_ice_days=mill["wheel"]["hard_winter_ice_days"]),
         three_falls=dict(falls=len(falls), total_drop_m=round(sum(f["drop_m"] for f in falls.values()), 1)),
-        ledge=dict(width_m=spec["pool_width_m"], flow_m3s=flow),
+        weirs=dict(width_m=mill["river"]["width_m"], flow_m3s=flow),
         house_gaps=dict(usual_gap_m=round(gaps[len(gaps) // 2], 1), wide_gap_m=round(gaps[-1], 1)),
     )
     return got | {f"{n}_fall": dict(height_m=round(f["drop_m"], 1), width_m=round(f["lip_width_m"]), flow_m3s=flow) for n, f in falls.items()}

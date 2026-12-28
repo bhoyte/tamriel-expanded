@@ -14,11 +14,10 @@ gardens:
   least_sun_h: 6                   # In June, with neighbours' roofs and trees standing. Trial
   gate_m: 1.2
   patches:
-    - {id: GD-east, name: Dung-side garden, seed_m: [820, -1520], reach_m: 32, grows: "Peas, cabbage and leeks, which want the most dung", why: Beside the dung clamp, so the heaviest load moves the shortest way}
-    - {id: GD-gerdur, name: Garden behind Gerdur's, seed_m: [786, -1562], reach_m: 26, grows: Greens and roots, why: The shadiest patch, so it gets the crops that mind least}
-    - {id: GD-south, name: South bench garden, seed_m: [720, -1595], reach_m: 24, grows: Potatoes, why: "Behind Faendal's, beside the back garden and close to NH-6"}
-    - {id: GD-stable, name: Stable garden, seed_m: [824, -1497], reach_m: 26, grows: "Peas and cabbage", why: "Between the hay barn and the dung clamp, the shortest barrow run of all"}
-    - {id: GD-north, name: NH-3's garden, seed_m: [809, -1416], reach_m: 22, grows: "Leeks, herbs and flax for cord", why: Behind the home of the family who garden for the village}
+    - {id: GD-east, name: Dung-side garden, seed_m: [800, -1520], reach_m: 22, grows: "Peas, cabbage and leeks, which want the most dung", why: Beside the dung clamp, so the heaviest load moves the shortest way}
+    - {id: GD-gerdur, name: Garden behind Gerdur's, seed_m: [765, -1555], reach_m: 26, grows: Greens and roots, why: The shadiest patch, so it gets the crops that mind least}
+    - {id: GD-south, name: South bench garden, seed_m: [700, -1566], reach_m: 24, grows: Potatoes, why: "Behind Faendal's, beside the back garden and close to NH-4"}
+    - {id: GD-north, name: NH-3's garden, seed_m: [802, -1468], reach_m: 22, grows: "Leeks, herbs and flax for cord", why: Behind the home of the family who garden for the village}
 clamps:                            # Roots the cellar can't hold (S9 crop-unplaced). Straw and earth heaped over them
   kg: 900                          # The most in store at once is 810 (S9)
   core_m: [3.0, 1.2, 0.6]          # The roots inside: long, wide, high. Half as high as wide (RW-HIST-094)
@@ -88,12 +87,12 @@ things:                            # Each has a job from another sheet. beside: 
   - {id: linen, name: Drying lines, beside: NH-2, side: back, off_m: 3.5, why: "Inn bedding dries here (S9, S10)"}
   - {id: tally, name: Tally post, beside: "Gerdur's house", side: front, off_m: 2, along: 0.8, why: "The mill's logs and boards are counted (S9)"}
   - {id: nets, name: Net rack, beside: NH-3, side: back, off_m: 3, why: "Fish are part of the year's food (S9)"}
-  - {id: hens, name: Hen house, beside: FN-cow-paddock, at_m: [796.5, -1531.5], why: "In the night pen with the cow, shut against foxes (S5, S9)"}
-  - {id: haystack, name: Round haystack, beside: FN-cow-paddock, at_m: [802, -1536], why: "The cow's winter hay. The horses' hay fills the barn on delivery days (S9)"}
+  - {id: hens, name: Hen house, beside: FN-cow-paddock, at_m: [774.0, -1535.0], why: "In the night pen with the cow, shut against foxes (S5, S9)"}
+  - {id: haystack, name: Round haystack, beside: FN-cow-paddock, at_m: [780.5, -1530], why: "The cow's winter hay. The horses' hay fills the barn on delivery days (S9)"}
   - {id: bow, name: Straw target, beside: "Faendal's house", side: back, off_m: 5, why: "Faendal hunts and practises, facing the slope"}
   - {id: lute, name: Bench by the door, beside: "Sven's house", side: front, off_m: 1.0, along: 0.8, why: "Sven plays outside in summer (S11)"}
   - {id: sawhorse, name: Sawhorse, beside: NH-1, side: back, off_m: 3, why: "The sawyer's home work (S12)"}
-  - {id: stakes, name: Hazel rods and stakes, beside: NH-6, side: left, off_m: 2, why: "Fences are mended every spring (S5)"}
+  - {id: stakes, name: Hazel rods and stakes, beside: NH-4, side: left, off_m: 2, why: "Fences are mended every spring (S5)"}
   - {id: ashtub, name: Ash tub, beside: WK-privies, side: left, off_m: 0.8, why: "Covers each use (S8)"}
   - {id: ashtub-south, name: Ash tub, beside: WK-privies-south, side: left, off_m: 0.8, why: "Covers each use (S8)"}
   - {id: sand, name: Sand box and two buckets, beside: "Alvor's house and forge", side: front, off_m: 1.5, along: 0.15, why: "First minutes of a fire (S8)"}

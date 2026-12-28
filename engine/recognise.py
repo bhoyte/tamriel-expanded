@@ -70,7 +70,7 @@ def layouts(city):
     a = marks["Alvor's house and forge"].mean(0)
     game = {n: p + (p.mean(0) - a) * (k - 1) for n, p in marks.items()}
     solid = lambda rows: {b["id"]: np.array(b["footprint_m"], float) for b in rows if b["kind"] != "yard"}
-    return a, k, game, dict(drawn=solid(load_yaml(src / "draft/S4.yaml")["buildings"]), plan={n: np.array(p) for n, p in json.loads((g.land.data / "core_plan.json").read_text(encoding="utf-8"))["shapes"].items()})
+    return a, k, game, dict(drawn=solid(load_yaml(src / "draft/S4.yaml")["buildings"]))
 
 
 def best_spot(job):
@@ -98,6 +98,8 @@ def run(city):
     result, jobs, where = {}, [], []
     for v in cfg["views"]:
         eye, look = (a + (np.array(v[n], float) - a) * k for n in ("eye_m", "look_m"))
+        if inside(eye, game, 0.0):
+            raise ValueError(f"{v['name']}: nobody can stand there, it is inside a building")
         want = seen(eye, look, game, cfg["view_deg"])
         order = sorted((n for n in want if want[n]["fills"] >= cfg["counts_from"]), key=lambda n: want[n]["at"])
         result[v["name"]] = dict(game=want, landmarks=order)
@@ -116,5 +118,4 @@ def run(city):
 if __name__ == "__main__":
     for name_, r in run(sys.argv[1] if len(sys.argv) > 1 else "riverwood").items():
         print(name_, "|", {n: r["game"][n]["fills"] for n in r["landmarks"]})
-        for n in ("drawn", "plan"):
-            print("   ", n, r[n])
+        print("    ours", r["drawn"])

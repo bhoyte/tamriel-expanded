@@ -61,7 +61,8 @@ def run(city):
     before = json.loads((out / "data/movement.json").read_text(encoding="utf-8"))
     rows = load_yaml(drafts / "draft/S4.yaml")["buildings"]
     by = {r["id"]: r for r in rows}
-    people = json.loads((out / "data/people.json").read_text(encoding="utf-8"))["stages"]["44"]
+    people = json.loads((out / "data/people.json").read_text(encoding="utf-8"))
+    people = people["stages"][people["now"]]
     water = spec["infrastructure"]["water"]["collection"]
     trips = 2 * people["people_per_new_home"] * water["basic_l_person_day"] / water["container_l"]
     homes = [r["id"] for r in rows if r["kind"] == "home" and not r.get("known")]
