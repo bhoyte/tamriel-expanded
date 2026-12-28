@@ -82,14 +82,28 @@ Then the forest is locked, the population test runs once, and we accept what it 
 | Møre og Romsdal, Norway, 2016 to 2020 | 3.1 | Works without sleds |
 | Jämtland and Dalarna, Sweden, today | 4.5 and 4.6 with bark | Works without sleds |
 
-We keep 1.9. It sits between Norway's thin, hard-used woods of 1930 and its modern, planted and managed ones. No Nordic figure gets 34 people through a poor harvest. The Nordic figures are before deaths, so they flatter the forest a little. They cover whole counties and not one valley. Taking the bark off is our own rough step (17%).
+**We keep 1.9. The user decided this on 28 December 2026, and wants it told as part of the story.** There are two reasons:
+
+1. **It belongs to the place.** It comes from the same real valley as our land and our river.
+2. **It falls between the Nordic figures:** 0.8 in Norway's thin, hard-used woods of 1930 and about 2.3 in Sweden's far north today.
+
+The comparison is rough. No Nordic figure gets 34 people through a poor harvest. The Nordic figures are before deaths, so they flatter the forest a little. They cover whole counties and not one valley. Taking the bark off is our own rough step (17%).
 
 Sources: [Norway's survey of Møre og Romsdal, table 1](https://inte.statsforvalteren.no/contentassets/0931d58b61344a4496769c7d09d8f9e4/nibio_rapport_2022_8_62.pdf#page=10), which is the county of Marstein in the table above, and [Sweden's survey, table 3.31a](https://skogsstatistik.slu.se/pxweb/en/OffStat/OffStat__ProduktivSkogsmark__Tillvaxt/PS_Tillvaxt_a_tab.px/).
 
+## A story worth telling: we got this wrong twice
+
+| Try | Growth we used | The village's wood |
+| --- | ---: | ---: |
+| Borrowed from managed forest in Värmland, Sweden | 5.9, with bark | 311 m³ a year |
+| Our own estimate for Idaho | 3.4 | 355 m³ |
+| Idaho's own survey, after Codex caught us | **1.9** | **259 m³** |
+
+The first two rows also used other land areas and allowances, so the wood doesn't rise and fall with growth alone. The last correction took away more than a quarter of the wood. It is why the village has to sled logs in every winter.
+
 ## Argue with us
 
-- In 1930 a Norwegian county's forest grew less than half as fast as ours. Did the people of Riverwood look after their woods better, or have we been too kind?
-
+- **On Norway's woods of 1930, this village goes broke. On today's, it pays its way without winter sleds. Which forest did Riverwood have?**
 - The Jarl owns the land. Would he let a village cut 59% of the woods around it, or keep the best timber for himself?
 - We count one circle around one village. Two kilometres up the valley the answer would differ.
 - Only 9 buildings are mapped at Lowman, so its forest may be counted a little high.
