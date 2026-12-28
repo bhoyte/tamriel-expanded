@@ -1,5 +1,7 @@
 # A mill that fits the river
 
+> **Not independently checked.** Claude made and checked this alone, apart from the search for low-fall sawmills, which Gemini did. It comes after the forest in Codex's queue.
+
 **The island splits the river, so the builders leave one arm open and turn the other into the mill's channel.** The river came first ([river.md](river.md)), and nothing natural was changed for the mill. The sheets still show the older ledge and wheel.
 
 [Settings](atlas/next.yaml) · [Sums](../../engine/arm_mill.py)

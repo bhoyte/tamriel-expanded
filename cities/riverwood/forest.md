@@ -36,6 +36,8 @@ Then the forest is locked, the population test runs once, and we accept what it 
 
 # Results, 28 December 2026
 
+> **Not independently checked.** Claude made and checked this alone. Codex is asked to test it.
+
 **Lowman, Idaho, passes every rule. One real place now gives Riverwood both its river and its forest.**
 
 | Place | Usual river | Gentle land | January | Working forest today | Verdict |
