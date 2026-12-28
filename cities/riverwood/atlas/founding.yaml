@@ -234,7 +234,7 @@ reviews:                               # Read each sheet as the first family wou
   - {sheet: S12, by: codex, read_on: 2026-12-28, seen: "45aca549", stay: true, why: "The Inn has room for Embry even with all ten guest beds taken. I'd keep stores out of its low room and grain under two roofs."}
   - {sheet: S14, by: codex, read_on: 2026-12-28, seen: "71f8daa6", stay: true, why: "Four gardens give us about 631 m² to spare. I'd insist on the two earth clamps before harvest because the cellar won't hold it all."}
   - {sheet: S15, by: codex, read_on: 2026-12-28, seen: "0e2e0558", stay: true, why: "I'd keep the wider wheel. Both sides now clear the gate, and the axle on the drawing matches the sums within 3 mm."}
-  - {sheet: S16, by: codex, read_on: 2026-12-28, seen: "c09229ca", stay: true, why: "I'd stay for a standing order and keep the 44 summer days for sickness and repairs. I reproduced all six steps and 11 years. I'd unpack my tools, and my family comes when the buyer collects at the mill and pays before the grain bill."}
+  - {sheet: S16, by: codex, read_on: 2026-12-28, seen: "ddf53e75", stay: true, why: "I'd stay for the saw and the winter timber rights. I'd have the grain paid for before promising the next family a roof, because one dry year can delay the house."}
 
 read_from:                             # What each sheet is made from. A reading stops counting when one of these changes
   S1: [draft/S1.yaml, mill.yaml, helgen.yaml]
