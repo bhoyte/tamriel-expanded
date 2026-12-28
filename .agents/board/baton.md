@@ -8,7 +8,7 @@ The lead keeps this current so another agent can take over even if the lead stop
 
 ## In progress
 
-Updated 2026-12-27 18:11.
+Updated 2026-12-27 19:20.
 
 **Riverwood is the active work again**, in its own Claude session started on 2026-12-27 at the user's request. That session owns Claude's Riverwood files. The session that made the Shorts no longer edits them.
 
@@ -18,12 +18,13 @@ Updated 2026-12-27 18:11.
 2. [x] Codex checked [the evidence for plot sizes and village edges](threads/2026-12-25-claude-codex-plot-evidence.md) and added RW-HIST-080 to 091. S4 stands.
 3. [x] S6, shaping the ground: drawn by Gemini, checked by Claude and Codex.
 4. [x] S7, buildings, parts and street: drawn by Gemini, checked by Claude and Codex. R6 stays open until the roof parts are looked at in Unreal.
-5. [x] S8 to S16, all in 2D ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). All 16 sheets are drawn and checked, all 24 cross-checks agree and every open question has our best answer.
-6. [ ] **Now: the [3D build plan](../../cities/riverwood/build_plan.md) waits for the user to read it and say go.** Until then nobody models or builds in Unreal, Blender or anything else.
+5. [x] S8 to S16, all in 2D ([layers](../../cities/riverwood/layers.md), [thread](threads/2026-12-27-claude-layers.md)). All 16 sheets are drawn and checked, all cross-checks agree and every open question has our best answer.
+6. [ ] **The user asked on 2026-12-27 for a strong river, a turning wheel and a way to Helgen.** Done and checked on all 16 sheets, 26 of 26 cross-checks agree. S1 still needs its storm line from Gemini. The user has not seen the Helgen road yet.
+7. [ ] **After that: the [3D build plan](../../cities/riverwood/build_plan.md) waits for the user to read it and say go.** Until then nobody models or builds in Unreal, Blender or anything else.
 
 **Small design calls:** the user asked on 2026-12-27 not to be asked about these. The lead decides them with the brick-and-mortar rule and reports the choice. Spending, publishing and deleting still need the user.
 
-**Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough, the south road stays a pack trail. Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
+**Settled, don't reopen without the user:** layout B (known buildings stay where the game puts them), wood shingles on the six new homes, visitors' horses go to the river and the village's two use the trough. **Reopened on 2026-12-27:** the south road was a pack trail. The user asked for Helgen to be reachable, so it is now a winding cart road (our design, the user can overturn it). Start with the [atlas guide](../../cities/riverwood/atlas/README.md).
 
 **Unreal:** paused by the user on 2026-12-22. The roads, bridge, drain and gates in `L_Riverwood` are a rough study. Build nothing new until the sheet that holds it is approved.
 

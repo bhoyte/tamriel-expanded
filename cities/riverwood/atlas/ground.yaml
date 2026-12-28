@@ -70,7 +70,7 @@ near:
   corral: straw                    # S5 FN-stable-corral and FN-cow-paddock
 trees:
   game_kinds: [treepineforest, vinemaple]
-  clear_m: {thatch: 12, building: 6, path: 2.0, garden: 6, channel: 2.5, flume: 2.5}   # Fire, falling limbs, shade and roots. Trials. No source found for trees near thatch
+  clear_m: {thatch: 12, building: 6, path: 2.0, garden: 6, channel: 2.5, wheel: 9}   # Fire, falling limbs, shade and roots. Trials. No source found for trees near thatch
   pine_gap_m: 5.5                  # Between trunks on the wooded slopes. The game's trees stand 2.75 times further apart here
   maple_gap_m: 14                  # Along the edge of the wood and the river bank
   crown_m: {pine: 2.6, maple: 2.2}

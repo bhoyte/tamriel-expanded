@@ -106,10 +106,12 @@ def run(city):
     lake_real = game_lake * stretch**2
     sill = cfg["sill_width_m"]
     op = spec["seasonal"]["operation"]
-    trials = {}
+    trials, daily, dated = {}, {}, {}
     for name, (days, per_km2) in years.items():
         raw = np.asarray(per_km2) * need
         out = lake(raw, lake_real * 1e6, sill)
+        daily[name] = out.astype(np.float32)
+        dated[name] = np.array([d.timetuple().tm_yday for d in days], np.int16)
         ice = np.array([d.isoformat()[5:] >= op["ice_first_day"] or d.isoformat()[5:] <= op["ice_last_day"] for d in days])
         month = np.array([d.month for d in days])
         spare = np.minimum(out * op["max_share"], out - op["hands_off_lps"] / 1000)
@@ -144,9 +146,11 @@ def run(city):
         lore_stretch_range=allowed,
         clock_only=dict(stretch=cfg["game_clock"], basin_km2=clock, width_m=bankfull_width(clock, curve)),
         lake_km2=lake_real,
+        normal_sill_depth_m=float(crest_depth(ref["mean_m3s"], cfg["village_sill_width_m"])),  # The game's water level is this deep over the lower fall
         mean_section_speed_m_s={k: v / cfg["section_m2"] for k, v in dict(mean=ref["mean_m3s"], high=ref["p95_m3s"]).items()},
         trials=trials,
     )
+    np.savez_compressed(folder / "river_days.npz", flow_m3s=daily["wetter, Maine"], day_of_year=dated["wetter, Maine"])  # For the mill
     (folder / "hinterland.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 

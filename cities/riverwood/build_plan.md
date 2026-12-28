@@ -14,9 +14,9 @@
 | --- | --- | --- | --- |
 | 0. Keep the old | Copy today's level to `L_Riverwood_RoughStudy`. Photograph the building parts we own, in Unreal, in S13's light | S7, S13 | The copy opens, and each of S7's 382 parts is marked use, repaint or skip |
 | 1. One finished house | Sven's house, stone base to thatch, in its own yard with its woodpile, path and lit window | S12, S13, S14 | It reads as Riverwood at eye height. **The user sees it** |
-| 2. Ground and water | The shaped ground, river, five rain channels, wheel pit and mill channel, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and only one way in suits a cart |
+| 2. Ground and water | The shaped ground, river, five rain channels, the rock ledge and the Helgen cart road, with the 21 ground surfaces | S1, S6, S14 | Heights match the sheet, rain runs clear of every floor, and carts can enter only by the bridge and the south gate |
 | 3. Grey village | All 22 buildings, the racks, fences and gates in plain grey on that ground, with the seven cameras | S4, S5, S12, S15 | Each camera matches its S15 drawing. **The user sees all seven** |
-| 4. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and channel, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
+| 4. Landmarks | Inn, Trader, Alvor's house and forge, sawmill with wheel and gap, Gerdur's, Faendal's | S12 | Each matches its plan, section and four sides |
 | 5. The rest | Six new homes, then stores, stables, barn and privies | S9, S12 | Every door, path and water trip stays open |
 | 6. Edges | Three gate frames, cart bar, fences, pens, screens, rails, forge kerb | S5 | Each opening is as wide as S5 says |
 | 7. Signs of life | The 30 placed things, stores at the right fill for the season, holiday traces, the small customs | S8 to S11, S14 | Every object has a reason on a sheet |
@@ -33,7 +33,8 @@ One house comes first because it answers the biggest question cheaply: do the pa
 | Building plans, sections, sides, rooms, steps, smoke outlets | `data/rooms.json` |
 | Ground heights and channels | `data/finished_16bit.png`, `data/grading.json` |
 | Ground surfaces, trees, gardens and placed things | `data/surface.png`, `data/ground.json` |
-| Mill channel: line, heights, frames, stone footings | `data/flume.json` |
+| Rock ledge, gap, wheel and water levels | `data/mill.json` |
+| Helgen cart road: line, levels, passing places | `data/helgen.json` |
 | Which walls get plaster | `data/firegap.json` |
 | Cameras, light, wind and captions | `atlas/views.yaml`. Where it differs from `shots.yaml`, `views.yaml` wins |
 | Materials and colours: new, weathered, wet and under snow | `atlas/draft/S13.yaml` |
@@ -48,12 +49,12 @@ The data files are in `pipeline/cities/riverwood/atlas/`, on this computer only,
 | Storeys | Most homes have one floor and a loft. The Inn and Trader are the tall ones | S12 measured the game's own buildings |
 | Alvor's forge | Shingles, a clay hood, a stone kerb, a water cask and a sand box | In the game his hearth burns under thatch |
 | Fire walls | Lime plaster on one wall each of the stables, the granary, NH-2 and NH-4 | A burning Inn or Trader would light them |
-| The mill | The wheel stands in a stone pit. A 610 m wooden channel feeds it from March to May | The river is far too slow to turn it. In autumn and winter the channel is dry and the wheel still |
+| The mill | The wheel stands in the river beside a rock ledge and turns on every ice-free day | The ledge holds the water back half a metre, and all its force goes through one gap |
 | Winter | 25 cm of snow, trodden paths, ice along the banks, open water down the middle | S8 and S13 |
 | Wind | Smoke leans up the valley on autumn afternoons and down the gorge in winter | S13 and `views.yaml` |
 | The cliff | The kept wood stands unfelled behind the village, with one old mossy block at its foot | Rocks reach the bench, so nobody cuts there |
 | Gates | Plain dark timber frames, 7 m wide, with a small shingle cap | They mark the edge and stop nobody |
-| South road | A pack trail on the game's ground | S3 settled it |
+| South road | The cart road from Helgen, 3.6 m wide, never over 12%. The game's steep line stays as a footpath | Helgen has to be reachable by cart |
 | Soldiers | One cold campfire ring outside the south gate | Episode 1 shows an ordinary day |
 | Signs of life | Smoke, lit windows, tools, washing, worn paths. No people | The show has no characters |
 | An extra shot | Harvest's End: benches outside the Inn, a sheaf over the door, mugs on the wall | Gemini's idea for a closing card. It reuses shot 4, so it costs little. Built only if step 8 goes well |
@@ -79,8 +80,8 @@ Three rules carry over from Whiterun: use whole bays, never stretch a part in on
 6. The half-sunk, turf-roofed cellar
 7. The horse trough
 8. Plank crossings
-9. The mill channel: trough, frames and stone-filled log footings
-10. The wheel's stone pit
+9. The rock ledge across both arms, with white water below it
+10. The timber gap beside the wheel, with its lifting board
 
 These are modelled outside Unreal by script from the same data, then brought in. The trial models from 27 December stay parked: they gave every house two full floors, and S12 found that most have one.
 
@@ -97,7 +98,9 @@ These are modelled outside Unreal by script from the same data, then brought in.
 
 - **The parts look too clean or too log-cabin.** Step 1 tests that on one house. If they fail, we repaint first, then make our own walls from S13's materials.
 - **The village feels empty.** Homes stand 35 to 52 m apart in places. S14's paths, racks and gardens are there to fill it, and step 3 shows whether they do.
-- **The mill channel steals the shot.** It is long and new. If it fights the mill for attention, the camera moves, not the channel.
+- **Grass between houses looks empty.** Put ladders, casks, wood racks and signs near the camera in Shot 4 and the closing card.
+- **Pale plaster pulls the eye.** Keep it dirty near the stone base on the four plastered walls.
+- **The falling water is new work.** White water at the ledge must look right close up, because the mill shot depends on it.
 - **It runs slowly.** Trees, thatch and shingles are the heavy parts. Distant ones get simpler versions, and we measure at step 3 and step 8.
 - **Disk space.** The project takes 13 GB and C had about 190 GB free on 27 December. We check again before step 4.
 

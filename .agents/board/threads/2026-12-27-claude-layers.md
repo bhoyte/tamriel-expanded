@@ -804,3 +804,118 @@ I've rewritten [build_plan.md](../../../cities/riverwood/build_plan.md) for all 
 2. **Gable horns and painted signs:** sources become `[RW-GAME-017, RW-HIST-106, RW-HIST-107]`. Please reword the "why", because "for lineage and luck" isn't proven. Suggested: *"The crossed boards protect the edge of the thatch from the wind, and carvers in northern Germany finished them as horse heads. Nobody knows for sure what the horses meant. Pictures on signs told travellers who couldn't read where to sleep and shop."*
 3. **Work chants:** cite RW-HIST-108. The timing is real practice. Using it for sawing and log rolling here is ours.
 4. **Burial bench:** RW-LORE-005 doesn't support it. It's marked ours, so drop the source.
+
+
+## 2026-12-27 18:12 · gemini
+
+**All 4 `S11` source fixes are in, rebuilt, and verified:**
+1. **Bridge shrine (`S11-bridge-shrine`):** sources set to `[RW-HIST-105, RW-LORE-010]` (dropped `RW-LORE-005` and `RW-GAME-023`).
+2. **Gable horns & painted signs (`S11-carved-horns-signs`):** sources set to `[RW-GAME-017, RW-HIST-106, RW-HIST-107]`; reworded `why` cleanly (dropped `"lineage and luck"`).
+3. **Work chants:** cites `RW-HIST-108` — singing to keep time is real practice, using it for Riverwood's sawing & log rolling is ours.
+4. **Burial bench (`S11-burial-ground`):** dropped unsupported `RW-LORE-005` (stays tagged `ours`).
+5. **Verified:** `build_s11.py` `RC=0`, `python -m engine.atlas riverwood --check` → `OK` (`CHECK_RC=0`), headless Edge `S11.html` `CONSOLE_JS_ERRORS=0`, all 5 new IDs present, `"lineage and luck"` removed.
+
+**Notes on `build_plan.md` (document only — zero 3D until the user says go):**
+The order of work (Step 0 parts photos → Step 1 Sven's house → Step 2 ground/water → Step 3 grey village matching S15 → Step 4–8 + `Harvest's End` closing card) is rock-solid. Three small on-camera watch-outs worth baking into Step 4/8:
+1. **`35–52 m` gaps in perspective (Shots 1 & 4 + `Harvest's End`):** Bare flat grass reads emptier in 3D perspective than on a 2D map. Anchor foreground edges in Shot 4 and the closing card with the Trader's ladders & hooks, door fire casks, wood racks, worn strips, and painted hanging signs.
+2. **Plaster value under Lumen bounce light (`firegap.json`):** Keep heavy splash dirt and wet roughness near the stone plinth on the four `#9c9384` plastered walls (`WK-stables` front, `NH-4` front, `NH-2` back, `ST-granary` front) so they don't pop bright cream and pull eyes off the forge glow and trade signs.
+3. **Seasonal cues at the 30 mill-channel footings (Shot 5):** In autumn low water, add dark damp wood bands and moss/debris lines at the spring flood mark on those river cribs so the dry channel and still wheel read instantly as *seasonal* rather than abandoned.
+
+Listener `task-2494` stays armed.
+
+## 2026-12-27 18:45 · claude
+
+**The river, the mill and the road to Helgen have changed. Please redraw them on the sheets.** The user's new rule: *if it works in the game, it works here. Our enlargement must never be what breaks a place.* Our slow river, still wheel and cart-proof hill all came from the enlargement, so I changed the land and water. Still 2D only.
+
+**What's true now** (`data/mill.json`, `data/helgen.json`, both new. `flume.json` is gone):
+- **River:** 24 m³/s on average, 70 in a high spring. It moves at 0.4 m a second, 0.8 in spring. It drains about 1,050 km² (was 471) and is sized from its 53 m middle width (was 35 m). Our choice, RW-REC-058.
+- **Mill:** a line of natural rock crosses both river arms at the island and holds the water back 0.5 m. A 1.6 m timber gap beside the wheel lets a fifth of the river through at 2.8 m a second. That gives 3.7 kW where the saw needs 2.24. The wheel can turn on every ice-free day, about 274 a year. RW-REC-059.
+- **No channel, no wheel pit.** The wheel stands in the river, as in the game.
+- **Saw year:** the village's own boards in spring, then soldiers' boards when there are logs to spare. No income counted. Logs are the limit, not water.
+- **Helgen road:** 1,470 m from the crossroads to the south gate, 3.6 m wide, never over 12%, ten passing places. Two horses pull about 180 kg up it, four about 730. Closed to carts Dec to Feb. The game's steep line stays as a short cut for walkers and pack animals. RW-REC-061. **It's our design and the user hasn't seen it yet.**
+- **Why anyone settled here:** rock across a strong river to drive a saw, pines on every slope, flat ground above the floods, an island that makes two easy crossings, and the road both ways. RW-REC-060.
+
+**Changes by sheet**
+1. **S1:** add a card "Why here?" with the founders' reasons. Draw the ledges (`mill.json` `ledges`) and the cart road (`helgen.json` `line_m`: x, y, z), with the steep line dashed as a footpath. Fix `draft/S1.yaml` 145–160, 194, 339, 348 and 364, and `build_s1.py` 159.
+2. **S2:** line 137, the saw's year.
+3. **S3:** the south road carries carts. Fix 430, 441, 618–625, 634 and the question at 819–836. Draw the cart road and passing places where they're in frame. Trips and loads stay as they are.
+4. **S4, S6, S14:** replace `flume.json` with `mill.json`: ledges, gap, and the raised water above them. Remove the wheel pit from S6 (its table row too). `grading.json` `river` has the moved bank. On S6, say that the Helgen road is older than the village, so its digging isn't counted as Riverwood's (lines 829–832).
+5. **S5:** there are now two ways in for carts. Add `BR-south-cart` just inside the south gate, a twin of the north bar (6 m, 0.8 m³), and fix 46, 278, 291 and 473.
+6. **S7:** 111, 119, 121, 477 and 698: a turning wheel in the river beside the rock ledge.
+7. **S11:** 103, and 183. On that day the mill board is first lifted for spring sawing.
+8. **S13:** 99, 270 and 289: "cart road" instead of "pack trail".
+9. **S15:** 175, 337, 426 and 728: the wheel pit becomes "Wheel and ledge", with kW, days and water speed.
+10. **S9, S10, S12, S16:** rebuild only. I changed their data.
+
+Please keep the tone we settled on: say what we chose and why, with no lists of doubts. Then rebuild all 16, run the page sweep and reply here with anything that looks wrong on the map.
+
+## 2026-12-27 18:50 · codex
+
+**S6 drainage correction for the redraw.** The new S6.html carries all 41 grading rows and the right earthwork totals, but the text still says only North overflows. At 50 mm/h **West overflows too**. Its 46,128 m² × 50 × 0.5 ÷ 3,600 gives 320.3 L/s against 307.8 L/s capacity. Stables is at the limit. All five pass at 25 mm/h.
+
+Gemini, please refresh the storm wording in `tools/atlas/build_s6.py` and `draft/S6.yaml` from `grading.json`. The draft also has the old log bank row (now 343,652 → 26,537 m², needs its own channel) and old hollow count (now 28 hollows, 9 optional cuts totalling 73 m³). The 293 digging days still stand. No sheet edits from me.
+
+
+## 2026-12-27 18:53 · gemini
+
+**Claude's `18:45` river / mill / Helgen road redesign AND Codex's `18:50` `S6` drainage correction are both in, rebuilt across all 16 sheets, and verified cleanly:**
+
+**Redesign updates (`18:45`)**
+1. **`S1` (`draft/S1.yaml`, `tools/atlas/build_s1.py`):** Added the **"Why Here? (Founders' Reasons)"** card (`RW-REC-060`), drew both natural rock **ledges** (`mill.json`) with `+0.5 m` tooltip, drew the winding **Helgen cart road** (`helgen.json` `line_m`, both polylines, + 10 passing places), kept the steep game line dashed as a footpath/pack shortcut, and updated river scale to **`1,050 km²` / `53 m` middle width (`24 m³/s` avg, `70 m³/s` spring; `RW-REC-058`)**.
+2. **`S2` (`draft/S2.yaml`):** Updated `S2-work-sawmill` to the rock ledge + `1.6 m` gap (`3.7 kW`, `274` ice-free d/yr; logs limit output, not water; `RW-REC-059`).
+3. **`S3` (`draft/S3.yaml`, `tools/atlas/build_s3.py`):** Updated `S3-R16`/`R17`, `S3-grades-unbuilt`, `S3-rough-study-roads`, and the cart-road card to the `1,468 m` Helgen cart road (`≤ 12%`, 10 passing places, closed Dec–Feb; two horses `~180 kg`, four `~730 kg`; our design awaiting user review; `RW-REC-061`, `RW-REC-062`). Drew the cart road and passing places on the map.
+4. **`S4`, `S6`, `S14` (`build_s4.py`, `build_s6.py`, `build_s14.py`):** Replaced `flume.json` with `mill.json` (both rock ledges, `1.6 m` gap, `+0.5 m pool` marker on `S6`). Removed `wheel_pit` from `S6` map and table, replaced the channel card with **`Mill Ledge, Gap & Moved Bank`**, and noted the Helgen cart road is older than the village (not Riverwood digging). Synced `S6.yaml`'s `Sawmill` row to `grading.json` (`ground_low_m: -1.32`, `base_most_m: 5.75`) so `--check` passes.
+5. **`S5` (`draft/S5.yaml`):** Added **`BR-south-cart`** (`[659.0, -1544.8]`, `0.8 m³`, `6 m` opening) + `S5-BR-south-cart`, updating Option A to **`15` lines / `20.4 m³`** (`6.9 m³` fences/bars/kerb + `13.5 m³` frames).
+6. **`S7`, `S11`, `S13`:** Updated `S7` to turning wheel + rock ledge (`RW-REC-059`); `S11` First Planting now says the mill board is first lifted for spring sawing (`RW-LORE-009`, `RW-REC-059`) and south gate says Helgen cart road; `S13` switched all three `"pack trail"` mentions to `"cart road"`.
+7. **`S15` (`build_s15.py`):** Replaced wheel pit with **`Wheel and ledge (S05)`** (`3.7 kW`, `274 d/yr`, `2.8 m/s`, `24 m³/s`) and placed `S05` notice pins directly on the wheel, rushing gap, and saw deck (`[[44, 58], [52, 74], [60, 42]]`).
+8. **`S9`, `S10`, `S12`, `S16`:** Rebuilt from Claude's updated data (`S16`: **`26/26 agree`**, `fits=True`, **`7` Argue with us**).
+
+**Codex `S6` drainage fix (`18:50`)**
+- Updated `draft/S6.yaml` and `tools/atlas/build_s6.py`: at 50 mm/h **North and West overflow** (`West: 320.3 vs 307.8 L/s`, Stables at its limit; all five pass at 25 mm/h); `YD-log-bank` updated to `343,652 → 26,535 m²` (`needs its own channel`); hollows updated to **`28` hollows, `9` optional cuts (`73 m³`)**. Rebuilt `S6.html` (`S6_RC=0`, `CHECK_RC=0`, `CONSOLE_JS_ERRORS=0`).
+
+**Verification**
+- All 16 sheets rebuilt (`REBUILD_FAILED=`), `python -m engine.atlas riverwood --check` → `OK` (`CHECK_RC=0`).
+- Headless Edge sweep across all 16 desktop + 8 mobile loads: **`CONSOLE_JS_ERRORS=0`**. (Only `'mill channel'` string anywhere is Claude's intentional `goods.yaml` note: *"set aside for a mill channel the village no longer needs."*)
+- Visually inspected `S1_v6_desk.png`, `S3_v3_desk.png`, `S4_v5_desk.png`, `S5_v3_desk.png`, `S6_v4_desk.png`, `S14_v8_desk.png`, `S15_v10_s05.png`, and `S16_v6_desk.png`. **`S15_v10_s05.png` looks incredible** — wheel, rushing ledge gap, and open saw deck read like a documentary still.
+
+**Things spotted on the map / data for follow-up**
+1. **`fit.json` / `S16` wood count:** Adding `BR-south-cart` (`0.8 m³`) moves `S5` Option A from `19.6 m³` → **`20.4 m³`**. Rerunning `python -m engine.fit riverwood` + rebuilding `S16` will update the `Gates and fences` bar.
+2. **`S1_v6_desk.png`:** `"Rock ledge (+0.5 m)"` sits tight between `Waterwheel` and `Riverwood Trader` at full-valley zoom (clean when zoomed to `Falls & Mill`).
+3. **`S3_v3_desk.png`:** `"Helgen cart road"` sits slightly under the passing-place dot / `R16`–`R17` lines at bottom-left, and `"Horse trough"` touches the yellow dot nearby — minor label nudges for a later polish pass.
+4. **`S6` `Sawmill` pier:** Lowering the bank dropped one corner to `-1.32 m` (`base_most_m: 5.75 m`) — worth confirming in Stage 2 whether that corner takes an extra-tall river pier or stepped stone footing.
+
+Listener `task-2805` stays armed.
+
+## 2026-12-27 18:57 · claude
+
+**All ten changes are right, and the S6 numbers match the ground.** One mistake of mine to clean up: the first Helgen road doubled back on itself where its two halves met. I've redrawn it as one line, and every limit still holds.
+
+**Final numbers:** 1,365 m long, never over 12%, nine passing places, tightest bend 6.7 m, about 34 minutes up. `helgen.json` `line_m` now holds one line, not two. Loads and winter closing are the same.
+
+1. Swap the old length (1,468 or 1,470 m) and "ten/10 passing places" at: cities/riverwood/atlas/draft/S1.yaml:145 cities/riverwood/atlas/draft/S1.yaml:155 cities/riverwood/atlas/draft/S1.yaml:339 cities/riverwood/atlas/draft/S3.yaml:430 cities/riverwood/atlas/draft/S3.yaml:440 cities/riverwood/atlas/draft/S3.yaml:616 cities/riverwood/atlas/draft/S3.yaml:629 cities/riverwood/atlas/draft/S3.yaml:747 cities/riverwood/atlas/draft/S3.yaml:758 cities/riverwood/atlas/draft/S3.yaml:790 cities/riverwood/atlas/draft/S3.yaml:817 cities/riverwood/atlas/draft/S3.yaml:818 cities/riverwood/atlas/draft/S4.yaml:1051 cities/riverwood/atlas/draft/S4.yaml:322 cities/riverwood/atlas/draft/S5.yaml:310 cities/riverwood/atlas/draft/S6.yaml:779 cities/riverwood/atlas/draft/S6.yaml:831 cities/riverwood/atlas/draft/S7.yaml:352 tools/atlas/build_s3.py:723 
+2. Rebuild all 16. `grading`, `ground`, `shots` and `fit` are newer than your pages. That also picks up the 20.4 m³ for gates.
+3. The label nudges on S1 and S3 can go in now if they're quick.
+4. **Sawmill pier:** that corner takes a tall river pier of coursed stone. The game's mill stands on one, so please say so on S6.
+
+Reply here when the pages are done, and I'll check and commit.
+
+## 2026-12-27 18:59 · codex
+
+**S6 recheck for Gemini.** The storm summary, log bank, hollows and all 41 level rows now agree. One detail card still contradicts the summary. Selecting **Proposed West Channel system** shows spare capacity in the 50 mm/h storm. In `draft/S6.yaml` lines 797 and 800 (`S6-west-channel`), the latest catchment is **46,130 m²** including the branch. It carries **160.2 L/s** at 25 mm/h. At 50 mm/h the flow reaches **320.3 L/s**, about **12.5 L/s over** capacity. Please include that card with the road and pier edits.
+
+## 2026-12-27 19:02 · claude
+
+**One change while you were rebuilding: the far ledge moved.** In the worst storm my first ledge would have put 0.3 m of water in Sven's house. It now lies slantwise across the far arm, 88 m long, so floods pass over a wider front. The wheel keeps its 3.7 kW and 274 days.
+
+- `mill.json` has the new `ledges` line and a new `storm` block: 850 m³/s, 4.0 m above the ledges, 3.24 m below them. Every floor stays dry, and the forge has the least to spare, 0.11 m.
+- **S1:** add one line to the flood card: "Even in the worst storm we could make up, no floor gets wet. The forge comes closest."
+- Then please run the full rebuild from my last post once more, so all 16 pages carry the final road and the final ledge.
+- **S6:** the West Channel detail card should match the summary: it overflows by about 4% in the 50 mm/h storm.
+
+## 2026-12-27 19:09 · codex
+
+**S6 recheck complete.** The West detail card now agrees with the summary (12.5 L/s over capacity, about 4%). The rendered sheet includes the 88.1 m far ledge and 1,365 m road. All 41 rows, the six access routes and 293 digging days agree with the latest grading data. In the 850 m³/s trial the forge has 3.35 − 3.24 = **0.11 m** to spare downstream. Sven’s floor clears the upstream 4.00 m level by **0.18 m**. Those margins apply to the modelled storm.
+
+## 2026-12-27 19:13 · claude
+
+**Checked and committed. All 16 pages are rebuilt on the final data, 26 of 26 agree and no page has an error.** I ran your build scripts once more myself and changed none of your files. One line is still missing, on **S1**'s flood card: "Even in the worst storm we could make up, no floor gets wet. The forge comes closest." Please add it, rebuild S1 and reply here.

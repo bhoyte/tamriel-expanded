@@ -1,5 +1,7 @@
 # Why Riverwood's river is so big
 
+> **Changed on 27 December 2026.** We now size the river from its middle width of 53 m, not the 35 m mill arm, and we keep the game's own depth when we widen it. It averages about 24 m³ a second and moves at about 0.4 m a second, 0.8 in spring. The land feeding it becomes about 1,050 km², still inside the range the books allow. This size is our choice. The smaller figures below are the older case.
+
 **Lore sets the size of the river. The land that feeds it has to be about 470 km², not the 1.7 km² drawn on our enlarged map, and the journeys described in Skyrim's own books allow that.** This is a reconstruction. It does not close Layer 2, which stays `proposed`.
 
 [Results](../../pipeline/cities/riverwood/hinterland.json) · [Settings](city.yaml) · [Model](../../engine/hinterland.py) · [Visible water](water.md) · [Literal-map study](seasonal.md)

@@ -96,7 +96,7 @@ surfaces:
 
   - id: packed_earth
     name: Packed dirt & worn village street
-    where: Main street (KC-1), pack apron, yards & south pack trail
+    where: Main street (KC-1), pack apron, yards & Helgen cart road
     new_hex: "#6e5a44"
     weathered_hex: "#58493a"
     wet_hex: "#362b21"
@@ -267,7 +267,7 @@ plants:
     name: Understory fern & bracken
     where: Shaded rocky flanks behind Faendal's, Gerdur's & South Gate trail
     season_shift: Fresh bright green spring → copper-rust autumn mat → snow-flattened.
-    visual_job: Deep foreground texture framing arrival shots along the pack trail.
+    visual_job: Deep foreground texture framing arrival shots along the cart road.
     colour_hex: "#7d532d"
     origin: game
 
@@ -286,7 +286,7 @@ seasons:
     village_cues: Fresh pine boughs on North Gate, open stickered board rack filling, garden fences freshly latched, damp puddles in hollows.
   - season: Late summer (Jul – Aug)
     light: Clear warm sun reaching upper bench longest; cool deep shadows under pines.
-    snow_and_water: No snow except distant peaks; clear teal-green river, dry dusty ruts on pack trail, horse ramp fully open.
+    snow_and_water: No snow except distant peaks; clear teal-green river, dry dusty ruts on cart road, horse ramp fully open.
     village_cues: Lush kitchen gardens & yarrow flowers along wattle fences, linen drying lines behind NH-2, low smoke plumes (cooking only).
   - season: Golden autumn (Sep – Nov · Shots S01–S06)
     light: Low amber afternoon sun (14:30), long soft shadows raking across plank walls and sagging roofs, subtle valley mist.

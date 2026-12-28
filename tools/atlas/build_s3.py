@@ -350,6 +350,13 @@ def build() -> None:
         "contours": base["contours_compact"],
         "landmarks": landmarks_s3,
         "rough_study": {"status": rough["status"], "roads": rough_roads},
+        "helgen": (lambda hp: {
+            "length_m": hp.get("length_m"),
+            "wide_m": hp.get("wide_m"),
+            "steepest_pct": hp.get("steepest_pct"),
+            "line_m": [[[round(float(p[0]), 1), round(float(p[1]), 1)] for p in seg] for seg in hp.get("line_m", [])],
+            "passing": hp.get("passing", []),
+        } if hp else None)(json.loads((DATA_DIR / "helgen.json").read_text(encoding="utf-8")) if (DATA_DIR / "helgen.json").exists() else None),
         "walkable_overlay": walkable_overlay,
         "items": s3_yaml["items"],
         "shows_to_item": shows_to_item,
@@ -689,7 +696,7 @@ function buildMap() {
   });
   const markers = [
     { at: D.bucket_marker.at_m, col: '#22d3ee', lbl: 'Bucket spot', item: 'S3-water-marker', shape: 'diamond', dx: -6, dy: -6, anch: 'end' },
-    { at: D.water.trough_at_m, col: '#7dd3fc', lbl: 'Horse trough', item: 'S3-water-horses', shape: 'square', dx: 6, dy: 8, anch: 'start' },
+    { at: D.water.trough_at_m, col: '#7dd3fc', lbl: 'Horse trough', item: 'S3-water-horses', shape: 'square', dx: 8, dy: 14, anch: 'start' },
   ];
   if (D.water.upstream_point_m) {
     markers.push({ at: D.water.upstream_point_m, col: '#34d399', lbl: 'Upstream bank (+1 m)', item: 'S3-water-upstream', shape: 'circle', dx: -6, dy: -7, anch: 'end' });
@@ -712,6 +719,32 @@ function buildMap() {
     gm.addEventListener('click', ev => { ev.stopPropagation(); selectItem(m.item); });
   });
   layerGroups.water = gW;
+
+  // Helgen cart road (≤12%, 9 passing places) wherever in frame
+  if (D.helgen && D.helgen.line_m && D.helgen.line_m.length) {
+    const gH = el('g', { id: 'ly-helgen' }, svg);
+    D.helgen.line_m.forEach(seg => {
+      const hStr = seg.map((p, i) => {
+        const [sx, sy] = toSvg(p[0], p[1]);
+        return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+      }).join(' ');
+      el('path', { d: hStr, fill: 'none', stroke: '#3a2b18', 'stroke-width': '5.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-opacity': '0.85' }, gH);
+      const hp = el('path', { d: hStr, fill: 'none', stroke: '#e8c468', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gH);
+      el('title', {}, hp).textContent = `Helgen cart road (our design): ${D.helgen.length_m} m, ${D.helgen.wide_m} m wide, ≤${D.helgen.steepest_pct}%, ${(D.helgen.passing||[]).length} passing places (closed Dec–Feb)`;
+    });
+    (D.helgen.passing || []).forEach(pp => {
+      const [px, py] = toSvg(pp.at_m[0], pp.at_m[1]);
+      const pc = el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '2.8', fill: '#f6d887', stroke: '#1e1608', 'stroke-width': '1.0' }, gH);
+      el('title', {}, pc).textContent = `Passing place (${pp.part}, dig ${pp.dig_m} m)`;
+    });
+    const seg1 = D.helgen.line_m[1] || D.helgen.line_m[0];
+    const lp = seg1.find(p => p[0] >= 530 && p[1] >= -1565) || seg1[seg1.length - 1];
+    if (lp) {
+      const [hx, hy] = toSvg(lp[0], lp[1]);
+      const htx = el('text', { x: hx - 6, y: hy + 16, 'text-anchor': 'end', fill: '#f6d887', 'font-size': '5.6', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '2.2', 'paint-order': 'stroke', class: 'home-lbl' }, gH);
+      htx.textContent = 'Helgen cart road';
+    }
+  }
 
   // Contours
   const gC = el('g', {}, svg);

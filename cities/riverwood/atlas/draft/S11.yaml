@@ -22,7 +22,6 @@ items:
     job: Quiet grave plot on the dry northeast bench set 99 m clear of every home and garden bed and 80 m clear of every drainage channel, well above every flood band.
     why: Riverwood has no stone Hall of the Dead or priest. A poor timber village uses shallow turf mounds, low fieldstone cairns and simple split-pine markers that weather quietly back into grass.
     basis: design
-    sources: [RW-LORE-005]
 
   - id: S11-bridge-shrine
     name: Wayside timber shrine at the North Bridge
@@ -34,7 +33,7 @@ items:
     job: Small wayside shrine beside the bridge head dedicated chiefly to Kyne (wind, sky and travellers' weather) and Mara (hearth and home) — quiet, weathered, un-gilded.
     why: Nords honour the Divines and Kyne especially in outdoor mountain valleys; poor villages historically kept modest timber wayside posts at road crossings. Any Talos token stays private or hidden during the 4E 201 civil war ban.
     basis: design
-    sources: [RW-LORE-005, RW-GAME-023]
+    sources: [RW-HIST-105, RW-LORE-010]
 
   - id: S11-gathering-green
     name: Village moot & bonfire green (river flat)
@@ -101,7 +100,7 @@ items:
     category: custom
     origin: game
     at_m: [655.0, -1544.4]
-    place_note: South pack trail entry · open frame, soldiers off camera on ordinary days
+    place_note: Helgen cart road entry · open frame, soldiers off camera on ordinary days
     shows_no_people: Bare pack-worn earth between posts, carved road arrow on the southbound frame post, and one cold campfire ring outside the south gate — nothing more.
     job: Recognisable southern threshold marking the transition from Helgen mountain forest into village land; wartime tension reads only through a single cold campfire ring outside the gate.
     why: Episode 1 shows an ordinary working day with no characters or flags — one cold campfire ring outside the south gate nods to the civil war without building fortifications.
@@ -128,9 +127,9 @@ items:
     place_note: Inn, Gerdur's, Trader, Alvor's & Sawmill
     shows_no_people: Weathered ochre/oxblood painted wood signs (anvil, mug, claw/balance, sawblade) swinging on wrought-iron hooks; carved dragon-prow or crossed-plank finials on Inn & Gerdur's.
     job: Humble decoration that carries real function — naming shops for illiterate travellers while echoing Skyrim's iconic Nordic roof silhouettes.
-    why: Rural northern Europe carved horse-heads or dragon horns along roof ridges for lineage and luck, and hung simple pictograph signs so tired strangers read the street at a glance.
+    why: "The crossed boards protect the edge of the thatch from the wind, and carvers in northern Germany finished them as horse heads. Nobody knows for sure what the horses meant. Pictures on signs told travellers who couldn't read where to sleep and shop."
     basis: design
-    sources: [RW-GAME-017]
+    sources: [RW-GAME-017, RW-HIST-106, RW-HIST-107]
 
   - id: S11-garden-rule-custom
     name: Shared garden-gate rule & flower borders
@@ -181,7 +180,7 @@ feasts:
     where: Village Moot Green & sawmill bank
     origin: game
     marks_left: Fresh pine boughs tied to the North Gate & mill post, damp ash ring of a morning warming fire, sharpened saw wedges stacked clean, chalked dispute marks wiped off the plank.
-    story: Date is Tamriel lore (RW-LORE-009). The mill channel opens for spring sawing, and — following lore tradition — neighbours settle their quarrels on this day at the moot green.
+    story: "Date is Tamriel lore (RW-LORE-009). On that day the mill board is first lifted for spring sawing (RW-REC-059), and — following lore tradition — neighbours settle their quarrels at the moot green."
   - name: Mid Year · 16 Mid Year
     when: 16 Mid Year (longest light)
     where: Village Moot Green (river flat)
@@ -203,7 +202,7 @@ songs:
   - title: Work-timing chants & sawing rhythm
     origin: real practice
     where: Log-rolling bank, sawmill deck & winter felling woods
-    note: Simple steady call-and-response rhythm used historically by two-person crosscut and log-rolling crews to move heavy timber safely together without crushing hands or feet.
+    note: Singing to keep time together is real practice (RW-HIST-108, incl. lumberjacks). Using it for Riverwood's sawing and log rolling is ours.
 
 quarrels:
   - topic: Saw-turn & board-stack priority (including wartime soldiers' orders)

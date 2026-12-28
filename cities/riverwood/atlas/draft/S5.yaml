@@ -43,7 +43,7 @@ boundaries:
   stops: Loaded carts up to 15% slope (river open or frozen; at 20% slope a 1.6 m gap opens beside it)
   does_not_stop: Walkers stepping over or round, carts able to climb a 20% bank, pack mules led off-track, wolves
     or climbers
-  role: Cheapest real vehicle checkpoint in the valley (0.8 m³ across the sole 15% cart entry)
+  role: Cheapest real vehicle checkpoint on the north bridge road (0.8 m³; twin BR-south-cart guards the Helgen cart road)
 - id: GT-south
   label: South Gate Frame (Shifted to Road)
   kind: gate
@@ -62,6 +62,24 @@ boundaries:
   stops: Nothing on foot or wheels (an open frame with no doors)
   does_not_stop: Walkers skirting the banks, riders, wolves, bandits, fire or dragons
   role: South-road arrival landmark ahead of the road-side soldier muster point
+- id: BR-south-cart
+  label: South Cart Drop-Bar
+  kind: bar
+  draw_type: cart_bar
+  height_m: 1.4
+  line_m: [[659.0, -1548.3], [659.0, -1541.3]]
+  length_m: 7.0
+  net_built_m: 1.0
+  openings:
+  - at_m: [659.0, -1544.8]
+    width_m: 6.0
+  made_of: log_wall
+  timber_m3: 0.8
+  share_spare_pct: 1.7
+  who_opens: Sawyers or watch households expecting Helgen freight carts (shut Dec–Feb when the road closes to carts, and at dusk)
+  stops: Loaded carts arriving up the Helgen cart road (RW-REC-061)
+  does_not_stop: Walkers stepping round, pack mules led off-track, wolves or climbers
+  role: Twin pivoted timber bar (0.8 m³) just inside the south gate controlling Riverwood's second cart entry
 - id: GT-east
   label: East Gate Frame
   kind: gate
@@ -275,7 +293,7 @@ items:
 - id: S5-BR-north-cart
   shows: BR-north-cart
   name: North Cart Drop-Bar
-  job: Pivoted heavy timber drop-bar closing the only 15%-slope cart entrance in Riverwood
+  job: Pivoted heavy timber drop-bar closing the north bridge cart entry (paired with BR-south-cart)
   why: Bare-ground testing finds exactly one narrow gap gentle enough for a loaded cart (up to 15% slope) — whether
     the river is open or frozen. One 6 m pivoted rail between two log posts uses just 0.8 m³ of wood (2% of spare
     yearly timber) and controls ordinary freight carts far better than long decorative wings. If a lighter cart can
@@ -285,10 +303,19 @@ items:
   at_m: [790.9, -1396.1]
   sources: [RW-REC-046, RW-HIST-084, pipeline/cities/riverwood/atlas/data/bounds.json]
   next: Keep the 6.0 m swing clear for pack strings and bridge-side lumber loads.
+- id: S5-BR-south-cart
+  shows: BR-south-cart
+  name: South Cart Drop-Bar
+  job: Twin pivoted timber drop-bar just inside the south gate controlling the Helgen cart road entry
+  why: With the 1,365 m Helgen cart road open spring through autumn (RW-REC-061), Riverwood has two ways in for carts — the stone bridge in the north and the south gate. A twin 6 m pivoted rail (0.8 m³) closes the south road cleanly at dusk and through December–February without building a fighting wall.
+  basis: design
+  at_m: [659.0, -1544.8]
+  sources: [RW-REC-061, RW-HIST-084, pipeline/cities/riverwood/atlas/data/helgen.json]
+  next: Keep the 6.0 m swing clear on KC-1 and KC-5 for freight carts and firewood loads.
 - id: S5-GT-south
   shows: GT-south
   name: South Gate Frame (Shifted to Road)
-  job: Plain 7 m timber gate frame shifted south onto the pack trail (4.5 m³, clears log yard)
+  job: Plain 7 m timber gate frame shifted south onto the Helgen cart road (4.5 m³, clears log yard)
   why: The original gate pin sat against the upstream log staging yard and crossed a woodland path, and testing showed
     a raised deck here sees almost no more of the south road than standing on the ground (43% versus 40%, both reaching
     171 m). Shifting a plain 7 m timber frame 22 m south onto the real approach road clears log handling and stays
@@ -470,8 +497,7 @@ items:
   job: Honest inventory of every deliberate departure from Skyrim's vanilla gates and fences
   why: 1) Replaces long roofed wing walls with three plain timber gate frames (13.5 m³ total; short roofed walkways
     ~67 m³ shown for comparison). 2) Shifts South Gate about 22 m south onto the real approach road so it clears the
-    log yard and woodland path. 3) Adds a pivoted north cart drop-bar (0.8 m³) controlling the sole 15%-slope cart
-    entry. 4) Adds continuous woven wattle fences for both gardens (2.8 m³), a night pen for the cow and chickens
+    log yard and woodland path. 3) Adds twin pivoted cart drop-bars (BR-north-cart and BR-south-cart, 0.8 m³ each) controlling both cart entries — the north bridge and the Helgen cart road. 4) Adds continuous woven wattle fences for both gardens (2.8 m³), a night pen for the cow and chickens
     (0.9 m³), and a stable corral (0.5 m³). 5) Adds baffled L-shaped privy screens, manure screen, horse-bank rail,
     T5 shoulder rail, and a non-flammable stone spark kerb at Alvor's forge. 6) Keeps no ring wall — matching Alvor,
     Gerdur and the Whiterun guard.
@@ -558,17 +584,17 @@ options:
     name: Option A · Plain Frames, Cart Bar & Fences (Recommended)
     verdict: recommended
     summary: No ring wall. Three plain 7 m timber gate frames (13.5 m³ total; short 10–12 m roofed walkways ~67 m³
-      shown for comparison), one north cart drop-bar (0.8 m³), woven fences for gardens and stock, baffled privy screens,
-      bank rails and a stone forge kerb (6.1 m³) — about 20 m³ total.
+      shown for comparison), twin north & south cart drop-bars (1.6 m³ total), woven fences for gardens and stock, baffled privy screens,
+      bank rails and a stone forge kerb (5.3 m³) — 20.4 m³ total.
     metrics:
-      length_m: 313.5
-      timber_m3: 19.6
-      fences_bar_m3: 6.1
+      length_m: 320.5
+      timber_m3: 20.4
+      fences_bar_m3: 6.9
       gates_m3: 13.5
-      years_spare_wood: 0.43
-      closes_valley: No (carts at 15% stopped by north bar; stock & gardens enclosed)
-    pros: ['Fences, pens, screens, rails, stone kerb & cart bar take just 6.1 m³ (13% of spare yearly wood).', 'All
-        14 lines together use about 20 m³ (19.6 m³ table baseline, about 43% of one year''s 46 m³ spare wood before repairs, or 54% of the 36.3 m³ left after yearly repairs).', 'Zero collisions
+      years_spare_wood: 0.44
+      closes_valley: No (carts stopped by twin north & south drop-bars; stock & gardens enclosed)
+    pros: ['Fences, pens, screens, rails, stone kerb & twin cart bars take 6.9 m³ (15% of spare yearly wood).', 'All
+        15 lines together use 20.4 m³ (about 44% of one year''s 46 m³ spare wood before repairs, or 56% of the 36.3 m³ left after yearly repairs).', 'Zero collisions
         with kept-clear routes, approved buildings, gardens or river views.']
     cons: ['Open frames stop nobody on foot or wheels; villagers remain open to bandits, wolves or dragons.', Short
         roofed walkways matching Skyrim's look would push gate timber from 13.5 m³ to ~67 m³.]

@@ -26,10 +26,11 @@ MADE_FROM = {  # Each data file and the layers it must be newer than
     "rooms": ["buildings.yaml", "goods.yaml", "grading"],
     "services": ["services.yaml", "movement"],
     "grading": ["grading.yaml"],
-    "flume": ["flume.yaml", "views.yaml", "rooms", "grading"],
+    "mill": ["mill.yaml", "grading"],
+    "helgen": ["helgen.yaml"],
     "firegap": ["buildings.yaml", "rooms"],
-    "ground": ["ground.yaml", "grading", "services", "flume"],
-    "shots": ["views.yaml", "rooms", "ground", "flume"],
+    "ground": ["ground.yaml", "grading", "services", "mill"],
+    "shots": ["views.yaml", "rooms", "ground", "mill"],
 }
 
 
@@ -38,7 +39,7 @@ class Layers:
         self.out, self.src = paths(city)
         self.data = self.out / "data"
         read = lambda n: json.loads((self.data / f"{n}.json").read_text(encoding="utf-8"))
-        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "flume", "firegap"):
+        for n in ("people", "bounds", "grading", "services", "rooms", "ground", "shots", "mill", "helgen", "firegap"):
             setattr(self, n, read(n))
         for n in ("fit", "goods", "days", "buildings", "views"):
             setattr(self, n + "_y", load_yaml(self.src / f"{n}.yaml"))
@@ -177,14 +178,15 @@ def work_and_wood(L):
     yield "Does S12 count the same spare wood as S9?", abs(totals["spare_logs_m3_year"] - up["headroom_after_m3"]) < 0.1, {"S9 m3_year": round(up["headroom_after_m3"], 1), "S12 m3_year": totals["spare_logs_m3_year"]}, ""
     L.first_build = first_build(L, spare)
 
-    pit = L.shots["wheel_pit"]
-    inn6 = L.grading.get("wheel_pit")
-    yield "Is the wheel pit on the ground plan?", bool(inn6) and abs(inn6["dig_m3"] - pit["dig_m3"]) < 5, {"S15 dig_m3": pit["dig_m3"], "S6 dig_m3": inn6 and inn6["dig_m3"], "days": round(pit["dig_m3"] / r["dig_m3_day"])}, "S6 and S15"
-
-    f = L.flume
-    race = next(j for j in up["jobs"] if j["name"] == "Mill, race and wheel")
-    built = f["boards_m3"] + f["round_wood_m3"]
-    yield "Can water reach the mill wheel?", not f["problems"] and f["carries_l_s"] >= f["needs_l_s"] and abs(race["annual"] * 20 / built - 1) < 0.1, {"carries_l_s": f["carries_l_s"], "needs_l_s": f["needs_l_s"], "channel wood m3": round(built, 1), "S9 repairs, 20 years m3": round(race["annual"] * 20, 1)}, "S6, S9 and S15"
+    m, w = L.mill, L.mill["wheel"]
+    hung = [s for s in L.goods_y["upkeep"]["jobs"] if s["name"] == "Mill wheel, gap and walkways"]
+    yield "Does the river turn the mill wheel?", not m["problems"] and w["kw"] >= w["needs_kw"], {"kW": w["kw"], "needs kW": w["needs_kw"], "days a year": w["turns_days"], "river m3/s": m["river"]["mean_m3s"]}, "S1, S6 and S15"
+    shifts = sum(L.people["stages"]["44"]["months"]["work_days"]["mill"])
+    yield "Is the wheel turning whenever the saw is needed?", all(d > 0 for d in w["can_saw_by_month"][2:5]) and w["can_saw_days"] >= shifts, {"can saw, days": w["can_saw_days"], "saw shifts": shifts}, "S9 and S10"
+    h = L.helgen
+    slope = max(w["steepest_pct"] for w in L.grading["ways"] if w["id"] == "KC-1")
+    yield "Can a loaded cart get from Helgen to the Inn?", not h["problems"] and max(slope, h["steepest_pct"]) <= 12, {"road m": h["length_m"], "steepest %": h["steepest_pct"], "gate to Inn %": slope, "two horses pull kg": h["uphill_kg"]["2"], "four pull kg": h["uphill_kg"]["4"]}, "S1, S3 and S5"
+    yield "Are the wheel, gap and walkways kept in repair?", bool(hung) and hung[0]["annual"] >= m["timber_a_year_m3"] and hung[0]["person_days"] >= m["ledge_days"], {"S9 wood m3": hung and hung[0]["annual"], "wheel and gap need m3": m["timber_a_year_m3"], "S9 days": hung and hung[0]["person_days"]}, "S6 and S9"
 
 
 def fire(L):

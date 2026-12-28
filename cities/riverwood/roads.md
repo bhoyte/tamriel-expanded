@@ -27,9 +27,22 @@ The game's road climbs a 12 m hump about 250 m before the gate, at 22–27%. Hol
 
 About 45 m of it has loose boulders in the way, up to 3.2 m tall in the game. A road crew would have to clear them. No boulders have been placed in Unreal yet. The other roads are clear of real rock.
 
-## The road from Helgen is not a cart road
+## The road from Helgen
 
-The descent from Helgen to the lower road drops about 100 m in 500 m and reaches 46% in places. It keeps its surveyed ground and is painted as a track. Loaded carts could not use it. Pack animals or a much longer winding road would be needed. That fits a village whose cart trade comes from the Whiterun side.
+**Carts can reach Helgen (changed on 27 December 2026).** The game's own line reaches 46% on our enlarged ground, which no cart could climb. A cart road now winds down beside it.
+
+| Road | Length | Steepest | Most cut or fill | Tightest bend |
+| --- | ---: | ---: | ---: | ---: |
+| Crossroads to the south gate, past the Guardian Stones | 1,365 m | 12% | 3.3 m | 6.7 m |
+
+- It is 3.6 m wide, one cart, with nine passing places and a stone drain every 40 m.
+- About 1 km of its edges need dry stone walls, roughly 1,400 m³ of stone. The road is older than the village, so none of that is Riverwood's work.
+- Two horses pull about 180 kg up it. Four pull about 730 kg. The climb takes about 34 minutes without rests.
+- Packed snow closes it to carts from December to February, when freight already rests.
+- The steep old line stays as a short cut for walkers and pack animals.
+- Soil, rock and rain on the hill have not been surveyed.
+
+[Settings](atlas/helgen.yaml) · [Design step](../../engine/helgen.py)
 
 ## What else changed
 

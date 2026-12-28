@@ -108,7 +108,7 @@ items:
   - RW-GAME-017
   - RW-GAME-018
 - id: S7-Sawmill
-  name: Sawmill — open shingled mill & still wheel
+  name: Sawmill — open shingled mill & turning wheel
   shows: Sawmill
   group: known
   at_m:
@@ -116,14 +116,15 @@ items:
   - -1449.6
   job: '15.3 × 8.8 m walls, ridge 6.1 m above floor, raised piers (0.20–2.61 m). Divides into 8 whole 2 m bays (-0.7 m leftover); 45° wood shingles
     roof needs a custom roof end (nearest owned roof end is about 49° at 49.4°). Details: Open timber frame on river piers, split-pine shingles,
-    painted saw sign, waterwheel turning March to May from the 610 m wooden mill channel (stands still in autumn).'
-  why: The only shingled building in the game's seven. Shows clearly from 26 of 41 street steps with zero steps blocked by new homes — making
-    it the village's primary visual landmark along the river reach. The wheel turns March to May, fed by the 610 m wooden mill channel (170 L/s vs 110 L/s needed), and stands still in autumn. At least one-third
-    visible from 26 of 41 street steps (max share 100%).
+    painted saw sign, waterwheel turning in the river beside the natural rock ledge and 1.6 m timber gap (~274 ice-free d/yr; RW-REC-059).'
+  why: 'The only shingled building in the game''s seven. Shows clearly from 26 of 41 street steps with zero steps blocked by new homes — making
+    it the village''s primary visual landmark along the river reach. A natural rock ledge holds the river back 0.5 m and drives the wheel at 2.8 m/s (3.7 kW vs 2.24 kW needed) on every ice-free day (~274 d/yr). At least one-third
+    visible from 26 of 41 street steps (max share 100%).'
   basis: calculated
   sources:
   - RW-GAME-003
   - RW-GAME-017
+  - RW-REC-059
 - id: S7-NH-1
   name: NH-1 — Sawyer & timber-hewing family
   shows: NH-1
@@ -474,7 +475,7 @@ elevations:
   bays: 8
   leftover_m: -0.7
   gable_fit: custom
-  details: Open timber frame on river piers, split-pine shingles, painted saw sign, waterwheel turning March to May from the 610 m mill channel (still in autumn).
+  details: Open timber frame on river piers, split-pine shingles, painted saw sign, turning wheel in the river beside the rock ledge and 1.6 m gap (~274 ice-free d/yr).
   seen_steps: 26
   seen_known_steps: 26
 - id: NH-1
@@ -695,7 +696,7 @@ ready_for_unreal:
   status: Approved by user
   ready: true
 - sheet: S3
-  title: Movement & south pack trail
+  title: Movement & Helgen cart road
   status: Approved by user
   ready: true
 - sheet: S4

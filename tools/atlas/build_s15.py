@@ -38,7 +38,7 @@ NOTICE_PINS = {
     "S02": [[46, 26], [38, 72], [26, 51]],
     "S03": [[34, 67], [43, 62], [15, 65]],
     "S04": [[57, 58], [86, 49], [80, 39]],
-    "S05": [[43, 62], [82, 40], [50, 86]],
+    "S05": [[44, 58], [52, 74], [60, 42]],
     "S06": [[44, 42], [74, 46]],
     "S07": [[50, 78], [74, 72], [52, 58]],
 }
@@ -164,7 +164,7 @@ def build() -> None:
         "buildings": bldgs,
         "specials": specials,
         "shots": shots_out,
-        "wheel_pit": shots_data.get("wheel_pit", {}),
+        "mill": json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else {},
         "wheel_spec": views_yaml.get("wheel", {}),
         "bridge_spec": views_yaml.get("bridge", {}),
         "need": views_yaml.get("need", {}),
@@ -172,7 +172,7 @@ def build() -> None:
         "limits": [
             "Every shot is drawn flat from sheets S4–S14 — zero 3D tools yet.",
             "Smoke follows the valley breeze (northeast on still mornings, up-valley on warm afternoons).",
-            "A 610 m channel drives the wheel Mar–May (170 vs 110 L/s); it stands still in autumn.",
+            "A natural rock ledge and 1.6 m gap drive the wheel at 2.8 m/s (3.7 kW) on all 274 ice-free days.",
         ],
     }
 
@@ -334,7 +334,7 @@ svg#miniMap{width:100%;height:210px;display:block}
       <div class="btabs">
         <div class="grp">
           <button class="btab active" data-btab="shots">All 7 Shots</button>
-          <button class="btab" data-btab="camera">Camera, Limits &amp; Wheel Pit</button>
+          <button class="btab" data-btab="camera">Camera, Limits &amp; Wheel</button>
         </div>
         <button class="vpbtn" id="btnExpand">Expand</button>
       </div>
@@ -419,11 +419,11 @@ function renderSidebar(){
   });
 
   const pairs = D.shots.filter(s => s.seasons.length === 2).length;
-  const wp = D.wheel_pit || {};
+  const ml = D.mill || {};
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="v">${D.shots.length}</div><div class="k">Shots (${pairs} season pairs)</div></div>
     <div class="kpi"><div class="v" style="color:var(--green)">0</div><div class="k">3D tools used</div></div>
-    <div class="kpi"><div class="v" style="color:var(--cyan)">${wp.dig_m3 ?? '—'} m³</div><div class="k">Wheel pit (${wp.deepest_m ?? '—'} m deep)</div></div>
+    <div class="kpi"><div class="v" style="color:var(--cyan)">${ml.wheel?.kw ?? 3.7} kW</div><div class="k">Wheel &amp; ledge (${ml.wheel?.turns_days ?? 274} d/yr)</div></div>
     <div class="kpi"><div class="v" style="color:${D.problems.length ? 'var(--coral)' : 'var(--green)'}">${D.problems.length}</div><div class="k">Framing warning${D.problems.length===1?'':'s'}</div></div>`;
 
   document.getElementById('problemBox').innerHTML = D.problems.length
@@ -710,7 +710,7 @@ function renderBottom(){
     state.shotId = tr.dataset.sid; state.mode = 'single'; state.seasonView = 'pair'; state.hiPin = -1; renderAll();
   });
 
-  const wp = D.wheel_pit || {};
+  const ml = D.mill || {};
   const ws = D.wheel_spec || {};
   const nd = D.need || {};
   const camRows = D.shots.map(s => `<tr>
@@ -725,7 +725,7 @@ function renderBottom(){
   document.getElementById('btab-camera').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px">
       <div class="meta-box"><b>Framing rules</b><br/>Seen: &ge;${Math.round((nd.seen??0.5)*100)}% &middot; In frame: &ge;${Math.round((nd.in_frame??0.8)*100)}% &middot; Picture share: &ge;${nd.of_picture_pct??1}% &middot; 9:16 cut: &ge;${Math.round((nd.upright??0.6)*100)}%</div>
-      <div class="meta-box"><b>Sawmill wheel pit (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; Dig: <b>${wp.dig_m3 ?? 66} m³</b> &middot; Deepest: <b>${wp.deepest_m ?? 4.3} m</b> &middot; Rock: ${wp.in_rock_m2 ?? 0} m² &middot; Fed by the 610 m wooden mill channel (170 L/s vs 110 L/s needed; turns March to May, still in autumn).</div>
+      <div class="meta-box"><b>Wheel and ledge (S05)</b><br/>Size: ${ws.across_m ?? 6.11} m across &times; ${ws.wide_m ?? 1.48} m wide &middot; River: <b>${ml.river?.mean_m3s ?? 24} m&sup3;/s</b> (${ml.river?.speed_m_s ?? 0.4} m/s) &middot; Ledge head: <b>+${ml.raise_m ?? 0.5} m</b> &middot; ${ml.gap?.wide_m ?? 1.6} m gap: <b>${ml.gap?.speed_m_s ?? 2.8} m/s</b> &middot; Power: <b>${ml.wheel?.kw ?? 3.7} kW</b> (needs ${ml.wheel?.needs_kw ?? 2.24} kW) &middot; Turns <b>${ml.wheel?.turns_days ?? 274} ice-free d/yr</b>.</div>
       <div class="meta-box"><b>Stone bridge (S06)</b><br/>Crown deck: <b>${(D.bridge_spec||{}).crown_m ?? 6.7} m</b> above usual water &middot; Three arches: 15.5 / 18 / 15.5 m (84 m long — pan or crop main arch for 9:16).</div>
     </div>
     <table>

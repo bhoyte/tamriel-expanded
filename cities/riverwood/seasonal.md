@@ -1,5 +1,7 @@
 # Riverwood through the water year
 
+> **Changed on 27 December 2026.** The mill runs on the river itself on every ice-free day, about 274 a year. The channel and its spring season below are the older case.
+
 **Working reconstruction · 74 residents · Layer 2 remains proposed**
 
 This study reads the enlarged game map literally, with 1.7 km² feeding the river. Keep it as the cautious case. [Why the river is so big](river.md) gives the lore-scale case, with a larger catchment and steadier flow. The spring results here are unaffected.

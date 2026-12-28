@@ -1958,7 +1958,7 @@ items:
   - 100.0
   - 100.0
   - 100.0
-  sign: A high water stain. No assumption of continuous turning.
+  sign: Dark, wet paddles and spray on the stone pier. It turns whenever the river is free of bank ice.
   basis: trial
   flow: Standing count including visitors for the horses. No annual turnover credited. Cow and chickens follow S5.
 tools:
@@ -3718,7 +3718,7 @@ upkeep:
     - 4
     - 4
     - 0
-  - name: Mill, race and wheel
+  - name: Mill wheel, gap and walkways
     where:
     - Sawmill
     annual: 3.4983
@@ -3727,9 +3727,10 @@ upkeep:
     wood_input_m3: 6.8744
     inside_existing_m3: 6.8744
     additional_m3: 0.0
-    rule: Woodland already allows 1/20 of the race and supports. Half sawn, half hewn. Use 20 days there plus 12 days
-      for wheel wedges, frame and teeth. The wheel shares the allowance. Blade and pin
-      work is in forge days.
+    rule: About 0.4 m³ a year keeps the wheel and its timber gap. The rest renews a tenth of the two walkways, 108 m long
+      and 2 m wide at 0.28 m³ a metre. Six days clear driftwood off the rock ledge, 14 go to the walkways and 12 to wheel
+      wedges, frame and teeth. The wood was set aside for a mill channel the village no longer needs. Blade and pin work
+      is in forge days.
     basis: trial
     by_month:
     - 0

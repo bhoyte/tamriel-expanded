@@ -35,7 +35,7 @@ sheets:
 
   - id: S3
     name: Movement
-    status: approved_by_user         # 2026-12-25. Visitors' horses go to the river, the village's two use the trough, and the south road stays a pack trail
+    status: approved_by_user         # 2026-12-25. Visitors' horses go to the river, the village's two use the trough, and the south road was a pack trail. Changed after approval on 2026-12-27: it's now the Helgen cart road (RW-REC-061), which the user hasn't seen yet
     question: How do people, animals, water, logs and carts move, and where do they get in each other's way?
     must_answer:
       - How does each home get its water, how long does it take, and where should drinking water come from?

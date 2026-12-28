@@ -161,7 +161,7 @@ months:
   guests: 310
 - month: August
   work: Twelve people can be hired out for eighteen days apiece. One unbooked person-day remains.
-  trace: A quiet wheel, long washing lines and more horses than in winter.
+  trace: A turning wheel, long washing lines and more horses than in winter.
   capacity_days: 525
   local_days: 308
   away_days: 216
@@ -1183,16 +1183,16 @@ homes:
   august:
     hours:
     - hour: 0
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     - hour: 1
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     - hour: 2
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     - hour: 3
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     - hour: 4
       trace: Rope dries in the first light
@@ -1263,10 +1263,10 @@ homes:
       trace: The inn path takes a second set of prints
       work_min: {}
     - hour: 22
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     - hour: 23
-      trace: The wheel stays idle in this ledger
+      trace: The mill board is down and the wheel rests for the night
       work_min: {}
     person_hours: 12.666667
     other_days_hours:
@@ -1972,16 +1972,16 @@ homes:
       trace: A new wedge on the frame
       work_min: {}
     - hour: 12
-      trace: Sawdust at the bench but none at the wheel
+      trace: Fresh sawdust at the bench and spray off the wheel
       work_min:
         outside: 120
     - hour: 13
-      trace: Sawdust at the bench but none at the wheel
+      trace: Fresh sawdust at the bench and spray off the wheel
       work_min:
         maintenance: 60
         outside: 120
     - hour: 14
-      trace: Sawdust at the bench but none at the wheel
+      trace: Fresh sawdust at the bench and spray off the wheel
       work_min:
         maintenance: 60
         outside: 120

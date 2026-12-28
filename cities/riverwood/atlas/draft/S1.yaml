@@ -82,12 +82,12 @@ items:
   - id: S1-lm-wheel
     name: Waterwheel
     job: Drives the sawmill machinery beside the mill arm
-    why: Positioned on the island flank of the narrower mill arm to catch flowing water
+    why: Positioned on the island flank of the narrower mill arm beside the natural rock ledge and 1.6 m timber gap
     basis: game
     game_ref: "000A1FF8"
     at_m: [636.99, -1449.55]
     sources: ["RW-GAME-006", "RW-GAME-017"]
-    next: S2 decides between river-current drive and elevated bucket-wheel supply (not yet resolved)
+    next: Turns in the river on every ice-free day (about 274 d/yr, 3.7 kW at 2.8 m/s)
 
   - id: S1-lm-hearth
     name: Forge hearth
@@ -142,22 +142,22 @@ items:
   - id: S1-lm-guardian-bend
     name: Guardian Stones bend
     job: Major viewpoint and switchback turn on the southern descent into the valley
-    why: Highway marker where the steep Helgen descent bends north toward the White River gorge
+    why: The Helgen cart road winds past the Guardian Stones at no more than 12% (1,365 m, 3.6 m wide, 9 passing places; RW-REC-061). The steep game line stays as a footpath and pack shortcut.
     basis: game
     game_ref: "000A00BF"
     at_m: [103.91, -1939.82]
     sources: ["RW-LORE-004"]
-    next: S3 confirms whether carts or only pack animals can use this bend
+    next: Carts climb from Helgen spring through autumn; closed to carts Dec–Feb
 
   - id: S1-lm-helgen-fork
     name: Helgen crossroads
     job: High southern road saddle entering the Riverwood survey window
-    why: Highest surveyed road reference (+110.9 m ground) framing the top of the approach
+    why: Highest surveyed road reference (+110.9 m ground) where the 1,365 m cart road begins its steady ≤12% wind down to the south gate (RW-REC-061)
     basis: game
     game_ref: "000ABEDA"
     at_m: [167.91, -2065.03]
     sources: ["RW-LORE-004"]
-    next: S3 compares the 46% direct track against alternative alignments
+    next: S3 traces the cart road, passing places and steep footpath shortcut
 
   - id: S1-lm-whiterun-jct
     name: Whiterun road junction
@@ -191,10 +191,10 @@ items:
   - id: S1-river-catchment
     name: White River lore catchment
     job: Explains why a 35 m wide river runs through a 1.7 km2 map window
-    why: Explorer's Guide travel times fit a 31-73x country stretch, yielding ~471 km2 for the 35 m narrow reach (Lake Ilinalta steadies flow)
+    why: "Sized from its 53 m middle width, the White River drains about 1,050 km² — 24 m³/s on average (0.4 m/s), 70 m³/s in a high spring (0.8 m/s) and 141 m³/s on the highest day (RW-REC-058). Lake Ilinalta steadies the flow."
     basis: calculated
     at_m: [560.0, -1450.0]
-    sources: ["RW-LORE-003", "RW-LORE-004", "RW-HIST-060", "RW-REC-030"]
+    sources: ["RW-LORE-003", "RW-LORE-004", "RW-HIST-060", "RW-REC-058"]
     next: S2 keeps lore-scale river flow separate from literal-map woodland, labour and money budgets
 
   - id: S1-three-falls
@@ -336,7 +336,7 @@ arrival_beats:
     title: Guardian Stones bend
     ref: "000A00BF"
     sees: "Dramatic highway turn above the gorge; bare ground hides all three falls from this bend."
-    note: "Key establishing turn (+55.2 m). Lore calls Helgen to here an afternoon's ride. Upper and middle falls lie ahead on the stretch toward beat 3."
+    note: "Key establishing turn (+55.2 m). The Helgen cart road winds down past here at ≤12% (1,365 m, 9 passing places, ~34 min up; RW-REC-061), leaving the steep game line as a footpath and pack shortcut."
   - beat: 3
     title: Gorge descent (falls stretch) to south gate
     ref: "0004D7DC"
@@ -345,7 +345,7 @@ arrival_beats:
   - beat: 4
     title: Mill arm & Alvor's forge glow
     ref: "00018FE2"
-    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, 610 m wooden mill channel, and waterwheel — turning March to May, still in autumn — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
+    sees: "Heading northeast from the south gate, Alvor's glowing open-air forge sits on the left between the street and the mill arm (with Gerdur's shingled sawmill, natural rock ledge, 1.6 m timber gap and turning waterwheel — running on every ice-free day, about 274 a year — just beyond across the arm); Sven's house and the Riverwood Trader sit on the right."
     note: "Immediate sensory hook: moving water, split timber, ringing iron and warm hearth light."
   - beat: 5
     title: Sleeping Giant & Trader crossroad
@@ -361,7 +361,7 @@ arrival_beats:
 # Final panel handoff: what Sheet S1 asks of Sheet S2 (People and Work)
 asks_for_s2:
   - "Plan around the revised population stage: 44 to 54 people in 12 to 14 homes (44 baseline, 54 tight upper trial from the redone budgets) — only ~6.6 ha of the 181 ha window is <7.5% slope."
-  - "Reconcile the two river scales honestly: use the ~471 km2 lore catchment for mill flow/flooding, while keeping firewood, labour, garden food and money budgets strictly on the local valley."
+  - "Use the 1,050 km² river catchment sized from the 53 m middle width (24 m³/s avg, 70 m³/s spring; RW-REC-058) for mill flow and flooding, keeping firewood, labour, garden food and money budgets strictly on the local valley."
   - "Confirm drinking-water strategy: keep untreated bucket-carry from the island bucket spot [667.5, -1381.2] (~20 L/p/d) as the honest lore baseline, or add a protected hillside spring upgrade."
   - "Pair the solved 3D winter sun hours (mill island 3.7 h vs 25–83 dark days on the back bench at 45° N) with bank ice only (18 Dec–15 Mar, fast middle stays open; RW-REC-054) to lock the sawmill calendar and firewood demand."
   - "Account for zero local grain (0 wheat plants surveyed): show how imported flour, pack/cart labour and dry storage fit into Riverwood's year-round livelihood."

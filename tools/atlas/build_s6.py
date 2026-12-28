@@ -158,7 +158,7 @@ def build() -> None:
             "answer": (
                 f"About 30 ha of hillside water drains through Riverwood. Two proposed stone-lined channel systems — North ({north_len} m, {north_dig} m³) "
                 f"and West ({west_len} m, {west_dig} m³) — cut runoff past NH-2 from {nh2['rain_before_channel_m2']:,} to {nh2['rain_past_m2']:,} m² "
-                f"and Gerdur's from {gerdur['rain_before_channel_m2']:,} to {gerdur['rain_past_m2']:,} m². They carry 25 mm/h cleanly; at 50 mm/h only the North channel overflows (Stables and West run full to the brim). "
+                f"and Gerdur's from {gerdur['rain_before_channel_m2']:,} to {gerdur['rain_past_m2']:,} m². They carry 25 mm/h cleanly; at 50 mm/h North and West overflow (West: 320.3 vs 307.8 L/s; Stables is at its limit). "
                 f"A horseshoe catch ditch behind the south privies sends clean rain both ways around them, and an uphill ditch protects Gerdur's."
             ),
             "items": ["S6-north-channel", "S6-west-channel", "S6-dirty-water", "S6-hollows-and-outlets"],
@@ -239,16 +239,17 @@ def build() -> None:
         "horse_ramp": g["horse_ramp"],
         "path_t5": g["path_t5"],
         "log_roll": g["log_roll"],
-        "wheel_pit": g.get("wheel_pit"),
-        "flume": (lambda fp: {
-            "line_m": [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in fp.get("line_m", [])],
-            "length_m": fp.get("length_m"), "highest_m": fp.get("highest_m"),
-            "frames": fp.get("frames"), "dig_m3": fp.get("dig_m3"),
-            "carries_l_s": fp.get("carries_l_s"), "needs_l_s": fp.get("needs_l_s"),
-            "over_water_m": fp.get("over_water_m"), "over_rock_m": fp.get("over_rock_m"),
-            "logs_m3": fp.get("logs_m3"),
-            "cribs": fp.get("cribs"), "crib_stone_m3": fp.get("crib_stone_m3"), "crib_logs_m3": fp.get("crib_logs_m3"),
-        } if fp else None)(json.loads((DATA_DIR / "flume.json").read_text(encoding="utf-8")) if (DATA_DIR / "flume.json").exists() else None),
+        "river": g.get("river"),
+        "mill": (lambda mp: {
+            "ledges": mp.get("ledges", []),
+            "raise_m": mp.get("raise_m", 0.5),
+            "crest_m": mp.get("crest_m", 0.2),
+            "river": mp.get("river", {}),
+            "gap": mp.get("gap", {}),
+            "wheel": mp.get("wheel", {}),
+            "bank": mp.get("bank", {}),
+            "ledge_days": mp.get("ledge_days", 6),
+        } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
         "pads": g["pads"],
         "ways": g["ways"],
         "rain": {
@@ -268,7 +269,7 @@ def build() -> None:
         "limits": [
             "Sections sit on a 0.5 m grid interpolated from a 4.2 m survey.",
             "Bench soil runs 0.5–1.0 m over gravel; stone comes from the river and slope foot.",
-            "Only the North channel overflows in the 50 mm/h trial storm.",
+            "All five channels pass 25 mm/h; at 50 mm/h North and West overflow (Stables at its limit).",
         ],
     }
 
@@ -725,27 +726,28 @@ function renderWorks() {
   el('title', {}, hrHit).textContent = `Horse ramp: ${hr.slope_pct}% (6 to 1), ${hr.wide_m}×${hr.length_m} m along bank`;
   hrHit.onclick = () => selectItem('S6-horse-ramp', false, true);
 
-  // Sawmill wheel pit (from S15, left out of ground raster)
-  if (D.wheel_pit && D.wheel_pit.ring_m && D.wheel_pit.ring_m.length >= 3) {
-    const wp = D.wheel_pit;
-    const wpPoly = el('polygon', { points: ptsStr(wp.ring_m), fill: 'rgba(92,200,215,0.22)', stroke: '#5cc8d7', 'stroke-width': 1.2, 'stroke-dasharray': '2.2,1.4' }, g);
-    el('title', {}, wpPoly).textContent = `Sawmill wheel pit (S15): ${wp.dig_m3} m³ dig, ${wp.stone_m3} m³ stone, ${wp.deepest_m} m deepest (${wp.person_days} d)`;
-    const cx = wp.ring_m.reduce((a, p) => a + p[0], 0) / wp.ring_m.length;
-    const cy = wp.ring_m.reduce((a, p) => a + p[1], 0) / wp.ring_m.length;
-    const [wx, wy] = toSvg(cx, cy);
-    const wl = el('text', { x: wx, y: wy - 3.6, 'text-anchor': 'middle', fill: '#9fe6f2', 'font-size': 2.9, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.8, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
-    wl.textContent = `Wheel pit (${wp.dig_m3} m³)`;
-  }
-  if (D.flume && D.flume.line_m && D.flume.line_m.length >= 2) {
-    const fl = D.flume;
-    const fPts = ptsStr(fl.line_m);
-    el('polyline', { points: fPts, fill: 'none', stroke: '#8c6239', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-    const fWater = el('polyline', { points: fPts, fill: 'none', stroke: '#5cc8d7', 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-    el('title', {}, fWater).textContent = `Mill channel: ${fl.length_m} m long, up to ${fl.highest_m} m high, ${fl.frames} frames, ${fl.dig_m3} m³ dig, ${fl.carries_l_s} L/s vs ${fl.needs_l_s} L/s needed`;
-    const lp = fl.line_m.find(p => p[0] >= 575 && p[1] >= -1515) || fl.line_m[fl.line_m.length - 1];
-    const [fx, fy] = toSvg(lp[0], lp[1]);
-    const flb = el('text', { x: fx - 2, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': 3.2, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
-    flb.textContent = 'Mill channel';
+  // Natural rock ledges, 1.6 m timber gap, raised upstream water & moved bank
+  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
+    const ml = D.mill;
+    if (D.river && D.river.above_m) {
+      const [ax, ay] = toSvg(D.river.above_m[0], D.river.above_m[1]);
+      el('circle', { cx: ax, cy: ay, r: 22, fill: 'rgba(92,200,215,0.16)', stroke: '#5cc8d7', 'stroke-width': 0.8, 'stroke-dasharray': '2.5,2', 'pointer-events': 'none' }, g);
+      const at = el('text', { x: ax, y: ay, 'text-anchor': 'middle', fill: '#a5f3fc', 'font-size': 2.8, 'font-weight': 700, stroke: '#0b1116', 'stroke-width': 0.8, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+      at.textContent = `+${ml.raise_m} m pool`;
+    }
+    ml.ledges.forEach(lg => {
+      const lPts = ptsStr(lg.line_m);
+      const lp = el('polyline', { points: lPts, fill: 'none', stroke: '#9aa4ad', 'stroke-width': 4.0, 'stroke-linecap': 'round' }, g);
+      el('polyline', { points: lPts, fill: 'none', stroke: '#e6f7ff', 'stroke-width': 1.2, 'stroke-dasharray': '2.2,2.2' }, g);
+      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds river back ${ml.raise_m} m`;
+    });
+    if (ml.wheel && ml.wheel.at_m) {
+      const [wx, wy] = toSvg(ml.wheel.at_m[0], ml.wheel.at_m[1]);
+      const gw = el('circle', { cx: wx, cy: wy, r: 2.5, fill: '#5cc8d7', stroke: '#0b1116', 'stroke-width': 0.9 }, g);
+      el('title', {}, gw).textContent = `Wheel & ${ml.gap.wide_m} m gap: ${ml.gap.speed_m_s} m/s, ${ml.wheel.kw} kW (needs ${ml.wheel.needs_kw} kW), ${ml.wheel.turns_days} d/yr`;
+      const wl = el('text', { x: wx + 3.5, y: wy + 6, 'text-anchor': 'start', fill: '#a5f3fc', 'font-size': 3.0, 'font-weight': 800, stroke: '#0b1116', 'stroke-width': 0.9, 'paint-order': 'stroke', 'pointer-events': 'none' }, g);
+      wl.textContent = `Rock ledge · ${ml.gap.wide_m} m gap`;
+    }
   }
 }
 
@@ -796,7 +798,7 @@ function updateHud() {
   const nh2 = D.levels.find(r => r.id === 'NH-2');
   const rainTxt = curRain === 'before'
     ? `<b style="color:#f5b08a">Before Channels:</b> ~30 ha hillside runoff sweeps across NH-2 (${fmtN(nh2.rain_before_channel_m2)} m²), Gerdur’s &amp; the pack apron.`
-    : `<b>After Channels:</b> 5 proposed reaches divert runoff; NH-2 drops to <b>${fmtN(nh2.rain_past_m2)} m²</b>. (Only North overflows at 50 mm/h.)`;
+    : `<b>After Channels:</b> 5 proposed reaches divert runoff; NH-2 drops to <b>${fmtN(nh2.rain_past_m2)} m²</b>. (North &amp; West overflow at 50 mm/h.)`;
   document.getElementById('hudStatus').innerHTML = `${rainTxt} &middot; Building cut <b>${fmtN(t.cut_m3, 1)} m³</b> + channels <b>${fmtN(t.channels_m3)} m³</b>`;
 }
 
@@ -1078,11 +1080,10 @@ function renderEarthworkTab() {
         <tr><td><b>12 homes, pads, cellar, T5 &amp; horse ramp</b></td><td class="num">${t.cut_m3.toFixed(1)}</td><td class="num">${t.fill_m3.toFixed(1)}</td><td class="num">${t.stone_m3.toFixed(1)}</td><td class="num"><b>${t.person_days}</b></td></tr>
         <tr><td>Proposed channels (5 reaches, chosen widths)</td><td class="num">${t.channels_m3}</td><td class="num">—</td><td class="num">not priced</td><td class="num"><b>${t.channels_person_days}</b></td></tr>
         <tr><td><i>Subtotal (buildings + proposed channels)</i></td><td class="num"><i>${(t.cut_m3 + t.channels_m3).toFixed(1)}</i></td><td class="num"><i>${t.fill_m3.toFixed(1)}</i></td><td class="num"><i>${t.stone_m3.toFixed(1)}+</i></td><td class="num"><i>${t.person_days + t.channels_person_days}</i></td></tr>
-        ${D.wheel_pit ? `<tr><td>Sawmill wheel pit (S15, deepest ${D.wheel_pit.deepest_m} m; left out of ground raster)</td><td class="num">${D.wheel_pit.dig_m3}</td><td class="num">—</td><td class="num">${D.wheel_pit.stone_m3}</td><td class="num">${D.wheel_pit.person_days}</td></tr>` : ''}
         <tr><td>Optional hollow relief cuts (${hOut.length} trenches, separate)</td><td class="num">${hDig}</td><td class="num">—</td><td class="num">—</td><td class="num">${hDays}</td></tr>
       </tbody></table>
-      <div style="font-size:9px;color:var(--muted);margin-top:5px;line-height:1.35"><b>Not included:</b> ${h(t.without)}. NH-3 also overlaps 6 m² of mapped rock where hand digging may be slower.</div>
-      ${D.flume ? `<div class="sec-card" style="margin-top:8px;border-left:3px solid var(--cyan)"><h4><span>Wooden Mill Channel (Old Sawmill)</span><span class="k-chip k-ok">${D.flume.carries_l_s} L/s vs ${D.flume.needs_l_s} L/s</span></h4><div class="sc-note" style="font-size:10px;color:#dbe8f5"><b>${D.flume.length_m} m</b> long &middot; up to <b>${D.flume.highest_m} m</b> high &middot; <b>${D.flume.frames}</b> frames &middot; <b>${D.flume.dig_m3} m³</b> to dig &middot; <b>${D.flume.carries_l_s} L/s</b> against the <b>${D.flume.needs_l_s} L/s</b> the saw needs. <b>${D.flume.cribs ?? 30} stone-filled log footings</b> (about <b>${D.flume.crib_stone_m3 ?? 213} m³</b> stone, <b>${D.flume.crib_logs_m3 ?? 43} m³</b> logs) anchor the bents standing in the river or +3 m flood. Belongs to the old mill (${D.flume.logs_m3} m³ logs already built), so the 11-year new-build wood count does not change.</div></div>` : ''}
+      <div style="font-size:9px;color:var(--muted);margin-top:5px;line-height:1.35"><b>Not included:</b> ${h(t.without)}. The Helgen cart road is older than the village, so its digging is not counted as Riverwood&rsquo;s. NH-3 overlaps 6 m² of mapped rock.</div>
+      ${D.mill ? `<div class="sec-card" style="margin-top:8px;border-left:3px solid var(--cyan)"><h4><span>Mill Ledge, Gap &amp; Moved Bank</span><span class="k-chip k-ok">${D.mill.wheel.kw} kW vs ${D.mill.wheel.needs_kw} kW</span></h4><div class="sc-note" style="font-size:10px;color:#dbe8f5">A natural rock ledge across both arms holds the river back <b>${D.mill.raise_m} m</b>. A <b>${D.mill.gap.wide_m} m timber gap</b> (${D.mill.gap.timber_m3} m&sup3;) sends ${D.mill.gap.share_pct}% of the river past the wheel at <b>${D.mill.gap.speed_m_s} m/s</b> — turning on all <b>${D.mill.wheel.turns_days} ice-free days/yr</b> (${D.mill.ledge_days} d ledge work). Moved bank: <b>${D.mill.bank.moves_m} m</b> (${D.mill.bank.new_water_m2} m&sup2; new water, ${D.mill.bank.lowered_m3} m&sup3; lowered). The Sawmill&rsquo;s lowered river corner stands on a tall coursed-stone river pier (5.75 m), matching the game&rsquo;s mill.</div></div>` : ''}
     </div>
     <div>
       <div class="sect-title" style="margin-bottom:3px">Existing Ground &amp; Undone Rough Study (0 Village Days)</div>

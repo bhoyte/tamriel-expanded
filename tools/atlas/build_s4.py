@@ -564,12 +564,13 @@ def build() -> None:
         "useful_dry_m2": plots_raw["useful_dry_ground_village_side_m2"],
         "room_m2_44": room44,
         "keep_clear": s3_yaml["keep_clear"],
-        "flume": (lambda fp: {
-            "line_m": [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in fp.get("line_m", [])],
-            "length_m": fp.get("length_m"), "highest_m": fp.get("highest_m"),
-            "frames": fp.get("frames"), "dig_m3": fp.get("dig_m3"),
-            "carries_l_s": fp.get("carries_l_s"), "needs_l_s": fp.get("needs_l_s"),
-        } if fp else None)(json.loads((DATA_DIR / "flume.json").read_text(encoding="utf-8")) if (DATA_DIR / "flume.json").exists() else None),
+        "mill": (lambda mp: {
+            "ledges": mp.get("ledges", []),
+            "raise_m": mp.get("raise_m", 0.5),
+            "river": mp.get("river", {}),
+            "gap": mp.get("gap", {}),
+            "wheel": mp.get("wheel", {}),
+        } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
         "water_bodies": base["land"]["water"]["bodies"],
         "contours": base["contours_compact"],
         "buildings": b_enriched,
@@ -952,17 +953,22 @@ function buildStaticMap() {
   });
   layerGroups.strips = gSt;
 
-  if (D.flume && D.flume.line_m && D.flume.line_m.length >= 2) {
-    const fStr = D.flume.line_m.map((p, i) => {
-      const [sx, sy] = toSvg(p[0], p[1]);
-      return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
-    }).join(' ');
-    el('path', { d: fStr, fill: 'none', stroke: '#8c6239', 'stroke-width': '3.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gSt);
-    el('path', { d: fStr, fill: 'none', stroke: '#5cc8d7', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gSt);
-    const lp = D.flume.line_m.find(p => p[0] >= 575 && p[1] >= -1515) || D.flume.line_m[D.flume.line_m.length - 1];
-    const [fx, fy] = toSvg(lp[0], lp[1]);
-    const flb = el('text', { x: fx - 2, y: fy - 5, 'text-anchor': 'end', fill: '#a5f3fc', 'font-size': '3.6', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.2', 'paint-order': 'stroke', 'pointer-events': 'none' }, gSt);
-    flb.textContent = 'Mill channel';
+  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
+    D.mill.ledges.forEach(lg => {
+      const lStr = lg.line_m.map((p, i) => {
+        const [sx, sy] = toSvg(p[0], p[1]);
+        return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+      }).join(' ');
+      const lp = el('path', { d: lStr, fill: 'none', stroke: '#9aa4ad', 'stroke-width': '4.2', 'stroke-linecap': 'round' }, gSt);
+      el('path', { d: lStr, fill: 'none', stroke: '#e6f7ff', 'stroke-width': '1.2', 'stroke-dasharray': '2.5 2.5' }, gSt);
+      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds water back +${D.mill.raise_m} m`;
+    });
+    if (D.mill.wheel && D.mill.wheel.at_m) {
+      const [wx, wy] = toSvg(D.mill.wheel.at_m[0], D.mill.wheel.at_m[1]);
+      el('circle', { cx: wx, cy: wy, r: '2.6', fill: '#5cc8d7', stroke: '#07111a', 'stroke-width': '0.9' }, gSt);
+      const gl = el('text', { x: wx + 4, y: wy + 7, 'text-anchor': 'start', fill: '#a5f3fc', 'font-size': '3.3', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '1.1', 'paint-order': 'stroke', 'pointer-events': 'none' }, gSt);
+      gl.textContent = `Rock ledge · ${D.mill.gap.wide_m} m gap`;
+    }
   }
 
   const gHr = el('g', {}, svg);

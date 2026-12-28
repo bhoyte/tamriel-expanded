@@ -5,13 +5,11 @@ far_m: 3200
 far_tree_gap_m: 7
 bridge: {crown_m: 6.7}             # Deck at the middle: 5.3 m arch, 1 m ring, 0.4 m fill (crossing.md)
 walkway_wide_m: 2
-wheel:                             # Size and place beside the mill from the game's wheel (hydrology.md). The pit is ours
+wheel:                             # Size and place beside the mill from the game's wheel (hydrology.md)
   middle_m: [10.0, 1.6]            # In S12's frame for the sawmill
   across_m: 6.11
   wide_m: 1.48
   rim_low_m: -0.9                  # Below the river's usual level
-  bed_m: -1.3
-  to_river_m: 3
 need: {seen: 0.5, in_frame: 0.8, of_picture_pct: 1.0, upright: 0.6}
 trees:
   autumn: {pine: "#34493a", maple: "#a85a2c"}
@@ -49,7 +47,7 @@ shots:
     teaches: "The gate marks the edge of the village. It has no doors and stops nobody."
     differs: "The game puts a roofed walkway on a wall here. A wall that kept climbers out would take 116 m3 of wood."
     caption: "A wall would cost over two years of spare wood."
-    notice: ["Sagging shingle roof and crossed ends, like the houses", "A pack trail, not a cart road", "Sven's wood rack before Sven's door"]
+    notice: ["Sagging shingle roof and crossed ends, like the houses", "The cart road down from Helgen comes in here", "Sven's wood rack before Sven's door"]
     search: {window_m: [625, 645, -1552, -1540], tries: 40}
   - id: S03
     shot: RW_S03_AlvorsForge
@@ -84,16 +82,16 @@ shots:
   - id: S05
     shot: RW_S05_SawmillHydropower
     name: The sawmill
-    eye_m: [662, -1494]               # Moved so the channel no longer cuts across the saw
+    eye_m: [662, -1494]
     look_m: [635, -1453]
     eye_high_m: 1.6
     view_deg: 36
     seasons: [autumn]
     subjects: [Sawmill]
-    teaches: "The river is too slow to turn this wheel, so the water has to come from higher up."
-    differs: "On our wider ground the game's wheel would hang over dry land. We put it back beside the mill, in a short stone pit. The wooden channel is ours. The game shows none."
-    caption: "Could this river really cut wood?"
-    notice: ["The wheel stands still in autumn. The saw runs from March to May", "A 610 m wooden channel pours water on top of the wheel", "The river passes at about 7 cm a second. The wheel would need 2.4 m"]
+    teaches: "A line of rock holds the river back by half a metre. All its force goes through one narrow gap, and that turns the wheel."
+    differs: "The game's mill, wheel and falls, on a river 2.75 times wider. The rock ledge across it is ours. It gives the wheel the fast water it needs."
+    caption: "This is why anyone stopped here."
+    notice: ["The wheel turns on every day without ice, about 274 a year", "Water passes the paddles at 2.8 m a second", "The village saws its own boards in spring. In autumn it cuts for the soldiers when there are logs to spare"]
     search: {window_m: [630, 690, -1500, -1440], tries: 80}
   - id: S06
     shot: RW_S06_BridgeAndTrade

@@ -45,6 +45,8 @@ The [build plan](build_plan.md) is written and waits for the user's yes. It star
 - **Data first, drawing second, check third.** One agent supplies the data, another draws, and someone who did neither checks.
 - **Lore is the brick, real engineering, science and culture are the mortar.** Each claim carries its source or is marked as ours.
 - **No people on screen.** Daily life shows through what it leaves: smoke, light, worn ground, tools, washing, stacked wood.
+- **If it works in the game, it works here.** Our enlargement must never be what breaks a place. When it does, change the land or the water until the place works again. A village may still be poor for its own reasons (user, 27 December 2026).
+- **Every settlement needs a reason to be there.** Think like the people who first stopped.
 - **A layer may change an earlier one.** Say what changed and why.
 
 ## What was missing when we started

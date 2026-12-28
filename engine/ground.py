@@ -42,6 +42,7 @@ class Grid:
         ij = np.array(self.land.cell(self.xy[..., 0], self.xy[..., 1])).round().astype(int)
         pick = lambda a: a[ij[0], ij[1]]
         self.wet, self.rock = pick(self.land.wet), pick(self.land.rock)
+        self.level, self.ledges = river(self, json.loads((data / "grading.json").read_text(encoding="utf-8"))["river"])
         flood = pick(np.asarray(Image.open(data / "flood_m.png"))) / 50.0
         self.flood = np.where(flood == 0, 99, flood)
 
@@ -66,6 +67,23 @@ class Grid:
     def at(self, p):
         i, j = round((self.north - p[1]) / self.step), round((p[0] - self.west) / self.step)
         return min(max(i, 0), self.z.shape[0] - 1), min(max(j, 0), self.z.shape[1] - 1)
+
+
+def river(g, cfg):
+    """Water level everywhere at average flow, and the rock ledges that hold the upper part back. Adds the new water to g.wet."""
+    ledges = [np.array(cfg["mill_ledge_m"], float), np.array(cfg["far_ledge_m"], float)]
+    b, c, along = cfg["bank"], np.array(cfg["wheel_m"], float), np.array(cfg["along"], float)
+    s, t = (g.xy - c) @ along, (g.xy - c) @ np.array([along[1], -along[0]])
+    g.wet = g.wet | (g.z < 0) & (s > -b["before_m"] - 5) & (s < b["after_m"] + 5) & (t > -b["inside_m"] - 1) & (t < 22)
+    wall = (np.abs(s) < 0.8) & (t > -b["inside_m"] - 1.5) & (t < 2)  # The gap itself, where the water drops
+    for line in ledges:
+        wall |= g.off_line(line, 2) < 0.8
+    low = (g.wet | (g.z < cfg["raise_m"])) & ~wall
+    parts, _ = label(low)
+    above = parts == parts[g.at(cfg["above_m"])]
+    near = g.away(g.wet) < 12  # Hollows farther off stay dry
+    g.wet = g.wet | (above & near)
+    return np.where(above, cfg["raise_m"], 0.0), ledges
 
 
 def area(ring):
@@ -325,8 +343,7 @@ def run(city, look_for_more=False):
     room &= (g.away(walked) >= t["clear_m"]["path"]) & (g.away(beds) >= t["clear_m"]["garden"])
     for b in bounds:
         room &= g.off_line(b["line_m"], 3) >= 1.5
-    flume = read("flume.json")["line_m"]
-    room &= g.off_line(flume, 6) > t["clear_m"]["flume"]
+    room &= np.hypot(*(g.xy - np.array(read("mill.json")["wheel"]["at_m"])).transpose(2, 0, 1)) > t["clear_m"]["wheel"]
     mill = np.mean(by[t["keep_view"]]["footprint_m"], axis=0)
     seen = [np.array(v["at_m"]) for v in read("street.json")["buildings"][t["keep_view"]] if v["all_share"] >= 0.33]
     if seen:  # The wedge between the street and the sawmill stays open

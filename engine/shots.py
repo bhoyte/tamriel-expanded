@@ -59,7 +59,12 @@ class Scene:
         for season, field in (("autumn", "weathered_hex"), ("winter", "snow_hex")):
             self.colour[season] = {s["id"]: rgb(s[field]) for s in look["surfaces"]}
         self.surface = np.array([rgb(s["colour"]) for s in self.ground["surfaces"]])
-        self.water = np.where(self.g.wet, np.maximum(g.z, 0), g.z)  # One level pool here. The falls lie outside this window
+        self.water = np.where(g.wet, np.maximum(g.z, g.level), g.z)  # Two levels, parted by the rock ledges. The falls lie outside this window
+        self.white = np.zeros(g.z.shape)  # White water below the ledges, thinning downstream
+        for line in g.ledges:
+            gap = g.off_line(line, 26)
+            below = np.where(g.level > 0, gap * 6, gap)
+            self.white = np.maximum(self.white, np.where(g.wet, np.exp(-np.minimum(below, 99) / 7), 0))
         self.faces, self.lines = [], []
         plan = {b["id"]: b for b in read("rooms.json")["buildings"]}
         cfg = load_yaml(g.land.drafts / "buildings.yaml")
@@ -74,8 +79,8 @@ class Scene:
         self.add_yards(load_yaml(g.land.drafts / "draft/S4.yaml")["buildings"])
         self.add_things()
         self.add_wheel(plan["Sawmill"], self.cfg["wheel"])
-        self.flume = read("flume.json")
-        self.add_flume()
+        self.mill = read("mill.json")
+        self.add_ledges()
         self.trees = [dict(t, z=float(self.high(*t["at_m"]))) for t in self.ground["trees"]] + self.far_trees()
 
     # ---- ground
@@ -119,6 +124,13 @@ class Scene:
         rows = code == n("beds")
         if rows.any() and season != "winter":
             c[rows] = np.where((np.modf(np.abs(x[rows] + y[rows]) / 1.2)[0] < 0.5)[:, None], c[rows] * 0.8, np.array([92, 104, 52.0]))
+        near = here & wet
+        if near.any():
+            f = np.zeros(x.shape)
+            f[near] = self.white[i[near], j[near]]
+            streak = noise(x * 0.6, y * 0.6, 1.1, 21) * 0.6 + noise(x, y, 3.1, 22) * 0.6
+            f = np.clip(f * 1.5 - streak * 0.75, 0, 0.95)[..., None]
+            c = c * (1 - f) + np.array([226, 236, 240.0]) * f
         return c * np.where(wet, 1, grain)[..., None], wet
 
     # ---- things with faces
@@ -309,18 +321,11 @@ class Scene:
                 self.box(p + run * a + out * b, run, (l, w, h), low + lift, kind, t["name"])
 
     def add_wheel(self, spot, cfg):
-        """The game's wheel at its own size, hung beside the mill in a short pit open to the river."""
-        g, mid, right, out = self.g, *(np.array(spot[k]) for k in ("middle_m", "right", "out"))
+        """The game's wheel at its own size, hung beside the mill in the river."""
+        mid, right, out = (np.array(spot[k]) for k in ("middle_m", "right", "out"))
         wide, deep = spot["size_m"]
         at = lambda x, y: mid + right * (x - wide / 2) + out * (deep / 2 - y)
         c, half, rad = at(*cfg["middle_m"]), cfg["wide_m"] / 2, cfg["across_m"] / 2
-        q = g.xy - c
-        a, b = q @ right, q @ out
-        pit = (np.abs(a) <= half + 0.3) & (b >= -rad - 0.4) & (b <= rad + 0.4 + cfg["to_river_m"]) & ~g.wet
-        self.pit = dict(at_m=c.round(1).tolist(), deepest_m=round(float(g.z[pit].max() - cfg["bed_m"]), 1), dig_m3=round(float((g.z[pit] - cfg["bed_m"]).clip(0).sum() * g.step**2)), in_rock_m2=round(float((pit & g.rock).sum() * g.step**2)))
-        self.water[pit] = 0
-        self.look = self.look.copy()
-        self.look[pit] = self.names.index("water")
         mid_z = cfg["rim_low_m"] + rad
         t = np.linspace(0, 2 * np.pi, 17)
         pt = lambda s, r_, k: [*(c + right * s * half + out * r_ * np.cos(k)), mid_z + r_ * np.sin(k)]
@@ -336,45 +341,27 @@ class Scene:
                 self.add([e[0], e[1], e[1] + tip, e[0] + tip], "horizontal_log", "Waterwheel")
         self.box(c - right * 1.0, right, (cfg["wide_m"] + 2.6, 0.35, 0.35), mid_z - 0.17, "horizontal_log", "Waterwheel")
 
-    def near_water(self, q):
-        """True where the water's surface, not the ground, is what stands under a point."""
-        return bool(self.g.land.wet[self.g.land.near(*q[:2])])
-
-    def add_flume(self):
-        """The mill's wooden channel on its frames, from engine/flume.py."""
-        c = load_yaml(self.g.land.drafts / "flume.yaml")
-        p = np.array(self.flume["line_m"])[:, :3]
-        far = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]
-        at = lambda d: np.array([np.interp(d, far, p[:, k]) for k in range(3)])
-        half, leg, side = c["inside_m"][0] / 2 + c["board_m"], c["leg_m"], c["side_m"]
-        stops = np.append(np.arange(0, far[-1], c["frame_every_m"]), far[-1])
-        for a, b in zip(stops[:-1], stops[1:]):
-            q, r = at(a), at(b)
-            run = (r - q)[:2] / max(np.hypot(*(r - q)[:2]), 1e-6)
-            out = np.array([-run[1], run[0]])
-            edge = lambda e, u, lift: [*(e[:2] + out * u), e[2] + lift]
-            self.add([edge(q, -half, 0), edge(r, -half, 0), edge(r, half, 0), edge(q, half, 0)], "tarred_plank", "Mill channel")
-            for u in (-half, half):
-                self.add([edge(q, u, 0), edge(r, u, 0), edge(r, u, side), edge(q, u, side)], "tarred_plank", "Mill channel")
-            land = float(self.high(*q[:2]))
-            tall = q[2] - land
-            if tall < 0.3:
-                continue
-            box = c["crib"]
-            low = float(self.high(*q[:2])) if not self.near_water(q) else -1.0
-            if low < box["flood_m"] and a < stops[-2] - 6:  # The last frames stand on the wheel pit's stone lining
-                self.box(q[:2], out, (*box["size_m"], box["flood_m"] + box["above_flood_m"] - low), low, "fieldstone_plinth", "Mill channel")
-            lean = c["splay"] * tall
-            for s in (-1, 1):
-                top, foot = q[:2] + out * s * 0.45, q[:2] + out * s * (0.45 + lean)
-                for w in (run, out):  # Two crossed faces read as a round pole from any side
-                    d = w * leg / 2
-                    self.add([[*(top - d), q[2]], [*(top + d), q[2]], [*(foot + d), land], [*(foot - d), land]], "horizontal_log", "Mill channel")
-                if tall > 1.5:
-                    d = np.array([0, 0, leg / 2])
-                    x, y = np.array([*top, q[2] - 0.2]), np.array([*(q[:2] - out * s * (0.45 + lean)), land + 0.3])
-                    self.add([x - d, x + d, y + d, y - d], "horizontal_log", "Mill channel")
-            self.box(q[:2], out, (1.3, leg, leg), q[2] - leg, "horizontal_log", "Mill channel")
+    def add_ledges(self):
+        """The line of rock across both arms, and the timber gap beside the wheel."""
+        rng, c = np.random.default_rng(7), self.mill
+        for a, b in self.g.ledges:
+            run = (b - a) / np.hypot(*(b - a))
+            out, at = np.array([-run[1], run[0]]), 2.0
+            while at < np.hypot(*(b - a)):
+                w, d = rng.uniform(0.9, 2.6), rng.uniform(0.9, 2.0)
+                top = c["crest_m"] + rng.uniform(-0.25, 0.75)
+                turn = rng.uniform(-0.5, 0.5)
+                way = run * np.cos(turn) + out * np.sin(turn)
+                q = a + run * at + out * rng.uniform(-0.9, 0.9)
+                self.box(q, way, (w, d, top + 2), -2, "fieldstone_plinth", "Rock ledge")
+                self.box(q, way, (w * 0.6, d * 0.6, top + 2.2), -2, "fieldstone_plinth", "Rock ledge")
+                at += w * rng.uniform(0.75, 1.35)
+        a, b = self.g.ledges[0]
+        run = (b - a) / np.hypot(*(b - a))
+        for k in (0.0, c["gap"]["wide_m"]):
+            self.box(a + run * k, run, (0.3, 0.3, 4.2), -1.4, "horizontal_log", "Mill gap")
+        self.box(a + run * c["gap"]["wide_m"] / 2, run, (c["gap"]["wide_m"] + 0.5, 0.3, 0.3), 2.5, "horizontal_log", "Mill gap")
+        self.box(a + run * c["gap"]["wide_m"] / 2, run, (c["gap"]["wide_m"] - 0.3, 0.08, 1.1), 1.3, "tarred_plank", "Mill gap")  # The lifting board, raised
 
     def add_fences(self, bounds):
         rings = [(b["line_m"], b["kind"], b.get("height_m") or 1.2, b.get("openings") or [], b["id"]) for b in bounds]
@@ -504,7 +491,6 @@ class Scene:
         ok = (land.slope[i, j] > 26) & (land.slope[i, j] < 100) & ~land.wet[i, j] & ~land.rock[i, j]
         ok &= ~((x > g.x[0]) & (x < g.x[-1]) & (y > g.y[-1]) & (y < g.y[0]))
         ok &= distance_transform_edt(~land.wet)[i, j] * land.step > 3
-        ok &= cKDTree(np.array(self.flume["line_m"])[:, :2]).query(np.column_stack([x, y]))[0] > 4  # Points every 4 m
         z = self.high(x[ok], y[ok])
         high = rng.uniform(14, 24, ok.sum())
         return [dict(at_m=[a, b], kind="pine", height_m=round(c, 1), origin="ours", z=float(d)) for a, b, c, d in zip(x[ok], y[ok], high, z)]
@@ -901,7 +887,7 @@ def run(city, only=(), workers=4):
         result.append(row)
     if not only:
         note = "Flat pictures worked out from S4 to S14. Light, haze and plants between the measured trees are drawn by rule, not measured."
-        (sc.g.land.data / "shots.json").write_text(json.dumps(dict(note=note, wheel_pit=sc.pit, shots=result, problems=problems), ensure_ascii=False), encoding="utf-8")
+        (sc.g.land.data / "shots.json").write_text(json.dumps(dict(note=note, shots=result, problems=problems), ensure_ascii=False), encoding="utf-8")
     return result, problems
 
 

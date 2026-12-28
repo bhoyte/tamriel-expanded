@@ -199,7 +199,8 @@ def floods(land, cfg, spec, peak):
     sill = spec["hinterland"]["village_sill_width_m"]
     through = result["trials"]["wetter, Maine"]["highest_day_m3s"]
     burst = peak * result["needed_basin_km2"]
-    rise = {f"{s:.0%} below the lake": round(float(hl.crest_depth(through + s * burst, sill)), 2) for s in cfg["below_lake_share"]}
+    normal = result["normal_sill_depth_m"]  # Rises count from the game's level, which is the average flow
+    rise = {f"{s:.0%} below the lake": round(float(hl.crest_depth(through + s * burst, sill)) - normal, 2) for s in cfg["below_lake_share"]}
     return dict(lowest_ground_under_m=margin, at_level=rows, short_peak_m3s_per_km2=round(peak, 2), short_peak_rise_m=rise,
                 note="A short storm peak on top of the highest day through the lake. Ice and log jams are not included.")
 

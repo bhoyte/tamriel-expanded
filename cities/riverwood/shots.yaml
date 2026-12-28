@@ -17,7 +17,7 @@ shots:
   - id: RW_S02_SouthGateArrival
     duration_s: 10
     purpose: "Explain why Riverwood has open timber gates and no ring wall: the gates stop nobody, one bar stops carts, and a wall would cost years of spare wood."
-    camera_subject: "South timber gate frame on the pack trail, looking northeast up the street."
+    camera_subject: "South timber gate frame on the Helgen cart road, looking northeast up the street."
     required_assets: ["Riverwood timber gate frame", "pack saddles and pack frames", "RopeLantern"]
     seasons: ["autumn"]
     approved: false
@@ -40,8 +40,8 @@ shots:
 
   - id: RW_S05_SawmillHydropower
     duration_s: 14
-    purpose: "Show why the mill needs a 610 m wooden channel: the river is too slow to turn the wheel. It runs March to May, so in autumn the wheel stands still."
-    camera_subject: "Still waterwheel in its stone pit, the dry wooden channel, sawn lumber stacks."
+    purpose: "Show why anyone settled here: rock holds the river back, all its force goes through one gap, and that turns the wheel and the saw."
+    camera_subject: "Turning waterwheel at the rock ledge, white water below it, sawn lumber stacks."
     required_assets: ["Lumber_Mill", "waterwheel and saw mechanism", "NordicVillage lumber/planks", "water plane/foam"]
     seasons: ["autumn"]
     approved: false

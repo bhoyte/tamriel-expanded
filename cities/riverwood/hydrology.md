@@ -1,5 +1,7 @@
 # Riverwood | Can the mill village support 74 people?
 
+> **Changed on 27 December 2026.** The wheel stands in the river again and turns on its own. A rock ledge across both arms gives it the fall it needs ([settings](atlas/mill.yaml), [sums](../../engine/mill.py)). The channel and high storage below are no longer needed.
+
 **Feasibility review · 21 December 2026 · proposed**
 
 Keep 74 as the working population. Reserve both river arms, an eastern foot and handcart crossing, curved main bridge approaches and a high storage site. Leave the wheel drive, bridge structure, water source and permanent plots open. The decisive constraint is dependable water through a poor season. A full river on the map cannot answer that question.

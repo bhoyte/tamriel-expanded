@@ -847,9 +847,9 @@ woodland:
 hinterland:
   lake_level_xy_gu: [1800, -57000]     # Pool above the upper fall, level with the lake
   sill_east_m: 130
-  river_width_m: 35                    # Mill arm at the wheel. Narrow reaches measure 33 to 39 m
-  pool_width_m: 53                     # Median of the whole river, held wide by the rock lips
-  section_m2: 166                      # Both arms at the island
+  river_width_m: 53                    # Median of the whole river. Until 2026-12-27 we used the 35 m mill arm, which made the river too weak for the mill
+  pool_width_m: 67                     # Both arms at the island added together. Too wide for the journeys lore describes
+  section_m2: 60                       # Both arms at the island. The enlarged map gives 166 m2 because it also made the bed 2.75 times deeper. We keep the game's own depth
   sill_width_m: 77                     # Upper fall, which holds the lake and upper pool
   village_sill_width_m: 74             # Lower fall, which holds the village pool
   game_clock: 20                       # Skyrim.esm TimeScale

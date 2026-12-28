@@ -134,10 +134,10 @@ items:
   - id: S2-work-sawmill
     name: What the village itself needs from the saw
     job: Cuts 58 sawlogs/yr into boards during the spring runoff window
-    why: The village's own boards take just 40 half-day shifts (Mar–May), driven by the 610 m wooden mill channel (170 L/s vs 110 L/s needed; wheel turns March to May and stands still in autumn). The saw could cut far more, and Gerdur says soldiers buy all of its lumber. S1 facts — sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), yet lowest ground sits 1.7 m above pool (wetted at +2 m)
+    why: "A natural rock ledge across both arms holds the river back 0.5 m and sends a fifth through a 1.6 m timber gap beside the wheel (2.8 m/s, 3.7 kW vs 2.24 kW needed; RW-REC-059). The wheel can turn on every ice-free day (~274 d/yr). The village cuts its own boards in spring, then soldiers' boards when there are logs to spare — logs are the limit, not water (no income counted). S1 facts: sunniest building on the bench (3.7 h midwinter, 0 dark d/yr at 45° N), lowest ground 1.7 m above pool."
     basis: calculated
     at_m: [632.54, -1453.96]
-    sources: ["RW-HIST-019", "RW-HIST-025", "RW-HIST-026", "RW-REC-010", "cities/riverwood/woodland.md", "cities/riverwood/atlas/landfacts.md"]
+    sources: ["RW-HIST-019", "RW-HIST-025", "RW-HIST-026", "RW-REC-010", "RW-REC-059", "cities/riverwood/woodland.md", "cities/riverwood/atlas/landfacts.md"]
     next: S3 solves getting logs onto and dry boards off the flooded-margin island
 
   - id: S2-work-calendar

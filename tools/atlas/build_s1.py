@@ -156,7 +156,7 @@ def compute_scale_comparisons(land: dict, bldgs: dict) -> list[dict]:
         {"item": "Lower waterfall drop", "game_m": round(lower_drop / enl, 1), "enlarged_m": round(lower_drop, 1), "viewer_note": "Over 10 storeys — creates the roaring gorge below the bridge."},
         {"item": "Farmhouse door height (Anti-Ant-Man)", "game_m": round(door_h_game, 2), "enlarged_m": round(door_h_game, 2), "viewer_note": "Stays human scale (RW-GAME-004) — never enlarged!"},
         {"item": "Stone bridge deck width", "game_m": 4.4, "enlarged_m": 4.4, "viewer_note": "Human wagon scale (RW-GAME-015, cap 4.5 m)."},
-        {"item": "River catchment (lore vs literal map)", "game_m": 1.7, "enlarged_m": 471.0, "viewer_note": "km² — map window vs lore-scale drainage needed for 35 m river (RW-REC-030)."},
+        {"item": "River catchment (lore vs literal map)", "game_m": 1.7, "enlarged_m": 1050.0, "viewer_note": "km² — sized from 53 m middle width (24 m³/s avg, 70 m³/s spring; RW-REC-058)."},
     ]
 
 
@@ -364,6 +364,20 @@ def build() -> None:
         "traces": land["traces"]["points"],
         "game_road_points": land["game_road_points"],
         "rough_roads": rough_roads,
+        "mill": (lambda mp: {
+            "ledges": mp.get("ledges", []),
+            "raise_m": mp.get("raise_m", 0.5),
+            "river": mp.get("river", {}),
+            "gap": mp.get("gap", {}),
+            "wheel": mp.get("wheel", {}),
+        } if mp else None)(json.loads((DATA_DIR / "mill.json").read_text(encoding="utf-8")) if (DATA_DIR / "mill.json").exists() else None),
+        "helgen": (lambda hp: {
+            "length_m": hp.get("length_m"),
+            "wide_m": hp.get("wide_m"),
+            "steepest_pct": hp.get("steepest_pct"),
+            "line_m": [[[round(float(p[0]), 1), round(float(p[1]), 1)] for p in seg] for seg in hp.get("line_m", [])],
+            "passing": hp.get("passing", []),
+        } if hp else None)(json.loads((DATA_DIR / "helgen.json").read_text(encoding="utf-8")) if (DATA_DIR / "helgen.json").exists() else None),
         "contours": contours_compact,
         "landmarks": landmarks_out,
         "items": s1_yaml["items"],
@@ -451,6 +465,18 @@ __SHARED_CSS__
     <div class="card">
       <div class="sect-title">Valley Snapshot <span style="color:var(--muted);font-weight:600" id="enlBadge"></span></div>
       <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+    <div class="card">
+      <div class="sect-title">Why Here? (Founders' Reasons)</div>
+      <div style="font-size:9.8px;line-height:1.42;color:#cfdce8">
+        <ul style="padding-left:14px;margin:2px 0;display:flex;flex-direction:column;gap:2px">
+          <li>Rock ledge across a strong river (24 m&sup3;/s) to drive a saw</li>
+          <li>Pines on every slope around the village</li>
+          <li>Flat bench ground standing above +4 m floods</li>
+          <li>An island splitting the river into two easy crossings</li>
+          <li>The road running both ways (Helgen &amp; Whiterun)</li>
+        </ul>
+      </div>
     </div>
     <div class="card">
       <div class="sect-title">Slope Classes (DEM)</div>
@@ -689,6 +715,21 @@ function buildMap() {
       gw.addEventListener('click', ev => { ev.stopPropagation(); selectItem('S1-drinking-water'); });
     });
   }
+  if (D.mill && D.mill.ledges && D.mill.ledges.length) {
+    D.mill.ledges.forEach(lg => {
+      const lStr = lg.line_m.map((p, i) => {
+        const [sx, sy] = toSvg(p[0], p[1]);
+        return `${i === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+      }).join(' ');
+      const lp = el('path', { d: lStr, fill: 'none', stroke: '#9aa4ad', 'stroke-width': '5.5', 'stroke-linecap': 'round' }, gW);
+      el('path', { d: lStr, fill: 'none', stroke: '#e6f7ff', 'stroke-width': '1.6', 'stroke-dasharray': '3 3', 'stroke-opacity': '0.92' }, gW);
+      el('title', {}, lp).textContent = `Natural rock ledge (${lg.arm} arm, ${lg.long_m} m): holds river back ${D.mill.raise_m} m`;
+    });
+    const ml = D.mill.ledges[0].line_m;
+    const [lx, ly] = toSvg((ml[0][0] + ml[1][0]) / 2, (ml[0][1] + ml[1][1]) / 2);
+    const ltx = el('text', { x: lx - 12, y: ly + 18, 'text-anchor': 'end', fill: '#d6ecff', 'font-size': '8.2', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '3', 'paint-order': 'stroke', class: 'wm-lbl' }, gW);
+    ltx.textContent = `Rock ledge (+${D.mill.raise_m} m)`;
+  }
   layerGroups.water = gW;
 
   // Contours
@@ -730,8 +771,32 @@ function buildMap() {
       const [sx, sy] = toSvg(p[0], p[1]);
       return `${idx === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
     }).join('');
-    el('path', { d: dStr, fill: 'none', stroke: '#e8d09a', 'stroke-width': '2.2', 'stroke-dasharray': '4 4', 'stroke-opacity': '0.85' }, gGR);
+    const gp = el('path', { d: dStr, fill: 'none', stroke: '#d6c6a5', 'stroke-width': '1.8', 'stroke-dasharray': '3 4', 'stroke-opacity': '0.78' }, gGR);
+    el('title', {}, gp).textContent = 'Steep game road — kept as a footpath & pack shortcut';
   });
+  if (D.helgen && D.helgen.line_m && D.helgen.line_m.length) {
+    D.helgen.line_m.forEach(seg => {
+      const hStr = seg.map((p, idx) => {
+        const [sx, sy] = toSvg(p[0], p[1]);
+        return `${idx === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`;
+      }).join(' ');
+      el('path', { d: hStr, fill: 'none', stroke: '#3a2b18', 'stroke-width': '5.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-opacity': '0.88' }, gGR);
+      const hp = el('path', { d: hStr, fill: 'none', stroke: '#e8c468', 'stroke-width': '2.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-opacity': '0.96' }, gGR);
+      el('title', {}, hp).textContent = `Helgen cart road (our design): ${D.helgen.length_m} m, ${D.helgen.wide_m} m wide, ≤${D.helgen.steepest_pct}%, ${(D.helgen.passing||[]).length} passing places`;
+    });
+    (D.helgen.passing || []).forEach(pp => {
+      const [px, py] = toSvg(pp.at_m[0], pp.at_m[1]);
+      const pc = el('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: '3.2', fill: '#f6d887', stroke: '#1e1608', 'stroke-width': '1.2' }, gGR);
+      el('title', {}, pc).textContent = `Passing place (${pp.part}, dig ${pp.dig_m} m)`;
+    });
+    const seg1 = D.helgen.line_m[1] || D.helgen.line_m[0];
+    const mid = seg1.find(p => p[0] >= 440 && p[1] >= -1630) || seg1[Math.floor(seg1.length * 0.78)];
+    if (mid) {
+      const [hx, hy] = toSvg(mid[0], mid[1]);
+      const htx = el('text', { x: hx + 10, y: hy - 6, 'text-anchor': 'start', fill: '#f6d887', 'font-size': '10.5', 'font-weight': '800', stroke: '#07111a', 'stroke-width': '3.5', 'paint-order': 'stroke', class: 'wf-lbl' }, gGR);
+      htx.textContent = 'Helgen cart road (≤12%)';
+    }
+  }
   layerGroups.gameroad = gGR;
 
   // Villager Traces

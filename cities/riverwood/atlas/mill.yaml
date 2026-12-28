@@ -1,0 +1,11 @@
+# How the river turns Riverwood's wheel. Claude keeps this file. engine/mill.py reads it.
+# The rule (user, 2026-12-27): if it works in the game, it works here. Our enlargement must never be what breaks a place.
+# So a line of natural rock crosses both arms at the island, and the water runs fast through one gap at the wheel.
+version: 1
+gap: {wide_m: 1.6, sill_m: -1.1, timber_m3: 2.4, lasts_years: 15}   # Between the mill's stone pier and the first boulder. Two posts, a sill and a lifting board
+boulders: {carry: 1.35, high_m: [0.35, 1.0]}  # Rough rock passes less water than a smooth crest (1.7)
+speed_kept: 0.9                    # Of the speed a fall of that height would give
+wheel: {across_m: 6.11, wide_m: 1.48, rim_low_m: -0.9, capture: 0.25, needs_kw: 2.24, dry_m: 0.4, drowned_m: 1.7, timber_m3: 4.0, lasts_years: 15}
+ice: [350, 75]                     # Day of the year. Shelf ice from about 18 December to 15 March (RW-REC-054)
+ledge_days: 6                      # A year, clearing driftwood and resetting loose stones after high water
+arms_m2: {mill: 32, far: 28}       # At the island, at the game's own depth
