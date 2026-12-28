@@ -1,0 +1,30 @@
+import copy
+import unittest
+
+import numpy as np
+
+from engine.arm_mill import depth, mill
+
+RIVER = dict(width_m=45, slope=0.002, roughness=0.035)
+MILL = dict(arms_m=dict(mill=30, far=28), island_m=217, below_head_m=78, mill_weir_m=1.35, far_weir=dict(high_m=0.4, open_m=9), wheel=dict(across_m=5, wide_m=2.4, paddle_m=0.6, efficiency=0.2))
+
+
+class ArmMill(unittest.TestCase):
+    def test_a_real_river_comes_out_right(self):
+        """The St. Croix at Vanceboro: 21.3 m3/s, 40 m wide, 0.58 m deep."""
+        self.assertAlmostEqual(float(depth(21.3, 40, RIVER)), 0.58, delta=0.06)
+
+    def test_the_arm_never_takes_more_than_the_river(self):
+        flow = np.array([2.0, 6, 16, 70, 140])
+        arm = mill(flow, RIVER, MILL)["arm"]
+        self.assertTrue(((arm > 0) & (arm < flow)).all())
+
+    def test_the_far_weir_adds_fall(self):
+        bare = copy.deepcopy(MILL)
+        bare["far_weir"]["high_m"] = 0
+        flow = np.array([16.0])
+        self.assertGreater(mill(flow, RIVER, MILL)["drop"][0], mill(flow, RIVER, bare)["drop"][0])
+
+
+if __name__ == "__main__":
+    unittest.main()

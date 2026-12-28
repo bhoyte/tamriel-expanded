@@ -1,0 +1,15 @@
+# Riverwood's rework, 28 December 2026. The "after" numbers, in the order they are decided. Claude keeps this file.
+# The sheets still show the "before" version until engine/mill.py, S6 and the ground read these.
+river:                       # Locked first, without looking at the mill. RW-REC-064, RW-HIST-119 and 120
+  width_m: 45
+  slope: 0.002
+  roughness: 0.035           # Stony bed
+mill:                        # Then fitted to that river. RW-REC-065
+  arms_m: {mill: 30, far: 28}
+  island_m: 217
+  below_head_m: 78           # Where the game already has it
+  mill_weir_m: 1.35          # Timber cribs filled with stone, across the mill arm
+  far_weir: {high_m: 0.4, open_m: 9}   # The open part lets fish, boats and most of the river past
+  wheel: {across_m: 5.0, wide_m: 2.4, paddle_m: 0.6, efficiency: 0.20, rim_share: 0.45}   # Smeaton, RW-HIST-121
+  saw: {needs_kw: 2.24, strokes_a_minute: 60}      # RW-HIST-010. The strokes are our choice
+  drowned_m: 1.6
